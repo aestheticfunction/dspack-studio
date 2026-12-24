@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -74,7 +74,7 @@
+   const keep = useRef<HTMLButtonElement>(null);
+ 
+   useLayoutEffect(() => {
+-    keep.current?.focus({ preventScroll: true });
++    (question.current?.querySelector("button") as HTMLButtonElement).focus({ preventScroll: true });
+     bringIntoView(question.current!);
+   }, []);
+ 

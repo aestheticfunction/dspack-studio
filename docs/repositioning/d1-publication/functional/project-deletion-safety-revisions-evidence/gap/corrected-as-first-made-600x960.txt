@@ -1,0 +1,14 @@
+corrected-as-first-made 600x960  : 124 sequences asked; another control reached in 13; stored records differ after 0
+   {"id":"pds-a","fx":0,"fy":-2,"radius":8,"lifted":false,"gap":300,"reached":"project-export-pds-a"}
+   {"id":"pds-a","fx":0,"fy":-1,"radius":8,"lifted":false,"gap":0,"reached":"project-export-pds-a"}
+   {"id":"pds-a","fx":0,"fy":-1,"radius":16,"lifted":false,"gap":300,"reached":"project-export-pds-a"}
+   {"id":"pds-a","fx":14,"fy":-4,"radius":16,"lifted":false,"gap":0,"reached":"project-export-pds-a"}
+   {"id":"pds-c","fx":0,"fy":-2,"radius":8,"lifted":false,"gap":300,"reached":"project-export-pds-c"}
+   {"id":"pds-c","fx":0,"fy":-1,"radius":8,"lifted":false,"gap":0,"reached":"project-export-pds-c"}
+   {"id":"pds-c","fx":0,"fy":-1,"radius":16,"lifted":false,"gap":300,"reached":"project-export-pds-c"}
+   {"id":"pds-c","fx":14,"fy":-4,"radius":16,"lifted":false,"gap":0,"reached":"project-export-pds-c"}
+   {"id":"pds-d","fx":0,"fy":-2,"radius":8,"lifted":false,"gap":300,"reached":"project-export-pds-d"}
+   {"id":"pds-d","fx":0,"fy":-1,"radius":8,"lifted":false,"gap":0,"reached":"project-export-pds-d"}
+   {"id":"pds-d","fx":0,"fy":-1,"radius":16,"lifted":false,"gap":300,"reached":"project-export-pds-d"}
+   {"id":"pds-d","fx":14,"fy":-5,"radius":16,"lifted":true,"gap":300,"reached":"project-export-pds-d"}
+corrected-as-first-made TOTAL: {"asked":124,"other":13,"changed":0}

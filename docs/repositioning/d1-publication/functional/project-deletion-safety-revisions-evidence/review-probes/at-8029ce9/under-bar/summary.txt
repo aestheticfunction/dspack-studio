@@ -1,0 +1,6 @@
+== corrected: 2310 sequences of six presses at 17 sizes; projects removed 0; stored records differed after 0; a press reached a control other than Remove and the question's own in 0
+   touch16 : 770 sequences; another control reached in 0
+   touch1  : 770 sequences; another control reached in 0
+   mouse   : 770 sequences; another control reached in 0
+   stored differences: none
+   of the 2310 sequences that reached no other control, the page moved in 1776; in every one of them each press reached Remove, the question's own buttons or words, or no control

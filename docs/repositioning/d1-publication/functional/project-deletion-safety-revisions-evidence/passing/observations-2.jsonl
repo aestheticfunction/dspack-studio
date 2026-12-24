@@ -1,0 +1,62 @@
+{"p":"D1","size":"280x653","places":15,"least":54.8}
+{"p":"D1","size":"320x568","places":13,"least":74.8}
+{"p":"D15","size":"412x915","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D1w","least":{"width":280,"aside":54.8}}
+{"p":"D1","size":"360x640","places":16,"least":114.8}
+{"p":"D1","size":"390x844","places":19,"least":144.8}
+{"p":"D1","size":"600x960","places":19,"least":57.8}
+{"p":"D1","size":"640x360","places":6,"least":75.8}
+{"p":"D15","size":"600x960","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D1","size":"844x390","places":9,"least":167.6}
+{"p":"D1","size":"1024x480","places":15,"least":92.7}
+{"p":"D1","size":"1440x900","places":15,"least":136.1}
+{"p":"D1","size":"1920x1080","places":12,"least":136.1}
+{"p":"D15","size":"600x960","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D15","size":"640x360","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D2t","size":"280x653","opened":33}
+{"p":"D15","size":"640x360","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D2t","size":"320x568","opened":31}
+{"p":"D15","size":"844x390","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D2t","size":"390x844","opened":35}
+{"p":"D2t","size":"600x960","opened":34}
+{"p":"D15","size":"844x390","how":"the mouse","tried":17,"wrong":[]}
+{"p":"D2t","size":"844x390","opened":32}
+{"p":"D15","size":"844x390","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D2t","size":"1440x900","opened":35}
+{"p":"D9","size":"280x653","scale":1.3,"id":"disposable-a","aside":46.5}
+{"p":"D9","size":"280x653","scale":1.3,"id":"disposable-b","aside":46.5}
+{"p":"D9","size":"280x653","scale":1.3,"id":"disposable-c","aside":46.5}
+{"p":"D15","size":"1024x480","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D9","size":"320x568","scale":1.5,"id":"disposable-a","aside":46.9}
+{"p":"D9","size":"320x568","scale":1.5,"id":"disposable-b","aside":46.9}
+{"p":"D9","size":"320x568","scale":1.5,"id":"disposable-c","aside":46.9}
+{"p":"D9","size":"360x640","scale":2,"id":"disposable-a","aside":47.8}
+{"p":"D9","size":"360x640","scale":2,"id":"disposable-b","aside":47.8}
+{"p":"D9","size":"360x640","scale":2,"id":"disposable-c","aside":47.8}
+{"p":"D9","size":"1440x900","scale":2,"id":"disposable-a","aside":47.8}
+{"p":"D9","size":"1440x900","scale":2,"id":"disposable-b","aside":47.8}
+{"p":"D9","size":"1440x900","scale":2,"id":"disposable-c","aside":47.8}
+{"p":"D15","size":"1024x480","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D15","size":"1024x768","how":"a narrow tap","tried":14,"wrong":[]}
+{"p":"D15","size":"1024x768","how":"a finger-wide tap","tried":28,"wrong":[]}
+{"p":"D15","size":"1024x768","how":"the mouse","tried":14,"wrong":[]}
+{"p":"D15","size":"280x653","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D15","size":"280x653","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D15","size":"360x640","how":"a narrow tap","tried":17,"wrong":[]}
+{"p":"D15","size":"360x640","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D19","size":"600x960","tried":10,"wrong":[]}
+{"p":"D19","size":"390x844","tried":18,"wrong":[]}
+{"p":"D15","size":"412x915","how":"a finger-wide tap","tried":34,"wrong":[]}
+{"p":"D19","size":"1024x768","tried":6,"wrong":[]}
+{"p":"D19","size":"768x1024","tried":13,"wrong":[]}
+{"p":"D16","size":"1024x768","scale":2,"tried":27,"wrong":[]}
+{"p":"D16","size":"1024x768","scale":3,"tried":27,"wrong":[]}
+{"p":"D16","size":"844x390","scale":2,"tried":27,"wrong":[]}
+{"p":"D16","size":"768x1024","scale":2.5,"tried":27,"wrong":[]}
+{"p":"D17d","size":"1024x768","id":"disposable-a","asking":47,"drawn":[-351,22],"after":[0,0],"shrunk":7}
+{"p":"D17d","size":"1024x768","id":"disposable-b","asking":40,"drawn":[350,23],"after":[0,-7],"shrunk":7}
+{"p":"D17d","size":"844x390","id":"disposable-a","asking":47,"drawn":[-273,22],"after":[0,0],"shrunk":7}
+{"p":"D17d","size":"844x390","id":"disposable-b","asking":0,"drawn":[288,23],"after":[0,-7],"shrunk":7}
+{"p":"D17d","size":"390x844","id":"disposable-a","asking":-2,"drawn":[129,22],"after":[0,0],"shrunk":7}
+{"p":"D17d","size":"390x844","id":"disposable-b","asking":-2,"drawn":[129,23],"after":[0,0],"shrunk":7}
+{"p":"D16","size":"390x844","scale":2,"tried":27,"wrong":[]}

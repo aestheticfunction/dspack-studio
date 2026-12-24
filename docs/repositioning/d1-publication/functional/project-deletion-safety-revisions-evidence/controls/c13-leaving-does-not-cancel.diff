@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -84,7 +84,7 @@
+   useEffect(() => {
+     const elsewhere = (e: Event) => {
+       const at = e.target as Element;
+-      if (!question.current?.contains(at)) onLeave(e.type === "click" && !at.closest?.("a, button, input, label, select, textarea"));
++      if (!question.current?.contains(at) && Date.now() < 0) onLeave(e.type === "click" && !at.closest?.("a, button, input, label, select, textarea"));
+     };
+     document.addEventListener("click", elsewhere, true);
+     document.addEventListener("keyup", elsewhere, true);

@@ -1,0 +1,5 @@
+== corrected: 704 sequences at 22 sizes
+   mouse: 264 sequences; removed exactly the project aimed at: 264; more than one: 0 (most 1); a file downloaded in 99 (most downloads in one sequence 9); a project opened in 21
+   touch: 264 sequences; removed exactly the project aimed at: 264; more than one: 0 (most 1); a file downloaded in 97 (most downloads in one sequence 9); a project opened in 18
+   keys : 176 sequences; removed exactly the project aimed at: 176; more than one: 0 (most 1); a file downloaded in 0 (most downloads in one sequence 0); a project opened in 0
+   the second press reached: project-export-<card>,a: x196; projects-empty x80; div:OpenRenameDuplicateExpor x61; p:Name a project above and x52; div:Aesthetic Function · Com x30; span:Opened 7 months ago x28; project-build-<card> x26; span:A description long enoug x24; project-open-<card> x13; pro

@@ -1,0 +1,18 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -155,6 +155,7 @@
+   const cancel = (focus: boolean) => {
+     const { card, then } = asked.current!;
+     cancelled.current = { focus, scrolled: Math.abs(standsAt(card) - then) > 1 };
++    if (focus) asked.current!.remove.focus({ preventScroll: true });
+     setConfirmDelete(null);
+   };
+   useLayoutEffect(() => {
+@@ -163,7 +164,6 @@
+     cancelled.current = null;
+     if (a && confirmDelete) a.then = standsAt(a.card);
+     if (!a || !c) return;
+-    if (c.focus) a.remove.focus({ preventScroll: true }); // it is shown again, and can take the focus
+     if (!c.scrolled) window.scrollBy({ top: standsAt(a.card) - a.at, behavior: "instant" });
+     else if (c.focus) bringIntoView(a.remove);
+   }, [confirmDelete]);

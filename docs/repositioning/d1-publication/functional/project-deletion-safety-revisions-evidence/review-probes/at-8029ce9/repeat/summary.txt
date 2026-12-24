@@ -1,0 +1,51 @@
+1065 sequences at 8 sizes: 320x568, 390x844, 540x720, 844x390, 1024x768, 1440x900, 1920x1080, 2560x1440
+corrected keys :    72 sequences,    72 asked; projects removed 0 in 0 sequences; storage changed after 0 (0 of them after it had asked; 0 projects duplicated); least distance to the side of the removing button from the pressed point n/a px
+corrected mouse:   320 sequences,   320 asked; projects removed 0 in 0 sequences; storage changed after 0 (0 of them after it had asked; 0 projects duplicated); least distance to the side of the removing button from the pressed point 77.7 px
+corrected touch:   673 sequences,   520 asked; projects removed 0 in 0 sequences; storage changed after 34 (0 of them after it had asked; 67 projects duplicated); least distance to the side of the removing button from the pressed point 62.8 px
+What every sequence that changed the storage had reached:
+      1  corrected touch, did not ask: project-delete + project-duplicate (removed nothing)
+     33  corrected touch, did not ask: project-duplicate (removed nothing)
+By kind of sequence (sequences, of which removed a project):
+  corrected keys  Enter five times                                  8     0
+  corrected keys  Enter held                                        8     0
+  corrected keys  Enter then Space                                  8     0
+  corrected keys  Enter twice                                       8     0
+  corrected keys  Enter twice 600 ms apart                          8     0
+  corrected keys  NumpadEnter twice                                 8     0
+  corrected keys  Space five times                                  8     0
+  corrected keys  Space held                                        8     0
+  corrected keys  Space twice                                       8     0
+  corrected mouse double-click                                     64     0
+  corrected mouse four presses                                     32     0
+  corrected mouse two presses                                     192     0
+  corrected mouse two slow presses                                 32     0
+  corrected touch 12 px outside the bottom edge                    18     0
+  corrected touch 12 px outside the left edge                      32     0
+  corrected touch 12 px outside the right edge                     32     0
+  corrected touch 12 px outside the top edge                       32     0
+  corrected touch 15 px outside the bottom edge                     9     0
+  corrected touch 15 px outside the left edge                      16     0
+  corrected touch 15 px outside the right edge                     16     0
+  corrected touch 15 px outside the top edge                       16     0
+  corrected touch 2 px inside the bottom edge                      16     0
+  corrected touch 2 px inside the left edge                        16     0
+  corrected touch 2 px inside the right edge                       16     0
+  corrected touch 2 px inside the top edge                         16     0
+  corrected touch 3 px outside the bottom edge                     18     0
+  corrected touch 3 px outside the left edge                       32     0
+  corrected touch 3 px outside the right edge                      32     0
+  corrected touch 3 px outside the top edge                        32     0
+  corrected touch 8 px outside the bottom edge                     18     0
+  corrected touch 8 px outside the left edge                       32     0
+  corrected touch 8 px outside the right edge                      32     0
+  corrected touch 8 px outside the top edge                        32     0
+  corrected touch 9 px outside the bottom left corner               9     0
+  corrected touch 9 px outside the bottom right corner              9     0
+  corrected touch 9 px outside the top left corner                 16     0
+  corrected touch 9 px outside the top right corner                16     0
+  corrected touch five taps                                        16     0
+  corrected touch five taps 12 px outside the left edge            16     0
+  corrected touch middle                                          128     0
+corrected: in the 840 sequences by mouse and by tap that asked, the second press reached: "Keep it" x604; the question's words or its row x146; no control (the card, its hidden row, the page) x90
+corrected: the third and later presses reached: Remove x85; "Keep it" x48; the question's words or its row x20; no control (the card, its hidden row, the page) x7
+corrected: by place in the window (sequences, of which removed a project): at the bottom: 353, 0; cut by the bottom edge: 112, 0; middle: 488, 0; under the bar: 112, 0

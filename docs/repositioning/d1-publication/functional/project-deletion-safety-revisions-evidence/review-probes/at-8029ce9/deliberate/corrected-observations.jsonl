@@ -1,0 +1,200 @@
+{"artifact":"corrected","size":"320x568","check":"A1 asked by mouse: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"320x568","check":"A2 the question is a named group","ok":true,"seen":"name \"Remove “Review two has a considerably longer name than the others do”?\""}
+{"artifact":"corrected","size":"320x568","check":"A3 its description says what is lost and that it is final","ok":true,"seen":"\"Remove this project? Its screens and journeys go with it. This cannot be undone.\""}
+{"artifact":"corrected","size":"320x568","check":"A4 the group is found by role and name, with exactly two buttons in order","ok":true,"seen":"[\"Remove it\",\"Keep it\"]"}
+{"artifact":"corrected","size":"320x568","check":"A5 the card's own five buttons are out of the accessibility tree while it asks","ok":true,"seen":"0 still exposed"}
+{"artifact":"corrected","size":"320x568","check":"A6 and cannot take the focus","ok":true,"seen":"0 can"}
+{"artifact":"corrected","size":"320x568","check":"A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8)","ok":true,"seen":"[{\"text\":\"Remove it\",\"w\":95.1,\"h\":32,\"inView\":true,\"uncovered\":true},{\"text\":\"Keep it\",\"w\":110,\"h\":32,\"inView\":true,\"uncovered\":true}]"}
+{"artifact":"corrected","size":"320x568","check":"A8 no sideways overflow with the question open","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"B1 Shift+Tab from \"Keep it\" goes to \"Remove it\", and the question stays","ok":true,"seen":"project-delete-confirm-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"B2 Tab from \"Remove it\" goes to \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"320x568","check":"B3 Tab from \"Keep it\" leaves and cancels; the focus is where the person went","ok":true,"seen":"focus on project-open-rv-three"}
+{"artifact":"corrected","size":"320x568","check":"B4 Shift+Tab twice leaves backwards and cancels","ok":true,"seen":"focus on project-open-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"B5 asked by Enter: the focus is on \"Keep it\", shown as focused","ok":true,"seen":"focus-visible true; outline solid 2px"}
+{"artifact":"corrected","size":"320x568","check":"B6 asked by Space: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"320x568","check":"C \"Keep it\" by mouse cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"C \"Keep it\" by tap cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"C \"Keep it\" by Enter cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"C \"Keep it\" by Space cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"C Escape on \"Keep it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"C Escape on \"Remove it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"320x568","check":"C a press on the page's heading cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"320x568","check":"C a tap on the bare page cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"320x568","check":"C a press on another card's Rename cancels, changes nothing","ok":true,"seen":"open false; focus on project-rename-input-rv-one"}
+{"artifact":"corrected","size":"320x568","check":"C another card's Remove cancels, changes nothing","ok":true,"seen":"open false; focus on button:Keep it"}
+{"artifact":"corrected","size":"320x568","check":"C a press on the question's own words (which must not cancel)","ok":true,"seen":"open true"}
+{"artifact":"corrected","size":"320x568","check":"C after all of them and a reload, all five projects and every record are as they were","ok":true,"seen":"byte for byte"}
+{"artifact":"corrected","size":"320x568","check":"D removed on purpose by mouse: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"320x568","check":"D and after a reload it is still so (mouse)","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"D removed on purpose by tap: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"320x568","check":"D and after a reload it is still so (tap)","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"D removed on purpose by Enter: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"320x568","check":"D and after a reload it is still so (Enter)","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"D removed on purpose by Space: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"320x568","check":"D and after a reload it is still so (Space)","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"320x568","check":"D and after a reload it is still so (keyboard alone)","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left","ok":true,"seen":"pointer before rv-two; keys left under its id 0"}
+{"artifact":"corrected","size":"320x568","check":"E no focus on a pressed button: \"Keep it\" still cancels and changes nothing","ok":true,"seen":""}
+{"artifact":"corrected","size":"320x568","check":"E no focus on a pressed button: \"Remove it\" still removes that project and nothing else","ok":true,"seen":"Remove shown while asking: false"}
+{"artifact":"corrected","size":"320x568","check":"F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed","ok":true,"seen":"open: none; closed: none"}
+{"artifact":"corrected","size":"390x844","check":"A1 asked by mouse: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"390x844","check":"A2 the question is a named group","ok":true,"seen":"name \"Remove “Review two has a considerably longer name than the others do”?\""}
+{"artifact":"corrected","size":"390x844","check":"A3 its description says what is lost and that it is final","ok":true,"seen":"\"Remove this project? Its screens and journeys go with it. This cannot be undone.\""}
+{"artifact":"corrected","size":"390x844","check":"A4 the group is found by role and name, with exactly two buttons in order","ok":true,"seen":"[\"Remove it\",\"Keep it\"]"}
+{"artifact":"corrected","size":"390x844","check":"A5 the card's own five buttons are out of the accessibility tree while it asks","ok":true,"seen":"0 still exposed"}
+{"artifact":"corrected","size":"390x844","check":"A6 and cannot take the focus","ok":true,"seen":"0 can"}
+{"artifact":"corrected","size":"390x844","check":"A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8)","ok":true,"seen":"[{\"text\":\"Remove it\",\"w\":95.1,\"h\":32,\"inView\":true,\"uncovered\":true},{\"text\":\"Keep it\",\"w\":110,\"h\":32,\"inView\":true,\"uncovered\":true}]"}
+{"artifact":"corrected","size":"390x844","check":"A8 no sideways overflow with the question open","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"B1 Shift+Tab from \"Keep it\" goes to \"Remove it\", and the question stays","ok":true,"seen":"project-delete-confirm-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"B2 Tab from \"Remove it\" goes to \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"390x844","check":"B3 Tab from \"Keep it\" leaves and cancels; the focus is where the person went","ok":true,"seen":"focus on project-open-rv-three"}
+{"artifact":"corrected","size":"390x844","check":"B4 Shift+Tab twice leaves backwards and cancels","ok":true,"seen":"focus on project-open-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"B5 asked by Enter: the focus is on \"Keep it\", shown as focused","ok":true,"seen":"focus-visible true; outline solid 2px"}
+{"artifact":"corrected","size":"390x844","check":"B6 asked by Space: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"390x844","check":"C \"Keep it\" by mouse cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"C \"Keep it\" by tap cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"C \"Keep it\" by Enter cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"C \"Keep it\" by Space cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"C Escape on \"Keep it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"C Escape on \"Remove it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"390x844","check":"C a press on the page's heading cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"390x844","check":"C a tap on the bare page cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"390x844","check":"C a press on another card's Rename cancels, changes nothing","ok":true,"seen":"open false; focus on project-rename-input-rv-one"}
+{"artifact":"corrected","size":"390x844","check":"C another card's Remove cancels, changes nothing","ok":true,"seen":"open false; focus on button:Keep it"}
+{"artifact":"corrected","size":"390x844","check":"C a press on the question's own words (which must not cancel)","ok":true,"seen":"open true"}
+{"artifact":"corrected","size":"390x844","check":"C after all of them and a reload, all five projects and every record are as they were","ok":true,"seen":"byte for byte"}
+{"artifact":"corrected","size":"390x844","check":"D removed on purpose by mouse: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"390x844","check":"D and after a reload it is still so (mouse)","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"D removed on purpose by tap: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"390x844","check":"D and after a reload it is still so (tap)","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"D removed on purpose by Enter: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"390x844","check":"D and after a reload it is still so (Enter)","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"D removed on purpose by Space: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"390x844","check":"D and after a reload it is still so (Space)","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"390x844","check":"D and after a reload it is still so (keyboard alone)","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left","ok":true,"seen":"pointer before rv-two; keys left under its id 0"}
+{"artifact":"corrected","size":"390x844","check":"E no focus on a pressed button: \"Keep it\" still cancels and changes nothing","ok":true,"seen":""}
+{"artifact":"corrected","size":"390x844","check":"E no focus on a pressed button: \"Remove it\" still removes that project and nothing else","ok":true,"seen":"Remove shown while asking: false"}
+{"artifact":"corrected","size":"390x844","check":"F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed","ok":true,"seen":"open: none; closed: none"}
+{"artifact":"corrected","size":"768x1024","check":"A1 asked by mouse: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"768x1024","check":"A2 the question is a named group","ok":true,"seen":"name \"Remove “Review two has a considerably longer name than the others do”?\""}
+{"artifact":"corrected","size":"768x1024","check":"A3 its description says what is lost and that it is final","ok":true,"seen":"\"Remove this project? Its screens and journeys go with it. This cannot be undone.\""}
+{"artifact":"corrected","size":"768x1024","check":"A4 the group is found by role and name, with exactly two buttons in order","ok":true,"seen":"[\"Remove it\",\"Keep it\"]"}
+{"artifact":"corrected","size":"768x1024","check":"A5 the card's own five buttons are out of the accessibility tree while it asks","ok":true,"seen":"0 still exposed"}
+{"artifact":"corrected","size":"768x1024","check":"A6 and cannot take the focus","ok":true,"seen":"0 can"}
+{"artifact":"corrected","size":"768x1024","check":"A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8)","ok":true,"seen":"[{\"text\":\"Remove it\",\"w\":95.1,\"h\":32,\"inView\":true,\"uncovered\":true},{\"text\":\"Keep it\",\"w\":110,\"h\":32,\"inView\":true,\"uncovered\":true}]"}
+{"artifact":"corrected","size":"768x1024","check":"A8 no sideways overflow with the question open","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"B1 Shift+Tab from \"Keep it\" goes to \"Remove it\", and the question stays","ok":true,"seen":"project-delete-confirm-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"B2 Tab from \"Remove it\" goes to \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"768x1024","check":"B3 Tab from \"Keep it\" leaves and cancels; the focus is where the person went","ok":true,"seen":"focus on project-open-rv-three"}
+{"artifact":"corrected","size":"768x1024","check":"B4 Shift+Tab twice leaves backwards and cancels","ok":true,"seen":"focus on project-open-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"B5 asked by Enter: the focus is on \"Keep it\", shown as focused","ok":true,"seen":"focus-visible true; outline solid 2px"}
+{"artifact":"corrected","size":"768x1024","check":"B6 asked by Space: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"768x1024","check":"C \"Keep it\" by mouse cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"C \"Keep it\" by tap cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"C \"Keep it\" by Enter cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"C \"Keep it\" by Space cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"C Escape on \"Keep it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"C Escape on \"Remove it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"768x1024","check":"C a press on the page's heading cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"768x1024","check":"C a tap on the bare page cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"768x1024","check":"C a press on another card's Rename cancels, changes nothing","ok":true,"seen":"open false; focus on project-rename-input-rv-one"}
+{"artifact":"corrected","size":"768x1024","check":"C another card's Remove cancels, changes nothing","ok":true,"seen":"open false; focus on button:Keep it"}
+{"artifact":"corrected","size":"768x1024","check":"C a press on the question's own words (which must not cancel)","ok":true,"seen":"open true"}
+{"artifact":"corrected","size":"768x1024","check":"C after all of them and a reload, all five projects and every record are as they were","ok":true,"seen":"byte for byte"}
+{"artifact":"corrected","size":"768x1024","check":"D removed on purpose by mouse: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"768x1024","check":"D and after a reload it is still so (mouse)","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"D removed on purpose by tap: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"768x1024","check":"D and after a reload it is still so (tap)","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"D removed on purpose by Enter: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"768x1024","check":"D and after a reload it is still so (Enter)","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"D removed on purpose by Space: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"768x1024","check":"D and after a reload it is still so (Space)","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"768x1024","check":"D and after a reload it is still so (keyboard alone)","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left","ok":true,"seen":"pointer before rv-two; keys left under its id 0"}
+{"artifact":"corrected","size":"768x1024","check":"E no focus on a pressed button: \"Keep it\" still cancels and changes nothing","ok":true,"seen":""}
+{"artifact":"corrected","size":"768x1024","check":"E no focus on a pressed button: \"Remove it\" still removes that project and nothing else","ok":true,"seen":"Remove shown while asking: false"}
+{"artifact":"corrected","size":"768x1024","check":"F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed","ok":true,"seen":"open: none; closed: none"}
+{"artifact":"corrected","size":"1440x900","check":"A1 asked by mouse: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"1440x900","check":"A2 the question is a named group","ok":true,"seen":"name \"Remove “Review two has a considerably longer name than the others do”?\""}
+{"artifact":"corrected","size":"1440x900","check":"A3 its description says what is lost and that it is final","ok":true,"seen":"\"Remove this project? Its screens and journeys go with it. This cannot be undone.\""}
+{"artifact":"corrected","size":"1440x900","check":"A4 the group is found by role and name, with exactly two buttons in order","ok":true,"seen":"[\"Remove it\",\"Keep it\"]"}
+{"artifact":"corrected","size":"1440x900","check":"A5 the card's own five buttons are out of the accessibility tree while it asks","ok":true,"seen":"0 still exposed"}
+{"artifact":"corrected","size":"1440x900","check":"A6 and cannot take the focus","ok":true,"seen":"0 can"}
+{"artifact":"corrected","size":"1440x900","check":"A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8)","ok":true,"seen":"[{\"text\":\"Remove it\",\"w\":95.1,\"h\":32,\"inView\":true,\"uncovered\":true},{\"text\":\"Keep it\",\"w\":110,\"h\":32,\"inView\":true,\"uncovered\":true}]"}
+{"artifact":"corrected","size":"1440x900","check":"A8 no sideways overflow with the question open","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"B1 Shift+Tab from \"Keep it\" goes to \"Remove it\", and the question stays","ok":true,"seen":"project-delete-confirm-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"B2 Tab from \"Remove it\" goes to \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"1440x900","check":"B3 Tab from \"Keep it\" leaves and cancels; the focus is where the person went","ok":true,"seen":"focus on project-open-rv-three"}
+{"artifact":"corrected","size":"1440x900","check":"B4 Shift+Tab twice leaves backwards and cancels","ok":true,"seen":"focus on project-open-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"B5 asked by Enter: the focus is on \"Keep it\", shown as focused","ok":true,"seen":"focus-visible true; outline solid 2px"}
+{"artifact":"corrected","size":"1440x900","check":"B6 asked by Space: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"1440x900","check":"C \"Keep it\" by mouse cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"C \"Keep it\" by tap cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"C \"Keep it\" by Enter cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"C \"Keep it\" by Space cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"C Escape on \"Keep it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"C Escape on \"Remove it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"1440x900","check":"C a press on the page's heading cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"1440x900","check":"C a tap on the bare page cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"1440x900","check":"C a press on another card's Rename cancels, changes nothing","ok":true,"seen":"open false; focus on project-rename-input-rv-one"}
+{"artifact":"corrected","size":"1440x900","check":"C another card's Remove cancels, changes nothing","ok":true,"seen":"open false; focus on button:Keep it"}
+{"artifact":"corrected","size":"1440x900","check":"C a press on the question's own words (which must not cancel)","ok":true,"seen":"open true"}
+{"artifact":"corrected","size":"1440x900","check":"C after all of them and a reload, all five projects and every record are as they were","ok":true,"seen":"byte for byte"}
+{"artifact":"corrected","size":"1440x900","check":"D removed on purpose by mouse: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"1440x900","check":"D and after a reload it is still so (mouse)","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"D removed on purpose by tap: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"1440x900","check":"D and after a reload it is still so (tap)","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"D removed on purpose by Enter: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"1440x900","check":"D and after a reload it is still so (Enter)","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"D removed on purpose by Space: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"1440x900","check":"D and after a reload it is still so (Space)","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"1440x900","check":"D and after a reload it is still so (keyboard alone)","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left","ok":true,"seen":"pointer before rv-two; keys left under its id 0"}
+{"artifact":"corrected","size":"1440x900","check":"E no focus on a pressed button: \"Keep it\" still cancels and changes nothing","ok":true,"seen":""}
+{"artifact":"corrected","size":"1440x900","check":"E no focus on a pressed button: \"Remove it\" still removes that project and nothing else","ok":true,"seen":"Remove shown while asking: false"}
+{"artifact":"corrected","size":"1440x900","check":"F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed","ok":true,"seen":"open: none; closed: none"}
+{"artifact":"corrected","size":"2560x1440","check":"A1 asked by mouse: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"2560x1440","check":"A2 the question is a named group","ok":true,"seen":"name \"Remove “Review two has a considerably longer name than the others do”?\""}
+{"artifact":"corrected","size":"2560x1440","check":"A3 its description says what is lost and that it is final","ok":true,"seen":"\"Remove this project? Its screens and journeys go with it. This cannot be undone.\""}
+{"artifact":"corrected","size":"2560x1440","check":"A4 the group is found by role and name, with exactly two buttons in order","ok":true,"seen":"[\"Remove it\",\"Keep it\"]"}
+{"artifact":"corrected","size":"2560x1440","check":"A5 the card's own five buttons are out of the accessibility tree while it asks","ok":true,"seen":"0 still exposed"}
+{"artifact":"corrected","size":"2560x1440","check":"A6 and cannot take the focus","ok":true,"seen":"0 can"}
+{"artifact":"corrected","size":"2560x1440","check":"A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8)","ok":true,"seen":"[{\"text\":\"Remove it\",\"w\":95.1,\"h\":32,\"inView\":true,\"uncovered\":true},{\"text\":\"Keep it\",\"w\":110,\"h\":32,\"inView\":true,\"uncovered\":true}]"}
+{"artifact":"corrected","size":"2560x1440","check":"A8 no sideways overflow with the question open","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"B1 Shift+Tab from \"Keep it\" goes to \"Remove it\", and the question stays","ok":true,"seen":"project-delete-confirm-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"B2 Tab from \"Remove it\" goes to \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"2560x1440","check":"B3 Tab from \"Keep it\" leaves and cancels; the focus is where the person went","ok":true,"seen":"focus on project-open-rv-three"}
+{"artifact":"corrected","size":"2560x1440","check":"B4 Shift+Tab twice leaves backwards and cancels","ok":true,"seen":"focus on project-open-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"B5 asked by Enter: the focus is on \"Keep it\", shown as focused","ok":true,"seen":"focus-visible true; outline solid 2px"}
+{"artifact":"corrected","size":"2560x1440","check":"B6 asked by Space: the focus is on \"Keep it\"","ok":true,"seen":"button:Keep it"}
+{"artifact":"corrected","size":"2560x1440","check":"C \"Keep it\" by mouse cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"C \"Keep it\" by tap cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"C \"Keep it\" by Enter cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"C \"Keep it\" by Space cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"C Escape on \"Keep it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"C Escape on \"Remove it\" cancels, changes nothing, and gives the focus back to Remove","ok":true,"seen":"open false; focus on project-delete-rv-two"}
+{"artifact":"corrected","size":"2560x1440","check":"C a press on the page's heading cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"2560x1440","check":"C a tap on the bare page cancels, changes nothing","ok":true,"seen":"open false; focus on main:Aesthetic Function ·"}
+{"artifact":"corrected","size":"2560x1440","check":"C a press on another card's Rename cancels, changes nothing","ok":true,"seen":"open false; focus on project-rename-input-rv-one"}
+{"artifact":"corrected","size":"2560x1440","check":"C another card's Remove cancels, changes nothing","ok":true,"seen":"open false; focus on button:Keep it"}
+{"artifact":"corrected","size":"2560x1440","check":"C a press on the question's own words (which must not cancel)","ok":true,"seen":"open true"}
+{"artifact":"corrected","size":"2560x1440","check":"C after all of them and a reload, all five projects and every record are as they were","ok":true,"seen":"byte for byte"}
+{"artifact":"corrected","size":"2560x1440","check":"D removed on purpose by mouse: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"2560x1440","check":"D and after a reload it is still so (mouse)","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"D removed on purpose by tap: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"2560x1440","check":"D and after a reload it is still so (tap)","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"D removed on purpose by Enter: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"2560x1440","check":"D and after a reload it is still so (Enter)","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"D removed on purpose by Space: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"2560x1440","check":"D and after a reload it is still so (Space)","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else","ok":true,"seen":"left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo"}
+{"artifact":"corrected","size":"2560x1440","check":"D and after a reload it is still so (keyboard alone)","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left","ok":true,"seen":"pointer before rv-two; keys left under its id 0"}
+{"artifact":"corrected","size":"2560x1440","check":"E no focus on a pressed button: \"Keep it\" still cancels and changes nothing","ok":true,"seen":""}
+{"artifact":"corrected","size":"2560x1440","check":"E no focus on a pressed button: \"Remove it\" still removes that project and nothing else","ok":true,"seen":"Remove shown while asking: false"}
+{"artifact":"corrected","size":"2560x1440","check":"F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed","ok":true,"seen":"open: none; closed: none"}

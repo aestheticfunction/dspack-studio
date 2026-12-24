@@ -1,0 +1,9 @@
+# probes/asking.mjs, the artifact at 172449a against the corrected one: four runs
+320x568   afresh : 27 places, asked differently at 0
+TOTAL 27 places, asked differently at 0
+320x568   in turn: 27 places, asked differently at 0
+TOTAL 27 places, asked differently at 0
+1920x1080 in turn: 24 places, asked differently at 0
+TOTAL 24 places, asked differently at 0
+1024x768  in turn: 24 places, asked differently at 0
+TOTAL 24 places, asked differently at 0

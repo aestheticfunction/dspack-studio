@@ -1,0 +1,517 @@
+{
+ "320x568 mouse": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "320x568 tap": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "320x568 Enter": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "320x568 Space": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "320x568 keyboard alone": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "320x568 the open project: keys": [
+  "composer.appearance.v1",
+  "composer.project.blocks.rv-five",
+  "composer.project.blocks.rv-four",
+  "composer.project.blocks.rv-one",
+  "composer.project.blocks.rv-three",
+  "composer.project.flows.rv-five",
+  "composer.project.flows.rv-four",
+  "composer.project.flows.rv-one",
+  "composer.project.flows.rv-three",
+  "composer.projects.v1",
+  "rv.unrelated"
+ ],
+ "390x844 mouse": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "390x844 tap": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "390x844 Enter": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "390x844 Space": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "390x844 keyboard alone": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "390x844 the open project: keys": [
+  "composer.appearance.v1",
+  "composer.project.blocks.rv-five",
+  "composer.project.blocks.rv-four",
+  "composer.project.blocks.rv-one",
+  "composer.project.blocks.rv-three",
+  "composer.project.flows.rv-five",
+  "composer.project.flows.rv-four",
+  "composer.project.flows.rv-one",
+  "composer.project.flows.rv-three",
+  "composer.projects.v1",
+  "rv.unrelated"
+ ],
+ "768x1024 mouse": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "768x1024 tap": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "768x1024 Enter": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "768x1024 Space": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "768x1024 keyboard alone": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "768x1024 the open project: keys": [
+  "composer.appearance.v1",
+  "composer.project.blocks.rv-five",
+  "composer.project.blocks.rv-four",
+  "composer.project.blocks.rv-one",
+  "composer.project.blocks.rv-three",
+  "composer.project.flows.rv-five",
+  "composer.project.flows.rv-four",
+  "composer.project.flows.rv-one",
+  "composer.project.flows.rv-three",
+  "composer.projects.v1",
+  "rv.unrelated"
+ ],
+ "1440x900 mouse": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "1440x900 tap": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "1440x900 Enter": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "1440x900 Space": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "1440x900 keyboard alone": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "1440x900 the open project: keys": [
+  "composer.appearance.v1",
+  "composer.project.blocks.rv-five",
+  "composer.project.blocks.rv-four",
+  "composer.project.blocks.rv-one",
+  "composer.project.blocks.rv-three",
+  "composer.project.flows.rv-five",
+  "composer.project.flows.rv-four",
+  "composer.project.flows.rv-one",
+  "composer.project.flows.rv-three",
+  "composer.projects.v1",
+  "rv.unrelated"
+ ],
+ "2560x1440 mouse": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "2560x1440 tap": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "2560x1440 Enter": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "2560x1440 Space": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "2560x1440 keyboard alone": {
+  "local": {
+   "composer.appearance.v1": "default",
+   "composer.project.blocks.rv-five": "{\"marker\":\"provenance of rv-five\"}",
+   "composer.project.blocks.rv-four": "{\"marker\":\"provenance of rv-four\"}",
+   "composer.project.blocks.rv-one": "{\"marker\":\"provenance of rv-one\"}",
+   "composer.project.blocks.rv-three": "{\"marker\":\"provenance of rv-three\"}",
+   "composer.project.flows.rv-five": "[{\"id\":\"flow.rv-five\",\"name\":\"Journey of Review five\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-four": "[{\"id\":\"flow.rv-four\",\"name\":\"Journey of R4\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-one": "[{\"id\":\"flow.rv-one\",\"name\":\"Journey of Review one\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.project.flows.rv-three": "[{\"id\":\"flow.rv-three\",\"name\":\"Journey of Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"steps\":[{\"id\":\"s1\",\"title\":\"One\",\"surfaceId\":\"ex.delete-account-confirmation\",\"terminal\":true}]}]",
+   "composer.projects.v1": "[{\"id\":\"rv-one\",\"name\":\"Review one\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1780000000000},{\"id\":\"rv-three\",\"name\":\"Supercalifragilisticexpialidocious-unbroken-name-0123456789\",\"description\":\"Short.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999998000},{\"id\":\"rv-four\",\"name\":\"R4\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999997000},{\"id\":\"rv-five\",\"name\":\"Review five\",\"description\":\"Last.\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1780000000000,\"updatedAt\":1780000000000,\"lastOpenedAt\":1779999996000}]",
+   "rv.unrelated": "a record that belongs to no project"
+  },
+  "session": {},
+  "idb": {},
+  "cookie": ""
+ },
+ "2560x1440 the open project: keys": [
+  "composer.appearance.v1",
+  "composer.project.blocks.rv-five",
+  "composer.project.blocks.rv-four",
+  "composer.project.blocks.rv-one",
+  "composer.project.blocks.rv-three",
+  "composer.project.flows.rv-five",
+  "composer.project.flows.rv-four",
+  "composer.project.flows.rv-one",
+  "composer.project.flows.rv-three",
+  "composer.projects.v1",
+  "rv.unrelated"
+ ]
+}

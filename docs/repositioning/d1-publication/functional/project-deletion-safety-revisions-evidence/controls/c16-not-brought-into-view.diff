@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -75,7 +75,6 @@
+ 
+   useLayoutEffect(() => {
+     keep.current?.focus({ preventScroll: true });
+-    bringIntoView(question.current!);
+   }, []);
+ 
+   // Leaving cancels: a press anywhere else, or a key that has taken the focus there. Once it is finished, not when it

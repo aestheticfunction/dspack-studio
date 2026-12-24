@@ -1,0 +1,19 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -72,6 +72,7 @@
+ }) {
+   const question = useRef<HTMLDivElement>(null);
+   const keep = useRef<HTMLButtonElement>(null);
++  const opened = useRef(Date.now());
+ 
+   useLayoutEffect(() => {
+     keep.current?.focus({ preventScroll: true });
+@@ -110,7 +111,7 @@
+         <button
+           className="st-btn"
+           style={{ borderColor: "var(--err-line)", color: "var(--err)", justifySelf: "start", maxWidth: "100%", overflowWrap: "anywhere" }}
+-          onClick={onRemove}
++          onClick={() => Date.now() - opened.current > 500 && onRemove()}
+           data-testid={`project-delete-confirm-${id}`}
+           data-compositions={compositions}
+         >

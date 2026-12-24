@@ -1,0 +1,14 @@
+== fin2 (8029ce963aabd850738321c82b014dd5da8a96ce; uncommitted outside docs: 0) ==
+-- default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 32.0s
+check-default-artifact: 30 files clean of 138 markers
+-- experimental
+ ✓ Compiled successfully in 34.0s
+-- local-only
+ ✓ Compiled successfully in 29.0s
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+done

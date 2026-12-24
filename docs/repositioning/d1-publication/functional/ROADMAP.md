@@ -1219,6 +1219,16 @@ does not remove the project. It changes the default artifact, by intent, and not
 **Implemented**, one file of the application changed. Remove stands at the end of its row and asks, in the place of the card's buttons: "Keep it" is over the place that was pressed and has the focus, "Remove it" is
 at the other end. No delay, and no press ignored. Results, five faults found in the correction's own earlier forms, and what is retained: PROJECT-DELETION-SAFETY.md, sections 9 to 16. Nothing merged or deployed.
 
+### 7.56 Project Deletion Safety: the independent review accepted; two targeted revisions
+
+The independent review of pull request 201 at `172449a` found **no way to remove a project without meaning to**, and one thing the correction did besides (F-1): with Remove a little below the application bar, a third tap at the same
+place, after the second had cancelled, duplicated or downloaded the project. The owner accepted the verdict and authorized PDS-TR-1 and PDS-TR-2 only ([A6-DECISIONS.md](A6-DECISIONS.md), section 33). The review is preserved unedited under
+`d1-publication/project-deletion-safety-review/`.
+
+**Implemented**, in the same one file: cancelling puts the page back, so that Remove stands where it was pressed and a third press is the first again; and a project's card no longer lifts by 2 px under the pointer, which could send a third tap to the button above Remove. How the question is asked is unchanged. The record is corrected by addition, PDS-AC2's
+shortfall at `172449a` and the wider extent of PDS-RL-5 included: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), sections 17 to 29. RO-2 has a fifth recorded occurrence, the second in CI, and stays unresolved. Everything 7.54 carries is
+unchanged. The stop is the same draft pull request at **targeted independent acceptance**; nothing merged, deployed or activated.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

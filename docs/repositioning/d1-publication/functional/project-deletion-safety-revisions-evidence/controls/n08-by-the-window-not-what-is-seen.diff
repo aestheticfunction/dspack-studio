@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -55,7 +55,7 @@
+ 
+ /** How far down what is seen an element stands, on a page pinched larger too; without the 2 px by which a card lifts under the pointer. */
+ function standsAt(e: HTMLElement) {
+-  let top = -(window.visualViewport?.pageTop ?? window.scrollY);
++  let top = -window.scrollY;
+   for (let n: HTMLElement | null = e; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+   return top;
+ }

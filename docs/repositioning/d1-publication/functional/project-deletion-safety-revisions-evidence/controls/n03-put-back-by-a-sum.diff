@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -164,7 +164,7 @@
+     if (a && confirmDelete) a.then = standsAt(a.card);
+     if (!a || !c) return;
+     if (c.focus) a.remove.focus({ preventScroll: true }); // it is shown again, and can take the focus
+-    if (!c.scrolled) window.scrollBy({ top: standsAt(a.card) - a.at, behavior: "instant" });
++    if (!c.scrolled) window.scrollBy({ top: a.then - a.at, behavior: "instant" });
+     else if (c.focus) bringIntoView(a.remove);
+   }, [confirmDelete]);
+   // Experimental only (D1.3a): how many compositions on this device go with the project, read when Remove is pressed;

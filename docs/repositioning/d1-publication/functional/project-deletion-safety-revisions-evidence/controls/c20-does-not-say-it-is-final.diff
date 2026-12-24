@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -104,7 +104,7 @@
+       style={{ gridArea: "1 / 1", alignSelf: "end" }}
+     >
+       <p id={`project-remove-${id}`} style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.5, color: "var(--fg-body)" }}>
+-        <strong style={{ color: "var(--fg)" }}>Remove this project?</strong> Its screens and journeys go with it.{alsoGone} This cannot be undone.
++        <strong style={{ color: "var(--fg)" }}>Remove this project?</strong> Its screens and journeys go with it.{alsoGone}
+       </p>
+       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 8 }}>
+         <button

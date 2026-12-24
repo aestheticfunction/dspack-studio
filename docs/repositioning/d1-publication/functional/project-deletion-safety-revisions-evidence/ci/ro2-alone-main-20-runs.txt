@@ -1,0 +1,25 @@
+
+Running 20 tests using 1 worker
+
+  ✓   1 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.0s)
+  ✓   2 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.5s)
+  ✓   3 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.4s)
+  ✓   4 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.8s)
+  ✓   5 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.5s)
+  ✓   6 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.7s)
+  ✓   7 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.7s)
+  ✓   8 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.5s)
+  ✓   9 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.8s)
+  ✓  10 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.8s)
+  ✓  11 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.7s)
+  ✓  12 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.7s)
+  ✓  13 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.5s)
+  ✓  14 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.8s)
+  ✓  15 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.8s)
+  ✓  16 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.5s)
+  ✓  17 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.8s)
+  ✓  18 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.4s)
+  ✓  19 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.6s)
+  ✓  20 [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.7s)
+
+  20 passed (1.5m)

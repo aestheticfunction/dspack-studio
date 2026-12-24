@@ -1,0 +1,25 @@
+# observations-at-172449a.jsonl
+D15 280x653   a narrow tap: 0 of 17 places
+D16 844x390   pinched to 2: 0 of 27 places
+D16 1024x768  pinched to 3: 6 of 27 places {'Duplicate': 6}; stored records changed after 6; of the height of what is seen: [0.15, 0.2]
+D15 280x653   a finger-wide tap: 4 of 34 places {'Export': 4}; stored records changed after 0; px below the bar: [36, 39]
+D15 360x640   a finger-wide tap: 0 of 34 places
+D15 360x640   a narrow tap: 0 of 17 places
+D15 412x915   a narrow tap: 0 of 17 places
+D16 768x1024  pinched to 2.5: 0 of 27 places
+D16 390x844   pinched to 2: 0 of 27 places
+D15 412x915   a finger-wide tap: 2 of 34 places {'Export': 2}; stored records changed after 0; px below the bar: [18]
+D15 600x960   a narrow tap: 0 of 17 places
+D15 600x960   a finger-wide tap: 2 of 34 places {'Export': 2}; stored records changed after 0; px below the bar: [36]
+D15 640x360   a narrow tap: 2 of 17 places {'Duplicate': 2}; stored records changed after 2; px below the bar: [42, 45]
+D15 640x360   a finger-wide tap: 4 of 34 places {'Duplicate': 4}; stored records changed after 4; px below the bar: [36, 39, 42, 45]
+D15 844x390   a narrow tap: 2 of 17 places {'Export': 2}; stored records changed after 0; px below the bar: [24, 27]
+D15 844x390   a finger-wide tap: 5 of 34 places {'Export': 5}; stored records changed after 0; px below the bar: [18, 21, 24, 27]
+D15 844x390   the mouse: 0 of 17 places
+D15 1024x480  a narrow tap: 1 of 17 places {'Duplicate': 1}; stored records changed after 1; px below the bar: [24]
+D15 1024x480  a finger-wide tap: 5 of 34 places {'Duplicate': 5}; stored records changed after 5; px below the bar: [18, 21, 24]
+D15 1024x768  a finger-wide tap: 5 of 28 places {'Duplicate': 5}; stored records changed after 5; px below the bar: [18, 21, 24]
+D15 1024x768  a narrow tap: 1 of 14 places {'Duplicate': 1}; stored records changed after 1; px below the bar: [24]
+D15 1024x768  the mouse: 0 of 14 places
+D16 1024x768  pinched to 2: 3 of 27 places {'Duplicate': 3}; stored records changed after 3; of the height of what is seen: [0.1]
+total {'D15 places': 430, 'D15 wrong': 33, 'D15 stored changed': 18, 'D16 places': 135, 'D16 wrong': 9, 'D16 stored changed': 9}

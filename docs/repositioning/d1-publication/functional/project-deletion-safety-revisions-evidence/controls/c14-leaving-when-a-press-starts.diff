@@ -1,0 +1,18 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -86,11 +86,11 @@
+       const at = e.target as Element;
+       if (!question.current?.contains(at)) onLeave(e.type === "click" && !at.closest?.("a, button, input, label, select, textarea"));
+     };
+-    document.addEventListener("click", elsewhere, true);
+-    document.addEventListener("keyup", elsewhere, true);
++    document.addEventListener("mousedown", elsewhere);
++    document.addEventListener("focusin", elsewhere);
+     return () => {
+-      document.removeEventListener("click", elsewhere, true);
+-      document.removeEventListener("keyup", elsewhere, true);
++      document.removeEventListener("mousedown", elsewhere);
++      document.removeEventListener("focusin", elsewhere);
+     };
+   });
+ 

@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -36,7 +36,7 @@
+  * - A cancel puts the page back where it was when Remove was pressed (PDS-D9 to D11, ProjectsView below): were it left where
+  *   asking moved it, the third press at one place would reach what had come there, Duplicate or Export.
+  */
+-const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its padding and border (26 px), and 36 px
++const REMOVE_AND_REACH = "auto"; // Remove's six letters, its padding and border (26 px), and 36 px
+ 
+ /**
+  * Brought into view, no further than it takes, clear of the application bar (the root's scroll-padding, composer.tsx).

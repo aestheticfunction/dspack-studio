@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -100,7 +100,6 @@
+       role="group"
+       aria-label={`Remove “${name}”?`}
+       aria-describedby={`project-remove-${id}`}
+-      onKeyDown={(e) => e.key === "Escape" && onKeep()}
+       style={{ gridArea: "1 / 1", alignSelf: "end" }}
+     >
+       <p id={`project-remove-${id}`} style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.5, color: "var(--fg-body)" }}>

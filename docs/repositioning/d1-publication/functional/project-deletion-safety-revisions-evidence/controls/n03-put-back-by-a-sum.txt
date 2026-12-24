@@ -1,0 +1,1142 @@
+
+Running 96 tests using 2 workers
+
+  ✓   2 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (6.7s)
+  ✓   3 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (7.0s)
+  ✓   1 [composer-product] › e2e/composer-project-deletion.spec.ts:152:3 › IS-RL-10: a repeated press on Remove does not remove the project › D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns (20.1s)
+  ✓   4 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (8.0s)
+  ✓   6 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (7.1s)
+  ✓   5 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (8.8s)
+  ✓   7 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (5.4s)
+  ✓   8 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (6.3s)
+  ✓   9 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (5.8s)
+  ✓  10 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (5.8s)
+  ✓  11 [composer-product] › e2e/composer-project-deletion.spec.ts:169:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (4.7s)
+  ✓  12 [composer-product] › e2e/composer-project-deletion.spec.ts:202:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (6.7s)
+  ✓  13 [composer-product] › e2e/composer-project-deletion.spec.ts:202:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (7.0s)
+  ✓  14 [composer-product] › e2e/composer-project-deletion.spec.ts:202:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (6.3s)
+  ✓  15 [composer-product] › e2e/composer-project-deletion.spec.ts:202:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (6.6s)
+  ✓  16 [composer-product] › e2e/composer-project-deletion.spec.ts:202:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (7.3s)
+  ✓  17 [composer-product] › e2e/composer-project-deletion.spec.ts:202:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (7.2s)
+  ✓  18 [composer-product] › e2e/composer-project-deletion.spec.ts:234:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (18.0s)
+  ✓  19 [composer-product] › e2e/composer-project-deletion.spec.ts:234:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (21.5s)
+  ✓  20 [composer-product] › e2e/composer-project-deletion.spec.ts:234:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (17.6s)
+  ✓  21 [composer-product] › e2e/composer-project-deletion.spec.ts:234:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (18.3s)
+  ✓  22 [composer-product] › e2e/composer-project-deletion.spec.ts:234:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (17.2s)
+  ✓  24 [composer-product] › e2e/composer-project-deletion.spec.ts:268:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge removes nothing (3.8s)
+  ✓  25 [composer-product] › e2e/composer-project-deletion.spec.ts:289:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D4 390x844 touch (PDS-AC4, control): the removing button tapped removes the project (1.1s)
+  ✓  23 [composer-product] › e2e/composer-project-deletion.spec.ts:234:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (16.3s)
+  ✓  26 [composer-product] › e2e/composer-project-deletion.spec.ts:301:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (5.0s)
+  ✓  27 [composer-product] › e2e/composer-project-deletion.spec.ts:301:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (4.8s)
+  ✓  29 [composer-product] › e2e/composer-project-deletion.spec.ts:344:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side (1.5s)
+  ✓  28 [composer-product] › e2e/composer-project-deletion.spec.ts:301:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (4.6s)
+  ✓  30 [composer-product] › e2e/composer-project-deletion.spec.ts:344:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side (1.7s)
+  ✓  31 [composer-product] › e2e/composer-project-deletion.spec.ts:344:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side (1.5s)
+  ✓  32 [composer-product] › e2e/composer-project-deletion.spec.ts:344:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side (1.7s)
+  ✓  33 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › IS-RL-10: a repeated press on Remove does not remove the project › D3 (PDS-AC3): Enter twice on Remove removes nothing (1.7s)
+  ✓  34 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › IS-RL-10: a repeated press on Remove does not remove the project › D3 (PDS-AC3): Space twice on Remove removes nothing (1.9s)
+  ✓  35 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › IS-RL-10: a repeated press on Remove does not remove the project › D3 (PDS-AC3): Enter held on Remove removes nothing (2.5s)
+  ✓  36 [composer-product] › e2e/composer-project-deletion.spec.ts:391:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, mouse, removes that project and its records, and nothing else (2.3s)
+  ✓  37 [composer-product] › e2e/composer-project-deletion.spec.ts:391:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, Enter, removes that project and its records, and nothing else (2.0s)
+  ✓  38 [composer-product] › e2e/composer-project-deletion.spec.ts:391:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, Space, removes that project and its records, and nothing else (2.1s)
+  ✓  39 [composer-product] › e2e/composer-project-deletion.spec.ts:391:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, mouse, twice, removes that project and its records, and nothing else (2.3s)
+  ✓  40 [composer-product] › e2e/composer-project-deletion.spec.ts:414:5 › What stays as it was › D5 (PDS-AC5, control): leaving by Tab cancels, and changes nothing (1.8s)
+  ✓  41 [composer-product] › e2e/composer-project-deletion.spec.ts:414:5 › What stays as it was › D5 (PDS-AC5, control): leaving by Shift+Tab cancels, and changes nothing (2.6s)
+  ✓  42 [composer-product] › e2e/composer-project-deletion.spec.ts:414:5 › What stays as it was › D5 (PDS-AC5, control): leaving by a press on the page cancels, and changes nothing (2.6s)
+  ✓  43 [composer-product] › e2e/composer-project-deletion.spec.ts:414:5 › What stays as it was › D5 (PDS-AC5, control): leaving by a press on another control cancels, and changes nothing (1.8s)
+  ✓  44 [composer-product] › e2e/composer-project-deletion.spec.ts:436:7 › What stays as it was › emulated touch › D11 320x568 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (9.7s)
+  ✓  45 [composer-product] › e2e/composer-project-deletion.spec.ts:436:7 › What stays as it was › emulated touch › D11 390x844 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (10.0s)
+  ✓  47 [composer-product] › e2e/composer-project-deletion.spec.ts:470:3 › What stays as it was › D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes (1.9s)
+  ✓  46 [composer-product] › e2e/composer-project-deletion.spec.ts:436:7 › What stays as it was › emulated touch › D11 1440x900 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (9.6s)
+  ✓  49 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 280x653, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (11.3s)
+  ✓  48 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 280x653, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (41.6s)
+  ✓  51 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 360x640, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (14.6s)
+  ✓  50 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 360x640, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (43.8s)
+  ✓  53 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 412x915, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (12.5s)
+  ✓  52 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 412x915, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (42.1s)
+  ✓  55 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 600x960, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (10.9s)
+  ✓  54 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 600x960, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (39.5s)
+  ✘  57 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (12.0s)
+  ✘  56 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (41.7s)
+  ✘  59 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (17.9s)
+  ✘  58 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (49.3s)
+  ✓  60 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, the mouse (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (12.9s)
+  ✘  62 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (21.5s)
+  ✘  61 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (58.1s)
+  ✘  64 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (24.7s)
+  ✘  63 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (53.8s)
+  ✓  65 [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, the mouse (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (13.5s)
+  ✓  66 [composer-product] › e2e/composer-project-deletion.spec.ts:589:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 1024x768 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (41.5s)
+  ✓  67 [composer-product] › e2e/composer-project-deletion.spec.ts:589:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 1024x768 pinched to 3 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (38.9s)
+  ✓  68 [composer-product] › e2e/composer-project-deletion.spec.ts:589:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 844x390 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (39.0s)
+  ✓  69 [composer-product] › e2e/composer-project-deletion.spec.ts:589:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 768x1024 pinched to 2.5 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (39.7s)
+  ✓  71 [composer-product] › e2e/composer-project-deletion.spec.ts:622:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D18 1024x768 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further (3.2s)
+  ✓  72 [composer-product] › e2e/composer-project-deletion.spec.ts:622:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D18 844x390 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further (3.7s)
+  ✓  73 [composer-product] › e2e/composer-project-deletion.spec.ts:622:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D18 768x1024 pinched to 2.5 (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further (4.0s)
+  ✘  74 [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed (3.5s)
+  ✘  75 [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed (3.3s)
+  ✘  76 [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed (3.8s)
+  ✓  70 [composer-product] › e2e/composer-project-deletion.spec.ts:589:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 390x844 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (42.0s)
+  ✘  77 [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed (2.5s)
+  ✓  78 [composer-product] › e2e/composer-project-deletion.spec.ts:674:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 390x844 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (3.9s)
+  ✓  79 [composer-product] › e2e/composer-project-deletion.spec.ts:674:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 844x390 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (5.3s)
+  ✓  80 [composer-product] › e2e/composer-project-deletion.spec.ts:674:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 1024x768 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (5.7s)
+  ✓  81 [composer-product] › e2e/composer-project-deletion.spec.ts:674:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 1440x900 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.3s)
+  ✓  82 [composer-product] › e2e/composer-project-deletion.spec.ts:690:5 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus (3.5s)
+  ✓  83 [composer-product] › e2e/composer-project-deletion.spec.ts:711:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): left by Tab, the page is not moved from under what the person has gone to (3.0s)
+  ✓  84 [composer-product] › e2e/composer-project-deletion.spec.ts:711:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): left by a press on another card's Export, the page is not moved from under what the person has gone to (3.0s)
+  ✓  85 [composer-product] › e2e/composer-project-deletion.spec.ts:739:5 › The way out › D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove (2.5s)
+  ✓  86 [composer-product] › e2e/composer-project-deletion.spec.ts:739:5 › The way out › D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove (2.5s)
+  ✓  87 [composer-product] › e2e/composer-project-deletion.spec.ts:739:5 › The way out › D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove (2.8s)
+  ✓  88 [composer-product] › e2e/composer-project-deletion.spec.ts:761:5 › The way out › D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (4.0s)
+  ✓  89 [composer-product] › e2e/composer-project-deletion.spec.ts:761:5 › The way out › D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (4.3s)
+  ✓  90 [composer-product] › e2e/composer-project-deletion.spec.ts:788:5 › The way out › D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (3.5s)
+  ✓  91 [composer-product] › e2e/composer-project-deletion.spec.ts:788:5 › The way out › D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (3.7s)
+  ✓  92 [composer-product] › e2e/composer-project-deletion.spec.ts:788:5 › The way out › D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (3.4s)
+  ✓  93 [composer-product] › e2e/composer-project-deletion.spec.ts:806:5 › The way out › D7 320x568 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height (3.5s)
+  ✓  94 [composer-product] › e2e/composer-project-deletion.spec.ts:806:5 › The way out › D7 390x844 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height (3.7s)
+  ✓  95 [composer-product] › e2e/composer-project-deletion.spec.ts:806:5 › The way out › D7 1440x900 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height (3.5s)
+  ✓  96 [composer-product] › e2e/composer-project-deletion.spec.ts:822:1 › D10 (PDS-AC2, AC4, AC10): a project made by hand, with a kept screen: pressed twice it is all still there; then removed on purpose (7.0s)
+
+
+  1) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 77
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-859e2b9f-3125-4676-9429-0f47038b762d",
+    +       "project-duplicate-c2ed67cf-edcb-4a57-8ad4-2476d65b006a",
+    +       "project-duplicate-b2b070c3-cc19-4643-943f-1d46d01754fc",
+    +       "project-duplicate-4f52da12-3c2c-43f1-aff1-618def6f8eee",
+    +       "project-duplicate-1cc1b856-4dcc-47b3-81ff-b7ba143ba9ab",
+    +       "project-duplicate-0874d5d6-29d9-4888-8b05-ae84a4cb0886",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-558754da-050a-4bf0-abc4-916e28981a63",
+    +       "project-duplicate-dc34220e-d7f3-431b-901a-e82994422eb1",
+    +       "project-duplicate-bca141a7-2b27-4aef-983a-2963772271dc",
+    +       "project-duplicate-9a6bda9a-c19a-4801-8010-b51a7d050741",
+    +       "project-duplicate-55f7fbc5-f3bb-44ef-817b-504f81cf2071",
+    +       "project-duplicate-40dec7aa-db3d-44a8-8206-cda9fa5a8db7",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-068b0646-77b2-4e47-a072-0619a43773c3",
+    +       "project-duplicate-afa243c3-47e2-4e3d-bf1e-40f6fa36645b",
+    +       "project-duplicate-fb7d0a6c-175a-4042-8954-32187d906c75",
+    +       "project-duplicate-b1b6f4bd-6015-41e5-8efb-3712f155a48c",
+    +       "project-duplicate-92fca131-7d8c-4c87-b66e-5935334fca75",
+    +       "project-duplicate-e4b464a3-a03e-4364-ac15-1205671966cf",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-7f46e4f8-88c6-4d06-87f8-424a6f239f3c",
+    +       "project-duplicate-da4b2722-86d9-4bd8-af54-6c53124568c1",
+    +       "project-duplicate-12518589-3fb5-438f-8e6c-c88233bd6902",
+    +       "project-duplicate-825a1053-abe5-473f-8135-985cfa1fba65",
+    +       "project-duplicate-16c9d47b-7a58-4a97-bc65-609d9049c60d",
+    +       "project-duplicate-9984e402-0b21-4799-a446-a6c77102ea3a",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-6f0f9d80-f952-4dfd-9a2d-2f414c3f6595",
+    +       "project-duplicate-3af5bd1f-84e4-4ebc-83d4-ed24ab23e10c",
+    +       "project-duplicate-f25941c0-ab2e-4ee3-929c-8dbf62b8a038",
+    +       "project-duplicate-0583c4e4-5fe8-4501-8dda-18b0342d35b3",
+    +       "project-duplicate-be11d10b-6712-4171-896b-4ca5955a5166",
+    +       "project-duplicate-960971cc-1858-4baf-9359-314151b00fd0",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--1f295-x-below-the-application-bar-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 47
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-7c4a63f1-0806-4ddd-9e1e-ec6de276f9cc",
+    +       "project-duplicate-dc8f6096-ef8b-45f7-8af3-f7bd2b81e52d",
+    +       "project-duplicate-d21b187e-7c3d-4a5b-94f5-47176cd77a7e",
+    +       "project-duplicate-c1b105b5-3207-438c-b3d7-29ad7ae492d0",
+    +       "project-duplicate-4a2a2ac0-40ce-42a2-9516-d7a5fa2f3d14",
+    +       "project-duplicate-808798ab-0eae-4107-ba67-d7d2c78080d8",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-4eb45c4c-bf49-4223-8dd0-84bd6b5892ac",
+    +       "project-duplicate-90eeb36e-edf5-4ef4-ba8f-5c833de973dc",
+    +       "project-duplicate-aea19a19-3b4a-4bca-b0c1-c1c0bb5b28d2",
+    +       "project-duplicate-765bef35-d397-41ac-802e-40465d0ab343",
+    +       "project-duplicate-47e9bf73-2c8f-463f-b6b9-eefa86488b6c",
+    +       "project-duplicate-ecec62cf-2083-4586-a0b2-441e12b3532d",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-d6836d6d-9cc4-443b-ac10-595877e95ab5",
+    +       "project-duplicate-26929149-8484-459e-8c01-d616494c9025",
+    +       "project-duplicate-77c57309-0bc8-4da8-9a7b-b23fadb9cf03",
+    +       "project-duplicate-17d31a3e-2289-4142-afdb-acf636e9842f",
+    +       "project-duplicate-af1bbd38-b860-4587-a1a9-55f3c0ca00c6",
+    +       "project-duplicate-af44279f-1644-4ba4-a86d-67116e1d8dbf",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--dd3ac-x-below-the-application-bar-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 101
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 18,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 21,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 24,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 27,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 30,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 33,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--eb6fa-x-below-the-application-bar-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 83
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 24,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 27,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 30,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 33,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--df056-x-below-the-application-bar-composer-product/error-context.md
+
+  5) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 123
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 18,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-49a78d08-6d39-41b8-ade9-24439cdd61c6",
+    +       "project-duplicate-c7e44f44-1d8e-4e0c-9821-727cc1668ceb",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 21,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-e5f0e57c-dce1-4d3f-b15d-0020b2d50b11",
+    +       "project-duplicate-aa63a0cf-517a-4f42-9520-1b7ef988c848",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 24,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-4222a675-73bd-4e4e-9e58-10b065e7a236",
+    +       "project-duplicate-834432f8-bfcd-4dbd-b138-942965db373b",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 27,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-d4245e66-0854-4800-b1fe-4686bb31260e",
+    +       "project-duplicate-56b22c75-454b-48f2-94fa-94230ffb0146",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 30,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-e07041ce-90ed-4d4a-9d08-de7bee3df120",
+    +       "project-duplicate-14a55c4f-f803-414d-82f0-b4acdccf33cb",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 33,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-4d60d1a2-790e-4641-a696-1b5aba86467a",
+    +       "project-duplicate-9e22cc26-c78e-4fc0-be41-51d5831ea0dd",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-e6474254-4e74-4219-a484-029f79037059",
+    +       "project-duplicate-46234bf6-00be-43cd-ad49-72169e12ed60",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-880bafd6-9f0a-4b4d-a800-e03f8d8b0f24",
+    +       "project-duplicate-40832c4c-1a7d-4c7b-82e0-378831c33d31",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-f296d1dc-ccce-46eb-82c0-2cb7dd681cf0",
+    +       "project-duplicate-d698f7cd-971b-447b-be5e-410efac19098",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-916d58f6-9559-4239-8817-07aeb4e3d14d",
+    +       "project-duplicate-d133e076-0e42-461d-b431-7a7160e1c0c0",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-bf24a003-5c78-4061-861e-87da75d7035d",
+    +       "project-duplicate-8a4cf51d-b105-49fe-84ca-268d1acdff9a",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--bf025-x-below-the-application-bar-composer-product/error-context.md
+
+  6) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 101
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 24,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-1fe37e74-9e08-4dfc-a8ad-271e889d7f55",
+    +       "project-duplicate-4139c4c0-a1be-4b9f-ab09-cea9b35a821a",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 27,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-11deb69c-097d-464e-aeee-72538d907ca9",
+    +       "project-duplicate-0a3b04d2-019a-4659-9fc2-fa29a8da5069",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 30,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-30773af8-bf07-49c0-8668-102395ad9cf8",
+    +       "project-duplicate-e0d3f8fd-44ad-4637-b25d-5359ea6eee3e",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 33,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-92b0384c-e0b8-4647-b952-0e66119070c4",
+    +       "project-duplicate-4c904c5b-deb3-4fe2-9d91-e1a98e61333d",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-187a6e52-9bc6-4d8b-bb2d-416a73c21d2c",
+    +       "project-duplicate-6d28fb1c-7082-4f7a-a267-92342d4e7446",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-801bc2cd-1337-44aa-9510-f266ec533de6",
+    +       "project-duplicate-eeac4b21-3e2f-42a0-b384-1f37dce227aa",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-853d0426-b3a7-4158-84f6-9788d2d4bc46",
+    +       "project-duplicate-846f6817-5a55-443e-8da4-250f8c85d8a6",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-6c7429d7-32cc-403d-93d3-20f4b158fa3e",
+    +       "project-duplicate-04b6c3cc-c615-488f-9f89-fdf7109ff51c",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-1c881bd2-a9c2-407f-91c4-38733f2c9de9",
+    +       "project-duplicate-6f7f98be-9802-4b9a-a36b-9c48c10a8e73",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--6b825-x-below-the-application-bar-composer-product/error-context.md
+
+  7) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 122
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 18,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-7dc50cf6-1702-43bd-88ae-efdc4deedd6c",
+    +       "project-duplicate-404ce24f-333a-4731-9b86-5a54c455ba4c",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 21,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-cc5a0419-4280-4139-92bb-32895510a84c",
+    +       "project-duplicate-c9a6c47e-3e92-4a14-aed6-3a77d34eaa2a",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 24,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-ef1d47d6-1651-4543-b24d-695483b55efd",
+    +       "project-duplicate-ff747e8f-fdc9-4617-951e-ba1f6661a37b",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 27,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-1a3fa21c-59e7-49b3-bf16-874c3f2479a0",
+    +       "project-duplicate-d14350e2-d175-4faa-b723-87646cfb5189",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 30,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-9a9cbd19-4caf-4799-b926-49aa5b08fc79",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 33,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-d368bb19-d354-4924-a0b2-37f208d418bb",
+    +       "project-duplicate-8d5be8c0-0ffa-450d-9e53-70a4f2d18592",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-1336e1e8-b432-4693-86a9-6c1cbc52159e",
+    +       "project-duplicate-f730eb67-9e72-449b-b00a-22291f5833cd",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-47cb5824-aee3-4a2f-9de0-5a95e6bd4bb0",
+    +       "project-duplicate-d8bd533a-c8f9-4211-ab97-663a249e2ef3",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-64c85ef4-2799-43bc-8369-2516b9ab2802",
+    +       "project-duplicate-6ed5206d-d7f6-4879-80b3-a1b7782149c7",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-c2a0e3a3-e853-4002-81a0-1b14de3999c3",
+    +       "project-duplicate-916bbd85-5d1b-4ee0-bc0c-6e58bac3332b",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-455371fe-97ac-49c0-bc4f-41c9492f37e0",
+    +       "project-duplicate-eb51f49d-5c09-49f4-a3b6-994a82111c9a",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--baa4e-x-below-the-application-bar-composer-product/error-context.md
+
+  8) [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 101
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "below": 24,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-46219828-46e6-4bd0-b93d-f6395add75a2",
+    +       "project-duplicate-038ff4cc-b087-4f35-a3a8-7a2f84890736",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 27,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-3eb57d04-10b8-448e-b8e1-48a750ef6ba7",
+    +       "project-duplicate-42e2be7a-a2bd-4a1f-b5b9-91adc9986844",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 30,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-eae13a1e-d402-4b30-b03d-cf28be6d2b8b",
+    +       "project-duplicate-80c4637e-90e2-4683-b7cb-5c001471fa60",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 33,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-63b68655-4c4e-424e-adb7-86e5d37d67f6",
+    +       "project-duplicate-0c33a940-23b8-48ea-a4ce-e1933c3a220a",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 36,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-d20c42b7-e6db-4424-b1e6-987b529fb509",
+    +       "project-duplicate-a224f33a-f79f-472d-93e2-0c404df844d2",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 39,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-5a78d703-4112-4ba6-aeed-3aa9ac6ebadc",
+    +       "project-duplicate-23d3c1d5-1c51-46c9-8a49-ad5ad39babd5",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 42,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-b1f0fbb4-5550-4060-ac8e-f5ca3e09078c",
+    +       "project-duplicate-7085cb16-2a71-4c8b-9d6d-39aa776aba7b",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 45,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-ac33d802-30a0-4b3d-b33e-e2fdd1358f14",
+    +       "project-duplicate-5b18e994-d360-4971-98bd-720fce0d8557",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    +   Object {
+    +     "below": 48,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-d3f229e3-d37b-4322-9d70-09eed3b04aff",
+    +       "project-duplicate-bae2f836-958c-4360-ac47-4dc71bffb758",
+    +     ],
+    +     "unchanged": false,
+    +   },
+    + ]
+
+      558 |           note({ p: "D15", size, how, tried, wrong });
+      559 |           expect(tried, "Remove was brought to several places").toBeGreaterThan(12);
+    > 560 |           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                               ^
+      561 |         });
+      562 |       }
+      563 |   });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:560:95
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--286be-x-below-the-application-bar-composer-product/error-context.md
+
+  9) [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed 
+
+    Error: 1024x768: how far Remove is from where it was pressed
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0
+    Received: -5
+
+    Expected precision:    -0.7
+    Expected difference: < 2.505936168136361
+    Received difference:   5
+
+      666 |           await expect(page.locator(actingOf(id))).toHaveCount(0);
+      667 |           await frames(page);
+    > 668 |           expect((await boxOf(page, removeOf(id)))!.top - pressed.top, `${size}: how far Remove is from where it was pressed`).toBeCloseTo(0, -0.7);
+          |                                                                                                                                ^
+      669 |           if (how !== "a press on the bare page") await expect(page.locator(removeOf(id))).toBeFocused();
+      670 |         }
+      671 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:668:128
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--b3ef8--again-where-it-was-pressed-composer-product/error-context.md
+
+  10) [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed 
+
+    Error: 1024x768: how far Remove is from where it was pressed
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0
+    Received: -5
+
+    Expected precision:    -0.7
+    Expected difference: < 2.505936168136361
+    Received difference:   5
+
+      666 |           await expect(page.locator(actingOf(id))).toHaveCount(0);
+      667 |           await frames(page);
+    > 668 |           expect((await boxOf(page, removeOf(id)))!.top - pressed.top, `${size}: how far Remove is from where it was pressed`).toBeCloseTo(0, -0.7);
+          |                                                                                                                                ^
+      669 |           if (how !== "a press on the bare page") await expect(page.locator(removeOf(id))).toBeFocused();
+      670 |         }
+      671 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:668:128
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--49e3e--again-where-it-was-pressed-composer-product/error-context.md
+
+  11) [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed 
+
+    Error: 1024x768: how far Remove is from where it was pressed
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0
+    Received: -5
+
+    Expected precision:    -0.7
+    Expected difference: < 2.505936168136361
+    Received difference:   5
+
+      666 |           await expect(page.locator(actingOf(id))).toHaveCount(0);
+      667 |           await frames(page);
+    > 668 |           expect((await boxOf(page, removeOf(id)))!.top - pressed.top, `${size}: how far Remove is from where it was pressed`).toBeCloseTo(0, -0.7);
+          |                                                                                                                                ^
+      669 |           if (how !== "a press on the bare page") await expect(page.locator(removeOf(id))).toBeFocused();
+      670 |         }
+      671 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:668:128
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--28668--again-where-it-was-pressed-composer-product/error-context.md
+
+  12) [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed 
+
+    Error: 1024x768: how far Remove is from where it was pressed
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0
+    Received: -5
+
+    Expected precision:    -0.7
+    Expected difference: < 2.505936168136361
+    Received difference:   5
+
+      666 |           await expect(page.locator(actingOf(id))).toHaveCount(0);
+      667 |           await frames(page);
+    > 668 |           expect((await boxOf(page, removeOf(id)))!.top - pressed.top, `${size}: how far Remove is from where it was pressed`).toBeCloseTo(0, -0.7);
+          |                                                                                                                                ^
+      669 |           if (how !== "a press on the bare page") await expect(page.locator(removeOf(id))).toBeFocused();
+      670 |         }
+      671 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:668:128
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-nc-n03-put-back-by-a-sum/composer-project-deletion--1bca7--again-where-it-was-pressed-composer-product/error-context.md
+
+  12 failed
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:536:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:657:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed 
+  84 passed (9.8m)

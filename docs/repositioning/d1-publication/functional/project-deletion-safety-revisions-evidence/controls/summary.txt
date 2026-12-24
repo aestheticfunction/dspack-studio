@@ -1,0 +1,586 @@
+n01-page-not-put-back-d17-final: 4 failed, 10 passed
+    D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+n01-page-not-put-back: 15 failed, 81 passed
+    D15 280x653, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 412x915, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 600x960, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application b
+        where a press reached another control, or something stored changed
+    D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application b
+        where a press reached another control, or something stored changed
+    D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applica
+        where a press reached another control, or something stored changed
+    D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application 
+        where a press reached another control, or something stored changed
+    D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applica
+        where a press reached another control, or something stored changed
+    D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application 
+        where a press reached another control, or something stored changed
+    D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+n02-focus-scrolls-when-given-back-d17-final: 3 failed, 11 passed
+    D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: by how much the cancel moved it sideways
+    D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: by how much the cancel moved it sideways
+    D17 390x844 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: by how much the cancel moved it sideways
+n02-focus-scrolls-when-given-back: 0 failed, 96 passed
+n03-put-back-by-a-sum-d17-final: 4 failed, 10 passed
+    D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+n03-put-back-by-a-sum: 12 failed, 84 passed
+    D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application b
+        where a press reached another control, or something stored changed
+    D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applicat
+        where a press reached another control, or something stored changed
+    D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application b
+        where a press reached another control, or something stored changed
+    D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applica
+        where a press reached another control, or something stored changed
+    D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application 
+        where a press reached another control, or something stored changed
+    D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the applica
+        where a press reached another control, or something stored changed
+    D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application 
+        where a press reached another control, or something stored changed
+    D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+    D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+n04-put-back-though-the-person-scrolled-d17-final: 4 failed, 10 passed
+    D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: and up or down
+    D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: and up or down
+    D17 390x844 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: and up or down
+    D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focu
+        the page stays
+n04-put-back-though-the-person-scrolled: 1 failed, 95 passed
+    D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focu
+        the page stays
+n05-put-back-however-it-is-left-d17-final: 1 failed, 13 passed
+    D17 (PDS-AC15, control): left by a press on another card's Export, the page is not moved from under what the p
+        how far leaving moved the page
+n05-put-back-however-it-is-left: 1 failed, 95 passed
+    D17 (PDS-AC15, control): left by a press on another card's Export, the page is not moved from under what the p
+        how far leaving moved the page
+n06-not-put-back-by-a-bare-press: 1 failed, 98 passed
+    D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed
+        1024x768: how far Remove is from where it was pressed
+n07-not-brought-into-view-after-a-scroll-d17-final: 1 failed, 13 passed
+    D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focu
+        390x844, scrolled by 900: clear of the bar
+n07-not-brought-into-view-after-a-scroll: 0 failed, 96 passed
+n08-by-the-window-not-what-is-seen-d17-final: 2 failed, 12 passed
+    D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: and up or down
+    D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+        disposable-a: and up or down
+n08-by-the-window-not-what-is-seen: 0 failed, 96 passed
+n09-the-card-lifts: 4 failed, 0 passed
+    D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+        where a press reached another control, or something stored changed
+    D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+        where a press reached another control, or something stored changed
+    D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+        where a press reached another control, or something stored changed
+    D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+        where a press reached another control, or something stored changed
+m1-focus-scrolls-on-asking-d17-final: 0 failed, 14 passed
+m1-focus-scrolls-on-asking: 1 failed, 95 passed
+    D18 1024x768 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into
+        Remove 0 down: the question's top is at the top of what is seen
+m2-the-window-not-what-is-seen-d17-final: 0 failed, 14 passed
+m2-the-window-not-what-is-seen: 3 failed, 93 passed
+    D18 1024x768 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into
+        Remove 0 down: it was cut off, so the page has moved
+    D18 844x390 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into 
+        Remove 0 down: it was cut off, so the page has moved
+    D18 768x1024 pinched to 2.5 (PDS-AC6, control): asked near the top of what is seen, the question is brought in
+        Remove 0 down: it was cut off, so the page has moved
+c01-remove-not-at-the-end: 31 failed, 28 passed
+    D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns
+        widths at which it stands less than 36 px to the side
+    D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 600: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 960: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 480: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove w
+        disposable-a at 360: the removing button is 36 px or more to the side of where Remove was pressed
+    D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+    D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+    D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+    D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 16 px contact, left edge, 1 px inside it
+    D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, left edge, 1 px inside it
+    D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes not
+        tapped twice, 1 px contact, left edge, 1 px inside it
+    D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge
+        tapped twice, 8 px inside the edge
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes n
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+c02-no-reach: 14 failed, 45 passed
+    D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 840: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 600: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 960: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 840: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 480: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove w
+        disposable-a at 360: "Keep it" reaches 36 px beyond Remove's near edge
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+c03-half-the-reach: 14 failed, 45 passed
+    D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 840: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 600: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 960: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 840: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 480: "Keep it" reaches 36 px beyond Remove's near edge
+    D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove w
+        disposable-a at 360: "Keep it" reaches 36 px beyond Remove's near edge
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+c04-in-px-not-em: 4 failed, 55 passed
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+c05-columns-swapped: 35 failed, 24 passed
+    D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns
+        widths at which it stands less than 36 px to the side
+    D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 600: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 960: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 480: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove w
+        disposable-a at 360: the removing button is 36 px or more to the side of where Remove was pressed
+    D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+    D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, bottom edge, 1 px inside it
+    D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes not
+        tapped twice, 1 px contact, middle edge, 0 px inside it
+    D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+        the removing button is one Shift+Tab away
+    D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+        the removing button is one Shift+Tab away
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        the removing button is one Shift+Tab away
+    D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge
+        tapped twice, 8 px inside the edge
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D10 (PDS-AC2, AC4, AC10): a project made by hand, with a kept screen: pressed twice it is all still there; the
+        expect(received).toEqual(expected) // deep equality
+    D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes n
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+c06-swapped-with-a-delay: 33 failed, 26 passed
+    D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns
+        widths at which it stands less than 36 px to the side
+    D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 600: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 960: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 480: the removing button is 36 px or more to the side of where Remove was pressed
+    D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove w
+        disposable-a at 360: the removing button is 36 px or more to the side of where Remove was pressed
+    D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 500 ms apart, at 0.5, 0.5 of Remove
+    D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 500 ms apart, at 0.5, 0.5 of Remove
+    D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 500 ms apart, at 0.5, 0.5 of Remove
+    D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 500 ms apart, at 0.5, 0.5 of Remove
+    D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        pressed twice, 500 ms apart, at 0.5, 0.5 of Remove
+    D4 390x844 touch (PDS-AC4, control): the removing button tapped removes the project
+        expect(locator).toHaveCount(expected) failed
+    D4 (PDS-AC4, AC10, control): the removing button, mouse, removes that project and its records, and nothing els
+        at once
+    D4 (PDS-AC4, AC10, control): the removing button, Enter, removes that project and its records, and nothing els
+        expect(locator).toHaveCount(expected) failed
+    D4 (PDS-AC4, AC10, control): the removing button, Space, removes that project and its records, and nothing els
+        expect(locator).toHaveCount(expected) failed
+    D4 (PDS-AC4, AC10, control): the removing button, mouse, twice, removes that project and its records, and noth
+        at once
+    D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+        the removing button is one Shift+Tab away
+    D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+        the removing button is one Shift+Tab away
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        the removing button is one Shift+Tab away
+    D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes
+        expect(locator).toHaveCount(expected) failed
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        disposable-a: 36 px or more to the side
+    D10 (PDS-AC2, AC4, AC10): a project made by hand, with a kept screen: pressed twice it is all still there; the
+        expect(locator).toBeVisible() failed
+    D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+    D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+    D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes n
+        Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+c07-focus-on-remove-it: 6 failed, 53 passed
+    D3 (PDS-AC3): Enter twice on Remove removes nothing
+        expect(received).toEqual(expected) // deep equality
+    D3 (PDS-AC3): Space twice on Remove removes nothing
+        expect(received).toEqual(expected) // deep equality
+    D3 (PDS-AC3): Enter held on Remove removes nothing
+        key-down 2
+    D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+        the focus opens on the safe button
+    D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+        the focus opens on the safe button
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        the focus opens on the safe button
+c08-focus-not-moved: 4 failed, 55 passed
+    D3 (PDS-AC3): Enter twice on Remove removes nothing
+        the first asks
+    D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+        the focus opens on the safe button
+    D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+        the focus opens on the safe button
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        the focus opens on the safe button
+c09-focus-not-given-back: 3 failed, 56 passed
+    D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toBeFocused() failed
+    D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toBeFocused() failed
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toBeFocused() failed
+c10-focus-given-back-too-soon: 3 failed, 56 passed
+    D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toBeFocused() failed
+    D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toBeFocused() failed
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toBeFocused() failed
+c11-no-escape: 1 failed, 58 passed
+    D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+        expect(locator).toHaveCount(expected) failed
+c12-a-delay-as-well: 7 failed, 52 passed
+    D4 390x844 touch (PDS-AC4, control): the removing button tapped removes the project
+        expect(locator).toHaveCount(expected) failed
+    D4 (PDS-AC4, AC10, control): the removing button, mouse, removes that project and its records, and nothing els
+        at once
+    D4 (PDS-AC4, AC10, control): the removing button, Enter, removes that project and its records, and nothing els
+        expect(locator).toHaveCount(expected) failed
+    D4 (PDS-AC4, AC10, control): the removing button, Space, removes that project and its records, and nothing els
+        expect(locator).toHaveCount(expected) failed
+    D4 (PDS-AC4, AC10, control): the removing button, mouse, twice, removes that project and its records, and noth
+        at once
+    D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes
+        expect(locator).toHaveCount(expected) failed
+    D10 (PDS-AC2, AC4, AC10): a project made by hand, with a kept screen: pressed twice it is all still there; the
+        expect(locator).toBeVisible() failed
+c13-leaving-does-not-cancel: 18 failed, 41 passed
+    D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        expect(locator).toBeVisible() failed
+    D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        expect(locator).toBeVisible() failed
+    D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        expect(locator).toBeVisible() failed
+    D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+        expect(locator).toBeVisible() failed
+    D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        expect(locator).toBeVisible() failed
+    D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes noth
+        expect(locator).toBeVisible() failed
+    D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes not
+        expect(locator).toBeVisible() failed
+    D5 (PDS-AC5, control): leaving by Tab cancels, and changes nothing
+        expect(locator).toHaveCount(expected) failed
+    D5 (PDS-AC5, control): leaving by Shift+Tab cancels, and changes nothing
+        expect(locator).toHaveCount(expected) failed
+    D5 (PDS-AC5, control): leaving by a press on the page cancels, and changes nothing
+        expect(locator).toHaveCount(expected) failed
+    D5 (PDS-AC5, control): leaving by a press on another control cancels, and changes nothing
+        expect(locator).toHaveCount(expected) failed
+    D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+        expect(locator).toBeVisible() failed
+    D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+        expect(locator).toBeVisible() failed
+    D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+        expect(locator).toBeVisible() failed
+    D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+        expect(locator).toBeVisible() failed
+    D11 320x568 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was ai
+        mouse, duplicate, 0.1 of its height
+    D11 390x844 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was ai
+        mouse, duplicate, 0.1 of its height
+    D11 1440x900 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was a
+        mouse, duplicate, 0.1 of its height
+c14-leaving-when-a-press-starts: 3 failed, 56 passed
+    D11 320x568 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was ai
+        mouse, delete, 0.5 of its height
+    D11 390x844 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was ai
+        mouse, delete, 0.9 of its height
+    D11 1440x900 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was a
+        mouse, delete, 0.9 of its height
+c15-leaving-when-the-focus-is-lost: 4 failed, 55 passed
+    D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes
+        expect(locator).toHaveCount(expected) failed
+    D11 320x568 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was ai
+        mouse, delete, 0.5 of its height
+    D11 390x844 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was ai
+        mouse, delete, 0.9 of its height
+    D11 1440x900 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was a
+        mouse, delete, 0.9 of its height
+c16-not-brought-into-view: 7 failed, 52 passed
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-b at 2040
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 1680
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-c at 1320
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-b at 1200
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 1240
+    D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        what of the question is under the bar or out of the window
+    D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        what of the question is under the bar or out of the window
+c17-moved-further-than-it-takes: 11 failed, 48 passed
+    D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-b at 1680
+    D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-b at 1560
+    D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-b at 1440
+    D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 840
+    D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 720
+    D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was
+        disposable-a at 960
+    D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove wa
+        disposable-a at 1200
+    D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        and the page has moved no further than that takes
+    D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        and the page has moved no further than that takes
+    D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stay
+        disposable-a: in the middle of the window, the page stays
+    D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page sta
+        disposable-a: in the middle of the window, the page stays
+c18-buttons-still-there: 4 failed, 55 passed
+    D5 (PDS-AC5, control): leaving by Shift+Tab cancels, and changes nothing
+        expect(received).not.toBe(expected) // Object.is equality
+    D7 320x568 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep t
+        the card's own buttons are not under it
+    D7 390x844 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep t
+        the card's own buttons are not under it
+    D7 1440x900 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep 
+        the card's own buttons are not under it
+c19-below-the-buttons: 5 failed, 54 passed
+    D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        and the page has moved no further than that takes
+    D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        and the page has moved no further than that takes
+    D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stay
+        disposable-a: by how much it is taller
+    D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stay
+        disposable-a: by how much it is taller
+    D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page sta
+        disposable-a: by how much it is taller
+c20-does-not-say-it-is-final: 3 failed, 56 passed
+    D7 320x568 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep t
+        expect(locator).toContainText(expected) failed
+    D7 390x844 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep t
+        expect(locator).toContainText(expected) failed
+    D7 1440x900 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep 
+        expect(locator).toContainText(expected) failed
+c21-by-scroll-into-view: 3 failed, 56 passed
+    D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: what is seen moved sideways
+    D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes noth
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes n
+        Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+c22-under-the-application-bar: 2 failed, 57 passed
+    D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        what of the question is under the bar or out of the window
+    D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are 
+        what of the question is under the bar or out of the window

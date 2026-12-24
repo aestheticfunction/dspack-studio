@@ -1,0 +1,24 @@
+c01-remove-not-at-the-end 31 31 same tests
+c02-no-reach 14 14 same tests
+c03-half-the-reach 14 14 same tests
+c04-in-px-not-em 4 4 same tests
+c05-columns-swapped 35 35 same tests
+c06-swapped-with-a-delay 33 33 same tests
+c07-focus-on-remove-it 6 6 same tests
+c08-focus-not-moved 4 4 same tests
+c09-focus-not-given-back 3 3 same tests
+c10-focus-given-back-too-soon 3 3 same tests
+c11-no-escape 1 1 same tests
+c12-a-delay-as-well 7 7 same tests
+c13-leaving-does-not-cancel 18 18 same tests
+c14-leaving-when-a-press-starts 3 3 same tests
+c15-leaving-when-the-focus-is-lost 4 4 same tests
+c16-not-brought-into-view 6 7 
+   only now:  D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view | disposable-b at 2040
+c17-moved-further-than-it-takes 12 11 
+   only then: D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view | disposable-a at 360
+c18-buttons-still-there 4 4 same tests
+c19-below-the-buttons 5 5 same tests
+c20-does-not-say-it-is-final 3 3 same tests
+c21-by-scroll-into-view 3 3 same tests
+c22-under-the-application-bar 2 2 same tests

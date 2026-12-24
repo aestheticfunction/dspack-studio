@@ -931,3 +931,10 @@ The product owner accepted the verdict of the independent review of pull request
 | Stop | Pull request 201, still a draft, at **targeted independent acceptance** |
 
 The plan, the result and the corrections of the record: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), from section 17.
+
+The corrections are implemented and await targeted independent acceptance (PROJECT-DELETION-SAFETY.md, sections 21 to 29). No substantially broader change was needed: one file of the application, and an
+hour and a half of the two hours, 35 minutes at first and 55 when this increment's own sweep found a second way to the same result: a project's card lifted by 2 px under the pointer, which could give the third tap to the button above Remove. **Project cards no longer
+lift** (PDS-D13): a small change to how the page looks, for the owner to see at the acceptance. The shortfall of PDS-AC2 at `172449a` and the wider extent of PDS-RL-5 are recorded there, in section 23.
+
+**RO-2: a fifth recorded occurrence, the second in CI**, in the first attempt at `172449a` (run 51509795151). The owner authorized one rerun of the failed `test` job on the unchanged commit; it passed every step. Section 20 stands: the cause is
+not established, the pass establishes nothing about it, and its investigation is separately authorized. Evidence: PROJECT-DELETION-SAFETY.md, section 23.

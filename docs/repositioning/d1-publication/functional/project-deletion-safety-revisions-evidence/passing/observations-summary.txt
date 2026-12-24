@@ -1,0 +1,4 @@
+# observations-1.jsonl
+total {'D15 places': 430, 'D15 wrong': 0, 'D15 stored changed': 0, 'D16 places': 135, 'D16 wrong': 0, 'D16 stored changed': 0}
+# observations-2.jsonl
+total {'D15 places': 430, 'D15 wrong': 0, 'D15 stored changed': 0, 'D16 places': 135, 'D16 wrong': 0, 'D16 stored changed': 0}

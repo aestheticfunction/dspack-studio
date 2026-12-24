@@ -339,3 +339,177 @@ PDS-AC1 to AC12 stand as written and are checked again. Added:
 
 **Files:** `projects-view.tsx`, the spec, `docs/`. **Sequence:** this plan; the tests, seen to fail at `172449a`; the correction; the sweeps, the review's own probes and the controls; the record by addition; regression, isolation, checksums,
 production (GET only), exact-head CI. Stop at targeted independent acceptance.
+
+## 21. Failing first
+
+37 tests, D15 to D18, written before the correction and run at the artifact built from `172449a`: **17 fail, 20 pass** ([failing-first/](project-deletion-safety-revisions-evidence/failing-first/)). Each places Remove, presses ten
+times at one place of the screen, and records every control a press reached, every stored record, byte for byte, and any download. So three to ten presses are all covered: a copy made by any of them stays, and every press is recorded.
+
+| | What | At `172449a` |
+|---|---|---|
+| **D15** (18 tests) | Remove 0 to 48 px below the application bar, in 3 px steps, at 8 sizes, by a finger-wide and by a narrow tap | **11 of 16 fail.** 33 of 399 places, 18 to 45 px below the bar, at 7 of the 8 sizes: Duplicate at 640 × 360, 1024 × 480 and 1024 × 768; Export at 280 × 653, 412 × 915, 600 × 960 and 844 × 390 |
+| | The same by mouse, at 2 sizes | Pass, as the review found: a control |
+| **D16** (5 tests) | The page pinched to 2, 2.5 or 3 times, at 4 sizes, Remove at 27 places of what is seen | **2 fail**: 1024 × 768 pinched to 2 and to 3, 9 of 54 places, 10 to 20% down, Duplicate |
+| **D17** (11 tests) | Cancelled by "Keep it", Escape, Enter or a press on the bare page: how far Remove is from where it was pressed | **4 fail**, at 1024 × 768. The other 7 are controls: the middle of the window at 4 sizes; the person has scrolled; left by Tab; left by another card's Export |
+| **D18** (3 tests) | Asked near the top of what a pinched page shows | Pass: controls. They hold the review's m1 and m2 (section 25) |
+
+**Three more tests of D17 were written after the correction** (`4b1aaab`), because changes of one line to it passed all 96 (n02, n07 and n08 in section 25). They ask on a page pinched larger, draw it sideways and down with one finger, and cancel. **All 3 fail at `172449a` too**
+([final-tests-at-172449a.txt](project-deletion-safety-revisions-evidence/failing-first/final-tests-at-172449a.txt), all 40 in one run): the focus given back pulled what is seen sideways by 129 to 351 px. The control in which the person has scrolled had never scrolled Remove out of the window, and now does.
+
+**Four more, D19, came from this increment's own sweep** (`68e0e79`), which found that the correction as first made still let a third tap through. The finger is in the 8 px between Remove and the row of buttons above it, where the browser gives a tap to
+whichever button is nearer. **A card lifts by 2 px under the pointer: it was lifted for the first tap, which Remove got, and at rest for the third, which Duplicate or Export got.** The page had not moved. D19 taps six times there, at 4 sizes: **all 4 fail at
+`172449a`, and at the correction as first made** ([D19-at-172449a.txt](project-deletion-safety-revisions-evidence/failing-first/D19-at-172449a.txt), [D19-at-00bf1b1.txt](project-deletion-safety-revisions-evidence/failing-first/D19-at-00bf1b1.txt)).
+
+**No test could have seen it before.** Every browser suite of the repository asks for reduced motion, and then no card lifts. D19 is the first here to run with motion as most people have it.
+
+So **44 tests, 24 of them failing first; the spec has 103.**
+
+The review's own probe, unedited, also found F-1 here before anything was changed, at `172449a`.
+
+## 22. What was built
+
+`00bf1b1` and `8029ce9`, in `apps/composer/app/views/projects-view.tsx` and nothing else in the application.
+
+| | |
+|---|---|
+| **When Remove is pressed** | Where its card stands on the screen is noted, and again once the question is in view |
+| **When the question is cancelled** | By "Keep it", Escape, Enter, or a press on a bare part of the page: the page is moved so that the card stands where it stood. By measuring, not by undoing a sum, because the browser moves the page as well |
+| **If the person has scrolled meanwhile** | The page is not put back. After "Keep it" or Escape, Remove is brought into view if it is not, up or down only |
+| **If the person left by a key, or by pressing another control** | Nothing is moved, as before |
+| **The focus given back** | Without moving the page |
+| **How the question is asked** | Unchanged (PDS-D12). Its code to bring itself into view moved into a function of its own, now used twice |
+| **The card** (`8029ce9`, **PDS-D13**, decided on what the sweep found) | **A project's card no longer lifts by 2 px under the pointer.** Its border, its background and its corner mark still show which card is under it. Every other card lifts as before. This is the one change here that a person can see without pressing Remove |
+
+**Why the later presses cannot reach another control.** At one place there are two states. Closed, with Remove under the finger: a press asks. Open, exactly as the review verified it: a press reaches "Keep it", the question's words, or no
+control. A cancel leads back to the first state, with Remove where it was: to the pixel, since the card does not lift. So the tenth press can do what the second could, and no more.
+
+**Not broader than the authorization allows.** One file, no change to the layout or to the two buttons, nor to `projects.ts` or `state.tsx`. The first investigation took 35 minutes of the two hours. A first form also held off the browser's own
+movement while closing; no case was found that needed it, and it was taken out before anything was pushed. The lift was looked into after that, when the sweep had found it, for 55 minutes more: an hour and a half in all.
+
+## 23. Corrections of the record
+
+By addition. Sections 1 to 16 stand as written, and are wrong or too narrow in these places. The figures are the review's.
+
+| Where | What it says | Corrected |
+|---|---|---|
+| **Section 14, PDS-AC2** | "Yes, since `cb00979`" | **Not met at `172449a`.** Its first clause, that no project is removed, was. Its second, "the data is unchanged" for 3 to 10 presses in a row, **was not**, with Remove 15 to 45 px below the application bar, or near the top of what a pinched page shows. 61 of 2,310 sequences of six presses reached Duplicate (35) or Export (26), at 8 of 17 sizes, and **35 changed what is stored**; pinched, 22 of 1,260, and 18. No project was removed and no existing project's records changed: copies were added, or a file was downloaded. The correction made it: at `main` nothing moves, and there the second of those presses removes the project |
+| **Section 11, "Pressed again in other ways"** | "No project removed. Nothing else changed either, unless the page was scrolled between presses" | True of the 1,760 sequences, and **wider than what they sampled**. None of them had Remove in that band |
+| **Section 11, "The page pinched larger"; section 12** | 381 double taps; all 22 controls caught | True. They tap **twice**; F-1 takes three |
+| **Section 10** | "At the pressed place, the card's own text is allowed": a test that refused it was relaxed | That test had met the movement F-1 comes from (the review's F-7). What a third press then reaches was not asked |
+| **Section 15, PDS-RL-5** | The next card's Export, "or Open, at 540 px wide" | **Wider.** After "Remove it", a further press at its place reaches the next card's **Export at 14 of 22 sizes** (196 of 528 sequences by mouse and tap) and downloads that project's file **once for every further press**: nine times in 162 of them. It reaches **Open** at 500 × 800, 540 × 720 and 544 × 700, and once at 320 × 568 (39 sequences). No other project was removed in 704 sequences, and no stored record of another project changed. **Still a retained limitation**, for the consolidated confirmation correction |
+| **Section 12, "All 22 are caught"** | Each part of the design has a control | **Three calls had none** (the review's F-3): the question's focus without a scroll (m1), what is seen and not the window (m2), the focus given back (m4). All three have one now (section 25) |
+| **Section 13, "Exact-head CI"** | "In the pull request's description" | At `172449a`, run 51509795151: **attempt 1 failed on one test, RO-2; attempt 2, one rerun of the failed `test` job that the owner authorized, on the same commit with nothing changed, passed every step.** Attempt 1 never ran the local-only and real-agent steps, so for those the claim rests on attempt 2 |
+
+**RO-2: the fifth recorded occurrence, the second in CI.** `e2e/composer-v6d.spec.ts:102`, at A2UI 0.9.1, in attempt 1: the focus stayed on the button and the words "Checking…" were never sampled, the form recorded before ([A6-DECISIONS.md](A6-DECISIONS.md),
+section 20). Alone, the test passes 20 of 20 at `main`'s experimental artifact and 20 of 20 at that head's. **Its cause is not established. Neither the rerun's pass nor those 40 establish or resolve it.** It stays an unresolved, recurring pre-Pilot reliability and
+accessibility issue, and its investigation needs its own authorization. The evidence: the job logs of both attempts are in the review, byte for byte as GitHub gave them (`outputs/ci/`); the excerpt of the failure, the request of the rerun and the two runs of 20
+are in [ci/](project-deletion-safety-revisions-evidence/ci/).
+
+## 24. Passing
+
+On loopback, with disposable projects, at the default artifact built from `8029ce9`, the last commit that changes the application, unless a line says otherwise.
+
+| What | Result |
+|---|---|
+| **The spec, 103 tests** | **103 of 103, three times** ([passing/](project-deletion-safety-revisions-evidence/passing/), and in the smoke suite) |
+| **Three to ten presses at one place** (D15, D16) | **0 of 565 places, in each run**, reached another control or changed anything, against 42 at `172449a` ([observations](project-deletion-safety-revisions-evidence/passing/observations-summary.txt)) |
+| **Beside Remove, with motion** (D19, and [probes/in-the-gap.mjs](project-deletion-safety-revisions-evidence/gap/)) | **D19 passes at its 4 sizes. The probe: 0 of 280 sequences** reached another control or changed anything. At `00bf1b1` 26 of 275 did, and at `172449a` 26 of 275: Export, or Duplicate |
+| **The review's under-the-bar probe, unedited** | **2,310 sequences of six presses at 17 sizes: no project removed, no other control reached, no stored record different** ([review-probes/at-8029ce9/](project-deletion-safety-revisions-evidence/review-probes/at-8029ce9/)). At `172449a`, 61 of 2,310 reached Duplicate or Export |
+| **Its pinch probe** | 553 sequences at 6 sizes, pinched 1.8 to 3.5 times: nothing removed, nothing moved sideways, nothing stored changed, and in the 445 of six taps no other control was reached. At `172449a`, in 22 of 1,260 |
+| **Its probes of deliberate use and of repeated presses** | Deliberate use: 200 checks of 200, and the records left after a removal are identical to `172449a`'s. Repeated presses at 8 sizes: 912 sequences whose first press asked, by mouse, tap and key: nothing removed, nothing changed. (Of 153 more, tapped from outside Remove, 34 changed what is stored, each because its **first** tap was nearer to Duplicate and was given to it. That is not a repeated press, and is so at `172449a` too) |
+| **This increment's own sweep** ([one-place](project-deletion-safety-revisions-evidence/passing/one-place/)): three to ten presses at one place, from up to 15 px outside every edge, mouse and tap, 0 to 700 ms apart, Remove anywhere in what is seen and half the time near its top; pinched to 2, 2.5 and 3; text at 200%; the page at 50%; and without the browser's scroll anchoring, as in Safari | **1,340 sequences, 8,682 presses: nothing removed, no other control reached, nothing stored changed, nothing downloaded, and each of the 2,913 times that Remove was shown again it stood where it was pressed**. At `172449a`: the same seeds, 1,338 sequences and 8,682 presses: 26 reached another control, 21 changed what is stored, 20 files were downloaded, and Remove stood elsewhere 204 times of 3,155 ([there](project-deletion-safety-revisions-evidence/failing-first/one-place/)) |
+
+**At the correction as first made, `00bf1b1`,** the review's probes were run in full too ([review-probes/at-00bf1b1/](project-deletion-safety-revisions-evidence/review-probes/at-00bf1b1/)). Under the bar: 2,300 sequences, none reached another control. Pinched: 1,468 and 94, nothing removed,
+nothing moved sideways; of 1,180 of six taps **one had also reached Duplicate, before its first tap on Remove**: the probe draws the page into place with short drags, and one of them was most likely taken as a tap (the same size three times more: 0 of 108). "Remove it" pressed again: 704, exactly one project
+removed each time. Deliberate use: 200 checks of 200. Windows with scrollbars: 2,860 double presses, nothing removed.
+
+**What the sweep's first run found there** ([passing/at-00bf1b1/one-place/](project-deletion-safety-revisions-evidence/passing/at-00bf1b1/one-place/)): in 2 of 1,313 sequences a press reached Export or Duplicate. That is the lift, corrected since (section 21). In 3, Remove did not come back to where it was pressed: one of those had made copies, which move every card; the other two are one place,
+met twice, 33.5 px away with the page at 50%, and nothing else was reached. **Those two did not come back in 12 runs of the same seed, and their cause is not established.** The generator of its places also repeated itself, after 220 numbers at one seed; it was replaced, and the sweep run again.
+
+## 25. Negative controls
+
+Each one change to the corrected source, built, and run ([controls/summary.txt](project-deletion-safety-revisions-evidence/controls/summary.txt), each `.diff` beside its run).
+
+| | What is changed | Failed | Caught by |
+|---|---|---|---|
+| **n01** | The page is not put back | 15, and the 4 of D17 | D15 (11 tests), D17 |
+| **n02** | The focus given back moves what is seen (the review's m4) | 3 | D17, the three added |
+| **n03** | Put back by a sum: only what asking moved, not what the browser moves on closing | 12 | D15 (8 tests), D17 |
+| **n04** | Put back though the person has scrolled | 4 | D17's control, and the three added |
+| **n05** | Put back also when another control is pressed | 1 | D17's control |
+| **n06** | Not put back after a press on the bare page | 1 | D17 |
+| **n07** | Remove not brought into view after a scroll | 1 | D17's control |
+| **n08** | Its place measured by the window, not by what is seen | 2 | D17, two of the three added |
+| **n09** | The card lifts again: the correction as first made | 4 | D19 |
+| **m1** | The review's: the question takes the focus with a scroll | 1 | D18 |
+| **m2** | The review's: the question brought into the window, not into what is seen | 3 | D18 |
+
+n01 to n05, n07, n08, m1 and m2 were run against the first 96 tests, and then against all of D17 in its final form; n06 against all 99. **n02, n07 and n08 had passed all 96.** That is why three tests were added and one control made to scroll further. All but n09 are changes to `00bf1b1`,
+before the card's lift was taken away; they were not run again after it.
+
+**The original 22 were carried over** to the source as it now is and run against the original 59 tests. **All 22 are caught.** Twenty fail exactly the tests they failed then. c16
+fails one size of D1 more and c17 one fewer, the same three times out of three ([compared](project-deletion-safety-revisions-evidence/controls/original-22-against-the-recorded-runs.txt)). Why is not established. It is not how the question is asked:
+[probes/asking.mjs](project-deletion-safety-revisions-evidence/asking/at-172449a-against-corrected.txt) finds the page, the question and its two buttons **in the same place, to half a pixel, at 102 of 102 places** at `172449a` and at `00bf1b1` (PDS-D12). Since `8029ce9` the card, with all that is in it, is 2 px lower than a lifted one.
+
+## 26. Regression, isolation, production
+
+| What | Result |
+|---|---|
+| `pnpm test`, `pnpm -r typecheck` ([regression/](project-deletion-safety-revisions-evidence/regression/)) | **4,598 unit tests** pass, 3 skipped as before; typecheck passes. This is the third run. Two made while browser suites and probes filled the machine failed 22 and 2 tests, 23 of the 24 by running out of time; the other is one assertion in the experimental code (`simulation-lifecycle.test.ts:301`), which this branch does not change. All 24 passed when the run was made alone, and those two runs are kept beside it |
+| Every browser suite, none failed, none flaky, none retried | Experimental **1,587**, 5 skipped as before (A2UI 0.9.1: 527 and 526; 1.0: 265 and 269). Smoke **234**: the 190 there were and these 44. Web 109, 4 skipped as before. Agent 90. Agent with the experimental build 10. Local-only 69. Smoke and agent are at `8029ce9`; the others ran on artifacts built at `00bf1b1`, which differ from `8029ce9`'s in per-build values only |
+| Existing tests | **No line of any existing test changed**, the 59 that the review read among them: lines were only added |
+| **Default artifact** ([default.txt](project-deletion-safety-revisions-evidence/isolation/default.txt), [against 172449a](project-deletion-safety-revisions-evidence/isolation/default-against-172449a.txt)) | 30 files. 25 are byte-identical to `main`'s; three pages and the runtime differ in per-build values only. **One chunk differs, `414`, in one module, in 7 places, all in the Projects view**: 12 statements out and 93 in against `main`, 19 out and 41 in against `172449a`. Clean of 138 markers |
+| **Experimental and local-only artifacts** | **Unchanged**: per-build values only, against `main` and against `172449a` |
+| Deployment guards | Both pass |
+| **Production, GET only** ([before](project-deletion-safety-revisions-evidence/production/before.txt), [after](project-deletion-safety-revisions-evidence/production/after.txt)) | 13:10 and 16:45 UTC: the same deployment (`7af27b50`) and version (`e8270b08`) at 100%, and the same 29 files, byte for byte. Hosted AI off, `/api/models` scripted only, no authority. **Nothing was pressed there, and the verifier's one POST was not sent** |
+| Manifests, from a clean extract | 70 in the repository now. **69 verify in full**, among them the review's, 210 of 210, and the 136 of this increment's first evidence, untouched. The other, `a6-2-evidence/main-ci-failure`, is 27 of 28 as on `main` ([identity/](project-deletion-safety-revisions-evidence/identity/manifests-at-the-end.txt)) |
+| Performance | No threshold touched: strip 1.35; Overview 2.1, watch 1.40 to 1.70 |
+| Exact-head CI | In the pull request's description: a commit that recorded it would move the head |
+
+## 27. Acceptance criteria
+
+PDS-AC1 to AC12 as section 5 wrote them, checked again at `8029ce9`; none was changed.
+
+| | Met | By |
+|---|---|---|
+| PDS-AC1 | Yes, as in section 14 | D1, D9, D14; the pinch probe |
+| PDS-AC2 | **Yes, both clauses.** At `172449a`, only the first (section 23) | D2, D9, D10, D14, D15, D16, **D19**; the review's under-the-bar and repeated-press probes; the sweep |
+| PDS-AC3 | Yes | D3; the review's repeated keys |
+| PDS-AC4 | Yes | D4, D10; the review's probe of deliberate use |
+| PDS-AC5 | Yes | D5, D6, D11, D17 |
+| PDS-AC6 | Yes. PDS-RL-8 says when Remove, given the focus back, is cut off by the window's edge: as it was when pressed | D1, D6, D12, D13, D17, D18 |
+| PDS-AC7 | Yes | D7; the same probe's axe checks |
+| PDS-AC8 | Yes | D8; c15 |
+| PDS-AC9 | Yes: the 22 controls, carried over | Section 25 |
+| PDS-AC10 | Yes. `projects.ts` and `state.tsx` untouched; no line of any other spec changed | D4, D10; the records left after a removal, in the same probe |
+| PDS-AC11 | Yes | Section 26 |
+| PDS-AC12 | Yes, with CI in the pull request | Section 26 |
+| **PDS-AC13** | **Yes** | D15, D19; the under-the-bar probe; the sweep |
+| **PDS-AC14** | **Yes** | D16; the pinch probe; the sweep, pinched |
+| **PDS-AC15** | Yes, but for PDS-RL-10: where the first press also closed something else | D17; the sweep's measure |
+| **PDS-AC16** | Yes | Sections 21 and 25: n01, n03 and n02, one for each part; n09 for the lift; m1 and m2 |
+
+## 28. Retained, and for the owner
+
+Sections 6 and 15 stand, PDS-RL-5 as corrected in section 23. Nothing deferred is discharged here.
+
+| | |
+|---|---|
+| **PDS-RL-5** | As in section 23. Not changed by this revision: after a removal the next card takes the place, and a further press reaches its first button. **For the consolidated confirmation correction** |
+| **PDS-RL-6** | With Enter or Space held on Remove the question opens and closes until the key is let go. Nothing is removed, and the page now comes back each time |
+| **PDS-RL-7** | The confirmations corrected earlier, in the experimental build, were never measured on a page pinched larger. The review widens what that assessment has to ask: **whether closing a confirmation moves what is seen, not only opening it, and with three and more presses, not two.** Not examined and not changed here |
+| **PDS-RL-8** (new) | Remove comes back to where it was pressed, so if the window's edge cut it off then, it is cut off again, with the focus on it. It is moved into view only if the person had scrolled |
+| **PDS-RL-9** (new) | A press on "Keep it" away from Remove's place also moves the page back, by as much as asking had moved it |
+| **PDS-RL-10** (new) | **Where the first press on Remove also closes something else**, another card's question or a Rename field left open, that moves the cards, as it did before this correction, by up to 19 px as measured. A cancel brings Remove back to where it was after that, not to where it was pressed. In 160 sequences of six presses with another question open, none reached another control or changed anything ([another-card/](project-deletion-safety-revisions-evidence/another-card/)) |
+| **PDS-RL-11** (new) | **Every browser suite asks for reduced motion**, so nothing in them shows what motion does. D19 alone does otherwise. Whether the confirmations corrected before this one stand on cards or panels that move under the pointer was not examined. For the consolidated confirmation correction |
+| **PDS-RL-4** | The production smoke's "project lifecycle" test removes a project it made itself. Run against local artifacts only. The owner's to direct at the closure |
+| **RO-2** | Unresolved (section 23) |
+
+**For A8**, beside section 15: F-1 on a real phone and tablet, pinched and not, now that it is corrected; Safari, which does not move the page by itself for what grows or shrinks (imitated in Chromium, section 24), and whose double-tap zoom can move what is
+seen between two taps; what VoiceOver and TalkBack say when the question closes, and what their double-tap does when repeated; other browsers, a hardware keyboard on a phone, switch access.
+
+**Unchanged and not begun:** IS-RL-11 to IS-RL-16, N-9 and every other confirmation; everything section 15 and A6-DECISIONS, sections 26, 31 and 32, carry; A7; A8.
+
+## 29. The stop
+
+Pull request 201, still a draft, at **targeted independent acceptance** of PDS-TR-1 and PDS-TR-2. Nothing was merged, deployed or activated, no authority was changed, and no destructive action was tried on production.

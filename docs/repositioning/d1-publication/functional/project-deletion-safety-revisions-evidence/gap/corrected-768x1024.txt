@@ -1,0 +1,2 @@
+corrected 768x1024 : 148 sequences asked; another control reached in 0; stored records differ after 0
+corrected TOTAL: {"asked":148,"other":0,"changed":0}

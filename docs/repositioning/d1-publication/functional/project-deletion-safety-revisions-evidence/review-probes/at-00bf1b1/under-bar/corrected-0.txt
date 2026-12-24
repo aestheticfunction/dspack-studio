@@ -1,0 +1,19 @@
+corrected 280x653   touch16: 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 280x653   touch1 : 47 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 280x653   mouse  : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 390x844   touch16: 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 390x844   touch1 : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 390x844   mouse  : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 640x360   touch16: 47 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 640x360   touch1 : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 640x360   mouse  : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 1024x768  touch16: 39 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 1024x768  touch1 : 39 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 1024x768  mouse  : 39 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 2560x1440 touch16: 0 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 2560x1440 touch1 : 0 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 2560x1440 mouse  : 0 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 544x700   touch16: 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 544x700   touch1 : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected 544x700   mouse  : 48 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0
+corrected TOTAL: 691 sequences of six presses; projects removed 0; a press reached another control in 0; stored records differed after 0

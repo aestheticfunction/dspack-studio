@@ -1,0 +1,30 @@
+checked (UTC): 2026-12-24T16:44:59Z
+## Deployments (newest first)
+7af27b50-8be5-4e7c-98ef-3fe72a722a97 2026-12-23T23:18:40.340627Z wrangler {"workers/triggered_by": "deployment"} [('e8270b08-3e6a-466d-9ebe-2df2fa79971b', 100)]
+ab486c29-3de3-49ef-9264-4290b2c8e702 2026-12-22T12:38:21.148368Z wrangler {"workers/triggered_by": "deployment"} [('c52fc021-484f-4d61-bf21-5edafece83e5', 100)]
+a24faa66-eb40-4561-86cc-65a1232af676 2026-12-20T20:41:42.290728Z wrangler {"workers/triggered_by": "deployment"} [('fc49c96c-882b-4292-995d-39f5db2fb482', 100)]
+20694888-1545-48d5-9085-86cafa7b9d25 2026-12-20T08:55:53.546002Z wrangler {"workers/triggered_by": "deployment"} [('40cab3b9-30a6-477e-b5d0-76fe38784d9e', 100)]
+## Recent versions (uploads)
+9769cb72 2026-12-24T12:23:20.849991Z {"workers/alias": "claude-sleepy-knuth-8spyqs", "workers/triggered_by": "version_upload"}
+659aae1c 2026-12-24T04:33:57.875779Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+cbec9fc5 2026-12-24T03:45:08.417609Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+2ca407af 2026-12-24T03:15:36.882285Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+740c1157 2026-12-24T01:03:00.250508Z {"workers/alias": "claude-friendly-volta-7nuhht", "workers/triggered_by": "version_upload"}
+11f1bee7 2026-12-23T23:25:56.290908Z {"workers/alias": "claude-friendly-volta-7nuhht", "workers/triggered_by": "version_upload"}
+fc29c67c 2026-12-23T23:21:11.153747Z {"workers/alias": "claude-friendly-volta-7nuhht", "workers/triggered_by": "version_upload"}
+e8270b08 2026-12-23T23:18:39.789724Z {"workers/triggered_by": "version_upload"}
+
+## Authority resources (2026-12-24T16:45:00Z)
+D1 databases: []
+Durable Object namespaces: [('af-site_P5Accounting', 'af-site')]
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+Worker routes on the aesthetic-function.com zone: []
+/api/authority 404
+/api/authority/health 404
+
+# verify-hosted-ai-off.mjs --config-only, unmodified, and GET /api/models (2026-12-24T16:45:06Z); the verifier's one POST is not sent (GET only)
+ok   active (100%) e8270b08-3e6a-466d-9ebe-2df2fa79971b: HOSTED_AI "off"
+ok   latest upload (not deployed) 9769cb72-b3ca-43f3-8108-c557ec87273c: HOSTED_AI "off"
+Hosted generation is off.
+GET /api/models: {"models":["scripted"]}
