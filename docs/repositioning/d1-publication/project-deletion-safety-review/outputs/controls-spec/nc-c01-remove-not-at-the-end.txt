@@ -1,0 +1,1261 @@
+
+Running 59 tests using 2 workers
+
+  ✘   2 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (2.2s)
+  ✘   3 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (2.1s)
+  ✘   4 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (2.0s)
+  ✘   5 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (1.8s)
+  ✘   6 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (1.9s)
+  ✘   1 [composer-product] › e2e/composer-project-deletion.spec.ts:146:3 › IS-RL-10: a repeated press on Remove does not remove the project › D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns (15.6s)
+  ✘   7 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (2.0s)
+  ✘   8 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (1.9s)
+  ✘   9 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (1.8s)
+  ✘  10 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (1.6s)
+  ✘  11 [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view (1.4s)
+  ✘  12 [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (1.1s)
+  ✘  13 [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (4.3s)
+  ✘  14 [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (4.2s)
+  ✘  15 [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (1.2s)
+  ✘  16 [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (1.2s)
+  ✘  18 [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (1.3s)
+  ✘  17 [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing (4.4s)
+  ✘  20 [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (2.0s)
+  ✘  21 [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (1.2s)
+  ✘  19 [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (7.8s)
+  ✘  22 [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (1.3s)
+  ✘  23 [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing (1.6s)
+  ✘  24 [composer-product] › e2e/composer-project-deletion.spec.ts:262:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge removes nothing (1.4s)
+  ✓  25 [composer-product] › e2e/composer-project-deletion.spec.ts:283:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D4 390x844 touch (PDS-AC4, control): the removing button tapped removes the project (1.2s)
+  ✘  26 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (1.4s)
+  ✘  27 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (1.3s)
+  ✘  28 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (1.3s)
+  ✘  29 [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side (1.2s)
+  ✘  30 [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side (1.1s)
+  ✘  31 [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side (1.0s)
+  ✘  32 [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side (1.0s)
+  ✓  33 [composer-product] › e2e/composer-project-deletion.spec.ts:354:5 › IS-RL-10: a repeated press on Remove does not remove the project › D3 (PDS-AC3): Enter twice on Remove removes nothing (1.1s)
+  ✓  34 [composer-product] › e2e/composer-project-deletion.spec.ts:354:5 › IS-RL-10: a repeated press on Remove does not remove the project › D3 (PDS-AC3): Enter held on Remove removes nothing (1.3s)
+  ✓  35 [composer-product] › e2e/composer-project-deletion.spec.ts:354:5 › IS-RL-10: a repeated press on Remove does not remove the project › D3 (PDS-AC3): Space twice on Remove removes nothing (1.1s)
+  ✓  36 [composer-product] › e2e/composer-project-deletion.spec.ts:385:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, mouse, removes that project and its records, and nothing else (1.0s)
+  ✓  37 [composer-product] › e2e/composer-project-deletion.spec.ts:385:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, Enter, removes that project and its records, and nothing else (1.1s)
+  ✓  38 [composer-product] › e2e/composer-project-deletion.spec.ts:385:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, Space, removes that project and its records, and nothing else (972ms)
+  ✓  39 [composer-product] › e2e/composer-project-deletion.spec.ts:385:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, mouse, twice, removes that project and its records, and nothing else (1.1s)
+  ✓  40 [composer-product] › e2e/composer-project-deletion.spec.ts:408:5 › What stays as it was › D5 (PDS-AC5, control): leaving by Tab cancels, and changes nothing (1.0s)
+  ✓  41 [composer-product] › e2e/composer-project-deletion.spec.ts:408:5 › What stays as it was › D5 (PDS-AC5, control): leaving by Shift+Tab cancels, and changes nothing (1.0s)
+  ✓  42 [composer-product] › e2e/composer-project-deletion.spec.ts:408:5 › What stays as it was › D5 (PDS-AC5, control): leaving by a press on the page cancels, and changes nothing (1.1s)
+  ✓  43 [composer-product] › e2e/composer-project-deletion.spec.ts:408:5 › What stays as it was › D5 (PDS-AC5, control): leaving by a press on another control cancels, and changes nothing (868ms)
+  ✓  44 [composer-product] › e2e/composer-project-deletion.spec.ts:430:7 › What stays as it was › emulated touch › D11 320x568 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (5.5s)
+  ✓  45 [composer-product] › e2e/composer-project-deletion.spec.ts:430:7 › What stays as it was › emulated touch › D11 390x844 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (5.6s)
+  ✓  47 [composer-product] › e2e/composer-project-deletion.spec.ts:464:3 › What stays as it was › D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes (1.1s)
+  ✓  48 [composer-product] › e2e/composer-project-deletion.spec.ts:483:5 › The way out › D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove (1.1s)
+  ✓  49 [composer-product] › e2e/composer-project-deletion.spec.ts:483:5 › The way out › D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove (1.4s)
+  ✓  50 [composer-product] › e2e/composer-project-deletion.spec.ts:483:5 › The way out › D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove (1.4s)
+  ✓  46 [composer-product] › e2e/composer-project-deletion.spec.ts:430:7 › What stays as it was › emulated touch › D11 1440x900 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (6.6s)
+  ✓  51 [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (1.6s)
+  ✓  52 [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (1.5s)
+  ✓  53 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (1.2s)
+  ✓  54 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (1.1s)
+  ✓  55 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (1.1s)
+  ✓  56 [composer-product] › e2e/composer-project-deletion.spec.ts:550:5 › The way out › D7 320x568 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height (1.4s)
+  ✓  57 [composer-product] › e2e/composer-project-deletion.spec.ts:550:5 › The way out › D7 390x844 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height (1.5s)
+  ✓  58 [composer-product] › e2e/composer-project-deletion.spec.ts:550:5 › The way out › D7 1440x900 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height (1.4s)
+  ✓  59 [composer-product] › e2e/composer-project-deletion.spec.ts:566:1 › D10 (PDS-AC2, AC4, AC10): a project made by hand, with a kept screen: pressed twice it is all still there; then removed on purpose (3.4s)
+
+
+  1) [composer-product] › e2e/composer-project-deletion.spec.ts:146:3 › IS-RL-10: a repeated press on Remove does not remove the project › D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns 
+
+    Error: widths at which it stands less than 36 px to the side
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 398
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 280,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 290,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 300,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 310,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 320,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 330,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 340,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 350,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 360,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 370,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 380,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 390,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 400,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 410,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 420,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 430,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 440,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 450,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 460,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 470,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 480,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 600,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 610,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 620,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 630,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 640,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 650,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 660,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 670,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 680,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 690,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 700,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 710,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 720,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 730,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 740,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 750,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 760,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 770,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 780,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 790,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 800,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 810,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 820,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 830,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 840,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 850,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 860,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 870,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 880,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 890,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 900,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 910,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 920,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 930,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 940,
+    +   },
+    +   Object {
+    +     "aside": -72.1,
+    +     "width": 950,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 960,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 970,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 980,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 990,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1000,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1010,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1020,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1030,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1040,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1050,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1060,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1070,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1080,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1090,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1100,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1110,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1120,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1130,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1140,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1150,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1160,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1170,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1180,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1190,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1200,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1280,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1360,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1440,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1520,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1600,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1680,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1760,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1840,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 1920,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2000,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2080,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2160,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2240,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2320,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2400,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2480,
+    +   },
+    +   Object {
+    +     "aside": -15,
+    +     "width": 2560,
+    +   },
+    + ]
+
+      157 |     }
+      158 |     note({ p: "D1w", least: near.reduce((a, b) => (b.aside < a.aside ? b : a)) });
+    > 159 |     expect(near.filter((n) => n.aside < CLEAR), `widths at which it stands less than ${CLEAR} px to the side`).toEqual([]);
+          |                                                                                                                ^
+      160 |   });
+      161 |
+      162 |   for (const size of SIZES)
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:159:112
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--c3be4-s-never-in-Remove-s-columns-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -72.09375
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--a7ab0-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--303b2-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--8844b-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  5) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--584db-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  6) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 600: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -72.09375
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--495ec-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  7) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--160ee-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  8) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 960: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -72.09375
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--0b864-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  9) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--8e3a8-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  10) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 480: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--edcb1-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  11) [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+
+    Error: disposable-a at 360: the removing button is 36 px or more to the side of where Remove was pressed
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -15.03125
+
+      173 |           places++;
+      174 |           least = Math.min(least, sideways(pressed, acting));
+    > 175 |           expect(sideways(pressed, acting), `${where}: the removing button is ${CLEAR} px or more to the side of where Remove was pressed`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                             ^
+      176 |           const kept = (await keep(page, id).boundingBox())!;
+      177 |           expect(kept.x, `${where}: "Keep it" reaches ${CLEAR} px beyond Remove's near edge`).toBeLessThanOrEqual(pressed.left - CLEAR + 0.5);
+      178 |           expect(kept.x + kept.width, `${where}: and to its far edge`).toBeGreaterThanOrEqual(pressed.right - 0.5);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:175:141
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--d99d0-ove-was-pressed-all-in-view-composer-product/error-context.md
+
+  12) [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+
+    Error: pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      209 |         await page.mouse.click(x, y);
+      210 |         await page.waitForTimeout(60);
+    > 211 |         expect(await held(page), `pressed twice, ${gap} ms apart, at ${fx}, ${fy} of Remove`).toEqual(IDS);
+          |                                                                                               ^
+      212 |         await closed(page, id);
+      213 |       }
+      214 |       // A person who goes on pressing: the first card's Remove, where at main the next card came into its place.
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:211:95
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--e9099-t-one-place-removes-nothing-composer-product/error-context.md
+
+  13) [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+
+    Error: pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      209 |         await page.mouse.click(x, y);
+      210 |         await page.waitForTimeout(60);
+    > 211 |         expect(await held(page), `pressed twice, ${gap} ms apart, at ${fx}, ${fy} of Remove`).toEqual(IDS);
+          |                                                                                               ^
+      212 |         await closed(page, id);
+      213 |       }
+      214 |       // A person who goes on pressing: the first card's Remove, where at main the next card came into its place.
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:211:95
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--a85f2-t-one-place-removes-nothing-composer-product/error-context.md
+
+  14) [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+
+    Error: pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      209 |         await page.mouse.click(x, y);
+      210 |         await page.waitForTimeout(60);
+    > 211 |         expect(await held(page), `pressed twice, ${gap} ms apart, at ${fx}, ${fy} of Remove`).toEqual(IDS);
+          |                                                                                               ^
+      212 |         await closed(page, id);
+      213 |       }
+      214 |       // A person who goes on pressing: the first card's Remove, where at main the next card came into its place.
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:211:95
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--7f0dd-t-one-place-removes-nothing-composer-product/error-context.md
+
+  15) [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+
+    Error: pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      209 |         await page.mouse.click(x, y);
+      210 |         await page.waitForTimeout(60);
+    > 211 |         expect(await held(page), `pressed twice, ${gap} ms apart, at ${fx}, ${fy} of Remove`).toEqual(IDS);
+          |                                                                                               ^
+      212 |         await closed(page, id);
+      213 |       }
+      214 |       // A person who goes on pressing: the first card's Remove, where at main the next card came into its place.
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:211:95
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--bfa8e-t-one-place-removes-nothing-composer-product/error-context.md
+
+  16) [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+
+    Error: pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      209 |         await page.mouse.click(x, y);
+      210 |         await page.waitForTimeout(60);
+    > 211 |         expect(await held(page), `pressed twice, ${gap} ms apart, at ${fx}, ${fy} of Remove`).toEqual(IDS);
+          |                                                                                               ^
+      212 |         await closed(page, id);
+      213 |       }
+      214 |       // A person who goes on pressing: the first card's Remove, where at main the next card came into its place.
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:211:95
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--30a99-t-one-place-removes-nothing-composer-product/error-context.md
+
+  17) [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+
+    Error: pressed twice, 100 ms apart, at 0.03, 0.92 of Remove
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      209 |         await page.mouse.click(x, y);
+      210 |         await page.waitForTimeout(60);
+    > 211 |         expect(await held(page), `pressed twice, ${gap} ms apart, at ${fx}, ${fy} of Remove`).toEqual(IDS);
+          |                                                                                               ^
+      212 |         await closed(page, id);
+      213 |       }
+      214 |       // A person who goes on pressing: the first card's Remove, where at main the next card came into its place.
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:211:95
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--a3b87-t-one-place-removes-nothing-composer-product/error-context.md
+
+  18) [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+
+    Error: tapped twice, 1 px contact, middle edge, 0 px inside it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      252 |               await tapped(page, x, y, radius);
+      253 |               await page.waitForTimeout(80);
+    > 254 |               expect(await held(page), `tapped twice, ${radius} px contact, ${edge} edge, ${inset} px inside it`).toEqual(IDS);
+          |                                                                                                                   ^
+      255 |               await closed(page, id);
+      256 |             }
+      257 |         note({ p: "D2t", size, opened });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:254:115
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--244e3--every-edge-removes-nothing-composer-product/error-context.md
+
+  19) [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+
+    Error: tapped twice, 16 px contact, left edge, 1 px inside it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      252 |               await tapped(page, x, y, radius);
+      253 |               await page.waitForTimeout(80);
+    > 254 |               expect(await held(page), `tapped twice, ${radius} px contact, ${edge} edge, ${inset} px inside it`).toEqual(IDS);
+          |                                                                                                                   ^
+      255 |               await closed(page, id);
+      256 |             }
+      257 |         note({ p: "D2t", size, opened });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:254:115
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--9c0de--every-edge-removes-nothing-composer-product/error-context.md
+
+  20) [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+
+    Error: tapped twice, 1 px contact, left edge, 1 px inside it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      252 |               await tapped(page, x, y, radius);
+      253 |               await page.waitForTimeout(80);
+    > 254 |               expect(await held(page), `tapped twice, ${radius} px contact, ${edge} edge, ${inset} px inside it`).toEqual(IDS);
+          |                                                                                                                   ^
+      255 |               await closed(page, id);
+      256 |             }
+      257 |         note({ p: "D2t", size, opened });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:254:115
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--f7f56--every-edge-removes-nothing-composer-product/error-context.md
+
+  21) [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+
+    Error: tapped twice, 1 px contact, middle edge, 0 px inside it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      252 |               await tapped(page, x, y, radius);
+      253 |               await page.waitForTimeout(80);
+    > 254 |               expect(await held(page), `tapped twice, ${radius} px contact, ${edge} edge, ${inset} px inside it`).toEqual(IDS);
+          |                                                                                                                   ^
+      255 |               await closed(page, id);
+      256 |             }
+      257 |         note({ p: "D2t", size, opened });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:254:115
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--ee081--every-edge-removes-nothing-composer-product/error-context.md
+
+  22) [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+
+    Error: tapped twice, 1 px contact, middle edge, 0 px inside it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      252 |               await tapped(page, x, y, radius);
+      253 |               await page.waitForTimeout(80);
+    > 254 |               expect(await held(page), `tapped twice, ${radius} px contact, ${edge} edge, ${inset} px inside it`).toEqual(IDS);
+          |                                                                                                                   ^
+      255 |               await closed(page, id);
+      256 |             }
+      257 |         note({ p: "D2t", size, opened });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:254:115
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--07fc0--every-edge-removes-nothing-composer-product/error-context.md
+
+  23) [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+
+    Error: tapped twice, 1 px contact, left edge, 1 px inside it
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      252 |               await tapped(page, x, y, radius);
+      253 |               await page.waitForTimeout(80);
+    > 254 |               expect(await held(page), `tapped twice, ${radius} px contact, ${edge} edge, ${inset} px inside it`).toEqual(IDS);
+          |                                                                                                                   ^
+      255 |               await closed(page, id);
+      256 |             }
+      257 |         note({ p: "D2t", size, opened });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:254:115
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--a5d6f--every-edge-removes-nothing-composer-product/error-context.md
+
+  24) [composer-product] › e2e/composer-project-deletion.spec.ts:262:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge removes nothing 
+
+    Error: tapped twice, 8 px inside the edge
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "disposable-a",
+    -   "disposable-b",
+        "disposable-c",
+      ]
+
+      275 |         await tapped(page, p.left + inset, (p.top + p.bottom) / 2, REACH);
+      276 |         await page.waitForTimeout(80);
+    > 277 |         expect(await held(page), `tapped twice, ${inset} px inside the edge`).toEqual(IDS);
+          |                                                                               ^
+      278 |         await closed(page, id);
+      279 |       }
+      280 |       expect(opened).toBeGreaterThan(1);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:277:79
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--3febe-de-the-edge-removes-nothing-composer-product/error-context.md
+
+  25) [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "disposable-a",
+        "disposable-b",
+        "disposable-c",
+      ]
+
+      327 |             await tapped(page, x, y, radius);
+      328 |             await page.waitForTimeout(80);
+    > 329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+          |                                                                     ^
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+      331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+      332 |             await closed(page, id);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:329:69
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -7.821875000000006
+
+      329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+    > 331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                   ^
+      332 |             await closed(page, id);
+      333 |           }
+      334 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:331:131
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--f7158-apped-twice-removes-nothing-composer-product/error-context.md
+
+  26) [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "disposable-a",
+        "disposable-b",
+        "disposable-c",
+      ]
+
+      327 |             await tapped(page, x, y, radius);
+      328 |             await page.waitForTimeout(80);
+    > 329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+          |                                                                     ^
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+      331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+      332 |             await closed(page, id);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:329:69
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -7.209374999999994
+
+      329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+    > 331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                   ^
+      332 |             await closed(page, id);
+      333 |           }
+      334 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:331:131
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--bb2dd-apped-twice-removes-nothing-composer-product/error-context.md
+
+  27) [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "disposable-a",
+        "disposable-b",
+        "disposable-c",
+      ]
+
+      327 |             await tapped(page, x, y, radius);
+      328 |             await page.waitForTimeout(80);
+    > 329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+          |                                                                     ^
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+      331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+      332 |             await closed(page, id);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:329:69
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -7.821875000000006
+
+      329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+    > 331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                   ^
+      332 |             await closed(page, id);
+      333 |           }
+      334 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:331:131
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--eb1ea-apped-twice-removes-nothing-composer-product/error-context.md
+
+  28) [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side 
+
+    Error: disposable-a: 36 px or more to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -85.890625
+
+      343 |         const { pressed, acting } = await asked(page, id);
+      344 |         note({ p: "D9", size, scale, id, aside: Math.round(sideways(pressed, acting) * 10) / 10 });
+    > 345 |         expect(sideways(pressed, acting), `${id}: ${CLEAR} px or more to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                     ^
+      346 |         const p = pressed;
+      347 |         await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+      348 |         expect(await held(page)).toEqual(IDS);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:345:85
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--b45b3-button-is-still-to-the-side-composer-product/error-context.md
+
+  29) [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side 
+
+    Error: disposable-a: 36 px or more to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -95.125
+
+      343 |         const { pressed, acting } = await asked(page, id);
+      344 |         note({ p: "D9", size, scale, id, aside: Math.round(sideways(pressed, acting) * 10) / 10 });
+    > 345 |         expect(sideways(pressed, acting), `${id}: ${CLEAR} px or more to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                     ^
+      346 |         const p = pressed;
+      347 |         await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+      348 |         expect(await held(page)).toEqual(IDS);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:345:85
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--5b993-button-is-still-to-the-side-composer-product/error-context.md
+
+  30) [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side 
+
+    Error: disposable-a: 36 px or more to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    10.171875
+
+      343 |         const { pressed, acting } = await asked(page, id);
+      344 |         note({ p: "D9", size, scale, id, aside: Math.round(sideways(pressed, acting) * 10) / 10 });
+    > 345 |         expect(sideways(pressed, acting), `${id}: ${CLEAR} px or more to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                     ^
+      346 |         const p = pressed;
+      347 |         await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+      348 |         expect(await held(page)).toEqual(IDS);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:345:85
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--b1faa-button-is-still-to-the-side-composer-product/error-context.md
+
+  31) [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side 
+
+    Error: disposable-a: 36 px or more to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -118.171875
+
+      343 |         const { pressed, acting } = await asked(page, id);
+      344 |         note({ p: "D9", size, scale, id, aside: Math.round(sideways(pressed, acting) * 10) / 10 });
+    > 345 |         expect(sideways(pressed, acting), `${id}: ${CLEAR} px or more to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                     ^
+      346 |         const p = pressed;
+      347 |         await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+      348 |         expect(await held(page)).toEqual(IDS);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:345:85
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4911/composer-project-deletion--79e55-button-is-still-to-the-side-composer-product/error-context.md
+
+  31 failed
+    [composer-product] › e2e/composer-project-deletion.spec.ts:146:3 › IS-RL-10: a repeated press on Remove does not remove the project › D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:163:5 › IS-RL-10: a repeated press on Remove does not remove the project › D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:196:5 › IS-RL-10: a repeated press on Remove does not remove the project › D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:228:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:262:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:338:5 › IS-RL-10: a repeated press on Remove does not remove the project › D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side 
+  28 passed (1.4m)

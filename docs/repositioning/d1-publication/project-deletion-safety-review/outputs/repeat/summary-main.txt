@@ -1,0 +1,77 @@
+2130 sequences at 8 sizes: 320x568, 390x844, 540x720, 844x390, 1024x768, 1440x900, 1920x1080, 2560x1440
+main  keys :   144 sequences,   144 asked; projects removed 128 in 128 sequences; storage changed after 128 (128 of them after it had asked; 0 projects duplicated); least distance to the side of the removing button from the pressed point n/a px
+main  mouse:   640 sequences,   640 asked; projects removed 599 in 560 sequences; storage changed after 560 (560 of them after it had asked; 0 projects duplicated); least distance to the side of the removing button from the pressed point 0 px
+main  touch:  1346 sequences,   835 asked; projects removed 690 in 666 sequences; storage changed after 830 (666 of them after it had asked; 46 projects duplicated); least distance to the side of the removing button from the pressed point 0 px
+What every sequence that changed the storage had reached:
+    128  main keys, asked: project-delete + project-delete-confirm (removed)
+      2  main mouse, asked: div:Aesthetic Function · Com + project-delete + project-delete-confirm (removed)
+      2  main mouse, asked: div:Opened 7 months ago + project-delete + project-delete-confirm (removed)
+      7  main mouse, asked: project + project-delete + project-delete-confirm (removed)
+    543  main mouse, asked: project-delete + project-delete-confirm (removed)
+      2  main mouse, asked: project-delete + project-delete-confirm + projects-grid (removed)
+      4  main mouse, asked: project-delete + project-delete-confirm + span:A description long enoug (removed)
+      2  main touch, asked: div:Aesthetic Function · Com + project-delete + project-delete-confirm (removed)
+      2  main touch, asked: div:Opened 7 months ago + project-delete + project-delete-confirm (removed)
+      1  main touch, asked: h2:Your projects + project-delete + project-delete-confirm (removed)
+     13  main touch, asked: project + project-delete + project-delete-confirm (removed)
+    643  main touch, asked: project-delete + project-delete-confirm (removed)
+      1  main touch, asked: project-delete + project-delete-confirm + project-open (removed)
+      2  main touch, asked: project-delete + project-delete-confirm + project-rename (removed)
+      2  main touch, asked: project-delete + project-delete-confirm + span:A description long enoug (removed)
+      1  main touch, did not ask: a: + project-export + project-rename (removed nothing)
+      5  main touch, did not ask: build-flow-step + label:flow stepnone — accept w + project-build (removed nothing)
+      1  main touch, did not ask: build-flow-step + project-build + span:flow step (removed nothing)
+      2  main touch, did not ask: build-model + project-build (removed nothing)
+     10  main touch, did not ask: div:BuildDescribe what you w + project-build (removed nothing)
+      4  main touch, did not ask: div:OpenRenameDuplicateExpor + project-build (removed nothing)
+      1  main touch, did not ask: div:OpenRenameDuplicateExpor + project-delete (removed nothing)
+      2  main touch, did not ask: div:OpenRenameDuplicateExpor + project-duplicate (removed nothing)
+      9  main touch, did not ask: div:OpenRenameDuplicateExpor + project-rename (removed nothing)
+      2  main touch, did not ask: div:providerScriptedcontexta + project-build (removed nothing)
+     11  main touch, did not ask: project-duplicate (removed nothing)
+     11  main touch, did not ask: project-duplicate + project-duplicate-<a copy> (removed nothing)
+    105  main touch, did not ask: project-rename (removed nothing)
+By kind of sequence (sequences, of which removed a project):
+  main  keys  Enter five times                                 16    16
+  main  keys  Enter held                                       16    16
+  main  keys  Enter then Space                                 16    16
+  main  keys  Enter twice                                      16    16
+  main  keys  Enter twice 600 ms apart                         16    16
+  main  keys  NumpadEnter twice                                16    16
+  main  keys  Space five times                                 16    16
+  main  keys  Space held                                       16     0
+  main  keys  Space twice                                      16    16
+  main  mouse double-click                                    128   112
+  main  mouse four presses                                     64    56
+  main  mouse two presses                                     384   336
+  main  mouse two slow presses                                 64    56
+  main  touch 12 px outside the bottom edge                    36    16
+  main  touch 12 px outside the left edge                      64     4
+  main  touch 12 px outside the right edge                     64    28
+  main  touch 12 px outside the top edge                       64     0
+  main  touch 15 px outside the bottom edge                    18     0
+  main  touch 15 px outside the left edge                      32     0
+  main  touch 15 px outside the right edge                     32     0
+  main  touch 15 px outside the top edge                       32     0
+  main  touch 2 px inside the bottom edge                      32    22
+  main  touch 2 px inside the left edge                        32    28
+  main  touch 2 px inside the right edge                       32    28
+  main  touch 2 px inside the top edge                         32    28
+  main  touch 3 px outside the bottom edge                     36    32
+  main  touch 3 px outside the left edge                       64    32
+  main  touch 3 px outside the right edge                      64    56
+  main  touch 3 px outside the top edge                        64    56
+  main  touch 8 px outside the bottom edge                     36    21
+  main  touch 8 px outside the left edge                       64     7
+  main  touch 8 px outside the right edge                      64    34
+  main  touch 8 px outside the top edge                        64     0
+  main  touch 9 px outside the bottom left corner              18     2
+  main  touch 9 px outside the bottom right corner             18    16
+  main  touch 9 px outside the top left corner                 32     0
+  main  touch 9 px outside the top right corner                32     0
+  main  touch five taps                                        32    28
+  main  touch five taps 12 px outside the left edge            32     4
+  main  touch middle                                          256   224
+main: in the 1475 sequences by mouse and by tap that asked, the second press reached: THE REMOVING BUTTON x1226; no control (the card, its hidden row, the page) x217; ANOTHER CONTROL: export x32
+main: the third and later presses reached: no control (the card, its hidden row, the page) x114; Remove x88; THE REMOVING BUTTON x63; ANOTHER CONTROL: rename x2; ANOTHER CONTROL: open x1
+main: by place in the window (sequences, of which removed a project): at the bottom: 706, 384; cut by the bottom edge: 224, 196; middle: 976, 578; under the bar: 224, 196

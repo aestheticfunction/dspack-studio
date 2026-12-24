@@ -1,0 +1,9 @@
+== m4: 135 sequences of six presses at 3 sizes; projects removed 0; stored records differed after 11; a press reached a control other than Remove and the question's own in 29
+   touch16 : 135 sequences; another control reached in 29: export in 18, duplicate in 11; stored records differed after 11
+   touch1  : 0 sequences; another control reached in 0
+   mouse   : 0 sequences; another control reached in 0
+   412x915  : 7 sequences, with Remove's top 15 to 21 px below the bar's foot; the page had moved by 19 to 24 px on asking and stood 21 to 24 px from where it began after the second press; press 3 reached export after delete > Keep it x6; press 4 reached export after delete > Keep it > div:OpenRenameDuplicateExpor x1
+   844x390  : 11 sequences, with Remove's top 15 to 27 px below the bar's foot; the page had moved by 13 to 31 px on asking and stood 20 to 31 px from where it began after the second press; press 3 reached export after delete > Keep it x11
+   1024x768 : 11 sequences, with Remove's top 15 to 24 px below the bar's foot; the page had moved by 16 to 31 px on asking and stood 21 to 31 px from where it began after the second press; press 3 reached duplicate after delete > Keep it x10; press 5 reached duplicate after delete > Keep it > delete > Keep it x1
+   stored differences: local:composer.project.flows.<a new id> added x41; local:composer.projects.v1 changed x11
+   of the 106 sequences that reached no other control, the page moved in 98; in every one of them each press reached Remove, the question's own buttons or words, or no control

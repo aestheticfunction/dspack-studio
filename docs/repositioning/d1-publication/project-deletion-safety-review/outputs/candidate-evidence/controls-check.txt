@@ -1,0 +1,23 @@
+agrees  c01-remove-not-at-the-end              raw: 31 failed, 28 passed; summary 31; record 31; changes apps/composer/app/views/projects-view.tsx by 1 lines; failing: D1 x11, D2 x12, D9 x5, D14 x3
+agrees  c02-no-reach                           raw: 14 failed, 45 passed; summary 14; record 14; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D1 x10, D9 x4
+agrees  c03-half-the-reach                     raw: 14 failed, 45 passed; summary 14; record 14; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D1 x10, D9 x4
+agrees  c04-in-px-not-em                       raw:  4 failed, 55 passed; summary 4; record 4; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D9 x4
+agrees  c05-columns-swapped                    raw: 35 failed, 24 passed; summary 35; record 35; changes apps/composer/app/views/projects-view.tsx by 10 lines; failing: D1 x11, D2 x12, D6 x3, D9 x5, D10 x1, D14 x3
+agrees  c06-swapped-with-a-delay               raw: 33 failed, 26 passed; summary 33; record 33; changes apps/composer/app/views/projects-view.tsx by 13 lines; failing: D1 x11, D2 x5, D4 x5, D6 x3, D8 x1, D9 x4, D10 x1, D14 x3
+agrees  c07-focus-on-remove-it                 raw:  6 failed, 53 passed; summary 6; record 6; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D3 x3, D6 x3
+agrees  c08-focus-not-moved                    raw:  4 failed, 55 passed; summary 4; record 4; changes apps/composer/app/views/projects-view.tsx by 1 lines; failing: D3 x1, D6 x3
+agrees  c09-focus-not-given-back               raw:  3 failed, 56 passed; summary 3; record 3; changes apps/composer/app/views/projects-view.tsx by 1 lines; failing: D6 x3
+agrees  c10-focus-given-back-too-soon          raw:  3 failed, 56 passed; summary 3; record 3; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D6 x3
+agrees  c11-no-escape                          raw:  1 failed, 58 passed; summary 1; record 1; changes apps/composer/app/views/projects-view.tsx by 1 lines; failing: D6 x1
+agrees  c12-a-delay-as-well                    raw:  7 failed, 52 passed; summary 7; record 7; changes apps/composer/app/views/projects-view.tsx by 3 lines; failing: D4 x5, D8 x1, D10 x1
+agrees  c13-leaving-does-not-cancel            raw: 18 failed, 41 passed; summary 18; record 18; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D2 x7, D5 x4, D9 x4, D11 x3
+agrees  c14-leaving-when-a-press-starts        raw:  3 failed, 56 passed; summary 3; record 3; changes apps/composer/app/views/projects-view.tsx by 8 lines; failing: D11 x3
+agrees  c15-leaving-when-the-focus-is-lost     raw:  4 failed, 55 passed; summary 4; record 4; changes apps/composer/app/views/projects-view.tsx by 1 lines; failing: D8 x1, D11 x3
+agrees  c16-not-brought-into-view              raw:  6 failed, 53 passed; summary 6; record 6; changes apps/composer/app/views/projects-view.tsx by 1 lines; failing: D1 x4, D12 x2
+agrees  c17-moved-further-than-it-takes        raw: 12 failed, 47 passed; summary 12; record 12; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D1 x8, D12 x2, D13 x2
+agrees  c18-buttons-still-there                raw:  4 failed, 55 passed; summary 4; record 4; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D5 x1, D7 x3
+agrees  c19-below-the-buttons                  raw:  5 failed, 54 passed; summary 5; record 5; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D12 x2, D13 x3
+agrees  c20-does-not-say-it-is-final           raw:  3 failed, 56 passed; summary 3; record 3; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D7 x3
+agrees  c21-by-scroll-into-view                raw:  3 failed, 56 passed; summary 3; record 3; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D14 x3
+agrees  c22-under-the-application-bar          raw:  2 failed, 57 passed; summary 2; record 2; changes apps/composer/app/views/projects-view.tsx by 2 lines; failing: D12 x2
+22 controls in the summary, 22 in the record's table; 0 disagree

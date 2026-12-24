@@ -1,0 +1,4 @@
+m4    1024x768  touch16: 39 sequences of six presses; projects removed 0; a press reached another control in 11 (duplicate; with Remove's top 15 to 24 px below the bar's foot); stored records differed after 11
+m4    412x915   touch16: 48 sequences of six presses; projects removed 0; a press reached another control in 7 (export, a:; with Remove's top 15 to 21 px below the bar's foot); stored records differed after 0
+m4    844x390   touch16: 48 sequences of six presses; projects removed 0; a press reached another control in 11 (export, a:; with Remove's top 15 to 27 px below the bar's foot); stored records differed after 0
+m4    TOTAL: 135 sequences of six presses; projects removed 0; a press reached another control in 29; stored records differed after 11
