@@ -1,0 +1,416 @@
+{
+ "attempt 1 (the only attempt)": {
+  "run": {
+   "id": 51630693640,
+   "name": "ci",
+   "event": "pull_request",
+   "head_branch": "claude/zealous-feynman-l46w63",
+   "head_sha": "536efd1e722ac379391daddfc7440d072928d0a7",
+   "run_number": 663,
+   "run_attempt": 1,
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-24T17:04:24Z",
+   "run_started_at": "2026-12-24T17:04:24Z",
+   "updated_at": "2026-12-24T18:42:30Z",
+   "html_url": "https://github.com/aestheticfunction/dspack-studio/actions/runs/51630693640"
+  },
+  "pull_requests": [
+   {
+    "number": 201,
+    "head_sha": "536efd1e722ac379391daddfc7440d072928d0a7",
+    "base_ref": "main",
+    "base_sha": "b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990"
+   }
+  ],
+  "jobs": [
+   {
+    "id": 159588970991,
+    "name": "test",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-24T17:04:31Z",
+    "completed_at": "2026-12-24T18:42:30Z",
+    "head_sha": "536efd1e722ac379391daddfc7440d072928d0a7",
+    "steps": [
+     {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:32Z",
+      "completed_at": "2026-12-24T17:04:33Z"
+     },
+     {
+      "number": 2,
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:33Z",
+      "completed_at": "2026-12-24T17:04:46Z"
+     },
+     {
+      "number": 3,
+      "name": "Run pnpm/action-setup@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:46Z",
+      "completed_at": "2026-12-24T17:04:47Z"
+     },
+     {
+      "number": 4,
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:47Z",
+      "completed_at": "2026-12-24T17:04:51Z"
+     },
+     {
+      "number": 5,
+      "name": "Frozen-lockfile install",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:51Z",
+      "completed_at": "2026-12-24T17:04:55Z"
+     },
+     {
+      "number": 6,
+      "name": "Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:55Z",
+      "completed_at": "2026-12-24T17:04:56Z"
+     },
+     {
+      "number": 7,
+      "name": "Contract copies match the authoritative dspack main (sync check)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:56Z",
+      "completed_at": "2026-12-24T17:04:57Z"
+     },
+     {
+      "number": 8,
+      "name": "Astryx vocabulary drift check (report-only, local CLI)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:57Z",
+      "completed_at": "2026-12-24T17:05:03Z"
+     },
+     {
+      "number": 9,
+      "name": "Unit tests",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:05:03Z",
+      "completed_at": "2026-12-24T17:09:41Z"
+     },
+     {
+      "number": 10,
+      "name": "Type checks",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:09:41Z",
+      "completed_at": "2026-12-24T17:10:26Z"
+     },
+     {
+      "number": 11,
+      "name": "Static export (the deploy artifact)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:10:26Z",
+      "completed_at": "2026-12-24T17:11:02Z"
+     },
+     {
+      "number": 12,
+      "name": "Cache Playwright browsers",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:11:02Z",
+      "completed_at": "2026-12-24T17:11:04Z"
+     },
+     {
+      "number": 13,
+      "name": "Install Playwright chromium",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:11:04Z",
+      "completed_at": "2026-12-24T17:11:15Z"
+     },
+     {
+      "number": 14,
+      "name": "S3 interop (the independent agent against the local authority)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:11:15Z",
+      "completed_at": "2026-12-24T17:11:26Z"
+     },
+     {
+      "number": 15,
+      "name": "Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:11:26Z",
+      "completed_at": "2026-12-24T17:12:50Z"
+     },
+     {
+      "number": 16,
+      "name": "Composer static export (the agent-mode suite's artifact)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:12:50Z",
+      "completed_at": "2026-12-24T17:13:32Z"
+     },
+     {
+      "number": 17,
+      "name": "Playwright (composer hosted/demo \u2014 Build loop, surface authoring, flows, governance, hygiene)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:13:32Z",
+      "completed_at": "2026-12-24T17:22:59Z"
+     },
+     {
+      "number": 18,
+      "name": "Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:22:59Z",
+      "completed_at": "2026-12-24T17:25:36Z"
+     },
+     {
+      "number": 19,
+      "name": "Composer experimental export (interface blocks; the beta's artifact, never production's)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:25:36Z",
+      "completed_at": "2026-12-24T17:26:22Z"
+     },
+     {
+      "number": 20,
+      "name": "Playwright (composer experimental \u2014 interface blocks behind the build flag)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:26:22Z",
+      "completed_at": "2026-12-24T18:36:31Z"
+     },
+     {
+      "number": 21,
+      "name": "Composer local-only export (the local demonstration's artifact, never deployed)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:36:31Z",
+      "completed_at": "2026-12-24T18:37:15Z"
+     },
+     {
+      "number": 22,
+      "name": "Isolation (the local-only artifact carries the connected workspace; the deployable one does not)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:37:15Z",
+      "completed_at": "2026-12-24T18:37:15Z"
+     },
+     {
+      "number": 23,
+      "name": "Playwright (the local demonstration \u2014 the connected workspace against the local runner)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:37:15Z",
+      "completed_at": "2026-12-24T18:41:31Z"
+     },
+     {
+      "number": 24,
+      "name": "Playwright (composer experimental and local-only builds against the real local agent)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:41:31Z",
+      "completed_at": "2026-12-24T18:42:27Z"
+     },
+     {
+      "number": 25,
+      "name": "Upload Playwright report on failure",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-24T18:42:27Z",
+      "completed_at": "2026-12-24T18:42:27Z"
+     },
+     {
+      "number": 47,
+      "name": "Post Cache Playwright browsers",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:42:27Z",
+      "completed_at": "2026-12-24T18:42:27Z"
+     },
+     {
+      "number": 48,
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:42:27Z",
+      "completed_at": "2026-12-24T18:42:27Z"
+     },
+     {
+      "number": 49,
+      "name": "Post Run pnpm/action-setup@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:42:27Z",
+      "completed_at": "2026-12-24T18:42:27Z"
+     },
+     {
+      "number": 50,
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:42:27Z",
+      "completed_at": "2026-12-24T18:42:28Z"
+     },
+     {
+      "number": 51,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T18:42:28Z",
+      "completed_at": "2026-12-24T18:42:28Z"
+     }
+    ]
+   },
+   {
+    "id": 159588971415,
+    "name": "protocol-p0",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-24T17:04:31Z",
+    "completed_at": "2026-12-24T17:09:13Z",
+    "head_sha": "536efd1e722ac379391daddfc7440d072928d0a7",
+    "steps": [
+     {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:32Z",
+      "completed_at": "2026-12-24T17:04:34Z"
+     },
+     {
+      "number": 2,
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:34Z",
+      "completed_at": "2026-12-24T17:04:50Z"
+     },
+     {
+      "number": 3,
+      "name": "Run pnpm/action-setup@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:50Z",
+      "completed_at": "2026-12-24T17:04:51Z"
+     },
+     {
+      "number": 4,
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:51Z",
+      "completed_at": "2026-12-24T17:04:56Z"
+     },
+     {
+      "number": 5,
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:56Z",
+      "completed_at": "2026-12-24T17:04:56Z"
+     },
+     {
+      "number": 6,
+      "name": "Frozen-lockfile install",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:04:56Z",
+      "completed_at": "2026-12-24T17:05:00Z"
+     },
+     {
+      "number": 7,
+      "name": "Pinned upstream A2UI and validators (outside the workspace)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:05:00Z",
+      "completed_at": "2026-12-24T17:05:40Z"
+     },
+     {
+      "number": 8,
+      "name": "Conformance against the recorded baseline (reports, never fails the build)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:05:40Z",
+      "completed_at": "2026-12-24T17:07:40Z"
+     },
+     {
+      "number": 9,
+      "name": "S3 transcripts through the official validators (fails on a failed result or control)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:07:40Z",
+      "completed_at": "2026-12-24T17:09:09Z"
+     },
+     {
+      "number": 15,
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:09:09Z",
+      "completed_at": "2026-12-24T17:09:09Z"
+     },
+     {
+      "number": 16,
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:09:09Z",
+      "completed_at": "2026-12-24T17:09:09Z"
+     },
+     {
+      "number": 17,
+      "name": "Post Run pnpm/action-setup@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:09:09Z",
+      "completed_at": "2026-12-24T17:09:09Z"
+     },
+     {
+      "number": 18,
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:09:09Z",
+      "completed_at": "2026-12-24T17:09:10Z"
+     },
+     {
+      "number": 19,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-24T17:09:10Z",
+      "completed_at": "2026-12-24T17:09:10Z"
+     }
+    ]
+   },
+   {
+    "id": 159588973417,
+    "name": "production-hosted-ai-off",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "skipped",
+    "started_at": "2026-12-24T17:04:25Z",
+    "completed_at": "2026-12-24T17:04:25Z",
+    "head_sha": "536efd1e722ac379391daddfc7440d072928d0a7",
+    "steps": []
+   }
+  ]
+ }
+}

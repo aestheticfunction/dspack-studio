@@ -1,0 +1,12 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index e4dfee83..d06e2fc2 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -77,7 +77,6 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+ 
+   useLayoutEffect(() => {
+     keep.current?.focus({ preventScroll: true });
+-    bringIntoView(question.current!);
+   }, []);
+ 
+   // Leaving cancels: a press anywhere else, or a key that has taken the focus there. Once it is finished, not when it

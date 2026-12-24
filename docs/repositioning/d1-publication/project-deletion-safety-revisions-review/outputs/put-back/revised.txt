@@ -1,0 +1,16 @@
+revised  320x568   mouse: 128 placed, 128 asked
+revised  320x568   touch: 128 placed, 128 asked
+revised  390x844   mouse: 128 placed, 128 asked
+revised  390x844   touch: 128 placed, 128 asked
+revised  640x360   mouse: 128 placed, 128 asked
+revised  640x360   touch: 128 placed, 128 asked
+revised  844x390   mouse: 128 placed, 128 asked
+revised  844x390   touch: 128 placed, 128 asked
+revised  1024x768  mouse: 128 placed, 128 asked
+revised  1024x768  touch: 128 placed, 128 asked
+revised  1440x900  mouse: 64 placed, 64 asked
+revised  1440x900  touch: 64 placed, 64 asked
+revised  500x800   mouse: 128 placed, 128 asked
+revised  500x800   touch: 128 placed, 128 asked
+revised  1920x1080 mouse: 64 placed, 64 asked
+revised  1920x1080 touch: 64 placed, 64 asked

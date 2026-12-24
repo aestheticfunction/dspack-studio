@@ -1,0 +1,273 @@
+
+Running 4 tests using 2 workers
+
+  ✘  2 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (1.1m)
+  ✘  1 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (1.2m)
+  ✘  3 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (56.4s)
+  ✘  4 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (52.5s)
+
+
+  1) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 38
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 6,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 6,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4903/composer-project-deletion--ce361-as-near-to-the-button-there-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 52
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 3,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 6,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-export-disposable-d",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 3,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-export-disposable-d",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 6,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4903/composer-project-deletion--ff859-as-near-to-the-button-there-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 22
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-delete-disposable-a",
+    +       "project-duplicate-disposable-a",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 4,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 3,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4903/composer-project-deletion--1c60c-as-near-to-the-button-there-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 59
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-f6853c26-a6b2-488e-896a-68352f94a868",
+    +       "project-duplicate-622ee13b-73ed-47b3-8b03-bf72545a6357",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 4,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-563022e7-fdda-4878-aafa-38fd9969c804",
+    +       "project-duplicate-483bdb94-f2bc-4521-b209-1212b0c85cc8",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +       "project-duplicate-disposable-c",
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 3,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +       "project-duplicate-disposable-c",
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 4,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +       "project-duplicate-disposable-c",
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4903/composer-project-deletion--f47ca-as-near-to-the-button-there-composer-product/error-context.md
+
+  4 failed
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 

@@ -1,0 +1,4 @@
+revised: 2310 sequences; asking moved the page in 1707; presses that cancelled by reaching "Keep it": 2061 ({'touch16': 945, 'touch1': 711, 'mouse': 405}); after them the page stood within 1 px of where it began in 2061, further in 0 ({}), at most 0.0 px
+   sequences in which asking moved the page and no press cancelled (each later press met the question's own words or buttons): 1157
+172449a: 2310 sequences; asking moved the page in 1704; presses that cancelled by reaching "Keep it": 1981 ({'touch16': 894, 'touch1': 682, 'mouse': 405}); after them the page stood within 1 px of where it began in 407, further in 1574 ({'touch16': 754, 'touch1': 550, 'mouse': 270}), at most 31 px
+   sequences in which asking moved the page and no press cancelled (each later press met the question's own words or buttons): 1132

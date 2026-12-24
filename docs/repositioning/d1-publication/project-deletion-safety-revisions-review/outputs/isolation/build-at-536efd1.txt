@@ -1,0 +1,23 @@
+== h2: HEAD 536efd1e722ac379391daddfc7440d072928d0a7; uncommitted tracked changes outside docs: 0 ==
+-- contracts
+A2UI 1.0 (shadcn-v3 production contract): 27 components, 3 casualty examples
+contracts build clean
+-- packages
+-- default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 29.0s
+check-default-artifact: 30 files clean of 138 markers
+exit 0
+-- experimental
+ ✓ Compiled successfully in 34.0s
+exit 0
+-- local-only
+ ✓ Compiled successfully in 37.0s
+exit 0
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+exit 0
+done 19:03:33Z

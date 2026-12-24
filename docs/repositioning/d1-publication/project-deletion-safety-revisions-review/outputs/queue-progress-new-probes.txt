@@ -1,0 +1,11 @@
+19:27:56Z put-back ended
+20:08:10Z gap
+20:53:00Z rename-open revised
+21:03:17Z rename-open 172449a and main
+21:04:29Z other2 revised
+21:04:30Z other, and other2 revised
+21:13:27Z gap-left
+21:16:06Z zoom
+21:17:40Z zoom with something else open, and a browser's zoom
+21:20:42Z lifted-first
+21:21:28Z nudge

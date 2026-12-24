@@ -1,0 +1,201 @@
+PASS 320x568   A1 asked by mouse: the focus is on "Keep it": button:Keep it
+PASS 320x568   A2 the question is a named group: name "Remove “Review two has a considerably longer name than the others do”?"
+PASS 320x568   A3 its description says what is lost and that it is final: "Remove this project? Its screens and journeys go with it. This cannot be undone."
+PASS 320x568   A4 the group is found by role and name, with exactly two buttons in order: ["Remove it","Keep it"]
+PASS 320x568   A5 the card's own five buttons are out of the accessibility tree while it asks: 0 still exposed
+PASS 320x568   A6 and cannot take the focus: 0 can
+PASS 320x568   A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8): [{"text":"Remove it","w":95.1,"h":32,"inView":true,"uncovered":true},{"text":"Keep it","w":110,"h":32,"inView":true,"uncovered":true}]
+PASS 320x568   A8 no sideways overflow with the question open
+PASS 320x568   B1 Shift+Tab from "Keep it" goes to "Remove it", and the question stays: project-delete-confirm-rv-two
+PASS 320x568   B2 Tab from "Remove it" goes to "Keep it": button:Keep it
+PASS 320x568   B3 Tab from "Keep it" leaves and cancels; the focus is where the person went: focus on project-open-rv-three
+PASS 320x568   B4 Shift+Tab twice leaves backwards and cancels: focus on project-open-rv-two
+PASS 320x568   B5 asked by Enter: the focus is on "Keep it", shown as focused: focus-visible true; outline solid 2px
+PASS 320x568   B6 asked by Space: the focus is on "Keep it": button:Keep it
+PASS 320x568   C "Keep it" by mouse cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 320x568   C "Keep it" by tap cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 320x568   C "Keep it" by Enter cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 320x568   C "Keep it" by Space cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 320x568   C Escape on "Keep it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 320x568   C Escape on "Remove it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 320x568   C a press on the page's heading cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 320x568   C a tap on the bare page cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 320x568   C a press on another card's Rename cancels, changes nothing: open false; focus on project-rename-input-rv-one
+PASS 320x568   C another card's Remove cancels, changes nothing: open false; focus on button:Keep it
+PASS 320x568   C a press on the question's own words (which must not cancel): open true
+PASS 320x568   C after all of them and a reload, all five projects and every record are as they were: byte for byte
+PASS 320x568   D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (mouse)
+PASS 320x568   D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (tap)
+PASS 320x568   D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (Enter)
+PASS 320x568   D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (Space)
+PASS 320x568   D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (keyboard alone)
+PASS 320x568   D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 320x568   E no focus on a pressed button: "Keep it" still cancels and changes nothing
+PASS 320x568   E no focus on a pressed button: "Remove it" still removes that project and nothing else: Remove shown while asking: false
+PASS 320x568   F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed: open: none; closed: none
+PASS 390x844   A1 asked by mouse: the focus is on "Keep it": button:Keep it
+PASS 390x844   A2 the question is a named group: name "Remove “Review two has a considerably longer name than the others do”?"
+PASS 390x844   A3 its description says what is lost and that it is final: "Remove this project? Its screens and journeys go with it. This cannot be undone."
+PASS 390x844   A4 the group is found by role and name, with exactly two buttons in order: ["Remove it","Keep it"]
+PASS 390x844   A5 the card's own five buttons are out of the accessibility tree while it asks: 0 still exposed
+PASS 390x844   A6 and cannot take the focus: 0 can
+PASS 390x844   A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8): [{"text":"Remove it","w":95.1,"h":32,"inView":true,"uncovered":true},{"text":"Keep it","w":110,"h":32,"inView":true,"uncovered":true}]
+PASS 390x844   A8 no sideways overflow with the question open
+PASS 390x844   B1 Shift+Tab from "Keep it" goes to "Remove it", and the question stays: project-delete-confirm-rv-two
+PASS 390x844   B2 Tab from "Remove it" goes to "Keep it": button:Keep it
+PASS 390x844   B3 Tab from "Keep it" leaves and cancels; the focus is where the person went: focus on project-open-rv-three
+PASS 390x844   B4 Shift+Tab twice leaves backwards and cancels: focus on project-open-rv-two
+PASS 390x844   B5 asked by Enter: the focus is on "Keep it", shown as focused: focus-visible true; outline solid 2px
+PASS 390x844   B6 asked by Space: the focus is on "Keep it": button:Keep it
+PASS 390x844   C "Keep it" by mouse cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 390x844   C "Keep it" by tap cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 390x844   C "Keep it" by Enter cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 390x844   C "Keep it" by Space cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 390x844   C Escape on "Keep it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 390x844   C Escape on "Remove it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 390x844   C a press on the page's heading cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 390x844   C a tap on the bare page cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 390x844   C a press on another card's Rename cancels, changes nothing: open false; focus on project-rename-input-rv-one
+PASS 390x844   C another card's Remove cancels, changes nothing: open false; focus on button:Keep it
+PASS 390x844   C a press on the question's own words (which must not cancel): open true
+PASS 390x844   C after all of them and a reload, all five projects and every record are as they were: byte for byte
+PASS 390x844   D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (mouse)
+PASS 390x844   D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (tap)
+PASS 390x844   D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (Enter)
+PASS 390x844   D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (Space)
+PASS 390x844   D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (keyboard alone)
+PASS 390x844   D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 390x844   E no focus on a pressed button: "Keep it" still cancels and changes nothing
+PASS 390x844   E no focus on a pressed button: "Remove it" still removes that project and nothing else: Remove shown while asking: false
+PASS 390x844   F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed: open: none; closed: none
+PASS 768x1024  A1 asked by mouse: the focus is on "Keep it": button:Keep it
+PASS 768x1024  A2 the question is a named group: name "Remove “Review two has a considerably longer name than the others do”?"
+PASS 768x1024  A3 its description says what is lost and that it is final: "Remove this project? Its screens and journeys go with it. This cannot be undone."
+PASS 768x1024  A4 the group is found by role and name, with exactly two buttons in order: ["Remove it","Keep it"]
+PASS 768x1024  A5 the card's own five buttons are out of the accessibility tree while it asks: 0 still exposed
+PASS 768x1024  A6 and cannot take the focus: 0 can
+PASS 768x1024  A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8): [{"text":"Remove it","w":95.1,"h":32,"inView":true,"uncovered":true},{"text":"Keep it","w":110,"h":32,"inView":true,"uncovered":true}]
+PASS 768x1024  A8 no sideways overflow with the question open
+PASS 768x1024  B1 Shift+Tab from "Keep it" goes to "Remove it", and the question stays: project-delete-confirm-rv-two
+PASS 768x1024  B2 Tab from "Remove it" goes to "Keep it": button:Keep it
+PASS 768x1024  B3 Tab from "Keep it" leaves and cancels; the focus is where the person went: focus on project-open-rv-three
+PASS 768x1024  B4 Shift+Tab twice leaves backwards and cancels: focus on project-open-rv-two
+PASS 768x1024  B5 asked by Enter: the focus is on "Keep it", shown as focused: focus-visible true; outline solid 2px
+PASS 768x1024  B6 asked by Space: the focus is on "Keep it": button:Keep it
+PASS 768x1024  C "Keep it" by mouse cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 768x1024  C "Keep it" by tap cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 768x1024  C "Keep it" by Enter cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 768x1024  C "Keep it" by Space cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 768x1024  C Escape on "Keep it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 768x1024  C Escape on "Remove it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 768x1024  C a press on the page's heading cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 768x1024  C a tap on the bare page cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 768x1024  C a press on another card's Rename cancels, changes nothing: open false; focus on project-rename-input-rv-one
+PASS 768x1024  C another card's Remove cancels, changes nothing: open false; focus on button:Keep it
+PASS 768x1024  C a press on the question's own words (which must not cancel): open true
+PASS 768x1024  C after all of them and a reload, all five projects and every record are as they were: byte for byte
+PASS 768x1024  D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (mouse)
+PASS 768x1024  D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (tap)
+PASS 768x1024  D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (Enter)
+PASS 768x1024  D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (Space)
+PASS 768x1024  D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (keyboard alone)
+PASS 768x1024  D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 768x1024  E no focus on a pressed button: "Keep it" still cancels and changes nothing
+PASS 768x1024  E no focus on a pressed button: "Remove it" still removes that project and nothing else: Remove shown while asking: false
+PASS 768x1024  F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed: open: none; closed: none
+PASS 1440x900  A1 asked by mouse: the focus is on "Keep it": button:Keep it
+PASS 1440x900  A2 the question is a named group: name "Remove “Review two has a considerably longer name than the others do”?"
+PASS 1440x900  A3 its description says what is lost and that it is final: "Remove this project? Its screens and journeys go with it. This cannot be undone."
+PASS 1440x900  A4 the group is found by role and name, with exactly two buttons in order: ["Remove it","Keep it"]
+PASS 1440x900  A5 the card's own five buttons are out of the accessibility tree while it asks: 0 still exposed
+PASS 1440x900  A6 and cannot take the focus: 0 can
+PASS 1440x900  A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8): [{"text":"Remove it","w":95.1,"h":32,"inView":true,"uncovered":true},{"text":"Keep it","w":110,"h":32,"inView":true,"uncovered":true}]
+PASS 1440x900  A8 no sideways overflow with the question open
+PASS 1440x900  B1 Shift+Tab from "Keep it" goes to "Remove it", and the question stays: project-delete-confirm-rv-two
+PASS 1440x900  B2 Tab from "Remove it" goes to "Keep it": button:Keep it
+PASS 1440x900  B3 Tab from "Keep it" leaves and cancels; the focus is where the person went: focus on project-open-rv-three
+PASS 1440x900  B4 Shift+Tab twice leaves backwards and cancels: focus on project-open-rv-two
+PASS 1440x900  B5 asked by Enter: the focus is on "Keep it", shown as focused: focus-visible true; outline solid 2px
+PASS 1440x900  B6 asked by Space: the focus is on "Keep it": button:Keep it
+PASS 1440x900  C "Keep it" by mouse cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 1440x900  C "Keep it" by tap cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 1440x900  C "Keep it" by Enter cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 1440x900  C "Keep it" by Space cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 1440x900  C Escape on "Keep it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 1440x900  C Escape on "Remove it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 1440x900  C a press on the page's heading cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 1440x900  C a tap on the bare page cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 1440x900  C a press on another card's Rename cancels, changes nothing: open false; focus on project-rename-input-rv-one
+PASS 1440x900  C another card's Remove cancels, changes nothing: open false; focus on button:Keep it
+PASS 1440x900  C a press on the question's own words (which must not cancel): open true
+PASS 1440x900  C after all of them and a reload, all five projects and every record are as they were: byte for byte
+PASS 1440x900  D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (mouse)
+PASS 1440x900  D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (tap)
+PASS 1440x900  D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (Enter)
+PASS 1440x900  D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (Space)
+PASS 1440x900  D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (keyboard alone)
+PASS 1440x900  D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 1440x900  E no focus on a pressed button: "Keep it" still cancels and changes nothing
+PASS 1440x900  E no focus on a pressed button: "Remove it" still removes that project and nothing else: Remove shown while asking: false
+PASS 1440x900  F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed: open: none; closed: none
+PASS 2560x1440 A1 asked by mouse: the focus is on "Keep it": button:Keep it
+PASS 2560x1440 A2 the question is a named group: name "Remove “Review two has a considerably longer name than the others do”?"
+PASS 2560x1440 A3 its description says what is lost and that it is final: "Remove this project? Its screens and journeys go with it. This cannot be undone."
+PASS 2560x1440 A4 the group is found by role and name, with exactly two buttons in order: ["Remove it","Keep it"]
+PASS 2560x1440 A5 the card's own five buttons are out of the accessibility tree while it asks: 0 still exposed
+PASS 2560x1440 A6 and cannot take the focus: 0 can
+PASS 2560x1440 A7 both buttons are in view, uncovered, and at least 24 px each way (WCAG 2.5.8): [{"text":"Remove it","w":95.1,"h":32,"inView":true,"uncovered":true},{"text":"Keep it","w":110,"h":32,"inView":true,"uncovered":true}]
+PASS 2560x1440 A8 no sideways overflow with the question open
+PASS 2560x1440 B1 Shift+Tab from "Keep it" goes to "Remove it", and the question stays: project-delete-confirm-rv-two
+PASS 2560x1440 B2 Tab from "Remove it" goes to "Keep it": button:Keep it
+PASS 2560x1440 B3 Tab from "Keep it" leaves and cancels; the focus is where the person went: focus on project-open-rv-three
+PASS 2560x1440 B4 Shift+Tab twice leaves backwards and cancels: focus on project-open-rv-two
+PASS 2560x1440 B5 asked by Enter: the focus is on "Keep it", shown as focused: focus-visible true; outline solid 2px
+PASS 2560x1440 B6 asked by Space: the focus is on "Keep it": button:Keep it
+PASS 2560x1440 C "Keep it" by mouse cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 2560x1440 C "Keep it" by tap cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 2560x1440 C "Keep it" by Enter cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 2560x1440 C "Keep it" by Space cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 2560x1440 C Escape on "Keep it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 2560x1440 C Escape on "Remove it" cancels, changes nothing, and gives the focus back to Remove: open false; focus on project-delete-rv-two
+PASS 2560x1440 C a press on the page's heading cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 2560x1440 C a tap on the bare page cancels, changes nothing: open false; focus on main:Aesthetic Function ·
+PASS 2560x1440 C a press on another card's Rename cancels, changes nothing: open false; focus on project-rename-input-rv-one
+PASS 2560x1440 C another card's Remove cancels, changes nothing: open false; focus on button:Keep it
+PASS 2560x1440 C a press on the question's own words (which must not cancel): open true
+PASS 2560x1440 C after all of them and a reload, all five projects and every record are as they were: byte for byte
+PASS 2560x1440 D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (mouse)
+PASS 2560x1440 D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (tap)
+PASS 2560x1440 D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (Enter)
+PASS 2560x1440 D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (Space)
+PASS 2560x1440 D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (keyboard alone)
+PASS 2560x1440 D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 2560x1440 E no focus on a pressed button: "Keep it" still cancels and changes nothing
+PASS 2560x1440 E no focus on a pressed button: "Remove it" still removes that project and nothing else: Remove shown while asking: false
+PASS 2560x1440 F axe (WCAG 2.0 to 2.2, A and AA), the whole page with the question open: nothing that is not also found with it closed: open: none; closed: none
+revised: 200 passed, 0 failed

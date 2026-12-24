@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index e4dfee83..024e6156 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -165,7 +165,7 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
+     cancelled.current = null;
+     if (a && confirmDelete) a.then = standsAt(a.card);
+     if (!a || !c) return;
+-    if (c.focus) a.remove.focus({ preventScroll: true }); // it is shown again, and can take the focus
++    if (c.focus) a.remove.focus();
+     if (!c.scrolled) window.scrollBy({ top: standsAt(a.card) - a.at, behavior: "instant" });
+     else if (c.focus) bringIntoView(a.remove);
+   }, [confirmDelete]);
