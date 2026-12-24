@@ -1210,6 +1210,12 @@ checks on real devices. The stop is targeted independent acceptance.
 
 Record: [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), section 51; [A6-DECISIONS.md](A6-DECISIONS.md), section 31; evidence [inspector-safety-closure-evidence/](inspector-safety-closure-evidence/).
 
+### 7.55 Project Deletion Safety authorized (IS-RL-10)
+
+A bounded, priority **production** correction, authorized by the owner ([A6-DECISIONS.md](A6-DECISIONS.md), section 32): on the default build's Projects page a repeated press, tap or key on Remove
+does not remove the project. It changes the default artifact, by intent, and nothing in the experimental or local-only builds. Reconciliation, plan and criteria:
+[PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md). The stop is a draft pull request at independent acceptance. IS-RL-11 to IS-RL-16, N-9 and everything else 7.54 carries are unchanged.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

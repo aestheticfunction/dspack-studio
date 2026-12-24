@@ -895,3 +895,19 @@ default artifact unchanged in content and the increment absent. The increment is
 | **A8** | **Retained in full, mandatory before Pilot, not begun**, with fourteen additions, the final review's two among them (the page shown smaller than its natural size; the resting place on a slow device) |
 | Carried | Everything section 26 carries but F-5 and IR-RL-5; IS-RL-2 to IS-RL-5, IS-RL-9, N-10; the final review's N-13 (untested placement logic) and its recommendation that F-7 be closed by design, both for the consolidated confirmation correction |
 | Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication, paid inference; **the next increment**, which requires its own authorization |
+
+## 32. Project Deletion Safety authorized (IS-RL-10)
+
+The product owner authorized a bounded, priority production correction for **IS-RL-10**, titled provisionally Project Deletion Safety. Sections 26 to 31 stand as written.
+
+| | |
+|---|---|
+| Baseline | `main` at `b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990`, with the documentation-only closure records through `3cdbcdf`, by the established procedure |
+| **Outcome** | An ordinary repeated mouse press or tap on Remove, on the default build's Projects page, does not confirm the permanent removal of a project. **Confirming takes a distinct, deliberate interaction.** Cancellation, keyboard accessibility, focus management and intentional deletion preserved. Not by an arbitrary delay alone, nor by a nominal separation without evidence |
+| **The default artifact** | **Unlike the experimental increments before it, this one is meant to change the default artifact.** Those changes are authorized; unrelated differences are not |
+| Verification | The defect reproduced with disposable projects in local artifacts only; failing-first tests and meaningful negative controls; repeated clicks, edge taps, small and large sizes, deliberate confirmation and cancellation; data intact after a cancelled or unintended interaction; storage, identity and deletion semantics preserved; regression and artifact boundaries; read-only production verification; exact-head CI |
+| Preserved | Performance thresholds, historical records, evidence manifests and every deferred obligation |
+| Not authorized | **Any destructive action against production**; a merge, a deployment, hosted AI, a change of authority; IS-RL-11 to IS-RL-16, N-9 or any other confirmation correction |
+| Stop | A draft pull request, at **independent acceptance** |
+
+The reconciliation, the plan and the criteria are in [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md).
