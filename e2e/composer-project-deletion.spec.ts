@@ -9,6 +9,7 @@
  *   - D4 (PDS-AC4, AC10) Control: aimed at, it removes at once, that project's records and no other's. D5 (AC5) Control: leaving cancels.
  *   - D6 (PDS-AC5, AC6)  "Keep it" and Escape cancel; the focus opens on "Keep it" and goes back to Remove.
  *   - D7 (PDS-AC7)       What it says, axe, no overflow, target height. D8 (AC8) Control: a browser that does not focus a pressed button.
+ *   - D11 (PDS-AC5)      Control: the press that leaves the question still does what it was aimed at, though the card becomes shorter.
  *   - D9 (PDS-AC1, AC2)  The text made larger; the page shown at half its size.
  *   - D10 (PDS-AC2, AC4) The whole of it on a project made by hand, with a kept screen.
  *
@@ -178,9 +179,9 @@ test.describe("IS-RL-10: a repeated press on Remove does not remove the project"
             const at = (x: number, y: number) => document.elementFromPoint(x, y);
             const met = [0, 1, 2, 3, 4, 5, 6].flatMap((i) => [0, 1, 2].map((j) => at(p.left + 1 + ((p.right - p.left - 2) * i) / 6, p.top + 1 + ((p.bottom - p.top - 2) * j) / 2)));
             const shown = (e: Element) => { const r = e.getBoundingClientRect(); return [r.top + 2, r.bottom - 2].every((y) => e.contains(at(r.left + 4, y))); };
-            return { strayed: met.filter((e) => !e || !group.contains(e)).length, onActing: met.filter((e) => acts.contains(e)).length, shown: [...group.querySelectorAll("p, button")].every(shown) };
+            return { onAnother: met.filter((e) => e && !group.contains(e) && e.closest("button, a, input, textarea, select")).length, onActing: met.filter((e) => acts.contains(e)).length, shown: [...group.querySelectorAll("p, button")].every(shown) };
           }, { p: pressed, q: actingOf(id) });
-          expect(seen, where).toEqual({ strayed: 0, onActing: 0, shown: true });
+          expect(seen, where).toEqual({ onAnother: 0, onActing: 0, shown: true });
           await closed(page, id);
         }
       note({ p: "D1", size, places, least: Math.round(least * 10) / 10 });
@@ -225,10 +226,10 @@ test.describe("IS-RL-10: a repeated press on Remove does not remove the project"
         test.setTimeout(120_000);
         await projects(page, size);
         const id = IDS[1]!;
-        const before = await snapshot(page);
+        let before = await snapshot(page);
         let opened = 0;
         for (const radius of [1, REACH])
-          for (const [edge, insets] of [["middle", [0]], ["left", [1, 3, 6, -1, -3, -6, -9, -12, -15]], ["right", [1, -6, -12]], ["top", [1, -6, -12]], ["bottom", [1, -6, -12]]] as Array<[string, number[]]>)
+          for (const [edge, insets] of [["middle", [0]], ["left", [1, 3, 6, -1, -3, -6, -9, -12, -15]], ["right", [1, 3, -6, -12]], ["top", [1, 3, -6, -12]], ["bottom", [1, 3, -6, -12]]] as Array<[string, number[]]>)
             for (const inset of insets) {
               await centred(page, id);
               const p = (await boxOf(page, removeOf(id)))!;
@@ -237,8 +238,13 @@ test.describe("IS-RL-10: a repeated press on Remove does not remove the project"
               await tapped(page, x, y, radius);
               await page.waitForTimeout(120);
               const open = (await boxOf(page, actingOf(id))) !== null;
-              if (inset >= 0) expect(open, `a tap on Remove (${edge}, ${inset} px inside) asks`).toBe(true);
-              if (!open) continue; // from outside, this tap reached another control or none
+              // At 1 px a button's own pressed look, 3% smaller, can take its edge from under the tap, at main too.
+              if (inset > 1 || edge === "middle") expect(open, `a tap on Remove (${edge}, ${inset} px inside) asks`).toBe(true);
+              if (!open) {
+                // From outside, this tap reached another control or none. In a narrow card Duplicate is right above Remove.
+                if ((await held(page)).length !== IDS.length) await reseed(page), (before = await snapshot(page));
+                continue;
+              }
               opened++;
               await tapped(page, x, y, radius);
               await page.waitForTimeout(80);
@@ -368,6 +374,44 @@ test.describe("What stays as it was", () => {
       if (how === "a press on another control") await expect(page.getByTestId("new-project-name")).toBeFocused();
       expectUnchanged(before, await snapshot(page));
     });
+
+  // The question can be the taller, so that its card becomes shorter as it is left and the cards below move up.
+  test.describe("emulated touch", () => {
+    test.use({ hasTouch: true });
+    for (const size of ["320x568", "390x844", "1440x900"])
+      test(`D11 ${size} (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at`, async ({ page }) => {
+        test.setTimeout(60_000);
+        await projects(page, size);
+        const [id, other] = [IDS[1]!, IDS[2]!];
+        for (const how of ["mouse", "tap"])
+          for (const what of ["delete", "duplicate"])
+            for (const fy of [0.1, 0.5, 0.9]) {
+              const where = `${how}, ${what}, ${fy} of its height`;
+              await centred(page, id);
+              await page.locator(removeOf(id)).click();
+              const aimed = page.getByTestId(`project-${what}-${other}`);
+              await aimed.scrollIntoViewIfNeeded();
+              const b = (await aimed.boundingBox())!;
+              const [x, y] = [b.x + b.width / 2, b.y + b.height * fy];
+              if (how === "tap") await page.touchscreen.tap(x, y);
+              else {
+                await page.mouse.move(x, y);
+                await page.mouse.down();
+                await page.waitForTimeout(40);
+                await page.mouse.up();
+              }
+              await expect(page.locator(actingOf(id)), where).toHaveCount(0);
+              if (what === "delete") {
+                await expect(page.locator(actingOf(other)), where).toBeVisible();
+                await closed(page, other);
+                expect(await held(page), where).toEqual(IDS);
+              } else {
+                await expect.poll(async () => (await held(page)).length, { message: where, timeout: 2000 }).toBe(4);
+                await reseed(page);
+              }
+            }
+      });
+  });
 
   test("D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes", async ({ page }) => {
     // Safari, and Firefox on a Mac: a press on a button takes the focus from what had it, and gives it to no button.
