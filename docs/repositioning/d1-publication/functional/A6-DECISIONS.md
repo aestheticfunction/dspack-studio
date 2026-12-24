@@ -914,3 +914,20 @@ The reconciliation, the plan and the criteria are in [PROJECT-DELETION-SAFETY.md
 
 The correction is implemented and awaits independent acceptance (PROJECT-DELETION-SAFETY.md, sections 9 to 16). For the owner there: PDS-RL-4 (the production smoke removes a project it made itself), PDS-RL-5 and
 PDS-RL-7. Nothing was merged, deployed or activated, and no destructive action was tried on production.
+
+## 33. Project Deletion Safety: the independent review accepted; PDS-TR-1 and PDS-TR-2 authorized
+
+The product owner accepted the verdict of the independent review of pull request 201 at `172449a`, published at `c0aeca0` ([../project-deletion-safety-review/](../project-deletion-safety-review/)):
+**targeted revisions required**. No way was found to remove a project without meaning to; F-1 is what holds it back. Section 32 stands as written.
+
+| | |
+|---|---|
+| Authorized | **PDS-TR-1 and PDS-TR-2 only** |
+| **PDS-TR-1** (F-1) | Repeated taps at the original Remove position do not duplicate or export a project after the question was cancelled. Failing-first evidence for the band 15 to 45 px below the application bar, for three to ten presses, and for a page pinched larger; a meaningful negative control |
+| **PDS-TR-2** | The record corrected **by addition**, the PDS-AC2 shortfall and the wider extent of PDS-RL-5 included |
+| Preserved | The verified protection against accidental removal; deliberate confirmation, cancellation, the keyboard, the focus, what is stored; the original acceptance criteria, **not weakened**; RO-2's CI history and its unresolved status; every deferred obligation; A8 |
+| Limit | Two hours for the first investigation. If it needs substantially broader changes to the Projects view or to how a removal is confirmed, stop for an owner decision |
+| Not authorized | Destructive testing in production; a merge, a deployment, an activation; any next increment |
+| Stop | Pull request 201, still a draft, at **targeted independent acceptance** |
+
+The plan, the result and the corrections of the record: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), from section 17.

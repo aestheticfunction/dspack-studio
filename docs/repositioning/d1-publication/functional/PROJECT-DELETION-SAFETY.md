@@ -292,3 +292,50 @@ carry.
 ## 16. The stop
 
 A draft pull request, at **independent acceptance**. Nothing was merged, deployed or activated, no authority was changed, and no destructive action was tried on production.
+
+## 17. The independent review, and what it leads to
+
+Sections 1 to 16 stand as they were written. Where the review shows one of them wrong, section 23 says so.
+
+The review of `172449a` ([../project-deletion-safety-review/](../project-deletion-safety-review/), published at `c0aeca0`, preserved unedited, 210 of 210 checksums): **targeted revisions required**. It found no way to
+remove a project without meaning to, in 14,592 sequences unpinched and 1,573 pinched. It found one thing the correction does besides, **F-1**. The owner accepted the verdict and authorized its two revisions, and nothing else
+([A6-DECISIONS.md](A6-DECISIONS.md), section 33).
+
+**F-1.** Remove stands 15 to 45 px below the application bar and is tapped three times or more at one place. The first tap asks, and the page moves to bring the question out from under the bar. The second reaches "Keep it", which
+cancels. The page stays where it was moved to, so the third reaches what stands there now: **Duplicate, which copies the project, or Export, which downloads it.** It was reproduced here with the review's own probe before anything was changed.
+
+## 18. F-1, reconciled
+
+| Cause | Where |
+|---|---|
+| **The page that asking moved is not put back when the question is cancelled** | `RemoveQuestion`'s `scrollBy`. Nothing undoes it |
+| **The browser moves the page as well** when a card grows or shrinks, to keep what is read in place (scroll anchoring). It chooses again each time, so what it does on closing need not undo what it did on asking | The review saw it at 640 × 360 without naming it: "the rest of the movement came when the question closed" |
+| **The focus given back moves what is seen**, on a page pinched larger | `focus()` without `preventScroll`: the review's control m4 |
+
+The second and third are why taking away one call, as m4 did, left cases of each kind.
+
+## 19. Decisions
+
+| | Decision |
+|---|---|
+| **PDS-D9** | **Cancelling puts the page back.** After "Keep it", Escape, or a press on a bare part of the page, Remove stands on the screen where it stood when it was pressed. So there are only two states, and each press at one place leads from one to the other or changes nothing: **the third press is the first again**, and so is every later one. The argument does not depend on the size of the window, on where Remove stood, on how far the page is pinched, or on time |
+| **PDS-D10** | **Not when the person has moved on.** If they have scrolled the page since it asked, or left by a key or by pressing another control, the page stays where it is: putting it back would move what they are now using |
+| **PDS-D11** | The focus goes back to Remove without moving the page. Only if the person had scrolled is Remove brought into view, up or down only, by the same rule as the question |
+| **PDS-D12** | **How the question is asked does not change**: its place, its two buttons, the focus, the least move that shows it. No delay, and no press ignored |
+
+**Considered, not chosen:** not moving the page when asking (the question would open under the bar: PDS-AC6); drawing the question over the card so that nothing grows (a different design, and what the review verified would need
+verifying again); only giving the focus back without a scroll (m4: it leaves every unpinched case).
+
+## 20. Acceptance criteria of the revision
+
+PDS-AC1 to AC12 stand as written and are checked again. Added:
+
+| | Criterion |
+|---|---|
+| **PDS-AC13** Repeated, near the bar | Remove's top anywhere from the bar's foot to 50 px below it, at the sizes the page can be scrolled that far; by mouse, by a narrow and by a finger-wide contact; three to ten presses at one place: **each reaches Remove, the question's own buttons or words, or no control; every stored record is byte for byte what it was; nothing is downloaded** |
+| **PDS-AC14** Repeated, pinched larger | The same with the page pinched, with Remove near the top of what is seen and elsewhere |
+| **PDS-AC15** The page | After a cancel, Remove stands where it was pressed. After the person has scrolled, or has left by a key or another control, the page is not moved, and after "Keep it" or Escape Remove has the focus and is in view |
+| **PDS-AC16** Evidence | The new tests fail at `172449a` on those assertions. Each of the three parts of section 18, taken away again, is caught. The calls no test held (the review's m1 and m2) gain a test or are named |
+
+**Files:** `projects-view.tsx`, the spec, `docs/`. **Sequence:** this plan; the tests, seen to fail at `172449a`; the correction; the sweeps, the review's own probes and the controls; the record by addition; regression, isolation, checksums,
+production (GET only), exact-head CI. Stop at targeted independent acceptance.
