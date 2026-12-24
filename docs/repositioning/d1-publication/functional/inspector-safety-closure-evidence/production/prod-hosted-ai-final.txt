@@ -1,0 +1,9 @@
+# apps/composer/scripts/verify-hosted-ai-off.mjs, unmodified, NODE_USE_ENV_PROXY=1, a placeholder token the session proxy replaces (2026-12-24T00:59:35Z)
+(node:10319) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   active (100%) e8270b08-3e6a-466d-9ebe-2df2fa79971b: HOSTED_AI "off"
+ok   latest upload (not deployed) 11f1bee7-71ff-4436-b9c2-aa6806534ab2: HOSTED_AI "off"
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.
+exit 0

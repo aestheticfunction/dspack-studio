@@ -873,3 +873,25 @@ preserved unedited in [../inspector-safety-review/](../inspector-safety-review/)
 | Stop | Pull request 200 kept in draft, at **targeted independent acceptance** |
 
 The plan, the criteria, what was done and the corrections are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 41 onward.
+
+## 31. Inspector Interaction Safety accepted and closed
+
+The product owner accepted the final independent review of pull request 200
+([../inspector-safety-revisions-review/REVIEW.md](../inspector-safety-revisions-review/REVIEW.md), `8c66e5b`, ACCEPT) and authorized its merge, pinned to the accepted head
+`2ad50c5b02abbf808ce644b6177c887cfb2e3c7e`, its verification, and the increment's formal closure, stopping before closure, with no rerun, if main CI failed. Sections 27 to 30 stand as written.
+
+The increment merged as `b7c2a66`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51461711183). Production serves the merge (`e8270b08`), with the
+default artifact unchanged in content and the increment absent. The increment is closed ([INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), section 51).
+
+| | Decision |
+|---|---|
+| The increment | Accepted: **F-5 and IR-RL-5, the mandatory pre-Pilot corrections of section 26, are corrected**, with IS-RL-1 and IS-RL-6 to IS-RL-8, F-6, IS-TR-1 and IS-TR-2. What is left of F-5's hazard is IS-RL-16 |
+| **IS-RL-16** | **Corrected by addition; section 8 of the final review is its authoritative scope.** Three controls, not two: Withdraw approval…, Restore approval… **and a state's Remove… where other states depend on it**. Two taps from just outside the control's edge can confirm, on upright phones 280 to 375 px wide. **For Remove… the state is removed, unintended, and the declarations that depend on it are changed, without Undo.** Inherited, and narrowed by the increment. Experimental and local-only builds. **A mandatory pre-Pilot correction**, the state's Remove… first. Not implemented |
+| **IS-RL-10** | **Preserved as a priority production correction**: the default build's Projects page, where a second press on Remove permanently removes the project at every size. Not implemented |
+| The remaining pre-Pilot confirmation corrections | Preserved, none implemented: IS-RL-16 and IS-RL-11, with IS-RL-12 to IS-RL-14 and N-9 as inventoried and classified |
+| **Performance** | Overview **1.784** at `2ad50c5` (run 51360953620): **recorded as a watch-range excursion**, below the 2.1 limit, the fourth and highest of the pull request (1.737, 1.734, 1.702); the merge's run on `main` read 1.729. Every threshold and the watch range retained; nothing recalibrated |
+| **CI history** | **Eight red runs preserved**, with their logs: `3b45afc` by design; `e994782`, `a54e8d6`, `9d269c5`, `41964a8`, `afc0401` (the tests' own helper); `7eb401c`, `94f7b9c` (the second form's clipping). None rerun |
+| Reliability | IS-RL-15 unconfirmed, its cause not established; RO-1 to RO-4; the reliability checkpoint's six items, recorded, not authorized |
+| **A8** | **Retained in full, mandatory before Pilot, not begun**, with fourteen additions, the final review's two among them (the page shown smaller than its natural size; the resting place on a slow device) |
+| Carried | Everything section 26 carries but F-5 and IR-RL-5; IS-RL-2 to IS-RL-5, IS-RL-9, N-10; the final review's N-13 (untested placement logic) and its recommendation that F-7 be closed by design, both for the consolidated confirmation correction |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication, paid inference; **the next increment**, which requires its own authorization |
