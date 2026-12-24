@@ -1,0 +1,71 @@
+FULL   16 of   16  docs/blocks/stage3
+FULL   41 of   41  docs/repositioning/d1-publication/a1-c-a1-1-review/evidence   [paths by docs/repositioning/d1-publication/a1-c-a1-1-review]
+FULL   51 of   51  docs/repositioning/d1-publication/a1-c-a1-2-review/evidence   [paths by docs/repositioning/d1-publication/a1-c-a1-2-review]
+FULL   41 of   41  docs/repositioning/d1-publication/a1-review/evidence   [paths by docs/repositioning/d1-publication/a1-review]
+FULL   16 of   16  docs/repositioning/d1-publication/a3-corrections-review/evidence
+FULL   32 of   32  docs/repositioning/d1-publication/a3-review/evidence
+FULL   66 of   66  docs/repositioning/d1-publication/a4-corrections-review/evidence
+FULL   44 of   44  docs/repositioning/d1-publication/a4-review/evidence
+FULL   47 of   47  docs/repositioning/d1-publication/a4-sf1-review/evidence
+FULL  104 of  104  docs/repositioning/d1-publication/a5-corrections-review
+FULL   52 of   52  docs/repositioning/d1-publication/a5-n1-review
+FULL  125 of  125  docs/repositioning/d1-publication/a5-review
+FULL   55 of   55  docs/repositioning/d1-publication/a6-1-corrections-review
+FULL   94 of   94  docs/repositioning/d1-publication/a6-1-review
+FULL   31 of   31  docs/repositioning/d1-publication/a6-2-corrections-review
+FULL   69 of   69  docs/repositioning/d1-publication/a6-2-review
+FULL   56 of   56  docs/repositioning/d1-publication/a6-3a-corrections-review
+FULL   68 of   68  docs/repositioning/d1-publication/a6-3a-review
+FULL   65 of   65  docs/repositioning/d1-publication/a6-3b-corrections-review
+FULL   69 of   69  docs/repositioning/d1-publication/a6-3b-review
+FULL   86 of   86  docs/repositioning/d1-publication/a6a-corrections-review
+FULL  102 of  102  docs/repositioning/d1-publication/a6a-review
+FULL  129 of  129  docs/repositioning/d1-publication/f2-composer-acceptance-review/evidence
+FULL   36 of   36  docs/repositioning/d1-publication/f2-emitter-rc-review/evidence   [paths by docs/repositioning/d1-publication/f2-emitter-rc-review]
+FULL   50 of   50  docs/repositioning/d1-publication/f2-g1-generator-review/evidence
+FULL   38 of   38  docs/repositioning/d1-publication/f2-s1-review/evidence
+FULL   47 of   47  docs/repositioning/d1-publication/functional/a6-1-evidence
+FULL   22 of   22  docs/repositioning/d1-publication/functional/a6-2-architecture-evidence
+FULL   53 of   53  docs/repositioning/d1-publication/functional/a6-2-evidence
+FULL   10 of   10  docs/repositioning/d1-publication/functional/a6-2-evidence/closure
+PART   27 of   28  docs/repositioning/d1-publication/functional/a6-2-evidence/main-ci-failure   (differ 0, absent 1)
+FULL   65 of   65  docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+FULL   68 of   68  docs/repositioning/d1-publication/functional/a6-3a-evidence
+FULL   48 of   48  docs/repositioning/d1-publication/functional/a6-3a-evidence/closure
+FULL   93 of   93  docs/repositioning/d1-publication/functional/a6-3a-evidence/corrections
+FULL   98 of   98  docs/repositioning/d1-publication/functional/a6-3a-evidence/r1
+FULL  400 of  400  docs/repositioning/d1-publication/functional/a6-3b-evidence
+FULL    9 of    9  docs/repositioning/d1-publication/functional/a6-3b-evidence/ci/a51cdd4-failure
+FULL   53 of   53  docs/repositioning/d1-publication/functional/a6-3b-evidence/closure
+FULL   94 of   94  docs/repositioning/d1-publication/functional/a6-3b-evidence/corrections
+FULL   73 of   73  docs/repositioning/d1-publication/functional/a6-3b-evidence/n7/investigation
+FULL   21 of   21  docs/repositioning/d1-publication/functional/a6-architecture-evidence
+FULL   66 of   66  docs/repositioning/d1-publication/functional/inspector-safety-closure-evidence
+FULL  187 of  187  docs/repositioning/d1-publication/functional/inspector-safety-evidence
+FULL  171 of  171  docs/repositioning/d1-publication/functional/inspector-safety-final-evidence
+FULL  276 of  276  docs/repositioning/d1-publication/functional/inspector-safety-revisions-evidence
+FULL   86 of   86  docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence
+FULL  551 of  551  docs/repositioning/d1-publication/functional/interaction-readiness-evidence
+FULL   58 of   58  docs/repositioning/d1-publication/functional/interaction-readiness-evidence/closure
+FULL  168 of  168  docs/repositioning/d1-publication/functional/l-2-evidence
+FULL   16 of   16  docs/repositioning/d1-publication/functional/l-2-evidence/closure
+FULL   53 of   53  docs/repositioning/d1-publication/functional/l-2-evidence/main-ci-failure
+FULL  136 of  136  docs/repositioning/d1-publication/functional/project-deletion-safety-evidence
+FULL  273 of  273  docs/repositioning/d1-publication/functional/project-deletion-safety-revisions-evidence
+FULL  115 of  115  docs/repositioning/d1-publication/functional/recovery-ux-evidence
+FULL   56 of   56  docs/repositioning/d1-publication/functional/recovery-ux-evidence/closure
+FULL  207 of  207  docs/repositioning/d1-publication/inspector-safety-review
+FULL  234 of  234  docs/repositioning/d1-publication/inspector-safety-revisions-review
+FULL  158 of  158  docs/repositioning/d1-publication/interaction-readiness-corrections-review
+FULL  144 of  144  docs/repositioning/d1-publication/interaction-readiness-review
+FULL  211 of  211  docs/repositioning/d1-publication/interaction-readiness-second-corrections-review
+FULL   39 of   39  docs/repositioning/d1-publication/l-2-corrections-review
+FULL   66 of   66  docs/repositioning/d1-publication/l-2-review
+FULL  210 of  210  docs/repositioning/d1-publication/project-deletion-safety-review
+FULL  104 of  104  docs/repositioning/d1-publication/recovery-ux-review
+FULL   49 of   49  docs/repositioning/d1-publication/v5-final-review/evidence   [paths by docs/repositioning/d1-publication/v5-final-review]
+FULL   20 of   20  docs/repositioning/d1-publication/v6-c1-review/evidence   [paths by docs/repositioning/d1-publication/v6-c1-review]
+FULL   91 of   91  docs/repositioning/d1-publication/v6-final-review/evidence   [paths by docs/repositioning/d1-publication/v6-final-review]
+FULL   28 of   28  docs/repositioning/d1-publication/v6b-m1-review/evidence   [paths by docs/repositioning/d1-publication/v6b-m1-review]
+FULL   96 of   96  docs/repositioning/d1-publication/v6b-review/evidence   [paths by docs/repositioning/d1-publication/v6b-review]
+manifests: 70; verifying in full: 69; not in full: 1; files verified: 6633

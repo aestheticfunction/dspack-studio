@@ -1,0 +1,12 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index e4dfee83..cc61bd96 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -167,7 +167,6 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
+     if (!a || !c) return;
+     if (c.focus) a.remove.focus({ preventScroll: true }); // it is shown again, and can take the focus
+     if (!c.scrolled) window.scrollBy({ top: standsAt(a.card) - a.at, behavior: "instant" });
+-    else if (c.focus) bringIntoView(a.remove);
+   }, [confirmDelete]);
+   // Experimental only (D1.3a): how many compositions on this device go with the project, read when Remove is pressed;
+   // null when they could not be counted.

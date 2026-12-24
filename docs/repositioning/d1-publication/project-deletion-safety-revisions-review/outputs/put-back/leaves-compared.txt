@@ -1,0 +1,15 @@
+tab        : 112 pairs of the same leave; the page moved on leaving at the head in 46, at 172449a in 42; by the same amount within 1.5 px in 108, 1.5 to 2.5 px apart in 4, further apart in 0
+other      : 104 pairs of the same leave; the page moved on leaving at the head in 36, at 172449a in 36; by the same amount within 1.5 px in 82, 1.5 to 2.5 px apart in 22, further apart in 0
+scroll+tab : 112 pairs of the same leave; the page moved on leaving at the head in 70, at 172449a in 58; by the same amount within 1.5 px in 100, 1.5 to 2.5 px apart in 0, further apart in 12
+      ('320x568', 'touch', 0, 'bar:21'): head -20 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-two / project-open-rv-two
+      ('320x568', 'touch', 0, 'bar:39'): head -20 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-two / project-open-rv-two
+      ('320x568', 'touch', 2, 'bar:21'): head -20 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-four / project-open-rv-four
+      ('320x568', 'touch', 2, 'bar:39'): head -20 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-four / project-open-rv-four
+      ('390x844', 'touch', 0, 'bar:21'): head -5 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-two / project-open-rv-two
+      ('390x844', 'touch', 0, 'bar:39'): head -5 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-two / project-open-rv-two
+      ('390x844', 'touch', 2, 'bar:21'): head -5 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-four / project-open-rv-four
+      ('390x844', 'touch', 2, 'bar:39'): head -5 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-four / project-open-rv-four
+      ('500x800', 'touch', 0, 'bar:21'): head -24 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-two / project-open-rv-two
+      ('500x800', 'touch', 0, 'bar:39'): head -24 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-two / project-open-rv-two
+      ('500x800', 'touch', 2, 'bar:21'): head -23 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-four / project-open-rv-four
+      ('500x800', 'touch', 2, 'bar:39'): head -23 (the person had moved it 45), 172449a 0 (45); focus project-open-rv-four / project-open-rv-four

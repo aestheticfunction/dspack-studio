@@ -1,0 +1,57 @@
+== revised: 2048 tried; Remove could not be placed in 256; did not ask in 0; no bare place or other control in view in 8; left in 1784
+   sizes ['320x568', '390x844', '500x800', '640x360', '844x390', '1024x768', '1440x900', '1920x1080']; modes ['mouse', 'touch']; places ['bar:21', 'bar:39', 'bottom', 'mid']
+   stored records differed after 0; question not closed in 0; page moved sideways in 0; asking had moved the page in 986
+   keep                  :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 112; left alone by the cancel 50; Remove in view 112; focus {'Remove': 112}; off by at most 0 px
+   escape                :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 112; left alone by the cancel 50; Remove in view 112; focus {'Remove': 112}; off by at most 0 px
+   enter                 :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 112; left alone by the cancel 50; Remove in view 112; focus {'Remove': 112}; off by at most 0 px
+   bare                  :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 112; left alone by the cancel 50; Remove in view 112; focus {'the page': 112}; off by at most 0 px
+   tab                   :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 40; left alone by the cancel 66; Remove in view 104; focus {'project-open': 112}; off by at most 588 px
+   other                 :  104 (asking had moved the page in 56; the person's scroll moved it in 0); put back 28; left alone by the cancel 68; Remove in view 92; focus {'project-rename-input': 104}; off by at most 531 px
+   scroll+keep           :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 70; Remove in view 112; focus {'Remove': 112}; off by at most 117 px
+      after the person's scroll the cancel moved the page in 42: by [-39, -24, -23, -20, -13, -5]...; Remove in view after in 42; with the focus on Remove in 42
+   scroll-up+keep        :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 70; Remove in view 112; focus {'Remove': 112}; off by at most 94 px; {'keep (out of view: Escape)': 32}
+      after the person's scroll the cancel moved the page in 42: by [7, 13, 18, 26, 33, 38]...; Remove in view after in 42; with the focus on Remove in 42
+   far+escape            :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 39; Remove in view 112; focus {'Remove': 112}; off by at most 810 px
+      after the person's scroll the cancel moved the page in 73: by [-775, -699, -677, -673, -652, -634]...; Remove in view after in 73; with the focus on Remove in 73
+   far-up+escape         :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 20; Remove in view 112; focus {'Remove': 112}; off by at most 779 px
+      after the person's scroll the cancel moved the page in 92: by [23, 65, 73, 83, 84, 90]...; Remove in view after in 92; with the focus on Remove in 92
+   scroll+bare           :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 72; Remove in view 101; focus {'the page': 112}; off by at most 117 px
+      after the person's scroll the cancel moved the page in 40: by [-24, -23, -20, -5, 7, 26]...; Remove in view after in 31; with the focus on Remove in 0
+   scroll+tab            :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 42; Remove in view 93; focus {'project-open': 112}; off by at most 588 px
+   there-and-back+keep   :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 112; left alone by the cancel 50; Remove in view 112; focus {'Remove': 112}; off by at most 0 px
+   arrows+escape         :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 68; Remove in view 112; focus {'Remove': 112}; off by at most 177 px
+      after the person's scroll the cancel moved the page in 44: by [-99, -81, -80, -73, -53, 7]...; Remove in view after in 44; with the focus on Remove in 44
+   one-px+keep           :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 112; left alone by the cancel 50; Remove in view 112; focus {'Remove': 112}; off by at most 0 px
+   two-px+keep           :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 8; left alone by the cancel 78; Remove in view 112; focus {'Remove': 112}; off by at most 59 px
+      after the person's scroll the cancel moved the page in 34: by [-7, -2, 5, 20, 26]...; Remove in view after in 34; with the focus on Remove in 34
+== 172449a: 2048 tried; Remove could not be placed in 259; did not ask in 0; no bare place or other control in view in 8; left in 1781
+   sizes ['320x568', '390x844', '500x800', '640x360', '844x390', '1024x768', '1440x900', '1920x1080']; modes ['mouse', 'touch']; places ['bar:21', 'bar:39', 'bottom', 'mid']
+   stored records differed after 0; question not closed in 0; page moved sideways in 0; asking had moved the page in 986
+   keep                  :  111 (asking had moved the page in 61; the person's scroll moved it in 0); put back 29; left alone by the cancel 98; Remove in view 111; focus {'Remove': 111}; off by at most 59.6 px
+      NOT PUT BACK in 82: e.g. [('320x568', 'mouse', 0, 'bar:21', 23, -19, -6), ('320x568', 'mouse', 0, 'bottom', -37.3, 37, 0), ('320x568', 'mouse', 2, 'bar:21', 23, -19, -6), ('320x568', 'mouse', 2, 'bottom', -37.3, 37, 0)]
+   escape                :  111 (asking had moved the page in 62; the person's scroll moved it in 0); put back 23; left alone by the cancel 102; Remove in view 111; focus {'Remove': 111}; off by at most 59.6 px
+      NOT PUT BACK in 88: e.g. [('320x568', 'mouse', 0, 'bar:21', 17.4, -18, 0), ('320x568', 'mouse', 0, 'bottom', -35, 37, 0), ('320x568', 'mouse', 2, 'bar:21', 19, -19, 0), ('320x568', 'mouse', 2, 'bottom', -35, 37, 0)]
+   enter                 :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 50; left alone by the cancel 90; Remove in view 112; focus {'Remove': 112}; off by at most 57 px
+      NOT PUT BACK in 62: e.g. [('320x568', 'mouse', 0, 'bar:21', 19, -19, 0), ('320x568', 'mouse', 0, 'bottom', -35.7, 36, 0), ('320x568', 'mouse', 2, 'bar:21', 19, -19, 0), ('320x568', 'mouse', 2, 'bottom', -37, 37, 0)]
+   bare                  :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 0; left alone by the cancel 90; Remove in view 112; focus {'the page': 112}; off by at most 56.7 px
+      NOT PUT BACK in 112: e.g. [('320x568', 'mouse', 0, 'bar:21', 21, -19, 0), ('320x568', 'mouse', 0, 'bar:39', 3, -1, 0), ('320x568', 'mouse', 0, 'mid', 2, 0, 0), ('320x568', 'mouse', 0, 'bottom', -35.7, 36, 0)]
+   tab                   :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 7; left alone by the cancel 70; Remove in view 104; focus {'project-open': 112}; off by at most 590 px
+   other                 :  104 (asking had moved the page in 56; the person's scroll moved it in 0); put back 0; left alone by the cancel 68; Remove in view 91; focus {'project-rename-input': 104}; off by at most 531 px
+   scroll+keep           :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 70; Remove in view 94; focus {'Remove': 112}; off by at most 117 px
+      after the person's scroll the cancel moved the page in 42: by [-39, -26, -24, -23, -20, -13]...; Remove in view after in 24; with the focus on Remove in 42
+      FOCUS ON A REMOVE OUT OF VIEW in 18: e.g. [('320x568', 'mouse', 0, 'bar:21', 60, -20), ('320x568', 'mouse', 0, 'bar:39', 60, -20), ('320x568', 'mouse', 2, 'bar:21', 60, -20), ('320x568', 'mouse', 2, 'bar:39', 60, -20)]
+   scroll-up+keep        :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 2; left alone by the cancel 71; Remove in view 112; focus {'Remove': 112}; off by at most 489 px; {'keep (out of view: Escape)': 32}
+      after the person's scroll the cancel moved the page in 41: by [2, 4, 5, 7, 9, 23]...; Remove in view after in 41; with the focus on Remove in 41
+   far+escape            :  111 (asking had moved the page in 62; the person's scroll moved it in 111); put back 12; left alone by the cancel 40; Remove in view 111; focus {'Remove': 111}; off by at most 730 px
+      after the person's scroll the cancel moved the page in 71: by [-1181, -1084, -1083, -1081, -1037, -1023]...; Remove in view after in 71; with the focus on Remove in 71
+   far-up+escape         :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 27; left alone by the cancel 20; Remove in view 112; focus {'Remove': 112}; off by at most 732 px
+      after the person's scroll the cancel moved the page in 92: by [11, 225, 236, 251, 254, 257]...; Remove in view after in 92; with the focus on Remove in 92
+   scroll+bare           :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 86; Remove in view 93; focus {'the page': 112}; off by at most 116.7 px
+      after the person's scroll the cancel moved the page in 26: by [-24, -23, -20, -5, 7, 26]...; Remove in view after in 22; with the focus on Remove in 0
+   scroll+tab            :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 54; Remove in view 82; focus {'project-open': 112}; off by at most 590 px
+   there-and-back+keep   :  112 (asking had moved the page in 62; the person's scroll moved it in 0); put back 37; left alone by the cancel 90; Remove in view 112; focus {'Remove': 112}; off by at most 57 px
+   arrows+escape         :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 0; left alone by the cancel 72; Remove in view 112; focus {'Remove': 112}; off by at most 386 px
+      after the person's scroll the cancel moved the page in 40: by [-488, -487, -485, -484, -483, -466]...; Remove in view after in 40; with the focus on Remove in 40
+   one-px+keep           :  112 (asking had moved the page in 63; the person's scroll moved it in 0); put back 28; left alone by the cancel 78; Remove in view 112; focus {'Remove': 112}; off by at most 58 px
+   two-px+keep           :  112 (asking had moved the page in 62; the person's scroll moved it in 112); put back 4; left alone by the cancel 94; Remove in view 112; focus {'Remove': 112}; off by at most 61.5 px
+      after the person's scroll the cancel moved the page in 18: by [-7, -2, 5, 20, 26]...; Remove in view after in 18; with the focus on Remove in 18

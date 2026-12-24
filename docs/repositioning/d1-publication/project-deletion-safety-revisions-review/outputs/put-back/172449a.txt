@@ -1,0 +1,16 @@
+172449a  320x568   mouse: 128 placed, 128 asked
+172449a  320x568   touch: 126 placed, 126 asked
+172449a  390x844   mouse: 128 placed, 128 asked
+172449a  390x844   touch: 128 placed, 128 asked
+172449a  640x360   mouse: 128 placed, 128 asked
+172449a  640x360   touch: 127 placed, 127 asked
+172449a  844x390   mouse: 128 placed, 128 asked
+172449a  844x390   touch: 128 placed, 128 asked
+172449a  1024x768  mouse: 128 placed, 128 asked
+172449a  1024x768  touch: 128 placed, 128 asked
+172449a  1440x900  mouse: 64 placed, 64 asked
+172449a  1440x900  touch: 64 placed, 64 asked
+172449a  500x800   mouse: 128 placed, 128 asked
+172449a  500x800   touch: 128 placed, 128 asked
+172449a  1920x1080 mouse: 64 placed, 64 asked
+172449a  1920x1080 touch: 64 placed, 64 asked

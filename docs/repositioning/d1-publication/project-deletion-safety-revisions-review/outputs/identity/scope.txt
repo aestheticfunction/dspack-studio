@@ -1,0 +1,17 @@
+PR #201 at 536efd1e against 172449ac (the head first reviewed): what changed
+    485 A
+      5 M
+
+outside docs/:
+56	23	apps/composer/app/views/projects-view.tsx
+347	0	e2e/composer-project-deletion.spec.ts
+
+under docs/, files with deleted lines:
+(none above this line means none)
+
+records changed (added, deleted, path):
+24	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+221	0	docs/repositioning/d1-publication/functional/PROJECT-DELETION-SAFETY.md
+10	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+
+the first review's directory: git tree at c0aeca07 87bac3105b1a1cd158ab9e3dd774c3cbd94f5e7c, at 536efd1e 87bac3105b1a1cd158ab9e3dd774c3cbd94f5e7c

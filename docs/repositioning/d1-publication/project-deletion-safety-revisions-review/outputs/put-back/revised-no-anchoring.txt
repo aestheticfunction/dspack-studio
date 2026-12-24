@@ -1,0 +1,10 @@
+revised-no-anchoring 320x568   mouse: 128 placed, 128 asked
+revised-no-anchoring 320x568   touch: 128 placed, 128 asked
+revised-no-anchoring 390x844   mouse: 128 placed, 128 asked
+revised-no-anchoring 390x844   touch: 128 placed, 128 asked
+revised-no-anchoring 844x390   mouse: 128 placed, 128 asked
+revised-no-anchoring 844x390   touch: 128 placed, 128 asked
+revised-no-anchoring 1024x768  mouse: 128 placed, 128 asked
+revised-no-anchoring 1024x768  touch: 128 placed, 128 asked
+revised-no-anchoring 1440x900  mouse: 64 placed, 64 asked
+revised-no-anchoring 1440x900  touch: 64 placed, 64 asked

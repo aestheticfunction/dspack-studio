@@ -1,0 +1,17 @@
+1146 leaves with scroll anchoring off; sizes ['320x568', '390x844', '844x390', '1024x768', '1440x900']
+   keep                  :   72; the leave moved the page in 42; Remove within 1 px of where it was pressed in 72
+   escape                :   72; the leave moved the page in 42; Remove within 1 px of where it was pressed in 72
+   enter                 :   72; the leave moved the page in 42; Remove within 1 px of where it was pressed in 72
+   bare                  :   72; the leave moved the page in 42; Remove within 1 px of where it was pressed in 72
+   tab                   :   72; the leave moved the page in 26; focus {'project-open': 72}
+   other                 :   66; the leave moved the page in 22; focus {'project-rename-input': 66}
+   scroll+keep           :   72; the leave moved the page in 22: Remove would otherwise have been out of view in 22 of them, and in 22 of those it was moved no further than to the bar's foot or to 12 px above the window's bottom edge; moved though it was in view in 0; left alone and out of view in 0; Remove in view after in 72; focus on Remove in 72
+   scroll-up+keep        :   72; the leave moved the page in 20: Remove would otherwise have been out of view in 20 of them, and in 20 of those it was moved no further than to the bar's foot or to 12 px above the window's bottom edge; moved though it was in view in 0; left alone and out of view in 0; Remove in view after in 72; focus on Remove in 72
+   far+escape            :   72; the leave moved the page in 42: Remove would otherwise have been out of view in 42 of them, and in 42 of those it was moved no further than to the bar's foot or to 12 px above the window's bottom edge; moved though it was in view in 0; left alone and out of view in 0; Remove in view after in 72; focus on Remove in 72
+   far-up+escape         :   72; the leave moved the page in 60: Remove would otherwise have been out of view in 60 of them, and in 60 of those it was moved no further than to the bar's foot or to 12 px above the window's bottom edge; moved though it was in view in 0; left alone and out of view in 0; Remove in view after in 72; focus on Remove in 72
+   scroll+bare           :   72; the leave moved the page in 0; focus {'main:Aesthetic Functi': 72}
+   scroll+tab            :   72; the leave moved the page in 28; focus {'project-open': 72}
+   there-and-back+keep   :   72; the leave moved the page in 42; Remove within 1 px of where it was pressed in 72
+   arrows+escape         :   72; the leave moved the page in 24: Remove would otherwise have been out of view in 24 of them, and in 24 of those it was moved no further than to the bar's foot or to 12 px above the window's bottom edge; moved though it was in view in 0; left alone and out of view in 0; Remove in view after in 72; focus on Remove in 72
+   one-px+keep           :   72; the leave moved the page in 42; Remove within 1 px of where it was pressed in 72
+   two-px+keep           :   72; the leave moved the page in 0: Remove would otherwise have been out of view in 0 of them, and in 0 of those it was moved no further than to the bar's foot or to 12 px above the window's bottom edge; moved though it was in view in 0; left alone and out of view in 0; Remove in view after in 72; focus on Remove in 72

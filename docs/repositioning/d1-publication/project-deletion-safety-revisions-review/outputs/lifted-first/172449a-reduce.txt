@@ -1,0 +1,97 @@
+172449a reduce 390x844 rv-two 0 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 390x844 rv-two 0 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 0 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 0 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 0 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[-0.1] > duplicate[-0.2] > duplicate[-0.2] > duplicate[-0.3] > duplicate[-0.4] | stored changed
+172449a reduce 390x844 rv-two 0 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[-0.1] > duplicate[-0.2] > duplicate[-0.2] > duplicate[-0.3] > duplicate[-0.4] | stored changed
+172449a reduce 390x844 rv-two 14 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 390x844 rv-two 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 14 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 14 px in, 5 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-two 14 px in, 6 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 0 px in, 1 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 0 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 0 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 0 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 0 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[0.5] > duplicate > duplicate[0.5] > duplicate > duplicate[0.5] | stored changed
+172449a reduce 390x844 rv-four 0 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[0.5] > duplicate > duplicate[0.5] > duplicate > duplicate[0.5] | stored changed
+172449a reduce 390x844 rv-four 14 px in, 1 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 14 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 14 px in, 5 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 390x844 rv-four 14 px in, 6 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-two 0 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 600x960 rv-two 0 px in, 2 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-two 0 px in, 3 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-two 0 px in, 4 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-two 0 px in, 5 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-two 0 px in, 6 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-two 14 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 600x960 rv-two 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-two 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-two 14 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-two 14 px in, 5 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-two 14 px in, 6 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 0 px in, 1 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-four 0 px in, 2 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 0 px in, 3 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 0 px in, 4 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 0 px in, 5 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 0 px in, 6 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 14 px in, 1 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-four 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-four 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-four 14 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 600x960 rv-four 14 px in, 5 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 600x960 rv-four 14 px in, 6 px above: card not lifted at the first tap; did not ask; export+a: > export+a: > export+a: > export+a: > export+a: > export+a:
+172449a reduce 768x1024 rv-two 0 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 768x1024 rv-two 0 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-two 0 px in, 3 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[318.1] > duplicate[318.1] > duplicate[636.1] > duplicate[636.1] > duplicate[954.2] | stored changed
+172449a reduce 768x1024 rv-two 0 px in, 4 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[318.1] > duplicate[318.1] > duplicate[636.1] > duplicate[636.1] > duplicate[954.2] | stored changed
+172449a reduce 768x1024 rv-two 0 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[318.1] > duplicate[318.1] > duplicate[636.1] > duplicate[636.1] > duplicate[954.2] | stored changed
+172449a reduce 768x1024 rv-two 0 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[318.1] > duplicate[318.1] > duplicate[636.1] > duplicate[636.1] > duplicate[954.2] | stored changed
+172449a reduce 768x1024 rv-two 14 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 768x1024 rv-two 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-two 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-two 14 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-two 14 px in, 5 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-two 14 px in, 6 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 0 px in, 1 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 0 px in, 2 px above: card not lifted at the first tap; did not ask; duplicate > rv[183.5] > rv[183.5] > rv[183.5] > rv[183.5] > rv[183.5] | stored changed
+172449a reduce 768x1024 rv-four 0 px in, 3 px above: card not lifted at the first tap; did not ask; duplicate > div:OpenRe[183.5] > div:OpenRe[183.5] > div:OpenRe[183.5] > div:OpenRe[183.5] > div:OpenRe[183.5] | stored changed
+172449a reduce 768x1024 rv-four 0 px in, 4 px above: card not lifted at the first tap; did not ask; duplicate > delete[183.5] > button:Kee[183.5] > delete[183.5] > button:Kee[183.5] > delete[183.5] | stored changed
+172449a reduce 768x1024 rv-four 0 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > delete[183.5] > button:Kee[183.5] > delete[183.5] > button:Kee[183.5] > delete[183.5] | stored changed
+172449a reduce 768x1024 rv-four 0 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > delete[183.5] > button:Kee[183.5] > delete[183.5] > button:Kee[183.5] > delete[183.5] | stored changed
+172449a reduce 768x1024 rv-four 14 px in, 1 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 14 px in, 4 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 14 px in, 5 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 768x1024 rv-four 14 px in, 6 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 1024x768 rv-two 0 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 1024x768 rv-two 0 px in, 2 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 0 px in, 3 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 0 px in, 4 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 0 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 0 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 14 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 1024x768 rv-two 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 1024x768 rv-two 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 1024x768 rv-two 14 px in, 4 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 14 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-two 14 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > duplicate[342.1] > duplicate[342.1] > duplicate[366.1] > duplicate[684.1] | stored changed
+172449a reduce 1024x768 rv-four 0 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 1024x768 rv-four 0 px in, 2 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 0 px in, 3 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 0 px in, 4 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 0 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 0 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 14 px in, 1 px above: card not lifted at the first tap; did not ask; div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe > div:OpenRe
+172449a reduce 1024x768 rv-four 14 px in, 2 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 1024x768 rv-four 14 px in, 3 px above: card not lifted at the first tap; asked; delete > button:Kee > delete > button:Kee > delete > button:Kee
+172449a reduce 1024x768 rv-four 14 px in, 4 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 14 px in, 5 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a reduce 1024x768 rv-four 14 px in, 6 px above: card not lifted at the first tap; did not ask; duplicate > duplicate[24] > span:A des[84] > span:A des[84] > span:A des[84] > span:A des[84] | stored changed
+172449a, reduce: 96 sequences of six taps; the card was lifted at the first tap in 0; the first tap asked in 43; of those, a later tap reached another control in 0, and stored records differed after 0

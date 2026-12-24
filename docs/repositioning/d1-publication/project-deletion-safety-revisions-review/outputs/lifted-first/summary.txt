@@ -1,0 +1,5 @@
+revised, no-preference: 96 sequences of six taps; the card was lifted at the first tap in 0; the first tap asked in 43; of those, a later tap reached another control in 0, and stored records differed after 0
+172449a, no-preference: 96 sequences of six taps; the card was lifted at the first tap in 96; the first tap asked in 51; of those, a later tap reached another control in 15, and stored records differed after 10
+00bf1b1, no-preference: 96 sequences of six taps; the card was lifted at the first tap in 96; the first tap asked in 51; of those, a later tap reached another control in 15, and stored records differed after 10
+revised, reduce: 96 sequences of six taps; the card was lifted at the first tap in 0; the first tap asked in 43; of those, a later tap reached another control in 0, and stored records differed after 0
+172449a, reduce: 96 sequences of six taps; the card was lifted at the first tap in 0; the first tap asked in 43; of those, a later tap reached another control in 0, and stored records differed after 0

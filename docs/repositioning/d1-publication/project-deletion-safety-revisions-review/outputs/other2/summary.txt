@@ -1,0 +1,86 @@
+== revised: 1980 sequences of six presses (0 more could not be placed); sizes ['320x568', '390x844', '640x360', '768x1024', '844x390', '1024x768']; 1436 whose first press asked
+   projects removed: 0
+   after asking, a later press reached another control in 20: {'duplicate': 13, 'a:': 7, 'export': 7}; copies made in 13 (37 copies); a file downloaded in 7
+      question:next  2 px above Remove                        touch16: asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  2 px above Remove                        touch1 : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  4 px above Remove, the middle of the gap touch16: asked  18; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  4 px above Remove, the middle of the gap touch1 : asked  18; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  Remove's middle                          touch16: asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  Remove's middle                          touch1 : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  Remove's middle                          mouse  : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  3 px inside Remove's top edge            touch16: asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  3 px inside Remove's top edge            touch1 : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  3 px inside Remove's top edge            mouse  : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  3 px inside Remove's bottom edge         touch16: asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  3 px inside Remove's bottom edge         touch1 : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:next  3 px inside Remove's bottom edge         mouse  : asked  24; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 7 px)
+      question:prev  2 px above Remove                        touch16: asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 21 (by up to 26.5 px)
+      question:prev  2 px above Remove                        touch1 : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 21 (by up to 26.5 px)
+      question:prev  4 px above Remove, the middle of the gap touch16: asked  32; a later press reached another control in  1 (duplicate); after the first cancel Remove stood lower in  0, higher in 19 (by up to 26.5 px)
+      question:prev  4 px above Remove, the middle of the gap touch1 : asked  32; a later press reached another control in  1 (duplicate); after the first cancel Remove stood lower in  0, higher in 18 (by up to 26.5 px)
+      question:prev  Remove's middle                          touch16: asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 22 (by up to 26.5 px)
+      question:prev  Remove's middle                          touch1 : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 22 (by up to 26.5 px)
+      question:prev  Remove's middle                          mouse  : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 22 (by up to 26.5 px)
+      question:prev  3 px inside Remove's top edge            touch16: asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 21 (by up to 26.5 px)
+      question:prev  3 px inside Remove's top edge            touch1 : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 21 (by up to 26.5 px)
+      question:prev  3 px inside Remove's top edge            mouse  : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 20 (by up to 26.5 px)
+      question:prev  3 px inside Remove's bottom edge         touch16: asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 22 (by up to 26.5 px)
+      question:prev  3 px inside Remove's bottom edge         touch1 : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 22 (by up to 26.5 px)
+      question:prev  3 px inside Remove's bottom edge         mouse  : asked  36; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 23 (by up to 26.5 px)
+      rename:prev    2 px above Remove                        touch16: asked  36; a later press reached another control in  8 (a:, duplicate, export); after the first cancel Remove stood lower in 15 (by up to 5 px), higher in  3 (by up to 19 px)
+      rename:prev    2 px above Remove                        touch1 : asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  3 (by up to 19 px)
+      rename:prev    4 px above Remove, the middle of the gap touch16: asked  26; a later press reached another control in  5 (a:, duplicate, export); after the first cancel Remove stood lower in 10 (by up to 5 px), higher in  2 (by up to 19 px)
+      rename:prev    4 px above Remove, the middle of the gap touch1 : asked  14; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  2 (by up to 19 px)
+      rename:prev    Remove's middle                          touch16: asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 15 (by up to 5 px), higher in  0
+      rename:prev    Remove's middle                          touch1 : asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 15 (by up to 5 px), higher in  0
+      rename:prev    Remove's middle                          mouse  : asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 16 (by up to 5 px), higher in  0
+      rename:prev    3 px inside Remove's top edge            touch16: asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 15 (by up to 5 px), higher in  0
+      rename:prev    3 px inside Remove's top edge            touch1 : asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  3 (by up to 19 px)
+      rename:prev    3 px inside Remove's top edge            mouse  : asked  20; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in  3 (by up to 19 px)
+      rename:prev    3 px inside Remove's bottom edge         touch16: asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 15 (by up to 5 px), higher in  0
+      rename:prev    3 px inside Remove's bottom edge         touch1 : asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 15 (by up to 5 px), higher in  0
+      rename:prev    3 px inside Remove's bottom edge         mouse  : asked  33; a later press reached another control in  0; after the first cancel Remove stood lower in 16 (by up to 5 px), higher in  0
+      rename:same    2 px above Remove                        touch16: asked  36; a later press reached another control in  4 (a:, duplicate, export); after the first cancel Remove stood lower in  8 (by up to 5 px), higher in 15 (by up to 19 px)
+      rename:same    2 px above Remove                        touch1 : asked  26; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 15 (by up to 19 px)
+      rename:same    4 px above Remove, the middle of the gap touch16: asked  26; a later press reached another control in  1 (a:, export); after the first cancel Remove stood lower in  3 (by up to 5 px), higher in 11 (by up to 19 px)
+      rename:same    4 px above Remove, the middle of the gap touch1 : asked  20; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 10 (by up to 19 px)
+      rename:same    Remove's middle                          touch16: asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in 10 (by up to 5 px), higher in  0
+      rename:same    Remove's middle                          touch1 : asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in  8 (by up to 5 px), higher in  0
+      rename:same    Remove's middle                          mouse  : asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in  8 (by up to 5 px), higher in  0
+      rename:same    3 px inside Remove's top edge            touch16: asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in  8 (by up to 5 px), higher in  0
+      rename:same    3 px inside Remove's top edge            touch1 : asked  26; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 15 (by up to 19 px)
+      rename:same    3 px inside Remove's top edge            mouse  : asked  26; a later press reached another control in  0; after the first cancel Remove stood lower in  0, higher in 12 (by up to 19 px)
+      rename:same    3 px inside Remove's bottom edge         touch16: asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in 10 (by up to 5 px), higher in  0
+      rename:same    3 px inside Remove's bottom edge         touch1 : asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in 10 (by up to 5 px), higher in  0
+      rename:same    3 px inside Remove's bottom edge         mouse  : asked  21; a later press reached another control in  0; after the first cancel Remove stood lower in  8 (by up to 5 px), higher in  0
+   of the sequences whose first press asked, by where Remove was pressed and what was open:
+      inside Remove       question mouse  : asked  180; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      inside Remove       question touch1 : asked  180; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      inside Remove       question touch16: asked  180; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      inside Remove       rename   mouse  : asked  154; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      inside Remove       rename   touch1 : asked  155; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      inside Remove       rename   touch16: asked  162; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      in the gap above it question mouse  : asked    0; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      in the gap above it question touch1 : asked  110; a later press reached another control in   1; copies in   1; a file downloaded in   0
+      in the gap above it question touch16: asked  110; a later press reached another control in   1; copies in   1; a file downloaded in   0
+      in the gap above it rename   mouse  : asked    0; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      in the gap above it rename   touch1 : asked   81; a later press reached another control in   0; copies in   0; a file downloaded in   0
+      in the gap above it rename   touch16: asked  124; a later press reached another control in  18; copies in  11; a file downloaded in   7
+   Remove stood 3 to 7 px lower after the first cancel in 205 of them, with open: {'rename': 205}; pressed inside Remove 169, of which reached another control 0; tapped in the gap 36, of which reached another control 18
+   with a question open, Remove after the first cancel, from where it was pressed (lower is positive): from -26.5 to 0.5 px
+   with a rename open, Remove after the first cancel, from where it was pressed (lower is positive): from -19 to 5 px
+   first press did not ask in 544:
+      2 px above Remove                        given to no control: 143
+      2 px above Remove                        given to no control:  14; a copy was made or a file downloaded
+      4 px above Remove, the middle of the gap given to duplicate :  50; a copy was made or a file downloaded
+      4 px above Remove, the middle of the gap given to no control: 138
+      4 px above Remove, the middle of the gap given to no control:  22; a copy was made or a file downloaded
+      Remove's middle                          given to no control:  54
+      3 px inside Remove's top edge            given to no control:  69
+      3 px inside Remove's bottom edge         given to no control:  54
+   e.g. 320x568 touch16 card 2 with rename:prev open, Remove at bottom, pressed at 2 px above Remove: delete > button:Keep it[+5] > duplicate[+4.6] > duplicate[+5.3] > duplicate[+4.9] > duplicate[+4.6]
+   e.g. 320x568 touch16 card 2 with rename:same open, Remove at bottom, pressed at 2 px above Remove: delete > button:Keep it[+5] > duplicate[+4.6] > duplicate[+5.3] > duplicate[+4.9] > duplicate[+4.6]
+   e.g. 320x568 touch16 card 3 with rename:prev open, Remove at bottom, pressed at 2 px above Remove: delete > button:Keep it[+5] > duplicate[+4.5] > duplicate[+5] > duplicate[+4.5] > duplicate[+5]
+   e.g. 320x568 touch16 card 3 with rename:prev open, Remove at bottom, pressed at 4 px above Remove, the middle of the gap: delete > button:Keep it[+5] > duplicate[+4.5] > duplicate[+5] > duplicate[+4.5] > duplicate[+5]
+   e.g. 640x360 touch16 card 2 with question:prev open, Remove at bottom, pressed at 4 px above Remove, the middle of the gap: delete > button:Keep it[+0.5] > duplicate[+60.5] > div:Opened 7 m[+60.5] > div:Opened 7 m[+60.5] > div:Opened 7 m[+60.5]
+   e.g. 640x360 touch16 card 2 with rename:same open, Remove at bottom, pressed at 2 px above Remove: delete > button:Keep it[+5] > duplicate[+65] > div:Opened 7 m[+65] > div:Opened 7 m[+65] > div:Opened 7 m[+65]

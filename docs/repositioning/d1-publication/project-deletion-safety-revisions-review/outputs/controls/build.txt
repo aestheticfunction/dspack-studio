@@ -1,0 +1,18 @@
+19:07:18Z at-00bf1b1: compiled 1; lines changed 4; artifact kept
+19:09:10Z n01-page-not-put-back: compiled 1; lines changed 3; artifact kept
+19:10:48Z n02-focus-scrolls-when-given-back: compiled 1; lines changed 2; artifact kept
+19:12:42Z n03-put-back-by-a-sum: compiled 1; lines changed 2; artifact kept
+19:14:36Z n04-put-back-though-the-person-scrolled: compiled 1; lines changed 2; artifact kept
+19:16:39Z n09-the-card-lifts: compiled 1; lines changed 4; artifact kept
+19:18:36Z m1-focus-scrolls-on-asking: compiled 1; lines changed 2; artifact kept
+19:20:34Z m2-the-window-not-what-is-seen: compiled 1; lines changed 2; artifact kept
+19:22:41Z c16-not-brought-into-view: compiled 1; lines changed 1; artifact kept
+19:24:41Z c17-moved-further-than-it-takes: compiled 1; lines changed 2; artifact kept
+19:26:23Z n05-put-back-however-it-is-left: compiled 1; lines changed 2; artifact kept
+19:28:08Z n06-not-put-back-by-a-bare-press: compiled 1; lines changed 2; artifact kept
+19:29:48Z n07-not-brought-into-view-after-a-scroll: compiled 1; lines changed 1; artifact kept
+19:31:11Z n08-by-the-window-not-what-is-seen: compiled 1; lines changed 2; artifact kept
+worktree restored: 0 tracked changes
+19:32:36Z old-c16-not-brought-into-view (on 172449a's source): compiled 1; lines changed from 172449a 1; artifact kept
+19:33:55Z old-c17-moved-further-than-it-takes (on 172449a's source): compiled 1; lines changed from 172449a 2; artifact kept
+worktree restored: 0 tracked changes

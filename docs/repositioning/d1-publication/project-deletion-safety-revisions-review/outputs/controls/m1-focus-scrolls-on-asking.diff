@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index e4dfee83..6ab92702 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -76,7 +76,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+   const keep = useRef<HTMLButtonElement>(null);
+ 
+   useLayoutEffect(() => {
+-    keep.current?.focus({ preventScroll: true });
++    keep.current?.focus();
+     bringIntoView(question.current!);
+   }, []);
+ 

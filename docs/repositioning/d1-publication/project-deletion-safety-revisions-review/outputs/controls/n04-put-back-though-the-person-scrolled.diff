@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index e4dfee83..cd9f824e 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -156,7 +156,7 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
+   const cancelled = useRef<{ focus: boolean; scrolled: boolean } | null>(null);
+   const cancel = (focus: boolean) => {
+     const { card, then } = asked.current!;
+-    cancelled.current = { focus, scrolled: Math.abs(standsAt(card) - then) > 1 };
++    cancelled.current = { focus, scrolled: Math.abs(standsAt(card) - then) > 1e6 };
+     setConfirmDelete(null);
+   };
+   useLayoutEffect(() => {

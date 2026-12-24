@@ -1,0 +1,107 @@
+files: 30 and 30; build ids wFH3gyj9SXcL1ZRatg_1q and JPFAvaqrCvljcV9Q7J5cj
+paths only at main: none
+paths only at the head: none
+identical byte for byte, same path: 23; differing in per-build values only: 2; differing otherwise: 5
+  DIFFERS: 404.html -> 404.html (10065 and 10065 bytes)
+     the same 713 tokens in the same order; 0 differ as a short local name only (the minifier's letters given out differently); 1 long strings differ:
+       in a string of 4630 and 4630 characters: -'' +'C4cy7kt9m'; -'x' +'vL6CRl_'; -'UNozUPPpsB2Xx7OPmK' +'ikh'
+  per-build values only: _next/static/wFH3gyj9SXcL1ZRatg_1q/_buildManifest.js -> _next/static/JPFAvaqrCvljcV9Q7J5cj/_buildManifest.js (505 and 505 bytes)
+  per-build values only: _next/static/wFH3gyj9SXcL1ZRatg_1q/_ssgManifest.js -> _next/static/JPFAvaqrCvljcV9Q7J5cj/_ssgManifest.js (80 and 80 bytes)
+  DIFFERS: _next/static/chunks/414.05482f55dbf190e6.js -> _next/static/chunks/414.6c84b489d1cb0f6a.js (695538 and 696162 bytes)
+     tokens: 144041 and 144323. With the minifier's short local names made one: 27 differing stretches, 135 tokens out and 417 in, between tokens 104307 and 107835 of main's 144041
+     @104307 after …'))})]})}functionat(e){'
+         out: 'let { id : t , name : n , alsoGone : o , compositions : a , onKeep : s , onLeave : l , onRemove : d } = e , c = ( 0 , r . useRef ) ( null ) , p = ( 0 , r . useRef ) ( null ) ; return ( 0 , r . useLayoutEffect ) ( ( ) = > {'
+         in:  ''
+     @104382 after …'0,r.useLayoutEffect)(()=>{vare'
+         out: ', t ; null = = ( e = p . current ) | | e . focus ( { preventScroll : ! 0 } )'
+         in:  ''
+     @104413 after …'focus({preventScroll:!0});letn=c'
+         out: '. current'
+         in:  ''
+     @104555 after …'.scrollBy({top:s,behavior:"instant"})}'
+         out: ''
+         in:  'function an ( e ) { var t , n ; let o = - ( null ! = ( n = null = = ( t = window . visualViewport ) ? void 0 : t . pageTop ) ? n : window . scrollY ) ; for ( let t = e ; t ; t = t . offsetParent ) o + = t . offsetTop ; return o } function ao ( e ) { let { id : t , name : n , alsoGone : o , compositions : a , onKeep : s , onLeave : l , onRemove : d } = e , c = ( 0 , r . useRef ) ( null ) , p = ( 0 , r . useRef ) ( null ) ; return ( 0 , r . useLayoutEffect ) ( ( ) = > { var e ; null = = ( e = p . current ) | | e . focus ( { preventScroll : ! 0 } ) , at ( c . current ) }'
+     @104582 after …'()=>{lete=e=>{vart'
+         out: ''
+         in:  ', n ; let o = e . target'
+     @104603 after …'=c.current)?void0:t.contains(e'
+         out: '. target'
+         in:  ''
+     @104611 after …':t.contains(e.target))||l('
+         out: ''
+         in:  '"click" = = = e . type & & ! ( null = = ( n = o . closest ) ? void 0 : n . call ( o , "a, button, input, label, select, textarea" ) )'
+     @105199 after …'(null),I=(0,r.useRef)('
+         out: '!'
+         in:  'null ) , N = e = > { let { card : t , then : n } = R . current ; I . current = { focus : e , scrolled : Math . abs ( an ( t ) - n ) >'
+     @105201 after …'),I=(0,r.useRef)(!1'
+         out: ''
+         in:  '} , A ( null'
+     @105202 after …',I=(0,r.useRef)(!1)'
+         out: ''
+         in:  '}'
+     @105216 after …';(0,r.useLayoutEffect)(()=>{'
+         out: 'var e ; I . current & & ( null = = ('
+         in:  'let'
+     @105234 after …'.current&&(null==(e=R.current'
+         out: ') | |'
+         in:  ', t ='
+     @105239 after …'null==(e=R.current)||e.'
+         out: 'focus'
+         in:  'current ; I . current = null , e & & T & &'
+     @105241 after …'=(e=R.current)||e.focus('
+         out: ''
+         in:  'e . then = an ( e . card'
+     @105245 after …'R.current)||e.focus()),I'
+         out: ''
+         in:  '& & t & & ( t'
+     @105246 after …'.current)||e.focus()),I.'
+         out: 'current ='
+         in:  'focus & & e . remove . focus ( { preventScroll :'
+     @105249 after …'||e.focus()),I.current=!'
+         out: '1'
+         in:  '0 } ) , t . scrolled ? t . focus & & at ( e . remove ) : window . scrollBy ( { top : an ( e . card ) - e . at , behavior : "instant" } ) )'
+     @107095 after …'.concat(e.id),style:{cursor:"default"'
+         out: ''
+         in:  ', transform : "none"'
+     @107732 after …'style:{marginInlineStart:"auto"},onClick:t=>{'
+         out: ''
+         in:  'let n = t . currentTarget . closest ( ".af-card" ) ;'
+     @107736 after …':"auto"},onClick:t=>{R.current='
+         out: ''
+         in:  '{ remove :'
+     @107739 after …',onClick:t=>{R.current=t.currentTarget'
+         out: ''
+         in:  ', card : n , at : an ( n ) , then : 0 }'
+     @107815 after …':"",compositions:void0,onKeep:()=>'
+         out: '{'
+         in:  ''
+     @107817 after …',compositions:void0,onKeep:()=>{I'
+         out: '. current ='
+         in:  '('
+     @107822 after …',onKeep:()=>{I.current=!0'
+         out: ', A ( null'
+         in:  ''
+     @107827 after …'=>{I.current=!0,A(null)'
+         out: '}'
+         in:  ''
+     @107831 after …'.current=!0,A(null)},onLeave:'
+         out: '( )'
+         in:  't'
+     @107835 after …'0,A(null)},onLeave:()=>'
+         out: ''
+         in:  't ? N ( ! 1 ) :'
+     nearest marking strings before the first stretch: ['" — detected: Projects → Connect a repository."', '"var(--fg-dim)"', '"working — understanding your goal, then building and checking it"', '" build(s); latest: needs a new component"', '" build(s); latest outcome: "', '"no builds yet"']
+     nearest marking strings after the last stretch: ['"aria-labelledby"', '"clamp(32px,5vw,56px)"', '"examples-section"', '"Read-only reference projects that show how Composer works. Your projects are yours; these teach."', '"Example \\xb7 read-only"', '"af-card__title"']
+  DIFFERS: _next/static/chunks/webpack-537ed48f61cb2d35.js -> _next/static/chunks/webpack-fdd1c920badd669c.js (3587 and 3587 bytes)
+     the same 2002 tokens in the same order; 34 differ as a short local name only (the minifier's letters given out differently); 0 long strings differ:
+     with the short local names made one, the two are the same program
+  DIFFERS: index.html -> index.html (7891 and 7891 bytes)
+     the same 572 tokens in the same order; 0 differ as a short local name only (the minifier's letters given out differently); 1 long strings differ:
+       in a string of 3063 and 3063 characters: -'sj' +'ydX6k-oHCM7Um0gE'; -'' +'ya6'; -'-GQwkz5OWR4y0ioiQ' +''
+  DIFFERS: index.txt -> index.txt (4507 and 4507 bytes)
+     tokens: 1021 and 1021. With the minifier's short local names made one: 1 differing stretches, 1 tokens out and 1 in, between tokens 811 and 812 of main's 1021
+     @811 after …',"h",{"children":[null,["$","$1",'
+         out: '"sj8f-GQwkz5OWR4y0ioiQ"'
+         in:  '"ydX6k-oHCM7Um0gE8ya6f"'
+     nearest marking strings before the first stretch: ['"justifyContent"', '"dangerouslySetInnerHTML"', '"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"', '"next-error-h1"', '"verticalAlign"', '"This page could not be found."']
+     nearest marking strings after the last stretch: ['"$Sreact.suspense"', '"AsyncMetadata"', '"width=device-width, initial-scale=1"', '"Composer · Aesthetic Function"', '"Describe what you want; Composer builds it from your design system\'s approved components only, checks it as it goes, and renders it natively. Projects are yours to keep, export, and reopen — in the browser, or against your own repository through the local agent."']

@@ -1,0 +1,9 @@
+== revised: 704 sequences at 22 sizes
+   mouse: 264 sequences; removed exactly the project aimed at: 264; more than one: 0 (most 1); a file downloaded in 84 (most downloads in one sequence 9); a project opened in 21
+   touch: 264 sequences; removed exactly the project aimed at: 264; more than one: 0 (most 1); a file downloaded in 84 (most downloads in one sequence 9); a project opened in 23
+   keys : 176 sequences; removed exactly the project aimed at: 176; more than one: 0 (most 1); a file downloaded in 0 (most downloads in one sequence 0); a project opened in 0
+   the second press reached: project-export-<card>,a: x168; projects-empty x84; p:Name a project above and x48; div:OpenRenameDuplicateExpor x48; project-<card> x42; span:A description long enoug x36; span:Opened 7 months ago x24; project-build-<card> x24; div:Opened 7 months ago x24; project-open-<card> x20; div:Aesthetic Function · Com x6; span:shadcn/ui x4
+   the third to tenth presses reached: project-export-<card>,a: x1120; projects-empty x560; p:Name a project above and x320; div:OpenRenameDuplicateExpor x320; project-<card> x280; span:A description long enoug x240; div:Opened 7 months ago x176; span:Opened 7 months ago x144; build-intent x104; build-model x96; div:providerScriptedcontexta x48; div:Aesthetic Function · Com x40; label:providerScripted,build-model x32; span:shadcn/ui x24
+   stored keys that differed afterwards in the 704 sequences, beside the records under the removed project's id: local:composer.projects.v1 changed x704; local:composer.lastProject.v1 added x44
+   sizes at which a project was opened: 320x568 x2, 500x800 x6, 540x720 x18, 544x700 x18
+   sizes at which a file was downloaded: 640x360 x12, 768x1024 x12, 1024x480 x18, 1024x768 x18, 1280x720 x18, 1366x768 x18, 1440x900 x18, 1920x1080 x18, 2560x1440 x18, 3840x2160 x18
