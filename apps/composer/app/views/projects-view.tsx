@@ -11,7 +11,6 @@
  * aligned.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { useComposer } from "../state";
 import { Marks, Eyebrow, relativeTime } from "../ui";
 import { GenerationAvailability } from "./availability";
@@ -124,8 +123,13 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
-  /** The Remove that was pressed: "Keep it" and Escape give the focus back to it. */
+  /** The Remove that was pressed. "Keep it" and Escape give the focus back to it, once it is shown again and can take it. */
   const removePressed = useRef<HTMLButtonElement | null>(null);
+  const kept = useRef(false);
+  useLayoutEffect(() => {
+    if (kept.current) removePressed.current?.focus();
+    kept.current = false;
+  }, [confirmDelete]);
   // Experimental only (D1.3a): how many compositions on this device go with the project, read when Remove is pressed;
   // null when they could not be counted.
   const [deleteCount, setDeleteCount] = useState<{ id: string; count: number | null } | null>(null);
@@ -409,8 +413,8 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
                       }
                       compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
                       onKeep={() => {
-                        flushSync(() => setConfirmDelete(null)); // Remove is shown again, and can take the focus
-                        removePressed.current?.focus();
+                        kept.current = true;
+                        setConfirmDelete(null);
                       }}
                       onLeave={() => setConfirmDelete((asked) => (asked === p.id ? null : asked))}
                       onRemove={() => {
