@@ -30,8 +30,8 @@ function sourceLabel(p: StoredProject, referenceLabel: (id: string) => string): 
  * never be the answer. By placement, with no delay and no press ignored:
  * - Remove stands at the end of its row, and "Keep it" over that place and 36 px beyond it: more than twice the 16 px by
  *   which a browser moves a tap to a button near it, so a tap that Remove caught from outside its edge meets "Keep it" too.
- * - "Remove it" is in the other column. The page scrolls up and down only, so no scroll, window size or wait brings it
- *   under the place that was pressed.
+ * - "Remove it" is in the other column, and asking moves the page up or down only: at every window size, and however long
+ *   the wait, it is to the side of the place that was pressed.
  * - The focus goes to "Keep it", so a repeated or held key cancels.
  */
 const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its padding and border (26 px), and 36 px
@@ -50,8 +50,15 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
 
   useLayoutEffect(() => {
     keep.current?.focus({ preventScroll: true });
-    // No further than it takes. The page's own scroll-padding keeps it clear of the application bar (composer.tsx).
-    question.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    // Brought into view, no further than it takes, clear of the application bar (the root's scroll-padding, composer.tsx).
+    // Not by scrollIntoView: on a page pinched larger that also moves what is seen sideways, "Remove it" to the finger.
+    const box = question.current!.getBoundingClientRect();
+    const seen = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight };
+    const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const above = box.top - Math.max(seen.offsetTop, bar);
+    const below = box.bottom + 12 - (seen.offsetTop + seen.height);
+    const by = above < 0 ? Math.min(0, Math.max(above, below)) : Math.max(0, Math.min(above, below));
+    if (by) window.scrollBy({ top: by, behavior: "instant" });
   }, []);
 
   // Leaving cancels: a press anywhere else, or a key that has taken the focus there. Once it is finished, not when it
@@ -76,7 +83,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
       aria-label={`Remove “${name}”?`}
       aria-describedby={`project-remove-${id}`}
       onKeyDown={(e) => e.key === "Escape" && onKeep()}
-      style={{ gridArea: "1 / 1", alignSelf: "end", scrollMarginBottom: 12 }}
+      style={{ gridArea: "1 / 1", alignSelf: "end" }}
     >
       <p id={`project-remove-${id}`} style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.5, color: "var(--fg-body)" }}>
         <strong style={{ color: "var(--fg)" }}>Remove this project?</strong> Its screens and journeys go with it.{alsoGone} This cannot be undone.
