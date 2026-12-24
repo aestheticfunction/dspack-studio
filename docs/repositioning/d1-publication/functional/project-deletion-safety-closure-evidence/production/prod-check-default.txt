@@ -1,0 +1,3 @@
+# the repository's check-default-artifact.mjs, unmodified, copied to a scratch tree whose out/ is production's 29 served files
+check-default-artifact: 29 files clean of 138 markers
+exit 0

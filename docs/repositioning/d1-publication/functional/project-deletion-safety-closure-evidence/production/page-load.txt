@@ -1,0 +1,11 @@
+requestfailed https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 net::ERR_TUNNEL_CONNECTION_FAILED
+console Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED {"url":"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+console Failed to load resource: the server responded with a status of 404 () {"url":"https://composer.aesthetic-function.com/favicon.ico","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+requestfailed http://localhost:8787/ net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED {"url":"http://localhost:8787/","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+-- load 1 done
+requestfailed https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 net::ERR_TUNNEL_CONNECTION_FAILED
+console Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED {"url":"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+requestfailed http://localhost:8787/ net::ERR_CONNECTION_REFUSED
+console Failed to load resource: net::ERR_CONNECTION_REFUSED {"url":"http://localhost:8787/","line":0,"column":0,"lineNumber":0,"columnNumber":0}
+-- load 2 done

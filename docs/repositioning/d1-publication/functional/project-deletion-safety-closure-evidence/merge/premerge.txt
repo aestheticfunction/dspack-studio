@@ -1,0 +1,91 @@
+checked (UTC): 2026-12-24T22:40:52Z
+== PR ==
+#201 state open draft true merged false head 536efd1e722ac379391daddfc7440d072928d0a7 (claude/zealous-feynman-l46w63) base main b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990 mergeable true mergeable_state clean commits 23
+reviews: 0; review comments: 0; issue comments: 2
+issue comment authors: cloudflare-workers-and-pages[bot], ryandmonk
+== main and branches ==
+main, by the API: b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+claude/zealous-feynman-l46w63, by the API: 536efd1e722ac379391daddfc7440d072928d0a7
+claude/sleepy-knuth-8spyqs (the reviews), by the API: e17f25de89257051dd3143063262a3b4e62f5ed9
+b7c2a66 is an ancestor of the accepted head
+3cdbcdf is an ancestor of the accepted head
+172449a is an ancestor of the accepted head
+8029ce9 is an ancestor of the accepted head
+merge base of main and the accepted head: b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+commits on the accepted head not on main: 23
+accepted head's tree: 21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf; a merge into main would give: 21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf
+== the final independent review ==
+e17f25de89257051dd3143063262a3b4e62f5ed9 parents: c0aeca0729a9a10345300c24b911dfd9cbdc0fd3
+subject: docs: second independent acceptance review of PR #201 at 536efd1 (Project Deletion Safety, targeted revisions); author date 2026-12-24T21:42:31+00:00
+verdict line: **ACCEPT.**
+exact head named in REVIEW.md: 536efd1e722ac379391daddfc7440d072928d0a7
+base named in REVIEW.md: b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+paths it changes from its parent outside its directory: 0
+tracked files: 278; tree ae469e1ec8eac251461f5ea8e1dbf375113dca95
+project-deletion-safety-revisions-review: checksums 277/277 OK from a clean extract; failures: 0; files not listed: 
+project-deletion-safety-review: checksums 210/210 OK from a clean extract; failures: 0; files not listed: 
+present at the accepted head: 0 entries
+== the first review, preserved at the accepted head ==
+docs/repositioning/d1-publication/project-deletion-safety-review: tree at c0aeca0 87bac3105b1a1cd158ab9e3dd774c3cbd94f5e7c, at the accepted head 87bac3105b1a1cd158ab9e3dd774c3cbd94f5e7c, at the final review 87bac3105b1a1cd158ab9e3dd774c3cbd94f5e7c
+== code after the last code/test commit ==
+8029ce9..accepted head, paths outside docs/: 0
+b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990..accepted head, paths outside docs/:
+   apps/composer/app/views/projects-view.tsx | 229 ++++++--
+   e2e/composer-project-deletion.spec.ts     | 940 ++++++++++++++++++++++++++++++
+   playwright.composer-smoke.config.ts       |   2 +-
+   3 files changed, 1121 insertions(+), 50 deletions(-)
+== preserved records (Inspector Interaction Safety's closure 3cdbcdf against the accepted head) ==
+  same b604aaeb45f777d326c6034d364d96cc0df1d544 docs/repositioning/d1-publication/functional/A1.md
+  same 1b163231cf33bee846a0af6019df189f3a31374c docs/repositioning/d1-publication/functional/A3.md
+  same d2222aa22aed5e3ad0af4c84e48a51895b67874a docs/repositioning/d1-publication/functional/A4.md
+  same 872844bada8bbdf23afd68d927bc879df2de2edd docs/repositioning/d1-publication/functional/A5.md
+  same 028c15be2a45375c5e37c591ce94935d063d7c2e docs/repositioning/d1-publication/functional/A6-ARCHITECTURE.md
+  same ebabb05a47115f3c4b36b9adf3c6a5e5704437e3 docs/repositioning/d1-publication/functional/A6.1.md
+  same 1d566b74258846feff19c597322845fcee6fb2d6 docs/repositioning/d1-publication/functional/A6.2-ARCHITECTURE.md
+  same d20f3158af4305c408efd45b827af7fd8fae0e69 docs/repositioning/d1-publication/functional/A6.2.md
+  same 5f7d0eae804d4970c2a124c7e45e39b21611edba docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  same df0463b7bfd8334bdb00106f5f774d58b0955ffb docs/repositioning/d1-publication/functional/A6.3a.md
+  same 53da6f5daca4908ff54a54e34f5f1244712e8fc2 docs/repositioning/d1-publication/functional/A6.3b.md
+  same a5b273518ece31ed87ee9e926a029a6f814ab491 docs/repositioning/d1-publication/functional/A6a.md
+  same 6b5c18f74210cc5e2465692ee3d497f6dce8ccd6 docs/repositioning/d1-publication/functional/INSPECTOR-SAFETY.md
+  same 28c308145025ef88373d00eeb63e08f905e3cfb1 docs/repositioning/d1-publication/functional/INTERACTION-READINESS.md
+  same 3c824533956c8bb551adb2bdcce92c14f3bed638 docs/repositioning/d1-publication/functional/L-2.md
+  same b522b319f588e7d9532a52388b1c4ce2adcee287 docs/repositioning/d1-publication/functional/PROJECT-AGENTS.md
+  same d2ad60ef9b1427bbd06b0d5c1966ed92b30c718b docs/repositioning/d1-publication/functional/RECOVERY-UX.md
+  same 784940bea59b36b6329b5d6f2ec93d505fec5159 docs/repositioning/d1-publication/functional/STRUCTURED-PROVENANCE.md
+  same 10831ca64989cfada0b7af8acd461822015c228b docs/repositioning/d1-publication/functional/a1-evidence
+  same 84c753d4625a57c1d9abce5e4308049697fe0585 docs/repositioning/d1-publication/functional/a3-evidence
+  same bdff42b446a1d670321200a9385baea3e0a8a735 docs/repositioning/d1-publication/functional/a4-evidence
+  same 5be8ef3742175279889d4c2ca106e6a8fc18d97e docs/repositioning/d1-publication/functional/a5-evidence
+  same 3794f7107d5f1610502f2524c0d540929f7e1fba docs/repositioning/d1-publication/functional/a6-1-evidence
+  same bcc6043bcad10963b1f6fdeccb4e0aa6073b15b6 docs/repositioning/d1-publication/functional/a6-2-architecture-evidence
+  same 094d71c4146fb22313f2a5da6ca2663d74ecc23f docs/repositioning/d1-publication/functional/a6-2-evidence
+  same 2ea5bd2bd5f47912d134074cb0d06384c2e2d1eb docs/repositioning/d1-publication/functional/a6-3-architecture-evidence
+  same caac681cde0a9ef32b2eaf8630039ce07fcbaa40 docs/repositioning/d1-publication/functional/a6-3a-evidence
+  same 157af0965a2384b114ff744eb30c85c44e3a3aa2 docs/repositioning/d1-publication/functional/a6-3b-evidence
+  same f1c32a111ddc3aedf6d922b130d429d9908e98ff docs/repositioning/d1-publication/functional/a6-architecture-evidence
+  same b7fac1ea1726d88f56708aab63a9bf508791e570 docs/repositioning/d1-publication/functional/a6a-evidence
+  same 57a29236971c37e781f4cfd0979a1ba3ef4ff691 docs/repositioning/d1-publication/functional/inspector-safety-closure-evidence
+  same 6910bef14a6b85438ba9473948800d8a9d5e4626 docs/repositioning/d1-publication/functional/inspector-safety-evidence
+  same 7686d3cdb216e0ef106e4b1f46438eb78fdc585a docs/repositioning/d1-publication/functional/inspector-safety-final-evidence
+  same d6886fc7b183cafdbbb07285f84d44fa954a290b docs/repositioning/d1-publication/functional/inspector-safety-revisions-evidence
+  same fdc4d6e9195f5b2e15d9cc26a535c82166f311a3 docs/repositioning/d1-publication/functional/inspector-safety-withdrawal-evidence
+  same bbf409dfbd46506f30fb6cea988674f96a10782e docs/repositioning/d1-publication/functional/interaction-readiness-evidence
+  same 1ef74c53c9f36e42038422260f154e94fde8a175 docs/repositioning/d1-publication/functional/l-2-evidence
+  same c1c5bd9d9f2ba1b9d1bfe596f44809c870ec5869 docs/repositioning/d1-publication/functional/recovery-ux-evidence
+  same b03cac2b09a525b5d2445b642da7737c46c6cacf docs/repositioning/d1-publication/v6/ACCEPTANCE.md
+  docs/repositioning/d1-publication/functional/A6-DECISIONS.md: changed by addition only (+43 -0)
+  docs/repositioning/d1-publication/functional/ROADMAP.md: changed by addition only (+19 -0)
+  paths under docs/ changed since 3cdbcdf outside the increment's evidence and the review:
+    docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+    docs/repositioning/d1-publication/functional/PROJECT-DELETION-SAFETY.md
+    docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories at 3cdbcdf: 49, changed at the accepted head: 0
+== CI on the pull request ==
+51630693640 ci 536efd1 attempt 1 completed success pull_request 2026-12-24T17:04:24Z
+51509795151 ci 172449a attempt 2 completed success pull_request 2026-12-24T04:31:40Z
+check-runs on the accepted head:
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

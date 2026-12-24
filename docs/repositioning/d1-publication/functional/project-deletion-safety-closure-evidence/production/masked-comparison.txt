@@ -1,0 +1,10 @@
+baseline /tmp/claude-0/s/388941644046/scratchpad/art/main-default: 30 files, build id X5Y50K-Cdani3RQ8mZcZR
+candidate /tmp/claude-0/s/388941644046/scratchpad/art/merge-default: 30 files, build id 3emWKrvWqOx38CFMdQHrl
+same paths after normalising the build id directory: False
+byte-identical: 25; differing: 3
+  404.html: equal after normalising the build id: False; and the per-build render key: False
+  index.html: equal after normalising the build id: False; and the per-build render key: False
+  index.txt: equal after normalising the build id: False; and the per-build render key: True
+production x_ (7891 bytes) vs local index.html (7891): build id su_Ds2Y0qMww5nTrGyQ-F; edge beacon tags 0; equal with the build id, render key, entry-chunk names and the edge beacon masked: True
+production x404 (10065 bytes) vs local 404.html (10065): build id su_Ds2Y0qMww5nTrGyQ-F; edge beacon tags 0; equal with the build id, render key, entry-chunk names and the edge beacon masked: True
+production xt (4507 bytes) vs local index.txt (4507): build id su_Ds2Y0qMww5nTrGyQ-F; edge beacon tags 0; equal with the build id, render key, entry-chunk names and the edge beacon masked: True
