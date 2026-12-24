@@ -618,6 +618,48 @@ test.describe("F-1: pressed again and again at one place, Remove duplicates and 
         expect(wrong, "where a tap reached another control, or something stored changed").toEqual([]);
       });
 
+    for (const [size, scale] of [["1024x768", 2], ["844x390", 2], ["390x844", 2]] as const)
+      test(`D17 ${size} pinched to ${scale} (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there`, async ({ page }) => {
+        await projects(page, size);
+        await reseed(page, FIVE);
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: scale });
+        /** One finger drawn across the screen, in the page's pixels, and at rest before it is lifted. One direction at a time: the browser keeps to one. */
+        const drawn = async (dx: number, dy: number) => {
+          const v = await seen(page), [x, y] = [v.w / 2 - dx / 2, v.h / 2 - dy / 2];
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y, id: 1 }] });
+          for (let i = 1; i <= 12; i++) {
+            await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + (dx * i) / 12, y: y + (dy * i) / 12, id: 1 }] });
+            await page.waitForTimeout(16);
+          }
+          await page.waitForTimeout(150);
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+          await frames(page, 4);
+        };
+        const height = (id: string) => page.evaluate((q) => document.querySelector(q)!.closest(".af-btn-row")!.parentElement!.getBoundingClientRect().height, removeOf(id));
+        for (const { id } of FIVE.slice(0, 2)) {
+          const { was, p } = await placed(page, id, 0.5, 0);
+          await tapped(page, (p.left + p.right) / 2 - was.x, (p.top + p.bottom) / 2 - was.y, 1);
+          await expect(page.locator(actingOf(id))).toBeVisible();
+          await frames(page);
+          const asking = await seen(page);
+          // Towards the page's middle, so that there is room, and up or down by less than takes Remove out of what is seen.
+          await drawn((p.left > page.viewportSize()!.width / 2 ? 1 : -1) * was.w * 0.7, 0);
+          await drawn(0, 30);
+          const [moved, tall] = [await seen(page), await height(id)];
+          expect(Math.abs(moved.left - asking.left), `${id}: drawn sideways`).toBeGreaterThan(30);
+          expect(Math.abs(moved.top - asking.top), `${id}: and up or down`).toBeGreaterThan(9);
+          await page.keyboard.press("Escape");
+          await expect(page.locator(removeOf(id))).toBeFocused();
+          await frames(page, 4);
+          const now = await seen(page), shrunk = tall - (await height(id));
+          note({ p: "D17d", size, id, asking: was.top - asking.top, drawn: [asking.left - moved.left, asking.top - moved.top], after: [now.left - moved.left, now.top - moved.top], shrunk });
+          expect(now.left - moved.left, `${id}: by how much the cancel moved it sideways`).toBeCloseTo(0, 0);
+          // The browser itself may move the page by as much as the card is now less.
+          expect(Math.abs(now.top - moved.top), `${id}: and up or down`).toBeLessThanOrEqual(shrunk + 0.5);
+        }
+      });
+
     for (const [size, scale] of [["1024x768", 2], ["844x390", 2], ["768x1024", 2.5]] as const)
       test(`D18 ${size} pinched to ${scale} (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further`, async ({ page }) => {
         await projects(page, size);
@@ -688,22 +730,25 @@ test.describe("F-1: pressed again and again at one place, Remove duplicates and 
       });
 
     test("D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus", async ({ page }) => {
-      await projects(page, "1024x768");
-      await reseed(page, FIVE);
       const id = FIVE[0]!.id;
-      for (const by of [-150, 900]) {
+      for (const [size, by] of [["1024x768", -150], ["390x844", 900], ["390x844", -900]] as const) {
+        await projects(page, size);
+        await reseed(page, FIVE);
         await askedUnderTheBar(page, id);
         await page.mouse.wheel(0, by);
         await settled(page);
-        const at = await page.evaluate(() => window.scrollY);
+        const at = await page.evaluate(() => window.scrollY), bar = await barOf(page), foot = page.viewportSize()!.height;
+        const question = (await boxOf(page, `[data-testid="project-${id}"] [role="group"]`))!;
+        const away = question.bottom < bar || question.top > foot;
+        expect(away, `${size}, scrolled by ${by}: whether the question has gone out of the window`).toBe(Math.abs(by) === 900);
         await page.keyboard.press("Escape");
         await expect(page.locator(removeOf(id))).toBeFocused();
         await frames(page);
-        const b = (await boxOf(page, removeOf(id)))!, bar = await barOf(page);
-        expect(b.top, `scrolled by ${by}: clear of the bar`).toBeGreaterThanOrEqual(bar - 8.5);
-        expect(b.bottom, `scrolled by ${by}: in the window`).toBeLessThanOrEqual(768.5);
-        // Upwards it was still in view, so the page stays but for what the card itself has shrunk by; downwards it had gone out of it.
-        if (by < 0) expect(Math.abs((await page.evaluate(() => window.scrollY)) - at), "the page stays").toBeLessThanOrEqual(32);
+        const b = (await boxOf(page, removeOf(id)))!;
+        expect(b.top, `${size}, scrolled by ${by}: clear of the bar`).toBeGreaterThanOrEqual(bar - 8.5);
+        expect(b.bottom, `${size}, scrolled by ${by}: in the window`).toBeLessThanOrEqual(foot + 0.5);
+        // Where it was still in view the page stays, but for what the card itself has shrunk by.
+        if (!away) expect(Math.abs((await page.evaluate(() => window.scrollY)) - at), "the page stays").toBeLessThanOrEqual(32);
       }
     });
 
