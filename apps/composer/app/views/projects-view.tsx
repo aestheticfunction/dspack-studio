@@ -33,8 +33,32 @@ function sourceLabel(p: StoredProject, referenceLabel: (id: string) => string): 
  * - "Remove it" is in the other column, and asking moves the page up or down only: at every window size, and however long
  *   the wait, it is to the side of the place that was pressed.
  * - The focus goes to "Keep it", so a repeated or held key cancels.
+ * - A cancel puts the page back where it was when Remove was pressed (PDS-D9 to D11, ProjectsView below): were it left where
+ *   asking moved it, the third press at one place would reach what had come there, Duplicate or Export.
  */
 const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its padding and border (26 px), and 36 px
+
+/**
+ * Brought into view, no further than it takes, clear of the application bar (the root's scroll-padding, composer.tsx).
+ * Not by scrollIntoView, nor by a focus that scrolls: on a page pinched larger those also move what is seen sideways,
+ * "Remove it" to the finger.
+ */
+function bringIntoView(e: HTMLElement) {
+  const box = e.getBoundingClientRect();
+  const seen = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight };
+  const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const above = box.top - Math.max(seen.offsetTop, bar);
+  const below = box.bottom + 12 - (seen.offsetTop + seen.height);
+  const by = above < 0 ? Math.min(0, Math.max(above, below)) : Math.max(0, Math.min(above, below));
+  if (by) window.scrollBy({ top: by, behavior: "instant" });
+}
+
+/** How far down what is seen an element stands, on a page pinched larger too; without the 2 px by which a card lifts under the pointer. */
+function standsAt(e: HTMLElement) {
+  let top = -(window.visualViewport?.pageTop ?? window.scrollY);
+  for (let n: HTMLElement | null = e; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+  return top;
+}
 
 function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onRemove }: {
   id: string;
@@ -42,7 +66,8 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
   alsoGone: string;
   compositions: string | undefined;
   onKeep: () => void;
-  onLeave: () => void;
+  /** `bare`: by a press that was aimed at no control. */
+  onLeave: (bare: boolean) => void;
   onRemove: () => void;
 }) {
   const question = useRef<HTMLDivElement>(null);
@@ -50,15 +75,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
 
   useLayoutEffect(() => {
     keep.current?.focus({ preventScroll: true });
-    // Brought into view, no further than it takes, clear of the application bar (the root's scroll-padding, composer.tsx).
-    // Not by scrollIntoView: on a page pinched larger that also moves what is seen sideways, "Remove it" to the finger.
-    const box = question.current!.getBoundingClientRect();
-    const seen = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight };
-    const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const above = box.top - Math.max(seen.offsetTop, bar);
-    const below = box.bottom + 12 - (seen.offsetTop + seen.height);
-    const by = above < 0 ? Math.min(0, Math.max(above, below)) : Math.max(0, Math.min(above, below));
-    if (by) window.scrollBy({ top: by, behavior: "instant" });
+    bringIntoView(question.current!);
   }, []);
 
   // Leaving cancels: a press anywhere else, or a key that has taken the focus there. Once it is finished, not when it
@@ -66,7 +83,8 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
   // losing the focus: Safari does not focus a pressed button, and "Remove it" would be gone before its own click.
   useEffect(() => {
     const elsewhere = (e: Event) => {
-      if (!question.current?.contains(e.target as Node)) onLeave();
+      const at = e.target as Element;
+      if (!question.current?.contains(at)) onLeave(e.type === "click" && !at.closest?.("a, button, input, label, select, textarea"));
     };
     document.addEventListener("click", elsewhere, true);
     document.addEventListener("keyup", elsewhere, true);
@@ -127,12 +145,27 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
-  /** The Remove that was pressed. "Keep it" and Escape give the focus back to it, once it is shown again and can take it. */
-  const removePressed = useRef<HTMLButtonElement | null>(null);
-  const kept = useRef(false);
+  /**
+   * The Remove that was pressed, and its card: where that stood in what is seen, and where once it had asked. A cancel puts the
+   * page back, so that a further press at the same place is again a press on Remove (PDS-D9). Not once the person has scrolled
+   * (PDS-D10). The browser moves the page as well, for a card that grows or shrinks: so it is measured, not undone by a sum.
+   */
+  const asked = useRef<{ remove: HTMLButtonElement; card: HTMLElement; at: number; then: number } | null>(null);
+  const cancelled = useRef<{ focus: boolean; scrolled: boolean } | null>(null);
+  const cancel = (focus: boolean) => {
+    const { card, then } = asked.current!;
+    cancelled.current = { focus, scrolled: Math.abs(standsAt(card) - then) > 1 };
+    setConfirmDelete(null);
+  };
   useLayoutEffect(() => {
-    if (kept.current) removePressed.current?.focus();
-    kept.current = false;
+    const a = asked.current;
+    const c = cancelled.current;
+    cancelled.current = null;
+    if (a && confirmDelete) a.then = standsAt(a.card);
+    if (!a || !c) return;
+    if (c.focus) a.remove.focus({ preventScroll: true }); // it is shown again, and can take the focus
+    if (!c.scrolled) window.scrollBy({ top: standsAt(a.card) - a.at, behavior: "instant" });
+    else if (c.focus) bringIntoView(a.remove);
   }, [confirmDelete]);
   // Experimental only (D1.3a): how many compositions on this device go with the project, read when Remove is pressed;
   // null when they could not be counted.
@@ -392,7 +425,8 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
                       className="st-btn st-btn--dashed"
                       style={{ marginInlineStart: "auto" }}
                       onClick={(e) => {
-                        removePressed.current = e.currentTarget;
+                        const card = e.currentTarget.closest<HTMLElement>(".af-card")!;
+                        asked.current = { remove: e.currentTarget, card, at: standsAt(card), then: 0 };
                         setConfirmDelete(p.id);
                         if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1")
                           void import("../../experimental/workspace/project-records").then((m) => setDeleteCount({ id: p.id, count: m.compositionCount(undefined, p.id) }));
@@ -416,11 +450,8 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
                           : ""
                       }
                       compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
-                      onKeep={() => {
-                        kept.current = true;
-                        setConfirmDelete(null);
-                      }}
-                      onLeave={() => setConfirmDelete((asked) => (asked === p.id ? null : asked))}
+                      onKeep={() => cancel(true)}
+                      onLeave={(bare) => (bare ? cancel(false) : setConfirmDelete((id) => (id === p.id ? null : id)))}
                       onRemove={() => {
                         deleteProject(p.id);
                         setConfirmDelete(null);
