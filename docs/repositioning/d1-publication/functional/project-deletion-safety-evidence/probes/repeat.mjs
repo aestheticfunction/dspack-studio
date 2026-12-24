@@ -8,7 +8,8 @@ const browser = await launch();
 const version = browser.version();
 console.log(`chromium ${version}; ${process.env.PDS_BASE}; page scroll in steps of ${step} px`);
 const close = async (page, id) => { // whatever the build offers: leave by pressing elsewhere, then by reload if that is not enough
-  await page.evaluate(() => document.activeElement?.blur());
+  await page.keyboard.press("Escape");
+  if (await box(page, ACTING(id))) await page.evaluate(() => document.activeElement?.blur());
   if (await box(page, ACTING(id))) await page.reload();
   await page.getByTestId("projects-grid").waitFor();
 };

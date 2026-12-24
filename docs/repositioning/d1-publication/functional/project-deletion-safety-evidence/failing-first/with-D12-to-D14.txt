@@ -1,0 +1,246 @@
+
+Running 8 tests using 2 workers
+
+  ✘  2 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (1.2s)
+  ✘  1 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (1.3s)
+  ✘  3 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing (1.4s)
+  ✘  4 [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (1.7s)
+  ✘  5 [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (2.1s)
+  ✘  6 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (1.4s)
+  ✘  7 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (1.2s)
+  ✘  8 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after (1.3s)
+
+
+  1) [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "disposable-a",
+        "disposable-b",
+        "disposable-c",
+      ]
+
+      327 |             await tapped(page, x, y, radius);
+      328 |             await page.waitForTimeout(80);
+    > 329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+          |                                                                     ^
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+      331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+      332 |             await closed(page, id);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:329:69
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -5.206407165527338
+
+      329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+    > 331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                   ^
+      332 |             await closed(page, id);
+      333 |           }
+      334 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:331:131
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--f7158-apped-twice-removes-nothing-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "disposable-a",
+        "disposable-b",
+        "disposable-c",
+      ]
+
+      327 |             await tapped(page, x, y, radius);
+      328 |             await page.waitForTimeout(80);
+    > 329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+          |                                                                     ^
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+      331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+      332 |             await closed(page, id);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:329:69
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -5.206407165527338
+
+      329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+    > 331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                   ^
+      332 |             await closed(page, id);
+      333 |           }
+      334 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:331:131
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--bb2dd-apped-twice-removes-nothing-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "disposable-a",
+        "disposable-b",
+        "disposable-c",
+      ]
+
+      327 |             await tapped(page, x, y, radius);
+      328 |             await page.waitForTimeout(80);
+    > 329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+          |                                                                     ^
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+      331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+      332 |             await closed(page, id);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:329:69
+
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 36
+    Received:    -5.206414794921869
+
+      329 |             expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+      330 |             expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+    > 331 |             expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+          |                                                                                                                                   ^
+      332 |             await closed(page, id);
+      333 |           }
+      334 |       });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:331:131
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--eb1ea-apped-twice-removes-nothing-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view 
+
+    Error: what of the question is under the bar or out of the window
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "there is no question",
+    + ]
+
+      524 |         return [...group.querySelectorAll("p, button")].filter((e) => !inner(e)).map((e) => e.textContent);
+      525 |       }, actingOf(id));
+    > 526 |       expect(hidden, "what of the question is under the bar or out of the window").toEqual([]);
+          |                                                                                    ^
+      527 |       expect(top! - bar.bottom, "and the page has moved no further than that takes").toBeLessThan(24);
+      528 |       expect(await held(page)).toEqual(many.map((p) => p.id));
+      529 |     });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:526:84
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--4b903-oth-its-buttons-are-in-view-composer-product/error-context.md
+
+  5) [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view 
+
+    Error: what of the question is under the bar or out of the window
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "there is no question",
+    + ]
+
+      524 |         return [...group.querySelectorAll("p, button")].filter((e) => !inner(e)).map((e) => e.textContent);
+      525 |       }, actingOf(id));
+    > 526 |       expect(hidden, "what of the question is under the bar or out of the window").toEqual([]);
+          |                                                                                    ^
+      527 |       expect(top! - bar.bottom, "and the page has moved no further than that takes").toBeLessThan(24);
+      528 |       expect(await held(page)).toEqual(many.map((p) => p.id));
+      529 |     });
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:526:84
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--01214-oth-its-buttons-are-in-view-composer-product/error-context.md
+
+  6) [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after 
+
+    TypeError: Cannot read properties of null (reading 'bottom')
+
+      535 |         const card = `[data-testid="project-${id}"]`;
+      536 |         await centred(page, id);
+    > 537 |         const height = async (q: string) => { const b = (await boxOf(page, q))!; return b.bottom - b.top; };
+          |                                                                                           ^
+      538 |         const [before, buttons, at] = [await height(card), await height(`${card} .af-btn-row`), await page.evaluate(() => window.scrollY)];
+      539 |         await asked(page, id);
+      540 |         // The browser itself may move the page by as much as the card has grown, to keep what is read in place.
+        at height (/home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:537:91)
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:542:26
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--1dd50-nd-it-is-itself-again-after-composer-product/error-context.md
+
+  7) [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after 
+
+    TypeError: Cannot read properties of null (reading 'bottom')
+
+      535 |         const card = `[data-testid="project-${id}"]`;
+      536 |         await centred(page, id);
+    > 537 |         const height = async (q: string) => { const b = (await boxOf(page, q))!; return b.bottom - b.top; };
+          |                                                                                           ^
+      538 |         const [before, buttons, at] = [await height(card), await height(`${card} .af-btn-row`), await page.evaluate(() => window.scrollY)];
+      539 |         await asked(page, id);
+      540 |         // The browser itself may move the page by as much as the card has grown, to keep what is read in place.
+        at height (/home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:537:91)
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:542:26
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--9604f-nd-it-is-itself-again-after-composer-product/error-context.md
+
+  8) [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after 
+
+    TypeError: Cannot read properties of null (reading 'bottom')
+
+      535 |         const card = `[data-testid="project-${id}"]`;
+      536 |         await centred(page, id);
+    > 537 |         const height = async (q: string) => { const b = (await boxOf(page, q))!; return b.bottom - b.top; };
+          |                                                                                           ^
+      538 |         const [before, buttons, at] = [await height(card), await height(`${card} .af-btn-row`), await page.evaluate(() => window.scrollY)];
+      539 |         await asked(page, id);
+      540 |         // The browser itself may move the page by as much as the card has grown, to keep what is read in place.
+        at height (/home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:537:91)
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:542:26
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/tr-m/composer-project-deletion--8e555-nd-it-is-itself-again-after-composer-product/error-context.md
+
+  8 failed
+    [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself again after 

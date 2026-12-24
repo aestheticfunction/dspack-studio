@@ -1,0 +1,4 @@
+390x844  pinched 1.5, pds-a: 12 of 12 double taps asked, projects removed 12; "Remove it" in the tapped columns 12 times, at least 0 px of the screen aside; what is seen moved sideways by up to 0 px
+390x844  pinched 2, pds-a: 12 of 12 double taps asked, projects removed 12; "Remove it" in the tapped columns 12 times, at least 0 px of the screen aside; what is seen moved sideways by up to 0 px
+844x390  pinched 1.5, pds-a: 12 of 12 double taps asked, projects removed 12; "Remove it" in the tapped columns 12 times, at least 0 px of the screen aside; what is seen moved sideways by up to 0 px
+844x390  pinched 2, pds-a: 12 of 12 double taps asked, projects removed 12; "Remove it" in the tapped columns 12 times, at least 0 px of the screen aside; what is seen moved sideways by up to 0 px
