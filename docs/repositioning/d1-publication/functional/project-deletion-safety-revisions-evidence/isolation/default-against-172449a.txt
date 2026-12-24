@@ -1,0 +1,27 @@
+30 files; 30 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 25 (0 of them under another hash)
+  _next/static/chunks/414.<h>.js: 694280 -> 694904 characters; 2 and 2 modules, only in one: []; differing: 1
+    module 72851: 691504 -> 692128; differs from 44 to 691492 of the first and 692116 of the second; holds ['projects-grid', 'project-delete-confirm-', 'Remove this project?']
+      head's sha256 9a934c482a356df4
+      with the minifier's local names made one: 13519 -> 13541 statements; 19 taken out, 41 put in, in 8 places:
+        after ['build-status']  - 'let{_:_,name:_,alsoGone:_,compositions:_,onKeep:_,onLeave:_,onRemove:_}=_,_=(0,_.useRef)(null),_=(0,_.useRef)(null);return(0,_.useLayoutEffect)(()=>{var _,_;null==(_=_.current)||_.focus({preventScroll:!0});let _=_.current.getBoundingClientRect(),_=null!=(_=window.visualViewport)?_:{'
+                                + 'var _;let _=_.getBoundingClientRect(),_=null!=(_=window.visualViewport)?_:{'
+        after ['build-status']  - ''
+                                + 'function _(_){var _,_;let _=-(null!=(_=null==(_=window.visualViewport)?void 0:_.pageTop)?_:window.scrollY);for(let _=_;_;_=_.offsetParent)_+=_.offsetTop;return _}function _(_){let{_:_,name:_,alsoGone:_,compositions:_,onKeep:_,onLeave:_,onRemove:_}=_,_=(0,_.useRef)(null),_=(0,_.useRef)(null);return(0,_.useLayoutEffect)(()=>{var _;null==(_=_.current)||_.focus({preventScroll:!0}),_(_.current)}'
+        after ['build-status']  - 'var _;(null==(_=_.current)?void 0:_.contains(_.target))||_()}'
+                                + 'var _,_;let _=_.target;(null==(_=_.current)?void 0:_.contains(_))||_("click"===_.type&&!(null==(_=_.closest)?void 0:_.call(_,"_, button, input, label, select, textarea")))}'
+        after ['project-delete-confirm-']  - ',[_,_]=(0,_.useState)(""),[_,_]=(0,_.useState)(""),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(""),[_,_]=(0,_.useState)(null),_=(0,_.useRef)(null),_=(0,_.useRef)(!1);'
+                                + ',[_,_]=(0,_.useState)(""),[_,_]=(0,_.useState)(""),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(null),[_,_]=(0,_.useState)(""),[_,_]=(0,_.useState)(null),_=(0,_.useRef)(null),_=(0,_.useRef)(null),_=_=>{let{card:_,then:_}=_.current;_.current={focus:_,scrolled:Math.abs(_(_)-_)>1},_(null)};'
+        after ['project-delete-confirm-']  - 'var _;_.current&&(null==(_=_.current)||_.focus()),_.current=!1}'
+                                + 'let _=_.current,_=_.current;_.current=null,_&&_&&(_.then=_(_.card)),_&&_&&(_.focus&&_.remove.focus({preventScroll:!0}),_.scrolled?_.focus&&_(_.remove):window.scrollBy({_:_(_.card)-_.at,behavior:"instant"}))}'
+        after ['project-']  - 'cursor:"default"}'
+                                + 'cursor:"default",transform:"none"}'
+        after ['project-export-']  - '_.current=_.currentTarget,_(_.id)}'
+                                + 'let _=_.currentTarget.closest(".af-card");_.current={remove:_.currentTarget,card:_,_:_(_),then:0},_(_.id)}'
+        after ['project-delete-']  - '_:_.id,name:_.name,alsoGone:"",compositions:void 0,onKeep:()=>{_.current=!0,_(null)},onLeave:()=>_(_=>_===_.id?null:_),onRemove:()=>{'
+                                + '_:_.id,name:_.name,alsoGone:"",compositions:void 0,onKeep:()=>_(!0),onLeave:_=>_?_(!1):_(_=>_===_.id?null:_),onRemove:()=>{'
+  _next/static/chunks/webpack-<h>.js: the same program with one-letter local names given out differently (c is l, f is s, l is c, s is f): True
+unexplained: 0

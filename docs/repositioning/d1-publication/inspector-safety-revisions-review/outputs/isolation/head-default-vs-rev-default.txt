@@ -1,0 +1,19 @@
+a: /tmp/claude-0/s/594585252511/scratchpad/artifacts/head-default (build id ZTjXFSbeOMtag4dO14t9M, 30 files)
+b: /tmp/claude-0/s/594585252511/scratchpad/artifacts/rev-default (build id bJpB-8Bz0_BA70nw3vEUH, 30 files)
+same name: 27; identical after the build id: 24; differing: 3; only in a: 3; only in b: 3
+  differs: 404.html: 10031 -> 10031 bytes; markers a {} b {}
+  differs: index.html: 7857 -> 7857 bytes; markers a {} b {}
+  differs: index.txt: 4473 -> 4473 bytes; markers a {} b {}
+  only in a: _next/static/chunks/app/layout-7656eebbf216c8cc.js: 1345 bytes; markers {}
+  only in a: _next/static/chunks/app/page-8d93416928608e44.js: 3559 bytes; markers {}
+  only in a: _next/static/chunks/main-app-76a7971680aa537b.js: 530 bytes; markers {}
+  only in b: _next/static/chunks/app/layout-751e64d7088692c1.js: 1345 bytes; markers {}
+  only in b: _next/static/chunks/app/page-e059ba83f64ef839.js: 3559 bytes; markers {}
+  only in b: _next/static/chunks/main-app-83896a21098055df.js: 530 bytes; markers {}
+  renamed by content: _next/static/chunks/app/layout-7656eebbf216c8cc.js -> _next/static/chunks/app/layout-751e64d7088692c1.js: 1345 -> 1345 bytes; first difference at byte 397; differing span 931 -> 931 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/app/page-8d93416928608e44.js -> _next/static/chunks/app/page-e059ba83f64ef839.js: 3559 -> 3559 bytes; first difference at byte 705; differing span 2837 -> 2837 bytes; markers a {} b {}
+  renamed by content: _next/static/chunks/main-app-76a7971680aa537b.js -> _next/static/chunks/main-app-83896a21098055df.js: 530 -> 530 bytes; first difference at byte 75; differing span 435 -> 435 bytes; markers a {} b {}
+markers in all of a: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'cl-withdraw': 0, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+markers in all of b: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'cl-withdraw': 0, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+per-build keys replaced in both: 6
+DIFFERENT

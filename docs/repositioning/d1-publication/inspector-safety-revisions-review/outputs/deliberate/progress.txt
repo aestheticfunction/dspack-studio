@@ -1,0 +1,4 @@
+18:21:15 UTC: on-purpose-at-rest-at-the-revised-head-0.9.1 [REVIEW_PROJECT=composer-experimental REVIEW_WORKERS=2 REVIEW_PORT=3369] zz-accept2-deliberate.spec.ts sha256 d8a67d92fd841f3e
+   18:25:57 UTC: on-purpose-at-rest-at-the-revised-head-0.9.1 exit 1;  2 failed; 52 passed (4.7m);
+18:25:57 UTC: on-purpose-at-rest-at-the-revised-head-1.0 [REVIEW_PROJECT=composer-experimental-a2ui-1.0 REVIEW_WORKERS=2 REVIEW_PORT=3369 ACCEPT_SIZES=280x653,360x640,640x360] zz-accept2-deliberate.spec.ts sha256 d8a67d92fd841f3e
+   18:29:08 UTC: on-purpose-at-rest-at-the-revised-head-1.0 exit 1;  2 failed; 34 passed (3.2m);

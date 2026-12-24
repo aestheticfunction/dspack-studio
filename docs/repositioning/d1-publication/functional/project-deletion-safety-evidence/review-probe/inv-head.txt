@@ -1,0 +1,19 @@
+
+Running 14 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 320x568 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (7.4s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 390x844 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (9.0s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 640x360 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (6.4s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 844x390 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (6.0s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 1024x768 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (6.0s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 1440x900 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (5.6s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, mouse › IS-RL-10 1920x1080 mouse: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (5.3s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 320x568 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (6.5s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 390x844 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (8.4s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 640x360 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (6.6s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 844x390 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (8.3s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 1024x768 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (8.3s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 1440x900 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (8.0s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-inventory.spec.ts:179:9 › inventory, emulated touch › IS-RL-10 1920x1080 tap: Remove, a project (the default build's Projects page): what is under the control after one press; then pressed twice (7.9s)
+
+  14 passed (51.6s)

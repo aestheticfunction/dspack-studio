@@ -1,0 +1,16 @@
+11:12:47Z m1-focus-may-scroll: compiled 1; lines changed 2; artifact kept
+11:14:19Z c21-by-scroll-into-view: compiled 1; lines changed 2; artifact kept
+worktree restored: 0 tracked changes
+11:16:02Z m2-what-is-seen-ignored: compiled 1; lines changed 2; artifact kept
+11:17:17Z m3-keys-do-not-leave: compiled 1; lines changed 1; artifact kept
+11:18:21Z c01-remove-not-at-the-end: compiled 1; lines changed 1; artifact kept
+11:19:17Z c03-half-the-reach: compiled 1; lines changed 2; artifact kept
+11:20:11Z c05-columns-swapped: compiled 1; lines changed 10; artifact kept
+11:21:04Z c06-swapped-with-a-delay: compiled 1; lines changed 13; artifact kept
+11:22:00Z c07-focus-on-remove-it: compiled 1; lines changed 2; artifact kept
+11:22:54Z c08-focus-not-moved: compiled 1; lines changed 1; artifact kept
+11:23:58Z c12-a-delay-as-well: compiled 1; lines changed 3; artifact kept
+11:24:59Z c13-leaving-does-not-cancel: compiled 1; lines changed 2; artifact kept
+11:26:02Z c15-leaving-when-the-focus-is-lost: compiled 1; lines changed 1; artifact kept
+11:27:32Z m4-focus-given-back-without-scrolling: compiled 1; lines changed 2; artifact kept
+worktree restored: 0 tracked changes

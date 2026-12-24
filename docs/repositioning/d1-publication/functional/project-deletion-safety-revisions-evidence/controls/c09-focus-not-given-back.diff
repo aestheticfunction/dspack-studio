@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -163,7 +163,6 @@
+     cancelled.current = null;
+     if (a && confirmDelete) a.then = standsAt(a.card);
+     if (!a || !c) return;
+-    if (c.focus) a.remove.focus({ preventScroll: true }); // it is shown again, and can take the focus
+     if (!c.scrolled) window.scrollBy({ top: standsAt(a.card) - a.at, behavior: "instant" });
+     else if (c.focus) bringIntoView(a.remove);
+   }, [confirmDelete]);

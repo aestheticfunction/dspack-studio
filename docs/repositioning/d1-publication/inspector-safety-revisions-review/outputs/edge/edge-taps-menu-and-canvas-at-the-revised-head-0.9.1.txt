@@ -1,0 +1,876 @@
+
+Running 29 tests using 3 workers
+
+  ✘   1 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (8.7s)
+  ✘   3 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button (8.5s)
+  ✘   2 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (8.8s)
+  ✘   4 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button (8.3s)
+  ✘   6 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button (8.1s)
+  ✘   5 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (8.6s)
+  ✘   7 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (10.4s)
+  ✘   8 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (10.2s)
+  ✘   9 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 640x360: tapped twice at one place, inside and outside the edge that faces the acting button (10.1s)
+  ✘  11 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 280x653: tapped twice at one place, inside and outside the edge that faces the acting button (8.5s)
+  ✘  12 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (8.4s)
+  ✘  10 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (10.0s)
+  ✘  13 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (8.6s)
+  ✘  14 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button (8.8s)
+  ✘  15 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button (8.2s)
+  ✘  16 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (8.4s)
+  ✘  17 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button (9.1s)
+  ✘  18 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (10.4s)
+  ✘  19 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (10.6s)
+  ✘  20 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 640x360: tapped twice at one place, inside and outside the edge that faces the acting button (10.8s)
+  ✘  21 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (10.6s)
+  ✘  22 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 280x653: tapped twice at one place, inside and outside the edge that faces the acting button (9.5s)
+  ✘  23 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 300x580: tapped twice at one place, inside and outside the edge that faces the acting button (9.7s)
+  ✘  24 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button (8.8s)
+  ✘  25 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button (7.9s)
+  ✘  26 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button (8.4s)
+  ✘  27 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button (9.1s)
+  ✘  28 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button (8.2s)
+  ✓  29 [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button (22.3s)
+
+
+  1) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--28621-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--4975c-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--8c432-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--f9e7e-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--3ff44-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('version-menu')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('version-menu')
+
+
+       at workspace.ts:215
+
+      213 |   const button = page.getByTestId("version-select");
+      214 |   if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+    > 215 |   await expect(page.getByTestId("version-menu")).toBeVisible();
+          |                                                  ^
+      216 | }
+      217 |
+      218 | /** Show version `n` of the composition on screen, through the version menu. */
+        at openVersionMenu (/home/user/pr200-r/e2e/workspace.ts:215:50)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:227:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--3afff-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--ee181-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--a640e-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--05812-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--23973-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 280x653: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--8aa68-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--1e551-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--5ad11-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--6533d-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--db039-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--c02cd-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('version-menu')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('version-menu')
+
+
+       at workspace.ts:215
+
+      213 |   const button = page.getByTestId("version-select");
+      214 |   if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+    > 215 |   await expect(page.getByTestId("version-menu")).toBeVisible();
+          |                                                  ^
+      216 | }
+      217 |
+      218 | /** Show version `n` of the composition on screen, through the version menu. */
+        at openVersionMenu (/home/user/pr200-r/e2e/workspace.ts:215:50)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:227:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--c8b87-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--e6283-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--8fc76-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--768a9-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:222:3)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--17787-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  22) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 280x653: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--ad532-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  23) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 300x580: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--3e20c-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  24) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--7166a-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  25) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--28f0a-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  26) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--55e4a-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  27) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--3bb3f-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  28) [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByTestId('inspector')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" with timeout 5000ms
+      - waiting for getByTestId('inspector')
+        14 × locator resolved to <aside role="dialog" tabindex="-1" id="cl-inspector" aria-modal="true" data-toast-avoid="" data-testid="inspector" aria-labelledby="cl-inspector-title" class="cl-panel cl-panel--inspector cl-panel--open">…</aside>
+           - unexpected value "visible"
+
+
+      133 |   if ((await narrow(page)) && (await page.getByTestId("inspector").isVisible())) {
+      134 |     await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+    > 135 |     await expect(page.getByTestId("inspector")).toBeHidden();
+          |                                                 ^
+      136 |     await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+      137 |   }
+      138 | }
+        at closeSheet (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:135:49)
+        at Object.put (/home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:253:7)
+        at /home/user/pr200-r/e2e/zz-accept2-edge.spec.ts:365:9
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-edge-taps-menu-and-canvas-at-the-revised-head-0.9.1/zz-accept2-edge-E-one-tap--71e0f-hat-faces-the-acting-button-composer-experimental/error-context.md
+
+  28 failed
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-withdraw-project 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 280x653: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-sample 1024x768: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E menu-restore-project 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 280x653: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 300x580: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 320x568: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 360x640: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 390x844: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 640x360: tapped twice at one place, inside and outside the edge that faces the acting button 
+    [composer-experimental] › e2e/zz-accept2-edge.spec.ts:302:7 › E: one tap, repeated, at and around the edge › E canvas-restore-sample 844x390: tapped twice at one place, inside and outside the edge that faces the acting button 
+  1 passed (1.9m)

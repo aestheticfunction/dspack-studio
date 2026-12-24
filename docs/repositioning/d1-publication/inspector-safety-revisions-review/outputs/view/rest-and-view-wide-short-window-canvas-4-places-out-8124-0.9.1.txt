@@ -1,0 +1,9 @@
+
+Running 4 tests using 2 workers
+
+  ✓  2 [composer-experimental] › e2e/zz-accept2-view.spec.ts:378:7 › V: where the buttons rest, and whether they can be seen and read › V canvas-restore-sample 900x355 (4.3s)
+  ✓  1 [composer-experimental] › e2e/zz-accept2-view.spec.ts:378:7 › V: where the buttons rest, and whether they can be seen and read › V canvas-restore-sample 900x380 (4.9s)
+  ✓  3 [composer-experimental] › e2e/zz-accept2-view.spec.ts:378:7 › V: where the buttons rest, and whether they can be seen and read › V canvas-restore-sample 900x400 (4.2s)
+  ✓  4 [composer-experimental] › e2e/zz-accept2-view.spec.ts:378:7 › V: where the buttons rest, and whether they can be seen and read › V canvas-restore-sample 1024x380 (4.3s)
+
+  4 passed (10.2s)

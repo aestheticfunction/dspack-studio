@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -451,7 +451,7 @@
+                       }
+                       compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
+                       onKeep={() => cancel(true)}
+-                      onLeave={(bare) => (bare ? cancel(false) : setConfirmDelete((id) => (id === p.id ? null : id)))}
++                      onLeave={(bare) => (bare ? cancel(false) : cancel(false))}
+                       onRemove={() => {
+                         deleteProject(p.id);
+                         setConfirmDelete(null);

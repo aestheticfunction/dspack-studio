@@ -1,0 +1,21 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..dc058947 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -47,6 +47,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+ }) {
+   const question = useRef<HTMLDivElement>(null);
+   const keep = useRef<HTMLButtonElement>(null);
++  const opened = useRef(Date.now());
+ 
+   useLayoutEffect(() => {
+     keep.current?.focus({ preventScroll: true });
+@@ -92,7 +93,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+         <button
+           className="st-btn"
+           style={{ borderColor: "var(--err-line)", color: "var(--err)", justifySelf: "start", maxWidth: "100%", overflowWrap: "anywhere" }}
+-          onClick={onRemove}
++          onClick={() => Date.now() - opened.current > 500 && onRemove()}
+           data-testid={`project-delete-confirm-${id}`}
+           data-compositions={compositions}
+         >

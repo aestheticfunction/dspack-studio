@@ -1,0 +1,10 @@
+# The Workers Build check-run on the merge, read through the REST API at 2026-12-24T00:59:34Z; its summary without its dashboard links
+name: Workers Builds: dspack-studio-composer
+status: completed success
+started 2026-12-23T23:16:54Z completed 2026-12-23T23:18:44Z
+title: Workers Builds: dspack-studio-composer
+summary:
+
+Build ID: [e1b544e6-d6b9-4e9e-9be5-d36f168dce95]
+Version ID: e8270b08-3e6a-466d-9ebe-2df2fa79971b
+

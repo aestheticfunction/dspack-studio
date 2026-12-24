@@ -873,3 +873,68 @@ preserved unedited in [../inspector-safety-review/](../inspector-safety-review/)
 | Stop | Pull request 200 kept in draft, at **targeted independent acceptance** |
 
 The plan, the criteria, what was done and the corrections are in [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), sections 41 onward.
+
+## 31. Inspector Interaction Safety accepted and closed
+
+The product owner accepted the final independent review of pull request 200
+([../inspector-safety-revisions-review/REVIEW.md](../inspector-safety-revisions-review/REVIEW.md), `8c66e5b`, ACCEPT) and authorized its merge, pinned to the accepted head
+`2ad50c5b02abbf808ce644b6177c887cfb2e3c7e`, its verification, and the increment's formal closure, stopping before closure, with no rerun, if main CI failed. Sections 27 to 30 stand as written.
+
+The increment merged as `b7c2a66`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51461711183). Production serves the merge (`e8270b08`), with the
+default artifact unchanged in content and the increment absent. The increment is closed ([INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), section 51).
+
+| | Decision |
+|---|---|
+| The increment | Accepted: **F-5 and IR-RL-5, the mandatory pre-Pilot corrections of section 26, are corrected**, with IS-RL-1 and IS-RL-6 to IS-RL-8, F-6, IS-TR-1 and IS-TR-2. What is left of F-5's hazard is IS-RL-16 |
+| **IS-RL-16** | **Corrected by addition; section 8 of the final review is its authoritative scope.** Three controls, not two: Withdraw approval…, Restore approval… **and a state's Remove… where other states depend on it**. Two taps from just outside the control's edge can confirm, on upright phones 280 to 375 px wide. **For Remove… the state is removed, unintended, and the declarations that depend on it are changed, without Undo.** Inherited, and narrowed by the increment. Experimental and local-only builds. **A mandatory pre-Pilot correction**, the state's Remove… first. Not implemented |
+| **IS-RL-10** | **Preserved as a priority production correction**: the default build's Projects page, where a second press on Remove permanently removes the project at every size. Not implemented |
+| The remaining pre-Pilot confirmation corrections | Preserved, none implemented: IS-RL-16 and IS-RL-11, with IS-RL-12 to IS-RL-14 and N-9 as inventoried and classified |
+| **Performance** | Overview **1.784** at `2ad50c5` (run 51360953620): **recorded as a watch-range excursion**, below the 2.1 limit, the fourth and highest of the pull request (1.737, 1.734, 1.702); the merge's run on `main` read 1.729. Every threshold and the watch range retained; nothing recalibrated |
+| **CI history** | **Eight red runs preserved**, with their logs: `3b45afc` by design; `e994782`, `a54e8d6`, `9d269c5`, `41964a8`, `afc0401` (the tests' own helper); `7eb401c`, `94f7b9c` (the second form's clipping). None rerun |
+| Reliability | IS-RL-15 unconfirmed, its cause not established; RO-1 to RO-4; the reliability checkpoint's six items, recorded, not authorized |
+| **A8** | **Retained in full, mandatory before Pilot, not begun**, with fourteen additions, the final review's two among them (the page shown smaller than its natural size; the resting place on a slow device) |
+| Carried | Everything section 26 carries but F-5 and IR-RL-5; IS-RL-2 to IS-RL-5, IS-RL-9, N-10; the final review's N-13 (untested placement logic) and its recommendation that F-7 be closed by design, both for the consolidated confirmation correction |
+| Not authorized | Any further correction; experimental activation, hosted AI, authority provisioning, package publication, paid inference; **the next increment**, which requires its own authorization |
+
+## 32. Project Deletion Safety authorized (IS-RL-10)
+
+The product owner authorized a bounded, priority production correction for **IS-RL-10**, titled provisionally Project Deletion Safety. Sections 26 to 31 stand as written.
+
+| | |
+|---|---|
+| Baseline | `main` at `b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990`, with the documentation-only closure records through `3cdbcdf`, by the established procedure |
+| **Outcome** | An ordinary repeated mouse press or tap on Remove, on the default build's Projects page, does not confirm the permanent removal of a project. **Confirming takes a distinct, deliberate interaction.** Cancellation, keyboard accessibility, focus management and intentional deletion preserved. Not by an arbitrary delay alone, nor by a nominal separation without evidence |
+| **The default artifact** | **Unlike the experimental increments before it, this one is meant to change the default artifact.** Those changes are authorized; unrelated differences are not |
+| Verification | The defect reproduced with disposable projects in local artifacts only; failing-first tests and meaningful negative controls; repeated clicks, edge taps, small and large sizes, deliberate confirmation and cancellation; data intact after a cancelled or unintended interaction; storage, identity and deletion semantics preserved; regression and artifact boundaries; read-only production verification; exact-head CI |
+| Preserved | Performance thresholds, historical records, evidence manifests and every deferred obligation |
+| Not authorized | **Any destructive action against production**; a merge, a deployment, hosted AI, a change of authority; IS-RL-11 to IS-RL-16, N-9 or any other confirmation correction |
+| Stop | A draft pull request, at **independent acceptance** |
+
+The reconciliation, the plan and the criteria are in [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md).
+
+The correction is implemented and awaits independent acceptance (PROJECT-DELETION-SAFETY.md, sections 9 to 16). For the owner there: PDS-RL-4 (the production smoke removes a project it made itself), PDS-RL-5 and
+PDS-RL-7. Nothing was merged, deployed or activated, and no destructive action was tried on production.
+
+## 33. Project Deletion Safety: the independent review accepted; PDS-TR-1 and PDS-TR-2 authorized
+
+The product owner accepted the verdict of the independent review of pull request 201 at `172449a`, published at `c0aeca0` ([../project-deletion-safety-review/](../project-deletion-safety-review/)):
+**targeted revisions required**. No way was found to remove a project without meaning to; F-1 is what holds it back. Section 32 stands as written.
+
+| | |
+|---|---|
+| Authorized | **PDS-TR-1 and PDS-TR-2 only** |
+| **PDS-TR-1** (F-1) | Repeated taps at the original Remove position do not duplicate or export a project after the question was cancelled. Failing-first evidence for the band 15 to 45 px below the application bar, for three to ten presses, and for a page pinched larger; a meaningful negative control |
+| **PDS-TR-2** | The record corrected **by addition**, the PDS-AC2 shortfall and the wider extent of PDS-RL-5 included |
+| Preserved | The verified protection against accidental removal; deliberate confirmation, cancellation, the keyboard, the focus, what is stored; the original acceptance criteria, **not weakened**; RO-2's CI history and its unresolved status; every deferred obligation; A8 |
+| Limit | Two hours for the first investigation. If it needs substantially broader changes to the Projects view or to how a removal is confirmed, stop for an owner decision |
+| Not authorized | Destructive testing in production; a merge, a deployment, an activation; any next increment |
+| Stop | Pull request 201, still a draft, at **targeted independent acceptance** |
+
+The plan, the result and the corrections of the record: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), from section 17.
+
+The corrections are implemented and await targeted independent acceptance (PROJECT-DELETION-SAFETY.md, sections 21 to 29). No substantially broader change was needed: one file of the application, and an
+hour and a half of the two hours, 35 minutes at first and 55 when this increment's own sweep found a second way to the same result: a project's card lifted by 2 px under the pointer, which could give the third tap to the button above Remove. **Project cards no longer
+lift** (PDS-D13): a small change to how the page looks, for the owner to see at the acceptance. The shortfall of PDS-AC2 at `172449a` and the wider extent of PDS-RL-5 are recorded there, in section 23.
+
+**RO-2: a fifth recorded occurrence, the second in CI**, in the first attempt at `172449a` (run 51509795151). The owner authorized one rerun of the failed `test` job on the unchanged commit; it passed every step. Section 20 stands: the cause is
+not established, the pass establishes nothing about it, and its investigation is separately authorized. Evidence: PROJECT-DELETION-SAFETY.md, section 23.

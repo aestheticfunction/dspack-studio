@@ -1,0 +1,7 @@
+a: /tmp/claude-0/s/594585252511/scratchpad/artifacts/head-default-again (build id SoVxGdxR31PQeA0VsZDwg, 30 files)
+b: /tmp/claude-0/s/594585252511/scratchpad/artifacts/rev-default-again (build id gz5qBfIRlBfJ-ZN9JDGfh, 30 files)
+same name: 30; identical after the build id: 30; differing: 0; only in a: 0; only in b: 0
+markers in all of a: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'cl-withdraw': 0, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+markers in all of b: {'cl-states__remove': 0, 'cl-states__confirm': 0, 'cl-withdraw__confirm': 0, 'cl-withdraw': 0, 'pg-halves': 0, 'data-swapped': 0, 'IS-RL': 0, 'confirm-place': 0}
+per-build keys replaced in both: 6
+IDENTICAL but for the build id and the per-build keys

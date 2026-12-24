@@ -1,0 +1,88 @@
+== at the start of the targeted review: read 2026-12-23T16:53:41Z
+state open | draft true | merged false | head claude/friendly-volta-7nuhht 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e | base main a7094c0eb4ffc991405323888fcb8ed7720509d0 | commits 35 | changed files 1218 | +118738 -36 | updated 2026-12-23T16:21:08Z
+branch head on the remote: 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+main on the remote: a7094c0eb4ffc991405323888fcb8ed7720509d0
+reviews on the pull request: 0; review comments: 0; issue comments: 1
+issue comments (time, author type, first words):
+   2026-12-22T17:32:18Z Bot ## Deploying with &nbsp;<a href="https://workers.dev"><img alt="Cloudf
+commits, oldest first:
+   1173c20 2026-12-22T12:36:15Z docs(interaction-readiness): preserve the final independent review e09306d, unedited
+   df4262c 2026-12-22T12:45:44Z docs(interaction-readiness): closure readings before main CI completes
+   76876aa 2026-12-22T13:36:07Z docs(interaction-readiness): accepted, integrated and closed
+   183bc93 2026-12-22T14:30:28Z docs(inspector-safety): authorization, baseline, reconciliation and plan, before any code
+   095682c 2026-12-22T14:53:00Z test(inspector-safety): F-5 and IR-RL-5 in the page, failing first at main's artifact, bot
+   75d14c1 2026-12-22T15:05:07Z fix(composer): a state's Remove… and its removing button never share columns (F-5); a cont
+   677673b 2026-12-22T15:11:07Z fix(composer): a control taller than the room keeps its caret shown when the tabs are clea
+   9ad89d0 2026-12-22T15:52:25Z test(inspector-safety): T6 at positions that need each half of IS-D7
+   5d15c3f 2026-12-22T17:27:56Z docs(inspector-safety): results, evidence and the stop at independent acceptance
+   cdd87de 2026-12-22T19:34:58Z docs(inspector-safety): IS-RL-1 authorized; baseline, reconciliation and acceptance criter
+   8343228 2026-12-22T19:39:17Z test(inspector-safety): Withdraw approval… pressed twice (IS-RL-1), failing first at 5d15c
+   a336c93 2026-12-22T19:49:09Z fix(composer): Withdraw approval… and its withdrawing button never share columns (IS-RL-1)
+   1a94b73 2026-12-22T20:00:35Z docs(inspector-safety): IS-RL-1 results so far: failing first, the correction, controls, i
+   76f18e8 2026-12-22T20:01:19Z docs(inspector-safety): the regression chain writes outside the repository until its logs 
+   6a3ac10 2026-12-22T21:20:23Z docs(inspector-safety): IS-RL-1 results, regression, evidence and the stop at independent 
+   e2bb0d8 2026-12-22T22:56:30Z docs(inspector-safety): final extension authorized (IS-RL-7, IS-RL-8, IS-RL-6): CI at 6a3a
+   3b45afc 2026-12-22T22:56:30Z test(inspector-safety): X, P, M and C1 for the last three confirmations, written before th
+   55e6d8c 2026-12-22T23:01:47Z fix(inspector-safety): Restore approval, the Playground withdrawal and the version menu ne
+   e994782 2026-12-22T23:17:18Z docs(inspector-safety): final extension: failing first in the committed form, isolation, c
+   a54e8d6 2026-12-22T23:25:27Z docs(inspector-safety): final extension: what was built, every route measured again, and t
+   9d269c5 2026-12-22T23:43:49Z test(inspector-safety): M1 also holds the menu's confirmation to the side of the item on a
+   41964a8 2026-12-22T23:44:07Z docs(inspector-safety): final extension: negative controls and the inventory of the remain
+   afc0401 2026-12-23T00:31:34Z docs(inspector-safety): final extension: CI reproduced the failing-first run; the review's
+   ef61734 2026-12-23T00:42:45Z test(inspector-safety): closeSheet waits for the focus that closing gives back
+   4fcd5be 2026-12-23T01:26:34Z docs(inspector-safety): regression, repeats, production and the two test faults of the fin
+   8124f74 2026-12-23T01:26:52Z docs(inspector-safety): manifests verified; the record names the final extension
+   5983f26 2026-12-23T06:56:01Z docs(review): the independent acceptance review of pull request 200, preserved unedited
+   91d595a 2026-12-23T07:00:04Z docs(inspector-safety): the review accepted; IS-TR-1 and IS-TR-2 authorized; F-6 reconcile
+   ef1f61c 2026-12-23T07:11:42Z test(inspector-safety): repeated taps at the edge of the pressed control, and just outside
+   0a3bd60 2026-12-23T07:26:23Z fix(inspector-safety): a repeated tap at the edge of the pressed control never confirms (F
+   7eb401c 2026-12-23T07:45:35Z fix(inspector-safety): beside the pressed control wherever a narrower button fits, and nev
+   94f7b9c 2026-12-23T07:57:28Z docs(inspector-safety): revision evidence so far: isolation, tools, the CI logs read, prod
+   41b3a5f 2026-12-23T09:41:18Z fix(inspector-safety): both buttons in view at every size, and the question where it can b
+   f190e61 2026-12-23T14:26:19Z docs(inspector-safety): revision evidence at 41b3a5f: controls, the sweep, the review's pr
+   2ad50c5 2026-12-23T14:50:50Z docs(inspector-safety): IS-TR-1 and IS-TR-2 recorded (sections 45 to 50), with the evidenc
+
+== at the end of the targeted review, before the review is committed: read 2026-12-23T21:01:34Z
+state open | draft true | merged false | head claude/friendly-volta-7nuhht 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e | base main a7094c0eb4ffc991405323888fcb8ed7720509d0 | commits 35 | changed files 1218 | +118738 -36 | updated 2026-12-23T16:21:08Z
+branch head on the remote: 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+main on the remote: a7094c0eb4ffc991405323888fcb8ed7720509d0
+reviews on the pull request: 0; review comments: 0; issue comments: 1
+issue comments (time, author type, first words):
+   2026-12-22T17:32:18Z Bot ## Deploying with &nbsp;<a href="https://workers.dev"><img alt="Cloudf
+commits, oldest first:
+   1173c20 2026-12-22T12:36:15Z docs(interaction-readiness): preserve the final independent review e09306d, unedited
+   df4262c 2026-12-22T12:45:44Z docs(interaction-readiness): closure readings before main CI completes
+   76876aa 2026-12-22T13:36:07Z docs(interaction-readiness): accepted, integrated and closed
+   183bc93 2026-12-22T14:30:28Z docs(inspector-safety): authorization, baseline, reconciliation and plan, before any code
+   095682c 2026-12-22T14:53:00Z test(inspector-safety): F-5 and IR-RL-5 in the page, failing first at main's artifact, bot
+   75d14c1 2026-12-22T15:05:07Z fix(composer): a state's Remove… and its removing button never share columns (F-5); a cont
+   677673b 2026-12-22T15:11:07Z fix(composer): a control taller than the room keeps its caret shown when the tabs are clea
+   9ad89d0 2026-12-22T15:52:25Z test(inspector-safety): T6 at positions that need each half of IS-D7
+   5d15c3f 2026-12-22T17:27:56Z docs(inspector-safety): results, evidence and the stop at independent acceptance
+   cdd87de 2026-12-22T19:34:58Z docs(inspector-safety): IS-RL-1 authorized; baseline, reconciliation and acceptance criter
+   8343228 2026-12-22T19:39:17Z test(inspector-safety): Withdraw approval… pressed twice (IS-RL-1), failing first at 5d15c
+   a336c93 2026-12-22T19:49:09Z fix(composer): Withdraw approval… and its withdrawing button never share columns (IS-RL-1)
+   1a94b73 2026-12-22T20:00:35Z docs(inspector-safety): IS-RL-1 results so far: failing first, the correction, controls, i
+   76f18e8 2026-12-22T20:01:19Z docs(inspector-safety): the regression chain writes outside the repository until its logs 
+   6a3ac10 2026-12-22T21:20:23Z docs(inspector-safety): IS-RL-1 results, regression, evidence and the stop at independent 
+   e2bb0d8 2026-12-22T22:56:30Z docs(inspector-safety): final extension authorized (IS-RL-7, IS-RL-8, IS-RL-6): CI at 6a3a
+   3b45afc 2026-12-22T22:56:30Z test(inspector-safety): X, P, M and C1 for the last three confirmations, written before th
+   55e6d8c 2026-12-22T23:01:47Z fix(inspector-safety): Restore approval, the Playground withdrawal and the version menu ne
+   e994782 2026-12-22T23:17:18Z docs(inspector-safety): final extension: failing first in the committed form, isolation, c
+   a54e8d6 2026-12-22T23:25:27Z docs(inspector-safety): final extension: what was built, every route measured again, and t
+   9d269c5 2026-12-22T23:43:49Z test(inspector-safety): M1 also holds the menu's confirmation to the side of the item on a
+   41964a8 2026-12-22T23:44:07Z docs(inspector-safety): final extension: negative controls and the inventory of the remain
+   afc0401 2026-12-23T00:31:34Z docs(inspector-safety): final extension: CI reproduced the failing-first run; the review's
+   ef61734 2026-12-23T00:42:45Z test(inspector-safety): closeSheet waits for the focus that closing gives back
+   4fcd5be 2026-12-23T01:26:34Z docs(inspector-safety): regression, repeats, production and the two test faults of the fin
+   8124f74 2026-12-23T01:26:52Z docs(inspector-safety): manifests verified; the record names the final extension
+   5983f26 2026-12-23T06:56:01Z docs(review): the independent acceptance review of pull request 200, preserved unedited
+   91d595a 2026-12-23T07:00:04Z docs(inspector-safety): the review accepted; IS-TR-1 and IS-TR-2 authorized; F-6 reconcile
+   ef1f61c 2026-12-23T07:11:42Z test(inspector-safety): repeated taps at the edge of the pressed control, and just outside
+   0a3bd60 2026-12-23T07:26:23Z fix(inspector-safety): a repeated tap at the edge of the pressed control never confirms (F
+   7eb401c 2026-12-23T07:45:35Z fix(inspector-safety): beside the pressed control wherever a narrower button fits, and nev
+   94f7b9c 2026-12-23T07:57:28Z docs(inspector-safety): revision evidence so far: isolation, tools, the CI logs read, prod
+   41b3a5f 2026-12-23T09:41:18Z fix(inspector-safety): both buttons in view at every size, and the question where it can b
+   f190e61 2026-12-23T14:26:19Z docs(inspector-safety): revision evidence at 41b3a5f: controls, the sweep, the review's pr
+   2ad50c5 2026-12-23T14:50:50Z docs(inspector-safety): IS-TR-1 and IS-TR-2 recorded (sections 45 to 50), with the evidenc
+

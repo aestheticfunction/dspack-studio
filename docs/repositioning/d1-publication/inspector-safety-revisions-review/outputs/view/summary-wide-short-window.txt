@@ -1,0 +1,68 @@
+== rest-and-view-wide-short-window-canvas-4-places-out-8124-0.9.1: 8 size-and-text cases, 8 places; 0 keyboard cases
+  canvas-restore-sample: 8 places; least distance 380.2 px; at 32 px or less: 0; a button not wholly in view: 3; question partly under the tabs: 0; text cut: 0
+      acting button: least width 143 px, most lines 2, least height 41 px; least height of the safe button 32 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 8}; focus out of view at 0; order in the document: {'acts then safe': 8}; role: {'group, labelled True': 8}
+      keys: 8 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {2: 8}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    not wholly in view; canvas-restore-sample; 900x355; WCAG 1.4.12 spacing; 376; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 355; 236
+    not wholly in view; canvas-restore-sample; 900x380; WCAG 1.4.12 spacing; 368; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 380; 236
+    not wholly in view; canvas-restore-sample; 900x400; WCAG 1.4.12 spacing; 360; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 400; 236
+
+== rest-and-view-wide-short-window-canvas-4-places-out-experimental-0.9.1: 8 size-and-text cases, 8 places; 0 keyboard cases
+  canvas-restore-sample: 8 places; least distance 380.2 px; at 32 px or less: 0; a button not wholly in view: 3; question partly under the tabs: 0; text cut: 0
+      acting button: least width 143 px, most lines 2, least height 41 px; least height of the safe button 32 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 8}; focus out of view at 0; order in the document: {'acts then safe': 8}; role: {'group, labelled True': 8}
+      keys: 8 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {2: 8}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    not wholly in view; canvas-restore-sample; 900x355; WCAG 1.4.12 spacing; 376; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 355; 236
+    not wholly in view; canvas-restore-sample; 900x380; WCAG 1.4.12 spacing; 368; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 380; 236
+    not wholly in view; canvas-restore-sample; 900x400; WCAG 1.4.12 spacing; 360; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 400; 236
+
+== rest-and-view-wide-short-window-canvas-40-places-out-8124-0.9.1: 8 size-and-text cases, 57 places; 0 keyboard cases
+  canvas-restore-sample: 57 places; least distance 380.2 px; at 32 px or less: 0; a button not wholly in view: 5; question partly under the tabs: 0; text cut: 0
+      acting button: least width 143 px, most lines 2, least height 41 px; least height of the safe button 32 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 57}; focus out of view at 0; order in the document: {'acts then safe': 57}; role: {'group, labelled True': 57}
+      keys: 57 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {2: 57}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    not wholly in view; canvas-restore-sample; 900x355; as it is; 240; 408.8; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 355; 173.6
+    not wholly in view; canvas-restore-sample; 900x380; WCAG 1.4.12 spacing; 360; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 380; 236
+    not wholly in view; canvas-restore-sample; 900x380; as it is; 240; 408.8; [(0, 2.7, 0, 5), (0, 0, 0, 5)]; 0; 380; 173.6
+    not wholly in view; canvas-restore-sample; 900x400; WCAG 1.4.12 spacing; 360; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 400; 236
+    not wholly in view; canvas-restore-sample; 900x400; as it is; 200; 408.8; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 400; 173.6
+
+== rest-and-view-wide-short-window-canvas-40-places-out-experimental-0.9.1: 8 size-and-text cases, 57 places; 0 keyboard cases
+  canvas-restore-sample: 57 places; least distance 380.2 px; at 32 px or less: 0; a button not wholly in view: 5; question partly under the tabs: 0; text cut: 0
+      acting button: least width 143 px, most lines 2, least height 41 px; least height of the safe button 32 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 57}; focus out of view at 0; order in the document: {'acts then safe': 57}; role: {'group, labelled True': 57}
+      keys: 57 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {2: 57}
+  every place that is not as it should be (kind; route; size; text; scroll; distance; each button's px above the room, below it, off the side, points on top of 5; question under the tabs; room; confirmation's height):
+    not wholly in view; canvas-restore-sample; 900x355; as it is; 240; 408.8; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 355; 173.6
+    not wholly in view; canvas-restore-sample; 900x380; WCAG 1.4.12 spacing; 360; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 380; 236
+    not wholly in view; canvas-restore-sample; 900x380; as it is; 240; 408.8; [(0, 2.7, 0, 5), (0, 0, 0, 5)]; 0; 380; 173.6
+    not wholly in view; canvas-restore-sample; 900x400; WCAG 1.4.12 spacing; 360; 380.2; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 400; 236
+    not wholly in view; canvas-restore-sample; 900x400; as it is; 200; 408.8; [(0, 8.7, 0, 3), (0, 0, 0, 5)]; 0; 400; 173.6
+
+== rest-and-view-wide-short-window-canvas-out-8124-0.9.1: 18 size-and-text cases, 38 places; 0 keyboard cases
+  canvas-restore-sample: 38 places; least distance 380.2 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 143 px, most lines 2, least height 41 px; least height of the safe button 32 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 38}; focus out of view at 0; order in the document: {'acts then safe': 38}; role: {'group, labelled True': 38}
+      keys: 38 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {2: 38}
+
+== rest-and-view-wide-short-window-canvas-out-experimental-0.9.1: 18 size-and-text cases, 38 places; 0 keyboard cases
+  canvas-restore-sample: 38 places; least distance 380.2 px; at 32 px or less: 0; a button not wholly in view: 0; question partly under the tabs: 0; text cut: 0
+      acting button: least width 143 px, most lines 2, least height 41 px; least height of the safe button 32 px, least width 62.4 px
+      narrowed at 0 places; ends changed at 0; space added at 0; still moving after twelve frames at 0; scrolls sideways at 0
+      focus on: {'safe': 38}; focus out of view at 0; order in the document: {'acts then safe': 38}; role: {'group, labelled True': 38}
+      keys: 38 x safe > Tab: summary > Shift+Tab: safe > Shift+Tab: acts
+      acting button's lines of text: {2: 38}
+

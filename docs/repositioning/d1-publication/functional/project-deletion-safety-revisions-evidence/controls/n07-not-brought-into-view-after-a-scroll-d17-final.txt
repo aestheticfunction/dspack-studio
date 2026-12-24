@@ -1,0 +1,42 @@
+
+Running 14 tests using 2 workers
+
+  ✓   1 [composer-product] › e2e/composer-project-deletion.spec.ts:622:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (6.6s)
+  ✓   2 [composer-product] › e2e/composer-project-deletion.spec.ts:622:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (6.8s)
+  ✓   3 [composer-product] › e2e/composer-project-deletion.spec.ts:622:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 390x844 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (6.2s)
+  ✓   4 [composer-product] › e2e/composer-project-deletion.spec.ts:699:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed (6.0s)
+  ✓   6 [composer-product] › e2e/composer-project-deletion.spec.ts:699:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed (6.2s)
+  ✓   5 [composer-product] › e2e/composer-project-deletion.spec.ts:699:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed (6.8s)
+  ✓   7 [composer-product] › e2e/composer-project-deletion.spec.ts:699:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed (5.9s)
+  ✓   8 [composer-product] › e2e/composer-project-deletion.spec.ts:716:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 390x844 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (5.8s)
+  ✓   9 [composer-product] › e2e/composer-project-deletion.spec.ts:716:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 844x390 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (5.1s)
+  ✓  10 [composer-product] › e2e/composer-project-deletion.spec.ts:716:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 1024x768 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.8s)
+  ✓  11 [composer-product] › e2e/composer-project-deletion.spec.ts:716:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 1440x900 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.6s)
+  ✘  12 [composer-product] › e2e/composer-project-deletion.spec.ts:732:5 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus (6.9s)
+  ✓  13 [composer-product] › e2e/composer-project-deletion.spec.ts:756:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): left by Tab, the page is not moved from under what the person has gone to (4.1s)
+  ✓  14 [composer-product] › e2e/composer-project-deletion.spec.ts:756:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): left by a press on another card's Export, the page is not moved from under what the person has gone to (3.6s)
+
+
+  1) [composer-product] › e2e/composer-project-deletion.spec.ts:732:5 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus 
+
+    Error: 390x844, scrolled by 900: clear of the bar
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= -8.5
+    Received:    -744.0625
+
+      746 |         await frames(page);
+      747 |         const b = (await boxOf(page, removeOf(id)))!;
+    > 748 |         expect(b.top, `${size}, scrolled by ${by}: clear of the bar`).toBeGreaterThanOrEqual(bar - 8.5);
+          |                                                                       ^
+      749 |         expect(b.bottom, `${size}, scrolled by ${by}: in the window`).toBeLessThanOrEqual(foot + 0.5);
+      750 |         // Where it was still in view the page stays, but for what the card itself has shrunk by.
+      751 |         if (!away) expect(Math.abs((await page.evaluate(() => window.scrollY)) - at), "the page stays").toBeLessThanOrEqual(32);
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:748:71
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-d17-n07-not-brought-into-view-after-a-scroll/composer-project-deletion--04cad-e-is-in-view-with-the-focus-composer-product/error-context.md
+
+  1 failed
+    [composer-product] › e2e/composer-project-deletion.spec.ts:732:5 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus 
+  13 passed (47.1s)

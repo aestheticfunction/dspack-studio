@@ -1,0 +1,24 @@
+files: 58 and 58; build ids gV42S07LNSruwbtvFtCim and Sxmb2utJDf7WAr7b1wxPo
+paths only at main: none
+paths only at the head: none
+identical byte for byte, same path: 50; differing in per-build values only: 4; differing otherwise: 4
+  DIFFERS: 404.html -> 404.html (10065 and 10065 bytes)
+     the same 713 tokens in the same order; 0 differ as a short local name only (the minifier's letters given out differently); 1 long strings differ:
+       in a string of 4630 and 4630 characters: -'owl' +'ZpH4k68ejrnIXB9LBggX'; -'kdV1cgWnDo-auFjS-' +''
+  per-build values only: _next/static/gV42S07LNSruwbtvFtCim/_buildManifest.js -> _next/static/Sxmb2utJDf7WAr7b1wxPo/_buildManifest.js (505 and 505 bytes)
+  per-build values only: _next/static/gV42S07LNSruwbtvFtCim/_ssgManifest.js -> _next/static/Sxmb2utJDf7WAr7b1wxPo/_ssgManifest.js (80 and 80 bytes)
+  per-build values only: _next/static/chunks/373.ea1323b4e789ddc1.js -> _next/static/chunks/373.2cc0214a3c88cabe.js (62479 and 62479 bytes)
+  per-build values only: _next/static/chunks/822.cc9473eff2eacac2.js -> _next/static/chunks/822.b4a9e5fc68fd552d.js (270280 and 270280 bytes)
+  DIFFERS: _next/static/chunks/webpack-e5cafae6958475e4.js -> _next/static/chunks/webpack-227d4d560aacc677.js (5481 and 5481 bytes)
+     the same 2744 tokens in the same order; 82 differ as a short local name only (the minifier's letters given out differently); 0 long strings differ:
+     with the short local names made one, the two are the same program
+  DIFFERS: index.html -> index.html (7891 and 7891 bytes)
+     the same 572 tokens in the same order; 0 differ as a short local name only (the minifier's letters given out differently); 1 long strings differ:
+       in a string of 3063 and 3063 characters: -'4F' +'0Hej6jW'; -'Z66' +'2qqHj2gzu2pJ'; -'8izCLUAhtRtvca' +''
+  DIFFERS: index.txt -> index.txt (4507 and 4507 bytes)
+     tokens: 1021 and 1021. With the minifier's short local names made one: 1 differing stretches, 1 tokens out and 1 in, between tokens 811 and 812 of main's 1021
+     @811 after …',"h",{"children":[null,["$","$1",'
+         out: '"4FYZ66y8izCLUAhtRtvca"'
+         in:  '"0Hej6jWY2qqHj2gzu2pJy"'
+     nearest marking strings before the first stretch: ['"justifyContent"', '"dangerouslySetInnerHTML"', '"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"', '"next-error-h1"', '"verticalAlign"', '"This page could not be found."']
+     nearest marking strings after the last stretch: ['"$Sreact.suspense"', '"AsyncMetadata"', '"width=device-width, initial-scale=1"', '"Composer · Aesthetic Function"', '"Describe what you want; Composer builds it from your design system\'s approved components only, checks it as it goes, and renders it natively. Projects are yours to keep, export, and reopen — in the browser, or against your own repository through the local agent."']

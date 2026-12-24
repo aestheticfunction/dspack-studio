@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -389,7 +389,7 @@
+                 {/* The question stands over the buttons, which keep their space, unseen and unreachable: nothing moves unless
+                     the question is the taller. */}
+                 <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", marginTop: 4 }}>
+-                  <div className="af-btn-row" style={{ gridArea: "1 / 1", visibility: confirmDelete === p.id ? "hidden" : undefined }}>
++                  <div className="af-btn-row" style={{ gridArea: "1 / 1", visibility: undefined }}>
+                     <button
+                       className="st-btn"
+                       onClick={() => {

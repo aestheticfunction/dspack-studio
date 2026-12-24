@@ -1,0 +1,32 @@
+== first-review-repeated-presses-menu-four-times-over-out-experimental-0.9.1: 48 runs
+  D  menu-restore-project   320x568: 4 runs; a repeated press acted in 0
+  D  menu-restore-project   360x640: 4 runs; a repeated press acted in 0
+  D  menu-restore-sample    320x568: 4 runs; a repeated press acted in 0
+  D  menu-restore-sample    360x640: 4 runs; a repeated press acted in 0
+  D  menu-withdraw-sample   320x568: 4 runs; a repeated press acted in 0
+  D  menu-withdraw-sample   360x640: 4 runs; a repeated press acted in 0
+  DT menu-restore-project   320x568: 4 runs; a repeated press acted in 0
+  DT menu-restore-project   360x640: 4 runs; a repeated press acted in 1, at gaps of [0] ms
+  DT menu-restore-sample    320x568: 4 runs; a repeated press acted in 1, at gaps of [0] ms
+  DT menu-restore-sample    360x640: 4 runs; a repeated press acted in 3, at gaps of [0, 0, 0] ms
+  DT menu-withdraw-sample   320x568: 4 runs; a repeated press acted in 0
+  DT menu-withdraw-sample   360x640: 4 runs; a repeated press acted in 1, at gaps of [0] ms
+  by mouse: acted in 0 of 24 runs
+  by tap: acted in 6 of 24 runs
+  trials with 60 ms or more between the presses (pairs, and four or five running): 462; acted in 0
+== first-review-repeated-presses-menu-four-times-over-out-8124-0.9.1: 48 runs
+  D  menu-restore-project   320x568: 4 runs; a repeated press acted in 0
+  D  menu-restore-project   360x640: 4 runs; a repeated press acted in 0
+  D  menu-restore-sample    320x568: 4 runs; a repeated press acted in 0
+  D  menu-restore-sample    360x640: 4 runs; a repeated press acted in 0
+  D  menu-withdraw-sample   320x568: 4 runs; a repeated press acted in 0
+  D  menu-withdraw-sample   360x640: 4 runs; a repeated press acted in 0
+  DT menu-restore-project   320x568: 4 runs; a repeated press acted in 0
+  DT menu-restore-project   360x640: 4 runs; a repeated press acted in 1, at gaps of [0] ms
+  DT menu-restore-sample    320x568: 4 runs; a repeated press acted in 3, at gaps of [0, 0, 0] ms
+  DT menu-restore-sample    360x640: 4 runs; a repeated press acted in 3, at gaps of [0, 0, 0] ms
+  DT menu-withdraw-sample   320x568: 4 runs; a repeated press acted in 0
+  DT menu-withdraw-sample   360x640: 4 runs; a repeated press acted in 0
+  by mouse: acted in 0 of 24 runs
+  by tap: acted in 7 of 24 runs
+  trials with 60 ms or more between the presses (pairs, and four or five running): 451; acted in 0

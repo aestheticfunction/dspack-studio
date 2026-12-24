@@ -1,0 +1,67 @@
+Production, read only (GET requests only), 2026-12-24T12:04:57Z
+No account identifier, token or other account value is recorded here. Only the Composer Worker is listed.
+
+Worker dspack-studio-composer: deployments, newest first (id prefix, created, source, versions with percentage):
+   7af27b50 2026-12-23T23:18:40.340627Z wrangler [('e8270b08', 100)]
+   ab486c29 2026-12-22T12:38:21.148368Z wrangler [('c52fc021', 100)]
+   a24faa66 2026-12-20T20:41:42.290728Z wrangler [('fc49c96c', 100)]
+   20694888 2026-12-20T08:55:53.546002Z wrangler [('40cab3b9', 100)]
+
+Worker dspack-studio-composer: versions, newest first (id prefix, number, created, alias / trigger):
+   659aae1c 771 2026-12-24T04:33:57.875779Z {'alias': 'claude-zealous-feynman-l46w63', 'triggered_by': 'version_upload'}
+   cbec9fc5 770 2026-12-24T03:45:08.417609Z {'alias': 'claude-zealous-feynman-l46w63', 'triggered_by': 'version_upload'}
+   2ca407af 769 2026-12-24T03:15:36.882285Z {'alias': 'claude-zealous-feynman-l46w63', 'triggered_by': 'version_upload'}
+   740c1157 768 2026-12-24T01:03:00.250508Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   11f1bee7 767 2026-12-23T23:25:56.290908Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   fc29c67c 766 2026-12-23T23:21:11.153747Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   e8270b08 765 2026-12-23T23:18:39.789724Z {'triggered_by': 'version_upload'}
+   210047b8 764 2026-12-23T21:10:41.891331Z {'alias': 'claude-zen-dirac-pow8n9', 'triggered_by': 'version_upload'}
+   4556fb48 763 2026-12-23T14:52:32.397629Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   ed786430 762 2026-12-23T14:29:28.752892Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   05da6bde 761 2026-12-23T09:42:54.352422Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   4c6e59ab 760 2026-12-23T07:59:30.568129Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   ddf685b9 759 2026-12-23T07:51:42.652392Z {'alias': 'claude-friendly-volta-7nuhht', 'triggered_by': 'version_upload'}
+   b63d8254 758 2026-12-23T06:13:18.299154Z {'alias': 'claude-zen-dirac-pow8n9', 'triggered_by': 'version_upload'}
+
+The serving version e8270b08: created 2026-12-23T23:18:39.789724Z
+   bindings (name, type, text for plain text): [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')]
+   compatibility date 2026-08-08; handlers ['fetch']
+   the latest upload 659aae1c (not deployed): HOSTED_AI ['off']
+
+D1 databases in the account: 0
+custom domains bound to dspack-studio-composer: [('composer.aesthetic-function.com', 'production')]
+
+Public GET requests to https://composer.aesthetic-function.com (no credentials), 2026-12-24T12:04:59Z:
+  GET / -> 200, 7891 bytes
+  GET /api/models -> 200 {"models":["scripted"]}
+  GET /api/authority -> 404 
+  GET /api/authority/health -> 404 
+  build id of the served page: 3kKE6y66nuam35dMOoxa4
+  GET /404.html -> 307
+  GET /_next/static/chunks/app/layout-693c02f655d34e93.js -> 404
+  files served with 200: 28
+  GET / as a browser asks -> 200, 8258 bytes, sha256 6574d162debe95902fa827f308847d9cc06242440d290e9b2bfaeaa9d6b99ed1
+  GET /404.html as a browser asks -> 200, 10432 bytes, sha256 aeecbf2b8f4077da0283208f934cca19e569c3ddc55c3caa2815d8cd5da31ba1
+  of the 29 files of the candidate's reading 'before', by SHA-256: 29 are served now unchanged; not found now: none
+  of the 29 files of the candidate's reading 'after', by SHA-256: 29 are served now unchanged; not found now: none
+
+  Against the default artifact built here from main: 24 served files are byte-identical under the same name; 4 differ; 0 have no counterpart
+     differs: _next/static/chunks/app/page-267d1ce63e7dcce8.js (3559 bytes) and this review's page-a5ad2b04907f67b4.js (3559 bytes)
+     differs: _next/static/chunks/main-app-392e6a9158150230.js (530 bytes) and this review's main-app-14f7b0750c1523c1.js (530 bytes)
+     differs: index.html (7891 bytes) and this review's index.html (7891 bytes)
+     differs: index.txt (4507 bytes) and this review's index.txt (4507 bytes)
+
+  Against the default artifact built here from the head: 22 served files are byte-identical under the same name; 6 differ; 0 have no counterpart
+     differs: _next/static/chunks/414.d6a2a8d6f591cf58.js (693442 bytes) and this review's 414.05482f55dbf190e6.js (695538 bytes)
+     differs: _next/static/chunks/app/page-267d1ce63e7dcce8.js (3559 bytes) and this review's page-a5ad2b04907f67b4.js (3559 bytes)
+     differs: _next/static/chunks/main-app-392e6a9158150230.js (530 bytes) and this review's main-app-14f7b0750c1523c1.js (530 bytes)
+     differs: _next/static/chunks/webpack-b009adc2ee9eca3e.js (3587 bytes) and this review's webpack-537ed48f61cb2d35.js (3587 bytes)
+     differs: index.html (7891 bytes) and this review's index.html (7891 bytes)
+     differs: index.txt (4507 bytes) and this review's index.txt (4507 bytes)
+
+  The served chunk that holds the Projects page: _next/static/chunks/414.d6a2a8d6f591cf58.js, sha256 8cdbd3b0930722a719a94af695507430dd514a834549a5488524f19998a45bba
+     'Really remove?' (main's confirmation) occurs 1 times; the head's question 'Remove this project?' 0 times
+     identical to the chunk of the same stem built here from main: True
+     identical to the chunk of the same stem built here from the head: False
+
+  SHA-256 of all 28 served files written beside this reading.

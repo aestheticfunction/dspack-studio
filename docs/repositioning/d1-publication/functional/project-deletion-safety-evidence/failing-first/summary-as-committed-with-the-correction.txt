@@ -1,0 +1,126 @@
+38 failed; 10 passed
+- D1 every window width from 280 to 2560 px (PDS-AC1): the removing button is never in Remove's columns
+    widths at which it stands less than 36 px to the side
+    Array [] ; Array [ ; Object {
+- D1 280x653 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 320x568 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 1320: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 360x640 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 390x844 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 600x960 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 600: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 640x360 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 1200: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 844x390 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 960: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 1024x480 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 840: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 1440x900 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 480: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D1 1920x1080 (PDS-AC1, AC6): each card, each page scroll: "Remove it" is to the side, "Keep it" where Remove was pressed, all in view
+    disposable-a at 360: the removing button is 36 px or more to the side of where Remove was pressed
+    >= 36 | -72.09375
+- D2 280x653 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+    pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    "disposable-b",
+- D2 320x568 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+    pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    "disposable-b",
+- D2 390x844 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+    pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    "disposable-b",
+- D2 600x960 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+    pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    "disposable-b",
+- D2 844x390 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+    pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    "disposable-b",
+- D2 1440x900 (PDS-AC2): Remove pressed twice with the mouse at one place removes nothing
+    pressed twice, 0 ms apart, at 0.5, 0.5 of Remove
+    "disposable-b",
+- D2 280x653 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing
+    tapped twice, 1 px contact, middle edge, 0 px inside it
+    "disposable-b",
+- D2 320x568 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing
+    tapped twice, 1 px contact, middle edge, 0 px inside it
+    "disposable-b",
+- D2 390x844 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing
+    tapped twice, 1 px contact, middle edge, 0 px inside it
+    "disposable-b",
+- D2 600x960 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing
+    tapped twice, 1 px contact, middle edge, 0 px inside it
+    "disposable-b",
+- D2 844x390 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing
+    tapped twice, 1 px contact, middle edge, 0 px inside it
+    "disposable-b",
+- D2 1440x900 touch (PDS-AC2): Remove tapped twice at one place, inside and just outside every edge, removes nothing
+    tapped twice, 1 px contact, middle edge, 0 px inside it
+    "disposable-b",
+- D9 390x844 at half its size (PDS-AC1, AC2): the page zoomed out, tapped twice inside and just outside the edge removes nothing
+    tapped twice, 8 px inside the edge
+    "disposable-b",
+- D9 280x653 with the text at 130% (PDS-AC1): the removing button is still to the side
+    disposable-a: 36 px or more to the side
+    >= 36 | -85.890625
+- D9 320x568 with the text at 150% (PDS-AC1): the removing button is still to the side
+    disposable-a: 36 px or more to the side
+    >= 36 | -95.125
+- D9 360x640 with the text at 200% (PDS-AC1): the removing button is still to the side
+    disposable-a: 36 px or more to the side
+    >= 36 | -114.875
+- D9 1440x900 with the text at 200% (PDS-AC1): the removing button is still to the side
+    disposable-a: 36 px or more to the side
+    >= 36 | -118.171875
+- D3 (PDS-AC3): Enter twice on Remove removes nothing
+    expect(received).toEqual(expected) // deep equality
+    "disposable-b",
+- D3 (PDS-AC3): Space twice on Remove removes nothing
+    expect(received).toEqual(expected) // deep equality
+    "disposable-b",
+- D3 (PDS-AC3): Enter held on Remove removes nothing
+    key-down 2
+    "disposable-b",
+- D6 (PDS-AC5, AC6): Keep it cancels, changes nothing, and gives the focus back to Remove
+    the focus opens on the safe button
+    focused
+- D6 (PDS-AC5, AC6): Keep it, by Enter cancels, changes nothing, and gives the focus back to Remove
+    the focus opens on the safe button
+    focused
+- D6 (PDS-AC5, AC6): Escape cancels, changes nothing, and gives the focus back to Remove
+    the focus opens on the safe button
+    focused
+- D7 320x568 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height
+    expect(locator).toBeVisible() failed
+    visible
+- D7 390x844 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height
+    expect(locator).toBeVisible() failed
+    visible
+- D7 1440x900 (PDS-AC7): the question is named and says what is lost; no axe finding, no overflow, targets keep their height
+    expect(locator).toBeVisible() failed
+    visible
+- D10 (PDS-AC2, AC4, AC10): a project made by hand, with a kept screen: pressed twice it is all still there; then removed on purpose
+    expect(received).toEqual(expected) // deep equality
+    "composer.lastProject.v1": "ad39ae7a-2b54-4d87-b9c9-8ab9ebc831ab", ; "composer.project.examples.ad39ae7a-2b54-4d87-b9c9-8ab9ebc831ab": "[{\"id\":\"ex.chat-1\",\"intent\":\"destructive-action\",\"name\":\"Delete project confirmation (demo replay)\",\"prompt\":\"a danger zone panel for deleting a project, with a confirmation step\",\"surface\":{\"dspackSurface\":\"0.1\",\"system\":\"shadcn/ui\",\"intent\":\"destructive-action\",\"root\":{\"component\":\"card\",\"children\":[{\"component\":\"card-header\",\"children\":[{\"component\":\"card-title\",\"text\":\"Danger zone (refined)\"},{\"component\":\"card-description\",\"text\":\"Deleting a project removes its environments, deploys, and logs for everyone in the workspace.\"}]},{\"component\":\"card-content\",\"children\":[{\"component\":\"alert\",\"props\":{\"variant\":\"destructive\"},\"children\":[{\"component\":\"alert-title\",\"text\":\"Deleting Northwind Checkout is permanent\"},{\"component\":\"alert-description\",\"text\":\"3 environments, 412 deploys, and 18 GB of build logs are destroyed immediately. There is no backup to restore from.\"}]},{\"component\":\"field\",\"props\":{\"orientation\":\"vertical\"},\"children\":[{\"component\":\"field-label\",\"text\":\"Type the project name to confirm\"},{\"component\":\"input\",\"id\":\"delete-project-confirm\",\"props\":{\"type\":\"text\",\"placeholder\":\"Northwind Checkout\"}},{\"component\":\"field-description\",\"text\":\"The name must match exactly, including capitalisation.\"}]}]},{\"component\":\"card-footer\",\"children\":[{\"component\":\"button\",\"props\":{\"variant\":\"outline\"},\"text\":\"Cancel\"},{\"component\":\"alert-dialog\",\"props\":{\"actionVariant\":\"destructive\"},\"children\":[{\"component\":\"alert-dialog-trigger\",\"children\":[{\"component\":\"button\",\"props\":{\"variant\":\"destructive\"},\"text\":\"Delete project\"}]},{\"component\":\"alert-dialog-content\",\"children\":[{\"component\":\"alert-dialog-header\",\"children\":[{\"component\":\"alert-dialog-title\",\"text\":\"Delete Northwind Checkout?\"},{\"component\":\"alert-dialog-description\",\"text\":\"The project, its three environments, and every deploy log are deleted immediately. Anyone with a link to a preview deploy will get a 404.\"}]},{\"component\":\"alert-dialog-footer\",\"children\":[{\"component\":\"alert-dialog-cancel\",\"text\":\"Keep project\"},{\"component\":\"alert-dialog-action\",\"text\":\"Delete project and all data\"}]}]}]}]}]}},\"x-source\":{\"kind\":\"example-replay\",\"example\":{\"id\":\"ex.delete-project-confirmation\",\"name\":\"Delete project confirmation\"},\"system\":{\"name\":\"shadcn/ui\",\"version\":\"3.2.0\"}}}]", ; "composer.projects.v1": "[{\"id\":\"ad39ae7a-2b54-4d87-b9c9-8ab9ebc831ab\",\"name\":\"Made by hand\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798075863285,\"updatedAt\":1798075863285,\"lastOpenedAt\":1798075863285}]",
+passed:
+- D4 390x844 touch (PDS-AC4, control): the removing button tapped removes the project (744ms)
+- D4 (PDS-AC4, AC10, control): the removing button, mouse, removes that project and its records, and nothing else (751ms)
+- D4 (PDS-AC4, AC10, control): the removing button, Enter, removes that project and its records, and nothing else (647ms)
+- D4 (PDS-AC4, AC10, control): the removing button, Space, removes that project and its records, and nothing else (838ms)
+- D5 (PDS-AC5, control): leaving by Tab cancels, and changes nothing (696ms)
+- D5 (PDS-AC5, control): leaving by Shift+Tab cancels, and changes nothing (762ms)
+- D4 (PDS-AC4, AC10, control): the removing button, mouse, twice, removes that project and its records, and nothing else (857ms)
+- D5 (PDS-AC5, control): leaving by a press on the page cancels, and changes nothing (860ms)
+- D5 (PDS-AC5, control): leaving by a press on another control cancels, and changes nothing (871ms)
+- D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes (821ms)

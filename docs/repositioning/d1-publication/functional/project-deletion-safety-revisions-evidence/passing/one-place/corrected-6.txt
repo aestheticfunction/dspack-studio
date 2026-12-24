@@ -1,0 +1,3 @@
+corrected 768x1024  pinched 2.5 text 1 zoom 1 seed 6: 48 sequences asked, 297 presses; removed 0; another control reached in 0; stored records differ after 0; downloads 0; Remove shown again 101 times, 0.4 px at most from where it was pressed (over 2.5 in 0); reached: {"delete":133,"Keep it":99,"no control":65}
+corrected 390x844   pinched 2.5 text 1 zoom 1 seed 6: 48 sequences asked, 291 presses; removed 0; another control reached in 0; stored records differ after 0; downloads 0; Remove shown again 106 times, 0.4 px at most from where it was pressed (over 2.5 in 0); reached: {"delete":129,"no control":56,"Keep it":106}
+corrected TOTAL pinched 2.5 text 1 zoom 1 seed 6: {"asked":96,"presses":588,"removed":0,"other":0,"changed":0,"downloads":0,"closed":207,"off":0}

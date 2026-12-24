@@ -1,0 +1,56 @@
+PASS 320x568   D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (mouse)
+PASS 320x568   D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (tap)
+PASS 320x568   D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (Enter)
+PASS 320x568   D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (Space)
+PASS 320x568   D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 320x568   D and after a reload it is still so (keyboard alone)
+PASS 320x568   D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 390x844   D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (mouse)
+PASS 390x844   D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (tap)
+PASS 390x844   D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (Enter)
+PASS 390x844   D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (Space)
+PASS 390x844   D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 390x844   D and after a reload it is still so (keyboard alone)
+PASS 390x844   D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 768x1024  D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (mouse)
+PASS 768x1024  D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (tap)
+PASS 768x1024  D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (Enter)
+PASS 768x1024  D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (Space)
+PASS 768x1024  D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 768x1024  D and after a reload it is still so (keyboard alone)
+PASS 768x1024  D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 1440x900  D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (mouse)
+PASS 1440x900  D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (tap)
+PASS 1440x900  D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (Enter)
+PASS 1440x900  D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (Space)
+PASS 1440x900  D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 1440x900  D and after a reload it is still so (keyboard alone)
+PASS 1440x900  D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+PASS 2560x1440 D removed on purpose by mouse: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (mouse)
+PASS 2560x1440 D removed on purpose by tap: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (tap)
+PASS 2560x1440 D removed on purpose by Enter: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (Enter)
+PASS 2560x1440 D removed on purpose by Space: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (Space)
+PASS 2560x1440 D removed on purpose by keyboard alone: at once, that project and the records under its id, and nothing else: left: rv-one rv-three rv-four rv-five; focus then on body:Skip to contentCompo
+PASS 2560x1440 D and after a reload it is still so (keyboard alone)
+PASS 2560x1440 D the open project removed on purpose: its pointer is cleared with it, and no record under its id is left: pointer before rv-two; keys left under its id 0
+main: 55 passed, 0 failed

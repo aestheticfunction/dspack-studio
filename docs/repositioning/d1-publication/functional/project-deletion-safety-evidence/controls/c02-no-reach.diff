@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..e6068454 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -34,7 +34,7 @@ function sourceLabel(p: StoredProject, referenceLabel: (id: string) => string):
+  *   the wait, it is to the side of the place that was pressed.
+  * - The focus goes to "Keep it", so a repeated or held key cancels.
+  */
+-const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its padding and border (26 px), and 36 px
++const REMOVE_AND_REACH = "auto"; // Remove's six letters, its padding and border (26 px), and 36 px
+ 
+ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onRemove }: {
+   id: string;

@@ -1,0 +1,3 @@
+head mouse 1920x1080: {"asked":40,"removed":0,"other":0,"changed":0,"off":8,"offWithRoom":5}; at most 9 px away; other controls: {}
+head mouse 1024x768 : {"asked":40,"removed":0,"other":0,"changed":0,"off":7,"offWithRoom":7}; at most 9 px away; other controls: {}
+head mouse TOTAL {"asked":80,"removed":0,"other":0,"changed":0,"off":15,"offWithRoom":12}

@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e/zz-accept2-instant.spec.ts:371:7 › I: two taps with little or no time between them › I menu-withdraw-sample 320x568 processor slowed 4 times (2.5m)
+  ✓  2 [composer-experimental] › e2e/zz-accept2-instant.spec.ts:371:7 › I: two taps with little or no time between them › I menu-withdraw-sample 360x640 processor slowed 4 times (2.5m)
+  ✓  3 [composer-experimental] › e2e/zz-accept2-instant.spec.ts:371:7 › I: two taps with little or no time between them › I menu-restore-sample 320x568 processor slowed 4 times (2.5m)
+  ✓  4 [composer-experimental] › e2e/zz-accept2-instant.spec.ts:371:7 › I: two taps with little or no time between them › I menu-restore-sample 360x640 processor slowed 4 times (2.5m)
+
+  Slow test file: [composer-experimental] › e2e/zz-accept2-instant.spec.ts (10.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 passed (10.0m)

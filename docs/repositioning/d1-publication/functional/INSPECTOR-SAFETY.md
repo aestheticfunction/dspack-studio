@@ -1,6 +1,6 @@
 # Inspector Interaction Safety · F-5 and IR-RL-5
 
-**Authorized; at the independent acceptance checkpoint.** Extended by the owner at `5d15c3f` to resolve IS-RL-1
+**Accepted, merged (`b7c2a66`) and closed: F-5 and IR-RL-5 are corrected, with IS-RL-1 and IS-RL-6 to IS-RL-8; IS-RL-16 (three controls, a state's Remove… first) and IS-RL-11 are mandatory pre-Pilot corrections, and IS-RL-10 a priority production correction, each separately authorized (section 51).** Extended by the owner at `5d15c3f` to resolve IS-RL-1
 (sections 17 onward; [A6-DECISIONS.md](A6-DECISIONS.md), section 28), and at `6a3ac10` to resolve IS-RL-7, IS-RL-8 and IS-RL-6
 (sections 29 onward; A6-DECISIONS, section 29). **Independently reviewed at `8124f74`: targeted revisions, sections 41 onward, which also correct
 sections 32 to 38 by addition** (A6-DECISIONS, section 30). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
@@ -968,3 +968,193 @@ At `41b3a5f`, whose application code and tests are the final head's; what follow
 
 **The stop.** Pull request 200 stays a draft, at **targeted independent acceptance**. Nothing was merged, deployed or activated, and
 IS-RL-10 to IS-RL-14 are not implemented. The reliability checkpoint, A7 and A8 are not begun.
+
+## 51. Accepted, integrated and closed
+
+Sections 1 to 50 stand as written; what the final review found beyond them is added here (51.7). Evidence:
+[inspector-safety-closure-evidence/](inspector-safety-closure-evidence/). The four evidence directories before it are sealed and unchanged.
+
+### 51.1 Acceptance
+
+The owner accepted the final independent review and authorized, following the established merge and closure procedure (INTERACTION-READINESS.md, section 26):
+- the merge of #200 pinned to its accepted head `2ad50c5b02abbf808ce644b6177c887cfb2e3c7e`;
+- its verification on `main`, in production and of artifact isolation, with hosted AI still off and no authority deployed;
+- the increment's formal closure; if main CI failed, the evidence was to be preserved and the work stopped before closure, with no rerun unless authorized.
+
+The owner also directed:
+- that **IS-RL-16 be corrected by addition**, with **section 8 of the final review as its authoritative scope**, naming explicitly the unintended removal of a state and the change of the declarations that depend on it, without Undo;
+- that the **Overview reading of 1.784** be recorded, the **eight red CI runs** preserved, and every performance threshold kept;
+- that **IS-RL-10** be preserved as a **priority production correction**, with the remaining mandatory pre-Pilot confirmation corrections, the reliability observations and every A8 obligation.
+
+No further correction, activation or increment is authorized.
+
+| Review | Commit | Verdict |
+|---|---|---|
+| The independent acceptance review of #200 at `8124f74` | `5b393a0` (`claude/zen-dirac-pow8n9`) | **TARGETED REVISIONS REQUIRED**: F-6. Answered by IS-TR-1 and IS-TR-2 (sections 41 to 50) |
+| **The final, targeted review at `2ad50c5`** | `8c66e5b3809a1a0312473851d40c0908f010a980` (the same branch, parent `5b393a0`) | **ACCEPT.** IS-TR-1 met: 1,259 second taps, none on the acting button; 0 of 112 attempts for real acted; 36 px or more at each of 1,499 places. IS-TR-2 met. What was accepted before is preserved. Four things recorded for the owner, none a condition: IS-RL-16's true scope, F-7, untested placement logic, and the Overview's 1.784 |
+
+### 51.2 Before merging
+
+Read directly ([merge/](inspector-safety-closure-evidence/merge/), from [tools/premerge.sh](inspector-safety-closure-evidence/tools/premerge.sh)).
+
+| Check | Result |
+|---|---|
+| The pull request | #200 at the accepted head; base `main` at `a7094c0eb4ffc991405323888fcb8ed7720509d0`, unmoved, and the merge base. Open, draft, mergeable and `clean`; 35 commits. No reviews or review comments; one issue comment, the Cloudflare bot's |
+| Exact-head CI | Run 51360953620, attempt 1: `test`, `protocol-p0` and Workers Builds succeeded; `production-hosted-ai-off` skipped, as on every pull request, and not counted as a pass |
+| No unreviewed change | The branch stood at the accepted head. Nothing outside `docs/` changed after `41b3a5f`. A merge into `main` would give the accepted head's own tree |
+| The final review | Adds only `inspector-safety-revisions-review/`: 235 tracked files, **234 of 234 checksums** from a clean extract, none unlisted; tree `3926114f`. It names the exact head and base. It was absent from the accepted head |
+| The first review | `inspector-safety-review/`: tree `6d1716c3` at `5b393a0`, at the accepted head and at `8c66e5b`; **207 of 207** |
+| Governing and earlier records | Every record and evidence directory under `functional/` at `76876aa` is unchanged at the accepted head, as are all 47 review directories. `A6-DECISIONS.md` (+87, −0) and `ROADMAP.md` (+22, −0) changed by addition only. 65 manifests, 64 in full; `a6-2-evidence/main-ci-failure/` stays at 27 of 28, the acknowledged inheritance |
+| Scope | From `a7094c0`, outside `docs/`: `confirm-place.ts`, its unit test and `composer-inspector-safety.spec.ts` (new); `library.tsx`, `playground.tsx`, `state-editor.tsx`, `sticky-clearance.ts`, `version-menu.tsx`, `playwright.composer-experimental.config.ts` (modified) |
+| Production | At 23:16:01Z, before the merge: deployment `ab486c29` serving `c52fc021` at 100%, `HOSTED_AI` "off", no D1 database, no Worker routes, `/api/authority` 404 |
+
+### 51.3 The merge
+
+#200 was marked ready and merged by merge commit **`b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990`** (2026-12-23T23:16:39Z), the call pinned to the accepted head with `sha`.
+
+| | |
+|---|---|
+| Parents | `a7094c0eb4ffc991405323888fcb8ed7720509d0` (`main`) and `2ad50c5b02abbf808ce644b6177c887cfb2e3c7e` (the accepted head) |
+| Tree | `bfcd56e691878ba84bd47579eb0d2a1d59dbe836`, the accepted head's. `git diff 2ad50c5 b7c2a66` is empty |
+
+The final review was then preserved, unedited, on the implementation branch: `9bdd193` (parent `b7c2a66`) adds only its directory, byte-identical to
+`8c66e5b`'s, 234 of 234 checksums ([preserved/](inspector-safety-closure-evidence/preserved/)). It is not on `main`, so the merge's tree stays the accepted head's.
+
+### 51.4 Main CI
+
+Run **51461711183** on the merge (`push`, attempt 1) **succeeded**, 23:16:43Z to 00:58:53Z, every job on its first attempt. Nothing was rerun. Read from the job logs
+([ci/main/](inspector-safety-closure-evidence/ci/main/)).
+
+| Check | Result |
+|---|---|
+| Unit tests | Composer **2,419** (`main` before it: 2,415; the four are this increment's); authority 421 (3 skipped); every other package passed |
+| Types, gates, interop | Every package's typecheck done; `prepare-gates: artifact 038449ff… matches its lock`. Independent agent **190/190**; S3 interop passed |
+| Browser suites | web **109 passed, 4 skipped**; smoke and product **131**; agent mode **90**; experimental **1,587 passed, 5 skipped**; local-only **69**; real local agent **10**. The same counts as the accepted head's run. No failed, flaky or retried test |
+| Artifact isolation | `check-default-artifact: 30 files clean of 138 markers`; `check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none` |
+| Performance | Strip **0.998** (limit 1.35). Overview **1.729** (limit 2.1): **above the 1.40 to 1.70 watch range**; 51.6 |
+| Protocol P0 | **"baseline unchanged"**; S3 validators MCP 146 (1 n/a), A2UI 166, AG-UI 128, every control ok |
+| Hosted AI off | **Ran on `main` and passed**: 20 rounds from 23:17:02Z to 23:26:35Z, spanning the deployment at 23:18:40Z |
+| Workers Builds | Passed: version `e8270b08` |
+
+**Every required check has a passing result on `b7c2a66`, from one attempt.**
+
+### 51.5 Production
+
+Read-only throughout: GET requests, and the repository's own verifier and specs, unmodified ([production/](inspector-safety-closure-evidence/production/),
+[isolation/](inspector-safety-closure-evidence/isolation/)). The verifier also sends the one POST that shows `/api/propose` refused.
+
+| Check | Result |
+|---|---|
+| Deployment | The existing integration deployed the merge: version **`e8270b08-3e6a-466d-9ebe-2df2fa79971b`**, deployment **`7af27b50-8be5-4e7c-98ef-3fe72a722a97`**, 100% since 23:18:40Z, 2 min 1 s after the merge. Nothing was deployed by hand. Bindings, compatibility date and handler are identical to `c52fc021`'s. Unchanged at 00:59:35Z, after main CI, with hosted AI and authority read again and the same, and all 29 served files byte-identical to the first reading |
+| The served artifact | **Unchanged in content.** The merged default build against `main`'s before it: 30 paths, 27 byte-identical, the three pages equal once per-build values are normalised, 0 differences unexplained. Production serves 24 of the 30 local files byte for byte; its three pages equal the local ones once masked; the three names it does not serve are the entry chunks. **26 of its 29 served files are byte-identical to `c52fc021`'s**; the other three are the pages |
+| Isolation, as served | The repository's `check-default-artifact` over the 29 served files: **clean of all 138 markers**. None of the increment's own text or markers is served |
+| Isolation, as built | At the merge: the default clean of 138 markers; both deployment guards pass. The experimental and local-only builds equal the accepted head's: 52 of 58 files byte-identical, the others equal once content hashes, the build id and the render key are placeholders, the experimental chunk loader under one renaming of local names |
+| Hosted AI | **Off**: `HOSTED_AI` "off" on the active version; `/api/models` offers only `scripted`; `/api/propose` refused (503) before any provider call |
+| Authority | **Absent**: no D1 database, no Worker routes, `/api/authority` and `/api/authority/health` 404; the one Durable Object namespace is another site's, as before |
+| The live site | Smoke 31 of 32, the known exception: this session's proxy refuses the analytics beacon, and Chromium logs its own favicon 404; the probe's lines equal the last closure's. Rendering **54 of 54**. A6a's default spec **11 of 11** |
+
+**The increment is not in production and was not exercised there.**
+
+### 51.6 Every CI run, and the Overview
+
+From each run's own `test` log ([ci/ci-history.txt](inspector-safety-closure-evidence/ci/ci-history.txt)). The pull request was opened at `5d15c3f`. Every run is attempt 1. On every
+pull-request run `protocol-p0` passed.
+
+| Run | Head | Result: experimental browser tests | Strip / Overview |
+|---|---|---|---|
+| 51123193621 | `5d15c3f` | passed; 1,329 | 0.995 / 1.664 |
+| 51156057319 | `1a94b73` | passed; 1,389 | 1.089 / **1.737** |
+| 51156185778 | `76f18e8` | passed; 1,389 | 1.029 / 1.600 |
+| 51172879890 | `6a3ac10` | passed; 1,389 | 0.962 / 1.600 |
+| 51191939687 | `3b45afc` | **red, intended**: the new tests without the correction; 100 failed | 1.060 / 1.654 |
+| 51192912256 | `55e6d8c` | passed; 1,513 | 1.069 / 1.599 |
+| 51195812260 | `e994782` | **red**: 1 failed, the tests' own helper | 1.101 / **1.734** |
+| 51197322360 | `a54e8d6` | **red**: the same | 1.035 / 1.580 |
+| 51200610543 | `9d269c5` | **red**: the same | 1.026 / 1.557 |
+| 51200660625 | `41964a8` | **red**: the same | 1.020 / 1.567 |
+| 51209050642 | `afc0401` | **red**: the same | 1.060 / 1.650 |
+| 51210997457 | `ef61734` | passed; 1,513: the helper corrected | 1.083 / 1.590 |
+| 51218457374 | `8124f74` | passed; 1,513: the head the first review examined | 1.078 / 1.691 |
+| 51279923573 | `7eb401c` | **red**: 2 failed, the second form's clipping | 1.086 / 1.636 |
+| 51281201932 | `94f7b9c` | **red**: the same | 1.008 / 1.557 |
+| 51300532009 | `41b3a5f` | passed; 1,587 | 1.084 / **1.702** |
+| 51355779617 | `f190e61` | passed; 1,587 | 1.056 / 1.671 |
+| 51360953620 | `2ad50c5` | passed; 1,587: **the accepted head** | 1.011 / **1.784** |
+| 51461711183 | `b7c2a66` | passed; 1,587: **the merge, on `main`** | 0.998 / **1.729** |
+
+**The eight red runs are preserved**, their complete `test` logs in [ci/red/](inspector-safety-closure-evidence/ci/red/), because GitHub does not keep logs for good. None was rerun.
+
+**The Overview, recorded.** **1.784 (the log: 1.7836530710957679) at `2ad50c5`, the accepted head**: above the 1.40 to 1.70 watch range and below the 2.1 limit, the highest of
+this pull request, until now in no file of this record. It is the fourth excursion, after 1.737, 1.734 and 1.702. **The merge's own run on `main` is a fifth, at 1.729** (1.7292), on the same tree. They are watch-range excursions, not threshold failures. The
+final review reads no regression into it, and notes that the range's upper edge is now crossed about as often as not. **The limits (strip 1.35, Overview 2.1) and the watch range are unchanged; nothing was recalibrated or repeated.**
+
+### 51.7 IS-RL-16, corrected by addition
+
+**Section 49's row for a state's Remove… is wrong, and its row for Withdraw approval… is short of one place; this section corrects both.** It named two controls and said of a state's Remove… "Never". My observation there used only a state that nothing
+depends on, and at five of its seven sizes the first tap never opened the confirmation, so "never" was the result of no trial. **The authoritative scope is
+section 8 of the final review** ([../inspector-safety-revisions-review/REVIEW.md](../inspector-safety-revisions-review/REVIEW.md)).
+
+**IS-RL-16 is three controls. Two taps at one place just outside the control's edge can confirm:**
+
+| | **A state's Remove…, where other states depend on it** | Withdraw approval… | Restore approval… |
+|---|---|---|---|
+| **What is lost** | **The state is removed, unintended, and the three declarations that depend on it are rewritten. There is no Undo**, and nothing in the product brings either back | An approval withdrawn; Restore approval… brings it back | An approval restored, its checks still run; Withdraw approval… reverses it |
+| Severity | **High, and not recoverable** | High in kind, recoverable | High in kind, recoverable |
+| Distance to the side | 18.3 px; 22.9 px at 375 px wide | 18 px; 29.8 px at 375 px wide | 29.8 px |
+| **Where it acted** | **280 × 653** (16 px contact, 3 px outside); **320 × 568** (16 px contact, 3 to 6 px); **360 × 640** (a bare 1 px contact 9 px outside, and a 16 px contact 3 to 12 px). Both versions at 320 and 360 | 320 × 568; 375 × 548; **and 360 × 640 in a project**, by a 1 px contact 9 px outside, which section 49 did not have | 320 × 568, 360 × 640 and 375 × 548 |
+| For real, at `2ad50c5` | Removed in 6 of 18 attempts | Withdrew in 6 of 24 | Restored in 7 of 23 |
+| Not reached | A state nothing depends on (126 px or more away); 375 × 548; 390 × 844; a phone held sideways; a wide window | 390 × 844; sideways; wide | 390 × 844; sideways; wide |
+
+- **Cause**: 18 to 29.8 px is less than twice a tap's 16 px reach (section 45). A tap that lands on the control itself acted nowhere; that is what was accepted for F-5, IS-RL-1 and IS-RL-7, and it stands.
+- **Inherited, and narrowed by this increment; not introduced by it.** At `main` before it, the acting button stood where the control was. The behaviour is the same at `8124f74` and `2ad50c5` wherever the review ran both (280 × 653 was not run at `8124f74`).
+- **Exposure**: the experimental and local-only builds. Not the default build, so not production.
+- **Material to Pilot. A mandatory pre-Pilot correction, in the consolidated confirmation correction; not implemented and not authorized here.** Its scope, from the review: all three controls,
+  **the state's Remove… first**; more than twice the reach (36 px held) in whichever direction the rows allow; tests that tap from outside the edge with a 16 px contact to 15 px, at 280, 320, 360 and 375 px wide,
+  in both versions, with a state that others depend on.
+
+### 51.8 What else the final review adds to this record
+
+| Where | Added |
+|---|---|
+| Section 48, IX-AC4 | At `8124f74` the canvas's Restore approval… acted at 280 × 653 too, and at both sizes by a 1 px contact 3 px outside the edge. Corrected at both |
+| Section 46, t14 | "None of them closer" does not hold in the review's sweep: 10 or 11 of 838 places rest closer, by 4 to 92 px, none under 36 px |
+| Section 47, repeated by mouse: "never" | Once in 463 presses, two mouse presses with nothing between them restored the Sample's approval at 320 × 568: F-7's moment |
+| Section 47, the scroll between presses | 39 px at the least, as stated; the other two classes begin at 48 and 52 px in the review's 89 cases, and one case is reached by a window 56 px shorter |
+| Untested placement logic (N-13) | That the panel waits for the page to settle, the 96 px floor and the words-must-fit check are held by no test; the added space only by a probe outside the repository's tests. Each harmless as measured. To gain tests or go in the consolidated correction |
+| The resting place (N-14) | On an unchanged build it differs between runs at about 3 places in 100, always 36 px or more away |
+| The page shown smaller (N-15) | Below about 0.9 of its size, 36 px is less than twice the reach on the screen. Measured on a stand-in |
+| F-7 | Retained, not worse. The review recommends the consolidated correction close it by design: the acting button never drawn under the place that was pressed |
+
+### 51.9 Final dispositions
+
+| Finding | Disposition |
+|---|---|
+| **F-5** and **IR-RL-5**, the two mandatory pre-Pilot corrections of A6-DECISIONS section 26 | **Corrected and accepted**: F-5 for every press or tap that lands on the control. What is left of its hazard, a tap from outside the edge, is **IS-RL-16**, mandatory in its turn |
+| IS-RL-1, IS-RL-7 | Corrected and accepted, with the same remainder in IS-RL-16 |
+| IS-RL-6, IS-RL-8, and F-6 | Corrected and accepted, with section 47's limits (a scroll of 39 px or more between presses; F-7), retained under A8 |
+| **IS-RL-10** | **Preserved as a separate, priority production correction**: on the default build's Projects page, which production serves, a second press on Remove permanently removes the project, at every size, a desktop's too. Not implemented; needs its own authorization |
+| **The remaining pre-Pilot confirmation corrections** | **Preserved, none implemented**: IS-RL-16 (51.7); IS-RL-11, which grants an approval; and IS-RL-12, IS-RL-13, IS-RL-14 and N-9 as inventoried and classified (sections 36 and 48; the first review's section 12). Which of the last four the consolidated correction takes is the owner's to say |
+| **Reliability observations** | IS-RL-15, unconfirmed, its cause not established; RO-1 to RO-4. Unchanged |
+| **A8** | **Retained in full, mandatory before Pilot, not begun**, with fourteen additions: the nine of the interaction-readiness reviews (the ninth, F-5 on real devices, now has its "after" to test); the first review's 10 to 12; and the final review's **13**, the page shown smaller than its natural size, by the browser's zoom and a phone's display-size setting, and **14**, where the row comes to rest on a slow device |
+| IS-RL-2 to IS-RL-5, IS-RL-9, N-10 | As recorded; IS-RL-5 under A8 |
+| The automatic post-merge review | GitHub's Copilot reviewer, started by itself at the merge, posted on #200 (23:22:45Z): "No open issues", no comments. Not requested, not one of the accepted reviews; recorded, no reply posted ([post-merge/](inspector-safety-closure-evidence/post-merge/)) |
+
+### 51.10 Closed, and what is carried
+
+- **Inspector Interaction Safety is merged and formally closed**: `b7c2a66`, its tree the accepted head's, verified on `main` and in production.
+- **It is experimental only.** Nothing was activated; hosted AI is off; no authority is deployed.
+- **Carried unchanged, beside 51.9**: everything INTERACTION-READINESS.md section 26.9 carries but F-5 and IR-RL-5: IR-RL-1 to IR-RL-4 and IR-RL-6 to IR-RL-9; N-5, N-6; the reviews' test obligations; RU-RL-2 to RU-RL-4; RO-2's targeted
+  investigation; the mutation-script concern; the pre-Pilot A reliability checkpoint's six items; the optional test hardening; the typed-input and catalog assessments; A7; L-2's RL-1 to RL-5, L-1 and L-3 to L-8; the
+  recovery visibility limitation; U-1, U-2, A6.3b's and L-2's O-items; and the performance thresholds and watches.
+- **The next increment requires its own authorization.** Nothing in it has started.
+
+### 51.11 Discrepancies and decisions
+
+- **Production served the merge while main CI was running**, as at every earlier closure: the existing integration deploys on push to `main`, independently of CI.
+- **#200's description still opens with "Draft … Not to be merged or deployed"**, as #199's does: it is the candidate's statement as reviewed, left as it was.
+- **The status paragraph above section 1 is edited in place** to say that the increment is closed, as at the earlier closures. Sections 1 to 50 are otherwise unchanged.
+- **A new evidence directory**, not a `closure/` folder within one: each of the four before it is sealed by its own manifest, which adding to it would change.
+- **Redaction.** The Cloudflare account id is `<account>` in the committed logs.
+- **Not verified**: the increment in production (it is not there); real devices, other browsers, screen readers.
+- **The closure records follow the established pattern**: documentation-only commits on the implementation branch after the merge, with no new pull request: `9bdd193` preserves the final review, `54c2315` commits the
+  readings gathered while main CI ran, and the closure commit records the rest.

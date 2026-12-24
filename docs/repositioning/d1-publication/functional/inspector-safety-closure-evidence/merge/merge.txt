@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-23T23:16:40Z
+merge commit b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+date 2026-12-23T18:16:38-05:00
+subject Merge pull request #200: Inspector Interaction Safety (F-5, IR-RL-5, IS-RL-1, IS-RL-6 to IS-RL-8), with its targeted revisions (experimental)
+parents a7094c0eb4ffc991405323888fcb8ed7720509d0 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+tree bfcd56e691878ba84bd47579eb0d2a1d59dbe836
+origin/main: b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+accepted head tree: bfcd56e691878ba84bd47579eb0d2a1d59dbe836
+tree equal to the accepted head's
+git diff 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990: 0 lines
+PR #200 state closed merged true merged_at 2026-12-23T23:16:39Z merge_commit_sha b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990

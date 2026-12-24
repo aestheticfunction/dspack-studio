@@ -1,0 +1,233 @@
+# Every CI run, candidate to main, read from each run's own test log (tools/ci_row.py). The pull request was opened at 5d15c3f. Eight red
+# runs, their complete logs in red/. Every run is attempt 1; none was rerun.
+
+## run 51123193621, 5d15c3f
+run 51123193621 ci event pull_request head 5d15c3fcce41951bae7d9da4c8a8938e46bdb097 attempt 1 completed success created 2026-12-22T17:28:22Z updated 2026-12-22T18:37:40Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1329 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 0.9952, overview 1.6639
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51156057319, 1a94b73
+run 51156057319 ci event pull_request head 1a94b73a617182fb6f06983a03b8886f200f7c8c attempt 1 completed success created 2026-12-22T20:00:50Z updated 2026-12-22T21:07:04Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1389 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0887, overview 1.7374
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51156185778, 76f18e8
+run 51156185778 ci event pull_request head 76f18e86b93baa70c7af31f34b24ba2cfce40605 attempt 1 completed success created 2026-12-22T20:01:26Z updated 2026-12-22T21:09:11Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1389 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0293, overview 1.6003
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51172879890, 6a3ac10
+run 51172879890 ci event pull_request head 6a3ac1084ffd6c21f86a2995732aeb3a5a6f0898 attempt 1 completed success created 2026-12-22T21:20:42Z updated 2026-12-22T22:43:55Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1389 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 0.9615, overview 1.6002
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51191939687, 3b45afc: RED, intended: the new tests without the correction
+run 51191939687 ci event pull_request head 3b45afc15d4aa5f699dbe6494fc8b20211b43cbe attempt 1 completed failure created 2026-12-22T22:56:43Z updated 2026-12-23T00:09:08Z
+Composer units: 2415 passed (2415)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 100 failed, 5 skipped, 1413 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0596, overview 1.6542
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51192912256, 55e6d8c
+run 51192912256 ci event pull_request head 55e6d8c273c47e1e42f665c19b61ea2efc474aab attempt 1 completed success created 2026-12-22T23:02:00Z updated 2026-12-23T00:38:19Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1513 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0686, overview 1.5987
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51195812260, e994782: RED: the tests' own helper
+run 51195812260 ci event pull_request head e994782ed1b82315907624fb75263cd907358561 attempt 1 completed failure created 2026-12-22T23:17:28Z updated 2026-12-23T00:40:57Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 1512 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.1011, overview 1.7337
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51197322360, a54e8d6: RED: the tests' own helper
+run 51197322360 ci event pull_request head a54e8d6f7d4c7f827e4247c5c0247686b317eb1f attempt 1 completed failure created 2026-12-22T23:25:35Z updated 2026-12-23T00:54:11Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 1512 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0346, overview 1.5800
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51200610543, 9d269c5: RED: the tests' own helper
+run 51200610543 ci event pull_request head 9d269c5eb13bffb27b873fc8d0aeaa0f3a015237 attempt 1 completed failure created 2026-12-22T23:43:57Z updated 2026-12-23T01:06:30Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 1512 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0255, overview 1.5571
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51200660625, 41964a8: RED: the tests' own helper
+run 51200660625 ci event pull_request head 41964a8bc371464f5301fc68d5dd3933c81f64fd attempt 1 completed failure created 2026-12-22T23:44:15Z updated 2026-12-23T01:05:28Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 1512 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0198, overview 1.5674
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51209050642, afc0401: RED: the tests' own helper
+run 51209050642 ci event pull_request head afc040121310a7e62afb566c56d810a8e562b557 attempt 1 completed failure created 2026-12-23T00:31:41Z updated 2026-12-23T01:45:10Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 1512 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0603, overview 1.6498
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51210997457, ef61734: the helper corrected
+run 51210997457 ci event pull_request head ef6173419d9a23cf4a664d9255f993df7ba21033 attempt 1 completed success created 2026-12-23T00:42:52Z updated 2026-12-23T02:15:28Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1513 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0829, overview 1.5903
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51218457374, 8124f74: the head the first review examined
+run 51218457374 ci event pull_request head 8124f74414e6f1785f62c032a2ad893577c98c55 attempt 1 completed success created 2026-12-23T01:27:03Z updated 2026-12-23T03:02:09Z
+Composer units: 2418 passed (2418)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1513 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0783, overview 1.6906
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51279923573, 7eb401c: RED: the second form's clipping at 280 px wide
+run 51279923573 ci event pull_request head 7eb401c1555f7c2d99186892befc71750285b39b attempt 1 completed failure created 2026-12-23T07:50:08Z updated 2026-12-23T09:20:16Z
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 2 failed, 5 skipped, 1581 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0857, overview 1.6364
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51281201932, 94f7b9c: RED: the same clipping
+run 51281201932 ci event pull_request head 94f7b9cb0206706c4d3d88bd4e5555ed3bd05226 attempt 1 completed failure created 2026-12-23T07:57:36Z updated 2026-12-23T09:17:46Z
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 2 failed, 5 skipped, 1581 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0075, overview 1.5573
+ERROR: ##[error]Process completed with exit code 1.
+
+## run 51300532009, 41b3a5f
+run 51300532009 ci event pull_request head 41b3a5f3940d512e94bc9c7d32cc0494f9bc8eae attempt 1 completed success created 2026-12-23T09:41:29Z updated 2026-12-23T11:23:11Z
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0841, overview 1.7022
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51355779617, f190e61
+run 51355779617 ci event pull_request head f190e61dcc442af48753f34e32e2b5b710dbea06 attempt 1 completed success created 2026-12-23T14:26:29Z updated 2026-12-23T15:56:36Z
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0556, overview 1.6709
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51360953620, 2ad50c5: the accepted head
+run 51360953620 ci event pull_request head 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e attempt 1 completed success created 2026-12-23T14:51:02Z updated 2026-12-23T16:20:15Z
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0110, overview 1.7837
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+## run 51461711183, b7c2a66: the merge, on main
+run 51461711183 ci event push head b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990 attempt 1 completed success created 2026-12-23T23:16:43Z updated 2026-12-24T00:58:53Z
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 131 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 0.9980, overview 1.7292
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

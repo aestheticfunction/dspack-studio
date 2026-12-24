@@ -1,0 +1,17 @@
+== composer-experimental: 50 tests: {'passed': 26, 'failed': 24}
+  C1    1 tests:   1 passed,   0 failed
+  E3   15 tests:   6 passed,   9 failed
+          7 x line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   -N
+          2 x line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+  E4    6 tests:   3 passed,   3 failed
+          2 x line 982: TypeError: Cannot read properties of null (reading 'pressable') |  | 
+          1 x line 1315: Error: tapped twice |  | 
+  E5    2 tests:   2 passed,   0 failed
+  M1   11 tests:   5 passed,   6 failed
+          5 x line 1238: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    -N
+          1 x line 1238: Error: the restoring button is at least N px from where the item was pressed | Expected: >= N | Received:    N
+  M2   12 tests:   6 passed,   6 failed
+          3 x line 1250: Error: pressed twice (tap) |  | 
+          3 x line 1250: Error: pressed twice (mouse) |  | 
+  M3    3 tests:   3 passed,   0 failed
+

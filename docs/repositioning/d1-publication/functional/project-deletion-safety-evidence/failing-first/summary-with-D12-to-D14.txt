@@ -1,0 +1,21 @@
+# D12, D13 and D14 at main's artifact
+  ✘  2 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 390x844 pinched to 2 (PDS-AC1, AC
+  ✘  1 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 844x390 pinched to 2 (PDS-AC1, AC
+  ✘  3 [composer-product] › e2e/composer-project-deletion.spec.ts:295:7 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch, the page pinched larger › D14 768x1024 pinched to 2.5 (PDS-AC1,
+  ✘  4 [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1280x620 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (1.7s)
+  ✘  5 [composer-product] › e2e/composer-project-deletion.spec.ts:505:5 › The way out › D12 1440x900 (PDS-AC6): Remove pressed right under the application bar: the question and both its buttons are in view (2.1s)
+  ✘  6 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 320x568 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself agai
+  ✘  7 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 390x844 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself agai
+  ✘  8 [composer-product] › e2e/composer-project-deletion.spec.ts:532:5 › The way out › D13 1440x900 (PDS-AC6): a card becomes taller only by what the question needs beyond its buttons, the page stays, and it is itself aga
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+    Received:    -5.206407165527338
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+    Received:    -5.206407165527338
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: tapped twice
+    Error: Remove 0 across what is seen, tapped at 0.1 of it: the removing button is to the side
+    Received:    -5.206414794921869
+    Error: what of the question is under the bar or out of the window
+    Error: what of the question is under the bar or out of the window
+  8 failed

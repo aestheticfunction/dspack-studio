@@ -1,0 +1,17 @@
+== rev at 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e; 16:49:10 UTC; lockfile against the reviewed head: same
+contracts build clean
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 20.0s
+check-default-artifact: 30 files clean of 138 markers
+-- rev default: 30 files
+ ✓ Compiled successfully in 21.0s
+-- rev experimental: 58 files
+ ✓ Compiled successfully in 21.0s
+-- rev local: 58 files
+-- check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+-- check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+-- check-default-artifact (again, alone)
+check-default-artifact: 30 files clean of 138 markers
+at 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e; tracked files changed: 0; done 16:51:50 UTC

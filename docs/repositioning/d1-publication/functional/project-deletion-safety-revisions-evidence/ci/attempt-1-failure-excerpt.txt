@@ -1,0 +1,32 @@
+·························F······················································
+················································································
+·····························································°··················
+··°·············°·····°°························································
+················································································
+················································································
+················································································
+········································································
+
+  1) [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "Checking… (unavailable)"
+    Received array: ["Ask again"]
+
+      129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+      130 |     // While it asks it says so, and it cannot be pressed twice.
+    > 131 |     expect(seen.words).toContain("Checking… (unavailable)");
+          |                        ^
+      132 |     await expect(ask).toHaveText("Ask again");
+      133 |     await expect(ask).toBeFocused();
+      134 |     await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-v6d.spec.ts:131:24
+
+    Error Context: test-results/composer-v6d-V6d-criterion-a9ba8-s-while-it-asks-and-says-so-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+  5 skipped
+  1586 passed (1.1h)
+##[error]Process completed with exit code 1.

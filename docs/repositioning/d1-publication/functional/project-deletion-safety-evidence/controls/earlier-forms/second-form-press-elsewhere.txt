@@ -1,0 +1,10 @@
+280x653    mouse acted 18 of 18; question gone 18 of 18
+280x653    tap   acted 18 of 18; question gone 18 of 18
+320x568    mouse acted 12 of 18; question gone 18 of 18; lost: pds-c duplicate 0.5, pds-c duplicate 0.9, pds-c rename 0.5, pds-c rename 0.9, pds-c delete 0.5, pds-c delete 0.9
+320x568    tap   acted 12 of 18; question gone 18 of 18; lost: pds-c duplicate 0.5, pds-c duplicate 0.9, pds-c rename 0.5, pds-c rename 0.9, pds-c delete 0.5, pds-c delete 0.9
+390x844    mouse acted 15 of 18; question gone 18 of 18; lost: pds-c duplicate 0.9, pds-c rename 0.9, pds-c delete 0.9
+390x844    tap   acted 15 of 18; question gone 18 of 18; lost: pds-c duplicate 0.9, pds-c rename 0.9, pds-c delete 0.9
+600x960    mouse acted 18 of 18; question gone 18 of 18
+600x960    tap   acted 18 of 18; question gone 18 of 18
+1440x900   mouse acted 12 of 18; question gone 18 of 18; lost: pds-a duplicate 0.9, pds-a rename 0.9, pds-a delete 0.9, pds-c duplicate 0.9, pds-c rename 0.9, pds-c delete 0.9
+1440x900   tap   acted 12 of 18; question gone 18 of 18; lost: pds-a duplicate 0.9, pds-a rename 0.9, pds-a delete 0.9, pds-c duplicate 0.9, pds-c rename 0.9, pds-c delete 0.9

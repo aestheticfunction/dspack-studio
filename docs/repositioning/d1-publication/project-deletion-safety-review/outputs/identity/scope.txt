@@ -1,0 +1,55 @@
+# Review: the pull request's scope, read from git. Base b7c2a666 (main), head 172449ac.
+## merge-base and ancestry
+b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+main is an ancestor of the head
+## origin/main now
+172449ac09c37bb02b3c64610c5e4c8658924b73	refs/heads/claude/zealous-feynman-l46w63
+b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990	refs/heads/main
+## changed paths by status, main..head
+    441 A
+      5 M
+## every path not merely added
+M	apps/composer/app/views/projects-view.tsx
+M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+M	docs/repositioning/d1-publication/functional/INSPECTOR-SAFETY.md
+M	docs/repositioning/d1-publication/functional/ROADMAP.md
+M	playwright.composer-smoke.config.ts
+## every path outside docs/
+M	apps/composer/app/views/projects-view.tsx
+A	e2e/composer-project-deletion.spec.ts
+M	playwright.composer-smoke.config.ts
+## lines removed from the two modified records (expected 0 each)
+A6-DECISIONS.md: removed 0, added 32
+ROADMAP.md: removed 0, added 20
+## projects.ts, state.tsx, af-ui.css, workflows, lockfile, package.json: diff lines
+ playwright.composer-smoke.config.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+## existing specs changed (expected none): 
+A	e2e/composer-project-deletion.spec.ts
+## commits main..head, with the paths outside docs each touches
+9bdd1936 12-23 23:16 docs(inspector-safety): preserve the final independent review 8c66e5b, unedited
+54c2315f 12-23 23:24 docs(inspector-safety): closure readings before main CI completes
+3cdbcdf3 12-24 01:00 docs(inspector-safety): formal closure of Inspector Interaction Safety
+2b2be71a 12-24 01:21 docs(project-deletion): IS-RL-10 authorized; baseline, reconciliation, plan and acceptance criteria, before any code
+07f516b7 12-24 01:24 test(project-deletion): a repeated press, tap or key on a project's Remove (IS-RL-10; failing first)
+      e2e/composer-project-deletion.spec.ts
+      playwright.composer-smoke.config.ts
+da72425a 12-24 01:37 test(project-deletion): what the first runs of the correction taught the tests
+      e2e/composer-project-deletion.spec.ts
+120f2853 12-24 01:37 fix(composer): a repeated press, tap or key on a project's Remove no longer removes the project (IS-RL-10)
+      apps/composer/app/views/projects-view.tsx
+33c71299 12-24 02:04 fix(composer): the question gives the focus back without react-dom (IS-RL-10)
+      apps/composer/app/views/projects-view.tsx
+fbf4b7d6 12-24 02:26 test(project-deletion): what is shown, and that nothing moves that need not (IS-RL-10)
+      e2e/composer-project-deletion.spec.ts
+e8939166 12-24 02:26 fix(composer): the page moves no further than the question takes (IS-RL-10)
+      apps/composer/app/views/projects-view.tsx
+4f9cfd4e 12-24 03:02 test(composer): pinched larger, asking to remove a project moved the page sideways (failing)
+      e2e/composer-project-deletion.spec.ts
+cb00979f 12-24 03:07 fix(composer): asking moves the page up or down only, also when it is pinched larger (IS-RL-10)
+      apps/composer/app/views/projects-view.tsx
+c7aea09e 12-24 03:13 docs(project-deletion): evidence so far: the artifacts compared, the pinched page, the earlier forms, and the probes and tools
+08e78e48 12-24 03:42 docs(project-deletion): the head's sweeps, the pinched page, the review's probe and the 22 negative controls, all at cb00979
+172449ac 12-24 04:31 docs(project-deletion): results, regression, evidence and the stop at independent acceptance (IS-RL-10)
+## performance thresholds: lines mentioning them in changed non-doc files
+(none above means none)

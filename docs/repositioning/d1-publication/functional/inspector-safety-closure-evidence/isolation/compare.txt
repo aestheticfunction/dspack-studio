@@ -1,0 +1,50 @@
+## default: main before the merge, a7094c0 (main) vs the merge b7c2a66 (candidate)
+[default]
+main: 30 files, build id Owj4_fBgkAngd42yQkXhd
+candidate: 30 files, build id 1IoVyRZVXWYLNe3ayqius
+same paths after normalising the build id directory: True
+byte-identical: 27; differing: 3
+  404.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.html: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']; candidate ['_next/static/chunks/webpack-b009adc2ee9eca3e.js']
+differences not explained by these per-build values: 0
+exit 0
+## experimental: the head's build (41b3a5f, the accepted head's application code) vs the merge's: compare-artifacts.py
+[experimental]
+main: 58 files, build id cfGR-xaxYJCS_DKp0gxrC
+candidate: 58 files, build id YeUdoRv1FwcVBOeRt7sVD
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/373.9c2c197b2fb4845c.js -> _next/static/chunks/373.7cfa990ae2b5700c.js
+  renamed: _next/static/chunks/822.4f4c64a19fb525cb.js -> _next/static/chunks/822.80d911003c31f500.js
+  renamed: _next/static/chunks/webpack-a9a7196fb9184627.js -> _next/static/chunks/webpack-47b444d10556e803.js
+byte-identical: 52; differing: 6
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: False
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-a9a7196fb9184627.js']; candidate ['_next/static/chunks/webpack-47b444d10556e803.js']
+differences not explained by these per-build values: 1
+exit 1
+## local: the head's build (41b3a5f, the accepted head's application code) vs the merge's: compare-artifacts.py
+[local]
+main: 58 files, build id qjkvs_A_c_E103SmS9K-m
+candidate: 58 files, build id lh9K8Kc00lM_1urtC2US_
+same paths after normalising the build id directory: False
+same paths once content-hashed chunk names are paired by stem: True
+  renamed: _next/static/chunks/373.954b030e5cf54b50.js -> _next/static/chunks/373.9355f1f66ca5fc9b.js
+  renamed: _next/static/chunks/822.c29118e31670287d.js -> _next/static/chunks/822.bd38a9754991d3a8.js
+  renamed: _next/static/chunks/webpack-6483fe29d8d34137.js -> _next/static/chunks/webpack-5607a316f090360d.js
+byte-identical: 52; differing: 6
+  404.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/373.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/822.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  _next/static/chunks/webpack.<hash>.js: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.html: equal after normalising the build id: False; and the render key: False; and generatedAt with chunk hashes: True
+  index.txt: equal after normalising the build id: False; and the render key: True; and generatedAt with chunk hashes: True
+webpack runtime: main ['_next/static/chunks/webpack-6483fe29d8d34137.js']; candidate ['_next/static/chunks/webpack-5607a316f090360d.js']
+differences not explained by these per-build values: 0
+exit 0

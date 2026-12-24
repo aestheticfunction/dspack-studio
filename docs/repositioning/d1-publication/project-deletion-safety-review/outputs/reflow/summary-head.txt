@@ -1,0 +1,6 @@
+2860 double presses at 13 widths (390, 540, 700, 768, 900, 1024, 1180, 1280, 1366, 1440, 1680, 1920, 2560), by mouse, touch; with five, one, three, two project(s)
+asked: 2860; projects removed: 0; stored records differed after: 0
+a scrollbar came in on asking: 258 (widths {768: 42, 1024: 30, 1180: 6, 1280: 30, 1366: 30, 1440: 30, 1680: 30, 1920: 30, 2560: 30}); one went away: 0
+the number of columns changed on asking: 0
+the buttons moved sideways on asking: 258, by at most 15 px
+the removing button to the side of the pressed point, at least: 123.7 px over all; 128.7 px where a scrollbar came in

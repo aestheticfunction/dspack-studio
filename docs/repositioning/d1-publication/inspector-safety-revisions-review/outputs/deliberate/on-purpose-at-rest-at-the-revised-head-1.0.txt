@@ -1,0 +1,85 @@
+
+Running 36 tests using 2 workers
+
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 280x653 by mouse (27.3s)
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 280x653 by tap (27.4s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 360x640 by tap (27.4s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 360x640 by mouse (26.9s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 640x360 by tap (27.2s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 640x360 by mouse (27.2s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-sample 280x653 by tap (4.9s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-sample 280x653 by mouse (4.8s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-sample 360x640 by tap (5.5s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-sample 360x640 by mouse (5.6s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-sample 640x360 by tap (6.1s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-sample 640x360 by mouse (6.5s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-project 280x653 by tap (8.5s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-project 280x653 by mouse (8.4s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-project 360x640 by tap (8.1s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-project 360x640 by mouse (8.0s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-project 640x360 by tap (7.1s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-withdraw-project 640x360 by mouse (6.9s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-sample 280x653 by tap (5.1s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-sample 280x653 by mouse (5.3s)
+  ✓  21 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-sample 360x640 by tap (5.7s)
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-sample 360x640 by mouse (5.8s)
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-sample 640x360 by tap (6.6s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-sample 640x360 by mouse (6.5s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-project 280x653 by tap (7.2s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-project 280x653 by mouse (6.9s)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-project 360x640 by mouse (7.3s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-project 360x640 by tap (7.8s)
+  ✓  29 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-project 640x360 by tap (8.6s)
+  ✓  30 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G menu-restore-project 640x360 by mouse (8.7s)
+  ✓  32 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G canvas-restore-sample 280x653 by mouse (6.8s)
+  ✓  31 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G canvas-restore-sample 280x653 by tap (7.2s)
+  ✓  33 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G canvas-restore-sample 360x640 by tap (5.3s)
+  ✓  34 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G canvas-restore-sample 360x640 by mouse (5.9s)
+  ✓  35 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G canvas-restore-sample 640x360 by tap (5.3s)
+  ✓  36 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G canvas-restore-sample 640x360 by mouse (5.6s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 280x653 by tap 
+
+    Error: the safe button can be pressed where it rests
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      346 |           const after = shape(await authority(page));
+      347 |           note({ p: "G", route: r.id, size, v: versionOf(info), how, pressed: [r1(o1.left), r1(o1.top), r1(o1.right), r1(o1.bottom)], atRest: b1, cancelled, againAtRest: b2, acted, record: delta(before, after), stood, stands: await standing(page).catch(() => null) });
+    > 348 |           expect(b1.safe.onTop && b1.safe.inWindow, "the safe button can be pressed where it rests").toBe(true);
+          |                                                                                                      ^
+      349 |           expect(cancelled, "the safe button closes it and nothing is done").toEqual({ closed: true, acted: false, record: "-" });
+      350 |           expect(b2.acting.onTop && b2.acting.inWindow, "the acting button can be pressed where it rests").toBe(true);
+      351 |           expect(acted, "the acting button, pressed on purpose, acts").toBe(true);
+        at /home/user/pr200-r/e2e/zz-accept2-deliberate.spec.ts:348:102
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-on-purpose-at-rest-at-the-revised-head-1.0/zz-accept2-deliberate-G-th-ec503-und-withdraw-280x653-by-tap-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 280x653 by mouse 
+
+    Error: the safe button can be pressed where it rests
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      346 |           const after = shape(await authority(page));
+      347 |           note({ p: "G", route: r.id, size, v: versionOf(info), how, pressed: [r1(o1.left), r1(o1.top), r1(o1.right), r1(o1.bottom)], atRest: b1, cancelled, againAtRest: b2, acted, record: delta(before, after), stood, stands: await standing(page).catch(() => null) });
+    > 348 |           expect(b1.safe.onTop && b1.safe.inWindow, "the safe button can be pressed where it rests").toBe(true);
+          |                                                                                                      ^
+      349 |           expect(cancelled, "the safe button closes it and nothing is done").toEqual({ closed: true, acted: false, record: "-" });
+      350 |           expect(b2.acting.onTop && b2.acting.inWindow, "the acting button can be pressed where it rests").toBe(true);
+      351 |           expect(acted, "the acting button, pressed on purpose, acts").toBe(true);
+        at /home/user/pr200-r/e2e/zz-accept2-deliberate.spec.ts:348:102
+
+    Error Context: ../../../tmp/claude-0/s/594585252511/scratchpad/q2/results-on-purpose-at-rest-at-the-revised-head-1.0/zz-accept2-deliberate-G-th-946bc-d-withdraw-280x653-by-mouse-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 280x653 by tap 
+    [composer-experimental-a2ui-1.0] › e2e/zz-accept2-deliberate.spec.ts:291:9 › G: the safe button and the acting button used on purpose, at rest › G playground-withdraw 280x653 by mouse 
+  34 passed (3.2m)

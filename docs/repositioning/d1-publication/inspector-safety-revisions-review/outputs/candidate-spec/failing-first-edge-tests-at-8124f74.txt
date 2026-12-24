@@ -1,0 +1,91 @@
+== composer-experimental: 37 tests: {'failed': 31, 'passed': 6}
+  E1    6 tests:   0 passed,   6 failed
+          6 x line 1125: Error: to the side, by more than twice the browser's reach | Expected: > N | Received:   N
+        failed: E1 320x568 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 390x844 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 640x360 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 844x390 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 1024x768 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 1440x900 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+  E2    8 tests:   0 passed,   8 failed
+          8 x line 1172: Error: tapped twice |  | 
+        failed: E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+        failed: E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+        failed: E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+        failed: E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+  E3   15 tests:   4 passed,  11 failed
+          8 x line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1277: Error: canvas: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1277: Error: withdraw: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   N
+        failed: E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 360x640 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+        failed: E3 375x548 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+        failed: E3 390x844 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+        failed: E3 844x390 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+  E4    6 tests:   1 passed,   5 failed
+          5 x line 1315: Error: tapped twice |  | 
+        failed: E4 320x568 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 390x844 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 360x640 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 640x360 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 640x360 project (TR1-AC1, AC2): the menu's item to withdraw tapped twice at its edge does not withdraw
+  E5    2 tests:   1 passed,   1 failed
+          1 x line 1329: Error: tapped twice |  | 
+        failed: E5 320x568 (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore
+== composer-experimental-a2ui-1.0: 37 tests: {'failed': 31, 'passed': 6}
+  E1    6 tests:   0 passed,   6 failed
+          6 x line 1125: Error: to the side, by more than twice the browser's reach | Expected: > N | Received:   N
+        failed: E1 320x568 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 390x844 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 640x360 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 844x390 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 1024x768 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+        failed: E1 1440x900 (TR1-AC3): the withdrawing button is further from the Playground's withdrawal than a repeated tap reaches
+  E2    8 tests:   0 passed,   8 failed
+          8 x line 1172: Error: tapped twice |  | 
+        failed: E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 320x568 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+        failed: E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 390x844 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+        failed: E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 640x360 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+        failed: E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice inside its edge withdraws nothing
+        failed: E2 1024x768 (TR1-AC1, AC2): the Playground's withdrawal tapped twice just outside its edge withdraws nothing
+  E3   15 tests:   4 passed,  11 failed
+          8 x line 1277: Error: restore: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1277: Error: canvas: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1277: Error: withdraw: by more than twice the browser's reach | Expected: > N | Received:   N
+          1 x line 1282: Error: withdraw: and to the side of it | Expected: > N | Received:   N
+        failed: E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 360x640 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+        failed: E3 375x548 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+        failed: E3 390x844 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a rep
+        failed: E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+        failed: E3 844x390 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a re
+  E4    6 tests:   1 passed,   5 failed
+          5 x line 1315: Error: tapped twice |  | 
+        failed: E4 320x568 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 390x844 Sample (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 360x640 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 640x360 project (TR1-AC1, AC2): the menu's item to restore tapped twice at its edge does not restore
+        failed: E4 640x360 project (TR1-AC1, AC2): the menu's item to withdraw tapped twice at its edge does not withdraw
+  E5    2 tests:   1 passed,   1 failed
+          1 x line 1329: Error: tapped twice |  | 
+        failed: E5 320x568 (TR1-AC1, AC2): Restore approval… on the canvas tapped twice at its edge does not restore
+

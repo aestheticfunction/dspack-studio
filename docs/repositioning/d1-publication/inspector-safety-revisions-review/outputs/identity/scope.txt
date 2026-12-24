@@ -1,0 +1,39 @@
+== commits since the reviewed head 8124f74, oldest first: paths by area
+5983f26f 2026-12-23T06:56:01+00:00 docs(review): the independent acceptance review of pull request 200, preserved unedited | 208 paths | source: none | tests: docs/repositioning/d1-publication/inspector-safety-review/probes/zz-review.playwright.config.ts  | docs not added: none
+91d595ae 2026-12-23T07:00:04+00:00 docs(inspector-safety): the review accepted; IS-TR-1 and IS-TR-2 authorized; F-6 reconciled, th | 4 paths | source: none | tests: none | docs not added: M:functional/A6-DECISIONS.md M:functional/INSPECTOR-SAFETY.md 
+ef1f61ca 2026-12-23T07:11:42+00:00 test(inspector-safety): repeated taps at the edge of the pressed control, and just outside it ( | 6 paths | source: none | tests: e2e/composer-inspector-safety.spec.ts  | docs not added: none
+0a3bd606 2026-12-23T07:26:23+00:00 fix(inspector-safety): a repeated tap at the edge of the pressed control never confirms (F-6: I | 3 paths | source: apps/composer/experimental/workspace/confirm-place.ts apps/composer/experimental/workspace/playground.tsx  | tests: apps/composer/experimental/workspace/confirm-place.test.ts  | docs not added: none
+7eb401c1 2026-12-23T07:45:35+00:00 fix(inspector-safety): beside the pressed control wherever a narrower button fits, and never ou | 3 paths | source: apps/composer/experimental/workspace/confirm-place.ts  | tests: apps/composer/experimental/workspace/confirm-place.test.ts e2e/composer-inspector-safety.spec.ts  | docs not added: none
+94f7b9cb 2026-12-23T07:57:28+00:00 docs(inspector-safety): revision evidence so far: isolation, tools, the CI logs read, productio | 18 paths | source: none | tests: none | docs not added: M:functional/ROADMAP.md 
+41b3a5f3 2026-12-23T09:41:18+00:00 fix(inspector-safety): both buttons in view at every size, and the question where it can be rea | 3 paths | source: apps/composer/experimental/workspace/confirm-place.ts  | tests: e2e/composer-inspector-safety.spec.ts  | docs not added: M:functional/inspector-safety-revisions-evidence/tools/controls-t.py 
+f190e61d 2026-12-23T14:26:19+00:00 docs(inspector-safety): revision evidence at 41b3a5f: controls, the sweep, the review's probes, | 242 paths | source: none | tests: none | docs not added: M:functional/inspector-safety-revisions-evidence/README.md M:functional/inspector-safety-revisions-evidence/failing-first/ff-0.9.1.jsonl M:functional/inspector-safety-revisions-evidence/failing-first/ff-0.9.1.txt M:functional/inspector-safety-revisions-evidence/failing-first/ff-1.0.jsonl M:functional/inspector-safety-revisions-evidence/failing-first/ff-1.0.txt M:functional/inspector-safety-revisions-evidence/failing-first/summary.txt M:functional/inspector-safety-revisions-evidence/isolation/builds-head.txt M:functional/inspector-safety-revisions-evidence/isolation/compare-default-main.txt M:functional/inspector-safety-revisions-evidence/isolation/compare-default.txt M:functional/inspector-safety-revisions-evidence/isolation/compare-experimental.txt M:functional/inspector-safety-revisions-evidence/isolation/compare-local.txt M:functional/inspector-safety-revisions-evidence/isolation/pair-experimental.txt M:functional/inspector-safety-revisions-evidence/isolation/pair-local.txt M:functional/inspector-safety-revisions-evidence/isolation/webpack-runtime-local.txt M:functional/inspector-safety-revisions-evidence/observation/outside-tail.ts D:functional/inspector-safety-revisions-evidence/tools/chain-t.sh M:functional/inspector-safety-revisions-evidence/tools/controls-t.py 
+2ad50c5b 2026-12-23T14:50:50+00:00 docs(inspector-safety): IS-TR-1 and IS-TR-2 recorded (sections 45 to 50), with the evidence and | 32 paths | source: none | tests: none | docs not added: M:functional/INSPECTOR-SAFETY.md M:functional/inspector-safety-revisions-evidence/README.md M:functional/inspector-safety-revisions-evidence/review-probes/summary.txt 
+== outside docs/, 8124f74..2ad50c5
+ .../experimental/workspace/confirm-place.test.ts   |  14 +-
+ .../experimental/workspace/confirm-place.ts        | 133 ++++++++++++----
+ .../composer/experimental/workspace/playground.tsx |   5 +-
+ e2e/composer-inspector-safety.spec.ts              | 170 +++++++++++++++++++++
+ 4 files changed, 291 insertions(+), 31 deletions(-)
+== existing documents changed: lines removed
+INSPECTOR-SAFETY.md: +189 -1
+A6-DECISIONS.md: +14 -0
+ROADMAP.md: +4 -0
+-(sections 29 onward; A6-DECISIONS, section 29). Sections 1 to 16 stand as written then. Sections 1 to 8 were written before any code or test of the
++(sections 29 onward; A6-DECISIONS, section 29). **Independently reviewed at `8124f74`: targeted revisions, sections 41 onward, which also correct
+== sealed evidence and earlier reviews: any path modified or deleted since 8124f74 under each
+functional/inspector-safety-evidence: 0 paths differ
+functional/inspector-safety-withdrawal-evidence: 0 paths differ
+functional/inspector-safety-final-evidence: 0 paths differ
+functional/interaction-readiness-evidence: 0 paths differ
+interaction-readiness-second-corrections-review: 0 paths differ
+interaction-readiness-review: 0 paths differ
+interaction-readiness-corrections-review: 0 paths differ
+== the preserved first review: tree at 5b393a0 6d1716c30e927087ec4f0e494dfcd44882aa26fc; tree at 2ad50c5 6d1716c30e927087ec4f0e494dfcd44882aa26fc
+== performance thresholds: files that name them, 8124f74 against 2ad50c5
+unchanged: e2e/composer-blocks-a11y.spec.ts
+unchanged: e2e/composer-d13a.spec.ts
+unchanged: e2e/composer-v2-stage.spec.ts
+unchanged: e2e/composer-v5-drawing.spec.ts
+== lines removed from the spec and the unit test since 8124f74
+-/** IS-RL-6: where an approval confirmation's buttons may stand once a control elsewhere has been pressed (confirm-place.ts). */
+== playwright configuration

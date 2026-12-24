@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..f115e768 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -417,7 +417,7 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
+                       }
+                       compositions={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && deleteCount?.id === p.id ? String(deleteCount.count) : undefined}
+                       onKeep={() => {
+-                        kept.current = true;
++                        removePressed.current?.focus();
+                         setConfirmDelete(null);
+                       }}
+                       onLeave={() => setConfirmDelete((asked) => (asked === p.id ? null : asked))}

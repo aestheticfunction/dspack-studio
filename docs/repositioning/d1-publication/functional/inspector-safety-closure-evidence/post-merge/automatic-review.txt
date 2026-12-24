@@ -1,0 +1,249 @@
+# The automatic Copilot review of #200 after the merge (GET only, 2026-12-23T23:24:01Z): not requested, not one of the accepted reviews; no reply posted
+review 6488418716 copilot-pull-request-reviewer[bot] COMMENTED 2026-12-23T23:22:45Z commit 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e
+<!-- ccr-overview-v2 -->
+
+### 🔵 Needs a closer look
+
+Destructive-action safety depends on tap retargeting and transient layout timing, while required real-device, cross-browser, and screen-reader validation remains outstanding, necessitating human review.
+
+**No open issues** 🎉
+
+<details>
+<summary><strong>What changed in this PR</strong></summary>
+
+This PR addresses accidental repeated confirmations and hidden keyboard focus in Composer’s experimental workspace, following PR #199. It also preserves review evidence and records remaining limitations. It remains draft, not for merge or deployment.
+
+**Changes:**
+- Separates confirmation actions from their initiating controls.
+- Improves keyboard-focus clearance below sticky inspector tabs.
+- Adds regression, negative-control, isolation, and production-check records.
+
+Documentation paths below are relative to `docs/repositioning/d1-publication/`; application paths are repository-relative.
+
+| File | Description |
+| ---- | ----------- |
+| `interaction-readiness-second-corrections-review/​probes/​unit-regression.sh` | Captures unit and type-check results. |
+| `interaction-readiness-second-corrections-review/​probes/​pr-state.sh` | Records PR #199 state. |
+| `interaction-readiness-second-corrections-review/​probes/​full-experimental.sh` | Runs the experimental regression suite. |
+| `interaction-readiness-second-corrections-review/​outputs/​rl/​rl1a-at-head-summary.txt` | Preserves restore-focus observations. |
+| `interaction-readiness-second-corrections-review/​outputs/​regression/​progress.txt` | Records regression outcomes. |
+| `interaction-readiness-second-corrections-review/​outputs/​probe/​summary-a520dda-against-head.diff.txt` | Records probe-result differences. |
+| `interaction-readiness-second-corrections-review/​outputs/​probe/​progress.txt` | Records probe execution history. |
+| `interaction-readiness-second-corrections-review/​outputs/​probe/​pairs-summary-a520dda-against-head.diff.txt` | Preserves an empty comparison. |
+| `interaction-readiness-second-corrections-review/​outputs/​probe/​interrupted/​probe-pairs-at-head-observations.jsonl` | Preserves interrupted-run observations. |
+| `interaction-readiness-second-corrections-review/​outputs/​isolation/​build-head.txt` | Records build-isolation checks. |
+| `interaction-readiness-second-corrections-review/​outputs/​geometry/​tr-pairs-summary-a520dda-against-head.diff.txt` | Preserves an empty geometry comparison. |
+| `interaction-readiness-second-corrections-review/​outputs/​geometry/​short-summary-a520dda-against-head.diff.txt` | Compares short-viewport observations. |
+| `interaction-readiness-second-corrections-review/​outputs/​geometry/​short-at-head.txt` | Records short-viewport test results. |
+| `interaction-readiness-second-corrections-review/​outputs/​geometry/​progress.txt` | Records geometry-probe progress. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​old-p11-p4a-no-key.txt` | Records the earlier keyboard-control result. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​old-p11-p4-no-blur-no-key.txt` | Records the earlier combined-control result. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​old-p11-m0-unchanged.txt` | Records the unchanged baseline result. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​mutant-builds.txt` | Records negative-control builds. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​x2-touch-and-pen-not-tracked.diff` | Archives a mouse-only tracking mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​x1-no-pointercancel.diff` | Archives a pointer-cancel mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​p5-wait-ends-at-the-next-frame.diff` | Archives an early press-release mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​p4b-no-blur.diff` | Archives a missing-blur mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​p4a-no-key.diff` | Archives a missing-keyboard mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​p4-no-blur-no-key.diff` | Archives a combined recovery mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​p3-nothing-asked-when-the-press-ends.diff` | Archives a missing-reschedule mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​p1-no-press-tracked.diff` | Archives a disabled press-tracking mutation. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​m0-unchanged.diff` | Preserves the unchanged control. |
+| `interaction-readiness-second-corrections-review/​outputs/​controls/​diffs/​f4-step-3-as-at-a520dda.diff` | Archives the earlier overlap condition. |
+| `interaction-readiness-second-corrections-review/​outputs/​ci/​ci-run-50954818539-v5-budget.txt` | Preserves CI performance readings. |
+| `inspector-safety-review/​probes/​place-artifacts.sh` | Places review artifacts and probes. |
+| `inspector-safety-review/​outputs/​window/​moment-after-the-press-at-head-1.0.txt` | Records immediate second-press probes. |
+| `inspector-safety-review/​outputs/​window/​moment-after-the-press-at-head-0.9.1-processor-slowed-6.txt` | Records slowed-processor press probes. |
+| `inspector-safety-review/​outputs/​window/​moment-after-the-press-at-6a3ac10-0.9.1.txt` | Preserves baseline press-timing results. |
+| `inspector-safety-review/​outputs/​window/​first-pass-under-load.txt` | Preserves the initial loaded-machine run. |
+| `inspector-safety-review/​outputs/​regression/​progress.txt` | Records earlier-suite regression results. |
+| `inspector-safety-review/​outputs/​original-probe/​rl5-pairs-at-head-observations.jsonl` | Records keyboard-clearance observations. |
+| `inspector-safety-review/​outputs/​isolation/​placed.txt` | Identifies staged build artifacts. |
+| `inspector-safety-review/​outputs/​isolation/​main-default-vs-head-default.txt` | Records default-build equivalence. |
+| `inspector-safety-review/​outputs/​inventory/​is-rl-10-default-artifact-at-main.txt` | Records default-build removal probes. |
+| `inspector-safety-review/​outputs/​inventory/​is-rl-10-default-artifact-at-main-observations.jsonl` | Preserves repeated-removal observations. |
+| `inspector-safety-review/​outputs/​inventory/​exposure-by-build.txt` | Maps confirmation exposure by build. |
+| `inspector-safety-review/​outputs/​finger/​first-pass-four-contacts.txt` | Records initial wide-contact probes. |
+| `inspector-safety-review/​outputs/​finger/​finger-width-states-at-head-0.9.1.txt` | Records state-removal touch probes. |
+| `inspector-safety-review/​outputs/​closewait/​without-the-wait-1.0-machine-busy.txt` | Records no-wait results for A2UI 1.0. |
+| `inspector-safety-review/​outputs/​closewait/​without-the-wait-0.9.1-machine-busy.txt` | Records no-wait results for A2UI 0.9.1. |
+| `inspector-safety-review/​outputs/​closewait/​with-the-wait-1.0-machine-busy.txt` | Records wait-enabled A2UI 1.0 results. |
+| `inspector-safety-review/​outputs/​closewait/​with-the-wait-0.9.1-machine-busy.txt` | Records wait-enabled A2UI 0.9.1 results. |
+| `inspector-safety-review/​outputs/​closewait/​close-and-focus-second-form-at-main-0.9.1.txt` | Preserves revised baseline focus probes. |
+| `inspector-safety-review/​outputs/​closewait/​close-and-focus-second-form-at-head-0.9.1.txt` | Preserves revised candidate focus probes. |
+| `inspector-safety-review/​outputs/​closewait/​close-and-focus-first-form-at-head-0.9.1.txt` | Preserves initial candidate focus probes. |
+| `inspector-safety-review/​outputs/​closewait/​close-and-focus-at-main-0.9.1.txt` | Records baseline close-and-focus results. |
+| `inspector-safety-review/​outputs/​closewait/​close-and-focus-at-head-0.9.1.txt` | Records candidate close-and-focus results. |
+| `inspector-safety-review/​outputs/​candidate-spec/​repeats-playground-at-1.0-x8.txt` | Records repeated Playground tests. |
+| `inspector-safety-review/​outputs/​candidate-spec/​failing-first-at-5d15c3f-0.9.1.txt` | Records withdrawal baseline failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-x1.txt` | Records restore-layout control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-w3.txt` | Records narrow-column control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-tabgap0.txt` | Records zero-tab-gap control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-settle0.txt` | Records no-settling control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-r3.txt` | Records pointer-scroll control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-r1.txt` | Records disabled-clearance control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-p1.txt` | Records Playground layout-control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-noswap.txt` | Records button-order control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-nopad.txt` | Records spacing-control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-lifted.txt` | Records tall-control clearance failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-kbd.txt` | Records keyboard-placement control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-gap0.txt` | Records zero-confirmation-gap failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-f3.txt` | Records state-column control failures. |
+| `inspector-safety-review/​outputs/​candidate-spec/​control-f2.txt` | Records removal-position control failures. |
+| `inspector-safety-review/​outputs/​accept/​hazard-map-playground-1024x480-at-head-1.0-again-observations.jsonl` | Preserves a zero-place A2UI 1.0 observation. |
+| `inspector-safety-review/​outputs/​accept/​hazard-map-playground-1024x480-at-head-0.9.1-observations.jsonl` | Preserves a zero-place A2UI 0.9.1 observation. |
+| `functional/​interaction-readiness-evidence/​closure/​tools/​prod-closure.config.ts` | Configures historical production checks. |
+| `functional/​interaction-readiness-evidence/​closure/​tools/​probe-404.cjs` | Captures production request errors. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​prod-spot-checks.txt` | Records production marker checks. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​prod-mirror-log.txt` | Records the initial production mirror. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​prod-mirror-final-log.txt` | Records the final production mirror. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​prod-hosted-ai.txt` | Records hosted-generation isolation checks. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​prod-hosted-ai-final.txt` | Records final hosted-generation checks. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​prod-check-default.txt` | Records production artifact-marker checks. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​mirror-vs-fc49c96c.txt` | Compares historical production mirrors. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​masked-comparison.txt` | Explains generated artifact differences. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​authority.txt` | Records authority-resource exposure. |
+| `functional/​interaction-readiness-evidence/​closure/​production/​authority-final.txt` | Records final authority-resource exposure. |
+| `functional/​interaction-readiness-evidence/​closure/​preserved/​review-preserved.txt` | Records review-preservation checks. |
+| `functional/​interaction-readiness-evidence/​closure/​merge/​ready-response.json` | Archives PR #199 readiness response. |
+| `functional/​interaction-readiness-evidence/​closure/​merge/​merge.txt` | Records PR #199 merge identity. |
+| `functional/​interaction-readiness-evidence/​closure/​merge/​merge-response.json` | Archives PR #199 merge response. |
+| `functional/​interaction-readiness-evidence/​closure/​merge/​authority-premerge.txt` | Records pre-merge authority exposure. |
+| `functional/​interaction-readiness-evidence/​closure/​isolation/​builds.txt` | Records historical isolation builds. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​pr/​run.txt` | Identifies PR #199 CI execution. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​pr/​run-50954818539-production-hosted-ai-off.txt` | Preserves unavailable-job-log response. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​pr/​jobs.tsv` | Records pull-request job outcomes. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​pr/​check-runs.txt` | Records pull-request check outcomes. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​main/​workers-build.txt` | Records the historical Workers build. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​main/​run.txt` | Identifies post-merge CI execution. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​main/​jobs.tsv` | Records post-merge job outcomes. |
+| `functional/​interaction-readiness-evidence/​closure/​ci/​main/​check-runs.txt` | Records post-merge check outcomes. |
+| `functional/​inspector-safety-withdrawal-evidence/​tools/​regress-w.sh` | Runs withdrawal-stage regression checks. |
+| `functional/​inspector-safety-withdrawal-evidence/​tools/​q2.py` | Summarizes keyboard-clearance observations. |
+| `functional/​inspector-safety-withdrawal-evidence/​tools/​production.sh` | Captures read-only production readings. |
+| `functional/​inspector-safety-withdrawal-evidence/​tools/​probes-run-in-place.txt` | Records committed-probe execution. |
+| `functional/​inspector-safety-withdrawal-evidence/​tools/​controls-w.py` | Defines withdrawal negative controls. |
+| `functional/​inspector-safety-withdrawal-evidence/​tools/​controls-w-build.sh` | Builds withdrawal negative controls. |
+| `functional/​inspector-safety-withdrawal-evidence/​passing/​escape/​before-1.0.jsonl` | Records baseline A2UI 1.0 Escape behavior. |
+| `functional/​inspector-safety-withdrawal-evidence/​passing/​escape/​before-0.9.1.jsonl` | Records baseline A2UI 0.9.1 Escape behavior. |
+| `functional/​inspector-safety-withdrawal-evidence/​passing/​escape/​after-1.0.jsonl` | Records candidate A2UI 1.0 Escape behavior. |
+| `functional/​inspector-safety-withdrawal-evidence/​passing/​escape/​after-0.9.1.jsonl` | Records candidate A2UI 0.9.1 Escape behavior. |
+| `functional/​inspector-safety-withdrawal-evidence/​isolation/​webpack-runtime-local.txt` | Explains local runtime renaming. |
+| `functional/​inspector-safety-withdrawal-evidence/​isolation/​webpack-runtime-experimental.txt` | Explains experimental runtime renaming. |
+| `functional/​inspector-safety-withdrawal-evidence/​isolation/​compare-default.txt` | Records default-build stage equivalence. |
+| `functional/​inspector-safety-withdrawal-evidence/​isolation/​compare-default-main.txt` | Records default-build equivalence to main. |
+| `functional/​inspector-safety-withdrawal-evidence/​isolation/​builds-head.txt` | Records withdrawal-stage artifact builds. |
+| `functional/​inspector-safety-withdrawal-evidence/​controls/​w2-control-not-at-the-end.diff` | Archives a withdrawal-position mutation. |
+| `functional/​inspector-safety-withdrawal-evidence/​controls/​w1-buttons-in-a-row.diff` | Archives a withdrawal-layout mutation. |
+| `functional/​inspector-safety-withdrawal-evidence/​baseline/​probes/​package.json` | Sets baseline probes to ES modules. |
+| `functional/​inspector-safety-revisions-evidence/​tools/​sum-ff.py` | Summarizes failing-first assertions. |
+| `functional/​inspector-safety-revisions-evidence/​tools/​routes-sum.py` | Summarizes confirmation distances. |
+| `functional/​inspector-safety-revisions-evidence/​tools/​regress-t.sh` | Runs targeted-revision regressions. |
+| `functional/​inspector-safety-revisions-evidence/​tools/​presses-sum.py` | Summarizes repeated-press outcomes. |
+| `functional/​inspector-safety-revisions-evidence/​tools/​controls-t-build.sh` | Builds targeted-revision negative controls. |
+| `functional/​inspector-safety-revisions-evidence/​record/​ci-intermediate-heads.txt` | Records intermediate CI failures and budgets. |
+| `functional/​inspector-safety-revisions-evidence/​reach/​reach.txt` | Records measured touch-adjustment reach. |
+| `functional/​inspector-safety-revisions-evidence/​isolation/​webpack-runtime-local.txt` | Explains local runtime renaming. |
+| `functional/​inspector-safety-revisions-evidence/​isolation/​webpack-runtime-experimental.txt` | Explains experimental runtime renaming. |
+| `functional/​inspector-safety-revisions-evidence/​isolation/​compare-default.txt` | Records default-build revision equivalence. |
+| `functional/​inspector-safety-revisions-evidence/​isolation/​compare-default-main.txt` | Records default-build equivalence to main. |
+| `functional/​inspector-safety-revisions-evidence/​isolation/​builds-head.txt` | Records targeted-revision artifact builds. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t9-never-raised.diff` | Archives disabled upward placement. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t8-no-space-added.diff` | Archives disabled spacing adjustments. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t7-order-not-kept.diff` | Archives disabled order preservation. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t6-never-narrower.diff` | Archives disabled button narrowing. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t5-ends-never-changed.diff` | Archives disabled button swapping. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t4-menu-18px.diff` | Archives an insufficient menu gap. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t3-playground-18px.diff` | Archives an insufficient Playground gap. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t2-menu-8px.diff` | Archives the earlier menu gap. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t14-scrolled-before-it-settles.diff` | Archives immediate-scroll behavior. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t13-question-not-asked.diff` | Archives disabled question-visibility checks. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t12-buttons-never-shown.diff` | Archives disabled button-reveal scrolling. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t11-placed-once.diff` | Archives single-pass placement. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t10-view-not-asked.diff` | Archives disabled visibility validation. |
+| `functional/​inspector-safety-revisions-evidence/​controls/​t1-playground-6px.diff` | Archives the earlier Playground gap. |
+| `functional/​inspector-safety-final-evidence/​tools/​why.py` | Summarizes failed assertions. |
+| `functional/​inspector-safety-final-evidence/​tools/​sum.py` | Summarizes route geometry. |
+| `functional/​inspector-safety-final-evidence/​tools/​routes.sh` | Runs route probes across A2UI versions. |
+| `functional/​inspector-safety-final-evidence/​tools/​regress-x.sh` | Runs final-stage regression checks. |
+| `functional/​inspector-safety-final-evidence/​tools/​q2-x.sh` | Runs keyboard-clearance probes. |
+| `functional/​inspector-safety-final-evidence/​tools/​inv.py` | Summarizes remaining confirmation risks. |
+| `functional/​inspector-safety-final-evidence/​tools/​controls-x-build.sh` | Builds final-stage negative controls. |
+| `functional/​inspector-safety-final-evidence/​passing/​storage-state/​results.txt` | Records storage-restoration experiments. |
+| `functional/​inspector-safety-final-evidence/​passing/​storage-state/​failure-2.txt` | Preserves a Playground setup failure. |
+| `functional/​inspector-safety-final-evidence/​passing/​storage-state/​failure-1.txt` | Preserves another Playground setup failure. |
+| `functional/​inspector-safety-final-evidence/​passing/​race/​race.jsonl` | Records focus-race measurements. |
+| `functional/​inspector-safety-final-evidence/​passing/​race/​ci-e994782.txt` | Preserves the CI focus-race failure. |
+| `functional/​inspector-safety-final-evidence/​passing/​race/​c1-sweep.jsonl` | Compares helper-race behavior. |
+| `functional/​inspector-safety-final-evidence/​passing/​overflow.jsonl` | Records existing toolbar overflow. |
+| `functional/​inspector-safety-final-evidence/​isolation/​webpack-runtime-local.txt` | Explains local runtime differences. |
+| `functional/​inspector-safety-final-evidence/​isolation/​webpack-runtime-experimental.txt` | Explains experimental runtime differences. |
+| `functional/​inspector-safety-final-evidence/​isolation/​compare-default.txt` | Records default-build stage equivalence. |
+| `functional/​inspector-safety-final-evidence/​isolation/​compare-default-main.txt` | Records default-build equivalence to main. |
+| `functional/​inspector-safety-final-evidence/​isolation/​builds-head.txt` | Records final-stage artifact builds. |
+| `functional/​inspector-safety-final-evidence/​inventory/​project-0.9.1.txt` | Records project-removal inventory runs. |
+| `functional/​inspector-safety-final-evidence/​inventory/​project-0.9.1.jsonl` | Preserves project-removal geometry. |
+| `functional/​inspector-safety-final-evidence/​inventory/​probes/​pw.config.ts` | Configures local-only inventory probes. |
+| `functional/​inspector-safety-final-evidence/​inventory/​local.txt` | Records connected-dialog inventory results. |
+| `functional/​inspector-safety-final-evidence/​inventory/​default.txt` | Records default-build inventory results. |
+| `functional/​inspector-safety-final-evidence/​inventory/​default.jsonl` | Preserves default-build removal observations. |
+| `functional/​inspector-safety-final-evidence/​controls/​x2-restore-buttons-in-a-row.diff` | Archives a restore-layout mutation. |
+| `functional/​inspector-safety-final-evidence/​controls/​x1-restore-control-not-at-the-end.diff` | Archives a restore-position mutation. |
+| `functional/​inspector-safety-final-evidence/​controls/​p2-playground-control-full-width.diff` | Archives a full-width trigger mutation. |
+| `functional/​inspector-safety-final-evidence/​controls/​p1-playground-buttons-in-a-row.diff` | Archives a Playground confirmation mutation. |
+| `functional/​inspector-safety-final-evidence/​controls/​m5-placed-once.diff` | Archives disabled settling passes. |
+| `functional/​inspector-safety-final-evidence/​controls/​m4-no-space-added.diff` | Archives disabled placement spacing. |
+| `functional/​inspector-safety-final-evidence/​controls/​m3-ends-never-changed.diff` | Archives disabled button swapping. |
+| `functional/​inspector-safety-final-evidence/​controls/​m3-ends-never-changed-again-1.0.jsonl` | Records A2UI 1.0 mutation geometry. |
+| `functional/​inspector-safety-final-evidence/​controls/​m3-ends-never-changed-again-0.9.1.jsonl` | Records A2UI 0.9.1 mutation geometry. |
+| `functional/​inspector-safety-final-evidence/​controls/​m2-canvas-does-not-say-where.diff` | Archives missing canvas-trigger geometry. |
+| `functional/​inspector-safety-final-evidence/​controls/​m1-menu-does-not-say-where.diff` | Archives missing menu-trigger geometry. |
+| `functional/​inspector-safety-final-evidence/​baseline/​probes/​package.json` | Sets baseline probes to ES modules. |
+| `functional/​inspector-safety-evidence/​tools/​tall.py` | Summarizes tall-control visibility faults. |
+| `functional/​inspector-safety-evidence/​tools/​regress.sh` | Runs initial safety regressions. |
+| `functional/​inspector-safety-evidence/​tools/​real-summary.py` | Summarizes repeated-removal outcomes. |
+| `functional/​inspector-safety-evidence/​tools/​q1.py` | Compares keyboard-focus obstruction. |
+| `functional/​inspector-safety-evidence/​tools/​pw.sh` | Runs artifact-specific browser probes. |
+| `functional/​inspector-safety-evidence/​tools/​probes-run-in-place.txt` | Records committed-probe execution. |
+| `functional/​inspector-safety-evidence/​tools/​geometry-summary.py` | Summarizes confirmation and tab geometry. |
+| `functional/​inspector-safety-evidence/​tools/​failures.py` | Extracts test-failure summaries. |
+| `functional/​inspector-safety-evidence/​tools/​controls-run.sh` | Runs negative-control test groups. |
+| `functional/​inspector-safety-evidence/​tools/​controls-build.sh` | Builds initial negative controls. |
+| `functional/​inspector-safety-evidence/​tools/​build-exp.sh` | Builds and stages experimental artifacts. |
+| `functional/​inspector-safety-evidence/​tools/​both.sh` | Runs both A2UI test projects. |
+| `functional/​inspector-safety-evidence/​review-walk/​Q5-main.txt` | Records baseline keyboard-walk execution. |
+| `functional/​inspector-safety-evidence/​review-walk/​Q5-main.jsonl` | Preserves baseline focus obstructions. |
+| `functional/​inspector-safety-evidence/​review-walk/​Q5-head.txt` | Records candidate keyboard-walk execution. |
+| `functional/​inspector-safety-evidence/​review-walk/​Q5-head.jsonl` | Preserves corrected focus-clearance observations. |
+| `functional/​inspector-safety-evidence/​probes/​package.json` | Sets safety probes to ES modules. |
+| `functional/​inspector-safety-evidence/​passing/​t6-final-1.0.txt` | Records A2UI 1.0 caret-clearance results. |
+| `functional/​inspector-safety-evidence/​passing/​t6-final-0.9.1.txt` | Records A2UI 0.9.1 caret-clearance results. |
+| `functional/​inspector-safety-evidence/​passing/​first-version/​t6-first.jsonl` | Preserves earlier caret-clearance failures. |
+| `functional/​inspector-safety-evidence/​passing/​caret-summary.txt` | Compares tall-textarea caret visibility. |
+| `functional/​inspector-safety-evidence/​isolation/​webpack-runtime-local.txt` | Explains local runtime renaming. |
+| `functional/​inspector-safety-evidence/​isolation/​webpack-runtime-experimental.txt` | Explains experimental runtime renaming. |
+| `functional/​inspector-safety-evidence/​isolation/​compare-default.txt` | Records default-build equivalence. |
+| `functional/​inspector-safety-evidence/​isolation/​builds-main.txt` | Records baseline artifact builds. |
+| `functional/​inspector-safety-evidence/​isolation/​builds-head.txt` | Records candidate artifact builds. |
+| `functional/​inspector-safety-evidence/​failing-first/​t6/​earlier-positions/​t6-main-1.0.jsonl` | Preserves baseline hidden-caret observations. |
+| `functional/​inspector-safety-evidence/​e-17/​e-17-confirmed.txt` | Records the preserved probe-format limitation. |
+| `functional/​inspector-safety-evidence/​controls/​t6-final/​nc-r6-tall-never-moved-1.0.jsonl` | Records A2UI 1.0 under-scrolling failures. |
+| `functional/​inspector-safety-evidence/​controls/​t6-final/​nc-r6-tall-never-moved-0.9.1.jsonl` | Records A2UI 0.9.1 under-scrolling failures. |
+| `functional/​inspector-safety-evidence/​controls/​t6-final/​nc-r5-tall-always-moved-1.0.jsonl` | Records A2UI 1.0 over-scrolling failures. |
+| `functional/​inspector-safety-evidence/​controls/​t6-final/​nc-r5-tall-always-moved-0.9.1.jsonl` | Records A2UI 0.9.1 over-scrolling failures. |
+| `functional/​inspector-safety-evidence/​controls/​r6-tall-never-moved.diff` | Archives disabled tall-control adjustment. |
+| `functional/​inspector-safety-evidence/​controls/​r5-tall-always-moved.diff` | Archives unconditional tall-control adjustment. |
+| `functional/​inspector-safety-evidence/​controls/​r4-scroll-padding-instead.diff` | Archives the scroll-padding alternative. |
+| `functional/​inspector-safety-evidence/​controls/​r3-pointer-too.diff` | Archives pointer-triggered tab clearance. |
+| `functional/​inspector-safety-evidence/​controls/​r2-only-with-a-bar.diff` | Archives bar-dependent tab clearance. |
+| `functional/​inspector-safety-evidence/​controls/​r1-no-step.diff` | Archives disabled tab clearance. |
+| `functional/​inspector-safety-evidence/​controls/​nc-build.txt` | Records initial negative-control builds. |
+| `functional/​inspector-safety-evidence/​controls/​f3-last-column-narrower.diff` | Archives a narrow cancellation-column mutation. |
+| `functional/​inspector-safety-evidence/​controls/​f2-remove-not-at-the-end.diff` | Archives a removal-trigger position mutation. |
+| `functional/​inspector-safety-evidence/​controls/​f1-buttons-in-a-row.diff` | Archives a removal-confirmation layout mutation. |
+| `functional/​inspector-safety-evidence/​baseline/​probes/​package.json` | Sets baseline probes to ES modules. |
+| `apps/​composer/​experimental/​workspace/​state-editor.tsx` | Applies dedicated safe-removal layout classes. |
+</details>
+
+<sub>Review effort: Balanced</sub>
+## comments

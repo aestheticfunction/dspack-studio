@@ -1,0 +1,18 @@
+
+Running 13 tests using 4 workers
+
+  ✓   1 [composer-product] › e2e/composer-project-deletion.spec.ts:337:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, mouse, removes that project and its records, and nothing else (722ms)
+  ✓   2 [composer-product] › e2e/composer-project-deletion.spec.ts:337:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, Space, removes that project and its records, and nothing else (800ms)
+  ✓   3 [composer-product] › e2e/composer-project-deletion.spec.ts:337:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, Enter, removes that project and its records, and nothing else (775ms)
+  ✓   4 [composer-product] › e2e/composer-project-deletion.spec.ts:280:5 › IS-RL-10: a repeated press on Remove does not remove the project › emulated touch › D4 390x844 touch (PDS-AC4, control): the removing button tapped removes the project (780ms)
+  ✓   5 [composer-product] › e2e/composer-project-deletion.spec.ts:337:5 › What stays as it was › D4 (PDS-AC4, AC10, control): the removing button, mouse, twice, removes that project and its records, and nothing else (680ms)
+  ✓   6 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › What stays as it was › D5 (PDS-AC5, control): leaving by Tab cancels, and changes nothing (711ms)
+  ✓   7 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › What stays as it was › D5 (PDS-AC5, control): leaving by Shift+Tab cancels, and changes nothing (685ms)
+  ✓   8 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › What stays as it was › D5 (PDS-AC5, control): leaving by a press on the page cancels, and changes nothing (800ms)
+  ✓   9 [composer-product] › e2e/composer-project-deletion.spec.ts:360:5 › What stays as it was › D5 (PDS-AC5, control): leaving by a press on another control cancels, and changes nothing (712ms)
+  ✓  13 [composer-product] › e2e/composer-project-deletion.spec.ts:416:3 › What stays as it was › D8 (PDS-AC8, control): in a browser that does not focus a pressed button, the removing button still removes (637ms)
+  ✓  10 [composer-product] › e2e/composer-project-deletion.spec.ts:382:7 › What stays as it was › emulated touch › D11 320x568 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (4.8s)
+  ✓  11 [composer-product] › e2e/composer-project-deletion.spec.ts:382:7 › What stays as it was › emulated touch › D11 390x844 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (4.8s)
+  ✓  12 [composer-product] › e2e/composer-project-deletion.spec.ts:382:7 › What stays as it was › emulated touch › D11 1440x900 (PDS-AC5, control): a press on another card's control leaves the question, and does what it was aimed at (4.8s)
+
+  13 passed (7.4s)

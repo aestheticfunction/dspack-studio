@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -423,7 +423,6 @@
+                     </button>
+                     <button
+                       className="st-btn st-btn--dashed"
+-                      style={{ marginInlineStart: "auto" }}
+                       onClick={(e) => {
+                         const card = e.currentTarget.closest<HTMLElement>(".af-card")!;
+                         asked.current = { remove: e.currentTarget, card, at: standsAt(card), then: 0 };

@@ -1,0 +1,18 @@
+composer-a1-provenance.spec.ts               passed   2   failed or skipped   0
+composer-a6a-default.spec.ts                 passed  11   failed or skipped   0
+composer-badge-rendering.spec.ts             passed   4   failed or skipped   0
+composer-canvas-containment.spec.ts          passed  10   failed or skipped   0
+composer-dialog-rendering.spec.ts            passed   7   failed or skipped   0
+composer-f2-buttons.spec.ts                  passed  33   failed or skipped   0
+composer-flows.spec.ts                       passed   7   failed or skipped   0
+composer-governance.spec.ts                  passed   4   failed or skipped   0
+composer-layer-order.spec.ts                 passed  13   failed or skipped   0
+composer-p2b-default.spec.ts                 passed   1   failed or skipped   0
+composer-prod-smoke.spec.ts                  passed  32   failed or skipped   0
+composer-project-deletion.spec.ts            passed  59   failed or skipped   0
+composer-surfaces.spec.ts                    passed   7   failed or skipped   0
+zz-ff-07f516b.spec.ts                        passed  41   failed or skipped   7
+the repository's own specs: 190 passed, 0 failed
+zz-ff-07f516b.spec.ts (placed there by the review: the spec as first committed, against the head's artifact): 41 passed, 7 failed
+   x6: a tap on Remove (right, 1 px inside) asks
+   x1: disposable-c at 1320

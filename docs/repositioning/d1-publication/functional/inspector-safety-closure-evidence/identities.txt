@@ -1,0 +1,12 @@
+checked (UTC): 2026-12-24T01:00:18Z
+origin/main: b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990
+merge: b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990, parents a7094c0eb4ffc991405323888fcb8ed7720509d0 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e tree bfcd56e691878ba84bd47579eb0d2a1d59dbe836
+accepted head: 2ad50c5b02abbf808ce644b6177c887cfb2e3c7e, tree bfcd56e691878ba84bd47579eb0d2a1d59dbe836
+final review: 8c66e5b3809a1a0312473851d40c0908f010a980 on origin/claude/zen-dirac-pow8n9 (8c66e5b3809a1a0312473851d40c0908f010a980), parent 5b393a076eebb25078845c48dc055d79bf16b488
+earlier review: 5b393a076eebb25078845c48dc055d79bf16b488 (inspector-safety-review, tree 6d1716c30e927087ec4f0e494dfcd44882aa26fc)
+final review preserved: 9bdd193691146000184eacaaef2a94358c59398d (parent the merge); inspector-safety-revisions-review tree 3926114faa23347056d82088d7a6e8fb616465a6
+closure readings: 54c2315fafbbfe173fd63c76f4f3e95021c37552 (parent 9bdd1936)
+implementation branch origin/claude/friendly-volta-7nuhht before the closure commit: 54c2315fafbbfe173fd63c76f4f3e95021c37552
+main CI: run 51461711183, attempt 1, success; exact-head CI: run 51360953620, attempt 1, success; every other run in ci/ci-history.txt
+production: deployment 7af27b50-8be5-4e7c-98ef-3fe72a722a97 serving e8270b08-3e6a-466d-9ebe-2df2fa79971b at 100% since 2026-12-23T23:18:40Z (Workers Build [e1b544e6-d6b9-4e9e-9be5-d36f168dce95]); before: deployment ab486c29 serving c52fc021
+PR #200: closed merged true at 2026-12-23T23:16:39Z merge_commit b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990

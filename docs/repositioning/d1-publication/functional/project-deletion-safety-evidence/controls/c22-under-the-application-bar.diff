@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..150fb87c 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -54,7 +54,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+     // Not by scrollIntoView: on a page pinched larger that also moves what is seen sideways, "Remove it" to the finger.
+     const box = question.current!.getBoundingClientRect();
+     const seen = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight };
+-    const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
++    const bar = 0;
+     const above = box.top - Math.max(seen.offsetTop, bar);
+     const below = box.bottom + 12 - (seen.offsetTop + seen.height);
+     const by = above < 0 ? Math.min(0, Math.max(above, below)) : Math.max(0, Math.min(above, below));

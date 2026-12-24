@@ -1,0 +1,127 @@
+38: STEP Run actions/checkout@v4
+186: STEP Run pnpm/action-setup@v4
+209: STEP Run actions/setup-node@v4
+238: STEP Run pnpm install --frozen-lockfile
+310: STEP Run pnpm --filter @dspack-studio/contracts build:catalogs
+362: STEP Run pnpm --filter @dspack-studio/contracts check:sync
+376: STEP Run pnpm --filter @dspack-studio/contracts drift-check
+390: STEP Run pnpm test
+484:    packages/agui-bridge test:    Duration  2.24s (transform 529ms, setup 0ms, collect 1.75s, tests 559ms, environment 1ms, prepare 1.22s)
+491:    packages/contracts test:    Duration  2.35s (transform 420ms, setup 0ms, collect 663ms, tests 470ms, environment 0ms, prepare 452ms)
+502:    packages/a2ui-ingest test:    Duration  3.37s (transform 753ms, setup 0ms, collect 3.67s, tests 659ms, environment 1ms, prepare 1.61s)
+605:    packages/composer-core test:    Duration  33.89s (transform 4.84s, setup 0ms, collect 17.09s, tests 62.99s, environment 15ms, prepare 7.89s)
+631:    packages/replay test:    Duration  3.74s (transform 591ms, setup 0ms, collect 2.70s, tests 461ms, environment 1ms, prepare 2.55s)
+655:    packages/wireframe-renderers test:    Duration  2.98s (transform 559ms, setup 0ms, collect 1.60s, tests 173ms, environment 0ms, prepare 424ms)
+676:    packages/shadcn-renderers test:    Duration  11.23s (transform 1.56s, setup 0ms, collect 15.58s, tests 7.49s, environment 20ms, prepare 3.40s)
+1220:    packages/worker-runtime test:    Duration  47.84s (transform 1.02s, setup 0ms, collect 3.20s, tests 43.82s, environment 1ms, prepare 212ms)
+1313:    packages/block-bench test:    Duration  98.34s (transform 5.66s, setup 0ms, collect 52.76s, tests 197.79s, environment 22ms, prepare 5.41s)
+1405:    apps/authority test:    Duration  138.65s (transform 7.07s, setup 0ms, collect 59.14s, tests 327.24s, environment 10ms, prepare 7.06s)
+1434:    packages/shadcn-form-renderers test:    Duration  2.45s (transform 786ms, setup 0ms, collect 3.22s, tests 334ms, environment 1ms, prepare 1.05s)
+1447:    apps/composer-runner test:    Duration  12.23s (transform 488ms, setup 0ms, collect 1.77s, tests 9.49s, environment 1ms, prepare 344ms)
+1460:    apps/web test:    Duration  1.14s (transform 197ms, setup 0ms, collect 324ms, tests 19ms, environment 6ms, prepare 226ms)
+1508:    apps/agent test:    Duration  27.30s (transform 1.14s, setup 0ms, collect 3.36s, tests 23.89s, environment 5ms, prepare 839ms)
+2001:    apps/composer test:    Duration  133.82s (transform 6.14s, setup 0ms, collect 51.04s, tests 307.51s, environment 35ms, prepare 15.08s)
+2003: STEP Run pnpm -r typecheck
+2051: STEP Run pnpm --filter web build
+2149: STEP Run actions/cache@v4
+2172: STEP Run pnpm exec playwright install --with-deps chromium
+2370: STEP Run S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+2390:    Duration  9.30s (transform 197ms, setup 0ms, collect 756ms, tests 8.25s, environment 0ms, prepare 71ms)
+2392: STEP Run pnpm exec playwright test
+2399:    Running 113 tests using 1 worker
+2402:    4 skipped
+2403:    109 passed (1.6m)
+2404: STEP Run pnpm --filter composer build
+2457: STEP Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+2464:    Running 190 tests using 2 workers
+2468:    190 passed (3.8m)
+2469: STEP Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+2476:    Running 90 tests using 1 worker
+2479:    90 passed (3.0m)
+2480: STEP Run pnpm --filter composer build:experimental
+2528: STEP Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+2535:    Running 1592 tests using 2 workers
+2552:    ····················V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":6
+2563:    5 skipped
+2564:    1587 passed (1.3h)
+2565: STEP Run pnpm --filter composer build:local
+2613: STEP Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+2620: STEP Run pnpm exec playwright test --config playwright.composer-local.config.ts
+2632:    Running 69 tests using 1 worker
+2633:    [WebServer] composer-runner: seeded demonstration f7df7e6b at 2026-12-24T08:54:07.254Z
+2636:    ·[WebServer] composer-runner: seeded demonstration 0cfb38ec at 2026-12-24T08:54:10.645Z
+2637:    ·[WebServer] composer-runner: seeded demonstration 8d142ae8 at 2026-12-24T08:54:13.913Z
+2638:    ·[WebServer] composer-runner: seeded demonstration 14a89468 at 2026-12-24T08:54:17.219Z
+2639:    ·[WebServer] composer-runner: seeded demonstration 2803f96c at 2026-12-24T08:54:20.509Z
+2640:    ·[WebServer] composer-runner: seeded demonstration 8a0ec636 at 2026-12-24T08:54:24.008Z
+2641:    ·[WebServer] composer-runner: seeded demonstration 06555719 at 2026-12-24T08:54:27.840Z
+2642:    ·[WebServer] composer-runner: seeded demonstration de0f1da1 at 2026-12-24T08:54:31.541Z
+2643:    ·[WebServer] composer-runner: seeded demonstration 4f31a24a at 2026-12-24T08:54:34.970Z
+2644:    ·[WebServer] composer-runner: seeded demonstration f9132078 at 2026-12-24T08:54:38.260Z
+2645:    ·[WebServer] composer-runner: seeded demonstration 15595f2f at 2026-12-24T08:54:41.739Z
+2646:    ·[WebServer] composer-runner: seeded demonstration a9ed6396 at 2026-12-24T08:54:45.263Z
+2647:    ·[WebServer] composer-runner: seeded demonstration 681bb9ca at 2026-12-24T08:54:48.923Z
+2648:    ·[WebServer] composer-runner: seeded demonstration 1693c8a8 at 2026-12-24T08:54:52.872Z
+2649:    ·[WebServer] composer-runner: seeded demonstration 58c601f2 at 2026-12-24T08:54:56.794Z
+2650:    ·[WebServer] composer-runner: seeded demonstration 3dbfe26d at 2026-12-24T08:55:01.518Z
+2653:    ·[WebServer] composer-runner: seeded demonstration f80f435b at 2026-12-24T08:55:05.032Z
+2654:    [WebServer] composer-runner: seeded demonstration 310c07b6 at 2026-12-24T08:55:08.247Z
+2655:    ·[WebServer] composer-runner: seeded demonstration 715c5d08 at 2026-12-24T08:55:09.620Z
+2656:    ·[WebServer] composer-runner: seeded demonstration bce064f5 at 2026-12-24T08:55:13.738Z
+2657:    ·[WebServer] composer-runner: seeded demonstration b4239802 at 2026-12-24T08:55:17.272Z
+2658:    ·[WebServer] composer-runner: seeded demonstration bc0a849d at 2026-12-24T08:55:20.830Z
+2659:    ·[WebServer] composer-runner: seeded demonstration daa232f7 at 2026-12-24T08:55:24.556Z
+2660:    ·[WebServer] composer-runner: seeded demonstration 4f0efe3d at 2026-12-24T08:55:28.289Z
+2661:    ·[WebServer] composer-runner: seeded demonstration 63d5b764 at 2026-12-24T08:55:34.117Z
+2662:    ·[WebServer] composer-runner: seeded demonstration 39706e75 at 2026-12-24T08:55:37.581Z
+2663:    ·[WebServer] composer-runner: seeded demonstration 33f17d63 at 2026-12-24T08:55:41.088Z
+2664:    ·[WebServer] composer-runner: seeded demonstration a3bdc3a5 at 2026-12-24T08:55:44.920Z
+2665:    ·[WebServer] composer-runner: seeded demonstration b5eef009 at 2026-12-24T08:55:51.399Z
+2666:    ·[WebServer] composer-runner: seeded demonstration 2276c29d at 2026-12-24T08:55:52.760Z
+2668:    ·[WebServer] composer-runner: seeded demonstration 6ccda140 at 2026-12-24T08:55:56.292Z
+2669:    ·[WebServer] composer-runner: seeded demonstration e1ad37f3 at 2026-12-24T08:56:01.250Z
+2670:    ·[WebServer] composer-runner: seeded demonstration 63b286d1 at 2026-12-24T08:56:04.618Z
+2671:    ·[WebServer] composer-runner: seeded demonstration febfed62 at 2026-12-24T08:56:08.892Z
+2674:    ·[WebServer] composer-runner: seeded demonstration 21b7d2a2 at 2026-12-24T08:56:11.890Z
+2677:    ·[WebServer] composer-runner: seeded demonstration d6e3533c at 2026-12-24T08:56:15.316Z
+2680:    ·[WebServer] composer-runner: seeded demonstration 5f686f25 at 2026-12-24T08:56:19.095Z
+2683:    ·[WebServer] composer-runner: seeded demonstration 9cf9dbb6 at 2026-12-24T08:56:22.608Z
+2686:    ·[WebServer] composer-runner: seeded demonstration b099c06e at 2026-12-24T08:56:25.961Z
+2689:    ·[WebServer] composer-runner: seeded demonstration e24e2773 at 2026-12-24T08:56:29.243Z
+2690:    ·[WebServer] composer-runner: seeded demonstration 232d10d3 at 2026-12-24T08:56:32.231Z
+2691:    ·[WebServer] composer-runner: seeded demonstration d69dd133 at 2026-12-24T08:56:35.464Z
+2692:    ·[WebServer] composer-runner: seeded demonstration 093af217 at 2026-12-24T08:56:38.384Z
+2693:    ·[WebServer] composer-runner: seeded demonstration 3194f9b7 at 2026-12-24T08:56:41.137Z
+2696:    ·[WebServer] composer-runner: seeded demonstration b33d5190 at 2026-12-24T08:56:46.789Z
+2699:    ·[WebServer] composer-runner: seeded demonstration 1007939a at 2026-12-24T08:56:52.022Z
+2702:    ·[WebServer] composer-runner: seeded demonstration d1fd0f49 at 2026-12-24T08:56:57.194Z
+2703:    ·[WebServer] composer-runner: seeded demonstration 0a660793 at 2026-12-24T08:57:00.388Z
+2705:    ·[WebServer] composer-runner: seeded demonstration 3cde33a7 at 2026-12-24T08:57:05.026Z
+2707:    ·[WebServer] composer-runner: seeded demonstration 12802426 at 2026-12-24T08:57:08.596Z
+2708:    [WebServer] composer-runner: seeded demonstration 21e23185 at 2026-12-24T08:57:11.535Z
+2709:    ·[WebServer] composer-runner: seeded demonstration 941059bb at 2026-12-24T08:57:12.953Z
+2712:    ·[WebServer] composer-runner: seeded demonstration 476e514a at 2026-12-24T08:57:15.917Z
+2715:    ·[WebServer] composer-runner: seeded demonstration 16b292f5 at 2026-12-24T08:57:19.160Z
+2718:    ·[WebServer] composer-runner: seeded demonstration ac711685 at 2026-12-24T08:57:22.832Z
+2721:    ·[WebServer] composer-runner: seeded demonstration ea5a8d16 at 2026-12-24T08:57:26.455Z
+2724:    ·[WebServer] composer-runner: seeded demonstration b51a76e8 at 2026-12-24T08:57:31.996Z
+2725:    ·[WebServer] composer-runner: seeded demonstration 74313669 at 2026-12-24T08:57:35.457Z
+2728:    ·[WebServer] composer-runner: seeded demonstration 021b09e5 at 2026-12-24T08:57:38.787Z
+2731:    ·[WebServer] composer-runner: seeded demonstration 6fbfa725 at 2026-12-24T08:57:43.899Z
+2734:    [WebServer] composer-runner: seeded demonstration 33681b97 at 2026-12-24T08:57:47.084Z
+2735:    ·[WebServer] composer-runner: seeded demonstration 8cd90999 at 2026-12-24T08:57:49.633Z
+2739:    ·[WebServer] composer-runner: seeded demonstration a91293f4 at 2026-12-24T08:57:52.827Z
+2742:    ·[WebServer] composer-runner: seeded demonstration b937715c at 2026-12-24T08:57:56.326Z
+2745:    ·[WebServer] composer-runner: seeded demonstration dc418087 at 2026-12-24T08:58:01.090Z
+2748:    ·[WebServer] composer-runner: seeded demonstration 8e3cef78 at 2026-12-24T08:58:04.278Z
+2751:    ·[WebServer] composer-runner: seeded demonstration 552d433d at 2026-12-24T08:58:07.546Z
+2754:    ·[WebServer] composer-runner: seeded demonstration 47c8d6c4 at 2026-12-24T08:58:11.388Z
+2757:    ·[WebServer] composer-runner: seeded demonstration 0147c894 at 2026-12-24T08:58:15.272Z
+2758:    ·[WebServer] composer-runner: seeded demonstration a67a0089 at 2026-12-24T08:58:19.096Z
+2759:    ·[WebServer] composer-runner: seeded demonstration 418b8c40 at 2026-12-24T08:58:22.634Z
+2760:    ·[WebServer] composer-runner: seeded demonstration 3df486b7 at 2026-12-24T08:58:26.669Z
+2762:    69 passed (4.4m)
+2763: STEP Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
+2770:    Running 10 tests using 1 worker
+2772:    10 passed (60.0s)
+unit tests passed, summed over packages: 4602

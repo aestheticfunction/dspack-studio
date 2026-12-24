@@ -1,0 +1,6 @@
+844x390  pinched 1.5, pds-a: 12 of 12 double taps asked, projects removed 2; "Remove it" in the tapped columns 2 times, at least 0 px of the screen aside; what is seen moved sideways by up to 330 px
+844x390  pinched 2, pds-a: 12 of 12 double taps asked, projects removed 4; "Remove it" in the tapped columns 3 times, at least 0 px of the screen aside; what is seen moved sideways by up to 520 px
+768x1024 pinched 2, pds-a: 12 of 12 double taps asked, projects removed 4; "Remove it" in the tapped columns 4 times, at least 0 px of the screen aside; what is seen moved sideways by up to 452 px
+768x1024 pinched 2.5, pds-a: 12 of 12 double taps asked, projects removed 4; "Remove it" in the tapped columns 4 times, at least 0 px of the screen aside; what is seen moved sideways by up to 565 px
+390x844  pinched 1.25, pds-a: 12 of 12 double taps asked, projects removed 0; "Remove it" in the tapped columns 0 times, at least 141.7 px of the screen aside; what is seen moved sideways by up to 48.8 px
+390x844  pinched 2, pds-a: 12 of 12 double taps asked, projects removed 0; "Remove it" in the tapped columns 0 times, at least 226 px of the screen aside; what is seen moved sideways by up to 78 px

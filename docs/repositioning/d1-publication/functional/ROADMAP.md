@@ -1193,6 +1193,42 @@ The independent review of `8124f74` ([../inspector-safety-review/](../inspector-
 repeated tap at their edge (F-6), and the record corrected by addition. IS-RL-10 to IS-RL-14 are not implemented. A8 keeps every item, with three more
 checks on real devices. The stop is targeted independent acceptance.
 
+### 7.54 Inspector Interaction Safety accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The review | Final targeted independent review of pull request 200 at `2ad50c5` (`8c66e5b` on `claude/zen-dirac-pow8n9`): **ACCEPT**. Preserved unedited under `d1-publication/inspector-safety-revisions-review/` (`9bdd193`), 234 of 234 checksums; the first review's 207 verified again |
+| The merge | #200 merged as `b7c2a66`, pinned to the accepted head. Parents `a7094c0` and `2ad50c5`; tree `bfcd56e6`, the accepted head's |
+| Main CI | Run 51461711183 on `b7c2a66`: **every job passed on the first attempt**. Composer 2,419 units; experimental browser 1,587 passed, none flaky; Overview 1.729, a watch-range excursion below the 2.1 limit |
+| Production | Version `e8270b08` (deployment `7af27b50`) serves 100%, its settings identical to `c52fc021`'s. **The default artifact is unchanged in content**; clean of all 138 markers. Smoke 31 of 32 (the known beacon exception), rendering 54 of 54, A6a's default spec 11 of 11. Hosted AI off; no authority. The increment is not in production |
+| Corrected | **F-5 and IR-RL-5**, the mandatory pre-Pilot corrections of 7.52, with IS-RL-1 and IS-RL-6 to IS-RL-8. Experimental only |
+| **IS-RL-16** | Corrected by addition: three controls, **a state's Remove… first**: two taps from just outside its edge can remove the state and change the declarations that depend on it, without Undo. **A mandatory pre-Pilot correction**, not implemented |
+| **IS-RL-10** | **A priority production correction**: a second press on Remove, on the Projects page production serves, permanently removes the project. Not implemented |
+| History | Eight red pull-request runs preserved, with their logs; Overview 1.784 at the accepted head, a watch-range excursion; thresholds unchanged |
+| Carried, unchanged | The remaining pre-Pilot confirmation corrections (IS-RL-11 to IS-RL-14 and N-9, beside IS-RL-16); IS-RL-15 and RO-1 to RO-4; the reliability checkpoint; A7; **A8 in full, with fourteen additions**; every other item 7.52 carries |
+| Next | **The next increment requires its own authorization.** Nothing in it has started; nothing activated |
+
+Record: [INSPECTOR-SAFETY.md](INSPECTOR-SAFETY.md), section 51; [A6-DECISIONS.md](A6-DECISIONS.md), section 31; evidence [inspector-safety-closure-evidence/](inspector-safety-closure-evidence/).
+
+### 7.55 Project Deletion Safety authorized (IS-RL-10)
+
+A bounded, priority **production** correction, authorized by the owner ([A6-DECISIONS.md](A6-DECISIONS.md), section 32): on the default build's Projects page a repeated press, tap or key on Remove
+does not remove the project. It changes the default artifact, by intent, and nothing in the experimental or local-only builds. Reconciliation, plan and criteria:
+[PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md). The stop is a draft pull request at independent acceptance. IS-RL-11 to IS-RL-16, N-9 and everything else 7.54 carries are unchanged.
+
+**Implemented**, one file of the application changed. Remove stands at the end of its row and asks, in the place of the card's buttons: "Keep it" is over the place that was pressed and has the focus, "Remove it" is
+at the other end. No delay, and no press ignored. Results, five faults found in the correction's own earlier forms, and what is retained: PROJECT-DELETION-SAFETY.md, sections 9 to 16. Nothing merged or deployed.
+
+### 7.56 Project Deletion Safety: the independent review accepted; two targeted revisions
+
+The independent review of pull request 201 at `172449a` found **no way to remove a project without meaning to**, and one thing the correction did besides (F-1): with Remove a little below the application bar, a third tap at the same
+place, after the second had cancelled, duplicated or downloaded the project. The owner accepted the verdict and authorized PDS-TR-1 and PDS-TR-2 only ([A6-DECISIONS.md](A6-DECISIONS.md), section 33). The review is preserved unedited under
+`d1-publication/project-deletion-safety-review/`.
+
+**Implemented**, in the same one file: cancelling puts the page back, so that Remove stands where it was pressed and a third press is the first again; and a project's card no longer lifts by 2 px under the pointer, which could send a third tap to the button above Remove. How the question is asked is unchanged. The record is corrected by addition, PDS-AC2's
+shortfall at `172449a` and the wider extent of PDS-RL-5 included: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), sections 17 to 29. RO-2 has a fifth recorded occurrence, the second in CI, and stays unresolved. Everything 7.54 carries is
+unchanged. The stop is the same draft pull request at **targeted independent acceptance**; nothing merged, deployed or activated.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

@@ -1,0 +1,28 @@
+== main: 201 sequences placed (99 places the page could not reach), 201 asked; sizes 1024x768m, 1440x900d, 390x844m, 844x390m; scales 1.9 to 2.2
+   projects removed by two presses: 201 (in 201 sequences); by six presses: 403 (in 201 sequences)
+   on asking, what is seen moved sideways in 0 of 201; up or down in 0, by up to 0 px
+   the removing button after the first press: to the side of the finger by at least 0 px of the screen; within 16 px of the finger in 201 sequences; in the finger's columns (0 px to the side) in 201
+   after the second press, what is seen moved sideways in 0 sequences, by up to 0 px of the screen
+   storage differed afterwards in 201 sequences (0 of them with no project removed)
+   under the finger after the first press: THE REMOVING BUTTON x201
+   of 160 sequences of six taps, a tap reached a control other than Remove and the question's own in 12: rename in 11, duplicate in 7; first at tap 5 (x11), 6 (x1); by place down: {'mid-height': 12}; by size and scale: {'390x844m at 1.9': 12}; "Remove it" reached in 160
+   by kind and place (sequences, asked, removed by two, moved sideways):
+      Enter twice   a quarter across           7     7     7     0
+      Enter twice   at the left edge           7     7     7     0
+      Enter twice   at the right edge          3     3     3     0
+      Enter twice   cut by the left edge       7     7     7     0
+      Enter twice   cut by the right edge      3     3     3     0
+      Enter twice   in the middle              5     5     5     0
+      double-click  a quarter across           2     2     2     0
+      double-click  at the left edge           2     2     2     0
+      double-click  at the right edge          1     1     1     0
+      double-click  cut by the left edge       2     2     2     0
+      double-click  cut by the right edge      1     1     1     0
+      double-click  in the middle              1     1     1     0
+      tap           a quarter across          35    35    35     0
+      tap           at the left edge          35    35    35     0
+      tap           at the right edge         15    15    15     0
+      tap           cut by the left edge      35    35    35     0
+      tap           cut by the right edge     15    15    15     0
+      tap           in the middle             25    25    25     0
+   by size and scale (sequences, removed by two, moved sideways): 1024x768m at 2.1: 54/54/0; 1440x900d at 2.2: 63/63/0; 390x844m at 1.9: 48/48/0; 844x390m at 1.9: 36/36/0

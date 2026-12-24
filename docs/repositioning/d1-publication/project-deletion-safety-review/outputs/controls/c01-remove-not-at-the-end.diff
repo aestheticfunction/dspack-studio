@@ -1,0 +1,12 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..077f7677 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -390,7 +390,6 @@ export function ProjectsView({ onOpen, onConnect }: { onOpen: () => void; onConn
+                     </button>
+                     <button
+                       className="st-btn st-btn--dashed"
+-                      style={{ marginInlineStart: "auto" }}
+                       onClick={(e) => {
+                         removePressed.current = e.currentTarget;
+                         setConfirmDelete(p.id);

@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index 1e337ee9..56552a30 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -53,7 +53,7 @@ function RemoveQuestion({ id, name, alsoGone, compositions, onKeep, onLeave, onR
+     // Brought into view, no further than it takes, clear of the application bar (the root's scroll-padding, composer.tsx).
+     // Not by scrollIntoView: on a page pinched larger that also moves what is seen sideways, "Remove it" to the finger.
+     const box = question.current!.getBoundingClientRect();
+-    const seen = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight };
++    const seen = { offsetTop: 0, height: window.innerHeight };
+     const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+     const above = box.top - Math.max(seen.offsetTop, bar);
+     const below = box.bottom + 12 - (seen.offsetTop + seen.height);

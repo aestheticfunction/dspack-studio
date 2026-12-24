@@ -1,0 +1,25 @@
+
+Running 20 tests using 3 workers
+
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-sample 320x568 (3.4s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-sample 360x640 (3.4s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-sample 640x360 (3.5s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-sample 1024x768 (3.4s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-project 320x568 (5.6s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-project 360x640 (5.7s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-project 640x360 (5.3s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-sample 320x568 (3.8s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-withdraw-project 1024x768 (5.4s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-sample 360x640 (3.5s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-sample 640x360 (3.5s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-sample 1024x768 (3.8s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-project 320x568 (5.7s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-project 360x640 (6.4s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-project 640x360 (6.0s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK menu-restore-project 1024x768 (5.8s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK canvas-restore-sample 320x568 (3.9s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK canvas-restore-sample 360x640 (3.4s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK canvas-restore-sample 640x360 (3.5s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/zz-accept2-view.spec.ts:420:7 › VK: opened by keyboard, nothing is placed › VK canvas-restore-sample 1024x768 (3.5s)
+
+  20 passed (35.7s)

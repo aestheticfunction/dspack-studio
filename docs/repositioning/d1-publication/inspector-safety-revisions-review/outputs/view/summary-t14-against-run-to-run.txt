@@ -1,0 +1,32 @@
+A = rest-and-view-at-the-revised-head-0.9.1
+B = rest-and-view-at-the-revised-head-0.9.1-again
+   places in both: 863; rest at the same distance: 764; differ by 1 px or less: 76; B closer by more: 10 (by 1.1 to 86.1 px); B further by more: 13 (by up to 341.0 px)
+   least distance: A 36 px, B 36 px; a button not wholly in view: A 8, B 8; question partly under the tabs: A 130, B 130
+   differing by more than 1 px, by route: {'menu-restore-sample': 19, 'menu-withdraw-sample': 2, 'menu-restore-project': 2}
+A = rest-and-view-at-the-revised-head-0.9.1
+B = rest-and-view-control-t14-0.9.1
+   places in both: 838; rest at the same distance: 683; differ by 1 px or less: 97; B closer by more: 11 (by 4.0 to 92.0 px); B further by more: 47 (by up to 367.0 px)
+   least distance: A 36 px, B 36 px; a button not wholly in view: A 1, B 1; question partly under the tabs: A 130, B 130
+   differing by more than 1 px, by route: {'menu-restore-sample': 55, 'menu-restore-project': 2, 'menu-withdraw-sample': 1}
+A = rest-and-view-at-the-revised-head-0.9.1-again
+B = rest-and-view-control-t14-0.9.1
+   places in both: 838; rest at the same distance: 720; differ by 1 px or less: 65; B closer by more: 10 (by 4.0 to 92.0 px); B further by more: 43 (by up to 367.0 px)
+   least distance: A 36 px, B 36 px; a button not wholly in view: A 1, B 1; question partly under the tabs: A 130, B 130
+   differing by more than 1 px, by route: {'menu-restore-sample': 50, 'menu-withdraw-sample': 3}
+places differing by more than 1 px: in the first pair 23; in the second 58; in the third 53; in the second and the third and not the first: 44
+A = rest-and-view-at-the-revised-head-0.9.1
+B = rest-and-view-control-nofit-0.9.1
+   places in both: 326; rest at the same distance: 305; differ by 1 px or less: 16; B closer by more: 4 (by 29.1 to 75.3 px); B further by more: 1 (by up to 31.3 px)
+   least distance: A 36.1 px, B 36.1 px; a button not wholly in view: A 0, B 0; question partly under the tabs: A 56, B 56
+   differing by more than 1 px, by route: {'menu-restore-sample': 5}
+A = rest-and-view-at-the-revised-head-0.9.1-again
+B = rest-and-view-control-nofit-0.9.1
+   places in both: 326; rest at the same distance: 291; differ by 1 px or less: 30; B closer by more: 4 (by 29.1 to 341.0 px); B further by more: 1 (by up to 86.1 px)
+   least distance: A 36.1 px, B 36.1 px; a button not wholly in view: A 0, B 0; question partly under the tabs: A 56, B 56
+   differing by more than 1 px, by route: {'menu-restore-sample': 5}
+A = rest-and-view-at-the-revised-head-0.9.1
+B = rest-and-view-control-narrow24-0.9.1
+   places in both: 326; rest at the same distance: 283; differ by 1 px or less: 32; B closer by more: 9 (by 2.0 to 86.1 px); B further by more: 2 (by up to 23.0 px)
+   least distance: A 36.1 px, B 36 px; a button not wholly in view: A 0, B 0; question partly under the tabs: A 56, B 55
+   differing by more than 1 px, by route: {'canvas-restore-sample': 2, 'menu-restore-project': 3, 'menu-restore-sample': 6}
+places differing by more than 1 px: in the first pair 5; in the second 5; in the third 11; in the second and the third and not the first: 1

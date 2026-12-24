@@ -1,0 +1,22 @@
+== opened-by-keyboard-at-8124f74-0.9.1: 0 size-and-text cases, 0 places; 20 keyboard cases
+  keyboard canvas-restore-sample    1024x768  0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 364; after Escape: open 1, focus safe
+  keyboard canvas-restore-sample    320x568   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on inspector, in view False; panel scrolled to 28; after Escape: open 1, focus toggle-inspector
+  keyboard canvas-restore-sample    360x640   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on inspector, in view False; panel scrolled to 0; after Escape: open 1, focus toggle-inspector
+  keyboard canvas-restore-sample    640x360   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on inspector, in view False; panel scrolled to 215; after Escape: open 1, focus toggle-inspector
+  keyboard menu-restore-project     1024x768  0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 542; after Escape: open 1, focus safe
+  keyboard menu-restore-project     320x568   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 562; after Escape: open 1, focus toggle-inspector
+  keyboard menu-restore-project     360x640   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 562; after Escape: open 1, focus toggle-inspector
+  keyboard menu-restore-project     640x360   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 478; after Escape: open 1, focus toggle-inspector
+  keyboard menu-restore-sample      1024x768  0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 364; after Escape: open 1, focus safe
+  keyboard menu-restore-sample      320x568   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 364; after Escape: open 1, focus toggle-inspector
+  keyboard menu-restore-sample      360x640   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 320; after Escape: open 1, focus toggle-inspector
+  keyboard menu-restore-sample      640x360   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 342; after Escape: open 1, focus toggle-inspector
+  keyboard menu-withdraw-project    1024x768  0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 495; after Escape: open 1, focus safe
+  keyboard menu-withdraw-project    320x568   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 583; after Escape: open 1, focus toggle-inspector
+  keyboard menu-withdraw-project    360x640   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 562; after Escape: open 1, focus toggle-inspector
+  keyboard menu-withdraw-project    640x360   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 467; after Escape: open 1, focus toggle-inspector
+  keyboard menu-withdraw-sample     1024x768  0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 0; after Escape: open 1, focus safe
+  keyboard menu-withdraw-sample     320x568   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 312; after Escape: open 1, focus toggle-inspector
+  keyboard menu-withdraw-sample     360x640   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 291; after Escape: open 1, focus toggle-inspector
+  keyboard menu-withdraw-sample     640x360   0.9.1: ends changed False; space added ['', '']; acting button narrowed ['']; focus on safe, in view True; panel scrolled to 279; after Escape: open 1, focus toggle-inspector
+

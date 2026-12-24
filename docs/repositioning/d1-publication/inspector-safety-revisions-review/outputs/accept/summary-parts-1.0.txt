@@ -1,0 +1,43 @@
+== first-review-repeated-keyboard-aimed-at-the-revised-head-1.0: 47 cases recorded
+  D: the control pressed again for real at one place (twice at gaps of 0, 60, 150 and 1,000 ms at three points across it; five times at 90 ms; four at 250 ms)
+    canvas-restore-sample      1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 36.8 px
+    menu-restore-project       1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-restore-sample        1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-project      1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    menu-withdraw-sample       1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side -91 px
+    playground-withdraw        1 sizes (320x568): 14 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 36 px
+    restore-project            1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    restore-sample             1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 29.8 px
+    state-remove-alone         1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 126.1 px
+    state-remove-dependents    1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18.3 px
+    withdraw-project           1 sizes (320x568): 28 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side 18 px
+    withdraw-sample            1 sizes (320x568): 13 repeated presses, ACTED 0; the authority's record unchanged; least clearance to the side not reached px; THE PAGE CHANGED during the presses at 320x568 ({"at": 0, "fx": 0.5, "presses": 5, "gap": 90, "unders": [], "now": {"h1": "Hotel results", "focus": "MAIN"}}), the authority's record unchanged
+  K: opened by key; where focus is; the buttons in order; Escape; the safe button by key; the acting button by key
+    canvas-restore-sample      2 cases: focus opens on {'outside the confirmation (inspector)': 2}; order {'Run checks and restore v4 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-restore-project       2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v1 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-restore-sample        2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v4 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-withdraw-project      2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v1 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    menu-withdraw-sample       2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v4 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    playground-withdraw        2 cases: focus opens on {'Cancel': 2}; order {'Cancel | Withdraw approval of v2': 2}; Escape leaves it {'open': 2}; the safe button by key: {'closes, nothing recorded': 2}; Tabs to the acting button {1: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    restore-project            2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v1 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    restore-sample             2 cases: focus opens on {'Cancel': 2}; order {'Run checks and restore v4 | Cancel': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    state-remove-alone         2 cases: focus opens on {'Keep it': 2}; order {'Remove it | Keep it': 2}; Escape leaves it {'closed': 2}; the safe button by key: {'closes, nothing recorded': 2}; Tabs to the acting button {1: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    state-remove-dependents    2 cases: focus opens on {'Keep it': 2}; order {'Remove it and update 3 declarations | Keep it': 2}; Escape leaves it {'closed': 2}; the safe button by key: {'closes, nothing recorded': 2}; Tabs to the acting button {1: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    withdraw-project           2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v1 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+    withdraw-sample            2 cases: focus opens on {'Keep it approved': 2}; order {'Withdraw approval of v4 | Keep it approved': 2}; Escape leaves it {'open': 2}; the safe button by key: {'{"skipped": "focus is not in the confirmation"}': 2}; Tabs to the acting button {0: 2}; it acted by key 2 of 2; clear of the tabs 2; both buttons in view 2
+  A: the acting button pressed as soon as it is shown: what the authority then records
+    canvas-restore-sample      1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    menu-restore-sample        1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    menu-withdraw-project      1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'withdrawn': 1}
+    menu-withdraw-sample       1 sizes (320x568): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'withdrawn': 1}
+    playground-withdraw        1 sizes (320x568): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'None': 1}
+    restore-project            1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'device': 1}
+    restore-sample             1 sizes (320x568): acted 1 of 1; record {'approvals: 4 -> 4 entries; generation: 1 -> 2; history: 0 -> 1 entries; withdrawn: 1 -> 0 entries': 1}; standing {'device': 1}
+    state-remove-alone         1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'None': 1}; states before and after {'[["second", "data-collection"], ["data-collection"]]': 1}
+    state-remove-dependents    1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'None': 1}; states before and after {'[["second", "data-collection"], ["second"]]': 1}
+    withdraw-project           1 sizes (320x568): acted 1 of 1; record {'unchanged': 1}; standing {'withdrawn': 1}
+    withdraw-sample            1 sizes (320x568): acted 1 of 1; record {'generation: 0 -> 1; withdrawn: 0 -> 1 entries': 1}; standing {'withdrawn': 1}
+  did not pass (2):
+     A menu-restore-project 320x568: the acting button pressed as soon as it is shown acts, once, and records what it did (34.2s)
+     D withdraw-sample 320x568: the control pressed twice and many times at one place does not act (29.1s)
+
