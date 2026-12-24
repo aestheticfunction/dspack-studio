@@ -13,6 +13,7 @@
  *   - D12 (PDS-AC6)      Pressed right under the application bar, where it stays in place: the question is brought out from under it.
  *   - D13 (PDS-AC6)      Nothing moves that need not: a card becomes taller only by what the question needs beyond its buttons, and the page stays.
  *   - D9 (PDS-AC1, AC2)  The text made larger; the page shown at half its size.
+ *   - D14 (PDS-AC1, AC2) The page pinched larger, so that what is seen can move sideways over it: asking does not move it sideways.
  *   - D10 (PDS-AC2, AC4) The whole of it on a project made by hand, with a kept screen.
  *
  * Disposable projects in a fresh browser profile, on loopback. This file is in the suite of the local artifact only: it removes projects,
@@ -286,6 +287,51 @@ test.describe("IS-RL-10: a repeated press on Remove does not remove the project"
       await expect(page.getByTestId(`project-${IDS[1]}`)).toHaveCount(0);
       expect(await held(page)).toEqual([IDS[0], IDS[2]]);
     });
+  });
+
+  test.describe("emulated touch, the page pinched larger", () => {
+    test.use({ hasTouch: true, isMobile: true });
+    for (const [size, scale] of [["390x844", 2], ["844x390", 2], ["768x1024", 2.5]] as const)
+      test(`D14 ${size} pinched to ${scale} (PDS-AC1, AC2): asking does not move the page sideways, and tapped twice removes nothing`, async ({ page }) => {
+        test.setTimeout(90_000);
+        await projects(page, size);
+        const id = IDS[0]!; // in the first column, where there are two
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: scale });
+        const seen = () => page.evaluate(() => { const v = window.visualViewport!; return { x: v.offsetLeft, y: v.offsetTop, w: v.width, h: v.height, left: v.pageLeft }; });
+        // Remove at the left edge of what is seen, a quarter across, in the middle, at the right edge.
+        for (const across of [0, 0.25, 0.5, 1])
+          for (const [at, radius] of [[0.1, 1], [0.5, 1], [0.9, REACH]] as const) {
+            await centred(page, id);
+            const r = (await boxOf(page, removeOf(id)))!;
+            await page.evaluate(
+              ([x, y, w]) => {
+                const mark = document.createElement("i");
+                mark.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:1px`;
+                document.body.append(mark);
+                mark.scrollIntoView({ block: "nearest", inline: "start", behavior: "instant" as ScrollBehavior });
+                mark.remove();
+              },
+              [Math.max(0, r.left - 3 - across * ((await seen()).w - (r.right - r.left) - 6)), r.top + (await page.evaluate(() => window.scrollY)), (await seen()).w - 1] as const,
+            );
+            await frames(page);
+            // The browser takes a tap's place from the corner of what is seen, in the page's pixels.
+            const was = await seen(), p = (await boxOf(page, removeOf(id)))!;
+            const x = p.left + (p.right - p.left) * at - was.x, y = (p.top + p.bottom) / 2 - was.y;
+            const where = `Remove ${across} across what is seen, tapped at ${at} of it`;
+            expect(x > 0 && x < was.w && y > 0 && y < was.h, `${where}: it is in view`).toBe(true);
+            await tapped(page, x, y, radius);
+            await expect(page.locator(actingOf(id)), `${where}: asks`).toBeVisible();
+            await frames(page);
+            const now = await seen(), acting = (await boxOf(page, actingOf(id)))!;
+            await tapped(page, x, y, radius);
+            await page.waitForTimeout(80);
+            expect.soft(await held(page), `${where}: tapped twice`).toEqual(IDS);
+            expect.soft(now.left - was.left, `${where}: what is seen moved sideways`).toBeCloseTo(0, 0);
+            expect(Math.max(acting.left - now.x - x, x - (acting.right - now.x)), `${where}: the removing button is to the side`).toBeGreaterThanOrEqual(CLEAR);
+            await closed(page, id);
+          }
+      });
   });
 
   for (const [scale, size] of [[1.3, "280x653"], [1.5, "320x568"], [2, "360x640"], [2, "1440x900"]] as const)
