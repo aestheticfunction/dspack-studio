@@ -1216,6 +1216,9 @@ A bounded, priority **production** correction, authorized by the owner ([A6-DECI
 does not remove the project. It changes the default artifact, by intent, and nothing in the experimental or local-only builds. Reconciliation, plan and criteria:
 [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md). The stop is a draft pull request at independent acceptance. IS-RL-11 to IS-RL-16, N-9 and everything else 7.54 carries are unchanged.
 
+**Implemented**, one file of the application changed. Remove stands at the end of its row and asks, in the place of the card's buttons: "Keep it" is over the place that was pressed and has the focus, "Remove it" is
+at the other end. No delay, and no press ignored. Results, five faults found in the correction's own earlier forms, and what is retained: PROJECT-DELETION-SAFETY.md, sections 9 to 16. Nothing merged or deployed.
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

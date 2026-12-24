@@ -1,6 +1,6 @@
 # Project Deletion Safety · IS-RL-10
 
-**In progress.** Sections 1 to 8 were written before any code or test of the increment: the baseline, the reconciliation of IS-RL-10 with the records, the
+**Implemented; a draft pull request at independent acceptance (section 16).** Sections 1 to 8 were written before any code or test of the increment: the baseline, the reconciliation of IS-RL-10 with the records, the
 source and the independent reviews, the decisions, the acceptance criteria, the limitations and the plan. The sections after them record what was done and
 observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 32.
 
@@ -132,3 +132,163 @@ On the default artifact, at sizes from 280 × 653 to 2560 × 1440. "Unchanged" m
 | 3 | The correction |
 | 4 | Passing, repeated; the sweeps; the negative controls; the independent review's own probe, unedited |
 | 5 | Regression, isolation, checksums, production, push, a draft pull request, exact-head CI. Stop at independent acceptance |
+
+## 9. Failing first
+
+The 48 tests of `e2e/composer-project-deletion.spec.ts` were committed (`07f516b`) at application code identical to `main`'s and run on `main`'s artifact: **38 failed and 10 passed**, each
+failure on the assertion it was written for ([failing-first/summary.txt](project-deletion-safety-evidence/failing-first/summary.txt)).
+
+| Test | At `main` |
+|---|---|
+| **D1** (PDS-AC1), 10 sizes, and every tenth or eightieth width from 280 to 2560 px | All 11 fail: the removing button shares all 72 px of Remove's columns |
+| **D2** (PDS-AC2), 6 sizes by mouse and 6 by touch | All 12 fail: the project was removed |
+| **D3** (PDS-AC3), Enter twice, Space twice, Enter held | All 3 fail: removed |
+| **D6** (PDS-AC5, AC6), "Keep it" and Escape | All 3 fail: there is no button that cancels |
+| **D7** (PDS-AC7), 3 sizes | All 3 fail: there is no question |
+| **D9** (PDS-AC1, AC2), larger text at 4 sizes, and the page at half its size | All 5 fail |
+| **D10**, a project made by hand with a kept screen | Fails: a double-click removed the project, its screen and its other records |
+| **D4, D5, D8**: removing on purpose, leaving, a browser that does not focus a pressed button | All 10 pass: **controls**, what must stay as it was |
+
+Three later commits changed the tests (section 10). Run again at `main`'s artifact with the first of them, the same 38 fail on the same assertions, and the controls, now 13, pass. The second added D12 and
+D13, five tests about how the question is shown; there is no question at `main`, so they fail there and say nothing about the defect. The third added D14, on a page pinched larger: 3 tests, which fail at `main` because
+the project is removed ([summary-with-D12-to-D14.txt](project-deletion-safety-evidence/failing-first/summary-with-D12-to-D14.txt)), and which **failed at the correction itself as it then stood**.
+
+## 10. What was built
+
+**The correction** (`120f285`, `33c7129`, `e893916`, `cb00979`): `apps/composer/app/views/projects-view.tsx`, and nothing else in the application.
+
+| | |
+|---|---|
+| **Remove** | The same button, at the end of its row instead of right after Export. For a card that is not being asked about, this is the only change |
+| **The question** | In the place of the card's buttons: *"Remove this project? Its screens and journeys go with it. This cannot be undone."* Then **Remove it** at the start and **Keep it** at the end ([pictures](project-deletion-safety-evidence/passing/pictures/)) |
+| **"Keep it"** | As wide as Remove and 36 px more, measured in the button's own text size, so the 36 px stays when text is enlarged |
+| **Focus** | Opens on "Keep it". "Keep it" and Escape give it back to Remove |
+| **Leaving** | By a press elsewhere or by Tab, as before, once the press or the key is finished |
+| **Removing** | `deleteProject`, called as before, at once. `projects.ts` and `state.tsx` are untouched |
+
+**Why this does not rest on a distance alone.** A tap goes to the nearest control within its reach. Wherever Remove can be pressed or tapped from, "Keep it" is straight above, below or under that point,
+because it covers Remove's columns and more than the reach beyond them, and asking moves the page up or down only. "Remove it" is at the same height as "Keep it" and always to the side. **So of the two, "Keep it" is always the nearer**, wherever the card or the page has
+moved up or down, and however long the wait. The distance to "Remove it", 54.8 px at the least, comes on top.
+
+**Five faults in the correction's own earlier forms were found by measuring, and are corrected in what is recorded here. The last is the finding itself, still open in one layout:**
+
+| | |
+|---|---|
+| **The width of "Keep it"** | The first form measured it in the card's text size, not the button's. With text at 130 to 200%, the two came as near as 22.9 px. D9 found it |
+| **Leaving lost the next press** | The second form left when a press *started*. The question can be up to 27 px taller than the buttons, so the card became shorter under a press on another card's control, and **that press did nothing**: 6 of 18 at 320 × 568 and at 1440 × 900, 3 of 18 at 390 × 844, none at `main` ([controls/earlier-forms/](project-deletion-safety-evidence/controls/earlier-forms/)). No test held it. It now leaves when the press is finished, and **D11** was added |
+| **13 bytes in the experimental artifact** | The third form gave the focus back through `react-dom`'s `flushSync`. The import alone stayed in a build that does not have this page, against PDS-AC11. `33c7129` uses a layout effect instead |
+| **The page moved further than it takes** | The fourth form kept the question clear of the application bar, and so does the page's own `scroll-padding`: the bar was counted twice, and the page moved by up to 59 px when nothing had to. A negative control found it, by passing every test. **D12 and D13** were added, D12 failed, and `e893916` takes the allowance out |
+| **On a page pinched larger, the second tap still removed the project** | The fifth form passed all 56 tests, all 20 controls and the independent review's probe. But the premise of sections 3 and 4, *"the page scrolls up and down only"*, does not hold when the page is pinched larger: what is seen can then move sideways over it, and **`scrollIntoView`, with which the question was brought into view, moves it**. With two columns of cards (a tablet, a phone on its side) and Remove near the left of the screen, the question moved what is seen by up to 565 px of the screen and brought "Remove it" under the finger: **14 of 48 ordinary double taps removed the project** ([controls/earlier-forms/fifth-form-pinched.txt](project-deletion-safety-evidence/controls/earlier-forms/fifth-form-pinched.txt)). With one column it moved by up to 78 px and removed nothing. **D14** was written, failed at all 3 sizes, and `cb00979` works the move out itself: up or down only |
+
+**Departures from the plan, in the tests:**
+
+| | |
+|---|---|
+| A tap 1 px inside Remove's edge need not ask | At `main` too, such a tap does not always press it: a button's pressed look is 3% smaller. That it asks is required from 3 px inside. Where it does ask, the second tap is always checked |
+| At the pressed place, the card's own text is allowed | The test first refused it. It now refuses any control but "Keep it" |
+| A tap from above, in a narrow card | It can reach Duplicate, which is right above Remove there. The test then writes its projects again |
+
+## 11. Passing
+
+On the default artifact built at `cb00979`, by the repository's Chromium, on loopback, with disposable projects.
+
+| What | Result |
+|---|---|
+| **The spec, 59 tests** | **59 of 59, three times** ([spec-1 to 3](project-deletion-safety-evidence/passing/)), and once more in the smoke suite |
+| **One press, then what is under the pressed place** ([repeated-presses.txt](project-deletion-safety-evidence/passing/repeated-presses.txt)) | 17 sizes, 280 × 653 to 2560 × 1440; every card, every 48 px of page scroll, 578 places: **"Remove it" is under none of them**, and 54.8 px or more to the side |
+| **Pressed twice for real**, at the same 17 sizes | 27 double presses at each (mouse, tap, 16 px contact; 0 to 3,000 ms apart; the middle and both edges): **none of 459 removed anything**. At `main`, 432 of 459 did |
+| **Every second width** from 280 to 1400 px, every 16th to 2560 ([widths.txt](project-deletion-safety-evidence/passing/widths.txt)) | 54.8 px or more to the side, at 280 and 898 px wide |
+| **The cards' text at 130, 150 and 200%** | 46.5 px or more |
+| **The page at 80, 125, 150 and 200%** | 42.8 px or more on the screen |
+| **The page at 50%** | **24.4 px on the screen**, 48.8 in the page's own pixels. The reach does not shrink with the page, so here the distance alone would not do (N-15). "Keep it" still covers 18 px beyond Remove on the screen, more than the 16 px reach, and that carries it: none of 201 repeated sequences at that zoom, from up to 15 px outside the edge, removed anything |
+| **Pressed again in other ways** ([pressed-again.txt](project-deletion-safety-evidence/passing/pressed-again.txt)): from up to 15 px outside every edge, moved by up to 4 px and the page scrolled by up to 160 px between presses, 2 to 10 presses | 1,760 sequences at 13 sizes, and at a page zoom of 50% and text at 200%: 1,332 opened the question, 5,674 presses in all. **No project removed.** Nothing else changed either, unless the page was scrolled between presses and another control, Duplicate or Open, came under the pointer |
+| **The page pinched larger**, 1.25 to 3 times, 4 sizes, with Remove at the left, a quarter across, in the middle and at the right of what is seen ([pinched.txt](project-deletion-safety-evidence/passing/pinched.txt)) | 381 double taps, all of which asked: **none removed anything**, what is seen moved sideways by 0 px, and "Remove it" was 102.5 px of the screen or more to the side. At `main`, [48 of 48](project-deletion-safety-evidence/baseline/pinched.txt) removed the project |
+| **The keyboard, leaving, focus** ([behaviour.txt](project-deletion-safety-evidence/passing/behaviour.txt)), 3 sizes | Enter twice, Space twice and Enter held remove nothing. Escape, Tab and a press elsewhere cancel with every stored record unchanged. Shift+Tab goes to "Remove it". After a removal no record is left under the id |
+| **A press that leaves the question** ([press-elsewhere.txt](project-deletion-safety-evidence/passing/press-elsewhere.txt)) | Does what it was aimed at, 108 of 108 |
+| **The independent review's own probe, unedited** ([review-probe/](project-deletion-safety-evidence/review-probe/)) | `zz-accept-inventory.spec.ts`, its IS-RL-10 case, 7 sizes by mouse and tap, run from a copy outside the repository. **At `main`: all 21 points at every place, and removed, 14 of 14. At the head: no point at any place, never removed** |
+
+## 12. Negative controls
+
+Each is one change to the head's source, built, and run against the whole spec ([controls/summary.txt](project-deletion-safety-evidence/controls/summary.txt); each change is a `.diff` beside its run). **All 22 are caught.**
+
+| | What is changed | Failed, of 59 | Caught by |
+|---|---|---|---|
+| c01 | Remove not at the end of its row | 31 | D1 at every size; D2, D9, D14: removed, by mouse and by tap |
+| c02 | No extra width on "Keep it" | 14 | D1 at every size, D9 |
+| c03 | Half of it: 18 px, not 36 | 14 | D1 at every size, D9 |
+| c04 | Its width in pixels, not in the text's size | 4 | D9: text at 130 to 200% |
+| c05 | The two buttons changed over | 35 | D1, D2, D9, D10, D14: removed |
+| c06 | The two changed over, **and "Remove it" deaf for the first half second** | 33 | D1 at every size, D14; **D2: removed by a second press half a second after the first**; D4, D8, D10: a deliberate press does nothing |
+| c07 | The focus on "Remove it" | 6 | D3: Enter twice, Space twice and Enter held each remove; D6 |
+| c08 | The focus not moved | 4 | D3, D6 |
+| c09, c10 | The focus not given back; given back before Remove is shown again | 3 each | D6 |
+| c11 | Escape | 1 | D6 |
+| c12 | A delay of half a second, with the buttons in the right place | 7 | D4, D8, D10: a deliberate press does nothing |
+| c13 | Leaving does not cancel | 18 | D5, D11, and the tests that leave between cases |
+| c14 | Leaving when a press starts | 3 | D11: the press on another card is lost |
+| c15 | Leaving when the question loses the focus | 4 | D8: nothing can be removed in a browser that does not focus a pressed button; D11 |
+| c16 | Not brought into view | 6 | D1 at 4 sizes, D12 |
+| c17 | Moved further than it takes | 12 | D12, D13, D1 at 8 sizes |
+| c18 | The card's own buttons still there, under the question | 4 | D7, D5 |
+| c19 | The question below the buttons, not over them | 5 | D13, D12 |
+| c20 | It does not say that it is final | 3 | D7 |
+| c21 | Brought into view by `scrollIntoView`, as in the fifth form | 3 | **D14: removed, on a page pinched larger**, at the two sizes with two columns; moved sideways at the third |
+| c22 | Not kept clear of the application bar | 2 | D12 |
+
+c17 and c19 stand for what two controls of an earlier round showed: **c19, and a c17 that took away an allowance for the application bar, then passed all 51 tests.** D12 and D13 were written for them.
+**c06 and c12 are why there is no delay.** With the buttons changed over, a delay of half a second only means that the second press removes the project when it comes half a second later. With them in the right place it only
+makes a deliberate press do nothing.
+
+## 13. Regression, isolation, production
+
+| What | Result |
+|---|---|
+| `pnpm test`, `pnpm -r typecheck` ([regression/](project-deletion-safety-evidence/regression/)) | **4,598 unit tests** pass, 3 skipped as before; typecheck passes |
+| Every browser suite, at the head's artifacts, no failure, none flaky, none retried | Experimental **1,587**, 5 skipped as before (A2UI 0.9.1: 527 and 526; 1.0: 265 and 269). Smoke **190**: the 131 there were and these 59. Web 109, 4 skipped as before. Agent 90. Agent with the experimental build 10. Local-only 69 |
+| **Three runs that do not count, all by this session's scheduling** | The smoke suite first had 1 failure of 190: its Settings test expects no local agent, and the web suite, started beside it, was running one ([kept](project-deletion-safety-evidence/regression/smoke-first-run-with-an-agent-running.txt)). The web and agent suites first refused to start, because servers left by a stopped run held their ports. Each was run again in full, alone on its port |
+| Existing tests | **No line of any existing spec changed.** One spec added, and its name in the smoke configuration |
+| **Default artifact** ([isolation/default.txt](project-deletion-safety-evidence/isolation/default.txt)) | 30 files at `main` and at the head. 25 are byte-identical; three pages and the runtime differ in per-build values only. **One chunk differs, `414`**, which holds the application's views: with the minifier's local names made one, 11 statements out and 70 in, **in 6 places, all of them in the Projects view**. Clean of 138 markers |
+| **Experimental and local-only artifacts** | **Unchanged**: no difference beyond per-build values ([experimental.txt](project-deletion-safety-evidence/isolation/experimental.txt), [local.txt](project-deletion-safety-evidence/isolation/local.txt)). The A6.2 tool, unchanged, exits 1 on one file in each, the runtime: the same program with one-letter names given out differently, as recorded at L-2 |
+| Deployment guards | Both pass |
+| **Production, GET only** ([before](project-deletion-safety-evidence/production/before.txt), [after](project-deletion-safety-evidence/production/after.txt)) | Read at 01:13 and 02:19 UTC on 24 December: the same deployment `7af27b50`, version `e8270b08` at 100%; `HOSTED_AI` "off"; `/api/models` scripted only; `/api/authority` 404; no D1 database; the 29 files it serves byte-identical in both readings. **Nothing was pressed there, and the verifier's one POST was not sent** |
+| Manifests, from a clean extract | **68, 67 in full**: the 67 there were, verifying as at the start, and this increment's ([manifests-at-the-end.txt](project-deletion-safety-evidence/identity/manifests-at-the-end.txt)). The other is still the inherited 27 of 28 |
+| Performance | No threshold touched: strip 1.35; Overview 2.1, watch 1.40 to 1.70 |
+| Exact-head CI | In the pull request's description: a commit that recorded it would move the head |
+
+## 14. Acceptance criteria
+
+| | Met | By |
+|---|---|---|
+| PDS-AC1 | Yes. At a page zoom of 50%, 48.8 px in the page's pixels and 24.4 on the screen (section 11) | D1, D9, D14; the widths; the pinched page |
+| PDS-AC2 | Yes, since `cb00979` | D2, D9, D10, D14; the 459 double presses; the 1,332 other sequences; the review's probe |
+| PDS-AC3 | Yes | D3; the keyboard probe |
+| PDS-AC4 | Yes | D4: mouse, tap, Enter, Space, and pressed twice; D10 |
+| PDS-AC5 | Yes | D5, D6, D11 |
+| PDS-AC6 | Yes | D1, D6, D12, D13 |
+| PDS-AC7 | Yes | D7 |
+| PDS-AC8 | Yes | D8; c15 |
+| PDS-AC9 | Yes | Sections 9 and 12: all 22 controls |
+| PDS-AC10 | Yes | D4, D10. `projects.ts` and `state.tsx` untouched; no line of any existing spec changed |
+| PDS-AC11 | Yes | Section 13 |
+| PDS-AC12 | Yes, with CI in the pull request | Section 13 |
+
+## 15. Retained, and for the owner
+
+Section 6 stands. Added:
+
+| | |
+|---|---|
+| **PDS-RL-5** (new) | **"Remove it" itself pressed twice.** The project aimed at is removed, and the next card moves into the place, so the second press reaches that card's first button: Export, which downloads a file, or Open, at 540 px wide. No other project is removed, however many times it is pressed; at `main`, 4 presses there removed a second one ([removed-twice.txt](project-deletion-safety-evidence/passing/removed-twice.txt)) |
+| **PDS-RL-6** (new) | With Enter held down on Remove the question opens and closes until the key is let go. Nothing is removed. It can be left open at the end, on "Keep it" |
+| **PDS-RL-7** (new) | **The confirmations corrected before this, in the experimental build, were never measured on a page pinched larger.** They rest on a distance to the side and on the page moving up and down only (INSPECTOR-SAFETY.md, section 47), the premise that failed here. Whether opening one of them moves what is seen sideways is not known. Not examined and not changed: they are outside this authorization. For the consolidated confirmation correction, or A8 |
+
+**For A8**, beside PDS-RL-1: VoiceOver and TalkBack on the question; a real finger on a phone, and on a page pinched larger; Safari, where leaving by a tap on the bare page may not be reported to the page, so the question stays until it is answered.
+
+**For the owner, at the closure:** PDS-RL-4. The production smoke's "project lifecycle" test removes a project it made itself, in its own browser profile. It was run here against the local artifact only.
+
+**Unchanged and not begun:** IS-RL-11 to IS-RL-16, N-9 and every other confirmation; IS-RL-2 to IS-RL-5, IS-RL-9, N-10, N-13; the reliability items; A7 and A8 in full; every obligation A6-DECISIONS, sections 26 and 31,
+carry.
+
+## 16. The stop
+
+A draft pull request, at **independent acceptance**. Nothing was merged, deployed or activated, no authority was changed, and no destructive action was tried on production.

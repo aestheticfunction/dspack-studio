@@ -911,3 +911,6 @@ The product owner authorized a bounded, priority production correction for **IS-
 | Stop | A draft pull request, at **independent acceptance** |
 
 The reconciliation, the plan and the criteria are in [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md).
+
+The correction is implemented and awaits independent acceptance (PROJECT-DELETION-SAFETY.md, sections 9 to 16). For the owner there: PDS-RL-4 (the production smoke removes a project it made itself), PDS-RL-5 and
+PDS-RL-7. Nothing was merged, deployed or activated, and no destructive action was tried on production.
