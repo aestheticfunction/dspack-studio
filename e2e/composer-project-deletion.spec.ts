@@ -19,6 +19,7 @@
  * The independent review's F-1 (the record's sections 17 to 20). Written before that correction, against 172449a (failing first):
  *   - D15 (PDS-AC13)     Ten presses at one place with Remove 0 to 48 px below the application bar: each reaches Remove, the question or
  *                        nothing pressable, and the data is unchanged. D16 (AC14) The same on a page pinched larger.
+ *   - D19 (PDS-AC13)     Six taps at one place in the gap above Remove, with motion as most people have it (the suites ask for less).
  *   - D17 (PDS-AC15)     A cancel puts the page back where it was when Remove was pressed; not once the person has moved on.
  *   - D18 (PDS-AC6)      Control: asked near the top of what a pinched page shows, the question is brought into what is seen, no further.
  *
@@ -560,6 +561,51 @@ test.describe("F-1: pressed again and again at one place, Remove duplicates and 
           expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
         });
       }
+  });
+
+  test.describe("emulated touch, with motion", () => {
+    test.use({ hasTouch: true, contextOptions: { reducedMotion: "no-preference" } });
+    // In the 8 px between Remove and the row above it the browser gives a tap to whichever button is nearer. What moves the card by 2 px moves that choice:
+    // a card that lifts under the pointer is lifted for one tap and at rest for the next. The suites ask for less motion, so that nothing lifts; most people do not.
+    for (const size of ["390x844", "600x960", "768x1024", "1024x768"])
+      test(`D19 ${size} (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there`, async ({ page }) => {
+        test.setTimeout(150_000);
+        await projects(page, size);
+        await reseed(page, FIVE);
+        let before = await snapshot(page);
+        const wrong: unknown[] = [];
+        let tried = 0;
+        for (const id of [FIVE[1]!.id, FIVE[3]!.id])
+          for (const across of [0, 14])
+            for (let up = 1; up <= 6; up++) {
+              await page.mouse.move(1, 1);
+              await centred(page, id);
+              await page.waitForTimeout(200);
+              const p = (await boxOf(page, removeOf(id)))!;
+              await page.mouse.move(p.right - 4, p.top - 60); // over the card, as an earlier tap on it leaves things
+              await page.waitForTimeout(200);
+              const tap = () => tapped(page, p.left + across, p.top - up, REACH);
+              await tap();
+              await frames(page);
+              // Given to the button above from the first, it is not a press on Remove.
+              const found = (await page.locator(actingOf(id)).isVisible())
+                ? await again(page, id, before, 5, async () => {
+                    await tap();
+                    await page.waitForTimeout(300);
+                  })
+                : undefined;
+              if (found !== undefined) tried++;
+              if (found) wrong.push({ id, across, up, ...found });
+              if (found === null) await closed(page, id);
+              else {
+                await reseed(page, FIVE);
+                before = await snapshot(page);
+              }
+            }
+        note({ p: "D19", size, tried, wrong });
+        expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+        expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+      });
   });
 
   /** What is seen of a page pinched larger, in the page's pixels. */
