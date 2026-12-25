@@ -23,7 +23,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, saw, scrolls, seen, settled, states, toStates, watched, withdrawals } from "./confirmations";
+import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, sampleDraft, saw, scrolls, seen, settled, states, toStates, watched, withdrawals } from "./confirmations";
 import { newProject, openNew, start, stubModel } from "./v5";
 import { draftFrom, openVersionMenu, showInspector } from "./workspace";
 
@@ -396,6 +396,36 @@ test("Q5 data fields 390x844 (CSA-AC8): one question at a time; what is typed in
         for (const x of all) if (await page.locator(id(`data-field-${x}-keep`)).count()) await page.locator(id(`data-field-${x}-keep`)).click();
       }
   await expect(page.getByTestId("new-field-name"), "what was typed is still there").toHaveValue("Typed, and not added");
+});
+
+test("Q5 a data field and a state 1440x900 (CSA-AC8): two questions of one panel, one at a time; from one to the next, and pressed on, nothing acts", async ({ page }) => {
+  test.setTimeout(120_000);
+  await states(page, "1440x900");
+  await page.getByTestId("add-data-field").click();
+  await page.getByTestId("new-field-name").fill("Room note");
+  await page.getByTestId("new-field-required").uncheck();
+  await page.getByTestId("new-field-add").click();
+  await expect(page.getByTestId("data-field-roomNote")).toBeVisible();
+  const cdp = await page.context().newCDPSession(page);
+  const now = async () => JSON.stringify(await sampleDraft(page));
+  const before = await now();
+  const field = { opener: id("data-field-roomNote-remove"), acting: id("data-field-roomNote-remove-confirm") };
+  const state = CONTROLS["State Remove…"]!;
+  for (const [first, second] of [[field, state], [state, field]] as const)
+    for (const n of [1, 3, 5]) {
+      await page.locator(first.opener).click();
+      await expect(page.locator(first.acting)).toBeVisible();
+      await brought(page, second.opener, 0.5);
+      const p = (await boxOf(page, second.opener))!;
+      expect(p.pressable, "the other control is there to be pressed").toBe(true);
+      await pressed(page, cdp, "mouse", (p.left + p.right) / 2, (p.top + p.bottom) / 2, n, 40, 0);
+      await frames(page, 3);
+      await expect(page.locator(first.acting), `the first question has gone (${n} presses)`).toHaveCount(0);
+      await expect(page.locator(second.acting), `the second is asked: each control opens and closes its own, and the presses are odd (${n})`).toBeVisible();
+      expect(await now(), "nothing removed").toBe(before);
+      await page.keyboard.press("Escape");
+      await expect(page.locator(second.acting)).toHaveCount(0);
+    }
 });
 
 test.describe("the phone's sheet", () => {
