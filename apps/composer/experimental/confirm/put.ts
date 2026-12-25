@@ -5,7 +5,7 @@
  *
  * Nothing here waits, ignores a press or follows a pointer.
  */
-import { GAP, NARROWEST, aside, beside, columns, outside, placeNear, placeOver, placeUnder, type Box, type Room, type Shape } from "./place";
+import { GAP, NARROWEST, TOLD, aside, beside, columns, outside, placeNear, placeOver, placeUnder, type Box, type Room, type Shape } from "./place";
 
 /**
  * How the question stands to the control that asked it: `instead` of it, the safe choice in its place; `under` it, the control staying, a toggle that
@@ -173,7 +173,6 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
         acting.style.maxWidth = px(width);
         return beside(boxOf(acting), pressed) && fits();
       };
-      // One that is clear to the side of the pressed box serves wherever the panel is then scrolled: those are tried before the others.
       ways.set(`${swapped}`, draw(false)).set(`${swapped}, narrow`, draw(true));
       if (!pressed) break;
     }
@@ -194,10 +193,15 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
       const up = (x: Box): Box => ({ ...x, top: x.top - b.top, bottom: x.bottom - b.top });
       shapes.push({ form, height: b.bottom - b.top, acting: up(a), safe: up(s), where: where.hidden ? undefined : up(boxOf(where)) });
     }
-    const sideways = pressed && !tied ? shapes.filter((s) => beside(s.acting, pressed)) : [];
-    const at = tied ? (stand === "under" ? placeUnder(shapes, pressed, room, natural) : placeOver(shapes, pressed, room)) : placeNear(sideways.length ? sideways : shapes, pressed, room, natural, !!pressed && pressed.right > row.left && pressed.left < row.right);
+    const among = (some: Shape[]) =>
+      tied ? (stand === "under" ? placeUnder(some, pressed, room, natural) : placeOver(some, pressed, room)) : placeNear(some, pressed, room, natural, !!pressed && pressed.right > row.left && pressed.left < row.right);
+    // The acting button to the side of the pressed box, because then it stays clear however the page is scrolled after: in the control's own place
+    // whenever the person is still shown or told where it is; elsewhere, if that serves as well as any other way.
+    const sideways = pressed ? shapes.filter((s) => beside(s.acting, pressed)) : [];
+    const [first, any] = [sideways.length ? among(sideways) : null, among(shapes)];
+    const at = first && (first.tier <= any.tier || (tied && first.tier <= TOLD)) ? first : any;
     draw(at.form);
-    if (tied && stand !== "under") bring(safe, pressed.top, scroller, q);
+    if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
     else bring(q, at.top, scroller);
     // As a sticky bar again, if it then stands in the same place.
     const stood = off(q, 0);

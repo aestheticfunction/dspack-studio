@@ -69,20 +69,24 @@ const room = { top: 100, foot: 700 };
 
 describe("placeOver: the safe choice where the control was pressed", () => {
   it("the first shape that is wholly in view", () => {
-    for (const at of [110, 300, 480]) expect(placeOver([under, over], box(230, at, 144), room)).toEqual({ form: "under", top: at - 6 });
-    for (const at of [560, 640]) expect(placeOver([under, over], box(230, at, 144), room)).toEqual({ form: "over", top: at - 150 });
+    for (const at of [110, 300, 480]) expect(placeOver([under, over], box(230, at, 144), room)).toMatchObject({ form: "under", top: at - 6 });
+    for (const at of [560, 640]) expect(placeOver([under, over], box(230, at, 144), room)).toMatchObject({ form: "over", top: at - 150 });
   });
   it("where none is, the one of which most is seen", () => {
     const low = { top: 100, foot: 260 };
     expect(placeOver([under, over], box(230, 110, 144), low).form).toBe("under");
     expect(placeOver([under, over], box(230, 210, 144), low).form).toBe("over");
   });
-  it("the safe choice's top is the pressed box's, and the acting button is clear, wherever that is", () => {
+  it("the safe choice's top is the pressed box's, further in by what was covered of that, and the acting button is clear, wherever that is", () => {
     for (let at = 0; at <= 800; at += 7) {
       const pressed = box(230, at, 144);
       const { form, top } = placeOver([under, over], pressed, room);
       const s = form === "under" ? under : over;
-      expect(top + s.safe.top).toBe(at);
+      const stands = top + s.safe.top;
+      expect(stands).toBe(at < room.top ? room.top : Math.min(at, room.foot - 44));
+      // What of the pressed box could be pressed is still under it.
+      const [from, to] = [Math.max(pressed.top, room.top), Math.min(pressed.bottom, room.foot)];
+      if (from < to) expect(stands <= from && stands + 44 >= to).toBe(true);
       expect(clear(moved(s.acting, top), pressed)).toBe(true);
     }
   });
@@ -97,9 +101,9 @@ describe("placeOver: the safe choice where the control was pressed", () => {
 describe("placeUnder: the question under a control that stays", () => {
   const pressed = (at: number) => box(230, at, 90);
   it("nothing moves when all of it is in view", () => {
-    expect(placeUnder([over, apart], pressed(300), room, 352)).toEqual({ form: "over", top: 352 });
+    expect(placeUnder([over, apart], pressed(300), room, 352)).toMatchObject({ form: "over", top: 352 });
   });
-  it("else it is brought over the pressed place, a tap's reach around it included: no other control comes there", () => {
+  it("else it is brought over the pressed place, a tap's reach around it included, as far as it is seen: no other control comes there", () => {
     for (let at = 100; at <= 656; at += 3) {
       const natural = at + 52;
       const p = pressed(at);
@@ -108,7 +112,7 @@ describe("placeUnder: the question under a control that stays", () => {
       expect(clear(moved(s.acting, top), p), `${at}`).toBe(true);
       if (top !== natural) {
         expect(top, `${at}`).toBeLessThanOrEqual(p.top - 15.5);
-        expect(top + s.height, `${at}`).toBeGreaterThanOrEqual(p.bottom + 15.5);
+        expect(top + s.height, `${at}`).toBeGreaterThanOrEqual(Math.min(p.bottom + 16, room.foot) - 0.5);
       } else expect(top + s.height).toBeLessThanOrEqual(room.foot + 0.5);
     }
   });
@@ -126,8 +130,8 @@ describe("placeUnder: the question under a control that stays", () => {
 
 describe("placeNear: the question elsewhere than the control", () => {
   it("stays where it stands when that serves", () => {
-    expect(placeNear([over], box(230, 200, 144), room, 260)).toEqual({ form: "over", top: 260 });
-    expect(placeNear([over], null, room, 260)).toEqual({ form: "over", top: 260 });
+    expect(placeNear([over], box(230, 200, 144), room, 260)).toMatchObject({ form: "over", top: 260 });
+    expect(placeNear([over], null, room, 260)).toMatchObject({ form: "over", top: 260 });
   });
   it("moves by the least that shows it", () => {
     expect(placeNear([over], box(230, 560, 144), room, 612).top).toBe(500);

@@ -229,12 +229,21 @@ export function StatesEditor({
     question.drop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current.id, current.title, current.description]);
-  useEffect(() => setResult({ error: null, done: null }), [definition.id, definition.version]);
+  useEffect(() => {
+    setResult({ error: null, done: null });
+    question.hush();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [definition.id, definition.version]);
   // Condition 4: once the checks start, an edit's "the checks need to run again" is no longer said.
   const checkRun = useContext(CheckRun);
-  useEffect(() => setResult((r) => (r.done ? { ...r, done: null } : r)), [checkRun]);
+  useEffect(() => {
+    setResult((r) => (r.done ? { ...r, done: null } : r));
+    question.hush();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkRun]);
 
   const run = async (op: (d: CompositionDefinition) => { ok: true; id: string } | { ok: false; reason: string }, done: (id: string) => string, then?: (id: string) => void) => {
+    question.hush();
     const dry = op(structuredClone(definition));
     if (!dry.ok) return setResult({ error: `${dry.reason.charAt(0).toUpperCase()}${dry.reason.slice(1)}.`, done: null });
     const refused = await edit((d) => void op(d));

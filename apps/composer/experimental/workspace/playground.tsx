@@ -1379,7 +1379,7 @@ const PG_CSS = `
 .pg-cactions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 /* A second press where the withdrawal was pressed never confirms it (IS-RL-8; INSPECTOR-SAFETY.md IX-D2): the control, and
    Cancel after it, keep to the row's first half, whatever the composition is called; the withdrawing button is in the second.
-   36 px apart, so that no one tap, repeated, reaches both (F-6; TR-D2; confirm-place.ts says why). */
+   36 px apart, so that no one tap, repeated, reaches both (F-6; TR-D2; confirm/place.ts says why). */
 .pg-halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
 .pg-halves .cl-tool { white-space: normal; text-align: left; max-width: 100%; justify-self: start; }
 .pg-real { border: 1px solid var(--err, #d9826b); border-radius: 6px; padding: 10px 12px; }

@@ -3,7 +3,7 @@
  * once the question is placed; these are for one asked by a key from elsewhere, and after the window changes size.
  */
 export const confirmCss = `
-.cf.cf { display: grid; grid-template-columns: minmax(0, 1fr) 36px auto; gap: 8px 0; align-items: start; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
+.cf.cf { display: grid; grid-template-columns: minmax(0, 1fr) 36px fit-content(calc(50% - 18px)); gap: 8px 0; align-items: start; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
 .cf > * { grid-column: 1 / -1; min-width: 0; box-sizing: border-box; }
 .cf > button { white-space: normal; max-width: 100%; }
 .cf__words { grid-row: 1; display: grid; gap: 6px; min-width: 0; }
@@ -14,7 +14,7 @@ export const confirmCss = `
 .cf > .cf__act { grid-row: 3; grid-column: 1; justify-self: start; text-align: left; }
 .cf > .cf__keep { grid-row: 3; grid-column: 3; justify-self: stretch; }
 .cf > .cf__ghost { grid-row: 3; grid-column: 3; visibility: hidden; height: 0; min-height: 0; padding-block: 0; border-block: 0; }
-.cf[data-swapped] { grid-template-columns: auto 36px minmax(0, 1fr); }
+.cf[data-swapped] { grid-template-columns: fit-content(calc(50% - 18px)) 36px minmax(0, 1fr); }
 .cf[data-swapped] > .cf__act { grid-column: 3; justify-self: end; }
 .cf[data-swapped] > :is(.cf__keep, .cf__ghost) { grid-column: 1; }
 .cf[data-form="under"] > :is(.cf__act, .cf__keep) { grid-row: 1; }

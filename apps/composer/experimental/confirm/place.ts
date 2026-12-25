@@ -73,39 +73,53 @@ export interface Placed {
   form: string;
   /** Where the question's top is to stand in the window. */
   top: number;
+  /** How well it serves, 0 the best: up to 3 the person sees both buttons, or the safe choice and the words that say where the other is. */
+  tier: number;
 }
+/** The highest tier in which the person is shown, or told, where both buttons are. */
+export const TOLD = 3;
 
 const down = (b: Box, by: number): Box => ({ ...b, top: b.top + by, bottom: b.bottom + by });
 
 /**
- * The question takes the pressed control's place: the safe choice stands at the pressed box's own top, whatever the shape. The first shape that
+ * Where the safe choice's top is to stand: at the pressed box's own; where a bar or the edge covered part of that box, further in by as much as was
+ * covered. All of the box that could be pressed is then still under it, and it, and what stands beside it, is wholly in view.
+ */
+function overTop(pressed: Box, room: Room): number {
+  const height = pressed.bottom - pressed.top;
+  if (height > room.foot - room.top) return pressed.top;
+  return Math.min(Math.max(pressed.top, room.top), room.foot - height);
+}
+/**
+ * The question takes the pressed control's place: the safe choice stands where that was (overTop), whatever the shape. The first shape that
  * is wholly in view, else, of those that can say where the rest is, the one of which most is; never one whose acting button is not clear, while another's is.
  */
 export function placeOver(shapes: readonly Shape[], pressed: Box, room: Room): Placed {
+  const over = overTop(pressed, room);
   const all = shapes.map((s) => {
-    const top = pressed.top - s.safe.top;
+    const top = over - s.safe.top;
     const seen = Math.min(top + s.height, room.foot) - Math.max(top, room.top);
     const t = together(s);
-    return { form: s.form, top, clear: clear(down(s.acting, top), pressed), whole: top >= room.top - 0.5 && top + s.height <= room.foot + 0.5, says: top + t.top >= room.top - 0.5 && top + t.foot <= room.foot + 0.5, seen };
+    return { form: s.form, top, clear: clear(down(s.acting, top), pressed), whole: top >= room.top - 0.5 && top + s.height <= room.foot + 0.5, says: top + t.top >= room.top - 0.5 && top + t.foot <= room.foot + 0.5, both: top + Math.min(s.acting.top, s.safe.top) >= room.top - 0.5 && top + Math.max(s.acting.bottom, s.safe.bottom) <= room.foot + 0.5, seen };
   });
   const safe = all.filter((s) => s.clear);
   const some = safe.length ? safe : all;
   const from = some.some((s) => s.says) ? some.filter((s) => s.says) : some;
   const best = from.find((s) => s.whole) ?? from.reduce((a, b) => (b.seen > a.seen + 0.5 ? b : a));
-  return { form: best.form, top: best.top };
+  return { form: best.form, top: best.top, tier: !best.clear ? 5 : best.whole ? 0 : best.both ? 2 : best.says ? TOLD : 4 };
 }
 
 /**
  * The question opens under the control, which stays and cancels. The pressed place must not come to hold another control of its row, or of the row
  * under it (one of them is Undo): so either nothing moves, or the question itself is brought over all of the pressed place, a tap's reach around it
- * included. By the least that serves, by the first of these that can be had: nothing moves, and all of it is in view; over the place, and all
+ * included, as far as it is seen. By the least that serves, by the first of these that can be had: nothing moves, and all of it is in view; over the place, and all
  * of it in view; or both its buttons; or its safe choice and the words that say where the other is; or only over the place, the acting button clear.
  */
 export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, natural: number): Placed {
-  let best: (Placed & { tier: number; by: number }) | null = null;
+  let best: (Placed & { by: number }) | null = null;
   for (const s of shapes) {
     const [buttons, says] = [{ top: Math.min(s.acting.top, s.safe.top), foot: Math.max(s.acting.bottom, s.safe.bottom) }, together(s)];
-    const [last, first] = [pressed.top - TAP_REACH, pressed.bottom + TAP_REACH - s.height];
+    const [last, first] = [Math.max(pressed.top - TAP_REACH, room.top), Math.min(pressed.bottom + TAP_REACH, room.foot) - s.height];
     const tops = [natural, last, first, room.top, room.foot - s.height, room.top - buttons.top, room.foot - buttons.foot, room.top - says.top, room.foot - says.foot, pressed.top - GAP - s.acting.bottom, pressed.bottom + GAP - s.acting.top];
     for (const top of tops) {
       const stays = top === natural;
@@ -117,7 +131,7 @@ export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, n
       if (!best || tier < best.tier || (tier === best.tier && by < best.by - 0.5)) best = { form: s.form, top, tier, by };
     }
   }
-  return best ? { form: best.form, top: best.top } : { form: shapes[0]!.form, top: natural };
+  return best ? { form: best.form, top: best.top, tier: best.tier } : { form: shapes[0]!.form, top: natural, tier: 6 };
 }
 
 /**
@@ -134,8 +148,10 @@ export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, n
  */
 export function placeNear(shapes: readonly Shape[], pressed: Box | null, room: Room, natural: number, cover = false): Placed {
   const middle = pressed ? (pressed.top + pressed.bottom) / 2 : 0;
-  let best: (Placed & { tier: number; by: number }) | null = null;
+  let best: (Placed & { by: number; shares: number }) | null = null;
   for (const s of shapes) {
+    // Of two that serve as well, the one whose acting button is in no column of the pressed box.
+    const shares = pressed && aside(s.acting, pressed) <= 0 ? 1 : 0;
     const [buttons, says] = [{ top: Math.min(s.acting.top, s.safe.top), foot: Math.max(s.acting.bottom, s.safe.bottom) }, together(s)];
     // Where a condition begins or ends to hold: the least move that serves ends at one of these, or is none.
     const tops = [natural, room.top, room.foot - s.height, room.top - buttons.top, room.foot - buttons.foot, room.top - says.top, room.foot - says.foot];
@@ -147,10 +163,10 @@ export function placeNear(shapes: readonly Shape[], pressed: Box | null, room: R
       const covers = !!pressed && top <= middle + 0.5 && top + s.height >= middle - 0.5;
       const tier = whole && cover && covers ? 0 : whole ? 1 : both ? 2 : top + says.top >= room.top - 0.5 && top + says.foot <= room.foot + 0.5 ? 3 : 4;
       const by = Math.abs(top - natural);
-      if (!best || tier < best.tier || (tier === best.tier && by < best.by - 0.5)) best = { form: s.form, top, tier, by };
+      if (!best || tier < best.tier || (tier === best.tier && (shares < best.shares || (shares === best.shares && by < best.by - 0.5)))) best = { form: s.form, top, tier, by, shares };
     }
   }
-  return best ? { form: best.form, top: best.top } : { form: shapes[0]!.form, top: natural };
+  return best ? { form: best.form, top: best.top, tier: best.tier } : { form: shapes[0]!.form, top: natural, tier: 6 };
 }
 
 /** Where a box lies when some of it is outside what is seen, in words; "" when all of it is seen. */
