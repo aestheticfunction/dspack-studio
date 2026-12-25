@@ -1,0 +1,7 @@
+# d2-act-at-the-end
+2026-12-25T04:33:09.710Z {'expected': 19, 'unexpected': 5, 'flaky': 0, 'skipped': 0} 62 s
+FAILED  J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice | Error: widths at which it stands less than 36 px to the side
+FAILED  J2 1440x900, the text at 200% (PJS-AC2, AC3) | Error: Checkout: to the side
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: to the side
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: to the side
+FAILED  J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once | Error: outside what is seen

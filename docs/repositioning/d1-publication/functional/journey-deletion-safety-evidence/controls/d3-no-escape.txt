@@ -1,0 +1,14 @@
+# d3-no-escape
+2026-12-25T04:36:53.067Z {'expected': 12, 'unexpected': 12, 'flaky': 0, 'skipped': 0} 80 s
+FAILED  J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice | TimeoutError: locator.click: Timeout 10000ms exceeded.
+FAILED  J2 1440x900, the text at 200% (PJS-AC2, AC3) | TypeError: Cannot read properties of null (reading 'left')
+FAILED  J4 (PJS-AC2): Enter, Space, and Enter held | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toHaveCount(expected) failed
+FAILED  J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | TypeError: Cannot read properties of null (reading 'top')
+FAILED  J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns | TimeoutError: locator.click: Timeout 10000ms exceeded.
+FAILED  J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place | TypeError: Cannot read properties of null (reading 'left')
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | TypeError: Cannot read properties of null (reading 'left')
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | TypeError: Cannot read properties of null (reading 'left')
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back | Error: expect(locator).toBeFocused() failed

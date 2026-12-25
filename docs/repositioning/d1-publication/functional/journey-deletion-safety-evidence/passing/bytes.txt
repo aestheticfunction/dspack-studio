@@ -1,0 +1,12 @@
+default checkout: byte-identical, 4 records, 1061 bytes, sha256 851df71aa4e2dd16
+default returns: byte-identical, 4 records, 1254 bytes, sha256 c2614d56bd7aa7ad
+default long: byte-identical, 4 records, 844 bytes, sha256 cc0a36a64e86a120
+default empty: byte-identical, 4 records, 1365 bytes, sha256 a7d4431490a58f28
+experimental checkout: byte-identical, 5 records, 1185 bytes, sha256 d5a7115c94bc724c
+experimental returns: byte-identical, 5 records, 1378 bytes, sha256 cd369fadf66e9ebd
+experimental long: byte-identical, 5 records, 968 bytes, sha256 197785481c8f29eb
+experimental empty: byte-identical, 5 records, 1489 bytes, sha256 50b26e0c3c5b6265
+local checkout: byte-identical, 5 records, 1185 bytes, sha256 d5a7115c94bc724c
+local returns: byte-identical, 5 records, 1378 bytes, sha256 cd369fadf66e9ebd
+local long: byte-identical, 5 records, 968 bytes, sha256 197785481c8f29eb
+local empty: byte-identical, 5 records, 1489 bytes, sha256 50b26e0c3c5b6265

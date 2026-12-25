@@ -1274,8 +1274,10 @@ Record: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md); evidence [confirmation
   registry unless a step's own authorization names it. A2 is the first step whose authorization must name the
   authority's toolchain pin.
 
-### 7.59 Production Journey Deletion Safety (PJS-1): authorized, in progress
+### 7.59 Production Journey Deletion Safety (PJS-1): built, at independent acceptance
 
 PJS-1 is authorized across all three builds ([A6-DECISIONS.md](A6-DECISIONS.md), section 36). Plan, criteria and results: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md).
+
+**"delete" in Preview now asks, and "Keep it" stands exactly where it was pressed.** The question names the journey, its steps, what stays and what is unsaved; "Delete it" is always to the side of the pressed place. One application file, no delay, storage and deletion as before. **Not merged and not deployed: production still deletes a journey on one press.** What was not completed, and the limitations, are in sections 15 and 16 of the record.
 
 **Two controls join the mandatory pre-Pilot inventory**: discarding the outline and discarding an unkept draft screen. Proposed, for the owner to decide: the first in CSA-1, the second in CSA-3 (section 9 of that record). CSA-1 to CSA-4 each still need their own authorization.

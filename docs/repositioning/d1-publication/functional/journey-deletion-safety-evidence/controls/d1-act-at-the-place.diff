@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -589,7 +589,7 @@
+                   <button
+                     className="st-btn"
+                     style={{ gridArea: "1 / 1", minHeight: TARGET, visibility: asking ? undefined : "hidden" }}
+-                    onClick={keepFlow}
++                    onClick={() => confirmDelete(currentFlow)}
+                     data-testid={`flow-keep-${currentFlow.id}`}
+                     aria-describedby="flow-deletion-title flow-deletion-words"
+                   >

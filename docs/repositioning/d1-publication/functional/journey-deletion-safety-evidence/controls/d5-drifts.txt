@@ -1,0 +1,5 @@
+# d5-drifts
+2026-12-25T04:31:53.625Z {'expected': 21, 'unexpected': 3, 'flaky': 0, 'skipped': 0} 75 s
+FAILED  J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: the page is where it was
+FAILED  J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was | Error: the page is where it was
+FAILED  J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was | Error: the page is where it was

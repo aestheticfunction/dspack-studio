@@ -1,0 +1,8 @@
+# d2-delete-in-the-row
+2026-12-25T04:34:13.233Z {'expected': 18, 'unexpected': 6, 'flaky': 0, 'skipped': 0} 67 s
+FAILED  J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice | Error: widths at which it stands less than 36 px to the side
+FAILED  J2 1440x900, the text at 200% (PJS-AC2, AC3) | Error: Checkout: to the side
+FAILED  J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.98, 2 times
+FAILED  J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place | Error: 0.98: "Keep it" stands where "delete" was pressed
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0.9: "Keep it" stands on the screen where "delete" was pressed
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0.5: "Keep it" stands on the screen where "delete" was pressed

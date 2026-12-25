@@ -1,0 +1,3 @@
+# d7-place-not-held
+2026-12-25T04:45:42.986Z {'expected': 23, 'unexpected': 1, 'flaky': 0, 'skipped': 0} 88 s
+FAILED  J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted | Error: expect(received).toEqual(expected) // deep equality

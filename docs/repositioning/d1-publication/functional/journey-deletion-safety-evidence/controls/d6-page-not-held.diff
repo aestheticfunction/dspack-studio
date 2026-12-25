@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -340,6 +340,7 @@
+     const [row, page] = [flowRow.current!, section.current!];
+     row.style.minHeight = `${row.getBoundingClientRect().height}px`;
+     const spare = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
++    if (page.isConnected) return;
+     page.style.minHeight = `${page.getBoundingClientRect().height - Math.max(0, spare)}px`;
+   };
+   const confirmDelete = (flow: Flow) => {

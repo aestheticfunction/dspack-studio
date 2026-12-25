@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -324,7 +324,7 @@
+   /** To the place first pressed, if it is still there: the page stops at whole pixels, and a part of one must not add up. */
+   const holdCell = () => {
+     const top = deleteCell.current!.getBoundingClientRect().top, { at } = pressed.current;
+-    pressed.current = { at: asking && Math.abs(top - at) <= 1 ? at : top, hold: true };
++    pressed.current = { at: top, hold: true };
+   };
+   const askToDelete = (flow: Flow) => {
+     holdCell();

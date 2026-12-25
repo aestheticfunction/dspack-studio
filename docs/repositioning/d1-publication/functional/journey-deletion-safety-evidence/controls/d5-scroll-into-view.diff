@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -247,6 +247,7 @@
+       const outside = [act.bottom > seen.bottom + 1 ? "below" : act.top < seen.top - 1 ? "above" : "", act.left < seen.left - 1 ? "to the left" : ""].filter(Boolean).join(", ");
+       if (outside !== placed.outside) return setPlaced({ ...placed, outside });
+     }
++    if (asking) box?.scrollIntoView({ block: "nearest", behavior: "instant" });
+     pressed.current.hold = false;
+     if (deletion && !deletion.over && !asking) setDeletion({ ...deletion, over: "kept" }); // something else was chosen
+     if (deletion?.over === "deleting" && deletion.issue === undefined) box?.focus({ preventScroll: true });

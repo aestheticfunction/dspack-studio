@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -306,7 +306,7 @@
+       key={name}
+       className={`st-btn${isReference ? " st-btn--dashed" : ""}${!currentFlow && (active?.name ?? "") === name ? " st-btn--active" : ""}`}
+       onClick={() => {
+-        if (asking) holdPlace();
++        
+         setFlowPos(null); // choosing a surface leaves flow mode
+         setSurfaceName(name);
+       }}

@@ -1,0 +1,4 @@
+280x653 {"tried":17,"changed":0} other controls reached (place/scrolled by): {}
+390x844 {"tried":20,"changed":0} other controls reached (place/scrolled by): {}
+844x390 {"tried":14,"changed":0} other controls reached (place/scrolled by): {}
+1440x900 {"tried":27,"changed":0} other controls reached (place/scrolled by): {}

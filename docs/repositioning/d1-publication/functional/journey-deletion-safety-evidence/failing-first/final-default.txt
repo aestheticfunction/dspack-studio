@@ -1,0 +1,62 @@
+# e2e/composer-journey-deletion.spec.ts at a455bd30, main's default artifact
+2026-12-25T05:12:14.332Z {'expected': 0, 'unexpected': 60, 'flaky': 0, 'skipped': 0} 119 s
+FAILED  J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice | Error: the journey pressed once is still there
+FAILED  J2 280x653, the text at 130% (PJS-AC2, AC3) | Error: the journey pressed once is still there
+FAILED  J2 320x568, the text at 150% (PJS-AC2, AC3) | Error: the journey pressed once is still there
+FAILED  J2 390x844, the text at 200% (PJS-AC2, AC3) | Error: the journey pressed once is still there
+FAILED  J2 1440x900, the text at 200% (PJS-AC2, AC3) | Error: the journey pressed once is still there
+FAILED  J2 1440x900, the page at half its size (PJS-AC2, AC3) | Error: the journey pressed once is still there
+FAILED  J2 1440x900, the page at twice its size (PJS-AC2, AC3) | Error: the journey pressed once is still there
+FAILED  J4 (PJS-AC2): Enter, Space, and Enter held | Error: the journey pressed once is still there
+FAILED  J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 1440x900, by Escape (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: the journey pressed once is still there
+FAILED  J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: the journey pressed once is still there
+FAILED  J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: the journey pressed once is still there
+FAILED  J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main | Error: the journey pressed once is still there
+FAILED  J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer | Error: the journey pressed once is still there
+FAILED  J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer | Error: the journey pressed once is still there
+FAILED  J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns | Error: the journey pressed once is still there
+FAILED  J9 280x653 (PJS-AC8): axe, the height of the targets, nothing cut off | Error: the journey pressed once is still there
+FAILED  J9 390x844 (PJS-AC8): axe, the height of the targets, nothing cut off | Error: the journey pressed once is still there
+FAILED  J9 1440x900 (PJS-AC8): axe, the height of the targets, nothing cut off | Error: the journey pressed once is still there
+FAILED  J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted | Error: the journey pressed once is still there
+FAILED  J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays | Error: the journey pressed once is still there
+FAILED  J1 mouse (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J1 tap (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J1 Enter (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J1 Space (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once | Error: the journey pressed once is still there
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there | Error: the journey pressed once is still there
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there | Error: the journey pressed once is still there
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back | Error: the journey pressed once is still there
+FAILED  J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J7 tap (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J7 Enter (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J7 Space (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: the journey pressed once is still there
+FAILED  J8 390x844, flows, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: the journey pressed once is still there
+FAILED  J8 1440x900, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: the journey pressed once is still there
+FAILED  J8 1440x900, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: the journey pressed once is still there
+FAILED  J8 844x390, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: the journey pressed once is still there
+FAILED  J8 280x653, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: the journey pressed once is still there

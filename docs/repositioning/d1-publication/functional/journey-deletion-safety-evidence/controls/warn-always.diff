@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -616,7 +616,7 @@
+                   Delete “{nameOf(currentFlow)}”?
+                 </strong>
+                 <p id="flow-deletion-words" style={{ margin: "4px 0 10px" }}>
+-                  {whatGoes(currentFlow, draft?.id === currentFlow.id && JSON.stringify(draft) !== JSON.stringify(draftFrom(currentFlow)))}
++                  {whatGoes(currentFlow, draft !== null)}
+                 </p>
+                 <button
+                   className="st-btn"

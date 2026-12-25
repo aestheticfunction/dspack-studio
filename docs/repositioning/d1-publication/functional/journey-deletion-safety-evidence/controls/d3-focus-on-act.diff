@@ -1,0 +1,10 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -245,6 +245,7 @@
+       if (!placed) return setPlaced({ above: q.height + 8 > seen.bottom - at.bottom && at.top - seen.top > seen.bottom - at.bottom, outside: "" });
+       const act = box.querySelector("button")!.getBoundingClientRect();
+       const outside = [act.bottom > seen.bottom + 1 ? "below" : act.top < seen.top - 1 ? "above" : "", act.left < seen.left - 1 ? "to the left" : ""].filter(Boolean).join(", ");
++      box.querySelector("button")!.focus({ preventScroll: true });
+       if (outside !== placed.outside) return setPlaced({ ...placed, outside });
+     }
+     pressed.current.hold = false;

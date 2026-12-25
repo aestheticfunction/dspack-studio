@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -607,7 +607,7 @@
+                 tabIndex={-1}
+                 style={{ ...deletionPlace, order: placed?.above ? 1 : 3, display: "flex", flexDirection: "column", alignItems: "flex-start", border: "1px solid var(--err-line)" }}
+               >
+-                {placed?.outside && (
++                {placed?.outside === "nowhere" && (
+                   <p style={{ order: placed.above ? 1 : 0, alignSelf: "flex-end", maxWidth: "5.2em", margin: placed.above ? "8px 0 0" : "0 0 8px", textAlign: "end" }}>
+                     “Delete it” is {placed.outside}.
+                   </p>

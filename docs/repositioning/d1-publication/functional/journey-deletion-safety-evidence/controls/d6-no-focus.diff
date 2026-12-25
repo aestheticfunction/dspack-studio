@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -249,7 +249,7 @@
+     }
+     pressed.current.hold = false;
+     if (deletion && !deletion.over && !asking) setDeletion({ ...deletion, over: "kept" }); // something else was chosen
+-    if (deletion?.over === "deleting" && deletion.issue === undefined) box?.focus({ preventScroll: true });
++    
+   }, [asking, deletion, placed]);
+ 
+   /** Every action feeds the log exactly as before; in flow mode a name the
