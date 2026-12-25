@@ -304,6 +304,8 @@ Documentation only. No application code, test, workflow, threshold, authority or
 | Preserved | The assessment and its evidence as delivered, byte for byte ([verification/preserved.txt](confirmation-safety-evidence/verification/preserved.txt)), sealed by their own `SHA256SUMS` |
 | Records changed | [A6-DECISIONS.md](A6-DECISIONS.md), section 35, and [ROADMAP.md](ROADMAP.md), 7.58: added, nothing edited |
 | Production before the push | Version `caa33ea7` at 100%, its 29 files as at the last closure; hosted AI off; no authority ([production/before.txt](confirmation-safety-evidence/production/before.txt)) |
-| The push | Authorized with the preview Worker upload it causes, on condition that it gets no production traffic. The reading after it is in [production/](confirmation-safety-evidence/production/) |
+| The push | `07908db`, authorized with the preview Worker upload it causes. That upload is version `d86ef63c`, at 02:34:27 UTC on 25 December; **it was not deployed and gets no production traffic** |
+| Production after the push | **Unchanged**: the same deployment and version at 100%, the 29 served files identical, hosted AI off, no authority ([production/after.txt](confirmation-safety-evidence/production/after.txt)) |
+| Manifests, from a clean extract of `07908db` | 74, of which 73 in full, both new ones among them; the other is the inherited `a6-2-evidence/main-ci-failure`, 27 of 28 ([identity/manifests-at-the-checkpoint.txt](confirmation-safety-evidence/identity/manifests-at-the-checkpoint.txt)) |
 
 **The next increment, PJS-1, needs its own authorization.**

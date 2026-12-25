@@ -1,7 +1,10 @@
 57577c7fc91e223266104b00d998dca19080b3e11ccbcb6873ac79323be42a4a  ./README.md
+49a9abc771aca0a76ca84e5fc12eb51b7f39cadd1256b8560467b26c160ab16e  ./identity/manifests-at-the-checkpoint.txt
 381089fa459bbcdea66297586f09535f7a4efb2941134ae9c3392656a87112c2  ./identity/manifests-at-the-start.txt
+3db18373efdf9bc77e0738bee5323fd4969c20cc21023caf233941ac737c9b79  ./production/after.txt
 1ab822f50b13e809b2c6e323c198ac9d87b526e1d4bb8d8bef2db282f7127284  ./production/before.txt
 8076366aa96fa777275eea84e43f4bc375b3c9ac10463849b918267e18936b4e  ./production/journey-delete.txt
+0cac6796483446410ab1923de770ee958bde6166ffdc0e0cdf0ac005e5201309  ./production/served-after-sha256.txt
 0cac6796483446410ab1923de770ee958bde6166ffdc0e0cdf0ac005e5201309  ./production/served-before-sha256.txt
 1ed89d81ad6f3ac8a111d9ea39f9c39a7331f8604bb1c21f161ec728507e04a2  ./tools/authority.sh
 853cfa0e397f35e7b6166ebb4f5d8b07addc3c64988ad02853a0ece5ba2d63d0  ./tools/cf.sh
