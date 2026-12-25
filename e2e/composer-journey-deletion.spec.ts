@@ -607,6 +607,16 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
     expect(await says(CHECKOUT)).toContain(WARNS);
     await pick(page, RETURNS.id);
     expect(await says(RETURNS)).not.toContain(WARNS);
+    // Renamed, and a step fewer, while it is asked about: the question says so, and the words after it.
+    await pick(page, CHECKOUT.id);
+    await page.locator(deleteOf(CHECKOUT.id)).click();
+    await asks(page, CHECKOUT.id);
+    await page.getByTestId("flow-name").fill("Pay");
+    await page.getByTestId("flow-save").click();
+    await expect(question(page, "Pay")).toContainText("Its 2 steps go with it: Review the order, Delete the account.");
+    await expect(question(page, "Pay")).not.toContainText(WARNS);
+    await page.locator(actingOf(CHECKOUT.id)).click();
+    await expect(page.getByTestId("preview-flows").getByRole("status")).toHaveText("Deleted “Pay”. Every surface stays in the project.");
   });
 
   for (const size of ["280x653", "390x844", "1440x900"])
