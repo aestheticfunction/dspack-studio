@@ -1281,3 +1281,32 @@ PJS-1 is authorized across all three builds ([A6-DECISIONS.md](A6-DECISIONS.md),
 **"delete" in Preview now asks, and "Keep it" stands exactly where it was pressed.** The question names the journey, its steps, what stays and what is unsaved; "Delete it" is always to the side of the pressed place. One application file, no delay, storage and deletion as before. **Not merged and not deployed: production still deletes a journey on one press.** What was not completed, and the limitations, are in sections 15 and 16 of the record.
 
 **Two controls join the mandatory pre-Pilot inventory**: discarding the outline and discarding an unkept draft screen. Proposed, for the owner to decide: the first in CSA-1, the second in CSA-3 (section 9 of that record). CSA-1 to CSA-4 each still need their own authorization.
+
+### 7.60 Production Journey Deletion Safety accepted, integrated and closed
+
+7.59 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 202 at `82f9452` (`e639ab5c`): **ACCEPT**. Preserved unedited (`7b76483a`), 202 of 202 checksums |
+| The merge | #202 merged as `73948438`; parents `2cbb171` and `82f9452`; tree `dfa7f198`, the accepted head's |
+| Main CI | Run 51793136043: **every job passed on the first attempt**. The counts are the accepted head's: smoke 294, agent 91, experimental 1,587, local-only 69 |
+| Production | Version `7b69fae6` (deployment `c4537a62`) serves 100%. **All three artifacts changed as intended, in Preview only.** Hosted AI off; no authority; no experimental or local-only code served |
+| **CS-5** | **Corrected in production** |
+| **PJS-AC4** | **Qualified**: one retained exception, O-1, under A8. No journey removed by it |
+| To A8 | O-1 and O-5 |
+| **To the reliability checkpoint** | **O-4**: two saves in flight at once in a repository project, the later undoing the earlier. Inherited. **Its relevance to the workflows intended for Pilot A is to be assessed there**, beside the six items; no correction is authorized |
+| To the next authorized change of the journey deletion spec | O-2's test |
+| Post-merge | GitHub's Copilot reviewer, started automatically at the merge, posted two unrequested findings on #202. Both confirmed on a local build, neither able to delete an unconfirmed journey: PJS-RL-13 and PJS-RL-14. Recorded for the owner to place; not implemented |
+| Next | **CSA-1 requires its own authorization.** Nothing in it has started |
+
+**The confirmation increments, as now decided.** This replaces the rows for them in 7.58 and the proposal at the end of 7.59.
+
+| Increment | What | Before Pilot A |
+|---|---|---|
+| **CSA-1** | As in 7.58, **with discarding the outline and discarding an unkept draft screen** | **Mandatory** |
+| **CSA-2** | Unchanged | **Mandatory**, as in 7.58 |
+| **CSA-3** | Examples and outline steps only | **Mandatory** |
+| **CSA-4** | Unchanged | **Deferred until after Pilot A** |
+
+Record: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17; [A6-DECISIONS.md](A6-DECISIONS.md), section 37; evidence [journey-deletion-safety-closure-evidence/](journey-deletion-safety-closure-evidence/).

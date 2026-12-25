@@ -1,6 +1,6 @@
 # Production Journey Deletion Safety · PJS-1
 
-**Sections 1 to 9 are the plan, written before any code or test of the increment and left as they were written; sections 10 to 16 say what was done and measured, and section 10 where that departs from the plan.** The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 36; the standard it follows is [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md), sections 4 to 6 and 11.
+**Sections 1 to 9 are the plan, written before any code or test of the increment and left as they were written; sections 10 to 16 say what was done and measured, and section 10 where that departs from the plan. Accepted with a qualification to PJS-AC4, merged as `73948438`, in production and formally closed (section 17), which also corrects this record.** The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 36; the standard it follows is [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md), sections 4 to 6 and 11.
 
 | | |
 |---|---|
@@ -289,3 +289,106 @@ The remaining files differ in per-build values only: the build's identifier, tha
 | Not implemented | CSA-1 to CSA-4. JD-3 (Put back refuses; receipts for the session) stands for CSA-3. **The placement of the two discards, section 9, awaits the owner's decision** |
 | Production | Deployment `579347bf`, version `caa33ea7`, read before and after, GET only ([production/](journey-deletion-safety-evidence/production/)). **It still deletes a journey on one press until this is merged and deployed, and neither is authorized** |
 | Next | Exact-head CI on the draft pull request; its result is on the pull request, not here, since a commit that recorded it would change the head. If it fails it is preserved and the work stops. **Then independent acceptance** |
+
+## 17. Accepted with a qualification, integrated and closed
+
+Sections 1 to 16 stand as written; where they are wrong or too narrow, this section says so (17.3). Evidence: [journey-deletion-safety-closure-evidence/](journey-deletion-safety-closure-evidence/). The evidence directory before it is sealed and unchanged.
+
+### 17.1 Acceptance
+
+The owner accepted the independent review ([../journey-deletion-safety-review/REVIEW.md](../journey-deletion-safety-review/REVIEW.md), `e639ab5cc186cbc14eb00e6ef2b83d82c4ac72af` on `claude/funny-davinci-7y55ju`, **ACCEPT**, no material defect, six findings) and PJS-1 at `82f94527aee3e33c93b717945f9f7325594f479e`, and authorized the merge pinned to that head, the production deployment that follows from it, their verification and this closure. **No further correction to the application or the tests was authorized, and none was made.**
+
+### 17.2 The six dispositions
+
+| Finding | The owner's disposition |
+|---|---|
+| **O-1** | **Accepted as a retained limitation, under A8** (PJS-RL-10). It qualifies PJS-AC4, below |
+| **O-2** | **The record is corrected** (17.3). **The missing test is retained** for the next authorized change to `e2e/composer-journey-deletion.spec.ts` |
+| **O-3** | **Accepted.** After a second mouse press or tap on "Delete it", which lands on the blank kept under the words, the focus moves from the words to the page's main region, never to the body |
+| **O-4** | **Recorded as an inherited data-integrity concern about concurrent saves, outside PJS-1** (PJS-RL-11). Its relevance to the workflows intended for Pilot A is to be assessed at the reliability checkpoint. No correction |
+| **O-5** | **Carried under A8** (PJS-RL-12) |
+| **O-6** | **The baseline figures are corrected** (17.3) |
+
+**PJS-AC4 is accepted with one retained exception; it is not unconditionally met.** This replaces "Met" in section 11. Its last sentence takes in CONFIRMATION-SAFETY.md, section 5, whose keyboard row says that moving to the acting button by key brings it into view.
+
+- **Everything else in PJS-AC4 is met**, in the review's own runs too: nothing was deleted by repetition on a page pinched larger, 0 of 224, and asking never moved what is seen sideways.
+- **The exception, O-1.** On a pinched page, one Tab from "Keep it" always gives "Delete it" the focus, but does not always bring it wholly into view when part of it already shows. Not wholly shown: default build 4 of 28, and 5 of 39 in a second run, with 14% to 94% of it showing; experimental 0 of 7; local-only 1 of 8. In every such case the words said where the button is. Enter then deleted exactly the journey named, 39 of 39.
+- The same exception qualifies CSA-AC12 as far as PJS-1 answers it.
+
+**Three limitations added** to section 15:
+
+| | |
+|---|---|
+| **PJS-RL-10** | O-1. **A8**, where other browsers will differ |
+| **PJS-RL-11** | O-4. In a repository project, a second journey's deletion confirmed while the first one's save is still on its way undoes the first: `deleteFlow` writes the list it saw when it was pressed. Seen with a save held for 900 ms: the first journey was back in the file, the third was gone, and the one nobody asked about was untouched. The line is `main`'s from before PJS-1, where two single presses do the same. **Nothing that was not confirmed is lost; a confirmed deletion can be undone without a word.** Whether other saves made at once behave alike was not examined |
+| **PJS-RL-12** | O-5. With a journey's editor open on a narrow screen the page already overflows sideways, up to 428 px at 280 px wide, before any question. The question adds 0. Inherited. **A8** |
+
+### 17.3 What the review corrects in this record
+
+| Where | Corrected |
+|---|---|
+| **Section 13**, "The one not caught"; section 11, PJS-AC11; section 16 | **The reason given was wrong.** The line can be reached in a project kept in the browser, and it is needed. With the journey's editor open: press "delete", choose a surface, then press the editor's "save flow". The save shows the journey again. As built, the question does not come back, on all three builds; with the line taken away (`d7-comes-back`) **it comes back unasked**. The application is right. PJS-AC11 stays "met but for one line", now for want of a test and not of a way to reach it |
+| **The test to add**, with the next authorized change to the spec | That path, on the default build: after "save flow" the journey is shown and no question is. It must fail with `d7-comes-back` applied |
+| **Section 2**, "Four further presses at the same place: reached nothing here" | **True of this record's own cases only.** In the review's, after the journey was gone, further presses reached another control in **12 of 110** mouse and tap sequences, all at 390 × 844: a surface's button in 4, another journey's in 6 and, by the review's raw observations, "+ new flow" in 2. None removes anything |
+| **Section 2**, "Deleted, 48 of 48" | Stands, and the review found the same with journeys and sizes of its own: **230 of 230**, on all three builds |
+| **Section 9**, the proposed placement | **Decided otherwise: both in CSA-1** (17.7) |
+
+### 17.4 The merge and main CI
+
+Before merging ([merge/](journey-deletion-safety-closure-evidence/merge/)): #202 at the accepted head, base `main` at `2cbb1718e8a2eaead6282da9544ed6231d932cda`, unmoved; mergeable and `clean`; exact-head CI (run 51730966631, attempt 1) passed; no review or review comment; nothing outside `docs/` changed after `a455bd30`; the records changed by addition only; the 51 review directories unchanged. The review changes nothing outside its own directory, and its checksums verify, 202 of 202.
+
+| | |
+|---|---|
+| **Merge commit** | **`73948438710dce589c1d00f275f2b4b67181beb1`**, 2026-12-25T13:34:18Z, the call pinned to the accepted head |
+| Parents | `2cbb1718e8a2eaead6282da9544ed6231d932cda` and `82f94527aee3e33c93b717945f9f7325594f479e` |
+| **Tree** | `dfa7f198c2482c27317db50fbbdbd5e5ab13512c`, **the accepted head's**; the diff between the two is empty |
+| The review | Preserved unedited at `7b76483a`: tree `f8c2cd64`, as at `e639ab5c`; **202 of 202** |
+| **Main CI** | Run **51793136043**, `push`, **attempt 1: every job passed**, 13:34:21Z to 15:25:54Z. Nothing was rerun |
+| Counts | The same as at the accepted head: Composer's units 2,419; web 109, 4 skipped; smoke 294; agent 91; experimental 1,587, 5 skipped; local-only 69; agent on the experimental build 10. No failure |
+| Performance | Strip 1.0788, Overview 1.6421; at the accepted head 0.9793 and 1.6155 (limits 1.35 and 2.1; Overview's watch 1.40 to 1.70). Nothing recalibrated |
+| Hosted AI off | That job ran on `main` and passed, across the deployment. It sends its own refused POST to `/api/propose`, as at every merge |
+
+**CI on this pull request** ([ci/ci-history.txt](journey-deletion-safety-closure-evidence/ci/ci-history.txt)): one run, 51730966631 at the accepted head, attempt 1, passed. RO-2 did not occur in either run, which explains nothing about it.
+
+### 17.5 Artifacts and production
+
+| Check | Result |
+|---|---|
+| **The three artifacts**, built at the merge, against `main`'s before it | **The authorized change and no other.** Default 30 files, 25 byte-identical; experimental and local-only 58 each, 51 byte-identical. In each, one chunk differs, in one module, Preview's; the rest in per-build values only; unexplained 0 |
+| Against the accepted code's | Per-build values only; unexplained 0 |
+| Guards | 30 files clean of 138 markers; both deployment guards pass |
+| **Deployment** | The existing integration deployed the merge: version **`7b69fae6-7d5b-4998-aa1c-dc5fc7151b61`**, deployment **`c4537a62-b78e-410a-881b-e0a72a1dde1a`**, 100% since 13:36:34Z. Its settings are identical to `caa33ea7`'s. Nothing was deployed by hand |
+| **Served** | Preview's chunk (`414`) is byte-identical to the merge's local build and holds the new question. The three pages equal the local ones once per-build values are masked. **The 29 served files are clean of the 138 markers of experimental and local-only code.** Read again after main CI, 15:26Z: the same deployment, the same 29 files byte for byte |
+| Hosted AI; authority | **Off**, `/api/models` scripted only; **absent**, `/api/authority` 404, no D1 database |
+
+**GET requests only. The production page was not opened in a browser**, which earlier closures did, so that nothing could be written to a browser's storage there. The correction was therefore **not exercised in production**; the bytes served are those that the local and CI suites and the review exercised.
+
+### 17.6 Found after the merge, not corrected
+
+GitHub's automatic Copilot reviewer, unrequested, posted two findings at 13:43:08Z, after the merge and after the owner's acceptance, which did not consider them. Both were tried on a local build of the merge ([post-merge/](journey-deletion-safety-closure-evidence/post-merge/)). **Both happen. Neither deletes a journey that was not confirmed, or loses an edit. Neither is corrected: no correction is authorized.** No reply was posted.
+
+| | |
+|---|---|
+| **PJS-RL-13** | **With the question open, Escape does nothing while the focus is in the journey's editor**, whose fields are outside the row that listens for it. Seen in the journey's name and in a step's title. The question stays open, the edit and all four journeys stay, Enter there deletes nothing, and "Keep it" closes the question. From "Keep it" and "Delete it" Escape works. This narrows "Met" for Escape in PJS-AC5 to a focus within the row |
+| **PJS-RL-14** | **On a page drawn at half size by the style `html { zoom: 0.5 }`, "Delete it" pressed six times in place reached a surface's button** in 27 of 36 mouse and 36 of 36 tap sequences, after exactly the named journey was gone: the height held is half what it should be. That press only chooses the surface to show. The application sets no such style. **A browser's own zoom, reproduced as it changes the page (the window twice the size at half the density, and the reverse), reached no other control: 0 of 72 at 50%, 0 of 72 at 200%**; nor did 100%, 0 of 72. A real browser's zoom control was not used. J2 uses that style as "the page at half its size" and never presses "Delete it" repeatedly there, so PJS-AC7 was not shown at that size |
+
+### 17.7 Decided for later increments, not implemented
+
+| | |
+|---|---|
+| **Both discards in CSA-1** | "Discard the outline" and "Discard an unkept draft screen" (section 9). OD-3 is not extended: **the recovery receipt for CSA-3 stays limited to examples and outline steps** |
+| **CSA-4** | **Deferred until after Pilot A** |
+
+[A6-DECISIONS.md](A6-DECISIONS.md), section 37; [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md), section 14.
+
+### 17.8 Closed
+
+| | |
+|---|---|
+| **CS-5** | **Corrected, accepted and in production**: one press on "delete" no longer deletes a journey |
+| For the owner to place | PJS-RL-13 and PJS-RL-14 |
+| Carried unchanged | PJS-RL-1 to RL-9; RO-2, unresolved; IS-RL-11 to IS-RL-14, IS-RL-16, N-9 and CS-1 to CS-4, none implemented; the thresholds; `a6-2-evidence/main-ci-failure`, 27 of 28; **A8 in full, mandatory before Pilot, not begun** |
+
+**PJS-1 is merged and formally closed, with PJS-AC4 qualified as in 17.2, and two findings after the merge recorded in 17.6.** Hosted AI is off and no authority is deployed. **CSA-1 and every later increment need their own authorization**; nothing in them has started.
+
+The status paragraph above section 1 is edited in place, as at the earlier closures. The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `7b76483a` the review, then the closure.

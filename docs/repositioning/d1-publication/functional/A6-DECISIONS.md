@@ -1008,3 +1008,24 @@ The product owner accepted CSA-0 at `b7f4a6b` and authorized **PJS-1 only**. Sec
 | Authorized | A draft pull request; ordinary branch preview uploads |
 | Not authorized | CSA-1 to CSA-4; a change to storage, authority, execution, publication, approval semantics, thresholds or workflows; a merge, a production deployment, activation |
 | Stop | Independent acceptance |
+
+## 37. PJS-1 accepted with PJS-AC4 qualified, and closed; the placement of the two discards; CSA-4 deferred (25 December 2026)
+
+The product owner accepted the independent review of pull request 202 ([../journey-deletion-safety-review/REVIEW.md](../journey-deletion-safety-review/REVIEW.md), `e639ab5c`, ACCEPT) and authorized its merge, pinned to `82f94527aee3e33c93b717945f9f7325594f479e`, the ordinary production deployment that results, and the formal closure. Section 36 stands as written.
+
+It merged as `73948438`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51793136043). Production serves it (`7b69fae6`). The increment is closed ([JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17).
+
+| | Decision |
+|---|---|
+| **CS-5** | **Corrected, accepted and in production** |
+| **O-1** | A retained limitation, under A8. **PJS-AC4 is accepted with that one exception; not unconditionally satisfied**: on a pinched page, Tab does not always bring "Delete it" wholly into view |
+| **O-2** | The record corrected by addition. The missing test is kept for the next authorized change to that spec |
+| **O-3** | Accepted |
+| **O-4** | **An inherited data-integrity concern about concurrent saves, outside PJS-1.** Its relevance to the workflows intended for Pilot A is to be assessed at the reliability checkpoint, beside that checkpoint's six items. No correction |
+| **O-5** | Carried under A8 |
+| **O-6** | The baseline figures corrected by addition |
+| **JD-5** | **Discarding the outline and discarding an unkept draft screen both belong in CSA-1.** This settles JD-4 |
+| **JD-6** | **The recovery receipt for CSA-3 stays limited to examples and outline steps.** OD-3 is not extended; JD-3 stands |
+| **JD-7** | **CSA-4 is deferred until after Pilot A** |
+| **After the merge** | GitHub's automatic reviewer posted two findings, both confirmed locally and neither able to delete an unconfirmed journey: Escape in the editor's fields does not close the question (PJS-RL-13), and the held height is wrong under a page style the application does not set (PJS-RL-14). **The owner has not decided on either.** Not corrected |
+| Not authorized | A further correction to the application or the tests in PJS-1; a destructive test in production, or a change to a browser's storage there; hosted AI; authority deployment; **CSA-1 or any later increment** |
