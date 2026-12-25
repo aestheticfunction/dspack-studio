@@ -987,3 +987,24 @@ evidence and these decisions finalized and preserved. Section 34 stands as writt
 | Stop | Product-owner authorization of the next increment |
 
 The amended standard, the recovery contract, the revised manifest, PJS-1's proposed scope and what remains uncertain: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md).
+
+## 36. Journey deletion in production: PJS-1 authorized (25 December 2026)
+
+The product owner accepted CSA-0 at `b7f4a6b` and authorized **PJS-1 only**. Section 35 stands as written.
+
+| | Decision |
+|---|---|
+| **JD-1** | PJS-1 is authorized **across all three builds**, in `preview-view.tsx` only. A second application file, a change to storage or a wider scope stops the work for authorization |
+| **JD-2** | A confirmation may go at once after a deliberate confirmation. No timer, ignored input, debouncing or artificial delay. **Repeated interaction must not reach another consequential action** |
+| **JD-3** | For CSA-3, later: **Put back refuses, with an explanation the person can act on, when a referenced state it needs no longer exists. Receipts last for the session.** Not implemented now |
+| **JD-4** | **Discarding the outline and discarding an unkept draft screen join the mandatory pre-Pilot inventory.** Their placement is to be proposed, not implemented: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 9 |
+
+| | |
+|---|---|
+| Journey deletion | The existing semantics, storage and relationships are kept. No new recovery mechanism |
+| Evidence | Disposable local data only; normal and reduced motion; rapid and zero-gap sequences; measured results kept apart from claims about real devices |
+| If CI fails | It is preserved and the work stops for the owner's decision. No automatic rerun, RO-2 included |
+| Production | Read-only verification. No destructive test there, not on a disposable project either |
+| Authorized | A draft pull request; ordinary branch preview uploads |
+| Not authorized | CSA-1 to CSA-4; a change to storage, authority, execution, publication, approval semantics, thresholds or workflows; a merge, a production deployment, activation |
+| Stop | Independent acceptance |

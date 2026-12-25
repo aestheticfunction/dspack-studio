@@ -1273,3 +1273,9 @@ Record: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md); evidence [confirmation
 - No change to the authority, the runner, the contract, the emitter, the protocol baselines or the confirmation
   registry unless a step's own authorization names it. A2 is the first step whose authorization must name the
   authority's toolchain pin.
+
+### 7.59 Production Journey Deletion Safety (PJS-1): authorized, in progress
+
+PJS-1 is authorized across all three builds ([A6-DECISIONS.md](A6-DECISIONS.md), section 36). Plan, criteria and results: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md).
+
+**Two controls join the mandatory pre-Pilot inventory**: discarding the outline and discarding an unkept draft screen. Proposed, for the owner to decide: the first in CSA-1, the second in CSA-3 (section 9 of that record). CSA-1 to CSA-4 each still need their own authorization.
