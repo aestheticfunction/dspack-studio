@@ -1,0 +1,8 @@
+checked (UTC): 2026-12-25T00:32:38Z
+merge and origin/main: 2cbb1718e8a2eaead6282da9544ed6231d932cda, parents b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990 536efd1e722ac379391daddfc7440d072928d0a7, tree 21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf
+accepted head: 536efd1e722ac379391daddfc7440d072928d0a7, tree 21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf
+final review: e17f25de89257051dd3143063262a3b4e62f5ed9, parent c0aeca0729a9a10345300c24b911dfd9cbdc0fd3 (the first review)
+final review preserved: c47790962364ace5cbe0142328a86d386433d197
+closure readings: b6ed806a33530712bc94a8767faaff3ae1a32749
+exact-head CI: run 51630693640, attempt 1, success; main CI: run 51680158810, attempt 1, success
+production: deployment 579347bf-8625-473c-aed7-59ab7fe04eff serving caa33ea7-ece6-4d9c-9f87-f879d6f1c000 at 100% since 2026-12-24T22:44:32Z; before: 7af27b50 serving e8270b08

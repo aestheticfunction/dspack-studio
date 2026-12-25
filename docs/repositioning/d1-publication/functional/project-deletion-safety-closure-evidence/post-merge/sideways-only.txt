@@ -1,0 +1,57 @@
+# D17 'once a finger has drawn', drawn sideways only (sideways-only.diff), at the merge's default build, on loopback, disposable projects
+
+Running 3 tests using 2 workers
+
+PAN {"size":"844x390","id":"disposable-a","askingMovedBy":47,"drawn":[-273,0],"cancelMovedBy":[0,47],"shrunk":7}
+  ✘  1 [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (2.1s)
+PAN {"size":"1024x768","id":"disposable-a","askingMovedBy":47,"drawn":[-351,0],"cancelMovedBy":[0,47],"shrunk":7}
+  ✘  2 [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (2.1s)
+PAN {"size":"390x844","id":"disposable-a","askingMovedBy":-2,"drawn":[129,0],"cancelMovedBy":[0,-2],"shrunk":7}
+PAN {"size":"390x844","id":"disposable-b","askingMovedBy":-2,"drawn":[129,0],"cancelMovedBy":[0,-2],"shrunk":7}
+  ✓  3 [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 390x844 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (2.8s)
+
+
+  1) [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there 
+
+    Error: disposable-a: and up or down
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 7.5
+    Received:    47
+
+      702 |           expect(now.left - moved.left, `${id}: by how much the cancel moved it sideways`).toBeCloseTo(0, 0);
+      703 |           // The browser itself may move the page by as much as the card is now less.
+    > 704 |           expect(Math.abs(now.top - moved.top), `${id}: and up or down`).toBeLessThanOrEqual(shrunk + 0.5);
+          |                                                                          ^
+      705 |         }
+      706 |       });
+      707 |
+        at /tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:704:74
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-sideways/composer-project-deletion--52ba4-re-a-cancel-leaves-it-there-composer-product/error-context.md
+
+  2) [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there 
+
+    Error: disposable-a: and up or down
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 7.5
+    Received:    47
+
+      702 |           expect(now.left - moved.left, `${id}: by how much the cancel moved it sideways`).toBeCloseTo(0, 0);
+      703 |           // The browser itself may move the page by as much as the card is now less.
+    > 704 |           expect(Math.abs(now.top - moved.top), `${id}: and up or down`).toBeLessThanOrEqual(shrunk + 0.5);
+          |                                                                          ^
+      705 |         }
+      706 |       });
+      707 |
+        at /tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:704:74
+
+    Error Context: ../../../tmp/claude-0/s/388941644046/scratchpad/pw/results-playwright-composer-smoke-config-ts-sideways/composer-project-deletion--1c707-re-a-cancel-leaves-it-there-composer-product/error-context.md
+
+  2 failed
+    [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there 
+    [composer-product] › ../../../tmp/claude-0/s/388941644046/scratchpad/deve/e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there 
+  1 passed (7.2s)

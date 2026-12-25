@@ -1,0 +1,5 @@
+checked (UTC): 2026-12-25T00:31:31Z; --config-only: the verifier's one POST is not sent
+ok   active (100%) caa33ea7-ece6-4d9c-9f87-f879d6f1c000: HOSTED_AI "off"
+ok   latest upload (not deployed) 89980497-40dd-459a-92b6-7e7ea51f77b1: HOSTED_AI "off"
+Hosted generation is off.
+GET /api/models: {"models":["scripted"]}

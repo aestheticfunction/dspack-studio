@@ -938,3 +938,19 @@ lift** (PDS-D13): a small change to how the page looks, for the owner to see at 
 
 **RO-2: a fifth recorded occurrence, the second in CI**, in the first attempt at `172449a` (run 51509795151). The owner authorized one rerun of the failed `test` job on the unchanged commit; it passed every step. Section 20 stands: the cause is
 not established, the pass establishes nothing about it, and its investigation is separately authorized. Evidence: PROJECT-DELETION-SAFETY.md, section 23.
+
+## 34. Project Deletion Safety accepted, with PDS-AC2 qualified, and closed
+
+The product owner accepted the final independent review of pull request 201 ([../project-deletion-safety-revisions-review/REVIEW.md](../project-deletion-safety-revisions-review/REVIEW.md), `e17f25d`, ACCEPT) and authorized its merge, pinned to `536efd1e722ac379391daddfc7440d072928d0a7`, its verification and the formal closure. Sections 32 and 33 stand as written.
+
+It merged as `2cbb171`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51680158810). Production serves it (`caa33ea7`). The increment is closed ([PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), section 30).
+
+| | Decision |
+|---|---|
+| **IS-RL-10** | **Corrected, accepted and in production** |
+| **PDS-AC2** | **Accepted with two retained exceptions; not unconditionally satisfied.** With a Rename field open when Remove is first pressed, later taps can duplicate or export a project: **G-1**, after a cancel, tapped 2 to 4 px above Remove; **G-2**, with a name of three lines or more, where nothing is asked. No project is removed in either. **Both go to the consolidated confirmation assessment** |
+| **G-4** | **Retained as a consequence of respecting a deliberate scroll** (PDS-D10). A8 tries it with a page still coasting |
+| After the merge | An automatic review found that a page drawn sideways only is not seen as moved, so a cancel still moves it up or down. Confirmed; no data involved; an exception to PDS-AC15. Not corrected; for the owner to place, with the same assessment until then |
+| **RO-2** | Unresolved, five recorded occurrences, cause not established; both CI attempts at `172449a` preserved |
+| Retained | Every deferred finding; the performance thresholds; **A8 in full, mandatory before Pilot, not begun** |
+| Not authorized | Further implementation; the production smoke that removes a project; hosted AI; authority deployment; **the next increment** |
