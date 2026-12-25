@@ -27,6 +27,20 @@ export function focusStill(el: HTMLElement | null | undefined) {
   }
 }
 
+let holds = 0;
+/**
+ * While a question or its words stand, the browser's own scroll anchoring is off for the page: on a page pinched larger it moves what is seen when
+ * something in a panel changes height, though nothing scrolls. Returns what gives it back, once the page has been laid out without it.
+ */
+export function holdSeen(): () => void {
+  const root = document.documentElement;
+  if (!holds++) root.style.setProperty("overflow-anchor", "none");
+  return () => {
+    root.getBoundingClientRect();
+    if (!--holds) root.style.removeProperty("overflow-anchor");
+  };
+}
+
 const boxOf = (el: Element): Box => {
   const { left, top, right, bottom } = el.getBoundingClientRect();
   return { left, top, right, bottom };
@@ -55,14 +69,24 @@ function roomOf(el: HTMLElement, scroller: HTMLElement): Room {
   const page = scroller === document.scrollingElement;
   const seen = seenNow();
   const box = page ? { top: parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0, bottom: window.innerHeight } : scroller.getBoundingClientRect();
-  let [top, foot] = [Math.max(seen.top, box.top), Math.min(seen.bottom, box.bottom)];
+  // From the edges it stays at, not from what is seen: pinched, a bar that has not stopped yet can be at the top of that, and is moved by scrolling.
+  let [top, foot] = [box.top, box.bottom];
   for (const bar of scroller.querySelectorAll(".cl-tabs, .cl-tt__row, .cl-bar, .bw-keep")) {
     if (bar.contains(el) || el.contains(bar) || !bar.getClientRects().length || !sticky(bar)) continue;
     const b = bar.getBoundingClientRect();
     if (b.top <= top + 1 && b.bottom > top) top = b.bottom;
     else if (b.bottom >= foot - 1 && b.top < foot) foot = b.top;
   }
-  return { top, foot };
+  return { top: Math.max(seen.top, top), foot: Math.min(seen.bottom, foot) };
+}
+/** Of the bar `el` is in, one that stays at the top and has not stopped there yet: where its lowest control comes to once it has. */
+function barOf(el: HTMLElement | null, scroller: HTMLElement): number | undefined {
+  const bar = el?.closest<HTMLElement>(".cl-tt__row");
+  if (!bar || !sticky(bar)) return undefined;
+  const css = getComputedStyle(scroller);
+  const stops = scroller.getBoundingClientRect().top + parseFloat(css.borderTopWidth) + parseFloat(css.paddingTop) + (parseFloat(getComputedStyle(bar).top) || 0);
+  const goes = bar.getBoundingClientRect().top - stops;
+  return goes < 1 ? undefined : Math.max(...[...bar.querySelectorAll("button")].map((b) => b.getBoundingClientRect().bottom)) - goes;
 }
 
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
@@ -114,6 +138,7 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
   const where = q.querySelector<HTMLElement>(":scope > .cf__where")!;
   const room = roomOf(q, scroller);
   const seen = seenNow();
+  const bar = stand === "under" ? barOf(opener, scroller) : undefined;
   const css = getComputedStyle(q);
   const own = boxOf(q);
   const row = { left: own.left + parseFloat(css.borderLeftWidth) + parseFloat(css.paddingLeft), right: own.right - parseFloat(css.borderRightWidth) - parseFloat(css.paddingRight) };
@@ -183,12 +208,14 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
     for (const [form, can] of ways) {
       if (!can()) continue;
       q.style.position = "relative";
+      // From where the page was, each time: "nothing moves" is not where the last try has moved it to.
+      if (scroller.scrollTop !== was) scroller.scrollTop = was;
       const [a, s, b] = [boxOf(acting), boxOf(safe), boxOf(q)];
       natural = b.top;
       const up = (x: Box): Box => ({ ...x, top: x.top - b.top, bottom: x.bottom - b.top });
       shapes.push({ form, height: b.bottom - b.top, acting: up(a), safe: up(s), where: where.hidden ? undefined : up(boxOf(where)) });
     }
-    const at = choose(tied ? stand : "elsewhere", shapes, pressed, room, natural, !!pressed && pressed.right > row.left && pressed.left < row.right);
+    const at = choose(tied ? stand : "elsewhere", shapes, pressed, room, natural, !!pressed && pressed.right > row.left && pressed.left < row.right, bar);
     draw(at.form);
     if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
     else bring(q, at.top, scroller);

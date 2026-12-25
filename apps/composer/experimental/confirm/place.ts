@@ -115,8 +115,10 @@ export function placeOver(shapes: readonly Shape[], pressed: Box, room: Room): P
  * under it (one of them is Undo): so either nothing moves, or the question itself is brought over all of the pressed place, a tap's reach around it
  * included, as far as it is seen. By the least that serves, by the first of these that can be had: nothing moves, and all of it is in view; over the place, and all
  * of it in view; or both its buttons; or its safe choice and the words that say where the other is; or only over the place, the acting button clear.
+ * `bar`: where the lowest control of the bar the control is in comes to when that bar has stopped at the top. If that is a tap's reach from the pressed
+ * place, or on it, the question cannot be brought over the place, the bar being over the question: then nothing moves.
  */
-export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, natural: number): Placed {
+export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, natural: number, bar = -Infinity): Placed {
   let best: (Placed & { by: number }) | null = null;
   for (const s of shapes) {
     const [buttons, says] = [{ top: Math.min(s.acting.top, s.safe.top), foot: Math.max(s.acting.bottom, s.safe.bottom) }, together(s)];
@@ -124,10 +126,10 @@ export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, n
     const tops = [natural, last, first, room.top, room.foot - s.height, room.top - buttons.top, room.foot - buttons.foot, room.top - says.top, room.foot - says.foot, pressed.top - GAP - s.acting.bottom, pressed.bottom + GAP - s.acting.top];
     for (const top of tops) {
       const stays = top === natural;
-      const covers = top <= last + 0.5 && top >= first - 0.5;
+      const covers = top <= last + 0.5 && top >= first - 0.5 && bar + TAP_REACH <= pressed.top;
       if ((!stays && !covers) || !clear(down(s.acting, top), pressed)) continue;
       const seen = (from: number, to: number) => top + from >= room.top - 0.5 && top + to <= room.foot + 0.5;
-      const tier = seen(0, s.height) ? (stays ? 0 : 1) : !covers ? 5 : seen(buttons.top, buttons.foot) ? BOTH : seen(says.top, says.foot) ? TOLD : 4;
+      const tier = seen(0, s.height) ? (stays ? 0 : 1) : seen(buttons.top, buttons.foot) ? BOTH : seen(says.top, says.foot) ? TOLD : covers ? 4 : 5;
       const by = Math.abs(top - natural);
       if (!best || tier < best.tier || (tier === best.tier && by < best.by - 0.5)) best = { form: s.form, top, tier, by };
     }
@@ -180,9 +182,9 @@ export type Stand = "instead" | "under" | "over" | "elsewhere";
  * The way the question is to stand, of those it can be drawn in, and where. The acting button to the side of the pressed box first, because then it stays
  * clear however the page is scrolled after: in the control's own place whenever both buttons are then seen; else if that serves as well as any other way.
  */
-export function choose(stand: Stand, shapes: readonly Shape[], pressed: Box | null, room: Room, natural: number, cover = false): Placed {
+export function choose(stand: Stand, shapes: readonly Shape[], pressed: Box | null, room: Room, natural: number, cover = false, bar = -Infinity): Placed {
   const among = (some: readonly Shape[]) =>
-    stand === "elsewhere" || !pressed ? placeNear(some, pressed, room, natural, cover) : stand === "under" ? placeUnder(some, pressed, room, natural) : placeOver(some, pressed, room);
+    stand === "elsewhere" || !pressed ? placeNear(some, pressed, room, natural, cover) : stand === "under" ? placeUnder(some, pressed, room, natural, bar) : placeOver(some, pressed, room);
   const any = among(shapes);
   const sideways = pressed ? shapes.filter((s) => beside(s.acting, pressed)) : [];
   if (!sideways.length) return any;

@@ -15,7 +15,7 @@
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { GAP, type Box, type Stand } from "./place";
-import { bring, focusStill, putQuestion, unput, type Put } from "./put";
+import { bring, focusStill, holdSeen, putQuestion, unput, type Put } from "./put";
 
 interface Asked {
   id: string;
@@ -64,6 +64,21 @@ export interface Question {
 /** The one that is open in the page, and the one whose answer is shown. */
 let open: { close: () => void } | null = null;
 let said: { hush: () => void } | null = null;
+
+/** While `on`, what is seen is held (put.ts): from before what is drawn is laid out until after it has gone. */
+function useSeenHeld(on = true) {
+  const free = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    if (on) free.current ??= holdSeen();
+  }, [on]);
+  useEffect(() => {
+    if (!on) return;
+    return () => {
+      free.current?.();
+      free.current = null;
+    };
+  }, [on]);
+}
 
 const openerOf = (id: string) => document.querySelector<HTMLElement>(`[data-asks="${CSS.escape(id)}"]`);
 
@@ -172,6 +187,7 @@ export function Ask({ q, title, children, act, keep, className = "", titleClass,
   const { now, put } = q.own;
   const asked = useRef(q);
   asked.current = q;
+  useSeenHeld();
   useLayoutEffect(() => {
     if (root.current && now) put(putQuestion(root.current, now.stand, now.pressed, openerOf(now.id)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -239,6 +255,7 @@ function Held({ answer, className, announced, testId }: { answer: Answer; classN
   /** Where the act left the focus: once it is elsewhere, the person has gone on, and nothing is held. */
   const anchor = useRef<Element | null>(null);
   const left = useRef(false);
+  useSeenHeld();
   useLayoutEffect(() => {
     // On every render of what holds it: what is around it can change in more than one step.
     if (left.current) return;
@@ -273,6 +290,7 @@ export function AnsweredOver() {
   const [, setDrawn] = useState(0);
   const el = useRef<HTMLParagraphElement>(null);
   const { answer } = page;
+  useSeenHeld(!!answer);
   useEffect(() => {
     page.draw = () => setDrawn((n) => n + 1);
     return () => {

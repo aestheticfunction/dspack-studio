@@ -126,6 +126,13 @@ describe("placeUnder: the question under a control that stays", () => {
     expect(top + s.safe.bottom).toBeLessThanOrEqual(low.foot + 0.5);
     expect(clear(moved(s.acting, top), p)).toBe(true);
   });
+  it("in a bar that would stop at the pressed place with another of its controls there, nothing moves; and what can be said is", () => {
+    const low = { top: 0, foot: 281 };
+    const p = pressed(66); // the bar's second line stops at 56 to 100
+    expect(placeUnder([over, apart], p, low, 175, 100).top).toBe(175);
+    expect(placeUnder([over, apart], p, low, 175).top).not.toBe(175);
+    expect(placeUnder([over, apart], pressed(122), low, 231, 100).top, "it stops clear of the place").toBeLessThanOrEqual(106.5);
+  });
 });
 
 describe("placeNear: the question elsewhere than the control", () => {

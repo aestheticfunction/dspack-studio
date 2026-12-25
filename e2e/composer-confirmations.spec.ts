@@ -39,6 +39,8 @@ const NAMES = Object.keys(CONTROLS);
 /** Evidence sweeps only: other sizes for Q1 (`[["280x653","tap",[0.1,0.5]],...]`), another pinch for Q2. */
 const SIZES = JSON.parse(process.env.CSA_SIZES ?? '[["320x568","tap",[0.1,0.5,0.95]],["844x390","tap",[0.3,0.9]],["1440x900","mouse",[0.1,0.6,1]]]') as Array<[string, "tap" | "mouse", number[]]>;
 const PINCH = Number(process.env.CSA_PINCH ?? 2);
+/** One size more, for one control: on a phone on its side Structure's bar has room to move before it stops at the top, its second line, with Undo, where Remove was. */
+const LOW = process.env.CSA_SIZES ? [] : ([["800x360", "tap", [0.02, 0.1, 0.2, 0.3, 0.5], ["Structure Remove"]]] as const);
 
 /** Q1 and Q2: one control, pressed again and again at each of its points, at each place it is brought to. */
 async function repeated(page: Page, name: string, how: "mouse" | "tap", downs: readonly number[], scale = 1) {
@@ -107,10 +109,10 @@ async function repeated(page: Page, name: string, how: "mouse" | "tap", downs: r
 
 /* ================================================================== Q1: repeated at one place */
 
-for (const [size, how, downs] of SIZES)
+for (const [size, how, downs, names] of [...SIZES.map((s) => [...s, NAMES] as const), ...LOW])
   test.describe(`${size}, by ${how}`, () => {
     test.use({ hasTouch: how === "tap" });
-    for (const name of NAMES)
+    for (const name of names)
       test(`Q1 ${name} ${size} ${how} (${CONTROLS[name]!.finding}; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens`, async ({ page }, info) => {
         test.setTimeout(180_000);
         await CONTROLS[name]!.ready(page, size);
@@ -126,14 +128,17 @@ for (const [size, how, downs] of SIZES)
 
 test.describe("a page pinched larger", () => {
   test.use({ hasTouch: true, isMobile: true });
-  for (const name of NAMES)
-    test(`Q2 ${name} 390x844 pinched to ${PINCH} (${CONTROLS[name]!.finding}; CSA-AC2, AC12): tapped again and again wherever it is in what is seen`, async ({ page }, info) => {
+  // To three times as well, the two that failed there: a part of the page is seen that is shorter than the question and what is around it.
+  const all = NAMES.map((name) => [name, PINCH] as const);
+  if (!process.env.CSA_PINCH) all.push(["Structure Remove", 3], ["Discard the outline", 3]);
+  for (const [name, pinch] of all)
+    test(`Q2 ${name} 390x844 pinched to ${pinch} (${CONTROLS[name]!.finding}; CSA-AC2, AC12): tapped again and again wherever it is in what is seen`, async ({ page }, info) => {
       test.setTimeout(180_000);
       const c = CONTROLS[name]!;
       await c.ready(page, "390x844");
       const cdp = await page.context().newCDPSession(page);
       await brought(page, c.opener, 0.6);
-      await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: PINCH });
+      await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: pinch });
       await watched(page);
       const before = JSON.stringify(await c.items(page));
       const safe: Array<string | null> = [];
@@ -159,7 +164,7 @@ test.describe("a page pinched larger", () => {
           const [p, v] = [(await boxOf(page, c.opener))!, await seen(page)];
           const [x, y] = [(p.left + p.right) / 2 - v.x, (p.top + p.bottom) / 2 - v.y];
           if (!p.pressable || x < 2 || y < 2 || x > v.w - 2 || y > v.h - 2) continue;
-          await pressed(page, cdp, "tap", x, y, 1, 0, 0, REACH / PINCH);
+          await pressed(page, cdp, "tap", x, y, 1, 0, 0, REACH / pinch);
           await frames(page, 4);
           if (!(await asked(page, c))) {
             wrong.push({ across, down, asked: false });
@@ -181,11 +186,13 @@ test.describe("a page pinched larger", () => {
             if (!(await page.locator(c.acting).isEnabled())) wrong.push({ across, down, disabled: true });
           }
           await cancel(page, c);
-          await frames(page, 2);
+          await frames(page, 3);
+          const back = await seen(page);
+          if (Math.abs(back.left - v.left) > 0.6 || Math.abs(back.top - v.top) > 0.6) wrong.push({ across, down, notBack: [back.left - v.left, back.top - v.top] });
           for (const [n, gap] of [[2, 0], [3, 30], [6, 90]] as const) {
             const [q, u] = [(await boxOf(page, c.opener))!, await seen(page)];
             await hits(page);
-            await pressed(page, cdp, "tap", (q.left + q.right) / 2 - u.x, (q.top + q.bottom) / 2 - u.y, n, gap, 0, REACH / PINCH);
+            await pressed(page, cdp, "tap", (q.left + q.right) / 2 - u.x, (q.top + q.bottom) / 2 - u.y, n, gap, 0, REACH / pinch);
             await frames(page, 3);
             tried++;
             const reached = await hits(page);
@@ -198,7 +205,7 @@ test.describe("a page pinched larger", () => {
           }
           if (JSON.stringify(await c.items(page)) !== before) break;
         }
-      note(info, { p: "Q2", name, pinch: PINCH, tried, outside, wrong });
+      note(info, { p: "Q2", name, pinch, tried, outside, wrong });
       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
       expect(tried).toBeGreaterThanOrEqual(6);
     });
