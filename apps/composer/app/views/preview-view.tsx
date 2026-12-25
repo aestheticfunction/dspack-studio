@@ -16,7 +16,7 @@
  * `focus="flows"` is the Flows entry in the primary navigation: the same
  * view, opened on flow mode — one implementation, not two canvases.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { A2uiCanvas, type A2uiClientAction, type Registry } from "@dspack-studio/a2ui-ingest";
 import { catalogBundle, downloadCatalog } from "../catalog-export";
 import { useComposer } from "../state";
@@ -81,6 +81,33 @@ const draftFrom = (flow: Flow): FlowDraft => ({
   })),
 });
 
+/**
+ * Deleting a flow asks first (docs/repositioning/d1-publication/functional/JOURNEY-DELETION-SAFETY.md). A press repeated at
+ * one place, at any interval, deletes nothing: "Keep it" takes the pressed button's own box at the end of the row, and
+ * "Delete it" stands at the start of the question under the row, its far edge 36 px or more before that box at any width and
+ * text size: "Keep it"'s seven letters, both buttons' padding and border, and 36 px. Neither depends on where the page is.
+ */
+const BESIDE_KEEP = "calc(100% - 4.7em - 62px)";
+/** 44 px high where the screen is narrow (720 px or less). */
+const TARGET = "clamp(0px, (721px - 100vw) * 99, 44px)";
+
+/** The question's place under the row, and afterwards that of the words that say what was done. */
+const deletionPlace = { justifySelf: "end", width: "min(100%, 480px)", borderRadius: 4, padding: "10px 12px", marginBottom: 12, fontSize: 13, overflowWrap: "anywhere" } as const;
+
+/** Where an element stands in what is seen, on a page pinched larger too. */
+function standsAt(e: HTMLElement) {
+  const r = e.getBoundingClientRect(), v = window.visualViewport;
+  return { x: r.left - (v?.offsetLeft ?? 0), y: r.top - (v?.offsetTop ?? 0) };
+}
+
+/** What deleting a flow takes with it, and what it does not. */
+function whatGoes(flow: Flow, unsaved: boolean): string {
+  const n = flow.steps.length;
+  const names = flow.steps.slice(0, 3).map((s) => s.title.trim() || s.id).join(", ") + (n > 3 ? ` and ${n - 3} more` : "");
+  const steps = n === 0 ? "It has no steps." : `${n === 1 ? "Its one step goes" : `Its ${n} steps go`} with it: ${names}.`;
+  return `${steps} Every surface stays in the project.${unsaved ? " Its editor is open, and what you have not saved there goes too." : ""} This cannot be undone.`;
+}
+
 export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   const { contract, emit, manifest, referenceExampleIds, isExample, mode, activeProject, projectPath, flows, saveFlows, blockProvenanceFor } = useComposer();
   // null = "no explicit choice yet" — the project's own design system draws
@@ -96,6 +123,16 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   const [flowPos, setFlowPos] = useState<{ flowId: string; stepIndex: number } | null>(null);
   const [draft, setDraft] = useState<FlowDraft | null>(null);
   const [pickSurface, setPickSurface] = useState<string>("");
+  // The flow whose deletion is asked about; and, once that is over by "Delete it" or by choosing something else, what
+  // became of it, said where the question was so that nothing below comes up under the finger that has just pressed.
+  const [deletion, setDeletion] = useState<{ id: string; name: string; over?: "kept" | "deleting"; issue?: string } | null>(null);
+  const [outside, setOutside] = useState("");
+  const section = useRef<HTMLElement>(null);
+  const deletionArea = useRef<HTMLDivElement>(null);
+  const deleteCell = useRef<HTMLSpanElement>(null);
+  const deletionBox = useRef<HTMLDivElement>(null);
+  const askedAt = useRef({ before: { x: 0, y: 0 }, after: { x: 0, y: 0 } });
+  const cancelled = useRef<{ y: number } | null>(null);
 
   const catalog = emit?.catalog;
   const surfaces = (emit?.surfaces ?? []).filter((s) => s.messages);
@@ -175,6 +212,8 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
     setDraft(null);
     setPickSurface("");
     setRegistryId(null);
+    setDeletion(null);
+    section.current?.style.removeProperty("min-height");
   }, [projectId, projectPath]);
 
   // The Flows nav entry opens this view on flow mode: the first flow starts
@@ -184,6 +223,37 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
     if (focus !== "flows" || !firstFlowId) return;
     setFlowPos((pos) => pos ?? { flowId: firstFlowId, stepIndex: 0 });
   }, [focus, firstFlowId]);
+
+  const asking = deletion !== null && !deletion.over && currentFlow?.id === deletion.id;
+  // Asked: the focus on "Keep it", and the question brought into what is seen, down only and by the least that shows it, for
+  // as long as "Keep it" stays in view. Not by scrollIntoView, nor by a focus that scrolls: on a page pinched larger those
+  // also move what is seen sideways. Cancelled: the page put back, unless the person has moved it since, in any direction.
+  useLayoutEffect(() => {
+    const cell = deleteCell.current;
+    const back = cancelled.current;
+    cancelled.current = null;
+    if (asking || !deletion) deletionArea.current?.style.removeProperty("min-height");
+    if (!asking) {
+      if (deletion && !deletion.over) setDeletion({ ...deletion, over: "kept" }); // something else was chosen
+      if (deletion?.over === "deleting" && deletion.issue === undefined) deletionBox.current?.focus({ preventScroll: true });
+      if (!back || !cell) return;
+      (cell.firstElementChild as HTMLElement).focus({ preventScroll: true });
+      window.scrollBy({ top: standsAt(cell).y - back.y, behavior: "instant" });
+      return;
+    }
+    if (!cell || !deletionBox.current) return;
+    const seen = window.visualViewport ?? { offsetTop: 0, offsetLeft: 0, height: window.innerHeight };
+    const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    (cell.lastElementChild as HTMLElement).focus({ preventScroll: true });
+    // The browser may have moved the page already, to keep something further down where it was: from the pressed place.
+    const moved = standsAt(cell).y - askedAt.current.before.y;
+    const below = deletionBox.current.getBoundingClientRect().bottom - moved - seen.offsetTop - seen.height;
+    const room = cell.getBoundingClientRect().top - moved - Math.max(seen.offsetTop, bar);
+    window.scrollBy({ top: moved + Math.max(0, Math.min(below, room)), behavior: "instant" });
+    askedAt.current.after = standsAt(cell);
+    const act = deletionBox.current.querySelector("button")!.getBoundingClientRect();
+    setOutside([act.bottom > seen.offsetTop + seen.height + 1 && "below", act.left < seen.offsetLeft - 1 && "to the left"].filter(Boolean).join(", "));
+  }, [asking, deletion, outside]);
 
   /** Every action feeds the log exactly as before; in flow mode a name the
    *  CURRENT step listed in advanceOn also advances the walk (F2 — pure view
@@ -239,6 +309,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
       key={name}
       className={`st-btn${isReference ? " st-btn--dashed" : ""}${!currentFlow && (active?.name ?? "") === name ? " st-btn--active" : ""}`}
       onClick={() => {
+        if (asking) holdPlace();
         setFlowPos(null); // choosing a surface leaves flow mode
         setSurfaceName(name);
       }}
@@ -252,6 +323,30 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
       <span style={{ fontSize: 10, opacity: 0.6 }}>{name}</span>
     </button>
   );
+
+  /** The question is about to go: what is under it, and the page itself, stay as tall as they are, so nothing moves. */
+  const holdPlace = () => {
+    const [area, page] = [deletionArea.current!, section.current!];
+    area.style.minHeight = `${area.getBoundingClientRect().height}px`;
+    const spare = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+    page.style.minHeight = `${Math.max(0, page.getBoundingClientRect().height - Math.max(0, spare))}px`;
+  };
+  const askToDelete = (flow: Flow) => {
+    askedAt.current.before = standsAt(deleteCell.current!);
+    setOutside("");
+    setDeletion({ id: flow.id, name: flow.name.trim() || flow.id });
+  };
+  const keepFlow = () => {
+    const [now, then] = [standsAt(deleteCell.current!), askedAt.current.after];
+    const moved = Math.abs(now.x - then.x) > 1 || Math.abs(now.y - then.y) > 1;
+    cancelled.current = { y: moved ? now.y : askedAt.current.before.y };
+    setDeletion(null);
+  };
+  const confirmDelete = (flow: Flow) => {
+    holdPlace();
+    setDeletion((d) => d && { ...d, over: "deleting" });
+    void deleteFlow(flow.id);
+  };
 
   const openEditorFor = (flow: Flow) => setDraft(draftFrom(flow));
 
@@ -328,7 +423,10 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
 
   const deleteFlow = async (id: string) => {
     const saved = await saveFlows(flows.filter((f) => f.id !== id));
-    if (!saved.saved) return; // the flow stays, as it does in the project; the notice says why
+    if (!saved.saved) {
+      setDeletion((d) => (d?.id === id ? { ...d, issue: saveIssue(saved) } : d));
+      return; // the flow stays, as it does in the project; the notice says why
+    }
     setFlowPos((pos) => (pos?.flowId === id ? null : pos));
     setDraft((d) => (d?.id === id ? null : d));
   };
@@ -379,7 +477,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   };
 
   return (
-    <section>
+    <section ref={section}>
       <ViewHeader
         eyebrow={focus === "flows" ? "Flows" : "Preview"}
         lead={
@@ -435,38 +533,112 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
 
       <div style={{ display: "grid", gap: 8, marginBottom: 14 }}>
         {flowsVisible && (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }} data-testid="preview-flows">
-            <span className="af-label" style={{ margin: 0 }}>
-              Your flows
-            </span>
-            {flows.length === 0 && focus !== "flows" && (
-              <span style={{ fontSize: 12, color: "var(--fg-dim)" }} data-testid="flows-empty">
-                none yet — compose your surfaces into a walkable, multi-step experience.
+          <div
+            ref={deletionArea}
+            style={{ display: "grid", gap: 8, gridTemplateRows: deletion ? "auto 1fr" : undefined }}
+            onKeyDown={(e) => {
+              if (!asking || e.key !== "Escape") return;
+              e.stopPropagation(); // the question, and nothing around it
+              keepFlow();
+            }}
+            data-testid="flow-deletion"
+          >
+            <div
+              style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}
+              onClick={(e) => {
+                const button = (e.target as Element).closest("button");
+                if (button && !deleteCell.current?.contains(button)) setDeletion(null);
+              }}
+              data-testid="preview-flows"
+            >
+              <span className="af-label" style={{ margin: 0 }}>
+                Your flows
               </span>
-            )}
-            {flows.map((f) => (
-              <button
-                key={f.id}
-                className={`st-btn${currentFlow?.id === f.id ? " st-btn--active" : ""}`}
-                onClick={() => setFlowPos({ flowId: f.id, stepIndex: 0 })}
-                data-testid={`flow-${f.id}`}
-                title={f.description || `${f.steps.length} step${f.steps.length === 1 ? "" : "s"}`}
-              >
-                {f.name}
+              {flows.length === 0 && focus !== "flows" && (
+                <span style={{ fontSize: 12, color: "var(--fg-dim)" }} data-testid="flows-empty">
+                  none yet — compose your surfaces into a walkable, multi-step experience.
+                </span>
+              )}
+              {flows.map((f) => (
+                <button
+                  key={f.id}
+                  className={`st-btn${currentFlow?.id === f.id ? " st-btn--active" : ""}`}
+                  onClick={() => setFlowPos({ flowId: f.id, stepIndex: 0 })}
+                  data-testid={`flow-${f.id}`}
+                  title={f.description || `${f.steps.length} step${f.steps.length === 1 ? "" : "s"}`}
+                >
+                  {f.name}
+                </button>
+              ))}
+              <button className="st-btn st-btn--dashed" onClick={() => setDraft({ id: null, name: "", steps: [] })} data-testid="new-flow">
+                + new flow
               </button>
-            ))}
-            <button className="st-btn st-btn--dashed" onClick={() => setDraft({ id: null, name: "", steps: [] })} data-testid="new-flow">
-              + new flow
-            </button>
-            {currentFlow && (
-              <>
-                <button className="st-btn st-btn--dashed" onClick={() => openEditorFor(currentFlow)} data-testid={`flow-edit-${currentFlow.id}`}>
-                  edit
+              {currentFlow && (
+                <>
+                  <button className="st-btn st-btn--dashed" onClick={() => openEditorFor(currentFlow)} data-testid={`flow-edit-${currentFlow.id}`}>
+                    edit
+                  </button>
+                  {/* One box for both, at the end of the row: the one not in use is hidden, so neither moves. */}
+                  <span ref={deleteCell} style={{ display: "inline-grid", marginInlineStart: "auto" }}>
+                    <button
+                      className="st-btn st-btn--dashed"
+                      style={{ gridArea: "1 / 1", minHeight: TARGET, color: "var(--err)", visibility: asking ? "hidden" : undefined }}
+                      onClick={() => askToDelete(currentFlow)}
+                      data-testid={`flow-delete-${currentFlow.id}`}
+                      aria-label={`delete ${currentFlow.name.trim() || currentFlow.id}`}
+                    >
+                      delete
+                    </button>
+                    <button
+                      className="st-btn"
+                      style={{ gridArea: "1 / 1", minHeight: TARGET, visibility: asking ? undefined : "hidden" }}
+                      onClick={keepFlow}
+                      data-testid={`flow-keep-${currentFlow.id}`}
+                      aria-describedby="flow-deletion-title flow-deletion-words"
+                    >
+                      Keep it
+                    </button>
+                  </span>
+                </>
+              )}
+            </div>
+            {deletion && asking && currentFlow ? (
+              <div
+                ref={deletionBox}
+                role="group"
+                aria-labelledby="flow-deletion-title"
+                aria-describedby="flow-deletion-words"
+                tabIndex={-1}
+                style={{ ...deletionPlace, border: "1px solid var(--err-line)" }}
+              >
+                {outside && <p style={{ margin: "0 0 8px auto", maxWidth: "5.2em", textAlign: "end" }}>“Delete it” is {outside}.</p>}
+                <strong id="flow-deletion-title" style={{ color: "var(--fg)" }}>
+                  Delete “{deletion.name}”?
+                </strong>
+                <p id="flow-deletion-words" style={{ margin: "4px 0 10px" }}>
+                  {whatGoes(currentFlow, draft?.id === currentFlow.id && JSON.stringify(draft) !== JSON.stringify(draftFrom(currentFlow)))}
+                </p>
+                <button
+                  className="st-btn"
+                  style={{ minHeight: TARGET, maxWidth: BESIDE_KEEP, color: "var(--err)", borderColor: "var(--err)" }}
+                  onClick={() => confirmDelete(currentFlow)}
+                  data-testid={`flow-delete-confirm-${currentFlow.id}`}
+                >
+                  Delete it
                 </button>
-                <button className="st-link" style={{ color: "var(--err)" }} onClick={() => deleteFlow(currentFlow.id)} data-testid={`flow-delete-${currentFlow.id}`}>
-                  delete
-                </button>
-              </>
+              </div>
+            ) : (
+              deletion && (
+                <div ref={deletionBox} role="status" tabIndex={-1} style={{ ...deletionPlace, alignSelf: "start", border: "1px solid var(--line)" }}>
+                  {!flows.some((f) => f.id === deletion.id)
+                    ? `Deleted “${deletion.name}”. Every surface stays in the project.`
+                    : deletion.over !== "deleting"
+                      ? `“${deletion.name}” is kept.`
+                      : deletion.issue === undefined
+                        ? `Deleting “${deletion.name}”…`
+                        : `“${deletion.name}” is still here. ${deletion.issue}`}
+                </div>
+              )
             )}
           </div>
         )}
