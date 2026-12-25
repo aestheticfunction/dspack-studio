@@ -573,7 +573,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
   for (const size of ["1080x1920", "1440x1200"])
     test(`J8 ${size}, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer`, async ({ page }) => {
       await open(page, size);
-      const was = size === "1080x1920" ? CHECKOUT : RETURNS;
+      const was = size === "1080x1920" ? LONG : RETURNS;
       await pick(page, was.id);
       await page.getByTestId(`flow-edit-${was.id}`).click();
       const foot = () => page.evaluate(() => (scrollTo({ top: 1e6, behavior: "instant" }), scrollY));
@@ -688,7 +688,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
 
     await ask(CHECKOUT);
     await page.getByTestId("nav-projects").click();
-    await page.getByTestId("project-disposable-other").getByRole("button", { name: /open/i }).first().click();
+    await page.getByTestId("project-open-disposable-other").click();
     await toPreview(page);
     await expect(page.getByTestId("flow-flow.other")).toBeVisible();
     await expect(page.locator('[data-testid^="flow-delete-confirm-"]')).toHaveCount(0);
