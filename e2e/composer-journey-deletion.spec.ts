@@ -570,6 +570,25 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
       });
     });
 
+  for (const size of ["1080x1920", "1440x1200"])
+    test(`J8 ${size}, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer`, async ({ page }) => {
+      await open(page, size);
+      const was = size === "1080x1920" ? CHECKOUT : RETURNS;
+      await pick(page, was.id);
+      await page.getByTestId(`flow-edit-${was.id}`).click();
+      const foot = () => page.evaluate(() => (scrollTo({ top: 1e6, behavior: "instant" }), scrollY));
+      await foot();
+      await page.locator(deleteOf(was.id)).click();
+      await asks(page, was.id);
+      expect(await foot(), "a page that is scrolled").toBeGreaterThan(50);
+      const row = (await boxOf(page, '[data-testid="preview-flows"]'))!, b = (await boxOf(page, actingOf(was.id)))!;
+      await hits(page);
+      for (let i = 0; i < 6; i++) await page.mouse.click((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+      expect(await held(page)).toEqual(JOURNEYS.filter((j) => j !== was).map((j) => j.id));
+      expect((await hits(page)).filter((h) => h !== "-")).toEqual([`flow-delete-confirm-${was.id}`]);
+      expect(Math.abs((await boxOf(page, '[data-testid="preview-flows"]'))!.top - row.top), "how far the row moved").toBeLessThan(1);
+    });
+
   test("J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns", async ({ page }) => {
     await open(page, "1440x900");
     const says = async (j: Journey) => {
