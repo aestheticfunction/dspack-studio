@@ -1,0 +1,18 @@
+part of the spec against main's local artifact, failing first (J11 builds a screen through the default build's Build page, which this build does not have)
+2026-12-25T03:16:05.627Z {'expected': 0, 'unexpected': 16, 'flaky': 0, 'skipped': 0} 78 s
+FAILED  J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was | Error: the journey pressed once is still there
+FAILED  J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main | Error: the journey pressed once is still there
+FAILED  J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted | Error: the journey pressed once is still there
+FAILED  J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays | TimeoutError: locator.selectOption: Timeout 10000ms exceeded.
+FAILED  J1 mouse (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J1 tap (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J1 Enter (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J1 Space (PJS-AC1): one activation asks, and deletes nothing | Error: the journey pressed once is still there
+FAILED  J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place | Error: the journey pressed once is still there
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: the journey pressed once is still there
+FAILED  J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J7 tap (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J7 Enter (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
+FAILED  J7 Space (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the journey pressed once is still there
