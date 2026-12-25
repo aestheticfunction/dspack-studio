@@ -1029,3 +1029,27 @@ It merged as `73948438`, its tree the accepted head's. Main CI passed every job 
 | **JD-7** | **CSA-4 is deferred until after Pilot A** |
 | **After the merge** | GitHub's automatic reviewer posted two findings, both confirmed locally and neither able to delete an unconfirmed journey: Escape in the editor's fields does not close the question (PJS-RL-13), and the held height is wrong under a page style the application does not set (PJS-RL-14). **The owner has not decided on either.** Not corrected |
 | Not authorized | A further correction to the application or the tests in PJS-1; a destructive test in production, or a change to a browser's storage there; hosted AI; authority deployment; **CSA-1 or any later increment** |
+
+## 38. CSA-1 authorized; the two post-merge findings placed (25 December 2026)
+
+The product owner accepted the formal closure of PJS-1 (`63885617`) and authorized **CSA-1 only**. Section 37 stands as written.
+
+| | Decision |
+|---|---|
+| **CSA-1** | The smallest shared confirmation foundation, for: IS-RL-16 (state removal first); IS-RL-13 and N-9; structure Remove; CS-1, CS-3 and CS-4 for these; F-7 and N-13; the Playground's Escape, without reopening its placement; discarding the outline; discarding an unkept draft screen |
+| Both discards | **A confirmation, not a recovery receipt** |
+| Boundaries | The foundation owns presentation and interaction only. No state framework, storage format, general Undo or runtime contract. It is to serve CSA-2 and CSA-3, **neither begun** |
+| **36 px** | **A placement minimum, not proof of behavioral safety** |
+| **F-7** | Its cause is established before it is called resolved; otherwise it is reported as unresolved |
+| **PJS-RL-13** | A retained limitation, under A8 |
+| **PJS-RL-14** | Accepted as a documented limitation; the check with real browser zoom stays under A8 |
+| **CSA-4** | Still deferred until after Pilot A |
+| Builds | The experimental artifact is the target; the local-only one where it applies; both A2UI versions. **The default artifact is unchanged in content. A control that cannot be corrected without changing it stops the work for a decision** |
+| Timebox | Six hours of implementation and local verification, CI waiting excluded; then a bounded checkpoint, not a silent extension |
+| If CI fails | It is preserved and the work stops. No automatic rerun |
+| Production | GET only |
+| Authorized | A draft pull request; ordinary branch preview uploads |
+| Not authorized | A change to `preview-view.tsx`; CSA-2, CSA-3, CSA-4; the reliability checkpoint; A7; A8; a merge, a production deployment, activation |
+| Stop | Independent acceptance |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md).
