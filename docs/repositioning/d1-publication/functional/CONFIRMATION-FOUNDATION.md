@@ -215,6 +215,8 @@ The second review's probe, unedited, on seven routes from the version menu ([bef
 | A2UI 0.9.1 | 92 of 122 fail | 122 of 122 pass |
 | A2UI 1.0 | Not run | 122 of 122 pass |
 
+**The second review's own probe, unedited, at `71b0edff`** ([review-probe/](confirmation-foundation-evidence/review-probe/summary.txt)): twelve ways to a confirmation, the Playground's among them, at four sizes. Of 1,708 second presses by mouse and tap, none acted and no stored record changed. By Enter and Space, 96 of 96; aimed at, the acting button did what it says in 48 of 48.
+
 The 30 that pass at `main` are the controls that never came near and the acts aimed at, which must keep passing.
 
 ## 14. Negative controls
@@ -258,7 +260,7 @@ Built from `71b0edff` with no uncommitted file; every guard passes ([isolation/]
 
 ## 16. Existing tests
 
-Local, on this machine ([regression/](confirmation-foundation-evidence/regression/)). CI runs all of it at the pull request's head.
+Local, on this machine ([regression/](confirmation-foundation-evidence/regression/)). CI runs all of it at the pull request's head, **except the new spec on the local-only build**, which was run by hand (`tools/local.sh`).
 
 | Suite | Result |
 |---|---|
@@ -267,7 +269,7 @@ Local, on this machine ([regression/](confirmation-foundation-evidence/regressio
 | Local-only: the new spec, for the controls it has; approval in a project | 92 of 92; 12 of 12, at `71b0edff` |
 | Local-only; the agent with the experimental and local-only builds | 69 of 69; 10 of 10, at `13cc3732` |
 | Default: agent; smoke | 91 of 91; 294 of 294 |
-| `pnpm test`; the type check | Both pass |
+| `pnpm test`; the type check | Both pass at `13cc3732`; the Composer's 2,440 unit tests and the type check again at `71b0edff` |
 
 **One run stopped by hand:** a quarter of the first run at `9ae53d7d` was stopped to correct the `I4` fault. Its log ends with an `IS-RL-8` test "interrupted" and 37 not started. All of them passed afterwards, at `71b0edff` where they are among the 342.
 
@@ -299,4 +301,8 @@ None is corrected here.
 
 **At independent acceptance.** The work is on `claude/beautiful-cray-yd4ikn`, in a draft pull request; CI at its exact head is reported there, because this file cannot name the commit that holds it. The complete authorized inventory is implemented; nothing of it was left out.
 
-Nothing is merged, deployed or activated. Production was read by GET only, before the work and after the push. CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7 and A8 are not begun.
+**The timebox:** begun 15:59 UTC, the last local test ended 21:42 UTC, within the six hours.
+
+**Checksums:** every manifest verified from a clean extract at the start and at the end ([baseline/](confirmation-foundation-evidence/baseline/)); all as before, the inherited exception of section 1 included, and this record's own in full. No earlier record was changed: under `docs/`, only this file, [A6-DECISIONS.md](A6-DECISIONS.md) and [ROADMAP.md](ROADMAP.md) were edited.
+
+Nothing is merged, deployed or activated. Production was read by GET only, before the work and after the push: deployment `c4537a62`, version `7b69fae6` at 100%, its 29 files byte-identical ([production/](confirmation-foundation-evidence/production/)). CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7 and A8 are not begun.
