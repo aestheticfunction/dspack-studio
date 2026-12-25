@@ -162,18 +162,19 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
     if (stand !== "under") ways.set("apart-over", draw("apart-over", false));
   } else {
     for (const swapped of [false, true]) {
-      const draw = (narrow: boolean) => () => {
+      // As wide as it is; or narrower, clear of the pressed box to its side; or, where there is no room for that, at least in none of its columns.
+      const draw = (by: number | null, least: number) => () => {
         plain(q);
         q.dataset.form = "over";
         q.toggleAttribute("data-swapped", swapped);
-        if (!narrow) return true;
-        if (!pressed || beside(boxOf(acting), pressed)) return false;
-        const width = Math.floor(acting.getBoundingClientRect().width - GAP + aside(boxOf(acting), pressed));
-        if (width < NARROWEST) return false;
+        if (by === null) return true;
+        if (!pressed || aside(boxOf(acting), pressed) >= by) return false;
+        const width = Math.floor(acting.getBoundingClientRect().width - by + aside(boxOf(acting), pressed));
+        if (width < least) return false;
         acting.style.maxWidth = px(width);
-        return beside(boxOf(acting), pressed) && fits();
+        return aside(boxOf(acting), pressed) >= by && fits();
       };
-      ways.set(`${swapped}`, draw(false)).set(`${swapped}, narrow`, draw(true));
+      ways.set(`${swapped}`, draw(null, 0)).set(`${swapped}, clear`, draw(GAP, NARROWEST)).set(`${swapped}, aside`, draw(2, 80));
       if (!pressed) break;
     }
   }
