@@ -192,10 +192,12 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
     draw(at.form);
     if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
     else bring(q, at.top, scroller);
-    // As a sticky bar again, if it then stands in the same place.
-    const stood = off(q, 0);
+    // As a sticky bar again, if it can stand in the same place: it is drawn up by as much as its margin takes it below its part of the page.
+    const [stood, above] = [off(q, 0), q.style.marginTop];
     q.style.position = "";
-    if (Math.abs(off(q, stood)) > 0.5) q.style.position = "relative";
+    // Twice, because the first can be lost in the margin of what stands above it.
+    for (let i = 0; i < 2; i++) q.style.marginTop = px(parseFloat(getComputedStyle(q).marginTop) + Math.max(0, -off(q, stood)));
+    if (Math.abs(off(q, stood)) > 0.5) [q.style.marginTop, q.style.position] = [above, "relative"];
   };
   const away = () => outside(boxOf(acting), { left: seen.left, right: seen.right, top: room.top, bottom: room.foot });
 

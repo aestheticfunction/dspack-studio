@@ -5,7 +5,7 @@
 import type { CDPSession, Page } from "@playwright/test";
 import { expect } from "./a2ui-version";
 import { fixtureProject, newProject, openNew, screen, seed, start, storedFlows, storedScreens, stubModel } from "./v5";
-import { draftFrom, openSample, showInspector } from "./workspace";
+import { chooseVersion, draftFrom, openSample, openVersionMenu, showInspector } from "./workspace";
 
 /** More than twice the furthest this browser moves a tap (16 px): one repeated tap cannot reach both (CONFIRMATION-SAFETY.md, section 5). */
 export const CLEAR = 36;
@@ -81,11 +81,26 @@ export async function toStates(page: Page) {
   await showInspector(page);
   await expect(page.getByTestId("states-editor")).toBeVisible();
 }
+/** A draft from the Sample's version 1: connected (the local-only artifact), it is one of the version's own actions. */
+async function draftOf1(page: Page) {
+  await chooseVersion(page, 1);
+  const asPrimary = page.getByTestId("create-draft");
+  const primary = page.locator('[data-primary="true"]');
+  await expect(primary.first()).toBeVisible();
+  if (await asPrimary.count()) await draftFrom(page, 1);
+  else {
+    await openVersionMenu(page);
+    await page.getByTestId("version-create-draft").click();
+    await expect(page.getByTestId("version-status")).toContainText("Draft on this device");
+    const lib = page.getByTestId("composition-library");
+    if ((await lib.getAttribute("data-layout")) === "narrow" && (await lib.getAttribute("data-inspector")) === "open") await page.keyboard.press("Escape");
+  }
+  await settled(page);
+}
 /** A draft of the Sample's Hotel results with three states nothing depends on, the states' editor shown. */
 export async function states(page: Page, size: string) {
   await sample(page, size);
-  await draftFrom(page, 1);
-  await settled(page);
+  await draftOf1(page);
   await toStates(page);
   for (const name of ["first", "second", "third"]) {
     await page.getByTestId("state-new").click();
@@ -100,8 +115,7 @@ export async function states(page: Page, size: string) {
 /** The Sample's draft, one text of its Structure selected. */
 export async function structure(page: Page, size: string) {
   await sample(page, size);
-  await draftFrom(page, 1);
-  await settled(page);
+  await draftOf1(page);
   if ((await page.getByTestId("composition-library").getAttribute("data-library")) !== "open") await page.getByTestId("toggle-library").click();
   await page.getByTestId("view-structure").click();
   await page.getByTestId("structure-ready@1").click();
