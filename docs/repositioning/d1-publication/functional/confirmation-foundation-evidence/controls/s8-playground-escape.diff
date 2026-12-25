@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 19:06:07.934872823 +0000
+@@ -318,7 +318,7 @@
+     if (!open) return;
+     const onKey = (e: KeyboardEvent) => {
+       const at = document.activeElement;
+-      if (e.key !== "Escape" || e.defaultPrevented || (at && at !== document.body && !safe.current?.parentElement?.contains(at))) return;
++      if (e.key !== "" || e.defaultPrevented || (at && at !== document.body && !safe.current?.parentElement?.contains(at))) return;
+       e.preventDefault();
+       e.stopPropagation();
+       latest.current.cancel();

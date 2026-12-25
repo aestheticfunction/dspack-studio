@@ -1,0 +1,144 @@
+## widths: == sw-widths: passed 54  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+A data field's Remove                   96        0     43.9 |       0        0       0 | nothing
+State Remove…                           96        0     86.1 |       0        0       0 | nothing
+Withdraw approval…                     130        0       36 |       0        0       0 | nothing
+Structure Remove                        84        0    158.6 |       0        0       0 | nothing
+Discard the outline                    130        0       37 |       0        0       0 | nothing
+Restore approval…                      109        0       36 |       0        0       0 | nothing
+Discard a draft                        101        0     36.9 |       0        0       0 | nothing
+Remove step…                            84        0       37 |       0        0       0 | nothing
+Remove this screen…                     90        0     37.3 |       0        0       0 | nothing
+all                                    920        0          |       0        0       0
+
+## reduced-motion: == sw-reduced-motion: passed 29  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+Structure Remove                        36        0      179 |      36        0      12 | nothing
+State Remove…                           36        0    126.1 |      18        0       6 | nothing
+Remove this screen…                     39        0     37.3 |      18        0       6 | nothing
+Discard a draft                         42        0     36.4 |      18        0       6 | nothing
+Discard the outline                     47        0       37 |      36        0      12 | nothing
+A data field's Remove                   38        0     76.1 |      18        0       6 | nothing
+Withdraw approval…                      49        0       36 |      18        0       6 | nothing
+Restore approval…                       43        0       36 |      18        0       6 | nothing
+Remove step…                            36        0     37.7 |      18        0       6 | nothing
+all                                    366        0          |     198        0      66
+
+## long-gaps: == sw-long-gaps: passed 9  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+Remove step…                             6        0    107.7 |       0        0       0 | nothing
+A data field's Remove                    8        0      144 |       0        0       0 | nothing
+Discard the outline                     10        0    103.4 |       0        0       0 | nothing
+Remove this screen…                      6        0     96.4 |       0        0       0 | nothing
+State Remove…                           12        0    196.1 |       0        0       0 | nothing
+Structure Remove                         6        0      187 |       0        0       0 | nothing
+Discard a draft                          8        0       37 |       0        0       0 | nothing
+Withdraw approval…                      12        0     44.9 |       0        0       0 | nothing
+Restore approval…                        6        0     43.3 |       0        0       0 | nothing
+all                                     74        0          |       0        0       0
+
+## pinch-1.5: == sw-pinch-1.5: passed 9  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+Discard the outline                      0        0        - |      18        0       6 | nothing
+State Remove…                            0        0        - |      18        0       6 | nothing
+A data field's Remove                    0        0        - |      18        0       6 | nothing
+Remove step…                             0        0        - |      18        0       6 | nothing
+Withdraw approval…                       0        0        - |      18        0       6 | nothing
+Structure Remove                         0        0        - |      18        0       6 | nothing
+Remove this screen…                      0        0        - |      18        0       6 | nothing
+Discard a draft                          0        0        - |      18        0       3 | nothing
+Restore approval…                        0        0        - |      18        0       6 | nothing
+all                                      0        0          |     162        0      51
+
+## pinch-3: == sw-pinch-3: passed 9  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+Discard the outline                      0        0        - |      18        0       6 | nothing
+State Remove…                            0        0        - |      18        0       6 | nothing
+A data field's Remove                    0        0        - |      18        0       6 | nothing
+Remove step…                             0        0        - |      18        0       6 | nothing
+Withdraw approval…                       0        0        - |      18        0       6 | nothing
+Structure Remove                         0        0        - |      18        0       6 | nothing
+Remove this screen…                      0        0        - |      18        0       6 | nothing
+Discard a draft                          0        0        - |      18        0       6 | nothing
+Restore approval…                        0        0        - |      18        0       6 | nothing
+all                                      0        0          |     162        0      54
+
+## landscape phones: 800x360, 667x375, 640x320, 932x430: == land: passed 33  failed 3  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+Structure Remove                       122        1       36 |       0        0       0 | nothing
+Discard the outline                    120        0    147.8 |       0        0       0 | nothing
+State Remove…                          121        0    145.1 |       0        0       0 | nothing
+Remove step…                           120        0     56.7 |       0        0       0 | nothing
+Discard a draft                        160        0    226.2 |       0        0       0 | nothing
+Remove this screen…                    132        0     45.4 |       0        0       0 | nothing
+Withdraw approval…                     166        0       36 |       0        0       0 | nothing
+A data field's Remove                  131        0       93 |       0        0       0 | nothing
+Restore approval…                      155        0       36 |       0        0       0 | nothing
+all                                   1227        1          |       0        0       0
+   The three that failed:
+  ✘   5 composer-confirmations.spec.ts:116:7 › 667x375, by tap › Q1 Discard the outline 667x375 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (3.4s)
+  ✘   1 composer-confirmations.spec.ts:116:7 › 640x320, by tap › Q1 Structure Remove 640x320 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.7s)
+  ✘   2 composer-confirmations.spec.ts:116:7 › 640x320, by tap › Q1 Discard the outline 640x320 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (1.9s)
+   Discard the outline, twice: a toast covered the control for its six seconds, so nothing was pressed. Structure Remove: the canvas behind the drawer brought the selected element into view once; the control had not moved.
+
+## the same three once the toast had gone and the canvas had settled: == land6: passed 2   == land7: passed 1  
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+Structure Remove                        26        0       36 |       0        0       0 | nothing
+Discard the outline                    119        0    195.8 |       0        0       0 | nothing
+all                                    145        0          |       0        0       0
+
+## narrow windows, asked once: == nar: passed 54  
+568x320  Withdraw approval…         asked 2, acting button outside what is seen 0, least 222.9 px, wrong 0
+280x653  State Remove…              asked 2, acting button outside what is seen 0, least 86.1 px, wrong 0
+640x360  A data field's Remove      asked 2, acting button outside what is seen 0, least 394 px, wrong 0
+320x480  A data field's Remove      asked 2, acting button outside what is seen 0, least 76.1 px, wrong 0
+568x320  Restore approval…          asked 2, acting button outside what is seen 0, least 221.3 px, wrong 0
+280x653  Withdraw approval…         asked 3, acting button outside what is seen 0, least 36 px, wrong 0
+640x360  Structure Remove           asked 3, acting button outside what is seen 0, least 159.1 px, wrong 0
+320x480  Structure Remove           asked 3, acting button outside what is seen 0, least 179 px, wrong 0
+280x653  Restore approval…          asked 3, acting button outside what is seen 0, least 36 px, wrong 0
+568x320  Remove step…               asked 3, acting button outside what is seen 0, least 285.7 px, wrong 0
+640x360  Discard the outline        asked 2, acting button outside what is seen 0, least 195.8 px, wrong 0
+320x480  Discard the outline        asked 2, acting button outside what is seen 0, least 37 px, wrong 0
+568x320  Remove this screen…        asked 3, acting button outside what is seen 0, least 274.4 px, wrong 0
+280x653  Remove step…               asked 3, acting button outside what is seen 0, least 37 px, wrong 0
+280x653  Remove this screen…        asked 3, acting button outside what is seen 0, least 37.3 px, wrong 0
+568x320  A data field's Remove      asked 1, acting button outside what is seen 0, least 322 px, wrong 0
+640x360  Discard a draft            asked 3, acting button outside what is seen 0, least 274.2 px, wrong 0
+320x480  Discard a draft            asked 3, acting button outside what is seen 0, least 36.4 px, wrong 0
+568x320  Structure Remove           asked 3, acting button outside what is seen 0, least 159.1 px, wrong 0
+280x653  A data field's Remove      asked 2, acting button outside what is seen 0, least 43.9 px, wrong 0
+899x700  State Remove…              asked 2, acting button outside what is seen 0, least 705.1 px, wrong 0
+360x640  State Remove…              asked 2, acting button outside what is seen 0, least 166.1 px, wrong 0
+568x320  Discard the outline        asked 2, acting button outside what is seen 0, least 123.8 px, wrong 0
+280x653  Structure Remove           asked 3, acting button outside what is seen 0, least 247.5 px, wrong 0
+899x700  Withdraw approval…         asked 3, acting button outside what is seen 0, least 553.9 px, wrong 0
+360x640  Withdraw approval…         asked 3, acting button outside what is seen 0, least 36 px, wrong 0
+280x653  Discard the outline        asked 2, acting button outside what is seen 0, least 37 px, wrong 0
+899x700  Restore approval…          asked 3, acting button outside what is seen 0, least 552.3 px, wrong 0
+360x640  Restore approval…          asked 3, acting button outside what is seen 0, least 36 px, wrong 0
+568x320  Discard a draft            asked 3, acting button outside what is seen 0, least 202.2 px, wrong 0
+899x700  Remove step…               asked 3, acting button outside what is seen 0, least 616.7 px, wrong 0
+360x640  Remove step…               asked 3, acting button outside what is seen 0, least 77.7 px, wrong 0
+640x360  State Remove…              asked 2, acting button outside what is seen 0, least 446.1 px, wrong 0
+280x653  Discard a draft            asked 3, acting button outside what is seen 0, least 37 px, wrong 0
+899x700  Remove this screen…        asked 3, acting button outside what is seen 0, least 605.4 px, wrong 0
+360x640  Remove this screen…        asked 3, acting button outside what is seen 0, least 66.4 px, wrong 0
+640x360  Withdraw approval…         asked 3, acting button outside what is seen 0, least 294.9 px, wrong 0
+320x480  State Remove…              asked 2, acting button outside what is seen 0, least 126.1 px, wrong 0
+899x700  A data field's Remove      asked 2, acting button outside what is seen 0, least 653 px, wrong 0
+640x360  Restore approval…          asked 3, acting button outside what is seen 0, least 293.3 px, wrong 0
+360x640  A data field's Remove      asked 2, acting button outside what is seen 0, least 117.3 px, wrong 0
+320x480  Withdraw approval…         asked 3, acting button outside what is seen 0, least 36 px, wrong 0
+899x700  Structure Remove           asked 3, acting button outside what is seen 0, least 187 px, wrong 0
+320x480  Restore approval…          asked 3, acting button outside what is seen 0, least 36 px, wrong 0
+640x360  Remove step…               asked 3, acting button outside what is seen 0, least 357.7 px, wrong 0
+360x640  Structure Remove           asked 3, acting button outside what is seen 0, least 158.6 px, wrong 0
+899x700  Discard the outline        asked 3, acting button outside what is seen 0, least 415.8 px, wrong 0
+360x640  Discard the outline        asked 2, acting button outside what is seen 0, least 73.4 px, wrong 0
+640x360  Remove this screen…        asked 3, acting button outside what is seen 0, least 346.4 px, wrong 0
+320x480  Remove step…               asked 3, acting button outside what is seen 0, least 37.7 px, wrong 0
+320x480  Remove this screen…        asked 3, acting button outside what is seen 0, least 37.3 px, wrong 0
+899x700  Discard a draft            asked 3, acting button outside what is seen 0, least 426.2 px, wrong 0
+360x640  Discard a draft            asked 3, acting button outside what is seen 0, least 37 px, wrong 0
+568x320  State Remove…              asked 1, acting button outside what is seen 0, least 374.1 px, wrong 0

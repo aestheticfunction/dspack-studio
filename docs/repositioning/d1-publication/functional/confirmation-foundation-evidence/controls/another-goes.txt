@@ -1,0 +1,3 @@
+== nc-another-goes: passed 29  failed 2  
+  ✘   1 composer-confirmations.spec.ts:280:7 › tap 6 › Q4 State Remove… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.3s)
+  ✘   5 composer-confirmations.spec.ts:280:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)

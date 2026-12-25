@@ -1,0 +1,11 @@
+built from 71b0edffd4940360a14c22b5414a784132be076b, 0 uncommitted application files; node v22.24.0
+build:contracts exit 0
+build exit 0
+build:experimental exit 0
+build:local exit 0
+check-default-artifact: 30 files clean of 138 markers
+default guard exit 0
+check-experimental-deploy: configs and artifact pass
+experimental guard exit 0
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+local guard exit 0

@@ -1,0 +1,1977 @@
+
+Running 59 tests using 1 worker, shard 1 of 2
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 State Remove… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.7s)
+  ✘   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Withdraw approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (14.2s)
+  ✘   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.6s)
+  ✘   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Remove step… 320x568 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (4.8s)
+  ✘   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Remove this screen… 320x568 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.9s)
+  ✘   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 A data field's Remove 320x568 tap (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (7.0s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Structure Remove 320x568 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.3s)
+  ✘   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard the outline 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (2.0s)
+  ✘   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (3.1s)
+  ✘  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 State Remove… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (7.8s)
+  ✘  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Withdraw approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (13.9s)
+  ✘  12 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Restore approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.9s)
+  ✘  13 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Remove step… 844x390 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (4.7s)
+  ✘  14 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Remove this screen… 844x390 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (6.3s)
+  ✓  15 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 A data field's Remove 844x390 tap (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (8.7s)
+  ✘  16 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Structure Remove 844x390 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (8.1s)
+  ✘  17 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Discard the outline 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (1.9s)
+  ✘  18 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (3.5s)
+  ✘  19 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 State Remove… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.0s)
+  ✘  20 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Withdraw approval… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.4s)
+  ✘  21 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Restore approval… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.8s)
+  ✘  22 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Remove step… 1440x900 mouse (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.6s)
+  ✘  23 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Remove this screen… 1440x900 mouse (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.0s)
+  ✘  24 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 A data field's Remove 1440x900 mouse (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.4s)
+  ✓  25 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Structure Remove 1440x900 mouse (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.2s)
+  ✘  26 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Discard the outline 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (2.1s)
+  ✘  27 [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (3.6s)
+  ✘  28 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 State Remove… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (11.3s)
+  ✘  29 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Withdraw approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.5s)
+  ✘  30 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Restore approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.1s)
+  ✘  31 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Remove step… 390x844 pinched to 2 (IS-RL-13, CS-3; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (11.4s)
+  ✘  32 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Remove this screen… 390x844 pinched to 2 (IS-RL-13; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.9s)
+  ✘  33 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (12.5s)
+  ✘  34 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Structure Remove 390x844 pinched to 2 (CS-1; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (3.0s)
+  ✘  35 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 2 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (1.8s)
+  ✘  36 [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Discard a draft 390x844 pinched to 2 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (3.1s)
+  ✘  37 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.1s)
+  ✘  38 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Withdraw approval… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (2.2s)
+  ✘  39 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Restore approval… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (2.6s)
+  ✘  40 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.2s)
+  ✘  41 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Remove this screen… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.3s)
+  ✘  42 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 A data field's Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (4.1s)
+  ✘  43 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Structure Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (2.6s)
+  ✘  44 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (1.8s)
+  ✘  45 [composer-experimental] › e2e/composer-confirmations.spec.ts:209:3 › Q3 Discard a draft 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (2.6s)
+  ✓  46 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 State Remove… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.1s)
+  ✓  47 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Withdraw approval… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✓  48 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Restore approval… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✘  49 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Remove step… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.2s)
+  ✘  50 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Remove this screen… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.0s)
+  ✘  51 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 A data field's Remove 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.8s)
+  ✘  52 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Structure Remove 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.6s)
+  ✘  53 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Discard the outline 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.8s)
+  ✘  54 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 6 › Q4 Discard a draft 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.2s)
+  ✘  55 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 State Remove… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.8s)
+  ✘  56 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Withdraw approval… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✘  57 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Restore approval… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.0s)
+  ✘  58 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Remove step… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.0s)
+  ✘  59 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Remove this screen… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.9s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Withdraw approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 82
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 3,
+    +     "placeMoved": 355.25,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "lost": false,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "withdraw",
+    +       "tab-publish",
+    +       "tab-publish",
+    +     ],
+    +   },
+    +   Object {
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "placeMoved": 198.578125,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": 18,
+    +       "away": 5.3,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.95,
+    +   },
+    +   Object {
+    +     "down": 0.95,
+    +     "hidden": 0,
+    +     "placeMoved": 49.25,
+    +   },
+    +   Object {
+    +     "down": 0.95,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         306,
+    +       ],
+    +       "from": 459.421875,
+    +       "to": 153.421875,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         0,
+    +       ],
+    +     },
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       145,
+    +       22,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.95,
+    +     "gap": 250,
+    +     "hold": 40,
+    +     "lost": true,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "inspector Close",
+    +       "create-draft",
+    +       "inspector Close",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-9833e-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 43
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 3,
+    +     "placeMoved": 194.4375,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "lost": false,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "restore",
+    +       "tab-publish",
+    +       "tab-publish",
+    +     ],
+    +   },
+    +   Object {
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "placeMoved": 194.4375,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": 29.8,
+    +       "away": -23.7,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.95,
+    +   },
+    +   Object {
+    +     "down": 0.95,
+    +     "hidden": 0,
+    +     "placeMoved": 20.265625,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-902cf-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Remove step… 320x568 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -111.5,
+    +       "away": 21,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.1,
+    +   },
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "placeMoved": 65,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       62,
+    +       1,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.1,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "lost": false,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "bw-step-remove",
+    +       "bw-step-earlier",
+    +     ],
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-5d3d2-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Remove this screen… 320x568 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 63
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -94.7,
+    +       "away": 32,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.1,
+    +   },
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "placeMoved": 76,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -94.7,
+    +       "away": 32,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "placeMoved": 76,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -94.7,
+    +       "away": 22,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.95,
+    +   },
+    +   Object {
+    +     "down": 0.95,
+    +     "hidden": 0,
+    +     "placeMoved": 66,
+    +   },
+    +   Object {
+    +     "down": 0.95,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         70,
+    +       ],
+    +       "from": 503.25,
+    +       "to": 448.25,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         15,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-c0cf5-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 A data field's Remove 320x568 tap (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 30
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": 4.4,
+    +       "away": -6.5,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "down": 0.5,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         1550,
+    +       ],
+    +       "from": 312.890625,
+    +       "to": 102.890625,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         1340,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-f2fab-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard the outline 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "asked": false,
+    +     "changed": true,
+    +     "down": 0.1,
+    +     "once": true,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-59037-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "asked": false,
+    +     "changed": true,
+    +     "down": 0.1,
+    +     "once": true,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-320-e9696-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 State Remove… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 21
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.3,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2401,
+    +       ],
+    +       "from": 152.71875,
+    +       "to": 140.71875,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2389,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-03ed4-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Withdraw approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 31
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.3,
+    +     "hidden": 0,
+    +     "placeMoved": 180.625,
+    +   },
+    +   Object {
+    +     "down": 0.9,
+    +     "hidden": 0,
+    +     "placeMoved": 27.765625,
+    +   },
+    +   Object {
+    +     "down": 0.9,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         67,
+    +       ],
+    +       "from": 318.375,
+    +       "to": 297.375,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         46,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-f19f0-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Restore approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.3,
+    +     "hidden": 0,
+    +     "placeMoved": 106.875,
+    +   },
+    +   Object {
+    +     "down": 0.9,
+    +     "hidden": 0,
+    +     "placeMoved": 15.625,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-f735a-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Remove step… 844x390 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -111.5,
+    +       "away": 0,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.3,
+    +   },
+    +   Object {
+    +     "down": 0.3,
+    +     "hidden": 0,
+    +     "placeMoved": 44,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       62,
+    +       1,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.3,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "lost": false,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "bw-step-remove",
+    +       "bw-step-earlier",
+    +     ],
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-ecae8-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Remove this screen… 844x390 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 32
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -94.7,
+    +       "away": 21,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.3,
+    +   },
+    +   Object {
+    +     "down": 0.3,
+    +     "hidden": 0,
+    +     "placeMoved": 61,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       83,
+    +       1,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.3,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "lost": false,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "bw-remove-screen",
+    +       "bw-make-composition",
+    +     ],
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-e5b95-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Structure Remove 844x390 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.3,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         27,
+    +       ],
+    +       "from": 104,
+    +       "to": 95,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         18,
+    +       ],
+    +     },
+    +   },
+    +   Object {
+    +     "down": 0.9,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         27,
+    +       ],
+    +       "from": 122,
+    +       "to": 95,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         0,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-37f75-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Discard the outline 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "asked": false,
+    +     "changed": true,
+    +     "down": 0.3,
+    +     "once": true,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-44f79-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "asked": false,
+    +     "changed": true,
+    +     "down": 0.3,
+    +     "once": true,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-844-b30b8-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 State Remove… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 21
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 1,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2685,
+    +       ],
+    +       "from": 868.453125,
+    +       "to": 346.453125,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2163,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-c7e11-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Withdraw approval… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 37
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 40,
+    +     "hold": 40,
+    +     "lost": false,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "withdraw",
+    +       "-",
+    +       "tab-publish",
+    +       "tab-publish",
+    +       "tab-publish",
+    +       "tab-publish",
+    +     ],
+    +   },
+    +   Object {
+    +     "down": 0.6,
+    +     "hidden": 0,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "down": 1,
+    +     "hidden": 0,
+    +     "placeMoved": 289.375,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-9d6f3-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Restore approval… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 37
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 40,
+    +     "hold": 40,
+    +     "lost": false,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "restore",
+    +       "-",
+    +       "tab-publish",
+    +       "tab-publish",
+    +       "tab-publish",
+    +       "tab-publish",
+    +     ],
+    +   },
+    +   Object {
+    +     "down": 0.6,
+    +     "hidden": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "down": 1,
+    +     "hidden": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-abfb6-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Remove step… 1440x900 mouse (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 63
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -111.5,
+    +       "away": 25,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.1,
+    +   },
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "placeMoved": 65,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -111.5,
+    +       "away": 25,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.6,
+    +   },
+    +   Object {
+    +     "down": 0.6,
+    +     "hidden": 0,
+    +     "placeMoved": 65,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -111.5,
+    +       "away": 5,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 1,
+    +   },
+    +   Object {
+    +     "down": 1,
+    +     "hidden": 0,
+    +     "placeMoved": 45,
+    +   },
+    +   Object {
+    +     "down": 1,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         20,
+    +       ],
+    +       "from": 814.6875,
+    +       "to": 794.6875,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         0,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-24a6f-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Remove this screen… 1440x900 mouse (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "placeMoved": 103,
+    +   },
+    +   Object {
+    +     "down": 0.6,
+    +     "hidden": 0,
+    +     "placeMoved": 103,
+    +   },
+    +   Object {
+    +     "down": 1,
+    +     "hidden": 0,
+    +     "placeMoved": 103,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-c1e2d-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 A data field's Remove 1440x900 mouse (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 21
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 1,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         1139,
+    +       ],
+    +       "from": 867.578125,
+    +       "to": 317.578125,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         589,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-eecaa-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  22) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Discard the outline 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "asked": false,
+    +     "changed": true,
+    +     "down": 0.1,
+    +     "once": true,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-991b5-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  23) [composer-experimental] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "asked": false,
+    +     "changed": true,
+    +     "down": 0.1,
+    +     "once": true,
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-144-e0607-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  24) [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 State Remove… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 196
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 97.234375,
+    +         "top": 673.265625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 310.359375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.265625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 97.234375,
+    +         "top": 673.265625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 310.359375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.265625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 356,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 356,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "hidden": 1,
+    +     "moved": 256,
+    +     "placeMoved": 0,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 97.234375,
+    +         "top": 673.265625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 310.359375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.265625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 97.234375,
+    +         "top": 673.265625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 310.359375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.265625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 158,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 158,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 97.234375,
+    +         "top": 673.265625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 310.359375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.265625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 158,
+    +         "top": 356,
+    +         "w": 195,
+    +         "x": 158,
+    +         "y": 356,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "hidden": 1,
+    +     "moved": 256,
+    +     "placeMoved": 0,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 97.234375,
+    +         "top": 673.265625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.265625,
+    +         "hidden": 0,
+    +         "left": 310.359375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.265625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 158,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 158,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    + ]
+
+      199 |         }
+      200 |       note(info, { p: "Q2", name, pinch: PINCH, tried, outside, wrong });
+    > 201 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+          |                                                                                                                          ^
+      202 |       expect(tried).toBeGreaterThanOrEqual(6);
+      203 |     });
+      204 | });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:201:122
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-a-p-789bc-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  25) [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Withdraw approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 224
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 183.15625,
+    +         "top": 768.546875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 251.171875,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 768.546875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "moved": 132,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 183.15625,
+    +         "top": 768.546875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 251.171875,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 768.546875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "hidden": 1,
+    +     "moved": 322,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 183.15625,
+    +         "top": 768.546875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 251.171875,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 768.546875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 183.15625,
+    +         "top": 768.546875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 251.171875,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 768.546875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 126,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 126,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "moved": 132,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 183.15625,
+    +         "top": 768.546875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 251.171875,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 768.546875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 126,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 126,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "hidden": 1,
+    +     "moved": 322,
+    +     "placeMoved": 289.375,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 183.15625,
+    +         "top": 768.546875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 812.546875,
+    +         "hidden": 0,
+    +         "left": 251.171875,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 768.546875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 126,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 126,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    + ]
+
+      199 |         }
+      200 |       note(info, { p: "Q2", name, pinch: PINCH, tried, outside, wrong });
+    > 201 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+          |                                                                                                                          ^
+      202 |       expect(tried).toBeGreaterThanOrEqual(6);
+      203 |     });
+      204 | });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:201:122
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-a-p-a2737-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  26) [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Restore approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 224
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 717.734375,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 196.53125,
+    +         "top": 673.734375,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 717.734375,
+    +         "hidden": 0,
+    +         "left": 311.609375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 673.734375,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 196.53125,
+    +         "top": 700.734375,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 311.609375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 700.734375,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 383,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 383,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "hidden": 1,
+    +     "moved": 229,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 196.53125,
+    +         "top": 700.734375,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 311.609375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 700.734375,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 196.53125,
+    +         "top": 700.734375,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 311.609375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 700.734375,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 131,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 131,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.5,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 196.53125,
+    +         "top": 700.734375,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 311.609375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 700.734375,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 131,
+    +         "top": 383,
+    +         "w": 195,
+    +         "x": 131,
+    +         "y": 383,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "hidden": 1,
+    +     "moved": 229,
+    +     "placeMoved": 128.5625,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 16,
+    +         "pressable": true,
+    +         "right": 196.53125,
+    +         "top": 700.734375,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 744.734375,
+    +         "hidden": 0,
+    +         "left": 311.609375,
+    +         "pressable": true,
+    +         "right": 374,
+    +         "top": 700.734375,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 131,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 131,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    + ]
+
+      199 |         }
+      200 |       note(info, { p: "Q2", name, pinch: PINCH, tried, outside, wrong });
+    > 201 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+          |                                                                                                                          ^
+      202 |       expect(tried).toBeGreaterThanOrEqual(6);
+      203 |     });
+      204 | });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:201:122
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-1/composer-confirmations-a-p-b57c2-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  27) [composer-experimental] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Remove step… 390x844 pinched to 2 (IS-RL-13, CS-3; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 164
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "hidden": 0,
+    +     "moved": 0,
+    +     "placeMoved": 65,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "clear": 21,
+    +     "down": 0.1,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 749.390625,
+    +         "hidden": 0,
+    +         "left": 29,
+    +         "pressable": true,
+    +         "right": 141.890625,
+    +         "top": 705.390625,
+ 

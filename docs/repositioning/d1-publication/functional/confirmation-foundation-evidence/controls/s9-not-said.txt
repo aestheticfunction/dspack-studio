@@ -1,0 +1,4 @@
+== nc-s9-not-said: passed 28  failed 3  
+  ✘  11 composer-confirmations.spec.ts:130:5 › a page pinched larger › Q2 State Remove… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.8s)
+  ✘  12 composer-confirmations.spec.ts:130:5 › a page pinched larger › Q2 Withdraw approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.5s)
+  ✘  13 composer-confirmations.spec.ts:130:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 2 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.5s)

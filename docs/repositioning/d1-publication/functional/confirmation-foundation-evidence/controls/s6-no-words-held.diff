@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 19:01:04.849640763 +0000
+@@ -231,7 +231,7 @@
+  */
+ export function Answered({ q, className = "", announced, testId = "confirm-answer" }: { q: Question; className?: string; announced?: boolean; testId?: string }) {
+   const { answer } = q.own;
+-  return answer ? <Held key={answer.at.top} answer={answer} className={className} announced={announced} testId={testId} /> : null;
++  return answer && answer.id === "" ? <Held key={answer.at.top} answer={answer} className={className} announced={announced} testId={testId} /> : null;
+ }
+ function Held({ answer, className, announced, testId }: { answer: Answer; className: string; announced?: boolean; testId: string }) {
+   const el = useRef<HTMLParagraphElement>(null);

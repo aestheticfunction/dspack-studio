@@ -1311,12 +1311,14 @@ PJS-1 is authorized across all three builds ([A6-DECISIONS.md](A6-DECISIONS.md),
 
 Record: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17; [A6-DECISIONS.md](A6-DECISIONS.md), section 37; evidence [journey-deletion-safety-closure-evidence/](journey-deletion-safety-closure-evidence/).
 
-### 7.61 CSA-1, the shared confirmation foundation and inline safety: authorized and planned
+### 7.61 CSA-1, the shared confirmation foundation and inline safety: implemented, at independent acceptance
 
 | | Decision or result |
 |---|---|
 | Authorization | The product owner accepted 7.60's closure and authorized **CSA-1 only**, with a timebox of six hours ([A6-DECISIONS.md](A6-DECISIONS.md), section 38) |
 | Placed | **PJS-RL-13** retained under A8. **PJS-RL-14** accepted as documented; real browser zoom under A8. **CSA-4** still after Pilot A |
-| The plan | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 1 to 9, written before any code |
-| **F-7** | **Its cause is established**: a timer's focus scrolls the panel after the question is placed. Not yet corrected |
-| Builds | Experimental and local-only. The default artifact is not to change |
+| What was made | `experimental/confirm/`, one question in place, used by the nine inline controls of the inventory. Escape and the focus in the Playground's withdrawal. **Both discards now ask first** |
+| **F-7** | **Resolved for what was measured.** Its cause was a timer's focus that scrolled the panel after the question was placed; opening is now one step |
+| The default artifact | **Unchanged in content**: only build identifiers differ |
+| Record | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md): the plan, sections 1 to 9; the results, sections 10 to 19 |
+| Not begun | CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7, A8. Nothing merged, deployed or activated |

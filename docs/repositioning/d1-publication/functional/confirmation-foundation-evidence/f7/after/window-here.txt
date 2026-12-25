@@ -1,0 +1,179 @@
+# at a1701f91, experimental artifact
+== after-x1-menu-restore-project
+  menu-restore-project 280x653 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10 to 16.4 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.2 to 20.4 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x1-menu-restore-sample
+  menu-restore-sample 320x568 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10 to 16.6 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 375x548 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.6 to 20.5 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.5 to 15.1 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x1-menu-withdraw-sample
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.2 to 17 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 390x844 mouse A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.9 to 22.6 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11 to 20.6 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x4-menu-restore-project
+  menu-restore-project 280x653 mouse A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.7 to 21.2 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 58.9 to 84 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.3 to 16.5 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 51.7 to 82.8 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x4-menu-restore-sample
+  menu-restore-sample 320x568 mouse A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 9.4 to 17.4 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 53.4 to 82 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 375x548 mouse A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.2 to 17.4 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 54.5 to 71.9 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 10.4 to 25.2 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 53.2 to 64 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x4-menu-withdraw-sample
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12 to 25.2 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 64.8 to 98.5 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 390x844 mouse A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 16 to 29.3 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 62.6 to 74.6 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1, processor slowed 4 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 11.2 to 16.6 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/4: confirmation shown 65.2 to 91.5 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x6-menu-restore-project
+  menu-restore-project 280x653 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.3 to 46.9 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 122.6 to 154.6 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-project 360x640 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12 to 23 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 95.3 to 128.9 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x6-menu-restore-sample
+  menu-restore-sample 320x568 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 15 to 36.2 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 79.9 to 157.1 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 375x548 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 9.7 to 20.8 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 80.4 to 117.5 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-restore-sample 320x568 tap A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.2 to 18.8 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 72.1 to 134.4 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+
+== after-x6-menu-withdraw-sample
+  menu-withdraw-sample 360x640 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 13.4 to 21.6 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 129.1 to 193.8 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 390x844 mouse A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12 to 28.8 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 79.9 to 209.9 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+  menu-withdraw-sample 360x640 tap A2UI 0.9.1, processor slowed 6 times: 0 of 21 points of the item were under the acting button at some moment; pressed at [0.02, 0.08]
+    W1 at speed 1/1: confirmation shown 12.3 to 21.6 ms after the click; under the item in 0 of 5 presses
+    W1 at speed 1/6: confirmation shown 85 to 126.3 ms after the click; under the item in 0 of 5 presses
+    W2 held  0 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 40 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    W2 held 80 ms: 36 second presses; pointerdown on the acting button 0; CLICK on the acting button 0
+    for real (nothing stopped): nothing to send: no click landed on the acting button
+

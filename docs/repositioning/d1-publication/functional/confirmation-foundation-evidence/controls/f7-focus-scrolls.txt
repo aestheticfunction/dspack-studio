@@ -1,0 +1,4 @@
+== nc-f7-focus-scrolls: passed 27  failed 3  
+  ✘   2 composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.6s)
+  ✘   7 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Restore approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.7s)
+  ✘   3 composer-confirmations.spec.ts:280:7 › tap 6 › Q4 A data field's Remove 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (10.5s)

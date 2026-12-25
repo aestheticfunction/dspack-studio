@@ -1,0 +1,77 @@
+
+Running 30 tests using 1 worker, shard 1 of 4
+
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 State Remove… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.6s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Withdraw approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (20.0s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.5s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Remove step… 320x568 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.6s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Remove this screen… 320x568 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.8s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 A data field's Remove 320x568 tap (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.4s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Structure Remove 320x568 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (13.5s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard the outline 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (24.5s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.5s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 State Remove… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (8.1s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Withdraw approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.7s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Restore approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.6s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Remove step… 844x390 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.6s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Remove this screen… 844x390 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.7s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 A data field's Remove 844x390 tap (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (8.7s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Structure Remove 844x390 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (8.7s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Discard the outline 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.3s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.5s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 State Remove… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.9s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Withdraw approval… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.7s)
+  ✓  21 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Restore approval… 1440x900 mouse (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.0s)
+  ✓  22 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Remove step… 1440x900 mouse (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.3s)
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Remove this screen… 1440x900 mouse (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.3s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 A data field's Remove 1440x900 mouse (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.5s)
+  ✓  25 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Structure Remove 1440x900 mouse (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.7s)
+  ✓  26 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Discard the outline 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.3s)
+  ✓  27 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.9s)
+  ✓  28 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 State Remove… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (11.1s)
+  ✓  29 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Withdraw approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.4s)
+  ✓  30 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:129:5 › a page pinched larger › Q2 Restore approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.5s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.5,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         660,
+    +       ],
+    +       "from": 462.0625,
+    +       "to": 462.0625,
+    +       "was": Array [
+    +         0,
+    +         732,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      116 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      117 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 118 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      119 |         expect(opened, "it asked").toBeGreaterThan(0);
+      120 |         expect(tried).toBeGreaterThanOrEqual(6);
+      121 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:118:113
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-p10-1/composer-confirmations-320-e9696-t-one-place-nothing-happens-composer-experimental-a2ui-1-0/error-context.md
+
+  1 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:113:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+  29 passed (6.8m)

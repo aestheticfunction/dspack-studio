@@ -1,0 +1,2 @@
+== nc-s3-another-control-comes: passed 29  failed 1  
+  ✘   9 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Structure Remove 844x390 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.3s)

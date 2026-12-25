@@ -130,3 +130,173 @@ Read as text, nothing installed or run ([skills/revisions.md](confirmation-found
 | 4 | Passing runs, sweeps, F-7 before and after, negative controls, regression, artifact comparison, pictures |
 | 5 | Evidence, checksums from a clean extract, a draft pull request, exact-head CI, production by GET |
 | Stop | Independent acceptance; or, when the timebox ends, a checkpoint that says what remains |
+
+---
+
+# Results
+
+## 10. What was made
+
+The application changed last at `71b0edff`. `experimental/confirm/` holds the placement (`place.ts`, boxes only, 25 unit tests), what puts it on the page (`put.ts`), the question and the words after it (`question.tsx`), and its styles. **Nothing in it knows of approval, storage, a state or a step**; each control passes words and its existing handler.
+
+| Finding | Control | Now |
+|---|---|---|
+| **IS-RL-16** | State **Remove…** | The control stays and cancels. The question opens under it, or is brought over the pressed place. The acting button is 36 px or more clear |
+| **IS-RL-16** | **Withdraw approval…**, **Restore approval…** | "Keep it approved" or "Cancel" takes the pressed control's own place |
+| **F-7**, **N-13** | The same two from the version menu and the canvas | One step: open, place, scroll, focus. `confirm-place.ts` is gone; the choice among placements has unit tests |
+| **IS-RL-13**, CS-3, CS-1 | **Remove step…**, **Remove this screen…** | "Keep it" takes the control's place. After the act, words hold the place the next step's controls came to |
+| **N-9**, CS-1 | A data field's **Remove** | As state **Remove…** |
+| **CS-1** | **Structure Remove**, and the Delete key | As state **Remove…** |
+| **CS-4** | All of the above, and the Playground's withdrawal | Escape cancels the question and nothing around it. The focus goes back to the control, and after an act to a named place |
+| Discards | **Discard the outline**, **Discard** an unkept draft | Each asks first, in place. **A confirmation, not a receipt: what is discarded cannot be brought back, and the question says so** |
+
+## 11. Where the work departed from the plan
+
+| | What, and why |
+|---|---|
+| CF-D4, under a control that stays | The plan moved the page by the least that shows the question. **At 844×390 three taps on Structure's Remove then reached Undo**, which came to the pressed place. Now either nothing moves, or the question itself is brought over the pressed place |
+| CF-D2, a control partly under a bar | The safe choice stood exactly where the control was, so both answers were cut off too. It now stands further in by the hidden part, and still covers all that could be pressed |
+| **CF-D6, words over the page** | Section 4 set aside a note over the page after an act. **It is used after three acts that take their part of the page with them**: removing a screen, discarding the outline, discarding a draft. Without it, taps that went on after discarding an outline opened an example and then "Make it my screen…". It goes at the next press elsewhere, key or turn of the wheel |
+| CF-D6, the words after a state's removal | They replace the line that said so before (`state-applied`), and go once the checks start |
+| CF-D9 | The two approval controls cannot be pressed while an approval is being changed. A refusal could leave them so for good; it no longer can |
+| A data field's Remove | It is now a toggle (`aria-expanded`), as state and Structure Remove are |
+
+**CF-D13, added after the plan: what is seen is held.** A question is placed from where the page was when it was asked; a bar that has not yet stopped at the top is not taken to have; and the browser's own scroll anchoring is off while a question or its words stand.
+
+### Faults of the correction, found and corrected before this pull request
+
+| Found by | At | What | Corrected |
+|---|---|---|---|
+| The existing suite: eight `I4` tests of `composer-interaction-readiness.spec.ts` | `9ae53d7d` | The approval question had stopped sticking to the foot of the panel | `13cc3732`. The tests pass unchanged |
+| **The sweep, pinched to 3** | `13cc3732` | **Structure's Remove, near the top of what is seen: the second tap reached Undo** | `71b0edff` (CF-D13) |
+| **Looking for the same unpinched** | `13cc3732` | **At 800×360, a phone on its side, six quick taps on Remove reached Undo.** With an earlier edit, the taps would have undone it | `71b0edff` (CF-D13) |
+| The sweep, pinched to 3 | `13cc3732` | Discard the outline, near the foot: what is seen moved by 156 px, and both answers were outside it | `71b0edff` (CF-D13) |
+
+Undo was unavailable in these runs, because nothing had been edited, so nothing was changed. Each of the last three is now a test of the shared spec, and the sweeps were widened to four phones on their side, all nine controls.
+
+## 12. F-7: before and after
+
+The second review's probe, unedited, on seven routes from the version menu ([before](confirmation-foundation-evidence/f7/before/window-main.txt), [after](confirmation-foundation-evidence/f7/after/window-here.txt)).
+
+| | main | here |
+|---|---|---|
+| Presses after which the acting button was drawn under the item pressed: normal speed | **40 of 40** | **0 of 40** |
+| Processor slowed four times, six times | 22 of 40, 13 of 40 | 0 of 40, 0 of 40 |
+| Second presses that began on the acting button, of 864 at each speed | 262, 125, 88 | 0, 0, 0 |
+| Of them, a click on it | 60, 9, 1 | 0, 0, 0 |
+| Second presses sent for real at those moments, and acted | 6 of 6, 2 of 19, 1 of 4 | None could be sent: there was no such moment |
+
+"Here" is `a1701f91`. The three application commits after it changed which placement is preferred, kept the question sticky and hold what is seen, so the probe was run again at `71b0edff`, at normal speed: **0 of 40, and 0 of 864 second presses began on it** ([final](confirmation-foundation-evidence/f7/after/window-here-final.txt)). The shared spec asks the same at four phone sizes at both A2UI versions, and at the final commit found nothing under the pressed item.
+
+**F-7 is resolved for what was measured**: its cause is shown (section 3), the correction removes that cause, and no press reached the acting button. What this does not cover is in section 17.
+
+## 13. The criteria
+
+| | Result | |
+|---|---|---|
+| **CSA-AC1** | **Met** | 1,067 sequences of 2, 3 or 6 presses at four sizes, over both A2UI versions: nothing changed, no other control reached. The same in the [sweeps](confirmation-foundation-evidence/sweeps/summary.txt), 2,732 sequences more: six further sizes from 280 to 1,920 px wide, four phones on their side, reduced motion, and gaps of half a second to 3 seconds. Two of the sweep's tests first pressed nothing, because a toast covered the outline's control (CF-N2); they passed once it had gone |
+| **CSA-AC2** | **Met** | 396 sequences pinched to 2, two controls to 3 as well, over both A2UI versions, at the left and right and near the top, middle and foot. The same in the sweeps, 522 more: to 1.5 and to 3 times for every control, and with reduced motion |
+| **CSA-AC3** | **Met** | The least distance measured is 36.0 px, from the moment the button is in the document |
+| **CSA-AC4** | **Met** | Never moved sideways; cancelled, the control is where it was pressed and what is seen is as it was; a deliberate scroll is kept. **One exception in the sweeps**, at 640×320: with the drawer open, the canvas behind it brought its selected element into view while the first question was open, so the page stood 18 px lower after the cancel. The control had not moved. It did not happen again once the canvas had settled |
+| **CSA-AC5** | **Met** | Each control: Enter and Space two and three times, Enter held; Escape from the safe choice and from the acting button |
+| **CSA-AC6** | **Met** | Pressed on three to six times, each act happened once; the presses that went on reached no control at all |
+| **CSA-AC8** | **Met** | An open data-field editor keeps what was typed; every pair of its questions; a data field and a state asked in turn, both ways; the phone sheet's Approve… below state Remove… |
+| **CSA-AC9** | **Met** | Mouse, tap, Enter and Space |
+| **CSA-AC10** | **Met** in Chromium | Role, name, description, target height, axe; each question asked in six small windows from 280 to 899 px wide: no overflow, no label cut, 36 px clear, 54 of 54 ([sweeps/](confirmation-foundation-evidence/sweeps/summary.txt)) |
+| **CSA-AC11** | **Met** | Section 15 |
+| **CSA-AC12** | **Met** | Pinched to 2, the acting button was wholly or partly outside what is seen at all 54 places tried, and to 3 at 12 more. Each time words that are seen say where it is, and it is enabled and one Tab stop away |
+| **CSA-AC13** | **Met** | Each of the nine acts carried out at `main` and here, at both A2UI versions: every entry left in the browser's storage is the same, but for generated names and times ([stored/](confirmation-foundation-evidence/stored/compared.txt)). No handler that decides, stores or runs was changed |
+| **F-7** | **Met** | Section 12 |
+
+**The new spec, `composer-confirmations.spec.ts`: 122 tests at each A2UI version.** 117 were written before the application changed, and 5 since: two for gaps found in the spec, three for the faults in section 11. No expectation was weakened to make one pass.
+
+| | main | here, `71b0edff` |
+|---|---|---|
+| A2UI 0.9.1 | 92 of 122 fail | 122 of 122 pass |
+| A2UI 1.0 | Not run | 122 of 122 pass |
+
+The 30 that pass at `main` are the controls that never came near and the acts aimed at, which must keep passing.
+
+## 14. Negative controls
+
+Each takes one part of the correction away in a scratch copy, builds it and runs a narrowed part of the shared spec's tests ([controls/](confirmation-foundation-evidence/controls/)). **All 22 are caught.** The first 18 were taken from `13cc3732`, the four of CF-D13 from `71b0edff`.
+
+| Decision | What was taken away | Tests that failed |
+|---|---|---|
+| CF-D7; S4 | Giving the focus may scroll the page again | **3** of 30: Q1, Q4 |
+| CF-D3; S2 | The acting button 8 px from the pressed place, as before | **4** of 30: Q1, Q4 |
+| CF-D2; S3 | The button at the pressed place acts | **18** of 30: Q1, Q2, Q3, Q5 |
+| CF-D4; S3 | Under a control that stays, the page is moved by the least that shows the question, whatever comes to the pressed place | **1** of 30: Q1 |
+| CF-D4; S4 | The browser brings the question into view | **14** of 30: Q1, Q2, Q6 |
+| CF-D5; S5 | A cancel leaves the page where the question put it | **8** of 30: Q1, Q5 |
+| CF-D5; S5 | A cancel scrolls back even where the person has scrolled | **1** of 30: Q5 |
+| CF-D6; S6 | Nothing holds the acting button's place once it has acted | **3** of 30: Q4 |
+| CF-D6; S6 | Nor where the act takes that part of the page with it | **2** of 30: Q4 |
+| CF-D8; S7 | Asking a second question leaves the first open | None of the narrowed run's 30. **The spec had a gap; a test was added, and it fails** |
+| CF-D5; S8 | The focus on the acting button | **6** of 30: Q1, Q3, Q6 |
+| CF-D5; S8 | A cancel does not give the focus back | **4** of 30: Q3, Q5 |
+| CS-4; CF-D5; S8 | Escape does nothing in a question | **5** of 31: Q3, Q5 |
+| CS-4; CF-D11 | Nor in the Playground's withdrawal | **1** of 31: Q7 |
+| CSA-AC12; section 5 | Not said where an acting button outside what is seen is | **3** of 31: Q2 |
+| CF-D10; S12 | Discarding an outline asks nothing | **5** of 31: Q1, Q2, Q4 |
+| CF-D6; answered once | The question stays until its act has finished | **1** of 31: Q4 |
+| CF-D9 | Another state than the one asked about is removed | **2** of 31: Q4 |
+| CF-D13; S4 | The browser's own scroll anchoring stays on while a question stands | **1** of 3: Q2 |
+| CF-D13; S3 | Placed again, the question starts from where the last try had moved the page | **1** of 3: Q2 |
+| CF-D13; S3 | A bar at the top of what is seen is taken to have stopped there | **1** of 3: Q2 |
+| CF-D13; S3 | The question is brought over the place though a bar's other controls will stop there | **1** of 3: Q1 |
+
+## 15. The builds
+
+Built from `71b0edff` with no uncommitted file; every guard passes ([isolation/](confirmation-foundation-evidence/isolation/)). Compared with `main`'s:
+
+| Artifact | What differs |
+|---|---|
+| **Default (production)** | **Nothing but build identifiers.** Built in the same directory as `main`'s, 27 of 30 files are byte-identical; the other three are `404.html`, `index.html` and `index.txt`. Built elsewhere, webpack numbers three modules anew, with the same content |
+| Experimental | The two modules that hold the in-scope controls (Build and Compositions), and four new ones, `experimental/confirm/`. Elsewhere only the minifier's names and webpack's numbers |
+| Local-only | The same six |
+
+## 16. Existing tests
+
+Local, on this machine ([regression/](confirmation-foundation-evidence/regression/)). CI runs all of it at the pull request's head.
+
+| Suite | Result |
+|---|---|
+| Experimental, A2UI 0.9.1, all but the new spec | **1,053 of 1,053.** The 342 that open an approval question, a panel or an editor passed again at `71b0edff`. The other 711 passed at `9ae53d7d`, before the corrections of section 11, which touch only `experimental/confirm/` |
+| Experimental, A2UI 1.0, all but the new spec | **534 of 534**, at `13cc3732`; the other 5 are not for that version, by the suite's own rule |
+| Local-only: the new spec, for the controls it has; approval in a project | 92 of 92; 12 of 12, at `71b0edff` |
+| Local-only; the agent with the experimental and local-only builds | 69 of 69; 10 of 10, at `13cc3732` |
+| Default: agent; smoke | 91 of 91; 294 of 294 |
+| `pnpm test`; the type check | Both pass |
+
+**One run stopped by hand:** a quarter of the first run at `9ae53d7d` was stopped to correct the `I4` fault. Its log ends with an `IS-RL-8` test "interrupted" and 37 not started. All of them passed afterwards, at `71b0edff` where they are among the 342.
+
+**One failure not explained, and not repeated:** `R3: Edit's scroll region is named for its screen` (`composer-v6a.spec.ts`) failed once at `9ae53d7d`, while the machine was overloaded by my own parallel runs. It then passed 17 times out of 17 here and 28 out of 28 at `main`. No connection to this change was found.
+
+**One intermittent failure of the new spec itself, explained:** `Q1 Discard a draft 320x568` failed in 2 of its first 13 runs. The words about the new project ("kept on this device…") stand in the draft's bar for six seconds; when they went between two readings the page was 72 px shorter, **though no control had moved**. The test now waits until they are gone, and a test of its own shows that neither answer moves when they go while the question is open.
+
+**Lines changed in existing specs, all because a discard now asks:** `composer-v5-journeys.spec.ts`, two presses added; `composer-v6b.spec.ts`, three presses added, and the words "asks nothing" in a comment and a test's title. No other existing line, and no assertion, was changed.
+
+## 17. Not measured, and what remains
+
+| | |
+|---|---|
+| **CF-RL-1** to **CF-RL-4** | As in section 7. Real browsers, devices, screen readers and browser zoom are **A8's** |
+| **CF-RL-5** | The words that say where the acting button is ("… is below.") are written when the question opens. They do not follow a scroll |
+| **CF-RL-6** | On a control that stays, "Keep it" pressed on after it has cancelled meets what is under it: in Structure, that selects another element. Nothing authored changes |
+| **CF-RL-7** | On the local-only build the Sample's approval is the connected authority's. Its dialogs are CSA-2's (IS-RL-14) and are as they were |
+
+## 18. New findings, for the owner
+
+None is corrected here.
+
+| | What | Consequence | For Pilot A |
+|---|---|---|---|
+| **CF-N1** | After a data field is changed, "The checks need to run again." stays after they have passed. As at `main`; a state's removal no longer does this | Wrong words, nothing lost | Low. Worth a line in CSA-3 |
+| **CF-N2** | On a phone on its side (375 px high or less), the words "Opened …" about a new project cover **Discard the outline** for their six seconds. As at `main` | A press there meets "Project details". Nothing lost | Low |
+
+## 19. State
+
+**At independent acceptance.** The work is on `claude/beautiful-cray-yd4ikn`, in a draft pull request; CI at its exact head is reported there, because this file cannot name the commit that holds it. The complete authorized inventory is implemented; nothing of it was left out.
+
+Nothing is merged, deployed or activated. Production was read by GET only, before the work and after the push. CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7 and A8 are not begun.

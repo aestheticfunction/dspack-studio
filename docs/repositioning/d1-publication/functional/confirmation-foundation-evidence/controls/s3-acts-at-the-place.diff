@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 18:56:46.026257829 +0000
+@@ -216,7 +216,7 @@
+       <button type="button" className={`cf__act ${act.className}`} aria-describedby={`${ids}-what`} onClick={(e) => q.own.act(e.currentTarget, e.detail === 0, act.run, act.doing, { focus: !act.focusElsewhere, leaves: !!act.leaves })} data-testid={act.testId}>
+         {act.label}
+       </button>
+-      <button type="button" className={`cf__keep ${keep.className}`} aria-describedby={`${ids}-title ${ids}-what`} onClick={q.keep} data-testid={keep.testId}>
++      <button type="button" className={`cf__keep ${keep.className}`} aria-describedby={`${ids}-title ${ids}-what`} onClick={(e) => q.own.act(e.currentTarget, e.detail === 0, act.run, act.doing, { focus: !act.focusElsewhere, leaves: !!act.leaves })} data-testid={keep.testId}>
+         {keep.label}
+       </button>
+     </div>

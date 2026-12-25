@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-25 18:38:16.928757498 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-25 19:07:27.364247820 +0000
+@@ -203,7 +203,7 @@
+ 
+   where.hidden = true;
+   place();
+-  if (away()) {
++  if (away() === "nowhere") {
+     // Said beside the safe choice, in the part that is seen; the question is taller by that, so it is placed again.
+     where.hidden = false;
+     where.style.marginInlineStart = px(Math.max(0, seen.left + 8 - row.left));

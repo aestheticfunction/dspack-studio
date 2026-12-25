@@ -1,0 +1,7 @@
+== nc-s8-focus-on-act: passed 24  failed 6  
+  ✘  10 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard the outline 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (7.2s)
+  ✘  14 composer-confirmations.spec.ts:210:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.0s)
+  ✘  15 composer-confirmations.spec.ts:210:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.6s)
+  ✘   1 composer-confirmations.spec.ts:210:3 › Q3 Discard a draft 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.7s)
+  ✘  13 composer-confirmations.spec.ts:473:3 › Q6 360x640 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (2.7s)
+  ✘  14 composer-confirmations.spec.ts:473:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (3.3s)
