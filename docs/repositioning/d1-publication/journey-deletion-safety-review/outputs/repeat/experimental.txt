@@ -1,0 +1,1 @@
+experimental@candidate-82f9452 [390x844t,1440x900] [plain,other-editor,own-editor,many] [natural,top,foot] no-preference: tried 204, asked 98, wrong 0, stored changed without asking 0, least sideways 162.1

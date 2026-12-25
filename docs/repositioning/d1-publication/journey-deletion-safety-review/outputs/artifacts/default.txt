@@ -1,0 +1,24 @@
+default: main 2cbb171 against candidate 82f9452: files 30 and 30; byte-identical under the same name 20; same name, different content 3; only in the first 7; only in the second 7
+  differs: 404.html (10065 and 10065 bytes)
+  differs: index.html (7891 and 7891 bytes)
+  differs: index.txt (4507 and 4507 bytes)
+  only in the first:  _next/static/chunks/414.6c84b489d1cb0f6a.js (696162 bytes)
+  only in the first:  _next/static/chunks/app/layout-f1306695aafd724b.js (1345 bytes)
+  only in the first:  _next/static/chunks/app/page-8855c772992ae9d5.js (3559 bytes)
+  only in the first:  _next/static/chunks/main-app-1e1167d3b1bdacf4.js (528 bytes)
+  only in the first:  _next/static/chunks/webpack-fdd1c920badd669c.js (3587 bytes)
+  only in the first:  _next/static/wvu7Q70s3e7R02q_OfPEB/_buildManifest.js (505 bytes)
+  only in the first:  _next/static/wvu7Q70s3e7R02q_OfPEB/_ssgManifest.js (80 bytes)
+  only in the second: _next/static/aFaW3VNMdHmOClXA2Ea_J/_buildManifest.js (505 bytes)
+  only in the second: _next/static/aFaW3VNMdHmOClXA2Ea_J/_ssgManifest.js (80 bytes)
+  only in the second: _next/static/chunks/414.330f200b38a75f60.js (700982 bytes)
+  only in the second: _next/static/chunks/app/layout-4849d71315caf5cb.js (1345 bytes)
+  only in the second: _next/static/chunks/app/page-95fb44671bdc00f6.js (3559 bytes)
+  only in the second: _next/static/chunks/main-app-fa138e382194f37f.js (530 bytes)
+  only in the second: _next/static/chunks/webpack-fb3b91d138d727ba.js (3587 bytes)
+  first: 'flow-delete-confirm-' in 0 file(s): 
+  first: 'flow-keep-' in 0 file(s): 
+  first: 'flow-delete-' in 1 file(s): _next/static/chunks/414.6c84b489d1cb0f6a.js
+  second: 'flow-delete-confirm-' in 1 file(s): _next/static/chunks/414.330f200b38a75f60.js
+  second: 'flow-keep-' in 1 file(s): _next/static/chunks/414.330f200b38a75f60.js
+  second: 'flow-delete-' in 1 file(s): _next/static/chunks/414.330f200b38a75f60.js

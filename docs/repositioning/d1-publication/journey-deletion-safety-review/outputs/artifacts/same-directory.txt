@@ -1,0 +1,56 @@
+default, both built in one directory: main 2cbb171 against candidate 82f9452: files 30 and 30; byte-identical under the same name 23; same name, different content 3; only in the first 4; only in the second 4
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/103259758588/scratchpad/review/probes/pj-artifacts.py", line 23, in <module>
+    print(f"  {name}: '{marker}' in {len(holders)} file(s): {', '.join(holders)}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+DIFFERS beyond names: 404.html: 4 stretch(es)
+DIFFERS beyond names: _next/static/chunks/414.js: 694904 and 699698 chars; modules 2 and 2; modules whose text differs: 1 (72851); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/webpack.js: 33 stretch(es)
+DIFFERS beyond names: index.html: 5 stretch(es)
+DIFFERS beyond names: index.txt: 5 stretch(es)
+paired by name: byte-identical 25; identical once per-build names are replaced 0
+experimental, both built in one directory: main 2cbb171 against candidate 82f9452: files 58 and 58; byte-identical under the same name 49; same name, different content 3; only in the first 6; only in the second 6
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/103259758588/scratchpad/review/probes/pj-artifacts.py", line 23, in <module>
+    print(f"  {name}: '{marker}' in {len(holders)} file(s): {', '.join(holders)}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+DIFFERS beyond names: 404.html: 3 stretch(es)
+DIFFERS beyond names: _next/static/chunks/176.js: 709219 and 714087 chars; modules 34 and 34; modules whose text differs: 1 (68953); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/373.js: 62447 and 62447 chars; modules 0 and 0; modules whose text differs: 0 (); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/822.js: 269918 and 269918 chars; modules 0 and 0; modules whose text differs: 0 (); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/webpack.js: 95 stretch(es)
+DIFFERS beyond names: index.html: 4 stretch(es)
+DIFFERS beyond names: index.txt: 4 stretch(es)
+paired by name: byte-identical 51; identical once per-build names are replaced 0
+local, both built in one directory: main 2cbb171 against candidate 82f9452: files 58 and 58; byte-identical under the same name 49; same name, different content 3; only in the first 6; only in the second 6
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/103259758588/scratchpad/review/probes/pj-artifacts.py", line 16, in <module>
+    for k in diff: print(f"  differs: {k} ({os.path.getsize(os.path.join(a,k))} and {os.path.getsize(os.path.join(b,k))} bytes)")
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+DIFFERS beyond names: 404.html: 4 stretch(es)
+DIFFERS beyond names: _next/static/chunks/176.js: 709219 and 714087 chars; modules 34 and 34; modules whose text differs: 1 (68953); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/373.js: 62447 and 62447 chars; modules 0 and 0; modules whose text differs: 0 (); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/822.js: 269918 and 269918 chars; modules 0 and 0; modules whose text differs: 0 (); modules only in one: []
+DIFFERS beyond names: _next/static/chunks/webpack.js: 95 stretch(es)
+DIFFERS beyond names: index.html: 4 stretch(es)
+DIFFERS beyond names: index.txt: 4 stretch(es)
+paired by name: byte-identical 51; identical once per-build names are replaced 0
+experimental chunk 373: lengths 62447 and 62447; differing characters 6 in 3 run(s); distinct contexts 3
+     'At":"2026-12-25T11:17:47.874Z","val' -> 'At":"2026-12-25T11:27:52.538Z","val'
+     'eratedAt":"2026-12-25T11:17:47.87' -> 'eratedAt":"2026-12-25T11:27:52.53'
+     'tedAt":"2026-12-25T11:17:47.874Z",' -> 'tedAt":"2026-12-25T11:27:52.538Z",'
+experimental chunk 822: lengths 269918 and 269918; differing characters 6 in 3 run(s); distinct contexts 3
+     'At":"2026-12-25T11:17:47.684Z","val' -> 'At":"2026-12-25T11:27:52.318Z","val'
+     'eratedAt":"2026-12-25T11:17:47.68' -> 'eratedAt":"2026-12-25T11:27:52.31'
+     'tedAt":"2026-12-25T11:17:47.684Z",' -> 'tedAt":"2026-12-25T11:27:52.318Z",'
+local chunk 373: lengths 62447 and 62447; differing characters 6 in 3 run(s); distinct contexts 3
+     'At":"2026-12-25T11:19:09.281Z","val' -> 'At":"2026-12-25T11:29:27.363Z","val'
+     'eratedAt":"2026-12-25T11:19:09.28' -> 'eratedAt":"2026-12-25T11:29:27.36'
+     'tedAt":"2026-12-25T11:19:09.281Z",' -> 'tedAt":"2026-12-25T11:29:27.363Z",'
+local chunk 822: lengths 269918 and 269918; differing characters 5 in 3 run(s); distinct contexts 3
+     'eratedAt":"2026-12-25T11:19:09.08' -> 'eratedAt":"2026-12-25T11:29:27.04'
+     't":"2026-12-25T11:19:09.083Z","val' -> 't":"2026-12-25T11:29:27.041Z","val'
+     'tedAt":"2026-12-25T11:19:09.083Z",' -> 'tedAt":"2026-12-25T11:29:27.041Z",'

@@ -1,0 +1,12 @@
+ok    1440x900 its editor open and unchanged: no warning; something typed: warned; the editor's cancel: the warning goes
+ok    1440x900 its editor open with something typed: Keep it leaves the editor and what was typed; Delete it closes the editor and deletes that journey only
+ok    1440x900 renamed and saved in its editor while it is asked about: the question names it as it is now, and Delete it deletes that journey
+ok    1440x900 another journey chosen (mouse) while a question is open: the question goes, nothing can act on the first, and a new question names the second
+ok    1440x900 another journey chosen (keyboard) while a question is open: the question goes, nothing can act on the first, and a new question names the second
+ok    1440x900 a surface chosen while a question is open: the journey is kept, said in the question's place; then its editor's save brings the journey back and the question does NOT come back
+ok    1440x900 another journey's editor saved while a question is open: the question goes with nothing deleted
+ok    1440x900 + new flow while a question is open: the question goes, nothing deleted
+ok    1440x900 Enter twice, Space twice, Enter then Space, and Enter held for a second on "delete": nothing deleted
+ok    1440x900 one journey deleted on purpose, then another asked about: the second question names the second, and deletes it alone
+ok    1440x900 Escape with the focus moved to "Delete it" and with it in the open editor: the first cancels, the second does not delete
+local-only@candidate-82f9452: scenarios 11, not ok 0

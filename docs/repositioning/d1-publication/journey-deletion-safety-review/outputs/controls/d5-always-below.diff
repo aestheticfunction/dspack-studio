@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/preview-view.tsx b/apps/composer/app/views/preview-view.tsx
+index aa2992a9..b6563f8d 100644
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -242,7 +242,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
+     }
+     if (asking && cell && box) {
+       const [at, q, seen] = [cell.getBoundingClientRect(), box.getBoundingClientRect(), seenNow()];
+-      if (!placed) return setPlaced({ above: q.height + 8 > seen.bottom - at.bottom && at.top - seen.top > seen.bottom - at.bottom, outside: "" });
++      if (!placed) return setPlaced({ above: false, outside: "" });
+       const act = box.querySelector("button")!.getBoundingClientRect();
+       const outside = [act.bottom > seen.bottom + 1 ? "below" : act.top < seen.top - 1 ? "above" : "", act.left < seen.left - 1 ? "to the left" : ""].filter(Boolean).join(", ");
+       if (outside !== placed.outside) return setPlaced({ ...placed, outside });

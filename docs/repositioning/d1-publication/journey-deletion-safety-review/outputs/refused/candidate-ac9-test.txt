@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [composer-agent] › e2e/composer-agent.spec.ts:729:3 › persistence closeout › flows: deleting one asks first; not saved, it stays and says why; saved, it goes once, however often it is pressed (3.2s)
+
+  1 passed (10.3s)
