@@ -1,0 +1,3 @@
+default@main-2cbb171: one activation of "delete": tried 80, journey deleted 70, a question asked 0
+experimental@main-2cbb171: one activation of "delete": tried 80, journey deleted 80, a question asked 0
+local-only@main-2cbb171: one activation of "delete": tried 40, journey deleted 40, a question asked 0

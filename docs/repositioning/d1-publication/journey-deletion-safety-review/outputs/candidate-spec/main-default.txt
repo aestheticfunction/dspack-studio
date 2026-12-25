@@ -1,0 +1,1928 @@
+
+Running 60 tests using 4 workers
+
+  ✘   3 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Enter (PJS-AC1): one activation asks, and deletes nothing (7.5s)
+  ✘   4 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 mouse (PJS-AC1): one activation asks, and deletes nothing (7.5s)
+  ✘   1 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Space (PJS-AC1): one activation asks, and deletes nothing (8.0s)
+  ✘   2 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 tap (PJS-AC1): one activation asks, and deletes nothing (7.9s)
+  ✘   5 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:209:3 › CS-5: a journey is deleted only by a second, different action › J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice (7.3s)
+  ✘   6 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 280x653, the text at 130% (PJS-AC2, AC3) (7.3s)
+  ✘   7 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 390x844, the text at 200% (PJS-AC2, AC3) (7.1s)
+  ✘   8 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 320x568, the text at 150% (PJS-AC2, AC3) (7.1s)
+  ✘   9 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the text at 200% (PJS-AC2, AC3) (7.7s)
+  ✘  10 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at half its size (PJS-AC2, AC3) (7.4s)
+  ✘  12 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at twice its size (PJS-AC2, AC3) (7.2s)
+  ✘  11 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place (7.5s)
+  ✘  13 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place (7.6s)
+  ✘  14 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place (7.6s)
+  ✘  15 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place (7.2s)
+  ✘  16 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place (7.1s)
+  ✘  17 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place (7.6s)
+  ✘  18 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place (7.6s)
+  ✘  19 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place (7.3s)
+  ✘  20 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place (7.1s)
+  ✘  21 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place (7.0s)
+  ✘  22 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:310:3 › CS-5: a journey is deleted only by a second, different action › J4 (PJS-AC2): Enter, Space, and Enter held (7.1s)
+  ✘  23 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (7.0s)
+  ✘  24 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (7.1s)
+  ✘  25 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (7.9s)
+  ✘  26 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (7.9s)
+  ✘  27 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (7.5s)
+  ✘  28 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (7.5s)
+  ✘  29 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:383:5 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once (6.8s)
+  ✘  30 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there (7.0s)
+  ✘  31 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there (7.1s)
+  ✘  32 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back (7.0s)
+  ✘  33 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was (7.6s)
+  ✘  34 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was (7.7s)
+  ✘  36 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was (7.4s)
+  ✘  35 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Escape (PJS-AC5): cancelled, everything is as it was (7.7s)
+  ✘  37 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was (6.7s)
+  ✘  38 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was (7.1s)
+  ✘  39 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands (7.1s)
+  ✘  40 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands (7.1s)
+  ✘  41 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands (7.0s)
+  ✘  42 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (7.3s)
+  ✘  43 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 tap (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (7.2s)
+  ✘  44 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Enter (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (7.0s)
+  ✘  45 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Space (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (6.8s)
+  ✘  46 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:523:3 › CS-5: a journey is deleted only by a second, different action › J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main (7.0s)
+  ✘  48 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, flows, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (9.9s)
+  ✘  47 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (10.4s)
+  ✘  49 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (9.3s)
+  ✘  50 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (8.2s)
+  ✘  51 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 844x390, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (8.4s)
+  ✘  52 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 280x653, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (8.4s)
+  ✘  53 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer (7.4s)
+  ✘  54 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer (6.8s)
+  ✘  55 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:592:3 › CS-5: a journey is deleted only by a second, different action › J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns (7.0s)
+  ✘  56 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 280x653 (PJS-AC8): axe, the height of the targets, nothing cut off (7.1s)
+  ✘  57 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 390x844 (PJS-AC8): axe, the height of the targets, nothing cut off (7.3s)
+  ✘  58 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 1440x900 (PJS-AC8): axe, the height of the targets, nothing cut off (7.2s)
+  ✘  59 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:659:3 › CS-5: a journey is deleted only by a second, different action › J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted (7.4s)
+  ✘  60 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:698:3 › CS-5: a journey is deleted only by a second, different action › J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays (8.6s)
+
+
+  1) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 mouse (PJS-AC1): one activation asks, and deletes nothing 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:198:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--c1a56-on-asks-and-deletes-nothing-composer-smoke/error-context.md
+
+  2) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 tap (PJS-AC1): one activation asks, and deletes nothing 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:198:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--eab07-on-asks-and-deletes-nothing-composer-smoke/error-context.md
+
+  3) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Enter (PJS-AC1): one activation asks, and deletes nothing 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:198:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--d7afb-on-asks-and-deletes-nothing-composer-smoke/error-context.md
+
+  4) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Space (PJS-AC1): one activation asks, and deletes nothing 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:198:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--71385-on-asks-and-deletes-nothing-composer-smoke/error-context.md
+
+  5) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:209:3 › CS-5: a journey is deleted only by a second, different action › J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:219:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--51283-which-holds-the-safe-choice-composer-smoke/error-context.md
+
+  6) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 280x653, the text at 130% (PJS-AC2, AC3) 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:247:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--4d23e-he-text-at-130-PJS-AC2-AC3--composer-smoke/error-context.md
+
+  7) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 320x568, the text at 150% (PJS-AC2, AC3) 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:247:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--b2198-he-text-at-150-PJS-AC2-AC3--composer-smoke/error-context.md
+
+  8) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 390x844, the text at 200% (PJS-AC2, AC3) 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:247:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--c4786-he-text-at-200-PJS-AC2-AC3--composer-smoke/error-context.md
+
+  9) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the text at 200% (PJS-AC2, AC3) 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:247:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--a1c03-he-text-at-200-PJS-AC2-AC3--composer-smoke/error-context.md
+
+  10) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at half its size (PJS-AC2, AC3) 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:247:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--1aa7b--half-its-size-PJS-AC2-AC3--composer-smoke/error-context.md
+
+  11) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at twice its size (PJS-AC2, AC3) 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:247:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--e5553-twice-its-size-PJS-AC2-AC3--composer-smoke/error-context.md
+
+  12) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--11e20-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  13) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--93852-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  14) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--5c5be-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  15) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--d356e-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  16) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--5c11b-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  17) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--9137e-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  18) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--cfd08-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  19) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--5b298-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  20) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--ee93f-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  21) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:274:15
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--f75b3-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  22) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:310:3 › CS-5: a journey is deleted only by a second, different action › J4 (PJS-AC2): Enter, Space, and Enter held 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:315:5
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--e3c47--Enter-Space-and-Enter-held-composer-smoke/error-context.md
+
+  23) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:361:17
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--9a521-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  24) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:361:17
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--690ef-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  25) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:361:17
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--61b34-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  26) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:361:17
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--b98d5-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  27) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:361:17
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--8e34e-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  28) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:361:17
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--e3e1d-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  29) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:383:5 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:391:7
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--4268e--into-view-and-acts-at-once-composer-smoke/error-context.md
+
+  30) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:410:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--cc39f-l-leaves-what-is-seen-there-composer-smoke/error-context.md
+
+  31) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:410:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--2a8c1-l-leaves-what-is-seen-there-composer-smoke/error-context.md
+
+  32) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:410:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--a4dc4-a-cancel-puts-the-page-back-composer-smoke/error-context.md
+
+  33) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:451:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--6ffa7-led-everything-is-as-it-was-composer-smoke/error-context.md
+
+  34) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:451:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--e89e4-led-everything-is-as-it-was-composer-smoke/error-context.md
+
+  35) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Escape (PJS-AC5): cancelled, everything is as it was 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:451:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--60647-led-everything-is-as-it-was-composer-smoke/error-context.md
+
+  36) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:451:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--beb11-led-everything-is-as-it-was-composer-smoke/error-context.md
+
+  37) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:451:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--29e43-led-everything-is-as-it-was-composer-smoke/error-context.md
+
+  38) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:451:9
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--e0606-led-everything-is-as-it-was-composer-smoke/error-context.md
+
+  39) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:479:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--03e4c-nd-keeps-wherever-it-stands-composer-smoke/error-context.md
+
+  40) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:479:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--2c0d9-nd-keeps-wherever-it-stands-composer-smoke/error-context.md
+
+  41) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:479:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--4134f-nd-keeps-wherever-it-stands-composer-smoke/error-context.md
+
+  42) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:504:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--5985a-ourney-at-once-and-no-other-composer-smoke/error-context.md
+
+  43) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 tap (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:504:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--6c705-ourney-at-once-and-no-other-composer-smoke/error-context.md
+
+  44) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Enter (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:504:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--91679-ourney-at-once-and-no-other-composer-smoke/error-context.md
+
+  45) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Space (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:504:11
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--a4041-ourney-at-once-and-no-other-composer-smoke/error-context.md
+
+  46) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:523:3 › CS-5: a journey is deleted only by a second, different action › J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:529:5
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--f247b-e-record-as-it-does-on-main-composer-smoke/error-context.md
+
+  47) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:554:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--5854b-ey-and-reaches-nothing-else-composer-smoke/error-context.md
+
+  48) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, flows, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:554:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--71f9e-ey-and-reaches-nothing-else-composer-smoke/error-context.md
+
+  49) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:554:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--5bfb6-ey-and-reaches-nothing-else-composer-smoke/error-context.md
+
+  50) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:554:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--68384-ey-and-reaches-nothing-else-composer-smoke/error-context.md
+
+  51) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 844x390, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:554:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--4b847-ey-and-reaches-nothing-else-composer-smoke/error-context.md
+
+  52) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 280x653, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:554:13
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--d25bb-ey-and-reaches-nothing-else-composer-smoke/error-context.md
+
+  53) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:582:7
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--ba195-ing-moves-under-the-pointer-composer-smoke/error-context.md
+
+  54) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.returns')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.returns')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:582:7
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--737f2-ing-moves-under-the-pointer-composer-smoke/error-context.md
+
+  55) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:592:3 › CS-5: a journey is deleted only by a second, different action › J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at says (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:596:7)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:610:20
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--4d596-y-and-exactly-when-it-warns-composer-smoke/error-context.md
+
+  56) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 280x653 (PJS-AC8): axe, the height of the targets, nothing cut off 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:646:7
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--c445e-the-targets-nothing-cut-off-composer-smoke/error-context.md
+
+  57) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 390x844 (PJS-AC8): axe, the height of the targets, nothing cut off 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:646:7
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--e5df5-the-targets-nothing-cut-off-composer-smoke/error-context.md
+
+  58) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 1440x900 (PJS-AC8): axe, the height of the targets, nothing cut off 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.long')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.long')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:646:7
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--b0599-the-targets-nothing-cut-off-composer-smoke/error-context.md
+
+  59) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:659:3 › CS-5: a journey is deleted only by a second, different action › J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.checkout')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.checkout')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at ask (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:666:7)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:668:5
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--3f7a6-tion-and-nothing-is-deleted-composer-smoke/error-context.md
+
+  60) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:698:3 › CS-5: a journey is deleted only by a second, different action › J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays 
+
+    Error: the journey pressed once is still there
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('flow-flow.flow-2')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - the journey pressed once is still there with timeout 5000ms
+      - waiting for getByTestId('flow-flow.flow-2')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      168 | const asks = async (page: Page, id: string) => {
+      169 |   await frames(page);
+    > 170 |   await expect(page.getByTestId(`flow-${id}`), "the journey pressed once is still there").toHaveCount(1);
+          |                                                                                           ^
+      171 |   await expect(page.locator(actingOf(id))).toBeVisible();
+      172 |   await frames(page);
+      173 | };
+        at asks (/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:170:91)
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:718:5
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-main-default/composer-journey-deletion--8d720-eleted-and-the-screen-stays-composer-smoke/error-context.md
+
+  60 failed
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 mouse (PJS-AC1): one activation asks, and deletes nothing 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 tap (PJS-AC1): one activation asks, and deletes nothing 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Enter (PJS-AC1): one activation asks, and deletes nothing 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Space (PJS-AC1): one activation asks, and deletes nothing 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:209:3 › CS-5: a journey is deleted only by a second, different action › J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 280x653, the text at 130% (PJS-AC2, AC3) 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 320x568, the text at 150% (PJS-AC2, AC3) 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 390x844, the text at 200% (PJS-AC2, AC3) 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the text at 200% (PJS-AC2, AC3) 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at half its size (PJS-AC2, AC3) 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at twice its size (PJS-AC2, AC3) 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:310:3 › CS-5: a journey is deleted only by a second, different action › J4 (PJS-AC2): Enter, Space, and Enter held 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:383:5 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Escape (PJS-AC5): cancelled, everything is as it was 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 tap (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Enter (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Space (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:523:3 › CS-5: a journey is deleted only by a second, different action › J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, flows, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 844x390, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 280x653, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:592:3 › CS-5: a journey is deleted only by a second, different action › J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 280x653 (PJS-AC8): axe, the height of the targets, nothing cut off 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 390x844 (PJS-AC8): axe, the height of the targets, nothing cut off 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 1440x900 (PJS-AC8): axe, the height of the targets, nothing cut off 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:659:3 › CS-5: a journey is deleted only by a second, different action › J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:698:3 › CS-5: a journey is deleted only by a second, different action › J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays 

@@ -1,0 +1,1 @@
+local-only@candidate-82f9452 [390x844,1024x768] x [2]: tried 32, asked 32, wrong 0; asking moved what is seen sideways 0; "Delete it" outside what is seen 24, said so 24, said wrongly 0; Tab from "Keep it" showed it 7 of 8; drawn to and deleted on purpose 8 of 8

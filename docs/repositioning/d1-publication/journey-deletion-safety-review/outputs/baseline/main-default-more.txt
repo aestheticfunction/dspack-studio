@@ -1,0 +1,1 @@
+default@main-2cbb171: one activation of "delete": tried 80, journey deleted 70, a question asked 0

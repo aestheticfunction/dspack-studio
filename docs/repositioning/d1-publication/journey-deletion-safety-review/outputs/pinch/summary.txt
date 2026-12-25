@@ -1,0 +1,35 @@
+default: on a pinched page (scale 1.5 to 3.4): tried 109; asked 109; anything stored changed, or a control other than the question's reached: 0
+  left out: 63 places the page could not be drawn to; 44 cases where the pinch did not hold (scale 1), of which asked 44, wrong 0
+  asking moved what is seen sideways in 0 of 81 measured; 'Delete it' outside what is seen in 69, the words said where in 69, said wrongly in 0
+  one Tab from 'Keep it': 28 cases; the focus went to 'Delete it' in 28; wholly in what is seen after the Tab in 24, not wholly in 4
+    not wholly shown: 844x390 x1.6 across 0 down 0.25; “Delete it” is below, to the left.; part that shows not measured; what is seen moved not measured
+    not wholly shown: 844x390 x1.6 across 0 down 0.8; “Delete it” is below, to the left.; part that shows not measured; what is seen moved not measured
+    not wholly shown: 844x390 x1.6 across 0.5 down 0.25; “Delete it” is below, to the left.; part that shows not measured; what is seen moved not measured
+    not wholly shown: 844x390 x1.6 across 0.5 down 0.8; “Delete it” is to the left.; part that shows not measured; what is seen moved not measured
+  the page drawn the way the words say: 'Delete it' brought into view in 22 of 22 where it was outside or the draw was made; one tap then deleted exactly that journey in 22
+experimental: on a pinched page (scale 2.2 to 3.2): tried 28; asked 28; anything stored changed, or a control other than the question's reached: 0
+  left out: 8 places the page could not be drawn to; 12 cases where the pinch did not hold (scale 1), of which asked 12, wrong 0
+  asking moved what is seen sideways in 0 of 21 measured; 'Delete it' outside what is seen in 21, the words said where in 21, said wrongly in 0
+  one Tab from 'Keep it': 7 cases; the focus went to 'Delete it' in 7; wholly in what is seen after the Tab in 7, not wholly in 0
+  the page drawn the way the words say: 'Delete it' brought into view in 7 of 7 where it was outside or the draw was made; one tap then deleted exactly that journey in 7
+local-only: on a pinched page (scale 1.9 to 2.3): tried 32; asked 32; anything stored changed, or a control other than the question's reached: 0
+  left out: 16 places the page could not be drawn to; 0 cases where the pinch did not hold (scale 1), of which asked 0, wrong 0
+  asking moved what is seen sideways in 0 of 24 measured; 'Delete it' outside what is seen in 24, the words said where in 24, said wrongly in 0
+  one Tab from 'Keep it': 8 cases; the focus went to 'Delete it' in 8; wholly in what is seen after the Tab in 7, not wholly in 1
+    not wholly shown: 1024x768 x1.9 across 0 down 0.25; “Delete it” is to the left.; part that shows not measured; what is seen moved not measured
+  the page drawn the way the words say: 'Delete it' brought into view in 8 of 8 where it was outside or the draw was made; one tap then deleted exactly that journey in 8
+default-tab-again: on a pinched page (scale 1.5 to 3.4): tried 39; asked 39; anything stored changed, or a control other than the question's reached: 0
+  left out: 14 places the page could not be drawn to; 1 cases where the pinch did not hold (scale 1), of which asked 1, wrong 0
+  asking moved what is seen sideways in 0 of 39 measured; 'Delete it' outside what is seen in 35, the words said where in 35, said wrongly in 0
+  one Tab from 'Keep it': 39 cases; the focus went to 'Delete it' in 39; wholly in what is seen after the Tab in 34, not wholly in 5; Enter then deleted exactly that journey in 39 of 39
+    not wholly shown: 844x390 x1.6 across 0 down 0.25; “Delete it” is below, to the left.; part that shows 36%; what is seen moved [0, 0]
+    not wholly shown: 844x390 x1.5 across 0 down 0.8; “Delete it” is to the left.; part that shows 63%; what is seen moved [0, 0]
+    not wholly shown: 844x390 x1.7 across 0.5 down 0.25; “Delete it” is below, to the left.; part that shows 14%; what is seen moved [0, 0]
+    not wholly shown: 844x390 x1.5 across 0.5 down 0.8; “Delete it” is to the left.; part that shows 63%; what is seen moved [0, 0]
+    not wholly shown: 844x390 x1.6 across 1 down 0.25; “Delete it” is below, to the left.; part that shows 94%; what is seen moved [0, 23.9]
+default-for-pictures: on a pinched page (scale 2 to 2.2): tried 10; asked 10; anything stored changed, or a control other than the question's reached: 0
+  left out: 2 places the page could not be drawn to; 0 cases where the pinch did not hold (scale 1), of which asked 0, wrong 0
+  asking moved what is seen sideways in 0 of 10 measured; 'Delete it' outside what is seen in 10, the words said where in 10, said wrongly in 0
+experimental-for-pictures: on a pinched page (scale 3.2 to 3.2): tried 6; asked 6; anything stored changed, or a control other than the question's reached: 0
+  left out: 0 places the page could not be drawn to; 0 cases where the pinch did not hold (scale 1), of which asked 0, wrong 0
+  asking moved what is seen sideways in 0 of 6 measured; 'Delete it' outside what is seen in 6, the words said where in 6, said wrongly in 0

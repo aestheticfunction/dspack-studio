@@ -1,0 +1,6 @@
+candidate-default: passed 60, failed 0, flaky 0, skipped 0; failing, by test group: none  (from pw/candidate-default.json; started 2026-12-25T11:47:56.669Z, 183 s)
+main-default: passed 0, failed 60, flaky 0, skipped 0; failing, by test group: J1: 4, J10: 1, J11: 1, J2: 7, J3: 10, J4: 1, J5: 7, J6: 12, J7: 5, J8: 8, J9: 4
+control-d7-comes-back: passed 60, failed 0, flaky 0, skipped 0; failing, by test group: none
+control-d1-keep-elsewhere: passed 40, failed 20, flaky 0, skipped 0; failing, by test group: J2: 1, J3: 10, J5: 6, J6: 3
+control-d5-always-below: passed 43, failed 17, flaky 0, skipped 0; failing, by test group: J3: 4, J5: 6, J6: 3, J8: 4
+control-d6-page-not-held: passed 58, failed 2, flaky 0, skipped 0; failing, by test group: J8: 2

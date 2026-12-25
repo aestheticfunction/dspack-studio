@@ -1,0 +1,40 @@
+## pull request 202 (GitHub REST, read 2026-12-25T12:09:44Z)
+state open, draft true, merged false, head 82f94527aee3e33c93b717945f9f7325594f479e (claude/friendly-ptolemy-grxcvv), base 2cbb1718e8a2eaead6282da9544ed6231d932cda (main), commits 16, files 530, +77608 -9, mergeable_state clean
+## main on GitHub now
+2cbb1718e8a2eaead6282da9544ed6231d932cda
+## merge base of candidate and baseline
+2cbb1718e8a2eaead6282da9544ed6231d932cda
+## commits 2cbb1718e8a2eaead6282da9544ed6231d932cda..82f94527aee3e33c93b717945f9f7325594f479e
+82f94527aee3e33c93b717945f9f7325594f479e docs(journey-deletion): every checksum manifest verified from a clean extract
+16279a5af1cd885699f65bd5da23263058ee4b5a docs(journey-deletion): PJS-1's results, evidence and limitations; the roadmap
+a455bd30bcbff6e32d9ec0413065f340ddd4c810 test(journey-deletion): two tests made to hold on the experimental and local-only builds too
+d56e9ce0681c8e5acc8cd4988ac065990e015835 test(journey-deletion): the page at its foot, where a deletion makes it shorter
+4fb5f06974b27578d9edc54eda9aaec894f762b6 fix(preview): the question about a journey names it as it is now, not as it was when asked
+23a1b3b7724e2fc32865cc96318871f97a8fd9a1 test(journey-deletion): a journey renamed while it is asked about is named as it is now (fails first)
+6f8a0dfea8949e4b479d3f2990e13cfc4b994915 test(journey-deletion): PJS-1's tests completed: the place that does not move, and a refused save in a repository project
+8f7819be0829b6d1a7a0c49af21396f61d75c0e6 fix(preview): the pressed place no longer moves on the screen when the question opens or closes
+8289b1a1554a8b823517257bb29fac055c2c29d3 fix(preview): deleting a journey asks first, in place (PJS-1, CS-5)
+cee8a9d26a85c74a20f66b66d9e9dab8989f91b8 test(journey-deletion): PJS-1's tests, failing first against application code identical to main
+a9564ac8739e31a256cac190d4f592145d7c28e2 docs(journey-deletion): PJS-1, the plan, the criteria and the defect reproduced, before any code
+b7f4a6ba77a4c644fbb564b765036ebc6814a397 docs(confirmation-safety): CSA-0, production read after the push, and the manifests from a clean extract
+07908dbc8e60f305c05e4d0a9944f301236f3450 docs(confirmation-safety): CSA-0, the assessment preserved, the owner's decisions and amendments, the revised plan
+1f90bbaff1d04f1a684368eb75cc1343259c5f29 docs(project-deletion): formal closure of Project Deletion Safety, with PDS-AC2 qualified
+b6ed806a33530712bc94a8767faaff3ae1a32749 docs(project-deletion): closure readings before main CI completes
+c47790962364ace5cbe0142328a86d386433d197 docs(project-deletion): preserve the final independent review e17f25d, unedited
+## files changed outside docs/ (numstat: added, removed)
+178	7	apps/composer/app/views/preview-view.tsx
+56	0	e2e/composer-agent.spec.ts
+734	0	e2e/composer-journey-deletion.spec.ts
+1	1	playwright.composer-smoke.config.ts
+## files changed under docs/: 526; under .github/: 0; packages/: 0; apps/: 1
+## files of earlier corrections, blob at baseline and at candidate
+e4dfee8359b2 e4dfee8359b2 apps/composer/app/views/projects-view.tsx
+d33cbd098034 d33cbd098034 apps/composer/app/state.tsx
+1c52fe264870 1c52fe264870 apps/composer/app/flows.ts
+f026c753cc64 f026c753cc64 apps/composer/app/af-ui.css
+05f30f55828b 05f30f55828b e2e/composer-project-deletion.spec.ts
+c9b6fef917fb c9b6fef917fb .github/workflows/ci.yml
+## lines removed from existing tests or configs
+1
+-      testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "compo
++      testMatch: ["composer-surfaces.spec.ts", "composer-flows.spec.ts", "compo

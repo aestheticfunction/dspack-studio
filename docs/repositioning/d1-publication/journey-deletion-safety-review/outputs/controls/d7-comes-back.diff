@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/preview-view.tsx b/apps/composer/app/views/preview-view.tsx
+index aa2992a9..c211aceb 100644
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -248,7 +248,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
+       if (outside !== placed.outside) return setPlaced({ ...placed, outside });
+     }
+     pressed.current.hold = false;
+-    if (deletion && !deletion.over && !asking) setDeletion({ ...deletion, over: "kept" }); // something else was chosen
++    
+     if (deletion?.over === "deleting" && deletion.issue === undefined) box?.focus({ preventScroll: true });
+   }, [asking, deletion, placed]);
+ 

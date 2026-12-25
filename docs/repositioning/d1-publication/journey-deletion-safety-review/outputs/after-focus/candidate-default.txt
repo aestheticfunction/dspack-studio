@@ -1,0 +1,8 @@
+default@candidate-82f9452: mouse, pressed once: 6 cases; focus at the end on the words 6, on the body 0, elsewhere 0; the pressed place inside the words' box 0
+default@candidate-82f9452: mouse, pressed more than once: 18 cases; focus at the end on the words 0, on the body 0, elsewhere 18; the pressed place inside the words' box 0
+default@candidate-82f9452: tap, pressed once: 6 cases; focus at the end on the words 6, on the body 0, elsewhere 0; the pressed place inside the words' box 0
+default@candidate-82f9452: tap, pressed more than once: 18 cases; focus at the end on the words 0, on the body 0, elsewhere 18; the pressed place inside the words' box 0
+default@candidate-82f9452: Enter, pressed once: 6 cases; focus at the end on the words 6, on the body 0, elsewhere 0; the pressed place inside the words' box 0
+default@candidate-82f9452: Enter, pressed more than once: 18 cases; focus at the end on the words 18, on the body 0, elsewhere 0; the pressed place inside the words' box 0
+default@candidate-82f9452: Space, pressed once: 6 cases; focus at the end on the words 6, on the body 0, elsewhere 0; the pressed place inside the words' box 0
+default@candidate-82f9452: Space, pressed more than once: 18 cases; focus at the end on the words 18, on the body 0, elsewhere 0; the pressed place inside the words' box 0

@@ -1,0 +1,2398 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/.wt-cand/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/tmp/claude-0/s/103259758588/scratchpad/review/probes/zz-review.playwright.config.ts"
+    ],
+    "configFile": "/tmp/claude-0/s/103259758588/scratchpad/review/probes/zz-review.playwright.config.ts",
+    "rootDir": "/home/user/dspack-studio/.wt-cand/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d6-page-not-held",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "composer-smoke",
+        "name": "composer-smoke",
+        "testDir": "/home/user/dspack-studio/.wt-cand/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-journey-deletion.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/control-d6-page-not-held.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-journey-deletion.spec.ts",
+      "file": "composer-journey-deletion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "CS-5: a journey is deleted only by a second, different action",
+          "file": "composer-journey-deletion.spec.ts",
+          "line": 184,
+          "column": 6,
+          "specs": [
+            {
+              "title": "J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:53.307Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-982242ae3d61fe8be581",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 209,
+              "column": 3
+            },
+            {
+              "title": "J2 280x653, the text at 130% (PJS-AC2, AC3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 5959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:53.560Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-d517c52230c03da427cb",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 239,
+              "column": 5
+            },
+            {
+              "title": "J2 320x568, the text at 150% (PJS-AC2, AC3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 5798,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:53.936Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-26d822ae8666861c72f9",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 239,
+              "column": 5
+            },
+            {
+              "title": "J2 390x844, the text at 200% (PJS-AC2, AC3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5658,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:54.232Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-b2a2a21c47590a382322",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 239,
+              "column": 5
+            },
+            {
+              "title": "J2 1440x900, the text at 200% (PJS-AC2, AC3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 6423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:59.608Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-4de582bc8a6a96698335",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 239,
+              "column": 5
+            },
+            {
+              "title": "J2 1440x900, the page at half its size (PJS-AC2, AC3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 6237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:59.782Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-3aa3dfa33dbc573a45ab",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 239,
+              "column": 5
+            },
+            {
+              "title": "J2 1440x900, the page at twice its size (PJS-AC2, AC3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:08:59.968Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-b4c46bf4b31cd51f8a85",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 239,
+              "column": 5
+            },
+            {
+              "title": "J4 (PJS-AC2): Enter, Space, and Enter held",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 5811,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:09:42.275Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-33b50935176003d5b6f7",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 310,
+              "column": 3
+            },
+            {
+              "title": "J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3238,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:20.637Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-50fc14dbe83a95a988ec",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 439,
+              "column": 7
+            },
+            {
+              "title": "J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3343,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:23.278Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-b6d96b32900aa292edaa",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 439,
+              "column": 7
+            },
+            {
+              "title": "J6 1440x900, by Escape (PJS-AC5): cancelled, everything is as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:23.940Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-df3ecfd4d9cb1fb2e5de",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 439,
+              "column": 7
+            },
+            {
+              "title": "J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2837,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:24.205Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-d8414c9ebd07d0aa0962",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 439,
+              "column": 7
+            },
+            {
+              "title": "J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2991,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:24.591Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-ba8d9465bae7138c13b7",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 439,
+              "column": 7
+            },
+            {
+              "title": "J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3321,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:26.671Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-fb3f38141a50e88bc6ff",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 439,
+              "column": 7
+            },
+            {
+              "title": "J6 390x844 (PJS-AC5): \"Keep it\" pressed again and again only asks and keeps, wherever it stands",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:27.135Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-4fbfe1c3a7a4b7d4e3f8",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 471,
+              "column": 5
+            },
+            {
+              "title": "J6 844x390 (PJS-AC5): \"Keep it\" pressed again and again only asks and keeps, wherever it stands",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 8133,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:27.166Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-8ed3ae7cf368e57ca5ca",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 471,
+              "column": 5
+            },
+            {
+              "title": "J6 1440x900 (PJS-AC5): \"Keep it\" pressed again and again only asks and keeps, wherever it stands",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:27.630Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-69b3407a017b9366a92a",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 471,
+              "column": 5
+            },
+            {
+              "title": "J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:10:39.423Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-533ec5c98bcf1698440a",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 523,
+              "column": 3
+            },
+            {
+              "title": "J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 2885,
+                      "error": {
+                        "message": "Error: how far the row moved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m259\u001b[39m",
+                        "stack": "Error: how far the row moved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m259\u001b[39m\n    at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:589:118",
+                        "location": {
+                          "file": "/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts",
+                          "column": 118,
+                          "line": 589
+                        },
+                        "snippet": "  587 |       expect(await held(page)).toEqual(JOURNEYS.filter((j) => j !== was).map((j) => j.id));\n  588 |       expect((await hits(page)).filter((h) => h !== \"-\")).toEqual([`flow-delete-confirm-${was.id}`]);\n> 589 |       expect(Math.abs((await boxOf(page, '[data-testid=\"preview-flows\"]'))!.top - row.top), \"how far the row moved\").toBeLessThan(1);\n      |                                                                                                                      ^\n  590 |     });\n  591 |\n  592 |   test(\"J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns\", async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts",
+                            "column": 118,
+                            "line": 589
+                          },
+                          "message": "Error: how far the row moved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m259\u001b[39m\n\n  587 |       expect(await held(page)).toEqual(JOURNEYS.filter((j) => j !== was).map((j) => j.id));\n  588 |       expect((await hits(page)).filter((h) => h !== \"-\")).toEqual([`flow-delete-confirm-${was.id}`]);\n> 589 |       expect(Math.abs((await boxOf(page, '[data-testid=\"preview-flows\"]'))!.top - row.top), \"how far the row moved\").toBeLessThan(1);\n      |                                                                                                                      ^\n  590 |     });\n  591 |\n  592 |   test(\"J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns\", async ({ page }) => {\n    at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:589:118"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:03.908Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d6-page-not-held/composer-journey-deletion--ba195-ing-moves-under-the-pointer-composer-smoke/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts",
+                        "column": 118,
+                        "line": 589
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-99afaa4c399ea0890d53",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 574,
+              "column": 5
+            },
+            {
+              "title": "J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 2413,
+                      "error": {
+                        "message": "Error: how far the row moved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m325\u001b[39m",
+                        "stack": "Error: how far the row moved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m325\u001b[39m\n    at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:589:118",
+                        "location": {
+                          "file": "/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts",
+                          "column": 118,
+                          "line": 589
+                        },
+                        "snippet": "  587 |       expect(await held(page)).toEqual(JOURNEYS.filter((j) => j !== was).map((j) => j.id));\n  588 |       expect((await hits(page)).filter((h) => h !== \"-\")).toEqual([`flow-delete-confirm-${was.id}`]);\n> 589 |       expect(Math.abs((await boxOf(page, '[data-testid=\"preview-flows\"]'))!.top - row.top), \"how far the row moved\").toBeLessThan(1);\n      |                                                                                                                      ^\n  590 |     });\n  591 |\n  592 |   test(\"J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns\", async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts",
+                            "column": 118,
+                            "line": 589
+                          },
+                          "message": "Error: how far the row moved\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m1\u001b[39m\nReceived:   \u001b[31m325\u001b[39m\n\n  587 |       expect(await held(page)).toEqual(JOURNEYS.filter((j) => j !== was).map((j) => j.id));\n  588 |       expect((await hits(page)).filter((h) => h !== \"-\")).toEqual([`flow-delete-confirm-${was.id}`]);\n> 589 |       expect(Math.abs((await boxOf(page, '[data-testid=\"preview-flows\"]'))!.top - row.top), \"how far the row moved\").toBeLessThan(1);\n      |                                                                                                                      ^\n  590 |     });\n  591 |\n  592 |   test(\"J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns\", async ({ page }) => {\n    at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:589:118"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:05.609Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d6-page-not-held/composer-journey-deletion--737f2-ing-moves-under-the-pointer-composer-smoke/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts",
+                        "column": 118,
+                        "line": 589
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-16404f5d2690a0d7dc84",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 574,
+              "column": 5
+            },
+            {
+              "title": "J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 5424,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:07.887Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-12c691fb2eb817d1bade",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 592,
+              "column": 3
+            },
+            {
+              "title": "J9 280x653 (PJS-AC8): axe, the height of the targets, nothing cut off",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3730,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:09.284Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-18bda72ec3bc84056fbb",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 642,
+              "column": 5
+            },
+            {
+              "title": "J9 390x844 (PJS-AC8): axe, the height of the targets, nothing cut off",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3633,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:13.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-0c23b5cfee2edabdc61d",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 642,
+              "column": 5
+            },
+            {
+              "title": "J9 1440x900 (PJS-AC8): axe, the height of the targets, nothing cut off",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3491,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:13.756Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-2cc739641929aee47e9c",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 642,
+              "column": 5
+            },
+            {
+              "title": "J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:17.019Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-189114a35f89a9e5712f",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 659,
+              "column": 3
+            },
+            {
+              "title": "J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-smoke",
+                  "projectName": "composer-smoke",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 5255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:11:17.279Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4377ee2c13eda4184153-2b838cccacc5c647d849",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 698,
+              "column": 3
+            }
+          ],
+          "suites": [
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 186,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J1 mouse (PJS-AC1): one activation asks, and deletes nothing",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 7910,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:08:44.571Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-0a32c3cd0225656f2d53",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 188,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 186,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J1 tap (PJS-AC1): one activation asks, and deletes nothing",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 8638,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:08:44.954Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-ac61f82d2a4211307fc0",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 188,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 186,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J1 Enter (PJS-AC1): one activation asks, and deletes nothing",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 8109,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:08:44.373Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-ab336299982b85b46d88",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 188,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 186,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J1 Space (PJS-AC1): one activation asks, and deletes nothing",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 8395,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:08:44.714Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-0781086e4c18e2ddf386",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 188,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 18381,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:06.058Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-e8581f87c67a4d56505d",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 17319,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:06.074Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-3e4b262ab26ca10d6434",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 17314,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:06.553Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-1fc261b629eb759ddab3",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 15917,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:18.555Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-8542164edad9286d1c04",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 18374,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:23.460Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-0e213a5c32904e9076e4",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 16787,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:23.943Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-9a40e597eca860c6a394",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 17687,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:24.507Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-f8902140ba06e7f79073",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 14971,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:34.493Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-1f0bdc134c7f4b238014",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 16293,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:40.780Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-8e1ab565906128e8617b",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 262,
+              "column": 14,
+              "specs": [
+                {
+                  "title": "J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 180000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 16458,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:41.879Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-6f17ad6b42d5e6841fc0",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 264,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "emulated touch, the page pinched larger",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 333,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever \"delete\" is in what is seen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 150000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 19364,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:48.154Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-a0d832fcf38216bcfcc0",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 336,
+                  "column": 7
+                },
+                {
+                  "title": "J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever \"delete\" is in what is seen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 150000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 17306,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:49.489Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-72a574f4c8dc6bfc99ae",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 336,
+                  "column": 7
+                },
+                {
+                  "title": "J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever \"delete\" is in what is seen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 150000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 16946,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:57.105Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-edc90fa2c4e5a1108e3b",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 336,
+                  "column": 7
+                },
+                {
+                  "title": "J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever \"delete\" is in what is seen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 150000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 17686,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:09:58.393Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-75e13ae5fff3cce2ae8a",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 336,
+                  "column": 7
+                },
+                {
+                  "title": "J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever \"delete\" is in what is seen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 150000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 17691,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:06.862Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-03caa666fb95f9dc10a7",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 336,
+                  "column": 7
+                },
+                {
+                  "title": "J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever \"delete\" is in what is seen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 150000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 16541,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:07.601Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-b495134db7314ceaf465",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 336,
+                  "column": 7
+                },
+                {
+                  "title": "J5 390x844 pinched to 3 (PJS-AC4, D8): \"Delete it\" outside what is seen is one Tab away, comes into view, and acts at once",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 3075,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:14.086Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-049976b71540adbc8540",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 383,
+                  "column": 5
+                },
+                {
+                  "title": "J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 4028,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:16.124Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-34aaec83b0de460014cb",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 403,
+                  "column": 7
+                },
+                {
+                  "title": "J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 3404,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:17.196Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-433dd1f55d2c843b5bdb",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 403,
+                  "column": 7
+                },
+                {
+                  "title": "J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 3027,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:20.215Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-326d341dacf88a32d380",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 403,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 495,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J7 mouse (PJS-AC6, control): aimed at, \"Delete it\" deletes that journey at once, and no other",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 9324,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:30.055Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-7c24badcefced6584028",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 497,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 495,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J7 tap (PJS-AC6, control): aimed at, \"Delete it\" deletes that journey at once, and no other",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 10394,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:34.914Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-1bac3cb5ceab2a45e1e2",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 497,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 495,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J7 Enter (PJS-AC6, control): aimed at, \"Delete it\" deletes that journey at once, and no other",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 9465,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:35.356Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-95be14c4a4369b73e25f",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 497,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 495,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J7 Space (PJS-AC6, control): aimed at, \"Delete it\" deletes that journey at once, and no other",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 9071,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:35.591Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-3f9295ab24a5e4ac7a08",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 497,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 537,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J8 390x844, preview, another's editor open (PJS-AC7): \"Delete it\" pressed again and again deletes one journey and reaches nothing else",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 21066,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:41.652Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-7f8c0884de1afae1f3a7",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 539,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 537,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J8 390x844, flows, its own editor open (PJS-AC7): \"Delete it\" pressed again and again deletes one journey and reaches nothing else",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 19001,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:44.713Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-11381192b9d9c51c0255",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 539,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 537,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J8 1440x900, preview, its own editor open (PJS-AC7): \"Delete it\" pressed again and again deletes one journey and reaches nothing else",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 19017,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:44.857Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-95bcf1e6c352f5d25fd5",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 539,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 537,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J8 1440x900, flows, another's editor open (PJS-AC7): \"Delete it\" pressed again and again deletes one journey and reaches nothing else",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 20185,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:10:45.356Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-9f2811cc8805f9d6b599",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 539,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 537,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J8 844x390, flows, another's editor open (PJS-AC7): \"Delete it\" pressed again and again deletes one journey and reaches nothing else",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 20422,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:11:02.743Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-a62da8432614ab5a5696",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 539,
+                  "column": 7
+                }
+              ]
+            },
+            {
+              "title": "",
+              "file": "composer-journey-deletion.spec.ts",
+              "line": 537,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "J8 280x653, preview, its own editor open (PJS-AC7): \"Delete it\" pressed again and again deletes one journey and reaches nothing else",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "composer-smoke",
+                      "projectName": "composer-smoke",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 18969,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-25T12:11:03.741Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "4377ee2c13eda4184153-7389551c996c21194938",
+                  "file": "composer-journey-deletion.spec.ts",
+                  "line": 539,
+                  "column": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T12:08:42.301Z",
+    "duration": 160963.306,
+    "expected": 58,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

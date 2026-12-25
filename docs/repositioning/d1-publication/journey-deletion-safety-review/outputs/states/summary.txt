@@ -1,0 +1,5 @@
+default@candidate-82f9452: scenarios 22, ok 22
+experimental@candidate-82f9452: scenarios 11, ok 11
+local-only@candidate-82f9452: scenarios 11, ok 11
+default@candidate-82f9452+control-d7-comes-back: scenarios 11, ok 10
+   NOT OK (390x844): a surface chosen while a question is open: the journey is kept, said in the question's place; then its editor's save brings the journey back and the question does NOT come back: ['questionDidNotComeBack']
