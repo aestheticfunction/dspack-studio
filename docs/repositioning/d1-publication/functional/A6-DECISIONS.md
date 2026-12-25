@@ -954,3 +954,36 @@ It merged as `2cbb171`, its tree the accepted head's. Main CI passed every job o
 | **RO-2** | Unresolved, five recorded occurrences, cause not established; both CI attempts at `172449a` preserved |
 | Retained | Every deferred finding; the performance thresholds; **A8 in full, mandatory before Pilot, not begun** |
 | Not authorized | Further implementation; the production smoke that removes a project; hosted AI; authority deployment; **the next increment** |
+
+## 35. The Consolidated Confirmation Safety Assessment accepted with amendments; CSA-0 authorized
+
+The product owner accepted the assessment's architectural direction ([../confirmation-safety-assessment/](../confirmation-safety-assessment/), preserved unedited), subject to six amendments, and authorized **CSA-0 only**: the assessment, its
+evidence and these decisions finalized and preserved. Section 34 stands as written.
+
+| | Decision |
+|---|---|
+| **OD-1** | IS-RL-12, IS-RL-13, N-9 and CS-1 to CS-4 **join the mandatory pre-Pilot scope**, with IS-RL-16 and IS-RL-11 |
+| **OD-2** | The confirmation-safety standard, as amended below |
+| **OD-3** | Examples and outline steps: a recoverable removal, with a receipt and **Put back** |
+| **OD-4** | Production corrections need separate authorization. **Journey deletion is its own priority increment, PJS-1**; the other production findings are not bundled into it |
+| **OD-5** | IS-RL-14 at the **end of CSA-2**, with no change to authority or execution. It stays outside Pilot A's connected-execution scope |
+| **OD-6** | The scope is not narrowed to desktop |
+
+| Amendment | |
+|---|---|
+| **Clearance** | 36 CSS px is the least placement clearance, **not a guarantee of safety**. The governing requirement is that repeated interaction at the first place causes no unintended consequential act, verified by behaviour. Nothing is claimed for real devices or other browsers before A8. An acting button outside what is seen stays discoverable and deliberately reachable by pointer, keyboard and assistive technology |
+| **Rapid interactions** | Verification includes no gap at all and gaps under 60 ms; what was measured is kept apart from what is not verified. No timer, ignored press or artificial delay |
+| **Recovery** | Its semantics defined before implementation: identity, content, order and relationships kept; later work never silently overwritten; **no general undo** |
+| **Classes** | Class 3 is split. **3A**, authored data, order or settings changed: mandatory for controls in scope. **3B**, navigation, a download or a removable duplicate: retained only by the owner's explicit acceptance. CS-3 is 3A |
+| **Boundaries** | The shared module owns presentation and interaction. Existing handlers keep eligibility, authority, persistence, publication and execution. No new authority mechanism, stored-format migration, runtime contract change or execution capability |
+| **Open findings** | F-7, N-13 and every other finding stay open until implemented and independently verified |
+
+| | |
+|---|---|
+| Sequence | CSA-0; **PJS-1**, separately authorized; CSA-1, shared module and questions in place; CSA-2, shared dialogs; CSA-3, recoverable removals; CSA-4, the remaining production findings, separately authorized |
+| Preserved | **G-4 as an accepted limitation**; every other reliability, performance and A8 obligation |
+| The push | `claude/happy-cori-3s891s`, documentation only, authorized with the preview Worker upload it causes, provided that receives no production traffic |
+| Not authorized | **Any implementation**; a change to application code, tests, workflows, thresholds, authority or production configuration; an implementation pull request; a merge, a production deployment, an activation |
+| Stop | Product-owner authorization of the next increment |
+
+The amended standard, the recovery contract, the revised manifest, PJS-1's proposed scope and what remains uncertain: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md).

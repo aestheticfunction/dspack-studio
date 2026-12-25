@@ -1,0 +1,10 @@
+# What production serves for Preview's journey delete (read-only; nothing pressed)
+served file that holds it: ./_next/static/chunks/414.6c84b489d1cb0f6a.js
+the same file in the local build of 2cbb171: ./_next/static/chunks/414.6c84b489d1cb0f6a.js
+e7f4010e58738f310fc8b6e5050c967a658a495f42de5f7f59b7c9629bd02701  ./_next/static/chunks/414.6c84b489d1cb0f6a.js
+e7f4010e58738f310fc8b6e5050c967a658a495f42de5f7f59b7c9629bd02701  ./_next/static/chunks/414.6c84b489d1cb0f6a.js
+experimental build: ./_next/static/chunks/176.87d69552e3ea70b0.js
+local-only build: ./_next/static/chunks/176.4a20576bedf583b2.js
+
+# Where the repository names the control, outside docs/ (git grep at 2cbb171)
+2cbb171:apps/composer/app/views/preview-view.tsx:466:                <button className="st-link" style={{ color: "var(--err)" }} onClick={() => deleteFlow(currentFlow.id)} data-testid={`flow-delete-${currentFlow.id}`}>

@@ -1,0 +1,29 @@
+// CSA-0, scratch only: what an ordinary draft edit accepts when an example is put into a draft that has changed since.
+import { beforeAll, expect, it, vi } from "vitest";
+import { installedToolchain } from "../../lib/toolchain.mjs";
+import { scopedStore, type WorkspaceContext } from "./context";
+import { blankComposition, createComposition } from "./new-composition";
+import { bindingFor, checkVersion, governorFor, loadLibrary } from "./runtime";
+import { editDraft } from "./authoring";
+beforeAll(() => vi.stubEnv("NEXT_PUBLIC_COMPOSER_TOOLCHAIN", JSON.stringify(installedToolchain())));
+const world: WorkspaceContext = { kind: "project", id: "7a1d9c3a-0b5e-4b8a-9f2c-1e7d4a5b6c01", name: "Settings", referenceId: "shadcn" };
+const mem = () => { const d = new Map<string, string>(); return { getItem: (k: string) => d.get(k) ?? null, setItem: (k: string, v: string) => void d.set(k, v), get length() { return d.size; }, key: (i: number) => [...d.keys()][i] ?? null } as any; };
+it("probe", async () => {
+  const binding = bindingFor(world), store = scopedStore(mem(), world);
+  const made = blankComposition(binding, { name: "Notes", purpose: "preference-settings" }, []);
+  const c = await createComposition(await loadLibrary(store, { binding }), made, store); if (!c.ok) throw new Error(c.reason);
+  const put = async (label: string, entry: object, at = 1) => {
+    const r = await editDraft(c.loaded, c.id, 1, (d) => void d.scenarios.splice(at, 0, structuredClone(entry) as never), store);
+    const after = r.ok ? r.loaded.library.get(c.id, 1)! : null;
+    const check = after ? await checkVersion(governorFor(binding), after, store).then((k: any) => k.scenarios.map((s: any) => `${s.id}:${s.outcome}${s.matches ? "" : " (not as expected)"}`), (e: Error) => `check threw: ${e.message}`) : null;
+    console.log("PROBE", label, "=>", r.ok ? "ACCEPTED" : `REFUSED: ${r.reason}`, after ? JSON.stringify(after.scenarios) : "", check ? JSON.stringify(check) : "");
+    // This page's next edit starts from c.loaded again; the store's draft is put back so it is not stale.
+    if (r.ok) await editDraft(r.loaded, c.id, 1, (d) => void (d.scenarios = structuredClone(c.loaded.library.get(c.id, 1)!.scenarios)), store);
+  };
+  await put("plain example", { id: "two", title: "Two", data: { title: "Two" }, expect: "ok" });
+  await put("an id already in the draft", { id: "example", title: "Other", data: { title: "Other" }, expect: "ok" });
+  await put("a state that is gone", { id: "two", title: "Two", state: "gone", data: { title: "Two" }, expect: "ok" });
+  await put("a value for a field that is gone", { id: "two", title: "Two", data: { title: "Two", gone: "x" }, expect: "ok" });
+  await put("no value for a required field", { id: "two", title: "Two", data: {}, expect: "ok" });
+  expect(true).toBe(true);
+});

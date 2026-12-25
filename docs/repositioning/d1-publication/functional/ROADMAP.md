@@ -1244,6 +1244,24 @@ unchanged. The stop is the same draft pull request at **targeted independent acc
 
 Record: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), section 30; [A6-DECISIONS.md](A6-DECISIONS.md), section 34; evidence [project-deletion-safety-closure-evidence/](project-deletion-safety-closure-evidence/).
 
+### 7.58 Confirmation safety: the assessment accepted with amendments (CSA-0)
+
+A read-only assessment of every destructive and approval confirmation found that they share few rules, and that pinched pages, double presses on removals that never ask, and one production control were not covered. The owner accepted its direction with
+six amendments ([A6-DECISIONS.md](A6-DECISIONS.md), section 35). **Nothing is implemented.**
+
+| Increment | What | Before Pilot A | Authorization |
+|---|---|---|---|
+| **CSA-0** | The assessment, its evidence and the decisions, preserved | - | Given; done |
+| **PJS-1** | Production journey deletion: one press deletes a journey today | Priority, **production** | **Separate** |
+| **CSA-1** | Shared module; questions in place: IS-RL-16, IS-RL-13, N-9, with CS-1, CS-3 and CS-4 | **Mandatory** | Needed |
+| **CSA-2** | Shared dialogs: IS-RL-11, IS-RL-12; IS-RL-14 last | **Mandatory** (IS-RL-14: outside Pilot A's connected execution) | Needed |
+| **CSA-3** | Recoverable removals: examples and outline steps (CS-2) | **Mandatory** | Needed |
+| **CSA-4** | PDS-RL-5, PDS-RL-10, G-1, G-2, the sideways exception | No, **production** | **Separate** |
+
+This places the confirmation corrections that 7.54 and 7.57 carry. G-4 stays an accepted limitation. RO-2, the thresholds, A7 and **A8 in full** are carried unchanged.
+
+Record: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md); evidence [confirmation-safety-evidence/](confirmation-safety-evidence/).
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked

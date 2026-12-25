@@ -1,0 +1,8 @@
+{"part":"X","id":"outline step Remove","size":"390x844","how":"mouse","before":3,"after":1,"clicks":["flow-plan-remove-0","flow-plan-remove-0"]}
+{"part":"X","id":"outline step Remove","size":"1440x900","how":"mouse","before":3,"after":1,"clicks":["flow-plan-remove-0","flow-plan-remove-0"]}
+{"part":"X","id":"example Remove","size":"390x844","how":"mouse","before":4,"after":2,"clicks":["remove-as-kept-from-build","remove-new-example"],"undo":["|false"]}
+{"part":"X","id":"example Remove","size":"1440x900","how":"mouse","before":4,"after":2,"clicks":["remove-as-kept-from-build","remove-new-example"],"undo":["|false"]}
+{"part":"X","id":"outline step Remove","size":"390x844","how":"tap","before":3,"after":1,"clicks":["flow-plan-remove-0","flow-plan-remove-0"]}
+{"part":"X","id":"outline step Remove","size":"1440x900","how":"tap","before":3,"after":1,"clicks":["flow-plan-remove-0","flow-plan-remove-0"]}
+{"part":"X","id":"example Remove","size":"390x844","how":"tap","before":4,"after":2,"clicks":["remove-as-kept-from-build","remove-new-example"],"undo":["|false"]}
+{"part":"X","id":"example Remove","size":"1440x900","how":"tap","before":4,"after":2,"clicks":["remove-as-kept-from-build","remove-new-example"],"undo":["|false"]}
