@@ -725,6 +725,62 @@ test.describe("persistence closeout", () => {
     expect((await readJson(`${project.root}/project.json`)).flows).toHaveLength(1);
   });
 
+  // PJS-1 (docs/repositioning/d1-publication/functional/JOURNEY-DELETION-SAFETY.md, PJS-AC9): the agent writes the project's file, and may not.
+  test("flows: deleting one asks first; not saved, it stays and says why; saved, it goes once, however often it is pressed", async ({ page }) => {
+    const project = demoProject();
+    await connect(page, project.root);
+    const manifestFile = `${project.root}/project.json`;
+    for (const n of [1, 2]) {
+      await startFlow(page);
+      await page.getByTestId("flow-save").click();
+      await expect(page.getByTestId(`flow-flow.flow-${n}`)).toBeVisible();
+    }
+    const before = await readJson(manifestFile);
+    expect(before.flows).toHaveLength(2);
+
+    // The second flow is the one shown. Asked, nothing is sent.
+    let sent = 0;
+    page.on("request", (r) => (sent += r.url().includes("/project/save-flow") ? 1 : 0));
+    await page.getByTestId("flow-delete-flow.flow-2").click();
+    const question = page.getByRole("group", { name: "Delete “Status walk”?" });
+    await expect(question).toContainText("Its one step goes with it: The status. Every surface stays in the project.");
+    expect(sent).toBe(0);
+    await fail(page, "save-flow");
+    await page.getByTestId("flow-delete-confirm-flow.flow-2").click();
+    const said = page.getByTestId("preview-flows").getByRole("status");
+    await expect(said).toHaveText(/^“Status walk” is still here\. Not saved: synthetic save failure/);
+    await expect(said).toBeFocused();
+    await expect(page.getByTestId("notice")).toContainText(/not saved/i);
+    await expect(page.getByTestId("flow-flow.flow-2")).toBeVisible();
+    expect(await readJson(manifestFile)).toEqual(before);
+
+    // Saved, but slowly: the place pressed holds words while it is being saved, and after.
+    await page.unroute("**/project/save-flow");
+    await page.route("**/project/save-flow", async (r) => {
+      await new Promise((done) => setTimeout(done, 600));
+      await r.continue();
+    });
+    await page.getByTestId("flow-delete-flow.flow-2").click();
+    sent = 0;
+    const act = (await page.getByTestId("flow-delete-confirm-flow.flow-2").boundingBox())!;
+    const [x, y] = [act.x + act.width / 2, act.y + act.height / 2];
+    await page.evaluate(() => {
+      const hits: string[] = ((window as unknown as { hits: string[] }).hits = []);
+      document.addEventListener("click", (e) => hits.push((e.target as Element).closest("button, a, input, select")?.getAttribute("data-testid") ?? "-"), true);
+    });
+    for (let i = 0; i < 3; i++) await page.mouse.click(x, y);
+    await expect(said).toHaveText("Deleting “Status walk”…");
+    for (let i = 0; i < 9; i++) {
+      await page.waitForTimeout(120);
+      await page.mouse.click(x, y);
+    }
+    await expect(said).toHaveText("Deleted “Status walk”. Every surface stays in the project.");
+    await page.mouse.click(x, y);
+    expect((await page.evaluate(() => (window as unknown as { hits: string[] }).hits)).filter((h) => h !== "-")).toEqual(["flow-delete-confirm-flow.flow-2"]);
+    expect(sent).toBe(1);
+    expect(await readJson(manifestFile)).toEqual({ ...before, flows: before.flows.slice(0, 1) });
+  });
+
   test("safeguard: once Composer says not saved, a delayed copy of that request can no longer write", async ({ page }) => {
     const project = demoProject();
     await connect(page, project.root);

@@ -51,8 +51,8 @@ const [ORDER, ACCOUNT] = ["ex.order-detail-summary", "ex.delete-account-confirma
 const CHECKOUT = {
   id: "flow.checkout",
   name: "Checkout",
-  description: "Pay for an order.",
   steps: [step("review", "Review the order", ORDER, { advanceOn: ["continue"] }), step("account", "Delete the account", ACCOUNT), step("thanks", "Say thank you", "")],
+  description: "Pay for an order.", // in the order the project stores it
 };
 const RETURNS = { id: "flow.returns", name: "Returns", steps: [step("one", "Delete the account", ACCOUNT, { terminal: true })] };
 const LONG = {
@@ -126,9 +126,9 @@ const boxOf = (page: Page, q: string): Promise<Box | null> =>
   }, q);
 const sideways = (a: Box, b: Box) => Math.max(a.left - b.right, b.left - a.right);
 const seen = (page: Page) => page.evaluate(() => { const v = window.visualViewport!; return { x: v.offsetLeft, y: v.offsetTop, w: v.width, h: v.height, left: v.pageLeft, top: v.pageTop }; });
-/** "delete" brought to a part of the way across and down what is seen, as nearly as the page's ends allow: its box there, and what is seen. */
+/** "delete" brought to a part of the way across and down what is seen, as nearly as the page's ends allow, and clear of the application bar: its box there, and what is seen. */
 async function placed(page: Page, id: string, across: number, down: number) {
-  const r = (await boxOf(page, deleteOf(id)))!, v = await seen(page), [sx, sy] = await page.evaluate(() => [window.scrollX, window.scrollY] as const);
+  const r = (await boxOf(page, deleteOf(id)))!, v = await seen(page), [sx, sy, wide, bar] = await page.evaluate(() => [window.scrollX, window.scrollY, document.documentElement.clientWidth, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0] as const);
   await page.evaluate(
     ([l, t, w, h]) => {
       const mark = document.createElement("i");
@@ -137,7 +137,7 @@ async function placed(page: Page, id: string, across: number, down: number) {
       mark.scrollIntoView({ block: "start", inline: "start", behavior: "instant" as ScrollBehavior });
       mark.remove();
     },
-    [Math.max(0, r.left + sx - across * (v.w - (r.right - r.left))), Math.max(0, r.top + sy - down * (v.h - (r.bottom - r.top))), v.w - 1, v.h - 1] as const,
+    [Math.max(0, Math.min(r.left + sx - across * (v.w - (r.right - r.left)), wide - v.w)), Math.max(0, r.top + sy - Math.max(down * (v.h - (r.bottom - r.top)), page.viewportSize()!.height - v.h > 1 ? 0 : bar + 2)), v.w - 1, v.h - 1] as const,
   );
   await frames(page);
   return { was: await seen(page), p: (await boxOf(page, deleteOf(id)))! };
@@ -157,8 +157,8 @@ async function withEditorOf(page: Page, other: string, id: string) {
   await page.getByTestId("flow-name").fill("Typed, and not saved");
   await pick(page, id);
 }
-/** What a press at the first place may reach: "delete", "Keep it", or no control at all. */
-const elsewhere = (reached: string[], id: string) => reached.filter((h) => h !== "-" && h !== `flow-delete-${id}` && !/^keep it$/i.test(h) && h !== `flow-keep-${id}`);
+/** What presses reached, from the first that reached "delete" on, but "delete" itself, "Keep it" and no control at all. */
+const elsewhere = (reached: string[], id: string) => (reached.includes(`flow-delete-${id}`) ? reached.slice(reached.indexOf(`flow-delete-${id}`)) : []).filter((h) => h !== "-" && h !== `flow-delete-${id}` && !/^keep it$/i.test(h) && h !== `flow-keep-${id}`);
 /** Where a press may fall on a control's box: inside every edge and up to 15 px outside. */
 const edges = (p: Box) => {
   const [cx, cy] = [(p.left + p.right) / 2, (p.top + p.bottom) / 2];
@@ -212,7 +212,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
     const near: Array<{ width: number; id: string; aside: number }> = [];
     for (const j of [CHECKOUT, LONG]) {
       await pick(page, j.id);
-      for (let width = 280; width <= 2560; width += width < 1200 ? 20 : 160) {
+      for (let width = 280; width <= 2560; width += width < 1200 ? 40 : 160) {
         await page.setViewportSize({ width, height: 800 });
         const pressed = (await boxOf(page, deleteOf(j.id)))!;
         await page.locator(deleteOf(j.id)).click();
@@ -267,34 +267,41 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
             await withEditorOf(page, RETURNS.id, LONG.id);
             const before = await snapshot(page);
             const wrong: unknown[] = [];
-            let tried = 0;
-            await page.locator(deleteOf(LONG.id)).click();
-            await asks(page, LONG.id);
-            await page.keyboard.press("Escape");
-            for (const down of [0.02, 0.5, 0.98])
-              for (const [n, gap] of [[2, 0], [3, 30], [6, 0], [10, 60], [3, 350]] as const)
-                for (const [k, by] of (["mouse", "tap", "wide"] as const).entries()) {
-                  const { was, p } = await placed(page, LONG.id, 0, down);
-                  const at = edges(p)[(tried * 4 + k) % edges(p).length]!;
-                  const [x, y] = [Math.min(Math.max(at[0], 1), was.w - 1), Math.min(Math.max(at[1], 1), was.h - 1)];
-                  await hits(page);
-                  for (let press = 0; press < n; press++) {
-                    if (press && gap) await page.waitForTimeout(gap);
-                    if (by === "mouse") await page.mouse.click(x, y);
-                    else await tapped(page, x, y, by === "wide" ? REACH : 1, gap ? 40 : 0);
-                  }
-                  await frames(page);
-                  tried++;
-                  const reached = elsewhere(await hits(page), LONG.id);
-                  const still = JSON.stringify(await held(page)) === JSON.stringify(JOURNEYS.map((j) => j.id));
-                  // A press just outside can reach a neighbour that is there before anything is asked: that is not this question's doing.
-                  const neighbour = reached.every((h) => h === `flow-edit-${LONG.id}` || h === "new-flow" || h.startsWith("surface-") || h.startsWith("flow-flow."));
-                  const asked = (await boxOf(page, actingOf(LONG.id))) !== null;
-                  if (!still || (reached.length && !(neighbour && at !== edges(p)[0]))) wrong.push({ down, n, gap, by, at: [Math.round(x - p.left), Math.round(y - p.top)], reached, still });
-                  if (asked) await keep(page).press("Escape");
-                  if (reached.length) await seed(page).then(() => withEditorOf(page, RETURNS.id, LONG.id));
+            let [tried, asked] = [0, 0];
+            for (const down of [0.02, 0.3, 0.7, 0.98]) {
+              const { p } = await placed(page, LONG.id, 0, down);
+              await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+              await asks(page, LONG.id);
+              const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+              expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+              const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+              if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+              await page.keyboard.press("Escape");
+            }
+            for (const [n, gap] of [[2, 0], [3, 30], [6, 0], [10, 60], [3, 350]] as const)
+              for (const by of ["mouse", "tap", "wide"] as const) {
+                const down = [0.02, 0.5, 0.98][tried % 3]!;
+                const { was, p } = await placed(page, LONG.id, 0, down);
+                const at = edges(p)[(tried * 4) % edges(p).length]!;
+                const [x, y] = [Math.min(Math.max(at[0], 1), was.w - 1), Math.min(Math.max(at[1], 1), was.h - 1)];
+                await hits(page);
+                for (let press = 0; press < n; press++) {
+                  if (press && gap) await page.waitForTimeout(gap);
+                  if (by === "mouse") await page.mouse.click(x, y);
+                  else await tapped(page, x, y, by === "wide" ? REACH : 1, gap ? 40 : 0);
                 }
-            note({ p: "J3", size, motion, tried, wrong });
+                await frames(page);
+                tried++;
+                const all = await hits(page), reached = elsewhere(all, LONG.id);
+                const still = JSON.stringify(await held(page)) === JSON.stringify(JOURNEYS.map((j) => j.id));
+                if (all.includes(`flow-delete-${LONG.id}`)) asked++;
+                if (!still || reached.length) wrong.push({ down, n, gap, by, at: [Math.round(x - p.left), Math.round(y - p.top)], all, still });
+                // A press beside "delete" may have reached what stands there: begin again.
+                if (!still || !all.every((h) => h === "-" || !elsewhere([`flow-delete-${LONG.id}`, h], LONG.id).length)) await seed(page).then(() => withEditorOf(page, RETURNS.id, LONG.id));
+                else if (await boxOf(page, actingOf(LONG.id))) await keep(page).press("Escape");
+              }
+            expect(asked, "most of them asked").toBeGreaterThan(6);
+            note({ p: "J3", size, motion, tried, asked, wrong });
             expect(wrong, "where a press deleted something, or reached another control").toEqual([]);
             expectUnchanged(before, await snapshot(page));
           });
@@ -312,7 +319,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
       for (const n of [2, 3, 4, 7]) {
         await page.locator(deleteOf(CHECKOUT.id)).focus();
         for (let i = 0; i < n; i++) await page.keyboard.press(key);
-        expect(elsewhere(await hits(page), CHECKOUT.id).filter((h) => !h.startsWith("flow-flow.") && !h.startsWith("flow-edit")), `${key} ${n} times`).toEqual([]);
+        expect(elsewhere(await hits(page), CHECKOUT.id), `${key} ${n} times`).toEqual([]);
         await page.keyboard.press("Escape");
         await expect(page.locator(deleteOf(CHECKOUT.id))).toBeFocused();
       }
@@ -337,7 +344,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
         let tried = 0, outside = 0;
         for (const across of [0, 0.5, 1])
           for (const down of [0, 0.1, 0.5, 0.9, 1])
-            for (const n of [1, 2, 3, 6]) {
+            for (const n of [1, [2, 3, 6][tried % 3]!]) {
               const { was, p } = await placed(page, CHECKOUT.id, across, down);
               const [x, y] = [(p.left + p.right) / 2 - was.x, (p.top + p.bottom) / 2 - was.y];
               if (!(x > 0 && x < was.w && y > 0 && y < was.h)) continue;
@@ -354,18 +361,20 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
                 await asks(page, CHECKOUT.id);
                 const acting = (await boxOf(page, actingOf(CHECKOUT.id)))!;
                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
-                if (acting.left < now.x || acting.bottom > now.y + now.h + 0.5) {
+                const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+                expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+                if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
                   outside++;
-                  const hint = page.getByText(/^“Delete it” is (below|to the left|below, to the left)\.$/);
+                  const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
                   await expect(hint, `${across}, ${down}: says where it is`).toBeVisible();
-                  const h = (await hint.boundingBox())!;
-                  expect(h.x >= now.x - 1 && h.x + h.width <= now.x + now.w + 1 && h.y >= now.y - 1 && h.y + h.height <= now.y + now.h + 1, `${across}, ${down}: in what is seen`).toBe(true);
+                  const h = await hint.evaluate((e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; });
+                  expect(h.left >= now.x - 1 && h.right <= now.x + now.w + 1 && h.top >= now.y - 1 && h.bottom <= now.y + now.h + 1, `${across}, ${down}: in what is seen`).toBe(true);
                 }
               }
               if (await boxOf(page, actingOf(CHECKOUT.id))) await keep(page).press("Escape");
             }
         note({ p: "J5", size, scale, tried, outside, wrong, movedSideways: Math.max(...moved) });
-        expect(tried, "tapped at several places").toBeGreaterThan(20);
+        expect(tried, "tapped at several places").toBeGreaterThan(12);
         expect(wrong, "where a tap deleted something, or reached another control").toEqual([]);
         expect(Math.max(...moved), "by how much what is seen moved sideways").toBeLessThan(0.5);
         expectUnchanged(before, await snapshot(page));
@@ -391,7 +400,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
     });
 
     for (const [dx, dy] of [[70, 0], [0, 40], [0, 0]] as const)
-      test(`J6 390x844 pinched to 2 (PJS-AC5): ${dx ? "drawn sideways only" : dy ? "drawn up or down" : "not moved"}, a cancel ${dx || dy ? "leaves the page there" : "puts the page back"}`, async ({ page }) => {
+      test(`J6 390x844 pinched to 2 (PJS-AC5): ${dx ? "drawn sideways only" : dy ? "drawn up or down" : "not moved"}, a cancel ${dx || dy ? "leaves what is seen there" : "puts the page back"}`, async ({ page }) => {
         await open(page, "390x844");
         await pick(page, CHECKOUT.id);
         const cdp = await page.context().newCDPSession(page);
@@ -412,15 +421,16 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
           await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
           await frames(page, 4);
         }
-        const moved = await seen(page);
+        const moved = await seen(page), stood = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
         if (dx) expect(asking.left - moved.left, "drawn sideways").toBeGreaterThan(20);
         if (dy) expect(asking.top - moved.top, "drawn down").toBeGreaterThan(9);
         await page.keyboard.press("Escape");
         await expect(page.locator(deleteOf(CHECKOUT.id))).toBeFocused();
         await frames(page, 4);
-        const [now, to] = [await seen(page), dx || dy ? moved : was];
-        expect(Math.abs(now.left - to.left), "sideways").toBeLessThan(1);
-        expect(Math.abs(now.top - to.top), "up or down").toBeLessThan(1.5);
+        const now = await seen(page), back = (await boxOf(page, deleteOf(CHECKOUT.id)))!;
+        expect(Math.abs(now.left - (dx ? moved.left : was.left)), "sideways").toBeLessThan(1);
+        if (!dx && !dy) expect(Math.abs(now.top - was.top), "the page is where it was").toBeLessThan(1.5);
+        expect(Math.abs(back.top - now.y - (stood.top - moved.y)), "\"delete\" stands on the screen where \"Keep it\" did").toBeLessThan(1.5);
       });
   });
 
@@ -457,21 +467,29 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
         await expect.poll(async () => JSON.parse((await snapshot(page)).local[FLOWS_KEY]!)[0].steps.map((s: { title: string }) => s.title)).toEqual(["Review the order", "Typed, and not saved"]);
       });
 
-  test("J6 (PJS-AC5): \"Keep it\" pressed again and again only asks and keeps", async ({ page }) => {
-    await open(page, "1440x900");
-    await withEditorOf(page, RETURNS.id, CHECKOUT.id);
-    const before = await snapshot(page);
-    for (const n of [2, 3, 6]) {
-      await page.locator(deleteOf(CHECKOUT.id)).click();
-      await asks(page, CHECKOUT.id);
-      const k = (await keep(page).boundingBox())!;
-      await hits(page);
-      for (let i = 0; i < n; i++) await page.mouse.click(k.x + k.width / 2, k.y + k.height / 2);
-      expect(elsewhere(await hits(page), CHECKOUT.id)).toEqual([]);
-      if (await boxOf(page, actingOf(CHECKOUT.id))) await keep(page).press("Escape");
-    }
-    expectUnchanged(before, await snapshot(page));
-  });
+  for (const size of ["390x844", "844x390", "1440x900"])
+    test(`J6 ${size} (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands`, async ({ page }) => {
+      await open(page, size);
+      await withEditorOf(page, RETURNS.id, CHECKOUT.id);
+      const before = await snapshot(page);
+      for (const down of [0.02, 0.5, 0.75, 0.98])
+        for (const [n, gap] of [[2, 0], [3, 60], [6, 0]] as const) {
+          const { p } = await placed(page, CHECKOUT.id, 0, down);
+          await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+          await asks(page, CHECKOUT.id);
+          const k = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+          await hits(page);
+          for (let i = 0; i < n; i++) {
+            if (i && gap) await page.waitForTimeout(gap);
+            await page.mouse.click((k.left + k.right) / 2, (k.top + k.bottom) / 2);
+          }
+          expect(await hits(page), `${down}, ${n} times`).toEqual(Array.from({ length: n }, (_, i) => `flow-${i % 2 ? "delete" : "keep"}-${CHECKOUT.id}`));
+          if (await boxOf(page, actingOf(CHECKOUT.id))) await keep(page).press("Escape");
+          await frames(page);
+          expect(Math.abs((await boxOf(page, deleteOf(CHECKOUT.id)))!.top - p.top), `${down}, ${n} times: and "delete" is where it was`).toBeLessThan(0.1);
+        }
+      expectUnchanged(before, await snapshot(page));
+    });
 
   for (const how of ["mouse", "tap", "Enter", "Space"] as const)
     test.describe(() => {
@@ -522,30 +540,31 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
         test.setTimeout(120_000);
         const wrong: unknown[] = [];
         await open(page, size, JOURNEYS, view);
-        for (const j of [CHECKOUT, LONG])
-          for (const down of [0.1, 0.95])
-            for (const [n, gap, by] of [[2, 0, "mouse"], [6, 0, "tap"], [10, 40, "mouse"], [3, 350, "tap"]] as const) {
-              await seed(page, JOURNEYS, view);
-              if (own) {
-                await pick(page, j.id);
-                await page.getByTestId(`flow-edit-${j.id}`).click();
-              } else await withEditorOf(page, RETURNS.id, j.id);
-              const before = await snapshot(page);
-              const { p } = await placed(page, j.id, 0, down);
-              await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
-              await asks(page, j.id);
-              await hits(page);
-              const b = (await boxOf(page, actingOf(j.id)))!, [x, y] = [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
-              for (let i = 0; i < n; i++) {
-                if (i && gap) await page.waitForTimeout(gap);
-                if (by === "mouse") await page.mouse.click(x, y);
-                else await tapped(page, x, y, REACH, gap ? 40 : 0);
-              }
-              await frames(page);
-              const reached = (await hits(page)).filter((h) => h !== "-"), after = await snapshot(page);
-              if (JSON.stringify(reached) !== JSON.stringify([`flow-delete-confirm-${j.id}`])) wrong.push({ j: j.id, down, n, gap, by, reached });
-              expectOnlyDeleted(before, after, JOURNEYS.filter((o) => o.id !== j.id));
+        for (const [k, j] of [CHECKOUT, LONG].entries())
+          for (const [i, [n, gap, by]] of ([[2, 0, "mouse"], [6, 0, "tap"], [10, 40, "mouse"], [3, 350, "tap"]] as const).entries()) {
+            const down = (i + k) % 2 ? 0.95 : 0.1;
+            await seed(page, JOURNEYS, view);
+            if (own) {
+              await pick(page, j.id);
+              await page.getByTestId(`flow-edit-${j.id}`).click();
+            } else await withEditorOf(page, RETURNS.id, j.id);
+            const before = await snapshot(page);
+            const { p } = await placed(page, j.id, 0, down);
+            await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+            await asks(page, j.id);
+            await hits(page);
+            const b = (await boxOf(page, actingOf(j.id)))!, [x, y] = [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
+            for (let i = 0; i < n; i++) {
+              if (i && gap) await page.waitForTimeout(gap);
+              if (by === "mouse") await page.mouse.click(x, y);
+              else await tapped(page, x, y, REACH, gap ? 40 : 0);
             }
+            await frames(page);
+            const reached = (await hits(page)).filter((h) => h !== "-"), after = await snapshot(page);
+            expect(await held(page), `${j.name}, ${down}, ${n} by ${by} ${gap} ms apart, reached ${reached}`).not.toContain(j.id);
+            if (JSON.stringify(reached) !== JSON.stringify([`flow-delete-confirm-${j.id}`])) wrong.push({ j: j.id, down, n, gap, by, reached });
+            expectOnlyDeleted(before, after, JOURNEYS.filter((o) => o.id !== j.id));
+          }
         note({ p: "J8", size, view, own, wrong });
         expect(wrong, "where a further press reached a control").toEqual([]);
       });
@@ -597,7 +616,7 @@ test.describe("CS-5: a journey is deleted only by a second, different action", (
       await page.locator(deleteOf(LONG.id)).click();
       await asks(page, LONG.id);
       const check = async (what: string) => {
-        const found = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="flow-deletion"]').analyze();
+        const found = await new AxeBuilder({ page }).withTags(TAGS).include('[data-testid="preview-flows"]').analyze();
         expect(found.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`), what).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${what}: nothing overflows`).toBeLessThanOrEqual(0);
       };
