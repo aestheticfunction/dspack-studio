@@ -102,6 +102,8 @@ function seenNow() {
   return { left: v.offsetLeft, top: Math.max(v.offsetTop, bar), bottom: v.offsetTop + v.height };
 }
 
+const nameOf = (flow: Flow) => flow.name.trim() || flow.id;
+
 /** What deleting a flow takes with it, and what it does not. */
 function whatGoes(flow: Flow, unsaved: boolean): string {
   const n = flow.steps.length;
@@ -226,6 +228,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
     setFlowPos((pos) => pos ?? { flowId: firstFlowId, stepIndex: 0 });
   }, [focus, firstFlowId]);
 
+  const askedAbout = flows.find((f) => f.id === deletion?.id); // by its present name: it can be renamed while asked about
   const asking = deletion !== null && !deletion.over && currentFlow?.id === deletion.id;
   // Before anything is drawn: the button pressed, "delete" or "Keep it", stays where it is on the screen, and the other of the
   // two has the focus. The question goes below it, or above when there is more room there. The page is moved up or down only,
@@ -326,7 +329,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   const askToDelete = (flow: Flow) => {
     holdCell();
     setPlaced(null);
-    setDeletion({ id: flow.id, name: flow.name.trim() || flow.id });
+    setDeletion({ id: flow.id, name: nameOf(flow) });
   };
   const keepFlow = () => {
     holdCell();
@@ -341,7 +344,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
   };
   const confirmDelete = (flow: Flow) => {
     holdPlace();
-    setDeletion((d) => d && { ...d, over: "deleting" });
+    setDeletion({ id: flow.id, name: nameOf(flow), over: "deleting" });
     void deleteFlow(flow.id);
   };
 
@@ -579,7 +582,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
                     style={{ gridArea: "1 / 1", minHeight: TARGET, color: "var(--err)", visibility: asking ? "hidden" : undefined }}
                     onClick={() => askToDelete(currentFlow)}
                     data-testid={`flow-delete-${currentFlow.id}`}
-                    aria-label={`delete ${currentFlow.name.trim() || currentFlow.id}`}
+                    aria-label={`delete ${nameOf(currentFlow)}`}
                   >
                     delete
                   </button>
@@ -610,7 +613,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
                   </p>
                 )}
                 <strong id="flow-deletion-title" style={{ color: "var(--fg)" }}>
-                  Delete “{deletion.name}”?
+                  Delete “{nameOf(currentFlow)}”?
                 </strong>
                 <p id="flow-deletion-words" style={{ margin: "4px 0 10px" }}>
                   {whatGoes(currentFlow, draft?.id === currentFlow.id && JSON.stringify(draft) !== JSON.stringify(draftFrom(currentFlow)))}
@@ -627,13 +630,13 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
             )}
             {deletion && !asking && (
               <div ref={deletionBox} role="status" tabIndex={-1} style={{ ...deletionPlace, order: placed?.above ? 1 : 3, border: "1px solid var(--line)" }}>
-                {!flows.some((f) => f.id === deletion.id)
+                {!askedAbout
                   ? `Deleted “${deletion.name}”. Every surface stays in the project.`
                   : deletion.over !== "deleting"
-                    ? `“${deletion.name}” is kept.`
+                    ? `“${nameOf(askedAbout)}” is kept.`
                     : deletion.issue === undefined
-                      ? `Deleting “${deletion.name}”…`
-                      : `“${deletion.name}” is still here. ${deletion.issue}`}
+                      ? `Deleting “${nameOf(askedAbout)}”…`
+                      : `“${nameOf(askedAbout)}” is still here. ${deletion.issue}`}
               </div>
             )}
           </div>
