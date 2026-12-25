@@ -14,6 +14,8 @@ export const confirmCss = `
 .cf > .cf__act { grid-row: 3; grid-column: 1; justify-self: start; text-align: left; }
 .cf > .cf__keep { grid-row: 3; grid-column: 3; justify-self: stretch; }
 .cf > .cf__ghost { grid-row: 3; grid-column: 3; visibility: hidden; height: 0; min-height: 0; padding-block: 0; border-block: 0; }
+/* With the words above, a button that takes more lines grows up from the row, not down past the safe choice and out of view. */
+.cf[data-form="over"] > :is(.cf__act, .cf__keep) { align-self: end; }
 .cf[data-swapped] { grid-template-columns: fit-content(calc(50% - 18px)) 36px minmax(0, 1fr); }
 .cf[data-swapped] > .cf__act { grid-column: 3; justify-self: end; }
 .cf[data-swapped] > :is(.cf__keep, .cf__ghost) { grid-column: 1; }

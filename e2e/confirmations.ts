@@ -393,7 +393,8 @@ export async function points(page: Page, q: string, p: Box, outside: boolean): P
   return [...on, ...near.filter((_, i) => free[i])];
 }
 
-export const GAPS = [0, 0, 10, 20, 30, 40, 60, 90, 150, 250, 350];
+/** Between two presses, in ms. CSA_GAPS: evidence sweeps only. */
+export const GAPS = JSON.parse(process.env.CSA_GAPS ?? "[0, 0, 10, 20, 30, 40, 60, 90, 150, 250, 350]") as number[];
 export const HOLDS = [0, 0, 40, 80];
 /** Press one place `n` times. With no gap and no hold, the whole sequence is handed to the browser at once. */
 export async function pressed(page: Page, cdp: CDPSession, how: "mouse" | "tap", x: number, y: number, n: number, gap: number, hold: number, radius = REACH) {

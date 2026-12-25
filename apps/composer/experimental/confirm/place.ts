@@ -76,8 +76,9 @@ export interface Placed {
   /** How well it serves, 0 the best: up to 3 the person sees both buttons, or the safe choice and the words that say where the other is. */
   tier: number;
 }
-/** The highest tier in which the person is shown, or told, where both buttons are. */
-export const TOLD = 3;
+/** Up to this tier both buttons are seen; in the next, the words that say where the acting button is. */
+const BOTH = 2;
+const TOLD = 3;
 
 const down = (b: Box, by: number): Box => ({ ...b, top: b.top + by, bottom: b.bottom + by });
 
@@ -106,7 +107,7 @@ export function placeOver(shapes: readonly Shape[], pressed: Box, room: Room): P
   const some = safe.length ? safe : all;
   const from = some.some((s) => s.says) ? some.filter((s) => s.says) : some;
   const best = from.find((s) => s.whole) ?? from.reduce((a, b) => (b.seen > a.seen + 0.5 ? b : a));
-  return { form: best.form, top: best.top, tier: !best.clear ? 5 : best.whole ? 0 : best.both ? 2 : best.says ? TOLD : 4 };
+  return { form: best.form, top: best.top, tier: !best.clear ? 5 : best.whole ? 0 : best.both ? BOTH : best.says ? TOLD : 4 };
 }
 
 /**
@@ -126,7 +127,7 @@ export function placeUnder(shapes: readonly Shape[], pressed: Box, room: Room, n
       const covers = top <= last + 0.5 && top >= first - 0.5;
       if ((!stays && !covers) || !clear(down(s.acting, top), pressed)) continue;
       const seen = (from: number, to: number) => top + from >= room.top - 0.5 && top + to <= room.foot + 0.5;
-      const tier = seen(0, s.height) ? (stays ? 0 : 1) : !covers ? 5 : seen(buttons.top, buttons.foot) ? 2 : seen(says.top, says.foot) ? 3 : 4;
+      const tier = seen(0, s.height) ? (stays ? 0 : 1) : !covers ? 5 : seen(buttons.top, buttons.foot) ? BOTH : seen(says.top, says.foot) ? TOLD : 4;
       const by = Math.abs(top - natural);
       if (!best || tier < best.tier || (tier === best.tier && by < best.by - 0.5)) best = { form: s.form, top, tier, by };
     }
@@ -161,12 +162,32 @@ export function placeNear(shapes: readonly Shape[], pressed: Box | null, room: R
       const whole = top >= room.top - 0.5 && top + s.height <= room.foot + 0.5;
       const both = top + buttons.top >= room.top - 0.5 && top + buttons.foot <= room.foot + 0.5;
       const covers = !!pressed && top <= middle + 0.5 && top + s.height >= middle - 0.5;
-      const tier = whole && cover && covers ? 0 : whole ? 1 : both ? 2 : top + says.top >= room.top - 0.5 && top + says.foot <= room.foot + 0.5 ? 3 : 4;
+      const tier = whole && cover && covers ? 0 : whole ? 1 : both ? BOTH : top + says.top >= room.top - 0.5 && top + says.foot <= room.foot + 0.5 ? TOLD : 4;
       const by = Math.abs(top - natural);
       if (!best || tier < best.tier || (tier === best.tier && (shares < best.shares || (shares === best.shares && by < best.by - 0.5)))) best = { form: s.form, top, tier, by, shares };
     }
   }
   return best ? { form: best.form, top: best.top, tier: best.tier } : { form: shapes[0]!.form, top: natural, tier: 6 };
+}
+
+/**
+ * How the question stands to the control that asked it: `instead` of it, the safe choice in its place; `under` it, the control staying, a toggle that
+ * cancels; `over` a bar whose place it takes, the acting button above the bar; `elsewhere`, in a panel that the control opened.
+ */
+export type Stand = "instead" | "under" | "over" | "elsewhere";
+
+/**
+ * The way the question is to stand, of those it can be drawn in, and where. The acting button to the side of the pressed box first, because then it stays
+ * clear however the page is scrolled after: in the control's own place whenever both buttons are then seen; else if that serves as well as any other way.
+ */
+export function choose(stand: Stand, shapes: readonly Shape[], pressed: Box | null, room: Room, natural: number, cover = false): Placed {
+  const among = (some: readonly Shape[]) =>
+    stand === "elsewhere" || !pressed ? placeNear(some, pressed, room, natural, cover) : stand === "under" ? placeUnder(some, pressed, room, natural) : placeOver(some, pressed, room);
+  const any = among(shapes);
+  const sideways = pressed ? shapes.filter((s) => beside(s.acting, pressed)) : [];
+  if (!sideways.length) return any;
+  const first = among(sideways);
+  return first.tier <= any.tier || (stand !== "elsewhere" && first.tier <= BOTH) ? first : any;
 }
 
 /** Where a box lies when some of it is outside what is seen, in words; "" when all of it is seen. */

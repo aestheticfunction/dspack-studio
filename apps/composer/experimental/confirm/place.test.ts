@@ -1,6 +1,6 @@
 /** CSA-1 (F-6, F-7, N-13): where a question may stand once a control has been pressed (place.ts). Boxes only. */
 import { describe, expect, it } from "vitest";
-import { GAP, NARROWEST, aboveOrBelow, aside, beside, clear, columns, outside, placeNear, placeOver, placeUnder, type Box, type Shape } from "./place";
+import { GAP, NARROWEST, aboveOrBelow, aside, beside, choose, clear, columns, outside, placeNear, placeOver, placeUnder, type Box, type Shape } from "./place";
 
 const box = (left: number, top: number, width: number, height = 44): Box => ({ left, top, right: left + width, bottom: top + height });
 const moved = (b: Box, by: number): Box => ({ ...b, top: b.top + by, bottom: b.bottom + by });
@@ -179,5 +179,39 @@ describe("outside", () => {
     expect(outside(box(120, 280, 100), seen)).toBe("below");
     expect(outside(box(0, 60, 120), seen)).toBe("above, to the left");
     expect(outside(box(250, 120, 100), seen)).toBe("to the right");
+  });
+});
+
+describe("choose: which of the ways it can be drawn", () => {
+  /** The acting button above the safe choice, across the row. */
+  const above: Shape = { form: "above", height: 230, acting: box(16, 100, 300), safe: box(230, 180, 144) };
+  it("the acting button to the side, wherever both buttons are then seen, though another way shows more", () => {
+    for (const at of [110, 300, 500, 656]) expect(choose("instead", [above, over], box(230, at, 144), room, 0).form).toBe("over");
+    expect(choose("under", [{ ...apart, safe: box(230, 6, 144) }, over], box(230, 300, 90), room, 352).form).toBe("over");
+  });
+  it("another way when only that shows both: clear and in view comes before outside what is seen (section 5)", () => {
+    const tall: Shape = { ...over, height: 280, acting: box(16, 150, 140, 120) };
+    expect(choose("instead", [tall, above], box(230, 300, 144), room, 0).form).toBe("over");
+    expect(choose("instead", [tall, above], box(230, 640, 144), room, 0).form).toBe("above");
+  });
+  it("from elsewhere, to the side only if that serves as well", () => {
+    const pressed = box(20, 300, 200);
+    const side: Shape = { form: "side", height: 580, acting: box(260, 520, 100), safe: box(16, 520, 100) };
+    const low: Shape = { form: "low", height: 640, acting: box(260, 580, 100), safe: box(16, 580, 100) };
+    const plain: Shape = { form: "plain", height: 580, acting: box(16, 520, 180), safe: box(230, 520, 144) };
+    expect(choose("elsewhere", [plain, side], pressed, room, 110).form).toBe("side");
+    expect(choose("elsewhere", [plain, low], pressed, room, 110).form).toBe("plain");
+  });
+  it("whatever is pressed and however it is asked, the acting button is clear", () => {
+    for (const stand of ["instead", "over", "under", "elsewhere"] as const)
+      for (let at = 60; at <= 720; at += 11) {
+        const pressed = box(230, at, 144);
+        const ways = [over, under, above, { ...apart, safe: box(230, 6, 144) }];
+        const { form, top } = choose(stand, ways, pressed, room, at + 52);
+        expect(clear(moved(ways.find((w) => w.form === form)!.acting, top), pressed), `${stand} ${at}`).toBe(true);
+      }
+  });
+  it("asked by a key, it is only brought into view", () => {
+    expect(choose("instead", [over], null, room, 600)).toMatchObject({ form: "over", top: 500 });
   });
 });

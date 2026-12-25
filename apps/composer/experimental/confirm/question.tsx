@@ -14,8 +14,8 @@
  * - Escape cancels the question and nothing around it.
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
-import { GAP, type Box } from "./place";
-import { bring, focusStill, putQuestion, unput, type Put, type Stand } from "./put";
+import { GAP, type Box, type Stand } from "./place";
+import { bring, focusStill, putQuestion, unput, type Put } from "./put";
 
 interface Asked {
   id: string;
