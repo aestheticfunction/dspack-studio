@@ -286,6 +286,8 @@ export const CONTROLS: Record<string, Control> = {
         await page.getByTestId("build-run").click();
         await expect(page.getByTestId(`build-accept-${n}`)).toBeVisible({ timeout: 30_000 });
       }
+      // What was said of the new project stands in the draft's bar, and goes by itself: the page is then shorter, though no control moves.
+      await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 20_000 });
     },
     opener: id("bw-draft-discard"),
     acting: id("bw-draft-discard-confirm"),

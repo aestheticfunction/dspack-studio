@@ -24,6 +24,7 @@ import type { Page } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
 import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, saw, scrolls, seen, settled, states, toStates, watched, withdrawals } from "./confirmations";
+import { newProject, openNew, start, stubModel } from "./v5";
 import { draftFrom, openVersionMenu, showInspector } from "./workspace";
 
 test.describe.configure({ mode: "parallel" });
@@ -416,6 +417,30 @@ test.describe("the phone's sheet", () => {
     await expect(page.getByTestId("approve-confirm"), "approval was never asked about").toHaveCount(0);
     expect(await asked(page, c)).toBe(false);
   });
+});
+
+test("Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves", async ({ page }) => {
+  test.setTimeout(120_000);
+  const c = CONTROLS["Discard a draft"]!;
+  await page.setViewportSize({ width: 320, height: 568 });
+  await start(page, { models: ["scripted", "hosted-ai"] });
+  await stubModel(page, "ex.expense-report-form", "structured-input");
+  await newProject(page, "Drafts");
+  await openNew(page, "screen");
+  await page.getByTestId("build-prompt").fill("expense form");
+  await page.getByTestId("build-run").click();
+  await expect(page.getByTestId("build-accept-1")).toBeVisible({ timeout: 30_000 });
+  const toast = page.getByTestId("toast");
+  await expect(toast, "it is still said, in the bar").toHaveAttribute("data-placed", "docked");
+  await page.locator(c.opener).click();
+  await frames(page, 3);
+  const at = async () => [await boxOf(page, c.acting), await boxOf(page, c.safe)].map((b) => [b!.left, b!.top, b!.right, b!.bottom].map(Math.round));
+  const before = await at();
+  await expect(toast, "still there when the question was open").toHaveCount(1);
+  await page.mouse.move(1, 1); // over nothing that would hold it
+  await expect(toast).toHaveCount(0, { timeout: 20_000 });
+  await frames(page, 3);
+  expect(await at()).toEqual(before);
 });
 
 test("Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed", async ({ page }) => {
