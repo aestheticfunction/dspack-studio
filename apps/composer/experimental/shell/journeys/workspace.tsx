@@ -42,6 +42,8 @@ import { keepSelection, lastSelection, type Mode, type Selection, type Stop } fr
 import { alreadyKept, discard, isDiscarded, keepable, notKept, settled, useDiscardVersion } from "./unkept";
 import { LazyThumb, drawnAs, useRegistryId } from "./canvas";
 import { WORKSPACE_CSS } from "./workspace-css";
+import { confirmCss } from "../../confirm/confirm-css";
+import { AnsweredOver } from "../../confirm/question";
 import { SHELL_CSS } from "../shell-ui";
 import { Home } from "./home";
 import { NewDialog, type NewKind } from "./new-dialog";
@@ -1279,16 +1281,19 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
             onClose={narrow ? () => closePanel("inspector") : undefined}
             onBuildForStep={buildForStep}
             onSelectStep={(at) => journey && setSel({ kind: "journey", id: journey.id, at })}
-            onStepRemoved={() =>
+            onStepRemoved={(byKey) =>
               // Back to the strip, on the step that took its place; on a phone the Inspector is the sheet in front.
               focusLater(() => {
                 const sheetTitle = narrow ? document.getElementById(inspectorTitle) : null;
                 return sheetTitle ?? document.querySelector<HTMLElement>('[data-testid="bw-strip"]') ?? document.querySelector<HTMLElement>('[data-testid="bw-add-step"]');
-              })
+                // By a pointer the page stays where it is: what the question held is still under it.
+              }, { preventScroll: !byKey })
             }
-            onRemoved={() => {
+            onRemoved={(byKey) => {
               choose({ kind: "build" });
-              focusLater(() => document.getElementById(`${ids}-list`), { frames: 1 });
+              // On a phone the list may be closed: then on the words that say it is done.
+              const seen = (el: HTMLElement | null) => (el?.getClientRects().length ? el : null);
+              focusLater(() => seen(document.getElementById(`${ids}-list`)) ?? document.querySelector<HTMLElement>('[data-testid="confirm-answer-over"]'), { frames: 1, preventScroll: !byKey });
             }}
           />
         </StepSource.Provider>
@@ -1393,7 +1398,8 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     <div ref={frameRef} className="bw" data-testid="build-frame" data-layout={layout} data-frame={frameMode} data-mode={mode} style={{ ["--bw-top" as string]: `${top}px` }}>
       {/* The shell's buttons, dialogs and menus, then the workspace's own rules over them. Build used to sit inside the
           older studio page, which brought the shell's stylesheet; now the workspace brings it. */}
-      <style>{SHELL_CSS + WORKSPACE_CSS}</style>
+      <style>{SHELL_CSS + WORKSPACE_CSS + confirmCss}</style>
+      <AnsweredOver />
       <div ref={setBar} className="bw-toolbar" data-testid="build-toolbar" data-stops={showingJourney || undefined} data-journey={journey ? true : undefined} data-compact={compact || undefined}>
         {compact && journey ? (
           // B1: the name block is the list's opener. Its button lies under the two headings and covers the block, so the

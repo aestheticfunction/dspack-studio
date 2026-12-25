@@ -51,6 +51,8 @@ interface Control {
   opener: string;
   acting: string;
   safe: string;
+  /** The control stays while it asks, and cancels: the question opens under it, and the page may be scrolled by the least that shows it. */
+  stays?: true;
   /** What the control's act may change, item by item, in order. */
   items: (page: Page) => Promise<unknown[]>;
 }
@@ -197,6 +199,7 @@ const CONTROLS: Record<string, Control> = {
   "State Remove…": {
     finding: "IS-RL-16",
     ready: states,
+    stays: true,
     opener: id("state-remove"),
     acting: id("state-remove-confirm"),
     safe: `${id("state-remove-panel")} button:not(.cl-tool--danger)`,
@@ -252,6 +255,7 @@ const CONTROLS: Record<string, Control> = {
   "A data field's Remove": {
     finding: "N-9",
     ready: dataFields,
+    stays: true,
     opener: id("data-field-floor-remove"),
     acting: id("data-field-floor-remove-confirm"),
     safe: id("data-field-floor-keep"),
@@ -260,6 +264,7 @@ const CONTROLS: Record<string, Control> = {
   "Structure Remove": {
     finding: "CS-1",
     ready: structure,
+    stays: true,
     opener: id("tt-remove"),
     acting: id("tt-remove-confirm"),
     safe: `${id("tt-remove-panel")} button:not(.cl-tool--danger)`,
@@ -393,7 +398,10 @@ async function brought(page: Page, q: string, down: number) {
 async function points(page: Page, q: string, p: Box, outside: boolean): Promise<Array<readonly [number, number]>> {
   const [cx, cy] = [(p.left + p.right) / 2, (p.top + p.bottom) / 2];
   const inside = [[cx, cy], [p.left + 1, cy], [p.right - 1, cy], [cx, p.top + 1], [cx, p.bottom - 1], [p.left + 6, p.top + 6]] as const;
-  if (!outside) return [...inside];
+  // Not an edge that something else covers (a panel's tabs, over what is scrolled under them): a press there is another control's.
+  const own = await page.evaluate(([s, pts]) => (pts as Array<[number, number]>).map(([x, y]) => !!document.elementFromPoint(x, y)?.closest(s as string)), [q, inside.map((x) => [...x])] as const);
+  const on = inside.filter((_, i) => own[i]);
+  if (!outside) return on;
   const near = [[p.left - 6, cy], [p.right + 6, cy], [p.left - 15, cy], [p.right + 15, cy], [cx, p.bottom + 6], [cx, p.bottom + 15], [cx, p.top - 15], [p.left - 10, p.bottom + 10]] as const;
   const free = await page.evaluate(
     ([s, pts, reach]) => {
@@ -407,7 +415,7 @@ async function points(page: Page, q: string, p: Box, outside: boolean): Promise<
     },
     [q, near.map((x) => [...x]), REACH + 2] as const,
   );
-  return [...inside, ...near.filter((_, i) => free[i])];
+  return [...on, ...near.filter((_, i) => free[i])];
 }
 
 const GAPS = [0, 0, 10, 20, 30, 40, 60, 90, 150, 250, 350];
@@ -467,6 +475,9 @@ async function repeated(page: Page, name: string, how: "mouse" | "tap", downs: r
     const closest = (await saw(page)).sort((a, b) => (a.outside ? CLEAR : Math.max(a.aside, a.away)) - (b.outside ? CLEAR : Math.max(b.aside, b.away)))[0];
     if (closest) near.push(closest.outside ? CLEAR : Math.max(closest.aside, closest.away));
     if (!closest || near.at(-1)! < CLEAR - 0.6) wrong.push({ down, clearance: closest ?? "never seen" });
+    // Where the control was: the safe choice, exactly; or the control itself, moved by no more than shows the question.
+    const held = Math.abs(((await boxOf(page, c.opener)) ?? (await boxOf(page, c.safe)))!.top - p.top);
+    if (!c.stays && held > 1.5) wrong.push({ down, placeMoved: held });
     const during = await seen(page);
     if (Math.abs(during.left - view.left) > 0.6) wrong.push({ down, movedSideways: during.left - view.left });
     await cancel(page, c);
@@ -487,8 +498,9 @@ async function repeated(page: Page, name: string, how: "mouse" | "tap", downs: r
       if (reached.length > 1) await page.waitForTimeout(40); // what an act stores is stored a moment later
       const other = reached.filter((h) => h !== "-" && h !== safeName && !c.opener.includes(`"${h}"`));
       const changed = JSON.stringify(await c.items(page)) !== before;
-      if (changed || other.length) wrong.push({ down, at: [Math.round(x - now.left), Math.round(y - now.top)], n, gap, hold, reached, changed });
-      if (changed) return { tried, opened, near, wrong };
+      const lost = !(await asked(page, c)) && !(await page.locator(c.opener).isVisible());
+      if (changed || lost || other.length) wrong.push({ down, at: [Math.round(x - now.left), Math.round(y - now.top)], n, gap, hold, reached, changed, lost });
+      if (changed || lost) return { tried, opened, near, wrong };
       await cancel(page, c);
       if (Math.abs(((await boxOf(page, c.opener))?.top ?? 0) - now.top) > 1.5) await brought(page, c.opener, down);
     }
@@ -559,6 +571,8 @@ test.describe("a page pinched larger", () => {
           safe[0] ??= await recorded(page, c.safe);
           const [now, a, s] = [await seen(page), (await boxOf(page, c.acting))!, (await boxOf(page, c.safe))!];
           if (Math.abs(now.left - v.left) > 0.6) wrong.push({ across, down, movedSideways: now.left - v.left });
+          const held = Math.abs(((await boxOf(page, c.opener)) ?? s).top - p.top);
+          if (Math.abs(now.y - v.y) > 0.6 || (!c.stays && held > 1.5)) wrong.push({ across, down, moved: now.y - v.y, placeMoved: held });
           const gone = a.right <= now.x || a.left >= now.x + now.w || a.bottom <= now.y || a.top >= now.y + now.h;
           const clear = Math.max(p.left - a.right, a.left - p.right, p.top - a.bottom, a.top - p.bottom);
           if (!gone && clear < CLEAR - 0.6) wrong.push({ across, down, clear });
@@ -707,6 +721,42 @@ for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["320x568", "tap",
         }
         // The focus is somewhere, and named: never lost to the page.
         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+      });
+  });
+
+for (const [size, how] of [["320x568", "tap"], ["1440x900", "mouse"]] as const)
+  test.describe(`the safe choice, ${size}`, () => {
+    test.use({ hasTouch: how === "tap" });
+    for (const name of NAMES)
+      test(`Q4 ${name} ${size} (CSA-AC1, AC5): the safe choice pressed on and on by ${how} changes nothing`, async ({ page }, info) => {
+        test.setTimeout(180_000);
+        const c = CONTROLS[name]!;
+        await c.ready(page, size);
+        const cdp = await page.context().newCDPSession(page);
+        await watched(page);
+        const before = JSON.stringify(await c.items(page));
+        const reached: string[] = [];
+        for (const [down, n, gap] of [[0.2, 2, 0], [0.5, 3, 40], [0.95, 6, 60], [0.95, 2, 250]] as const) {
+          if (name === "Structure Remove") {
+            // Presses that went on to the tree may have selected another element, or left the drawer: nothing authored, and enough was pressed then.
+            if (!(await page.getByTestId("structure-ready@1").isVisible())) break;
+            await page.getByTestId("structure-ready@1").click();
+          }
+          await brought(page, c.opener, down);
+          await page.locator(c.opener).click();
+          await expect(page.locator(c.acting)).toBeVisible();
+          await frames(page, 3);
+          const s = (await boxOf(page, c.safe))!;
+          await hits(page);
+          await pressed(page, cdp, how, (s.left + s.right) / 2, (s.top + s.bottom) / 2, n, gap, 0);
+          await frames(page, 3);
+          await page.waitForTimeout(40);
+          reached.push(...(await hits(page)).slice(1));
+          expect(JSON.stringify(await c.items(page)), `pressed ${n} times, ${gap} ms apart`).toBe(before);
+          if (name === "Structure Remove") continue; // a press that went on may have selected something else, or closed the drawer
+          await cancel(page, c);
+        }
+        note(info, { p: "Q4s", name, size, how, reached });
       });
   });
 

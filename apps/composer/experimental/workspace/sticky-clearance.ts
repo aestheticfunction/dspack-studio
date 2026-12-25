@@ -51,6 +51,7 @@
  *
  * No bar, layout, style or tab order changes; the bar's markup is not touched.
  */
+import { focusIsStill } from "../confirm/put";
 import { useEffect, useRef } from "react";
 
 /** The space kept between a focused control (or its guidance) and the bar, as V6's Keep bar keeps. */
@@ -204,13 +205,14 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
   /** Focus arrives in the panel: the padding is made current, and the control's guidance is watched. */
   const onFocusIn = (event: FocusEvent) => {
     measure();
-    const el = event.target instanceof Element ? event.target : null;
+    // A question that gives the focus has put itself where it is to stand, clear of what was pressed (CSA-1, F-7).
+    const el = event.target instanceof Element && !focusIsStill() ? event.target : null;
     for (const h of watchedGuidance) sizes.unobserve(h);
     watched = el;
     watchedGuidance = el ? guidanceOf(panel, el) : [];
     for (const h of watchedGuidance) sizes.observe(h);
-    revealDue = true;
-    arrived = keyed;
+    revealDue = el !== null;
+    arrived = keyed && revealDue;
     // Chromium has already scrolled the panel to the control when `focusin` is dispatched.
     lifted = panel.scrollTop < scrolled;
     soon();

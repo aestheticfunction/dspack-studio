@@ -27,6 +27,7 @@ import { canvasScopeFor, registryFor } from "./registries";
 import type { Authority } from "./authority";
 import type { CompositionReference } from "./discovery";
 import { Icon } from "./icons";
+import { useSafeChoice } from "../confirm/question";
 import { PlaygroundSession, preflight, type DisplayKind, type Preflight, type PlaygroundContext, type SessionRecord, type SessionSnapshot, type Verdict } from "./session";
 import { contractOf, defaultConditions, matchGoal, taskFor, TASKS, type Conditions, type ScriptedTask } from "./simulator";
 import type { CompletionStatus, Completeness } from "./completeness";
@@ -186,6 +187,8 @@ export function PlaygroundView(props: PlaygroundProps) {
   const [goal, setGoal] = useState("");
   const [selected, setSelected] = useState<number | null>(null);
   const [confirmWithdraw, setConfirmWithdraw] = useState(false);
+  const withdrawKeep = useRef<HTMLButtonElement>(null);
+  const withdrawAsk = useRef<HTMLButtonElement>(null);
   const [withdrawNote, setWithdrawNote] = useState<string | null>(null);
   const [testNote, setTestNote] = useState<string | null>(null);
   const [example, setExample] = useState("");
@@ -198,6 +201,8 @@ export function PlaygroundView(props: PlaygroundProps) {
   const logRef = useRef<HTMLOListElement>(null);
   const sessionRef = useRef<PlaygroundSession | null>(keep.session);
   const conditionsRef = useRef<HTMLDetailsElement>(null);
+  // CS-4: the focus on Cancel, and Escape cancels. Afterwards it is on what asked, or, the conditions closed by the withdrawal, on theirs.
+  useSafeChoice(confirmWithdraw, withdrawKeep, () => (conditionsRef.current?.open ? withdrawAsk.current : conditionsRef.current?.querySelector("summary")), () => setConfirmWithdraw(false));
   const setCondition = (task: ScriptedTask, group: string, option: string) => {
     keep.conditions = { ...keep.conditions, [task.id]: { ...conditionsOf(keep, task), [group]: option } };
     setConditionState(keep.conditions);
@@ -641,7 +646,7 @@ export function PlaygroundView(props: PlaygroundProps) {
             </p>
             {confirmWithdraw ? (
               <div className="pg-halves" data-testid="pg-withdraw-confirm">
-                <button className="cl-tool" onClick={() => setConfirmWithdraw(false)}>Cancel</button>
+                <button className="cl-tool" ref={withdrawKeep} onClick={() => setConfirmWithdraw(false)}>Cancel</button>
                 <button
                   className="cl-tool pg-danger"
                   onClick={async () => {
@@ -659,7 +664,7 @@ export function PlaygroundView(props: PlaygroundProps) {
               </div>
             ) : (
               <div className="pg-halves">
-                <button className="cl-tool" disabled={display.kind === "withdrawn"} onClick={() => setConfirmWithdraw(true)} data-testid="pg-withdraw">
+                <button className="cl-tool" ref={withdrawAsk} disabled={display.kind === "withdrawn"} onClick={() => setConfirmWithdraw(true)} data-testid="pg-withdraw">
                   Withdraw approval of {display.title}…
                 </button>
               </div>

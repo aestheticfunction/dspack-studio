@@ -1,0 +1,179 @@
+/** CSA-1 (F-6, F-7, N-13): where a question may stand once a control has been pressed (place.ts). Boxes only. */
+import { describe, expect, it } from "vitest";
+import { GAP, NARROWEST, aboveOrBelow, aside, beside, clear, columns, outside, placeNear, placeOver, placeUnder, type Box, type Shape } from "./place";
+
+const box = (left: number, top: number, width: number, height = 44): Box => ({ left, top, right: left + width, bottom: top + height });
+const moved = (b: Box, by: number): Box => ({ ...b, top: b.top + by, bottom: b.bottom + by });
+
+describe("clear of the pressed box", () => {
+  it("only at the gap or beyond, on either side", () => {
+    const pressed = box(100, 300, 250);
+    expect(beside(box(350 + GAP, 300, 100), pressed)).toBe(true);
+    expect(beside(box(350 + GAP - 1, 300, 100), pressed)).toBe(false);
+    expect(beside(box(0, 300, 100 - GAP), pressed)).toBe(true);
+    expect(aboveOrBelow(box(100, 344 + GAP, 100), pressed)).toBe(true);
+    expect(aboveOrBelow(box(100, 344 + GAP - 1, 100), pressed)).toBe(false);
+    expect(aboveOrBelow(box(100, 256 - GAP, 100), pressed)).toBe(true);
+  });
+
+  /**
+   * A browser moves a tap by up to 16 px to a control near it (Chromium). One tap, repeated: the first may be moved to the pressed box, the
+   * second to the acting button, so the two must be more than twice that apart on one axis.
+   */
+  it("further than one tap, repeated, can reach (F-6)", () => {
+    const REACH = 16;
+    const reached = (b: Box, x: number, y: number) => x >= b.left - REACH && x <= b.right + REACH && y >= b.top - REACH && y <= b.bottom + REACH;
+    const pressed = box(100, 300, 100);
+    for (const acting of [box(200 + GAP, 300, 80), box(100, 344 + GAP, 100), box(200 + GAP, 344 + GAP, 80)])
+      for (let x = 60; x <= 320; x++) for (let y = 260; y <= 460; y++) expect(reached(pressed, x, y) && reached(acting, x, y), `${x},${y}`).toBe(false);
+  });
+});
+
+describe("columns", () => {
+  const row = { left: 16, right: 374 };
+  it("the safe choice over the pressed box, the acting button beside it on the side with more room", () => {
+    expect(columns({ left: 230, right: 374 }, row, 120)).toEqual({ safe: { left: 230, right: 374 }, acting: { side: "left", width: 230 - 16 - GAP } });
+    expect(columns({ left: 16, right: 160 }, row, 120)).toEqual({ safe: { left: 16, right: 160 }, acting: { side: "right", width: 374 - 160 - GAP } });
+  });
+  it("a safe choice wider than the pressed box covers it, and grows away from the acting button first", () => {
+    const { safe, acting } = columns({ left: 200, right: 244 }, row, 90);
+    expect(safe).toEqual({ left: 200, right: 290 });
+    expect(acting).toEqual({ side: "left", width: 200 - 16 - GAP });
+    expect(columns({ left: 330, right: 374 }, row, 90).safe).toEqual({ left: 284, right: 374 });
+  });
+  it("for every width of row and place of the box: over the pressed columns, inside the row, and the acting button clear of both", () => {
+    for (let width = 180; width <= 900; width += 37)
+      for (let left = 0; left + 40 <= width; left += 13)
+        for (const wide of [32, 44, 90, 150]) {
+          const pressed = { left, right: Math.min(width, left + wide) };
+          const { safe, acting } = columns(pressed, { left: 0, right: width }, 110, 60);
+          expect(safe.left).toBeLessThanOrEqual(pressed.left);
+          expect(safe.right).toBeGreaterThanOrEqual(pressed.right);
+          expect(safe.left).toBeGreaterThanOrEqual(-0.001);
+          expect(safe.right).toBeLessThanOrEqual(width + 0.001);
+          if (acting.width) {
+            const a = acting.side === "left" ? box(0, 0, acting.width) : box(width - acting.width, 0, acting.width);
+            expect(aside(a, { left: safe.left, right: safe.right, top: 0, bottom: 44 })).toBeGreaterThanOrEqual(GAP - 0.001);
+          }
+        }
+    expect(NARROWEST).toBeGreaterThan(44);
+  });
+});
+
+/** A question 200 px tall whose words stand over its row of buttons (`over`) or under it, the acting button at the left. */
+const over: Shape = { form: "over", height: 200, acting: box(16, 150, 140), safe: box(230, 150, 144) };
+const under: Shape = { form: "under", height: 200, acting: box(16, 6, 140), safe: box(230, 6, 144) };
+/** The buttons in one column: the acting one 36 px below the safe one. */
+const apart: Shape = { form: "apart", height: 260, acting: box(16, 6 + 44 + GAP, 300), safe: box(16, 6, 300) };
+const room = { top: 100, foot: 700 };
+
+describe("placeOver: the safe choice where the control was pressed", () => {
+  it("the first shape that is wholly in view", () => {
+    for (const at of [110, 300, 480]) expect(placeOver([under, over], box(230, at, 144), room)).toEqual({ form: "under", top: at - 6 });
+    for (const at of [560, 640]) expect(placeOver([under, over], box(230, at, 144), room)).toEqual({ form: "over", top: at - 150 });
+  });
+  it("where none is, the one of which most is seen", () => {
+    const low = { top: 100, foot: 260 };
+    expect(placeOver([under, over], box(230, 110, 144), low).form).toBe("under");
+    expect(placeOver([under, over], box(230, 210, 144), low).form).toBe("over");
+  });
+  it("the safe choice's top is the pressed box's, and the acting button is clear, wherever that is", () => {
+    for (let at = 0; at <= 800; at += 7) {
+      const pressed = box(230, at, 144);
+      const { form, top } = placeOver([under, over], pressed, room);
+      const s = form === "under" ? under : over;
+      expect(top + s.safe.top).toBe(at);
+      expect(clear(moved(s.acting, top), pressed)).toBe(true);
+    }
+  });
+  it("a shape whose acting button is not clear is taken only when none is", () => {
+    const pressed = box(100, 300, 200);
+    const close: Shape = { form: "close", height: 120, acting: box(16, 6, 140), safe: box(100, 6, 200) };
+    expect(placeOver([close, { ...apart, safe: box(100, 6, 200) }], pressed, room).form).toBe("apart");
+    expect(placeOver([close], pressed, room).form).toBe("close");
+  });
+});
+
+describe("placeUnder: the question under a control that stays", () => {
+  const pressed = (at: number) => box(230, at, 90);
+  it("nothing moves when all of it is in view", () => {
+    expect(placeUnder([over, apart], pressed(300), room, 352)).toEqual({ form: "over", top: 352 });
+  });
+  it("else it is brought over the pressed place, a tap's reach around it included: no other control comes there", () => {
+    for (let at = 100; at <= 656; at += 3) {
+      const natural = at + 52;
+      const p = pressed(at);
+      const { form, top } = placeUnder([over, apart], p, room, natural);
+      const s = form === "over" ? over : apart;
+      expect(clear(moved(s.acting, top), p), `${at}`).toBe(true);
+      if (top !== natural) {
+        expect(top, `${at}`).toBeLessThanOrEqual(p.top - 15.5);
+        expect(top + s.height, `${at}`).toBeGreaterThanOrEqual(p.bottom + 15.5);
+      } else expect(top + s.height).toBeLessThanOrEqual(room.foot + 0.5);
+    }
+  });
+  it("a room too low for all of it: over the place still, with a safe choice in view", () => {
+    const low = { top: 100, foot: 260 };
+    const p = pressed(200);
+    const { form, top } = placeUnder([over, apart], p, low, 252);
+    const s = form === "over" ? over : apart;
+    expect(top).toBeLessThanOrEqual(184.5);
+    expect(top + s.safe.top).toBeGreaterThanOrEqual(low.top - 0.5);
+    expect(top + s.safe.bottom).toBeLessThanOrEqual(low.foot + 0.5);
+    expect(clear(moved(s.acting, top), p)).toBe(true);
+  });
+});
+
+describe("placeNear: the question elsewhere than the control", () => {
+  it("stays where it stands when that serves", () => {
+    expect(placeNear([over], box(230, 200, 144), room, 260)).toEqual({ form: "over", top: 260 });
+    expect(placeNear([over], null, room, 260)).toEqual({ form: "over", top: 260 });
+  });
+  it("moves by the least that shows it", () => {
+    expect(placeNear([over], box(230, 560, 144), room, 612).top).toBe(500);
+    expect(placeNear([over], null, room, 40).top).toBe(100);
+  });
+  it("a menu's item as wide as the panel: never under it, both buttons in view, for every place of the item and the question", () => {
+    for (let item = 60; item <= 640; item += 11)
+      for (let natural = -400; natural <= 1200; natural += 53) {
+        const pressed = box(20, item, 340);
+        const { top } = placeNear([over, { ...over, form: "swapped", acting: over.safe, safe: over.acting }], pressed, room, natural, true);
+        expect(clear(moved(over.acting, top), pressed), `item ${item}, natural ${natural}`).toBe(true);
+        expect(top).toBeGreaterThanOrEqual(room.top - 0.5);
+        expect(top + over.height).toBeLessThanOrEqual(room.foot + 0.5);
+      }
+  });
+  it("and on the question itself where that can be had: a repeated press meets it, not what the panel holds there", () => {
+    const pressed = box(20, 330, 340);
+    const { top } = placeNear([over], pressed, room, 120, true);
+    expect(top).toBeLessThanOrEqual(352);
+    expect(top + over.height).toBeGreaterThanOrEqual(352);
+    expect(clear(moved(over.acting, top), pressed)).toBe(true);
+  });
+  it("taller than the room: both buttons in view, and clear", () => {
+    const tall: Shape = { form: "tall", height: 500, acting: box(16, 450, 140), safe: box(230, 450, 144) };
+    const pressed = box(20, 120, 340);
+    const { top } = placeNear([tall], pressed, { top: 100, foot: 360 }, 100);
+    expect(top + 450).toBeGreaterThanOrEqual(100);
+    expect(top + 494).toBeLessThanOrEqual(360);
+    expect(clear(moved(tall.acting, top), pressed)).toBe(true);
+  });
+  it("nowhere clear in view: clear comes first, outside what is seen, and which way can be said", () => {
+    const pressed = box(0, 100, 390, 160);
+    const small = { top: 100, foot: 280 };
+    const { top } = placeNear([over], pressed, small, 90);
+    const acting = moved(over.acting, top);
+    expect(clear(acting, pressed)).toBe(true);
+    expect(outside(acting, { left: 0, right: 390, top: small.top, bottom: small.foot })).toMatch(/above|below/);
+  });
+});
+
+describe("outside", () => {
+  const seen = box(100, 100, 200, 200);
+  it("says which way, or nothing when all of it is seen", () => {
+    expect(outside(box(120, 120, 100), seen)).toBe("");
+    expect(outside(box(120, 280, 100), seen)).toBe("below");
+    expect(outside(box(0, 60, 120), seen)).toBe("above, to the left");
+    expect(outside(box(250, 120, 100), seen)).toBe("to the right");
+  });
+});

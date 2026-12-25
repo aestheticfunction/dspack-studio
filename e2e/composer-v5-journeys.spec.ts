@@ -243,6 +243,7 @@ test.describe("V5-1: journey names and results not kept", () => {
     await build(2);
     await expect(page.getByTestId("bw-unkept-2")).toHaveAttribute("aria-current", "true");
     await page.getByTestId("bw-draft-discard").click();
+    await page.getByTestId("bw-draft-discard-confirm").click();
     await expect(page.getByTestId("bw-unkept-2")).toHaveCount(0);
     await expect(page.getByTestId("build-turn-2")).toHaveCount(0);
 
@@ -280,6 +281,7 @@ test.describe("V5-1: journey names and results not kept", () => {
     await expect(page.getByTestId("bw-draft-outcome")).toHaveText("Passed every check");
     expect(await asks()).toBe(true);
     await page.getByTestId("bw-draft-discard").click();
+    await page.getByTestId("bw-draft-discard-confirm").click();
     expect(await asks()).toBe(false);
   });
 });
