@@ -938,3 +938,73 @@ lift** (PDS-D13): a small change to how the page looks, for the owner to see at 
 
 **RO-2: a fifth recorded occurrence, the second in CI**, in the first attempt at `172449a` (run 51509795151). The owner authorized one rerun of the failed `test` job on the unchanged commit; it passed every step. Section 20 stands: the cause is
 not established, the pass establishes nothing about it, and its investigation is separately authorized. Evidence: PROJECT-DELETION-SAFETY.md, section 23.
+
+## 34. Project Deletion Safety accepted, with PDS-AC2 qualified, and closed
+
+The product owner accepted the final independent review of pull request 201 ([../project-deletion-safety-revisions-review/REVIEW.md](../project-deletion-safety-revisions-review/REVIEW.md), `e17f25d`, ACCEPT) and authorized its merge, pinned to `536efd1e722ac379391daddfc7440d072928d0a7`, its verification and the formal closure. Sections 32 and 33 stand as written.
+
+It merged as `2cbb171`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51680158810). Production serves it (`caa33ea7`). The increment is closed ([PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), section 30).
+
+| | Decision |
+|---|---|
+| **IS-RL-10** | **Corrected, accepted and in production** |
+| **PDS-AC2** | **Accepted with two retained exceptions; not unconditionally satisfied.** With a Rename field open when Remove is first pressed, later taps can duplicate or export a project: **G-1**, after a cancel, tapped 2 to 4 px above Remove; **G-2**, with a name of three lines or more, where nothing is asked. No project is removed in either. **Both go to the consolidated confirmation assessment** |
+| **G-4** | **Retained as a consequence of respecting a deliberate scroll** (PDS-D10). A8 tries it with a page still coasting |
+| After the merge | An automatic review found that a page drawn sideways only is not seen as moved, so a cancel still moves it up or down. Confirmed; no data involved; an exception to PDS-AC15. Not corrected; for the owner to place, with the same assessment until then |
+| **RO-2** | Unresolved, five recorded occurrences, cause not established; both CI attempts at `172449a` preserved |
+| Retained | Every deferred finding; the performance thresholds; **A8 in full, mandatory before Pilot, not begun** |
+| Not authorized | Further implementation; the production smoke that removes a project; hosted AI; authority deployment; **the next increment** |
+
+## 35. The Consolidated Confirmation Safety Assessment accepted with amendments; CSA-0 authorized
+
+The product owner accepted the assessment's architectural direction ([../confirmation-safety-assessment/](../confirmation-safety-assessment/), preserved unedited), subject to six amendments, and authorized **CSA-0 only**: the assessment, its
+evidence and these decisions finalized and preserved. Section 34 stands as written.
+
+| | Decision |
+|---|---|
+| **OD-1** | IS-RL-12, IS-RL-13, N-9 and CS-1 to CS-4 **join the mandatory pre-Pilot scope**, with IS-RL-16 and IS-RL-11 |
+| **OD-2** | The confirmation-safety standard, as amended below |
+| **OD-3** | Examples and outline steps: a recoverable removal, with a receipt and **Put back** |
+| **OD-4** | Production corrections need separate authorization. **Journey deletion is its own priority increment, PJS-1**; the other production findings are not bundled into it |
+| **OD-5** | IS-RL-14 at the **end of CSA-2**, with no change to authority or execution. It stays outside Pilot A's connected-execution scope |
+| **OD-6** | The scope is not narrowed to desktop |
+
+| Amendment | |
+|---|---|
+| **Clearance** | 36 CSS px is the least placement clearance, **not a guarantee of safety**. The governing requirement is that repeated interaction at the first place causes no unintended consequential act, verified by behaviour. Nothing is claimed for real devices or other browsers before A8. An acting button outside what is seen stays discoverable and deliberately reachable by pointer, keyboard and assistive technology |
+| **Rapid interactions** | Verification includes no gap at all and gaps under 60 ms; what was measured is kept apart from what is not verified. No timer, ignored press or artificial delay |
+| **Recovery** | Its semantics defined before implementation: identity, content, order and relationships kept; later work never silently overwritten; **no general undo** |
+| **Classes** | Class 3 is split. **3A**, authored data, order or settings changed: mandatory for controls in scope. **3B**, navigation, a download or a removable duplicate: retained only by the owner's explicit acceptance. CS-3 is 3A |
+| **Boundaries** | The shared module owns presentation and interaction. Existing handlers keep eligibility, authority, persistence, publication and execution. No new authority mechanism, stored-format migration, runtime contract change or execution capability |
+| **Open findings** | F-7, N-13 and every other finding stay open until implemented and independently verified |
+
+| | |
+|---|---|
+| Sequence | CSA-0; **PJS-1**, separately authorized; CSA-1, shared module and questions in place; CSA-2, shared dialogs; CSA-3, recoverable removals; CSA-4, the remaining production findings, separately authorized |
+| Preserved | **G-4 as an accepted limitation**; every other reliability, performance and A8 obligation |
+| The push | `claude/happy-cori-3s891s`, documentation only, authorized with the preview Worker upload it causes, provided that receives no production traffic |
+| Not authorized | **Any implementation**; a change to application code, tests, workflows, thresholds, authority or production configuration; an implementation pull request; a merge, a production deployment, an activation |
+| Stop | Product-owner authorization of the next increment |
+
+The amended standard, the recovery contract, the revised manifest, PJS-1's proposed scope and what remains uncertain: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md).
+
+## 36. Journey deletion in production: PJS-1 authorized (25 December 2026)
+
+The product owner accepted CSA-0 at `b7f4a6b` and authorized **PJS-1 only**. Section 35 stands as written.
+
+| | Decision |
+|---|---|
+| **JD-1** | PJS-1 is authorized **across all three builds**, in `preview-view.tsx` only. A second application file, a change to storage or a wider scope stops the work for authorization |
+| **JD-2** | A confirmation may go at once after a deliberate confirmation. No timer, ignored input, debouncing or artificial delay. **Repeated interaction must not reach another consequential action** |
+| **JD-3** | For CSA-3, later: **Put back refuses, with an explanation the person can act on, when a referenced state it needs no longer exists. Receipts last for the session.** Not implemented now |
+| **JD-4** | **Discarding the outline and discarding an unkept draft screen join the mandatory pre-Pilot inventory.** Their placement is to be proposed, not implemented: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 9 |
+
+| | |
+|---|---|
+| Journey deletion | The existing semantics, storage and relationships are kept. No new recovery mechanism |
+| Evidence | Disposable local data only; normal and reduced motion; rapid and zero-gap sequences; measured results kept apart from claims about real devices |
+| If CI fails | It is preserved and the work stops for the owner's decision. No automatic rerun, RO-2 included |
+| Production | Read-only verification. No destructive test there, not on a disposable project either |
+| Authorized | A draft pull request; ordinary branch preview uploads |
+| Not authorized | CSA-1 to CSA-4; a change to storage, authority, execution, publication, approval semantics, thresholds or workflows; a merge, a production deployment, activation |
+| Stop | Independent acceptance |

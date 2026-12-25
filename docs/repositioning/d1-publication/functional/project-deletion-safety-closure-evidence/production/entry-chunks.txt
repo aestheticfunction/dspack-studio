@@ -1,0 +1,4 @@
+The entry chunks' names differ between a local build and the integration's (as at every closure). Served now against served before the merge (e8270b08), by SHA-256:
+./_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js: byte-identical to before the merge
+./_next/static/chunks/app/page-267d1ce63e7dcce8.js: byte-identical to before the merge
+./_next/static/chunks/main-app-392e6a9158150230.js: byte-identical to before the merge

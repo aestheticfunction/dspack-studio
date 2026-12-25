@@ -1,0 +1,7 @@
+checked (UTC): 2026-12-24T22:41:47Z
+commit c47790962364ace5cbe0142328a86d386433d197, parent 2cbb1718e8a2eaead6282da9544ed6231d932cda
+paths outside the review's directory: 0
+tree at e17f25de89257051dd3143063262a3b4e62f5ed9: ae469e1ec8eac251461f5ea8e1dbf375113dca95
+tree at c47790962364ace5cbe0142328a86d386433d197: ae469e1ec8eac251461f5ea8e1dbf375113dca95
+project-deletion-safety-revisions-review: 277/277 checksums, tree ae469e1ec8eac251461f5ea8e1dbf375113dca95
+project-deletion-safety-review: 210/210 checksums, tree 87bac3105b1a1cd158ab9e3dd774c3cbd94f5e7c

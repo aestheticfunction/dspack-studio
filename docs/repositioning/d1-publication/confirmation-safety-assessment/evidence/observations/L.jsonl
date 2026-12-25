@@ -1,0 +1,4 @@
+{"case":"authority-approve-1.0 > dialog","size":"390x844","places":20,"share":3,"disabledAtFirst":false,"columns":139,"rows":33,"at100ms":"acted"}
+{"case":"authority-withdraw > dialog","size":"390x844","places":20,"share":0,"disabledAtFirst":true,"columns":-12,"rows":29,"at100ms":"not pressed: they never meet"}
+{"case":"stop-concierge-test-0.9.1 > dialog","size":"390x844","places":20,"share":3,"disabledAtFirst":false,"columns":109,"rows":37,"at100ms":"acted"}
+{"case":"authority-publish > dialog","size":"390x844","places":20,"share":3,"disabledAtFirst":false,"columns":172,"rows":36,"at100ms":"acted"}

@@ -1,0 +1,3 @@
+# d6-no-focus
+2026-12-25T04:44:15.196Z {'expected': 23, 'unexpected': 1, 'flaky': 0, 'skipped': 0} 86 s
+FAILED  J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: expect(locator).toBeFocused() failed

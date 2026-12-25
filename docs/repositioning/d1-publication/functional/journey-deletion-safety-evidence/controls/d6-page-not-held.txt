@@ -1,0 +1,4 @@
+# d6-page-not-held
+2026-12-25T05:01:21.377Z {'expected': 24, 'unexpected': 2, 'flaky': 0, 'skipped': 0} 56 s
+FAILED  J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer | Error: how far the row moved
+FAILED  J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer | Error: how far the row moved

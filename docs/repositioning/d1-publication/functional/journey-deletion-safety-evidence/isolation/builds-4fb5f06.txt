@@ -1,0 +1,12 @@
+# app/views/preview-view.tsx at a455bd30 (= 4fb5f06), built again in a scratch copy: Preview's chunk is the one tested
+d65b1f04c3a25bf6f0d992c4ac21e45b0953ee6e0f494fd17cd05b49fe5e94fd  art/head-default/_next/static/chunks/414.330f200b38a75f60.js
+d65b1f04c3a25bf6f0d992c4ac21e45b0953ee6e0f494fd17cd05b49fe5e94fd  wt1/apps/composer/out/_next/static/chunks/414.330f200b38a75f60.js
+
+# built from the tree that became 4fb5f06 (6f8a0df and that change, uncommitted then)
+built from 6f8a0dfea8949e4b479d3f2990e13cfc4b994915 6 uncommitted; paths outside docs/ that differ from main 2cbb171: apps/composer/app/views/preview-view.tsx e2e/composer-agent.spec.ts e2e/composer-journey-deletion.spec.ts playwright.composer-smoke.config.ts 
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+ ✓ Compiled successfully in 27.0s
+ ✓ Compiled successfully in 29.0s
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-experimental-deploy: configs and artifact pass

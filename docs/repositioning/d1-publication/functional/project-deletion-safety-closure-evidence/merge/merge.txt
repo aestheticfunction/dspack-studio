@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-24T22:41:31Z
+merge commit 2cbb1718e8a2eaead6282da9544ed6231d932cda
+date 2026-12-24T17:41:29-05:00
+subject Merge pull request #201: Project Deletion Safety (IS-RL-10), with its targeted revisions (production)
+parents b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990 536efd1e722ac379391daddfc7440d072928d0a7
+tree 21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf
+origin/main: 2cbb1718e8a2eaead6282da9544ed6231d932cda
+accepted head tree: 21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf
+tree equal to the accepted head's
+git diff 536efd1e722ac379391daddfc7440d072928d0a7 2cbb1718e8a2eaead6282da9544ed6231d932cda: 0 lines
+PR #201 state closed merged true merged_at 2026-12-24T22:41:30Z merge_commit_sha 2cbb1718e8a2eaead6282da9544ed6231d932cda

@@ -1,0 +1,3 @@
+$ PJS_BASE=http://127.0.0.1:4411 node probes/after.mjs delete 280x653,844x390
+{"mode":"delete","sizes":"280x653,844x390","scale":"1","motion":"no-preference","cpu":"1","tried":128,"wrong":0}
+  per gap (ms): 0: 0/12, 10: 0/12, 20: 0/12, 30: 0/12, 40: 0/12, 60: 0/12, 90: 0/12, 150: 0/12, 250: 0/12, 350: 0/12, 1000: 0/4, 3000: 0/4

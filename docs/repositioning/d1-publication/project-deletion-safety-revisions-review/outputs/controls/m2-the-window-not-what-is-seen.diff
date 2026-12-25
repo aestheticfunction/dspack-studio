@@ -1,0 +1,13 @@
+diff --git a/apps/composer/app/views/projects-view.tsx b/apps/composer/app/views/projects-view.tsx
+index e4dfee83..cfc223b9 100644
+--- a/apps/composer/app/views/projects-view.tsx
++++ b/apps/composer/app/views/projects-view.tsx
+@@ -47,7 +47,7 @@ const REMOVE_AND_REACH = "calc(4em + 62px)"; // Remove's six letters, its paddin
+  */
+ function bringIntoView(e: HTMLElement) {
+   const box = e.getBoundingClientRect();
+-  const seen = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight };
++  const seen = { offsetTop: 0, height: window.innerHeight };
+   const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+   const above = box.top - Math.max(seen.offsetTop, bar);
+   const below = box.bottom + 12 - (seen.offsetTop + seen.height);

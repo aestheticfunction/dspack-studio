@@ -1,0 +1,3 @@
+$ PJS_BASE=http://127.0.0.1:4411 node probes/sweep.mjs 844x390 1.5
+{"sizes":"844x390","scale":"1.5","motion":"no-preference","cpu":"1","tried":198,"asked":91,"presses":702,"wrong":0,"sidewaysMost":0,"asideLeast":372.1}
+  per gap (ms): 0: 0/9, 10: 0/7, 20: 0/10, 30: 0/7, 40: 0/10, 60: 0/7, 90: 0/10, 150: 0/7, 250: 0/9, 350: 0/8, 1000: 0/4, 3000: 0/3

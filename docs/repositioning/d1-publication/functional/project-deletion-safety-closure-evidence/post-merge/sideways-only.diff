@@ -1,0 +1,6 @@
+694d693
+<           await drawn(0, 30);
+697d695
+<           expect(Math.abs(moved.top - asking.top), `${id}: and up or down`).toBeGreaterThan(9);
+702a701
+>           console.log('PAN', JSON.stringify({ size, id, askingMovedBy: was.top - asking.top, drawn: [asking.left - moved.left, asking.top - moved.top], cancelMovedBy: [now.left - moved.left, now.top - moved.top], shrunk }));

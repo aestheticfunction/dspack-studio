@@ -1,0 +1,25 @@
+tests failing at 172449a: in the review's run 24, in the candidate's recorded runs (final-tests-at-172449a.txt and D19-at-172449a.txt) 24; the same tests by title: True
+    D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 280x653, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 412x915, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 600x960, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar
+    D16 1024x768 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen
+    D16 1024x768 pinched to 3 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen
+    D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed
+    D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed
+    D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed
+    D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed
+    D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+    D17 390x844 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+    D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there
+    D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+    D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+    D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there
+    D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there

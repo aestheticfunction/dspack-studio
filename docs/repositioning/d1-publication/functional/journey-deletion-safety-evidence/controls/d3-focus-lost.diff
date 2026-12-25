@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -237,7 +237,7 @@
+     const [cell, box] = [deleteCell.current, deletionBox.current];
+     if (asking || !deletion) flowRow.current?.style.removeProperty("min-height");
+     if (cell && pressed.current.hold) {
+-      (cell.children[asking ? 1 : 0] as HTMLElement).focus({ preventScroll: true });
++      if (asking) (cell.children[1] as HTMLElement).focus({ preventScroll: true });
+       window.scrollBy({ top: cell.getBoundingClientRect().top - pressed.current.at, behavior: "instant" });
+     }
+     if (asking && cell && box) {

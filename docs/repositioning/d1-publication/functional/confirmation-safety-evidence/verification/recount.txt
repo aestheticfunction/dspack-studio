@@ -1,0 +1,207 @@
+# Files
+A.jsonl      72 cases
+B.jsonl      6 cases
+D.jsonl      2 cases
+K.jsonl      24 cases
+L.jsonl      4 cases
+M.jsonl      24 cases
+N.jsonl      18 cases
+N2.jsonl     18 cases
+P.jsonl      120 cases
+R.jsonl      30 cases
+S.jsonl      24 cases
+U.jsonl      1 cases
+W.jsonl      2 cases
+X.jsonl      8 cases
+edge.jsonl   4 cases
+inv.jsonl    36 cases
+near.jsonl   8 cases
+
+# inv, near: the earlier probes re-run, unpinched: did a repeated press act?
+inv IS-RL-11 1440x900 mouse did not act | places 31 with the acting button under part of the control 0 | least apart sideways 361.2
+inv IS-RL-11 1440x900 tap did not act | places 31 with the acting button under part of the control 0 | least apart sideways 361.2
+inv IS-RL-11 320x568 mouse acted | places 18 with the acting button under part of the control 3 | least apart sideways -167.8
+inv IS-RL-11 320x568 tap acted | places 18 with the acting button under part of the control 3 | least apart sideways -167.8
+inv IS-RL-11 390x844 mouse acted | places 26 with the acting button under part of the control 3 | least apart sideways -167.8
+inv IS-RL-11 390x844 tap acted | places 26 with the acting button under part of the control 3 | least apart sideways -167.8
+inv IS-RL-11t 1440x900 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways 22.9
+inv IS-RL-11t 1440x900 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways 22.9
+inv IS-RL-11t 320x568 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways -152.2
+inv IS-RL-11t 320x568 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways -152.2
+inv IS-RL-11t 390x844 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways -80.9
+inv IS-RL-11t 390x844 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways -80.9
+inv IS-RL-12a 1440x900 mouse did not act | places 16 with the acting button under part of the control 0 | least apart sideways 284.9
+inv IS-RL-12a 1440x900 tap did not act | places 16 with the acting button under part of the control 0 | least apart sideways 284.9
+inv IS-RL-12a 320x568 mouse acted | places 41 with the acting button under part of the control 3 | least apart sideways -149.7
+inv IS-RL-12a 320x568 tap acted | places 41 with the acting button under part of the control 3 | least apart sideways -149.7
+inv IS-RL-12a 390x844 mouse acted | places 32 with the acting button under part of the control 3 | least apart sideways -170
+inv IS-RL-12a 390x844 tap acted | places 32 with the acting button under part of the control 3 | least apart sideways -170
+inv IS-RL-12b 1440x900 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways 147
+inv IS-RL-12b 1440x900 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways 147
+inv IS-RL-12b 320x568 mouse did not act | places 9 with the acting button under part of the control 0 | least apart sideways -103.6
+inv IS-RL-12b 320x568 tap did not act | places 9 with the acting button under part of the control 0 | least apart sideways -103.6
+inv IS-RL-12b 390x844 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways -33.6
+inv IS-RL-12b 390x844 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways -33.6
+inv IS-RL-13a 1440x900 mouse did not act | places 6 with the acting button under part of the control 0 | least apart sideways -111.5
+inv IS-RL-13a 1440x900 tap did not act | places 6 with the acting button under part of the control 0 | least apart sideways -111.5
+inv IS-RL-13a 320x568 mouse acted | places 7 with the acting button under part of the control 1 | least apart sideways -111.5
+inv IS-RL-13a 320x568 tap acted | places 7 with the acting button under part of the control 1 | least apart sideways -111.5
+inv IS-RL-13a 390x844 mouse did not act | places 7 with the acting button under part of the control 1 | least apart sideways -111.5
+inv IS-RL-13a 390x844 tap did not act | places 7 with the acting button under part of the control 1 | least apart sideways -111.5
+inv IS-RL-13b 1440x900 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways -94.7
+inv IS-RL-13b 1440x900 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways -94.7
+inv IS-RL-13b 320x568 mouse acted | places 5 with the acting button under part of the control 2 | least apart sideways -94.7
+inv IS-RL-13b 320x568 tap acted | places 5 with the acting button under part of the control 2 | least apart sideways -94.7
+inv IS-RL-13b 390x844 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways -94.7
+inv IS-RL-13b 390x844 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways -94.7
+near data-field 320x568 mouse did not act | places 14 with the acting button under part of the control 0 | least apart sideways 4.4
+near data-field 320x568 tap acted | places 14 with the acting button under part of the control 0 | least apart sideways 4.4
+near data-field 390x844 mouse did not act | places 24 with the acting button under part of the control 0 | least apart sideways 72.3
+near data-field 390x844 tap did not act | places 24 with the acting button under part of the control 0 | least apart sideways 72.3
+near structure 320x568 mouse did not act | places 10 with the acting button under part of the control 0 | least apart sideways -44
+near structure 320x568 tap did not act | places 10 with the acting button under part of the control 0 | least apart sideways -44
+near structure 390x844 mouse did not act | places 1 with the acting button under part of the control 0 | least apart sideways 7.3
+near structure 390x844 tap did not act | places 1 with the acting button under part of the control 0 | least apart sideways 7.3
+
+# edge: IS-RL-16 at 320x568, 16 px contact
+withdraw-sample apart 18 | opened 8 | second tap on the acting button 4 | acted for real, nothing stopped: True
+restore-sample apart 29.8 | opened 14 | second tap on the acting button 1 | acted for real, nothing stopped: True
+state-remove-dependents apart 18.3 | opened 11 | second tap on the acting button 3 | acted for real, nothing stopped: True
+playground-withdraw apart 36 | opened 12 | second tap on the acting button 0 | acted for real, nothing stopped: False
+
+# L: connected dialogs, 390x844
+authority-approve-1.0 > dialog | acted
+authority-withdraw > dialog | not pressed: they never meet
+stop-concierge-test-0.9.1 > dialog | acted
+authority-publish > dialog | acted
+
+# P: pinched to 2, 12 confirmations x 5 places x 2 sizes
+sequences 120 skipped 0
+second tap on the acting button 8 {('IS-RL-12a', '390x844'): 1, ('IS-RL-12b', '390x844'): 1, ('IS-RL-13b', '390x844'): 1, ('IS-RL-13b', '1024x768'): 1, ('structure', '1024x768'): 4}
+any of five further taps 8 {('IS-RL-12a', '390x844'): 1, ('IS-RL-12b', '390x844'): 1, ('IS-RL-13b', '390x844'): 1, ('IS-RL-13b', '1024x768'): 1, ('structure', '1024x768'): 4}
+opening moved the view: sideways >1 px in 21 most 590 | vertically >1 px in 52 most 640
+of the four already corrected: sideways most 0 vertically most 640
+closing measured 93 moved vertically 29 sideways 5
+stored data changed in 2
+other controls the further taps reached:
+   ('data-field', 'data-field-roomNote-remove') 20
+   ('pg-withdraw', 'button:Cancel') 15
+   ('state-remove', 'state-remove') 10
+   ('pg-withdraw', 'pg-withdraw') 10
+   ('data-field', 'state-row-data-collection') 10
+   ('structure', 'tt-remove') 10
+   ('IS-RL-12a', 'button:Keep it') 8
+   ('IS-RL-11', 'button:Cancel') 5
+   ('state-remove', 'sheet-primary') 4
+   ('IS-RL-12a', 'import-project') 4
+   ('IS-RL-12b', 'button:Keep the draft') 3
+   ('IS-RL-12a', 'project') 2
+   ('withdraw', 'button:Keep it approved') 1
+   ('withdraw', 'test-in-playground') 1
+
+# R: pinched, two taps for real
+runs 30 acted 12
+   ('IS-RL-12a', '390x844') [(1.5, True), (2, True), (3, False)]
+   ('IS-RL-12b', '390x844') [(1.5, False), (2, True), (3, False)]
+   ('IS-RL-13b', '390x844') [(1.5, True), (2, True), (3, True)]
+   ('IS-RL-12a', '844x390') [(1.5, False), (2, True), (3, True)]
+   ('IS-RL-12a', '768x1024') [(1.5, False), (2, True), (3, True)]
+   ('IS-RL-12b', '768x1024') [(1.5, False), (2, True), (3, True)]
+   ('IS-RL-13b', '768x1024') [(1.5, False), (2, False), (3, False)]
+   ('state-remove', '768x1024') [(1.5, False), (2, False), (3, False)]
+   ('withdraw', '768x1024') [(1.5, False), (2, False), (3, False)]
+   ('IS-RL-11', '768x1024') [(1.5, False), (2, False), (3, False)]
+
+# N, N2: pinched first, then the menu, then its item twice
+N tried {'IS-RL-12a': 54, 'IS-RL-12b': 75} 129 second tap on the acting button {'IS-RL-12a': 5, 'IS-RL-12b': 18} 23
+N2 tried {'IS-RL-12a': 54, 'IS-RL-12b': 75} 129 second tap on the acting button {'IS-RL-12a': 5, 'IS-RL-12b': 18} 23
+
+# K: keyboard
+cases 72
+   IS-RL-11 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'approve-protocol', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'closed', 'Escape: focus after': 'approve-protocol'}
+   IS-RL-11 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'approve-protocol', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'closed', 'Escape: focus after': 'approve-protocol'}
+   IS-RL-11t 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'primary-approve-protocol', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'closed', 'Escape: focus after': 'primary-approve-protocol'}
+   IS-RL-11t 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'primary-approve-protocol', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'closed', 'Escape: focus after': 'primary-approve-protocol'}
+   IS-RL-12a 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'project-menu-47e16ab8-1675-4cd1-a03b-fadc9c835650', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'closed', 'Escape: focus after': 'project-menu-47e16ab8-1675-4cd1-a03b-fadc9c835650'}
+   IS-RL-12a 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'project-menu-a5d68f3d-a05e-4318-a5a0-a12bea98fb81', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'closed', 'Escape: focus after': 'project-menu-a5d68f3d-a05e-4318-a5a0-a12bea98fb81'}
+   IS-RL-12b 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'version-select', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'closed', 'Escape: focus after': 'version-select'}
+   IS-RL-12b 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'version-select', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'closed', 'Escape: focus after': 'version-select'}
+   IS-RL-13a 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'bw-step-remove', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'bw-step-remove-cancel'}
+   IS-RL-13a 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'bw-step-remove', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'bw-toggle-inspector'}
+   IS-RL-13b 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'bw-remove-screen', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'bw-remove-keep'}
+   IS-RL-13b 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'bw-remove-screen', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'bw-toggle-inspector'}
+   data-field 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'data-field-roomNote-remove', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'data-field-roomNote-keep'}
+   data-field 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'data-field-roomNote-remove', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'toggle-inspector'}
+   pg-withdraw 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'pg-withdraw', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'button:Cancel'}
+   pg-withdraw 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'pg-withdraw', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'still asking', 'Escape: focus after': 'button:Cancel'}
+   restore 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'body:Skip to content\n.ab-leav', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'still asking', 'Escape: focus after': 'button:Cancel'}
+   restore 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'body:(self.__next_f=self.__ne', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'still asking', 'Escape: focus after': 'toggle-inspector'}
+   state-remove 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'body:Skip to content\n.ab-leav', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'closed', 'Escape: focus after': 'body:Skip to content\n.ab-leav'}
+   state-remove 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'body:Skip to content\n.ab-leav', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'closed', 'Escape: focus after': 'toggle-inspector'}
+   structure 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'tt-remove', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'closed', 'Escape: focus after': 'tt-remove'}
+   structure 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'tt-remove', 'Space twice': 'closed', 'Enter held': 'still asking', 'Escape': 'closed', 'Escape: focus after': 'tt-remove'}
+   withdraw 1440x900 {'Enter twice': 'closed', 'Enter twice: focus after': 'body:Skip to content\n.ab-leav', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'still asking', 'Escape: focus after': 'button:Keep it approved'}
+   withdraw 390x844 {'Enter twice': 'closed', 'Enter twice: focus after': 'body:Skip to content\n.ab-leav', 'Space twice': 'closed', 'Enter held': 'closed', 'Escape': 'still asking', 'Escape: focus after': 'toggle-inspector'}
+
+# M: motion on
+cases 24 most the acting button moved 0 reduced motion {False}
+
+# A: the acting button pressed again
+runs 72 acted once or more 72
+   IS-RL-13a stored data changed by a further press in 4 of 6
+       ('390x844', 0.5, True, ['(label)', 'input:', '(label)', 'input:', '(label)', 'input:'])
+       ('390x844', 0.1, True, ['input:', 'input:', 'input:'])
+       ('390x844', 0.9, True, ['(label)', 'input:', '(label)', 'input:', '(label)', 'input:'])
+       ('1440x900', 0.5, False, ['bw-step-earlier', 'bw-step-earlier', 'bw-step-earlier'])
+       ('1440x900', 0.9, True, ['bw-step-later', 'bw-step-later', 'bw-step-later'])
+       ('1440x900', 0.1, False, ['bw-step-earlier', 'bw-step-earlier', 'bw-step-earlier'])
+   IS-RL-13b stored data changed by a further press in 0 of 6
+       ('390x844', 0.5, False, ['starter-ex.expense-report-form', '(div)', '(div)'])
+       ('390x844', 0.1, False, ['starter-ex.expense-report-form', '(div)', '(div)'])
+       ('390x844', 0.9, False, ['starter-ex.expense-report-form', '(div)', '(div)'])
+   data-field stored data changed by a further press in 0 of 6
+       ('390x844', 0.5, False, ['add-data-field', 'new-field-name', 'new-field-name'])
+       ('390x844', 0.1, False, ['add-data-field', 'new-field-name', 'new-field-name'])
+       ('390x844', 0.9, False, ['add-data-field', 'new-field-name', 'new-field-name'])
+       ('1440x900', 0.5, False, ['add-data-field', 'new-field-name', 'new-field-name'])
+       ('1440x900', 0.1, False, ['add-data-field', 'new-field-name', 'new-field-name'])
+       ('1440x900', 0.9, False, ['add-data-field', 'new-field-name', 'new-field-name'])
+   structure stored data changed by a further press in 0 of 6
+       ('390x844', 0.5, False, ['structure-#name-input', 'structure-#name-input', 'structure-#name-input'])
+       ('390x844', 0.1, False, ['structure-#name-input', 'structure-#name-input', 'structure-#name-input'])
+       ('390x844', 0.9, False, ['structure-#name-input', 'structure-#name-input', 'structure-#name-input'])
+
+# W: what the second press on "Remove step" changed
+   1440x900 ['BUTTON|Remove step|button', 'BUTTON|Move later|button']
+      before [[{"id": "notify", "title": "Choose how to hear from us", "surfaceId": "ex.kept-notify", "description": "A settings panel for notification preferences."}, {"id": "project", "title": "The project", "surfaceId": "", "description": "Show them the project they were invited to."}]]
+      after  [[{"id": "project", "title": "The project", "surfaceId": "", "description": "Show them the project they were invited to."}, {"id": "notify", "title": "Choose how to hear from us", "surfaceId": "ex.kept-notify", "description": "A settings panel for notification preferences."}]]
+   390x844 ['BUTTON|Remove step|button', 'LABEL|“Restore defaults”|', 'INPUT|“Restore defaults”|checkbox']
+      before [[{"id": "notify", "title": "Choose how to hear from us", "surfaceId": "ex.kept-notify", "description": "A settings panel for notification preferences."}, {"id": "project", "title": "The project", "surfaceId": "", "description": "Show them the project they were invited to."}]]
+      after  [[{"id": "notify", "title": "Choose how to hear from us", "surfaceId": "ex.kept-notify", "description": "A settings panel for notification preferences.", "advanceOn": ["restore_defaults"]}, {"id": "project", "title": "The project", "surfaceId": "", "description": "Show them the project they were invited to."}]]
+
+# S: the safe button pressed again
+runs 24 reached the acting button 0 stored data changed 0
+  others reached: {'test-in-playground': 1, 'summary:Technical details': 3, 'pg-withdraw': 2, 'button:Cancel': 2, 'input:': 1, 'structure-#email-input': 1}
+
+# X, U: removals that never ask
+   outline step Remove 390x844 mouse 3 -> 1
+   outline step Remove 1440x900 mouse 3 -> 1
+   example Remove 390x844 mouse 4 -> 2
+   example Remove 1440x900 mouse 4 -> 2
+   outline step Remove 390x844 tap 3 -> 1
+   outline step Remove 1440x900 tap 3 -> 1
+   example Remove 390x844 tap 4 -> 2
+   example Remove 1440x900 tap 4 -> 2
+   [{'part': 'U', 'id': 'U example', 'n': 3, 'after': 2, 'afterUndo': 2, 'st': {'aria': 'true', 'label': 'Undo', 'title': 'Undo: nothing to undo', 'text': ''}}]
+
+# D: default build, a journey's delete
+   1440x900 after each tap [['flow.b', 'flow.c'], ['flow.b', 'flow.c'], ['flow.b', 'flow.c']] | gap from edit 8.0 | dialogs 0
+   390x844 after each tap [['flow.b', 'flow.c'], ['flow.b', 'flow.c'], ['flow.b', 'flow.c']] | gap from edit 8.0 | dialogs 0
+
+# B: an editor open; two questions open
+   {"part": "B", "id": "step remove after bw-step-title", "size": "390x844", "shiftAtPress": [0, 0], "asked": 1, "away": [0, 149], "clicks": ["bw-step-remove", "bw-journey-name", "bw-journey-name"]}
+   {"part": "B", "id": "step remove after bw-step-title", "size": "1440x900", "shiftAtPress": [0, 0], "asked": 1, "away": [0, 87], "clicks": ["bw-step-remove", "(p)", "(p)"]}
+   {"part": "B", "id": "step remove after bw-step-sentence", "size": "390x844", "shiftAtPress": [0, 0], "asked": 1, "away": [0, 149], "clicks": ["bw-step-remove", "bw-journey-name", "bw-journey-name"]}
+   {"part": "B", "id": "step remove after bw-step-sentence", "size": "1440x900", "shiftAtPress": [0, 0], "asked": 1, "away": [0, 45], "clicks": ["bw-step-remove", "(p)", "(p)"]}
+   {"part": "B", "id": "two questions open", "size": "390x844", "bothOpenAtOnce": [1, 1], "fb": {"l": 98.640625, "t": -1132.546875, "r": 220.6875, "b": -1088.546875}, "sb": {"l": 16, "t": 444.265625, "r": 255.421875, "b": 488.265625}, "res": [{"pressed": "field: keep", "clicks": ["data-field-roomNote-keep", "(h3)", "(h3)", "(h3)"], "hits": []}, {"pressed": "state: keep", "clicks": ["button:Keep it", "(p)", "(p)", "(p)"]
+   {"part": "B", "id": "two questions open", "size": "1440x900", "bothOpenAtOnce": [1, 1], "fb": {"l": 1199.640625, "t": -1072.359375, "r": 1321.6875, "b": -1040.359375}, "sb": {"l": 1117, "t": 462.453125, "r": 1325, "b": 503.453125}, "res": [{"pressed": "field: keep", "clicks": ["data-field-roomNote-keep", "(h3)", "(h3)", "(h3)"], "hits": []}, {"pressed": "state: keep", "clicks": ["button:Keep it", "(p)", "(p)", "(p)"]

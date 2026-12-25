@@ -1,0 +1,7 @@
+# d9-another-goes
+2026-12-25T04:55:48.814Z {'expected': 19, 'unexpected': 5, 'flaky': 0, 'skipped': 0} 59 s
+FAILED  J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns | Error: expect(locator).toHaveText(expected) failed
+FAILED  J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays | Error: expect(received).toEqual(expected) // deep equality
+FAILED  J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once | Error: expect(received).toEqual(expected) // deep equality
+FAILED  J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other | Error: the project's journeys, and no other record
+FAILED  J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: Checkout, 0.1, 2 by mouse 0 ms apart, reached flow-delete-confirm-flow.checkout

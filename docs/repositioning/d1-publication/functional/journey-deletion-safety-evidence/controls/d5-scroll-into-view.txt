@@ -1,0 +1,4 @@
+# d5-scroll-into-view
+2026-12-25T04:39:39.645Z {'expected': 22, 'unexpected': 2, 'flaky': 0, 'skipped': 0} 65 s
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed

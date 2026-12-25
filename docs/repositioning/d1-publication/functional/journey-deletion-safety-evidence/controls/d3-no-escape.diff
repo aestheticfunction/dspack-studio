@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -542,7 +542,7 @@
+               if (button && ![deleteCell, deletionBox].some((own) => own.current?.contains(button))) setDeletion(null);
+             }}
+             onKeyDown={(e) => {
+-              if (!asking || e.key !== "Escape") return;
++              return;
+               e.stopPropagation(); // the question, and nothing around it
+               keepFlow();
+             }}

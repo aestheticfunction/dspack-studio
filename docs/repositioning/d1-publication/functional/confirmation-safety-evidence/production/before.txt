@@ -1,0 +1,37 @@
+checked (UTC): 2026-12-25T02:24:57Z
+## Deployments (newest first)
+579347bf-8625-473c-aed7-59ab7fe04eff 2026-12-24T22:44:32.702459Z wrangler {"workers/triggered_by": "deployment"} [('caa33ea7-ece6-4d9c-9f87-f879d6f1c000', 100)]
+7af27b50-8be5-4e7c-98ef-3fe72a722a97 2026-12-23T23:18:40.340627Z wrangler {"workers/triggered_by": "deployment"} [('e8270b08-3e6a-466d-9ebe-2df2fa79971b', 100)]
+ab486c29-3de3-49ef-9264-4290b2c8e702 2026-12-22T12:38:21.148368Z wrangler {"workers/triggered_by": "deployment"} [('c52fc021-484f-4d61-bf21-5edafece83e5', 100)]
+a24faa66-eb40-4561-86cc-65a1232af676 2026-12-20T20:41:42.290728Z wrangler {"workers/triggered_by": "deployment"} [('fc49c96c-882b-4292-995d-39f5db2fb482', 100)]
+## Recent versions (uploads)
+2dd6ed6d 2026-12-25T00:34:50.494422Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+89980497 2026-12-24T22:51:57.253966Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+33a5db43 2026-12-24T22:46:58.2741Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+caa33ea7 2026-12-24T22:44:31.883326Z {"workers/triggered_by": "version_upload"}
+d9b61a1a 2026-12-24T21:44:51.112323Z {"workers/alias": "claude-sleepy-knuth-8spyqs", "workers/triggered_by": "version_upload"}
+be2c6ad8 2026-12-24T17:07:38.021024Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+9769cb72 2026-12-24T12:23:20.849991Z {"workers/alias": "claude-sleepy-knuth-8spyqs", "workers/triggered_by": "version_upload"}
+659aae1c 2026-12-24T04:33:57.875779Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+caa33ea7-ece6-4d9c-9f87-f879d6f1c000 2026-12-24T22:44:31.883326Z {"workers/triggered_by": "version_upload"} bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08 ['nodejs_compat'] handlers ['fetch']
+
+## Authority resources (2026-12-25T02:24:58Z)
+D1 databases: []
+Durable Object namespaces: [('af-site_P5Accounting', 'af-site')]
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+Worker routes on the aesthetic-function.com zone: []
+/api/authority 404
+/api/authority/health 404
+
+GET /api/models: {"models":["scripted"]}
+
+200 /
+200 /404
+200 /index.txt
+production build id su_Ds2Y0qMww5nTrGyQ-F ; local qLUID9lLe8QK48eSc3Y0l
+not served (local names production does not have):
+404 /_next/static/chunks/app/layout-a81a6dfaa213e522.js
+404 /_next/static/chunks/app/page-ecc3c846c81172ae.js
+404 /_next/static/chunks/main-app-e40535427ae8d3f9.js
+files mirrored: 29

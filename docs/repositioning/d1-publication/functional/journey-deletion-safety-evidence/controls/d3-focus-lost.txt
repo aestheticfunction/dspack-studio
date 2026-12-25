@@ -1,0 +1,9 @@
+# d3-focus-lost
+2026-12-25T04:38:14.122Z {'expected': 17, 'unexpected': 7, 'flaky': 0, 'skipped': 0} 84 s
+FAILED  J4 (PJS-AC2): Enter, Space, and Enter held | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back | Error: expect(locator).toBeFocused() failed

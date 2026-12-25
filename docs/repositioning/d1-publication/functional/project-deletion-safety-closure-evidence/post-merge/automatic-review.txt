@@ -1,0 +1,252 @@
+copilot-pull-request-reviewer[bot] COMMENTED 2026-12-24T22:49:31Z
+<!-- ccr-overview-v2 -->
+
+### 🟡 Changes recommended
+
+Cancelling after a horizontal-only pan can restore an earlier vertical position because viewport movement is checked only vertically, violating PDS-AC15.
+
+<details open>
+<summary><strong>1 open issue</strong></summary>
+
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Preserve viewport position after horizontal-only pan](https://github.com/aestheticfunction/dspack-studio/pull/201#discussion_r5050766489) · New
+</details>
+
+<details>
+<summary><strong>What changed in this PR</strong></summary>
+
+This PR protects Composer’s production Projects page from accidental deletion through repeated presses. It also addresses unintended actions after cancellation and preserves the supporting verification records.
+
+**Changes:**
+- Separates confirmation actions and restores the page position when appropriate.
+- Adds deletion-safety coverage to the local smoke suite.
+- Archives probes, negative controls, build comparisons, and historical review evidence.
+
+Documentation paths below are relative to `docs/repositioning/d1-publication/`; the configuration path is repository-relative.
+
+| File | Description |
+| ---- | ----------- |
+| `playwright.composer-smoke.config.ts` | Registers deletion-safety tests. |
+| `project-deletion-safety-review/​probes/​spec-run.sh` | Runs and logs individual specs. |
+| `project-deletion-safety-review/​probes/​run-under-bar.sh` | Runs near-header probes. |
+| `project-deletion-safety-review/​probes/​run-twice.sh` | Runs repeated-confirmation probes. |
+| `project-deletion-safety-review/​probes/​run-repeat.sh` | Runs repeated-press probes. |
+| `project-deletion-safety-review/​probes/​run-pinch.sh` | Runs pinch-zoom probes. |
+| `project-deletion-safety-review/​probes/​regression-summary.py` | Summarizes regression reports. |
+| `project-deletion-safety-review/​probes/​queue-controls.sh` | Queues control-artifact checks. |
+| `project-deletion-safety-review/​probes/​ci-reduce.py` | Reduces CI records. |
+| `project-deletion-safety-review/​outputs/​under-bar/​what-is-stored.txt` | Records unintended duplicate storage. |
+| `project-deletion-safety-review/​outputs/​under-bar/​m4-0.txt` | Records near-header control results. |
+| `project-deletion-safety-review/​outputs/​regression/​progress.txt` | Preserves regression outcomes. |
+| `project-deletion-safety-review/​outputs/​reflow/​summary-head.txt` | Records scrollbar and reflow measurements. |
+| `project-deletion-safety-review/​outputs/​probe-queue-progress.txt` | Preserves probe execution chronology. |
+| `project-deletion-safety-review/​outputs/​pinch/​progress-controls.txt` | Records pinch-control progress. |
+| `project-deletion-safety-review/​outputs/​pinch/​main-1.txt` | Records larger-viewport baseline failures. |
+| `project-deletion-safety-review/​outputs/​pinch/​main-0.txt` | Records mobile baseline failures. |
+| `project-deletion-safety-review/​outputs/​pinch/​m1-1.txt` | Records portrait pinch-control results. |
+| `project-deletion-safety-review/​outputs/​pinch/​m1-0.txt` | Records landscape pinch-control results. |
+| `project-deletion-safety-review/​outputs/​isolation/​build-at-the-head.txt` | Preserves artifact-isolation build results. |
+| `project-deletion-safety-review/​outputs/​identity/​pr-state-at-the-end.txt` | Records historical PR identity. |
+| `project-deletion-safety-review/​outputs/​controls/​m4-focus-given-back-without-scrolling.diff` | Preserves focus-restoration mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​m3-keys-do-not-leave.diff` | Preserves keyboard-cancellation mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​m3-keys-do-not-leave.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​m2-what-is-seen-ignored.diff` | Preserves viewport-handling mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​m2-what-is-seen-ignored.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​m1-focus-may-scroll.diff` | Preserves focus-scrolling mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​m1-focus-may-scroll.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c21-by-scroll-into-view.diff` | Preserves scrolling-method mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c21-by-scroll-into-view.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c15-leaving-when-the-focus-is-lost.diff` | Preserves blur-cancellation mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c13-leaving-does-not-cancel.diff` | Preserves disabled-cancellation mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c13-leaving-does-not-cancel.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c12-a-delay-as-well.diff` | Preserves confirmation-delay mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c12-a-delay-as-well.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c08-focus-not-moved.diff` | Preserves missing-focus mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c08-focus-not-moved.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c07-focus-on-remove-it.diff` | Preserves destructive-focus mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c07-focus-on-remove-it.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c06-swapped-with-a-delay.build.txt` | Records delayed, swapped-control build. |
+| `project-deletion-safety-review/​outputs/​controls/​c05-columns-swapped.build.txt` | Records swapped-column control build. |
+| `project-deletion-safety-review/​outputs/​controls/​c03-half-the-reach.diff` | Preserves reduced-safe-area mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c03-half-the-reach.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​controls/​c01-remove-not-at-the-end.diff` | Preserves Remove-position mutation. |
+| `project-deletion-safety-review/​outputs/​controls/​c01-remove-not-at-the-end.build.txt` | Records control build success. |
+| `project-deletion-safety-review/​outputs/​ci/​job-logs-sha256.txt` | Preserves CI log checksums. |
+| `project-deletion-safety-review/​outputs/​candidate-spec/​progress.txt` | Records candidate and baseline test results. |
+| `project-deletion-safety-review/​outputs/​candidate-evidence/​resum.txt` | Summarizes deletion-safety measurements. |
+| `project-deletion-safety-review/​outputs/​after-keep/​progress.txt` | Records post-cancellation probe progress. |
+| `inspector-safety-revisions-review/​outputs/​window/​first-review-moment-after-the-press-control-t8-0.9.1.txt` | Preserves historical timing-control results. |
+| `inspector-safety-revisions-review/​outputs/​window/​first-review-moment-after-the-press-control-t14-0.9.1.txt` | Preserves historical timing-control results. |
+| `inspector-safety-revisions-review/​outputs/​window/​first-review-moment-after-the-press-control-t14-0.9.1-not-alone.txt` | Preserves concurrent timing-control results. |
+| `inspector-safety-revisions-review/​outputs/​view/​rest-and-view-wide-short-window-canvas-40-places-out-experimental-0.9.1.txt` | Records experimental canvas visibility checks. |
+| `inspector-safety-revisions-review/​outputs/​view/​rest-and-view-wide-short-window-canvas-40-places-out-8124-0.9.1.txt` | Records comparison canvas visibility checks. |
+| `inspector-safety-revisions-review/​outputs/​view/​rest-and-view-wide-short-window-canvas-4-places-out-experimental-0.9.1.txt` | Records focused experimental visibility checks. |
+| `inspector-safety-revisions-review/​outputs/​view/​rest-and-view-wide-short-window-canvas-4-places-out-8124-0.9.1.txt` | Records focused comparison visibility checks. |
+| `inspector-safety-revisions-review/​outputs/​regression/​progress.txt` | Preserves historical regression results. |
+| `inspector-safety-revisions-review/​outputs/​isolation/​rev-default-vs-rev-default-again.txt` | Records repeat-build equivalence. |
+| `inspector-safety-revisions-review/​outputs/​isolation/​placed.txt` | Records artifact placement. |
+| `inspector-safety-revisions-review/​outputs/​isolation/​main-default-again-vs-rev-default-again.txt` | Records baseline artifact equivalence. |
+| `inspector-safety-revisions-review/​outputs/​isolation/​head-default-again-vs-rev-default-again.txt` | Records reviewed-head artifact equivalence. |
+| `inspector-safety-revisions-review/​outputs/​isolation/​builds.txt` | Preserves historical isolation builds. |
+| `inspector-safety-revisions-review/​outputs/​finger/​progress.txt` | Records touch-area checks. |
+| `inspector-safety-revisions-review/​outputs/​edge/​reach-with-the-pages-lengths-scaled.txt` | Records scaled touch-reach test results. |
+| `inspector-safety-revisions-review/​outputs/​edge/​reach-with-the-pages-lengths-scaled-observations.jsonl` | Preserves scaled touch-reach measurements. |
+| `inspector-safety-revisions-review/​outputs/​edge/​reach-on-a-bare-page.txt` | Records baseline touch-reach checks. |
+| `inspector-safety-revisions-review/​outputs/​deliberate/​progress.txt` | Preserves deliberate-action test outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t9.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t8.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t7.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t6.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t5b.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t5.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t4.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t3.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t2.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t16.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t15.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t14.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t13.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t12.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t10.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-t1.txt` | Preserves historical control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-nofit.txt` | Records fitting-control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-narrow24.txt` | Records narrow-layout control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​candidate-spec/​control-kbd.txt` | Records keyboard-control outcomes. |
+| `inspector-safety-revisions-review/​outputs/​accept/​summary-hazard-map-inspector-controls.txt` | Summarizes historical confirmation positioning. |
+| `functional/​project-deletion-safety-revisions-evidence/​tools/​spec-in-two-halves.sh` | Splits spec execution into shards. |
+| `functional/​project-deletion-safety-revisions-evidence/​tools/​run-spec.sh` | Runs specs against copied artifacts. |
+| `functional/​project-deletion-safety-revisions-evidence/​tools/​regress.sh` | Captures regression-suite results. |
+| `functional/​project-deletion-safety-revisions-evidence/​tools/​manifests.sh` | Checks evidence manifests. |
+| `functional/​project-deletion-safety-revisions-evidence/​tools/​cmpc.py` | Compares negative-control failures. |
+| `functional/​project-deletion-safety-revisions-evidence/​tools/​build-one.sh` | Builds individual control artifacts. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-8029ce9/​under-bar/​summary.txt` | Records corrected near-header results. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-8029ce9/​pinch/​corrected-1.txt` | Records corrected landscape pinch results. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-8029ce9/​pinch/​corrected-0.txt` | Records corrected tablet pinch results. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-00bf1b1/​under-bar/​summary.txt` | Preserves intermediate near-header results. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-00bf1b1/​twice/​summary.txt` | Records repeated-confirmation limitations. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-00bf1b1/​pinch-again/​corrected-2.txt` | Preserves repeated pinch verification. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-00bf1b1/​pinch-again/​corrected-1.txt` | Preserves repeated pinch verification. |
+| `functional/​project-deletion-safety-revisions-evidence/​review-probes/​at-00bf1b1/​pinch-again/​corrected-0.txt` | Preserves repeated pinch verification. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-9.txt` | Records half-size repeated-press results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-8.txt` | Records enlarged-text repeated-press results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-7.txt` | Records triple-scale pinch results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-6.txt` | Records 2.5-scale pinch results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-5.txt` | Records double-scale pinch results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-11.txt` | Records pinched results without anchoring. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​one-place/​corrected-10.txt` | Records unanchored repeated-press results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​observations-summary.txt` | Summarizes corrected repeated-press checks. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​one-place/​corrected-8.txt` | Preserves intermediate enlarged-text results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​one-place/​corrected-7.txt` | Preserves intermediate triple-scale results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​one-place/​corrected-6.txt` | Preserves intermediate 2.5-scale results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​one-place/​corrected-5.txt` | Preserves intermediate double-scale results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​one-place/​corrected-11.txt` | Preserves intermediate unanchored pinch results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​one-place/​corrected-10.txt` | Preserves intermediate unanchored results. |
+| `functional/​project-deletion-safety-revisions-evidence/​passing/​at-00bf1b1/​observations-summary.txt` | Summarizes intermediate repeated checks. |
+| `functional/​project-deletion-safety-revisions-evidence/​isolation/​local.txt` | Records local-only artifact equivalence. |
+| `functional/​project-deletion-safety-revisions-evidence/​isolation/​experimental.txt` | Records experimental artifact equivalence. |
+| `functional/​project-deletion-safety-revisions-evidence/​isolation/​builds-head.txt` | Records revised artifact builds. |
+| `functional/​project-deletion-safety-revisions-evidence/​gap/​corrected-768x1024.txt` | Records tablet button-gap checks. |
+| `functional/​project-deletion-safety-revisions-evidence/​gap/​corrected-600x960.txt` | Records narrow button-gap checks. |
+| `functional/​project-deletion-safety-revisions-evidence/​failing-first/​one-place/​head-9.txt` | Preserves half-size baseline failure. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n08-by-the-window-not-what-is-seen.diff` | Preserves viewport-coordinate mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n07-not-brought-into-view-after-a-scroll.diff` | Preserves missing-visibility mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n06-not-put-back-by-a-bare-press.diff` | Preserves bare-click restoration mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n05-put-back-however-it-is-left.diff` | Preserves unconditional-restoration mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n04-put-back-though-the-person-scrolled.diff` | Preserves ignored-user-scroll mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n03-put-back-by-a-sum.diff` | Preserves restoration-calculation mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n02-focus-scrolls-when-given-back.diff` | Preserves focus-restoration scrolling mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​n01-page-not-put-back.diff` | Preserves missing-restoration mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​m2-the-window-not-what-is-seen.diff` | Preserves viewport-handling mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​m1-focus-scrolls-on-asking.diff` | Preserves initial-focus scrolling mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c22-under-the-application-bar.diff` | Preserves ignored-header mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c21-by-scroll-into-view.diff` | Preserves scrolling-method mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c20-does-not-say-it-is-final.diff` | Preserves warning-text mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c19-below-the-buttons.diff` | Preserves question-position mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c18-buttons-still-there.diff` | Preserves visible-background-controls mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c17-moved-further-than-it-takes.diff` | Preserves excessive-scrolling mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c16-not-brought-into-view.diff` | Preserves missing-question-visibility mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c15-leaving-when-the-focus-is-lost.diff` | Preserves blur-cancellation mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c14-leaving-when-a-press-starts.diff` | Preserves early-cancellation mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c13-leaving-does-not-cancel.diff` | Preserves disabled-cancellation mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c12-a-delay-as-well.diff` | Preserves confirmation-delay mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c11-no-escape.diff` | Preserves missing-Escape mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c10-focus-given-back-too-soon.diff` | Preserves early-focus-restoration mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c09-focus-not-given-back.diff` | Preserves missing-focus-restoration mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c08-focus-not-moved.diff` | Preserves missing-initial-focus mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c07-focus-on-remove-it.diff` | Preserves destructive-focus mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c04-in-px-not-em.diff` | Preserves fixed-width safe-area mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c03-half-the-reach.diff` | Preserves reduced-safe-area mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c02-no-reach.diff` | Preserves missing-safe-area mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​controls/​c01-remove-not-at-the-end.diff` | Preserves Remove-position mutation. |
+| `functional/​project-deletion-safety-revisions-evidence/​ci/​rerun-request.txt` | Records historical CI rerun request. |
+| `functional/​project-deletion-safety-revisions-evidence/​asking/​at-172449a-against-corrected.txt` | Records unchanged question-opening behavior. |
+| `functional/​project-deletion-safety-revisions-evidence/​another-card/​head-tap.txt` | Records baseline cross-card touch behavior. |
+| `functional/​project-deletion-safety-revisions-evidence/​another-card/​head-mouse.txt` | Records baseline cross-card mouse behavior. |
+| `functional/​project-deletion-safety-revisions-evidence/​another-card/​corrected-tap.txt` | Records revised cross-card touch behavior. |
+| `functional/​project-deletion-safety-revisions-evidence/​another-card/​corrected-mouse.txt` | Records revised cross-card mouse behavior. |
+| `functional/​project-deletion-safety-evidence/​tools/​sum-ff.py` | Summarizes failing-first assertions. |
+| `functional/​project-deletion-safety-evidence/​tools/​regress.sh` | Captures original regression results. |
+| `functional/​project-deletion-safety-evidence/​tools/​controls-run.sh` | Runs original negative controls. |
+| `functional/​project-deletion-safety-evidence/​tools/​controls-build.sh` | Builds original negative controls. |
+| `functional/​project-deletion-safety-evidence/​tools/​build-all.sh` | Builds and copies three artifacts. |
+| `functional/​project-deletion-safety-evidence/​probes/​serve.mjs` | Serves local probe artifacts. |
+| `functional/​project-deletion-safety-evidence/​probes/​pictures.mjs` | Captures confirmation screenshots. |
+| `functional/​project-deletion-safety-evidence/​passing/​removed-twice.txt` | Records repeated-confirmation limitations. |
+| `functional/​project-deletion-safety-evidence/​passing/​press-elsewhere.txt` | Records outside-control cancellation checks. |
+| `functional/​project-deletion-safety-evidence/​isolation/​local.txt` | Records local-only artifact comparison. |
+| `functional/​project-deletion-safety-evidence/​isolation/​experimental.txt` | Records experimental artifact comparison. |
+| `functional/​project-deletion-safety-evidence/​isolation/​builds-main.txt` | Records baseline artifact builds. |
+| `functional/​project-deletion-safety-evidence/​isolation/​builds-head.txt` | Records original corrected builds. |
+| `functional/​project-deletion-safety-evidence/​controls/​c22-under-the-application-bar.diff` | Preserves original ignored-header mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c21-by-scroll-into-view.diff` | Preserves original scrolling-method mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c20-does-not-say-it-is-final.diff` | Preserves original warning-text mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c19-below-the-buttons.diff` | Preserves original question-position mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c18-buttons-still-there.diff` | Preserves original background-controls mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c17-moved-further-than-it-takes.diff` | Preserves original excessive-scrolling mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c16-not-brought-into-view.diff` | Preserves original missing-visibility mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c15-leaving-when-the-focus-is-lost.diff` | Preserves original blur-cancellation mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c14-leaving-when-a-press-starts.diff` | Preserves original early-cancellation mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c13-leaving-does-not-cancel.diff` | Preserves original disabled-cancellation mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c12-a-delay-as-well.diff` | Preserves original confirmation-delay mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c11-no-escape.diff` | Preserves original missing-Escape mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c10-focus-given-back-too-soon.diff` | Preserves original early-focus mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c09-focus-not-given-back.diff` | Preserves original missing-focus-restoration mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c08-focus-not-moved.diff` | Preserves original missing-initial-focus mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c07-focus-on-remove-it.diff` | Preserves original destructive-focus mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c04-in-px-not-em.diff` | Preserves original fixed-width mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c03-half-the-reach.diff` | Preserves original reduced-safe-area mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c02-no-reach.diff` | Preserves original missing-safe-area mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​c01-remove-not-at-the-end.diff` | Preserves original Remove-position mutation. |
+| `functional/​project-deletion-safety-evidence/​controls/​build.txt` | Summarizes original control builds. |
+| `functional/​project-deletion-safety-evidence/​baseline/​widths.txt` | Records baseline unsafe button positions. |
+| `functional/​project-deletion-safety-evidence/​baseline/​press-elsewhere.txt` | Records baseline outside-control behavior. |
+| `functional/​project-deletion-safety-evidence/​baseline/​pinched.txt` | Records baseline pinch-deletion failures. |
+| `functional/​inspector-safety-closure-evidence/​tools/​probe-404.cjs` | Preserves production error-observation probe. |
+| `functional/​inspector-safety-closure-evidence/​production/​prod-spot-checks.txt` | Records historical production marker checks. |
+| `functional/​inspector-safety-closure-evidence/​production/​prod-mirror-log.txt` | Records historical production file capture. |
+| `functional/​inspector-safety-closure-evidence/​production/​prod-mirror-final-log.txt` | Records repeated production file comparison. |
+| `functional/​inspector-safety-closure-evidence/​production/​prod-hosted-ai.txt` | Preserves hosted-AI-off verification. |
+| `functional/​inspector-safety-closure-evidence/​production/​prod-hosted-ai-final.txt` | Preserves repeated hosted-AI-off verification. |
+| `functional/​inspector-safety-closure-evidence/​production/​prod-check-default.txt` | Records production artifact marker check. |
+| `functional/​inspector-safety-closure-evidence/​production/​mirror-vs-c52fc021.txt` | Compares historical production snapshots. |
+| `functional/​inspector-safety-closure-evidence/​production/​masked-comparison.txt` | Records normalized artifact comparisons. |
+| `functional/​inspector-safety-closure-evidence/​production/​authority.txt` | Preserves historical service configuration snapshot. |
+| `functional/​inspector-safety-closure-evidence/​production/​authority-final.txt` | Preserves final service configuration snapshot. |
+| `functional/​inspector-safety-closure-evidence/​preserved/​review-preserved.txt` | Records historical review integrity checks. |
+| `functional/​inspector-safety-closure-evidence/​merge/​ready-response.json` | Preserves earlier PR readiness response. |
+| `functional/​inspector-safety-closure-evidence/​merge/​merge-response.json` | Preserves earlier PR merge response. |
+| `functional/​inspector-safety-closure-evidence/​merge/​authority-premerge.txt` | Records pre-merge service configuration. |
+| `functional/​inspector-safety-closure-evidence/​isolation/​builds.txt` | Preserves earlier merge isolation builds. |
+| `functional/​inspector-safety-closure-evidence/​ci/​pr/​run.txt` | Records earlier PR CI execution. |
+| `functional/​inspector-safety-closure-evidence/​ci/​pr/​run-51360953620-production-hosted-ai-off.txt` | Preserves unavailable-log response. |
+| `functional/​inspector-safety-closure-evidence/​ci/​pr/​jobs.tsv` | Records earlier PR job outcomes. |
+| `functional/​inspector-safety-closure-evidence/​ci/​pr/​check-runs.txt` | Records earlier PR check outcomes. |
+| `functional/​inspector-safety-closure-evidence/​ci/​main/​workers-build.txt` | Records historical deployment build identity. |
+| `functional/​inspector-safety-closure-evidence/​ci/​main/​run.txt` | Records earlier main-branch CI execution. |
+| `functional/​inspector-safety-closure-evidence/​ci/​main/​jobs.tsv` | Records earlier main-branch job outcomes. |
+| `functional/​inspector-safety-closure-evidence/​ci/​main/​check-runs.txt` | Records earlier main-branch check outcomes. |
+</details>
+
+<sub>Review effort: Balanced</sub>
+
+--- Copilot 2026-12-24T22:49:31Z apps/composer/app/views/projects-view.tsx:166 https://github.com/aestheticfunction/dspack-studio/pull/201#discussion_r5050766489
+A horizontal-only pan on a pinched page changes `visualViewport.pageLeft` but not `standsAt(card)`, so cancelling still restores the earlier vertical position if opening the question moved the page. This moves the page after the person has scrolled, contrary to PDS-AC15. Record the horizontal viewport position after asking, skip restoration when either axis has moved, and add a horizontal-only pan test.

@@ -1,0 +1,10 @@
+# d1-keep-elsewhere
+2026-12-25T04:23:44.905Z {'expected': 31, 'unexpected': 8, 'flaky': 0, 'skipped': 0} 150 s
+FAILED  J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice | Error: 280: "Keep it" is the pressed place
+FAILED  J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.02, 2 times
+FAILED  J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.02, 2 times
+FAILED  J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.02, 2 times
+FAILED  J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place | Error: 0.02: "Keep it" stands where "delete" was pressed
+FAILED  J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed

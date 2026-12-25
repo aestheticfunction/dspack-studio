@@ -1,0 +1,18 @@
+320x568
+  rn-a: name 24 px high (line 24), card 193.5; with its field open: field 43, card 212.5; closing the field changes the card by -19
+  rn-b: name 48 px high (line 24), card 217.5; with its field open: field 43, card 212.5; closing the field changes the card by 5
+  rn-c: name 48 px high (line 24), card 217.5; with its field open: field 43, card 212.5; closing the field changes the card by 5
+  rn-d: name 72 px high (line 24), card 241.5; with its field open: field 43, card 212.5; closing the field changes the card by 29
+  rn-e: name 96 px high (line 24), card 265.5; with its field open: field 43, card 212.5; closing the field changes the card by 53
+390x844
+  rn-a: name 24 px high (line 24), card 193.5; with its field open: field 43, card 212.5; closing the field changes the card by -19
+  rn-b: name 24 px high (line 24), card 193.5; with its field open: field 43, card 212.5; closing the field changes the card by -19
+  rn-c: name 48 px high (line 24), card 217.5; with its field open: field 43, card 212.5; closing the field changes the card by 5
+  rn-d: name 72 px high (line 24), card 241.5; with its field open: field 43, card 212.5; closing the field changes the card by 29
+  rn-e: name 96 px high (line 24), card 265.5; with its field open: field 43, card 212.5; closing the field changes the card by 53
+768x1024
+  rn-a: name 24 px high (line 24), card 193.5; with its field open: field 43, card 212.5; closing the field changes the card by -19
+  rn-b: name 24 px high (line 24), card 193.5; with its field open: field 43, card 212.5; closing the field changes the card by -19
+  rn-c: name 48 px high (line 24), card 241.5; with its field open: field 43, card 241.5; closing the field changes the card by 0
+  rn-d: name 72 px high (line 24), card 241.5; with its field open: field 43, card 217.5; closing the field changes the card by 24
+  rn-e: name 96 px high (line 24), card 265.5; with its field open: field 43, card 212.5; closing the field changes the card by 53

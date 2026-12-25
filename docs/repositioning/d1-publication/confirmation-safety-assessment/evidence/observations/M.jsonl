@@ -1,0 +1,24 @@
+{"part":"M","id":"withdraw","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"withdraw","size":"1440x900","reduced":false,"frames":89,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"state-remove","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"state-remove","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"restore","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"restore","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"pg-withdraw","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"pg-withdraw","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":true,"animations":0}
+{"part":"M","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-11t Approve on this device… (toolbar)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-11t Approve on this device… (toolbar)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","reduced":false,"frames":83,"moved":0,"settleMs":0,"firstOverOpener":true,"animations":4}
+{"part":"M","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"1440x900","reduced":false,"frames":79,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":4}
+{"part":"M","id":"IS-RL-12b Discard draft vN… (version menu)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"data-field Remove, a data field (inspector)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"data-field Remove, a data field (inspector)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"structure Remove, an element (Structure's toolbar)","size":"1440x900","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}
+{"part":"M","id":"structure Remove, an element (Structure's toolbar)","size":"390x844","reduced":false,"frames":90,"moved":0,"settleMs":0,"firstOverOpener":false,"animations":0}

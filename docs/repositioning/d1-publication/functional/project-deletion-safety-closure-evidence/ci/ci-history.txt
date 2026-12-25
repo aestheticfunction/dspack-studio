@@ -1,0 +1,47 @@
+Every CI run of #201 with a `test` log, and the merge's (tools/ci_row.py). The first two logs are in ../../project-deletion-safety-review/outputs/ci/.
+
+== 51509795151 attempt 1, 172449a: FAILED on RO-2
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 190 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 1586 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.1328, overview 1.6219
+ERROR: ##[error]Process completed with exit code 1.
+
+== 51509795151 attempt 2, 172449a: the one authorized rerun, passed
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 190 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0304, overview 1.6525
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== 51630693640 attempt 1, 536efd1: the accepted head, passed
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 234 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 0.9807, overview 1.6797
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== 51680158810 attempt 1, 2cbb171: the merge, on main, passed
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 234 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 90 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.1307, overview 1.5972
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

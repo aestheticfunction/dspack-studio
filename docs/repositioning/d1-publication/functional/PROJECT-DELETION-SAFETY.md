@@ -1,6 +1,6 @@
 # Project Deletion Safety · IS-RL-10
 
-**Implemented; a draft pull request at independent acceptance (section 16).** Sections 1 to 8 were written before any code or test of the increment: the baseline, the reconciliation of IS-RL-10 with the records, the
+**Accepted with a qualification to PDS-AC2, merged as `2cbb171`, in production and formally closed (section 30).** Sections 1 to 8 were written before any code or test of the increment: the baseline, the reconciliation of IS-RL-10 with the records, the
 source and the independent reviews, the decisions, the acceptance criteria, the limitations and the plan. The sections after them record what was done and
 observed. The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 32.
 
@@ -513,3 +513,93 @@ seen between two taps; what VoiceOver and TalkBack say when the question closes,
 ## 29. The stop
 
 Pull request 201, still a draft, at **targeted independent acceptance** of PDS-TR-1 and PDS-TR-2. Nothing was merged, deployed or activated, no authority was changed, and no destructive action was tried on production.
+
+## 30. Accepted with a qualification, integrated and closed
+
+Sections 1 to 29 stand as written; where they are wrong or too narrow, this section says so (30.6). Evidence: [project-deletion-safety-closure-evidence/](project-deletion-safety-closure-evidence/). The two evidence directories before it are sealed and unchanged.
+
+### 30.1 Acceptance
+
+The owner accepted the final independent review and authorized, by the established procedure (INSPECTOR-SAFETY.md, section 51), the merge of #201 pinned to `536efd1e722ac379391daddfc7440d072928d0a7`, its verification and the formal closure, **with an explicit qualification to PDS-AC2**. If main CI failed, the evidence was to be preserved and the work stopped before closure, with no rerun.
+
+| Review | Commit (`claude/sleepy-knuth-8spyqs`) | Verdict |
+|---|---|---|
+| The first, at `172449a` | `c0aeca0729a9a10345300c24b911dfd9cbdc0fd3` | **TARGETED REVISIONS REQUIRED**: F-1. Answered by PDS-TR-1 and PDS-TR-2 |
+| **The final, at `536efd1`** | `e17f25de89257051dd3143063262a3b4e62f5ed9` | **ACCEPT.** Both revisions resolved; what was accepted before is preserved. G-1 left to the owner's judgement |
+
+### 30.2 PDS-AC2: accepted with two retained exceptions
+
+**PDS-AC2 is not unconditionally satisfied, and this record does not say that it is.** This replaces "Yes, both clauses" in section 27.
+
+- **First clause, no project is removed: met**, without exception in anything the review ran at the head.
+- **Second clause, the data is unchanged: met on a list with nothing else open** and no scroll between the presses. **Not met with a Rename field left open when Remove is first pressed.** The two cases are retained by the owner's decision:
+
+| Retained exception | What happens (the final review, section 6.1) | At the head | Elsewhere |
+|---|---|---|---|
+| **G-1** | A Rename field is open, and a finger-wide tap lands 2 to 4 px above Remove. It asks; closing the field has moved Remove 5 px lower; after the cancel, the third tap at that place is given to **Duplicate or Export** | **18 of 124** such sequences: copies in 11, a download in 7. Pressed inside Remove: 0 of 1,011 | Less often than at `172449a`: 7 sequences against 46 in the run that has both |
+| **G-2** | The Rename field is open on a project whose name takes three lines or more. Closing it moves Remove out from under the first press: **nothing is asked**, and the presses that follow at that place **make copies** | **26 of 324** sequences, 130 copies | The same at `172449a`. At `main` before this, the same presses removed the project in 190 of 324 |
+
+No project was removed in either. **The same two exceptions qualify PDS-AC13**, where section 27 says only "Yes". Both are carried into the **consolidated confirmation assessment**, with the Rename field's own movement when it closes, which any control pressed after it would meet. Neither is corrected here.
+
+### 30.3 G-4: a retained consequence of respecting a deliberate scroll
+
+A scroll of 2 px or more between asking and cancelling is taken as the person's, and the page is left where they put it (PDS-D10). In the band below the application bar, where asking moves the page, a later tap at the first place can then reach Duplicate or Export, as at `172449a`: with the page moved 12 px in between, **9 of 108 sequences** there, 0 of 108 elsewhere, none by mouse, no project removed.
+**Retained as what that decision costs, not as a defect.** A8 is to try it with a page still coasting from a flick.
+
+### 30.4 The merge and main CI
+
+Before merging ([merge/](project-deletion-safety-closure-evidence/merge/)): #201 at the accepted head, base `main` at `b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990`, unmoved; mergeable and `clean`; exact-head CI (run 51630693640, attempt 1) passed; no review or review comment; nothing outside `docs/` changed after `8029ce9`; every governing record and review directory unchanged, or changed by addition only.
+
+| | |
+|---|---|
+| **Merge commit** | **`2cbb1718e8a2eaead6282da9544ed6231d932cda`**, 2026-12-24T22:41:30Z, the call pinned to the accepted head |
+| Parents | `b7c2a666817ffbbd9dca0f8e25c46aba9a3b1990` and `536efd1e722ac379391daddfc7440d072928d0a7` |
+| **Tree** | `21a09a4c6a1d62af2e725f46d3ce054fbd3bacaf`, **the accepted head's**; the diff between the two is empty |
+| The final review | Preserved unedited at `c477909`: tree `ae469e1e`, as at `e17f25d`; **277 of 277**. The first review: tree `87bac310`; **210 of 210** |
+| **Main CI** | Run **51680158810**, `push`, **attempt 1: every job passed**, 22:41:40Z to 00:26:21Z. Nothing was rerun |
+| Counts | Units 4,602 with the interop step's 4 (Composer 2,419); web 109, 4 skipped; smoke 234; agent 90; experimental 1,587, 5 skipped; local-only 69; real local agent 10. None failed, flaky or retried |
+| Performance | Strip 1.131 (limit 1.35); Overview 1.597 (limit 2.1, watch 1.40 to 1.70). Nothing recalibrated |
+| Hosted AI off | Ran on `main` and passed, across the deployment. That CI job sends its own refused POST to `/api/propose`, as at every merge |
+
+**Every CI run of this pull request** ([ci/ci-history.txt](project-deletion-safety-closure-evidence/ci/ci-history.txt)): 51509795151 at `172449a`, attempt 1 **failed on RO-2**, attempt 2, the one authorized rerun, passed; 51630693640 at `536efd1`, passed. Both attempts' logs are preserved in the first review's `outputs/ci/`.
+
+### 30.5 Artifacts and production
+
+| Check | Result |
+|---|---|
+| **Default artifact**, built at the merge, against `main`'s before it | **The intended change and no other**: 30 files, one chunk (`414`) different, in the Projects view; the rest identical or different in per-build values only; unexplained 0. Equal to the accepted code's build likewise |
+| **Experimental and local-only** | **Unchanged in content**, against `main` and against the accepted code: 52 of 58 files byte-identical each, the rest per-build values only; unexplained 0 |
+| Guards | 30 files clean of 138 markers; both deployment guards pass |
+| **Deployment** | The existing integration deployed the merge: version **`caa33ea7-ece6-4d9c-9f87-f879d6f1c000`**, deployment **`579347bf-8625-473c-aed7-59ab7fe04eff`**, 100% since 22:44:32Z. Settings identical to `e8270b08`'s. Nothing was deployed by hand |
+| **Served** | Chunk `414` byte-identical to the merge's local build, with the new question and without "Really remove?". The three pages equal the local ones once per-build values are masked. The 29 served files are clean of 138 markers. The same 29 at 00:31Z, after main CI |
+| Hosted AI; authority | **Off**, `/api/models` scripted only; **absent**, `/api/authority` 404, no D1 database |
+| The page, loaded twice | Loads; only the known noise (the analytics beacon refused by this session's proxy, the favicon, the local agent probe) |
+
+**Read-only.** GET requests, and the page loaded with nothing pressed. **Not run against production**: the production smoke, which removes a project and stays unauthorized (PDS-RL-4), and the other live-site specs that earlier closures ran, because they write to or clear the browser's storage. The correction was therefore **not exercised in production**; the bytes served are those the local and CI suites exercised.
+
+### 30.6 What the final review and the merge add to this record
+
+| Where | Added |
+|---|---|
+| Section 28, **PDS-RL-10** | **Too narrow.** Remove moves by up to 26.5 px with another question open and up to **54 px** with a Rename field, not "up to 19 px". "None reached another control" is true of the 160 sequences run, all with a question open, and not of a Rename field (30.2); with a question open, the review met 2 in 220 taps just above Remove |
+| Sections 19 and 22 | That a later press cannot reach another control holds only while nothing but the question moves the card |
+| Section 28, PDS-RL-5 | Slightly narrower at the head: the next card's Export at 10 of 22 sizes, 14 at `172449a`. Still retained |
+| Section 28, PDS-RL-11 | D19 is not alone in running with motion: two other tests do, neither on a confirmation (G-8) |
+| Section 24, the 33.5 px; section 25, c16 and c17 | Not chance, not reproduced, cause not established (G-6). In the review's environment both controls fail the same tests from either source (G-5) |
+| **PDS-AC15**, found after the merge | GitHub's automatic Copilot reviewer (22:49:31Z, unrequested) read that **a page drawn sideways only is not seen as moved by the person**. **Confirmed** on the merge's build: pinched to 2 at 1024 × 768 and 844 × 390, drawn sideways only, a cancel moved the page 47 px vertically, back to where Remove was pressed; the sideways place was kept. No press, no project and no stored record is involved. **A third exception to a criterion, to PDS-AC15 and not to PDS-AC2. Not corrected: no implementation is authorized.** For the owner to place; carried to the consolidated confirmation assessment until then ([post-merge/](project-deletion-safety-closure-evidence/post-merge/)). No reply was posted |
+
+### 30.7 Final dispositions
+
+| Finding | Disposition |
+|---|---|
+| **IS-RL-10** | **Corrected, accepted and in production**: a repeated press on Remove no longer removes the project |
+| F-1; PDS-TR-1; PDS-TR-2 | Resolved, with G-1, G-2 and G-4 retained as above |
+| **For the consolidated confirmation assessment** | **G-1 and G-2**; the sideways-only case (30.6); PDS-RL-5; PDS-RL-7, with whether closing moves what is seen, three presses and more, a card that moves under the pointer, motion as most people have it, and something else open at the first press; PDS-RL-6 and PDS-RL-8 to PDS-RL-11 |
+| **RO-2** | **Unresolved; its cause is not established.** Five recorded occurrences, the fifth in attempt 1 at `172449a`. The passes since, on `main` too, explain nothing. Its investigation needs its own authorization |
+| Remaining pre-Pilot confirmation corrections | IS-RL-16, IS-RL-11 to IS-RL-14 and N-9: preserved, none implemented |
+| **A8** | **Retained in full, mandatory before Pilot, not begun**, with what section 28 and the final review's section 12 add: the band below the bar with a finger, a page still coasting (G-4), a Rename field left open (G-1, G-2), Safari's return of the page on a cancel, a browser's own zoom |
+| Carried unchanged | Everything INSPECTOR-SAFETY.md sections 51.9 and 51.10 carry but IS-RL-10; PDS-RL-1 to PDS-RL-4; the thresholds; `a6-2-evidence/main-ci-failure`, 27 of 28 |
+
+**Project Deletion Safety is merged and formally closed, with PDS-AC2 qualified as in 30.2.** Hosted AI is off and no authority is deployed. **The next increment requires its own authorization**; nothing in it has started.
+
+The status paragraph above section 1 is edited in place, as at the earlier closures. The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `c477909` the review, `b6ed806` the readings taken while main CI ran, and the closure commit.

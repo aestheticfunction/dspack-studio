@@ -1,0 +1,2 @@
+revised: 99 sequences on a pinched page; Remove shown again after a tap on "Keep it" 198 times; within 1 px of where it stood before the first tap, down and across, in 198; at most 0.0 px up or down and 0.0 px sideways from it; the focus on Remove in 198
+172449a: 97 sequences on a pinched page; Remove shown again after a tap on "Keep it" 192 times; within 1 px of where it stood before the first tap, down and across, in 81; at most 38.0 px up or down and 0.0 px sideways from it; the focus on Remove in 192

@@ -1,0 +1,18 @@
+1080x1920
+  flow.checkout own editor: the row moved 0 px; page 112,2032 -> 112,2032; 3 left; reached ["flow-delete-confirm-flow.checkout","-"]
+  flow.checkout : the row moved 0 px; page 0,1920 -> 0,1920; 3 left; reached ["flow-delete-confirm-flow.checkout","-"]
+  flow.returns own editor: the row moved 0 px; page 0,1920 -> 0,1920; 3 left; reached ["flow-delete-confirm-flow.returns","-"]
+  flow.returns : the row moved 0 px; page 0,1920 -> 0,1920; 3 left; reached ["flow-delete-confirm-flow.returns","-"]
+  flow.long own editor: the row moved 0 px; page 259,2179 -> 259,2179; 3 left; reached ["flow-delete-confirm-flow.long","-"]
+  flow.long : the row moved 0 px; page 0,1920 -> 0,1920; 3 left; reached ["flow-delete-confirm-flow.long","-"]
+  flow.empty own editor: the row moved 0 px; page 0,1920 -> 0,1920; 3 left; reached ["flow-delete-confirm-flow.empty","-"]
+  flow.empty : the row moved 0 px; page 0,1920 -> 0,1920; 3 left; reached ["flow-delete-confirm-flow.empty","-"]
+1440x1200
+  flow.checkout own editor: "delete" out of view at the foot
+  flow.checkout : "delete" out of view at the foot
+  flow.returns own editor: the row moved 0 px; page 325,1525 -> 325,1525; 3 left; reached ["flow-delete-confirm-flow.returns","-"]
+  flow.returns : the row moved 0 px; page 187,1387 -> 187,1387; 3 left; reached ["flow-delete-confirm-flow.returns","-"]
+  flow.long own editor: "delete" out of view at the foot
+  flow.long : "delete" out of view at the foot
+  flow.empty own editor: the row moved 0 px; page 0,1200 -> 0,1200; 3 left; reached ["flow-delete-confirm-flow.empty","-"]
+  flow.empty : the row moved 0 px; page 0,1200 -> 0,1200; 3 left; reached ["flow-delete-confirm-flow.empty","-"]

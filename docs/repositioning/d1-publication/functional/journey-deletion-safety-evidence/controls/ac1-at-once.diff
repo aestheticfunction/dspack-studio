@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -580,7 +580,7 @@
+                   <button
+                     className="st-btn st-btn--dashed"
+                     style={{ gridArea: "1 / 1", minHeight: TARGET, color: "var(--err)", visibility: asking ? "hidden" : undefined }}
+-                    onClick={() => askToDelete(currentFlow)}
++                    onClick={() => void deleteFlow(currentFlow.id)}
+                     data-testid={`flow-delete-${currentFlow.id}`}
+                     aria-label={`delete ${nameOf(currentFlow)}`}
+                   >

@@ -1,0 +1,24 @@
+{"part":"S","id":"withdraw","size":"390x844","clicks":["button:Keep it approved","test-in-playground","(div)","(div)","(div)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"withdraw","size":"1440x900","clicks":["button:Keep it approved","summary:Technical details","summary:Technical details","summary:Technical details","summary:Technical details"],"moved":[0,0],"stored":false}
+{"part":"S","id":"state-remove","size":"1440x900","clicks":["button:Keep it","(p)","(p)","(p)","(p)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"state-remove","size":"390x844","clicks":["button:Keep it","(p)","(p)","(p)","(p)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"restore","size":"390x844","clicks":["button:Cancel","(p)","(p)","(p)","(p)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"restore","size":"1440x900","clicks":["button:Cancel","(p)","(p)","(p)","(p)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"pg-withdraw","size":"390x844","clicks":["button:Cancel","pg-withdraw","button:Cancel","pg-withdraw","button:Cancel"],"moved":[0,0],"stored":false}
+{"part":"S","id":"pg-withdraw","size":"1440x900","clicks":["button:Cancel","pg-withdraw","button:Cancel","pg-withdraw","button:Cancel"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"390x844","clicks":["button:Cancel","(div)","(div)","(div)","(div)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"1440x900","clicks":["button:Cancel","(div)","(div)","(div)","(div)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-11t Approve on this device… (toolbar)","size":"1440x900","clicks":["button:Cancel","(div)","(div)","(div)","(div)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-11t Approve on this device… (toolbar)","size":"390x844","clicks":["button:Cancel","(html)","(html)","(html)","(html)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","clicks":["button:Keep it","(section)","(section)","(section)","(section)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"1440x900","clicks":["button:Keep it","(li)","(li)","(li)","(li)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","clicks":["button:Keep the draft","input:","input:","input:","input:"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-12b Discard draft vN… (version menu)","size":"1440x900","clicks":["button:Keep the draft","(div)","(div)","(div)","(div)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"390x844","clicks":["bw-step-remove-cancel","summary:Technical details","summary:Technical details","summary:Technical details","summary:Technical details"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"1440x900","clicks":["bw-step-remove-cancel","summary:Technical details","summary:Technical details","summary:Technical details","summary:Technical details"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","clicks":["bw-remove-keep","(aside)","(aside)","(aside)","(aside)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"1440x900","clicks":["bw-remove-keep","(aside)","(aside)","(aside)","(aside)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"data-field Remove, a data field (inspector)","size":"390x844","clicks":["data-field-roomNote-keep","(h3)","(h3)","(h3)","(h3)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"data-field Remove, a data field (inspector)","size":"1440x900","clicks":["data-field-roomNote-keep","(h3)","(h3)","(h3)","(h3)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"structure Remove, an element (Structure's toolbar)","size":"1440x900","clicks":["button:Keep it","(aside)","(aside)","(aside)","(aside)"],"moved":[0,0],"stored":false}
+{"part":"S","id":"structure Remove, an element (Structure's toolbar)","size":"390x844","clicks":["button:Keep it","structure-#email-input","structure-#email-input","(h3)","(h3)"],"moved":[0,0],"stored":false}

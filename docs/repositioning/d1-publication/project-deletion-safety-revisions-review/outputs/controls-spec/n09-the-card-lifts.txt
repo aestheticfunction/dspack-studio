@@ -1,0 +1,323 @@
+
+Running 44 tests using 2 workers
+
+  ✓   2 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 280x653, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (14.1s)
+  ✓   1 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 280x653, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (46.3s)
+  ✓   4 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 360x640, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (13.9s)
+  ✓   3 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 360x640, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (46.3s)
+  ✓   6 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 412x915, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (14.1s)
+  ✓   5 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 412x915, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (47.1s)
+  ✓   8 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 600x960, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (13.9s)
+  ✓   7 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 600x960, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (46.7s)
+  ✓  10 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (14.3s)
+  ✓   9 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 640x360, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (46.0s)
+  ✓  12 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (15.3s)
+  ✓  11 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (47.1s)
+  ✓  13 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 844x390, the mouse (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (12.2s)
+  ✓  15 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (15.9s)
+  ✓  14 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x480, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (50.9s)
+  ✓  17 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a narrow tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (15.2s)
+  ✓  16 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, a finger-wide tap (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (46.0s)
+  ✓  18 [composer-product] › e2e/composer-project-deletion.spec.ts:537:9 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch › D15 1024x768, the mouse (PDS-AC13): ten presses at one place, with Remove 0 to 48 px below the application bar (12.5s)
+  ✘  20 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (1.1m)
+  ✘  19 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (1.2m)
+  ✘  22 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (59.9s)
+  ✘  21 [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there (1.0m)
+  ✓  24 [composer-product] › e2e/composer-project-deletion.spec.ts:635:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 1024x768 pinched to 3 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (38.4s)
+  ✓  23 [composer-product] › e2e/composer-project-deletion.spec.ts:635:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 1024x768 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (39.3s)
+  ✓  25 [composer-product] › e2e/composer-project-deletion.spec.ts:635:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 844x390 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (39.7s)
+  ✓  26 [composer-product] › e2e/composer-project-deletion.spec.ts:635:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 768x1024 pinched to 2.5 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (40.1s)
+  ✓  28 [composer-product] › e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 1024x768 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (6.0s)
+  ✓  29 [composer-product] › e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 844x390 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (5.9s)
+  ✓  30 [composer-product] › e2e/composer-project-deletion.spec.ts:668:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D17 390x844 pinched to 2 (PDS-AC15): once a finger has drawn the page elsewhere, a cancel leaves it there (5.9s)
+  ✓  31 [composer-product] › e2e/composer-project-deletion.spec.ts:710:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D18 1024x768 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further (3.2s)
+  ✓  32 [composer-product] › e2e/composer-project-deletion.spec.ts:710:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D18 844x390 pinched to 2 (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further (2.8s)
+  ✓  33 [composer-product] › e2e/composer-project-deletion.spec.ts:710:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D18 768x1024 pinched to 2.5 (PDS-AC6, control): asked near the top of what is seen, the question is brought into what is seen, and no further (3.3s)
+  ✓  34 [composer-product] › e2e/composer-project-deletion.spec.ts:745:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Keep it, Remove stands again where it was pressed (5.5s)
+  ✓  35 [composer-product] › e2e/composer-project-deletion.spec.ts:745:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Escape, Remove stands again where it was pressed (4.6s)
+  ✓  27 [composer-product] › e2e/composer-project-deletion.spec.ts:635:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, the page pinched larger › D16 390x844 pinched to 2 (PDS-AC14): ten taps at one place, wherever Remove is in what is seen (41.6s)
+  ✓  36 [composer-product] › e2e/composer-project-deletion.spec.ts:745:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by Enter, Remove stands again where it was pressed (4.4s)
+  ✓  37 [composer-product] › e2e/composer-project-deletion.spec.ts:745:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15): cancelled by a press on the bare page, Remove stands again where it was pressed (5.3s)
+  ✓  38 [composer-product] › e2e/composer-project-deletion.spec.ts:762:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 390x844 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.7s)
+  ✓  39 [composer-product] › e2e/composer-project-deletion.spec.ts:762:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 844x390 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.4s)
+  ✓  40 [composer-product] › e2e/composer-project-deletion.spec.ts:762:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 1024x768 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.4s)
+  ✓  41 [composer-product] › e2e/composer-project-deletion.spec.ts:762:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 1440x900 (PDS-AC15, control): in the middle of the window, where asking need not move the page, Remove stands again where it was pressed (4.9s)
+  ✓  43 [composer-product] › e2e/composer-project-deletion.spec.ts:802:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): left by Tab, the page is not moved from under what the person has gone to (2.8s)
+  ✓  42 [composer-product] › e2e/composer-project-deletion.spec.ts:778:5 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): once the person has scrolled, the page is theirs, and Remove is in view with the focus (9.3s)
+  ✓  44 [composer-product] › e2e/composer-project-deletion.spec.ts:802:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › the page itself › D17 (PDS-AC15, control): left by a press on another card's Export, the page is not moved from under what the person has gone to (3.0s)
+
+
+  1) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 38
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 6,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 6,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4925/composer-project-deletion--ce361-as-near-to-the-button-there-composer-product/error-context.md
+
+  2) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 62
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 3,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-export-disposable-b",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 6,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-export-disposable-d",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 3,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-export-disposable-d",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-export-disposable-d",
+    +       "",
+    +     ],
+    +     "unchanged": true,
+    +     "up": 6,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4925/composer-project-deletion--ff859-as-near-to-the-button-there-composer-product/error-context.md
+
+  3) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 23
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-c8518c6f-d4e4-49ee-96d2-f4cfe48c370b",
+    +       "project-delete-32e0fa4d-975c-48b5-8411-0032998751dc",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 4,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 3,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4925/composer-project-deletion--1c60c-as-near-to-the-button-there-composer-product/error-context.md
+
+  4) [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+
+    Error: where a press reached another control, or something stored changed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 57
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-delete-disposable-a",
+    +       "project-duplicate-disposable-a",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 4,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-b",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-b",
+    +       "project-duplicate-disposable-a",
+    +       "project-duplicate-a3bd4aff-2f3d-45a3-ad57-28795c41804a",
+    +       "project-duplicate-925addd4-3b56-48a4-8b32-762b7ec1b291",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    +   Object {
+    +     "across": 0,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +       "project-delete-disposable-c",
+    +       "project-duplicate-disposable-c",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 3,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +       "project-duplicate-disposable-c",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 4,
+    +   },
+    +   Object {
+    +     "across": 14,
+    +     "id": "disposable-d",
+    +     "reached": Array [
+    +       "project-duplicate-disposable-d",
+    +       "project-delete-disposable-c",
+    +       "project-duplicate-disposable-c",
+    +     ],
+    +     "unchanged": false,
+    +     "up": 5,
+    +   },
+    + ]
+
+      605 |         note({ p: "D19", size, tried, wrong });
+      606 |         expect(tried, "taps there that Remove was given").toBeGreaterThan(5);
+    > 607 |         expect(wrong, "where a press reached another control, or something stored changed").toEqual([]);
+          |                                                                                             ^
+      608 |       });
+      609 |   });
+      610 |
+        at /home/user/dspack-studio/e2e/composer-project-deletion.spec.ts:607:93
+
+    Error Context: ../../../tmp/claude-0/s/680056766653/scratchpad/tr-4925/composer-project-deletion--f47ca-as-near-to-the-button-there-composer-product/error-context.md
+
+  4 failed
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 390x844 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 600x960 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 768x1024 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+    [composer-product] › e2e/composer-project-deletion.spec.ts:571:7 › F-1: pressed again and again at one place, Remove duplicates and exports nothing › emulated touch, with motion › D19 1024x768 (PDS-AC13): six taps at one place, just above Remove and nearly as near to the button there 
+  40 passed (8.9m)

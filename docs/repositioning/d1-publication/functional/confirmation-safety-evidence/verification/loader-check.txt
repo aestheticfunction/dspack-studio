@@ -1,0 +1,5 @@
+PROBE plain example => ACCEPTED [{"id":"example","data":{"title":"Notes"},"expect":"ok","title":"Example"},{"id":"two","data":{"title":"Two"},"expect":"ok","title":"Two"}]
+PROBE an id already in the draft => ACCEPTED [{"id":"example","data":{"title":"Notes"},"expect":"ok","title":"Example"},{"id":"example","data":{"title":"Other"},"expect":"ok","title":"Other"}]
+PROBE a state that is gone => REFUSED: compositions.0.scenarios.1.state: unknown state 'gone'  
+PROBE a value for a field that is gone => ACCEPTED [{"id":"example","data":{"title":"Notes"},"expect":"ok","title":"Example"},{"id":"two","data":{"title":"Two","gone":"x"},"expect":"ok","title":"Two"}]
+PROBE no value for a required field => ACCEPTED [{"id":"example","data":{"title":"Notes"},"expect":"ok","title":"Example"},{"id":"two","data":{},"expect":"ok","title":"Two"}]

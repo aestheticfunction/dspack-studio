@@ -1,0 +1,72 @@
+{"part":"A","id":"state-remove","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"state-remove","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"state-remove","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"state-remove","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"withdraw","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(section)","(section)","(section)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"withdraw","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(section)","(section)","(section)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"state-remove","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"state-remove","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"withdraw","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(section)","(section)","(section)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"withdraw","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(strong)","(strong)","(strong)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"withdraw","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"withdraw","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(strong)","(strong)","(strong)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"restore","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"restore","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"restore","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"restore","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"restore","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"restore","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"pg-withdraw","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"pg-withdraw","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"pg-withdraw","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"pg-withdraw","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"pg-withdraw","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"pg-withdraw","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(strong)","(strong)","(strong)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(strong)","(strong)","(strong)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11t Approve on this device… (toolbar)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(html)","(html)","(html)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11t Approve on this device… (toolbar)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(html)","(html)","(html)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11t Approve on this device… (toolbar)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(html)","(html)","(html)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11t Approve on this device… (toolbar)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11t Approve on this device… (toolbar)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-11t Approve on this device… (toolbar)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(div)","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(span)","(span)","(span)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(li)","(li)","(li)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(li)","(li)","(li)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12b Discard draft vN… (version menu)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12b Discard draft vN… (version menu)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-12b Discard draft vN… (version menu)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(p)","(p)","(p)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","(label)","input:","(label)","input:","(label)","input:"],"storedAfterFirstChanged":true,"moved":false}
+{"part":"A","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","input:","input:","input:"],"storedAfterFirstChanged":true,"moved":false}
+{"part":"A","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","(label)","input:","(label)","input:","(label)","input:"],"storedAfterFirstChanged":true,"moved":false}
+{"part":"A","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","bw-step-earlier","bw-step-earlier","bw-step-earlier"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","bw-step-later","bw-step-later","bw-step-later"],"storedAfterFirstChanged":true,"moved":false}
+{"part":"A","id":"IS-RL-13a Remove step…, a journey's step (Build)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","bw-step-earlier","bw-step-earlier","bw-step-earlier"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","starter-ex.expense-report-form","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","starter-ex.expense-report-form","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","starter-ex.expense-report-form","(div)","(div)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(ul)","(ul)","(ul)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(ul)","(ul)","(ul)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(ul)","(ul)","(ul)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"data-field Remove, a data field (inspector)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","add-data-field","new-field-name","new-field-name"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"data-field Remove, a data field (inspector)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","add-data-field","new-field-name","new-field-name"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"data-field Remove, a data field (inspector)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","add-data-field","new-field-name","new-field-name"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"data-field Remove, a data field (inspector)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","add-data-field","new-field-name","new-field-name"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"data-field Remove, a data field (inspector)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","add-data-field","new-field-name","new-field-name"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"data-field Remove, a data field (inspector)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","add-data-field","new-field-name","new-field-name"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"structure Remove, an element (Structure's toolbar)","size":"390x844","at":0.5,"acted":true,"clicks":["ACTING","structure-#name-input","structure-#name-input","structure-#name-input"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"structure Remove, an element (Structure's toolbar)","size":"390x844","at":0.1,"acted":true,"clicks":["ACTING","structure-#name-input","structure-#name-input","structure-#name-input"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"structure Remove, an element (Structure's toolbar)","size":"390x844","at":0.9,"acted":true,"clicks":["ACTING","structure-#name-input","structure-#name-input","structure-#name-input"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"structure Remove, an element (Structure's toolbar)","size":"1440x900","at":0.5,"acted":true,"clicks":["ACTING","(aside)","(aside)","(aside)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"structure Remove, an element (Structure's toolbar)","size":"1440x900","at":0.1,"acted":true,"clicks":["ACTING","(aside)","(aside)","(aside)"],"storedAfterFirstChanged":false,"moved":false}
+{"part":"A","id":"structure Remove, an element (Structure's toolbar)","size":"1440x900","at":0.9,"acted":true,"clicks":["ACTING","(aside)","(aside)","(aside)"],"storedAfterFirstChanged":false,"moved":false}

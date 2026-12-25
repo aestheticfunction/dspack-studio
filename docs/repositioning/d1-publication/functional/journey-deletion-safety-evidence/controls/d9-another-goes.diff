@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -345,7 +345,7 @@
+   const confirmDelete = (flow: Flow) => {
+     holdPlace();
+     setDeletion({ id: flow.id, name: nameOf(flow), over: "deleting" });
+-    void deleteFlow(flow.id);
++    void deleteFlow(flows.find((f) => f.id !== flow.id)?.id ?? flow.id);
+   };
+ 
+   const openEditorFor = (flow: Flow) => setDraft(draftFrom(flow));

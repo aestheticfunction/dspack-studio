@@ -1229,6 +1229,39 @@ place, after the second had cancelled, duplicated or downloaded the project. The
 shortfall at `172449a` and the wider extent of PDS-RL-5 included: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), sections 17 to 29. RO-2 has a fifth recorded occurrence, the second in CI, and stays unresolved. Everything 7.54 carries is
 unchanged. The stop is the same draft pull request at **targeted independent acceptance**; nothing merged, deployed or activated.
 
+### 7.57 Project Deletion Safety accepted, integrated and closed
+
+| | Decision or result |
+|---|---|
+| The review | Final independent review of pull request 201 at `536efd1` (`e17f25d`): **ACCEPT**. Preserved unedited (`c477909`), 277 of 277 checksums; the first review's 210 verified again |
+| The merge | #201 merged as `2cbb171`; parents `b7c2a66` and `536efd1`; tree `21a09a4c`, the accepted head's |
+| Main CI | Run 51680158810: **every job passed on the first attempt**. Smoke 234; experimental 1,587; Overview 1.597 |
+| Production | Version `caa33ea7` (deployment `579347bf`) serves 100%. **The default artifact changed as intended, in the Projects view only.** Experimental and local-only unchanged in content. Hosted AI off; no authority |
+| **IS-RL-10** | **Corrected in production** |
+| **PDS-AC2** | **Qualified**: two retained exceptions, G-1 and G-2, both with a Rename field left open; copies or a download, no project removed. For the consolidated confirmation assessment, with a sideways-only case found after the merge (PDS-AC15). G-4 retained as the cost of respecting a scroll |
+| Carried, unchanged | RO-2, unresolved, five occurrences; IS-RL-11 to IS-RL-16 and N-9; PDS-RL-1 to PDS-RL-11; the thresholds; A7; **A8 in full** |
+| Next | **The next increment requires its own authorization.** Nothing in it has started |
+
+Record: [PROJECT-DELETION-SAFETY.md](PROJECT-DELETION-SAFETY.md), section 30; [A6-DECISIONS.md](A6-DECISIONS.md), section 34; evidence [project-deletion-safety-closure-evidence/](project-deletion-safety-closure-evidence/).
+
+### 7.58 Confirmation safety: the assessment accepted with amendments (CSA-0)
+
+A read-only assessment of every destructive and approval confirmation found that they share few rules, and that pinched pages, double presses on removals that never ask, and one production control were not covered. The owner accepted its direction with
+six amendments ([A6-DECISIONS.md](A6-DECISIONS.md), section 35). **Nothing is implemented.**
+
+| Increment | What | Before Pilot A | Authorization |
+|---|---|---|---|
+| **CSA-0** | The assessment, its evidence and the decisions, preserved | - | Given; done |
+| **PJS-1** | Production journey deletion: one press deletes a journey today | Priority, **production** | **Separate** |
+| **CSA-1** | Shared module; questions in place: IS-RL-16, IS-RL-13, N-9, with CS-1, CS-3 and CS-4 | **Mandatory** | Needed |
+| **CSA-2** | Shared dialogs: IS-RL-11, IS-RL-12; IS-RL-14 last | **Mandatory** (IS-RL-14: outside Pilot A's connected execution) | Needed |
+| **CSA-3** | Recoverable removals: examples and outline steps (CS-2) | **Mandatory** | Needed |
+| **CSA-4** | PDS-RL-5, PDS-RL-10, G-1, G-2, the sideways exception | No, **production** | **Separate** |
+
+This places the confirmation corrections that 7.54 and 7.57 carry. G-4 stays an accepted limitation. RO-2, the thresholds, A7 and **A8 in full** are carried unchanged.
+
+Record: [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md); evidence [confirmation-safety-evidence/](confirmation-safety-evidence/).
+
 ## 8. Unchanged boundaries
 
 - The experimental, default and local artifacts stay separate; the default build changes only in a step marked
@@ -1240,3 +1273,11 @@ unchanged. The stop is the same draft pull request at **targeted independent acc
 - No change to the authority, the runner, the contract, the emitter, the protocol baselines or the confirmation
   registry unless a step's own authorization names it. A2 is the first step whose authorization must name the
   authority's toolchain pin.
+
+### 7.59 Production Journey Deletion Safety (PJS-1): built, at independent acceptance
+
+PJS-1 is authorized across all three builds ([A6-DECISIONS.md](A6-DECISIONS.md), section 36). Plan, criteria and results: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md).
+
+**"delete" in Preview now asks, and "Keep it" stands exactly where it was pressed.** The question names the journey, its steps, what stays and what is unsaved; "Delete it" is always to the side of the pressed place. One application file, no delay, storage and deletion as before. **Not merged and not deployed: production still deletes a journey on one press.** What was not completed, and the limitations, are in sections 15 and 16 of the record.
+
+**Two controls join the mandatory pre-Pilot inventory**: discarding the outline and discarding an unkept draft screen. Proposed, for the owner to decide: the first in CSA-1, the second in CSA-3 (section 9 of that record). CSA-1 to CSA-4 each still need their own authorization.

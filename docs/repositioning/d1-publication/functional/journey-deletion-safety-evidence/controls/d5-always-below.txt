@@ -1,0 +1,9 @@
+# d5-always-below
+2026-12-25T04:40:45.990Z {'expected': 17, 'unexpected': 7, 'flaky': 0, 'skipped': 0} 63 s
+FAILED  J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place | Error: 0.98: "Delete it" is in view
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0.9: in what is seen
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0.9: in what is seen
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there | Error: asking moved the page
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there | Error: asking moved the page
+FAILED  J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back | Error: asking moved the page
+FAILED  J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else | Error: Checkout, 0.95, 6 by tap 0 ms apart, reached 

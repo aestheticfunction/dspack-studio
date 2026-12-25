@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -576,7 +576,7 @@
+                   edit
+                 </button>
+                 {/* One box for both, at the end of the row: the one not in use is hidden, so neither moves. */}
+-                <span ref={deleteCell} style={{ display: "inline-grid", marginInlineStart: "auto", order: 2 }}>
++                <span ref={deleteCell} style={{ display: "inline-grid", order: 2 }}>
+                   <button
+                     className="st-btn st-btn--dashed"
+                     style={{ gridArea: "1 / 1", minHeight: TARGET, color: "var(--err)", visibility: asking ? "hidden" : undefined }}

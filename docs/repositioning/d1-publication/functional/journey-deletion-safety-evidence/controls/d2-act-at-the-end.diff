@@ -1,0 +1,11 @@
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -620,7 +620,7 @@
+                 </p>
+                 <button
+                   className="st-btn"
+-                  style={{ minHeight: TARGET, maxWidth: BESIDE_KEEP, color: "var(--err)", borderColor: "var(--err)" }}
++                  style={{ minHeight: TARGET, alignSelf: "flex-end", color: "var(--err)", borderColor: "var(--err)" }}
+                   onClick={() => confirmDelete(currentFlow)}
+                   data-testid={`flow-delete-confirm-${currentFlow.id}`}
+                 >

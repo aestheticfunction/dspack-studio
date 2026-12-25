@@ -1,0 +1,17 @@
+# d1-act-at-the-place
+2026-12-25T04:26:17.143Z {'expected': 24, 'unexpected': 15, 'flaky': 0, 'skipped': 0} 208 s
+FAILED  J2 1440x900, the text at 200% (PJS-AC2, AC3) | Error: expect(received).toEqual(expected) // deep equality
+FAILED  J2 1440x900, the page at half its size (PJS-AC2, AC3) | Error: expect(received).toEqual(expected) // deep equality
+FAILED  J4 (PJS-AC2): Enter, Space, and Enter held | Error: expect(locator).toBeFocused() failed
+FAILED  J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was | Error: expect(locator).toBeFocused() failed
+FAILED  J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.02, 2 times
+FAILED  J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.02, 2 times
+FAILED  J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands | Error: 0.02, 2 times
+FAILED  J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays | Error: expect(received).toEqual(expected) // deep equality
+FAILED  J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place | Error: where a press deleted something, or reached another control
+FAILED  J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | TypeError: Cannot read properties of null (reading 'left')
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | TypeError: Cannot read properties of null (reading 'left')
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | TypeError: Cannot read properties of null (reading 'left')

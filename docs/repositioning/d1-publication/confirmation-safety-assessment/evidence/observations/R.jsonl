@@ -1,0 +1,30 @@
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","scale":3,"res":[{"f":0.5,"clicks":["project-delete-97baf594-fcfb-4d88-b6ad-3d6d5d0248be","button:Keep it"],"acted":false}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","scale":2,"res":[{"f":0.5,"clicks":["project-delete-55e7e9e9-7741-4567-8d5d-1085cf5bd0d2","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"390x844","scale":1.5,"res":[{"f":0.5,"clicks":["project-delete-6b21fe90-79fb-4d0e-b6cb-94033e05ff64","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","scale":1.5,"res":[{"f":0.5,"clicks":["version-discard","(dialog)"],"acted":false}]}
+{"part":"R","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","scale":1.5,"res":[{"f":0.5,"clicks":["bw-remove-screen","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","scale":2,"res":[{"f":0.5,"clicks":["version-discard","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12b Discard draft vN… (version menu)","size":"390x844","scale":3,"res":[{"f":0.5,"clicks":["version-discard","button:Keep the draft"],"acted":false}]}
+{"part":"R","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","scale":2,"res":[{"f":0.5,"clicks":["bw-remove-screen","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"390x844","scale":3,"res":[{"f":0.5,"clicks":["bw-remove-screen","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"844x390","scale":1.5,"res":[{"f":0.5,"clicks":["project-delete-0b5f931f-7856-40f5-aafd-a8705a5003a0","(div)"],"acted":false}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"844x390","scale":2,"res":[{"f":0.5,"clicks":["project-delete-79236835-07eb-459e-b12c-d8abbf578fb2","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"844x390","scale":3,"res":[{"f":0.5,"clicks":["project-delete-723766ff-80be-4c83-945f-1db9c30a3013","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"768x1024","scale":1.5,"res":[{"f":0.5,"clicks":["project-delete-11213cf3-e117-4e75-ae83-9f64de553341","(div)"],"acted":false}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"768x1024","scale":2,"res":[{"f":0.5,"clicks":["project-delete-08447a56-d329-44fa-a095-b585183e8c81","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12a Remove…, a project (its card's menu)","size":"768x1024","scale":3,"res":[{"f":0.5,"clicks":["project-delete-66bed1b5-cd5e-45ac-b0a3-9f1c39f11ee0","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12b Discard draft vN… (version menu)","size":"768x1024","scale":1.5,"res":[{"f":0.5,"clicks":["version-discard","(dialog)"],"acted":false}]}
+{"part":"R","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"768x1024","scale":1.5,"res":[{"f":0.5,"clicks":["bw-remove-screen","(p)"],"acted":false}]}
+{"part":"R","id":"IS-RL-12b Discard draft vN… (version menu)","size":"768x1024","scale":2,"res":[{"f":0.5,"clicks":["version-discard","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-12b Discard draft vN… (version menu)","size":"768x1024","scale":3,"res":[{"f":0.5,"clicks":["version-discard","ACTING"],"acted":true}]}
+{"part":"R","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"768x1024","scale":2,"res":[{"f":0.5,"clicks":["bw-remove-screen","(p)"],"acted":false}]}
+{"part":"R","id":"IS-RL-13b Remove…, a kept screen (Build)","size":"768x1024","scale":3,"res":[{"f":0.5,"clicks":["bw-remove-screen","(aside)"],"acted":false}]}
+{"part":"R","id":"state-remove","size":"768x1024","scale":1.5,"res":[{"f":0.5,"clicks":["state-remove","(div)"],"acted":false}]}
+{"part":"R","id":"state-remove","size":"768x1024","scale":2,"res":[{"f":0.5,"clicks":["state-remove","(div)"],"acted":false}]}
+{"part":"R","id":"state-remove","size":"768x1024","scale":3,"res":[{"f":0.5,"clicks":["state-remove","sheet-primary"],"acted":false}]}
+{"part":"R","id":"withdraw","size":"768x1024","scale":1.5,"res":[{"f":0.5,"clicks":["withdraw","(p)"],"acted":false}]}
+{"part":"R","id":"withdraw","size":"768x1024","scale":2,"res":[{"f":0.5,"clicks":["withdraw","(section)"],"acted":false}]}
+{"part":"R","id":"withdraw","size":"768x1024","scale":3,"res":[{"f":0.5,"clicks":["withdraw","(dd)"],"acted":false}]}
+{"part":"R","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"768x1024","scale":2,"res":[{"f":0.5,"clicks":["approve-protocol","(dialog)"],"acted":false}]}
+{"part":"R","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"768x1024","scale":1.5,"res":[{"f":0.5,"clicks":["approve-protocol","(dialog)"],"acted":false}]}
+{"part":"R","id":"IS-RL-11 Approve on this device… (Checks tab)","size":"768x1024","scale":3,"res":[{"f":0.5,"clicks":["approve-protocol","(dialog)"],"acted":false}]}

@@ -1,0 +1,4 @@
+# d8-not-said
+2026-12-25T04:55:03.357Z {'expected': 22, 'unexpected': 2, 'flaky': 0, 'skipped': 0} 44 s
+FAILED  J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: says where it is
+FAILED  J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen | Error: 0, 0: says where it is
