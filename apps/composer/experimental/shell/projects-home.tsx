@@ -162,9 +162,9 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
    * would be lost on the page body); the move waits two frames; and it is measured from where the designer chose the
    * action, so focus they, or their assistive technology, moved to another control while it ran stays there.
    */
-  const settleFocus = (find: () => HTMLElement | null | undefined) => {
+  const settleFocus = (find: () => HTMLElement | null | undefined, preventScroll = false) => {
     flushSync(() => setRestoring(false));
-    focusLater(find, { frames: 2, from: chosenFrom.current });
+    focusLater(find, { frames: 2, from: chosenFrom.current, preventScroll });
   };
 
   const onRestoreFile = async (file: File | null) => {
@@ -266,7 +266,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     }
   };
   /** The designer's confirmed removal (RD-8): what was copied, or an empty entry from the list (X15). */
-  const confirmRemove = async () => {
+  const confirmRemove = async (byKey: boolean) => {
     const a = confirming;
     if (a) chose(document.activeElement, byTestId(`restore-${a.kind}-${a.id}`));
     setConfirming(null);
@@ -297,7 +297,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         setRestoring(false);
       }
     }
-    settleFocus(() => restoreRef.current);
+    settleFocus(() => restoreRef.current, !byKey);
     return said;
   };
 
@@ -632,11 +632,11 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
           act={{
             label: "Remove project",
             doing: "Removing…",
-            run: () => {
+            run: (byKey) => {
               deleteProject(removing.project.id);
               setRemoving(null);
-              // The card is gone; focus goes to the page's primary.
-              focusLater(() => newRef.current, { frames: 1 });
+              // The card is gone; focus goes to the page's primary. After a press the page is not brought to it: a press repeated there would meet what came.
+              focusLater(() => newRef.current, { frames: 1, preventScroll: !byKey });
               return `Removed “${removing.project.name}”.`;
             },
             className: "sh-btn sh-btn--danger",

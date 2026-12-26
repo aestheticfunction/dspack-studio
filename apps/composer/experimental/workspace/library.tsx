@@ -86,7 +86,7 @@ import { checksClauseOf, standingOf as standingFor, versionStatus, type DraftFac
 import { confirmCss } from "../confirm/confirm-css";
 import { AskDialog } from "../confirm/dialog";
 import { pressedBox } from "../confirm/pressed";
-import { focusStill } from "../confirm/put";
+import { focusAfter, focusStill } from "../confirm/put";
 import type { Box } from "../confirm/place";
 import { Answered, AnsweredOver, Ask, useQuestion, type Question } from "../confirm/question";
 import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
@@ -454,7 +454,7 @@ export function LibraryWorkspace({
    * Approval section, after the checks it follows.
    */
   const publishTab = isSample || connectedOn;
-  const [cdialog, setCdialog] = useState<{ spec: DialogSpec; busy: boolean } | null>(null);
+  const [cdialog, setCdialog] = useState<{ spec: DialogSpec; pressed: Box | null } | null>(null);
   const cdialogOpener = useRef<HTMLElement | null>(null);
   const [previewing, setPreviewing] = useState(false);
   // Advanced authoring: one selection shared by the structure, the canvas and the inspector. It names a template
@@ -1240,7 +1240,7 @@ export function LibraryWorkspace({
     return true;
   };
 
-  const discardNow = async () => {
+  const discardNow = async (byKey: boolean) => {
     if (!ready || !definition) return;
     const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, deviceStore());
     setConfirm(null);
@@ -1260,7 +1260,7 @@ export function LibraryWorkspace({
     // A6.3a corrections (F-4): the same outcome is announced, not only shown.
     const said = r.warning ? `Draft v${definition.version} discarded. ${r.warning}` : `Draft v${definition.version} discarded.`;
     setAnnounce(said);
-    setTimeout(() => canvasHeading.current?.focus(), 0);
+    setTimeout(() => focusAfter(canvasHeading.current, byKey), 0);
     return said;
   };
 
@@ -1420,24 +1420,24 @@ export function LibraryWorkspace({
    * Cancelled, back to what opened a dialog. Once it has acted, or if that is gone, to the status sentence, or in a sheet that stands over it, to the tab
    * shown: what opened it is leaving then, or is the same button with the next step on it (Approve… becomes Create draft), which a key held would take.
    */
-  const returnTo = (back: HTMLElement | null) =>
+  const returnTo = (back: HTMLElement | null, byKey = true) =>
     setTimeout(() => {
       if (back?.isConnected && !back.closest("[hidden]") && !(back as HTMLButtonElement).disabled) focusStill(back);
-      else (statusButton.current?.closest("[inert]") ? tabRefs.current[tab] : statusButton.current)?.focus();
+      else focusAfter(statusButton.current?.closest("[inert]") ? tabRefs.current[tab] : statusButton.current, byKey);
     }, 0);
   /** `pressed`: where a pointer pressed to open it, which its acting button stands clear of (CSA-2, IS-RL-11). */
   const openApprove = (kind: "draft" | "protocol", pressed: Box | null) => {
     approveOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setApproving({ kind, pressed });
   };
-  const closeApprove = (acted = false) => {
+  const closeApprove = (acted = false, byKey = true) => {
     setApproving(null);
-    returnTo(acted ? null : approveOpener.current);
+    returnTo(acted ? null : approveOpener.current, byKey);
   };
-  const confirmApprove = async () => {
+  const confirmApprove = async (byKey: boolean) => {
     if (!approving) return;
     const said = approving.kind === "draft" ? await approveNow() : await approveProtocolNow();
-    closeApprove(true);
+    closeApprove(true, byKey);
     return said;
   };
 
@@ -1446,6 +1446,7 @@ export function LibraryWorkspace({
   const notifyConnected = (o: ConnectedOutcome) => {
     setNotice({ tone: o.tone, text: o.text, ...(o.disconnected ? { disconnected: true } : {}) });
     setAnnounce(o.text);
+    return o.text;
   };
   // N8: a "no answer arrived" notice says nothing once the authority has answered again.
   const answeredAt = cstate && !cstate.stale ? cstate.readAt : null;
@@ -1477,7 +1478,7 @@ export function LibraryWorkspace({
    * that is sent. Yours stays on this device as it is. Then the runner stores it on the authority and asks for the
    * authority's own checks in the A2UI version in view: two calls, and either can stop (connection.ts).
    */
-  const sendNow = async (next?: number): Promise<void> => {
+  const sendNow = async (next?: number): Promise<string | void> => {
     const current = readyRef.current ?? ready;
     if (!current || !definition || !connection) return;
     // Refused before anything changes: a draft refused here stays a draft (B3), and a version with a write whose
@@ -1529,26 +1530,26 @@ export function LibraryWorkspace({
     // has left, nothing here can withdraw it.
     const late = await promotionBlockersToSend(state.loaded, final);
     if (late.length > 0) return notifyConnected({ tone: "bad", text: final.version !== definition.version || definition.status === "draft" ? `v${final.version} is final on this device, and was not sent: ${clause(late[0]!)}` : `Not sent: ${clause(late[0]!)}` });
-    notifyConnected(await connection.send({ id, version: final.version, name: final.name, sha }, JSON.parse(JSON.stringify(final)), a2uiVersion, after));
+    return notifyConnected(await connection.send({ id, version: final.version, name: final.name, sha }, JSON.parse(JSON.stringify(final)), a2uiVersion, after));
   };
 
-  const openConnected = (spec: DialogSpec) => {
+  const openConnected = (spec: DialogSpec, pressed: Box | null) => {
     cdialogOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setCdialog({ spec, busy: false });
+    setCdialog({ spec, pressed });
   };
-  const closeConnected = () => {
+  const closeConnected = (acted = false, byKey = true) => {
     setCdialog(null);
-    returnTo(cdialogOpener.current);
+    returnTo(acted ? null : cdialogOpener.current, byKey);
   };
-  const confirmConnected = async (extra: { group?: string; reason?: string }) => {
-    if (!cdialog || cdialog.busy || !connection || !connectedTarget) return;
-    setCdialog({ ...cdialog, busy: true });
+  const confirmConnected = async (extra: { group?: string; reason?: string }, byKey: boolean) => {
+    if (!cdialog || !connection || !connectedTarget) return;
     const spec = cdialog.spec;
     const t = connectedTarget;
     let o: ConnectedOutcome | null = null;
+    let said: string | void = undefined;
     switch (spec.kind) {
       case "send":
-        await sendNow(spec.next);
+        said = await sendNow(spec.next);
         break;
       case "approve":
         o = await connection.approve(t, spec.protocol);
@@ -1566,8 +1567,9 @@ export function LibraryWorkspace({
         o = await connection.restore(t, spec.protocol);
         break;
     }
-    if (o) notifyConnected(o);
-    closeConnected();
+    if (o) said = notifyConnected(o);
+    closeConnected(true, byKey);
+    return said;
   };
   const copyApprovalRequest = async () => {
     if (!definition || !connectedTarget || !cstate) return;
@@ -2435,30 +2437,30 @@ export function LibraryWorkspace({
       case "device":
         return devicePrimary?.id === "draft-approve" ? null : devicePrimary;
       case "send":
-        return { id: "connected-send", label: p.label, run: () => openConnected({ kind: "send" }) };
+        return { id: "connected-send", label: p.label, run: (pressed) => openConnected({ kind: "send" }, pressed) };
       case "send-next":
-        return { id: "connected-send-next", label: p.label, run: () => openConnected({ kind: "send", next: cview.next }) };
+        return { id: "connected-send-next", label: p.label, run: (pressed) => openConnected({ kind: "send", next: cview.next }, pressed) };
       case "start-next":
         return entry?.draft ? { id: "open-draft", label: `Open draft v${entry.draft.version}`, run: () => openDraft(entry.draft!.version) } : { id: "connected-start-next", label: p.label, run: () => void startDraft() };
       case "run-authority-checks":
         return { id: "connected-run-checks", label: p.label, run: () => void connection.runChecks(t, a2uiVersion).then(notifyConnected) };
       case "approve":
-        return { id: "connected-approve", label: p.label, run: () => openConnected({ kind: "approve", protocol: a2uiVersion }) };
+        return { id: "connected-approve", label: p.label, run: (pressed) => openConnected({ kind: "approve", protocol: a2uiVersion }, pressed) };
       case "check-again":
-        return { id: "connected-check-again", label: p.label, run: () => openConnected({ kind: "approve", protocol: a2uiVersion, again: true }) };
+        return { id: "connected-check-again", label: p.label, run: (pressed) => openConnected({ kind: "approve", protocol: a2uiVersion, again: true }, pressed) };
       case "copy-approval-request":
         return { id: "connected-copy-approval-request", label: p.label, run: () => void copyApprovalRequest() };
       case "publish":
-        return { id: "connected-publish", label: p.label, run: () => openConnected({ kind: "publish", protocol: a2uiVersion }) };
+        return { id: "connected-publish", label: p.label, run: (pressed) => openConnected({ kind: "publish", protocol: a2uiVersion }, pressed) };
       case "ask":
         return cview.askGroup ? { id: "connected-ask", label: p.label, run: () => void connection.observe(cview.askGroup!, "full", a2uiVersion).then(notifyConnected) } : null;
       case "open-newer":
         return cview.newer !== null ? { id: "connected-open-newer", label: p.label, run: () => persist({ ...prefs, version: cview.newer!, scenario: null, state: null }) } : null;
       case "stop-publishing":
         // The one publication the status sentence names (B1); never the first of several.
-        return p.record ? { id: "connected-stop", label: p.label, run: () => openConnected({ kind: "stop", record: p.record! }) } : null;
+        return p.record ? { id: "connected-stop", label: p.label, run: (pressed) => openConnected({ kind: "stop", record: p.record! }, pressed) } : null;
       case "restore":
-        return { id: "connected-restore", label: p.label, run: () => openConnected({ kind: "restore", protocol: a2uiVersion }) };
+        return { id: "connected-restore", label: p.label, run: (pressed) => openConnected({ kind: "restore", protocol: a2uiVersion }, pressed) };
       case "check-now":
         return { id: "connected-check-now", label: p.label, run: () => void connection.checkNow(t).then(notifyConnected) };
       case "try-again":
@@ -4039,7 +4041,8 @@ export function LibraryWorkspace({
           discard={discardNow}
           cancel={() => {
             setConfirm(null);
-            focusVersionButton();
+            // The page stays where it is: a pinched one would be moved to the button.
+            setTimeout(() => focusStill(versionButton.current), 0);
           }}
         />
       )}
@@ -4052,8 +4055,8 @@ export function LibraryWorkspace({
           sha={cview?.sha ?? null}
           protocol={a2uiVersion}
           names={compositionName}
-          busy={cdialog.busy}
-          confirm={(extra) => void confirmConnected(extra)}
+          pressed={cdialog.pressed}
+          confirm={confirmConnected}
           cancel={closeConnected}
         />
       )}
@@ -4337,7 +4340,7 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * it is in, and confirmations written out in full before anything irreversible happens.
  */
 /** V4.0 (C1): discarding a draft, from its version menu, asks first in a modal dialog; focus then goes back to the version menu's button. */
-function DiscardDialog({ version: v, packaged, kept, pressed, discard, cancel }: { version: number; packaged: boolean; kept: "approved" | "finalized"; pressed: Box | null; discard: () => Promise<string | void>; cancel: () => void }) {
+function DiscardDialog({ version: v, packaged, kept, pressed, discard, cancel }: { version: number; packaged: boolean; kept: "approved" | "finalized"; pressed: Box | null; discard: (byKey: boolean) => Promise<string | void>; cancel: () => void }) {
   return (
     <AskDialog
       title={`Discard draft v${v}?`}
@@ -4358,7 +4361,7 @@ function DiscardDialog({ version: v, packaged, kept, pressed, discard, cancel }:
  * The approval dialog (A4; D1.1a, item 9; W3): one decision by a person, with what it means said first. It names the A2UI version it records in its
  * title, its text and its button, and says where the approval is kept: on this device only. It never says a person approved anything for an authority.
  */
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, unfinishedField, pressed, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; unfinishedField: boolean; pressed: Box | null; approve: () => Promise<string | void>; cancel: () => void; isSample: boolean }) {
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, unfinishedField, pressed, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; unfinishedField: boolean; pressed: Box | null; approve: (byKey: boolean) => Promise<string | void>; cancel: () => void; isSample: boolean }) {
   const other = a2uiVersion === "1.0" ? "0.9.1" : "1.0";
   return (
     <AskDialog
@@ -5011,11 +5014,6 @@ textarea.cl-input { min-height: 72px; resize: vertical; line-height: 1.45; }
 .cl[data-layout="narrow"] .cl-toolbar__row--examples > .cl-tool .cl-tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cl[data-layout="narrow"] .cl-toolbar__row--tools .cl-preview-protocol { margin-right: 0; }
 .cl-corpus-back { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-/* The approval dialog (D1.1a, item 9): modal, in the workspace's own surface and type. */
-.cl-dialog { width: min(460px, calc(100vw - 32px)); padding: 16px 18px; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-top: 2px solid var(--fg-dim); border-radius: 6px; box-shadow: var(--shadow-menu); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
-.cl-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
-.cl-dialog h2 { font-size: 16px; margin: 0 0 8px; color: var(--fg); }
-.cl-dialog ul { margin: 0 0 12px; }
 /* The Agents segment, the Corpus's way back, and the Publish panel's details. */
 .cl-agents { grid-column: 1 / -1; min-height: 0; overflow: auto; padding: 16px max(16px, env(safe-area-inset-left)) 32px; }
 .cl-agents > * { max-width: 760px; }

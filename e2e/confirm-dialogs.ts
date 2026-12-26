@@ -245,12 +245,30 @@ export async function keep(page: Page, d: Dialog) {
   if (await open(page, d)) await page.evaluate((s) => (document.querySelector(s) as HTMLElement).click(), d.safe);
   await expect(page.locator(d.dialog)).toHaveCount(0);
 }
+/** On a page pinched larger, what is seen is moved over the page, as a finger would, until `q` is there, as nearly as the page's ends allow. */
+export async function aimed(page: Page, q: string, across: number, down: number) {
+  for (let i = 0; i < 6; i++) {
+    const [p, v] = [(await boxOf(page, q))!, await seen(page)];
+    const [dx, dy] = [(p.left + p.right) / 2 - v.x - across * v.w, (p.top + p.bottom) / 2 - v.y - down * v.h];
+    if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+    await page.evaluate(([a, b]) => {
+      const mark = document.createElement("i");
+      const v = window.visualViewport!;
+      mark.style.cssText = `position:fixed;left:${v.offsetLeft + a!}px;top:${v.offsetTop + b!}px;width:${v.width - 1}px;height:${v.height - 1}px;pointer-events:none`;
+      document.body.append(mark);
+      mark.scrollIntoView({ block: "start", inline: "start", behavior: "instant" as ScrollBehavior });
+      mark.remove();
+    }, [dx, dy]);
+    await frames(page, 2);
+  }
+}
 /** What has the focus: its test id, its id, or its kind. */
 export const focused = (page: Page) => page.evaluate(() => { const e = document.activeElement!; return e.getAttribute("data-testid") ?? (e.id || e.tagName); });
 
 /** M1: one control, pressed again and again at each of its points, at each place it is brought to. `kept`: what a press may not change. */
 export async function repeated(page: Page, d: Dialog, how: "mouse" | "tap", downs: readonly number[], kept: (page: Page) => Promise<string> = stored) {
   const cdp = await page.context().newCDPSession(page);
+  if (process.env.CSA_CPU) await cdp.send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.CSA_CPU) }); // evidence sweeps only
   await watched(page);
   const before = await kept(page);
   const wrong: unknown[] = [];

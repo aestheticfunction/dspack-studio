@@ -13,7 +13,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import type { Box } from "./place";
 import { focusStill } from "./put";
 import { openDialog, putDialog, unputDialog } from "./put-dialog";
-import { alone, isSaid, sayOver, type Answer, type Run } from "./question";
+import { alone, isSaid, sayOver, useSeenHeld, type Answer, type Run } from "./question";
 
 interface Props {
   title: string;
@@ -49,6 +49,7 @@ export function AskDialog({ title, children, act, keep, cancel, pressed, testId,
   const latest = useRef({ busy, cancel, gone: false });
   Object.assign(latest.current, { busy, cancel });
 
+  useSeenHeld();
   useLayoutEffect(() => {
     const [d, now] = [root.current!, latest.current];
     now.gone = false;
@@ -58,12 +59,17 @@ export function AskDialog({ title, children, act, keep, cancel, pressed, testId,
     const width = window.innerWidth;
     // The window changed: the place taken in the old one no longer holds.
     const onResize = () => (window.innerWidth !== width || d.getBoundingClientRect().bottom > window.innerHeight) && unputDialog(d);
-    // Its own keys, before anything behind it hears them: an open sheet closes at Escape, and moves the focus into itself at Tab (frame.ts). The browser
-    // then cancels the dialog, or closes a list open in it, or goes to its next control.
+    // Its own keys, before anything behind it hears them: an open sheet closes at Escape, and moves the focus into itself at Tab (frame.ts). At Escape
+    // the browser then cancels the dialog, or closes a list open in it. Tab goes round inside it, either way.
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" && e.key !== "Tab") return;
       e.stopPropagation();
-      if (e.key === "Escape" && now.busy) e.preventDefault();
+      if (e.key === "Escape") return void (now.busy && e.preventDefault());
+      const stops = [...d.querySelectorAll<HTMLElement>("button:enabled, select:enabled, input:enabled, textarea:enabled, [tabindex='0']")];
+      const at = stops.indexOf(document.activeElement as HTMLElement); // -1: on the dialog itself, after a press on its words
+      if (e.shiftKey ? at > 0 : at >= 0 && at < stops.length - 1) return;
+      e.preventDefault();
+      stops.at(e.shiftKey ? -1 : 0)?.focus();
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("keydown", onKey, true);
@@ -72,7 +78,11 @@ export function AskDialog({ title, children, act, keep, cancel, pressed, testId,
       window.removeEventListener("resize", onResize);
       window.removeEventListener("keydown", onKey, true);
       d.close();
-      if (answer.current) sayOver(answer.current);
+      if (!answer.current) return;
+      // Closed, the browser gives the focus back to what asked. It is answered now, and where the focus goes is its owner's to say: until then a key
+      // held down is pressed on nothing, and does not ask again.
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      sayOver(answer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

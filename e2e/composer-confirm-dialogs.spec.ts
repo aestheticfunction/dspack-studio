@@ -12,6 +12,7 @@
  *   - M4 (CSA-AC6, AC9)       Aimed at, the acting button acts at once, by mouse, tap, Enter and Space, once; pressed on and on, nothing else is
  *                             reached, and what is stored does not change again.
  *   - M5 (CSA-AC8)            With an editor or another question open.
+ *   - M7 (CSA-AC2, AC6; S4)   Pinched, and acted on: nothing moves, and the taps that go on meet no control.
  *   - M6 (S2, S9)             The text drawn at other widths, as other machines draw it: as M1.
  *
  * The suites ask for reduced motion; these presses are made with motion as most people have it. Agent-free and local; every value is synthetic.
@@ -20,8 +21,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { DIALOGS, ask, focused, keep, open, repeated, stored } from "./confirm-dialogs";
+import { DIALOGS, aimed, ask, focused, keep, open, projects, repeated, stored } from "./confirm-dialogs";
 import { CLEAR, REACH, boxOf, brought, dataFields, frames, hits, id, pressed, projectDraft, seen, watched } from "./confirmations";
+import { toProjects } from "./a6-3b";
+import { newProject } from "./v5";
 import { openVersionMenu } from "./workspace";
 
 test.describe.configure({ mode: "parallel" });
@@ -33,8 +36,11 @@ const note = (info: { project: { name: string } }, o: Record<string, unknown>) =
   if (process.env.CSA_OBS) appendFileSync(process.env.CSA_OBS, JSON.stringify({ project: info.project.name, ...o }) + "\n");
 };
 const NAMES = Object.keys(DIALOGS);
-/** Evidence sweeps only: other sizes for M1, another pinch for M2. */
+/** Evidence sweeps only: more sizes for M4 and M6, other sizes for M1, another pinch for M2. */
+const WIDE = !!process.env.CSA_WIDE;
 const SIZES = JSON.parse(process.env.CSA_SIZES ?? '[["320x568","tap",[0.1,0.5,0.95]],["390x844","tap",[0.35,0.65]],["844x390","tap",[0.2,0.8]],["1440x900","mouse",[0.1,0.6]]]') as Array<[string, "tap" | "mouse", number[]]>;
+/** Where in what is seen M7 presses. */
+const AIM = JSON.parse(process.env.CSA_AIM ?? "[0.5, 0.5]") as [number, number];
 const PINCH = JSON.parse(process.env.CSA_PINCH ?? "[2]") as number[];
 
 /* ================================================================== M1: repeated at one place */
@@ -59,7 +65,7 @@ for (const [size, how, downs] of SIZES)
 test.describe("other fonts", () => {
   test.use({ hasTouch: true });
   for (const name of NAMES)
-    for (const [size, spacing] of [["320x568", 1.2], ["390x844", 0.6], ["844x390", 0.6]] as const)
+    for (const [size, spacing] of [["320x568", 1.2], ["390x844", 0.6], ...(WIDE ? ([["844x390", 0.6], ["1440x900", 1.2]] as const) : [])] as const)
       test(`M6 ${name} ${size}, letters ${spacing} px further apart: as M1`, async ({ page }, info) => {
         test.setTimeout(180_000);
         await DIALOGS[name]!.ready(page, size);
@@ -90,23 +96,9 @@ test.describe("a page pinched larger", () => {
       await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: pinch });
       const wrong: unknown[] = [];
       let [tried, outside] = [0, 0];
-      /** What is seen is moved over the page, as a finger would, until the control is there, as nearly as the page's ends allow. */
       const aim = async (across: number, down: number) => {
         await d.show?.(page);
-        for (let i = 0; i < 6; i++) {
-          const [p, v] = [(await boxOf(page, d.opener))!, await seen(page)];
-          const [dx, dy] = [(p.left + p.right) / 2 - v.x - across * v.w, (p.top + p.bottom) / 2 - v.y - down * v.h];
-          if (Math.abs(dx) < 4 && Math.abs(dy) < 4) break;
-          await page.evaluate(([a, b]) => {
-            const mark = document.createElement("i");
-            const v = window.visualViewport!;
-            mark.style.cssText = `position:fixed;left:${v.offsetLeft + a!}px;top:${v.offsetTop + b!}px;width:${v.width - 1}px;height:${v.height - 1}px;pointer-events:none`;
-            document.body.append(mark);
-            mark.scrollIntoView({ block: "start", inline: "start", behavior: "instant" as ScrollBehavior });
-            mark.remove();
-          }, [dx, dy]);
-          await frames(page, 2);
-        }
+        await aimed(page, d.opener, across, down);
       };
       for (const across of [0.15, 0.85])
         for (const down of [0.1, 0.5, 0.9]) {
@@ -162,6 +154,54 @@ test.describe("a page pinched larger", () => {
       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
       expect(tried).toBeGreaterThanOrEqual(6);
     });
+});
+
+test.describe("a page pinched larger, acted on", () => {
+  test.use({ hasTouch: true, isMobile: true });
+  for (const pinch of process.env.CSA_PINCH ? PINCH : [2])
+    for (const [name, others] of [...NAMES.map((n) => [n, 0] as const), ["Remove…, a project's menu", 3] as const])
+      test(`M7 ${name}${others ? ", of five" : ""} 390x844 pinched to ${pinch} (${DIALOGS[name]!.finding}; CSA-AC2, AC6): once it has acted what is seen does not move, and taps that go on meet no control`, async ({ page }, info) => {
+        test.setTimeout(180_000);
+        const d = DIALOGS[name]!;
+        await d.ready(page, "390x844");
+        // More of them below, which come up to the place.
+        for (let i = 0; i < others; i++) {
+          await newProject(page, `Another ${i}`);
+          await toProjects(page);
+        }
+        const count = (await projects(page)).length;
+        const cdp = await page.context().newCDPSession(page);
+        await watched(page);
+        const before = await stored(page);
+        if (d.scrolls && !d.show) await brought(page, d.opener, 0.5);
+        await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: pinch });
+        await d.show?.(page);
+        const on = async (q: string) => {
+          const [b, v] = [(await boxOf(page, q))!, await seen(page)];
+          return { x: (b.left + b.right) / 2 - v.x, y: (b.top + b.bottom) / 2 - v.y };
+        };
+        await aimed(page, d.opener, 0.5, 0.5);
+        const o = await on(d.opener);
+        await pressed(page, cdp, "tap", o.x, o.y, 1, 0, 0, REACH / pinch);
+        await expect(page.locator(d.acting), "it asks").toBeVisible();
+        await frames(page, 3);
+        await aimed(page, d.acting, AIM[0], AIM[1]);
+        const [a, v] = [await on(d.acting), await seen(page)];
+        await hits(page);
+        await pressed(page, cdp, "tap", a.x, a.y, 6, 90, 0, REACH / pinch);
+        await expect.poll(async () => (others ? (await projects(page)).length === count - 1 : d.acted(page)), { message: "it acts" }).toBe(true);
+        await page.waitForTimeout(350);
+        const settledAt = await stored(page);
+        expect(settledAt).not.toBe(before);
+        for (let i = 0; i < 3; i++) await pressed(page, cdp, "tap", a.x, a.y, 1, 0, 0, REACH / pinch);
+        await frames(page, 3);
+        const w = await seen(page);
+        const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+        note(info, { p: "M7", name, others, pinch, moved: [Math.round(w.x - v.x), Math.round(w.y - v.y)], reached });
+        expect(reached, "the controls that came to its place").toEqual([]);
+        expect(Math.max(Math.abs(w.x - v.x), Math.abs(w.y - v.y)), "what is seen is where it was").toBeLessThan(1);
+        expect(await stored(page), "pressed on, it changes nothing more").toBe(settledAt);
+      });
 });
 
 /* ================================================================== M3: keys, focus, Escape, words */
@@ -221,6 +261,16 @@ for (const name of NAMES)
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       await page.keyboard.press("Tab");
       await expect(page.locator(d.acting)).toBeFocused();
+      // Round and round inside it, either way.
+      for (const key of ["Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab"]) {
+        await page.keyboard.press(key);
+        expect(await dialog.evaluate((e) => e.contains(document.activeElement) && e !== document.activeElement), key).toBe(true);
+      }
+      await expect(page.locator(d.acting)).toBeFocused();
+      // And from a press on its words, which leaves the focus on the dialog itself.
+      await page.locator(`${d.dialog} h2`).click();
+      await page.keyboard.press("Shift+Tab");
+      await expect(page.locator(d.acting)).toBeFocused();
       // Words that do not all fit are reached and scrolled by key.
       const words = page.locator(`${d.dialog} .cfd__words`);
       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
@@ -248,7 +298,7 @@ for (const name of NAMES)
 
 /* ================================================================== M4: aimed at, and pressed on and on */
 
-for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["320x568", "tap", 3, 0], ["844x390", "tap", 6, 150], ["1440x900", "mouse", 6, 0], ["390x844", "Enter", 1, 0], ["1440x900", "Space", 1, 0], ["390x844", "Enter held", 1, 0]] as const)
+for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["1440x900", "mouse", 6, 0], ["390x844", "Enter", 1, 0], ["1440x900", "Space", 1, 0], ["390x844", "Enter held", 1, 0], ...(WIDE ? ([["320x568", "tap", 3, 0], ["844x390", "tap", 6, 150], ["768x1024", "tap", 2, 350]] as const) : [])] as const)
   test.describe(`${how} ${n}`, () => {
     test.use({ hasTouch: how === "tap" });
     for (const name of NAMES)
@@ -290,6 +340,7 @@ for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["320x568", "tap",
         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
         // A key held is pressed on what has the focus then, and changes nothing (above).
         if (how !== "Enter held") expect(reached, "the controls that came to its place").toEqual([]);
+        else expect(await page.locator(d.dialog).count() || reached.some((h) => d.opener.includes(`"${h}"`)), "it is not asked again").toBeFalsy();
         // Enter held after a removal is pressed on what has the focus then, New project: its form opens, and nothing is made.
         if (how !== "Enter held") expect(await page.locator("dialog[open]").count()).toBe(0);
       });

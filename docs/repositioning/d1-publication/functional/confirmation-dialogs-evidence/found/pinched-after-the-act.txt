@@ -1,0 +1,9 @@
+M7 (pinched to 2, acted on, taps going on), at this work's own earlier builds. b8: the focus after the act moved what is seen. b9: that corrected; with five projects on the page the browser's scroll anchoring still moved it.
+
+== m7-b8: passed 4  failed 3  
+  ✘  1 composer-confirm-dialogs.spec.ts:159:7 › a page pinched larger, acted on › M7 Discard draft…, the version menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does n
+  ✘  2 composer-confirm-dialogs.spec.ts:159:7 › a page pinched larger, acted on › M7 Remove…, a project's menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does not move
+  ✘  2 composer-confirm-dialogs.spec.ts:159:7 › a page pinched larger, acted on › M7 Remove from the list 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does not move, and t
+
+== m7-b9b: failed 1  
+  ✘  1 composer-confirm-dialogs.spec.ts:163:7 › a page pinched larger, acted on › M7 Remove…, a project's menu, of five 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted, taps that go on 

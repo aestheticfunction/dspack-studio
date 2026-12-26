@@ -86,7 +86,7 @@ export function alone() {
 }
 
 /** While `on`, what is seen is held (put.ts): from before what is drawn is laid out until after it has gone. */
-function useSeenHeld(on = true) {
+export function useSeenHeld(on = true) {
   const free = useRef<(() => void) | null>(null);
   useLayoutEffect(() => {
     if (on) free.current ??= holdSeen();

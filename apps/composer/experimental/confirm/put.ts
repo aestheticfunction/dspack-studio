@@ -26,6 +26,8 @@ export function focusStill(el: HTMLElement | null | undefined) {
     still = false;
   }
 }
+/** The focus after an act. A key brings what gets it into view; after a press nothing moves, or a press repeated there would meet what came. */
+export const focusAfter = (el: HTMLElement | null | undefined, byKey: boolean) => (byKey ? el?.focus() : focusStill(el));
 
 let holds = 0;
 /**
