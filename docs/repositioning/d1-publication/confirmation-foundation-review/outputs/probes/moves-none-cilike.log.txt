@@ -1,0 +1,11 @@
+start 10:57:36 tag=moves-none-cilike font=ci-like project=rv-091 match=zz-review/diag-moves.spec.ts RV_SIZES=280x620 RV_SECOND=none RV_WORKERS=2
+
+Running 4 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-moves.spec.ts:18:5 › M 280x620 down 1 second=none (4.6s)
+  ✓  2 [rv-091] › e2e/zz-review/diag-moves.spec.ts:18:5 › M 280x620 down 0.9 second=none (4.6s)
+  ✓  3 [rv-091] › e2e/zz-review/diag-moves.spec.ts:18:5 › M 280x620 down 0.8 second=none (4.6s)
+  ✓  4 [rv-091] › e2e/zz-review/diag-moves.spec.ts:18:5 › M 280x620 down 0.7 second=none (4.3s)
+
+  4 passed (18.9s)
+exit 0 end 10:57:56

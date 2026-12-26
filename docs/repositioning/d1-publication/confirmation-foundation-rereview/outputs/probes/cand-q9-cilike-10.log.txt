@@ -1,0 +1,13 @@
+start 16:13:04 tag=cand-q9-cilike-10 font=ci-like project=rv-10 match=composer-confirmations.spec.ts RV_GREP=Q9  RV_MOTION=on
+
+Running 6 tests using 2 workers
+
+  ✓  1 [rv-10] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (21.5s)
+  ✓  2 [rv-10] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (27.6s)
+  ✓  3 [rv-10] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (27.1s)
+  ✓  4 [rv-10] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (21.2s)
+  ✓  6 [rv-10] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (21.5s)
+  ✓  5 [rv-10] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (27.5s)
+
+  6 passed (1.4m)
+exit 0 end 16:14:26

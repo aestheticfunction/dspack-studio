@@ -1,0 +1,8 @@
+start 11:09:22 tag=trace-cilike font=ci-like project=rv-091 match=zz-review/diag-trace.spec.ts RV_WORKERS=1
+
+Running 1 test using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-trace.spec.ts:7:1 › T 280x620: the scroll after a press on the words (2.9s)
+
+  1 passed (3.6s)
+exit 0 end 11:09:26

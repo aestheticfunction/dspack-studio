@@ -1,0 +1,9 @@
+start 16:07:14 tag=repeat-cilike-10 font=ci-like project=rv-10 match=zz-review/repeat.spec.ts RV_ROUTES=Canvas: Restore approval… RV_SIZES=280x620,320x568
+
+Running 2 tests using 1 worker
+
+  ✓  1 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Canvas: Restore approval… 280x620 (19.3s)
+  ✓  2 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Canvas: Restore approval… 320x568 (18.8s)
+
+  2 passed (42.6s)
+exit 0 end 16:07:57

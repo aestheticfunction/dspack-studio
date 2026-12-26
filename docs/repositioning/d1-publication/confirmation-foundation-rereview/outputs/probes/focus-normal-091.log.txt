@@ -1,0 +1,17 @@
+start 16:12:05 tag=focus-normal-091 font=installed project=rv-091 match=zz-review/focus.spec.ts RV_FRAMES=normal
+
+Running 10 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove step… 390x844 Space frames=normal (3.8s)
+  ✓   2 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove step… 390x844 Enter frames=normal (3.8s)
+  ✓   3 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove this screen… 390x844 Space frames=normal (3.4s)
+  ✓   4 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove this screen… 390x844 Enter frames=normal (3.4s)
+  ✓   5 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard the outline 390x844 Space frames=normal (2.0s)
+  ✓   6 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard the outline 390x844 Enter frames=normal (2.1s)
+  ✓   7 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard a draft 390x844 Space frames=normal (7.8s)
+  ✓   8 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard a draft 390x844 Enter frames=normal (8.0s)
+  ✓   9 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F State Remove… 390x844 Space frames=normal (2.9s)
+  ✓  10 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F State Remove… 390x844 Enter frames=normal (3.3s)
+
+  10 passed (41.4s)
+exit 0 end 16:12:47

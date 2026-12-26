@@ -1,0 +1,45 @@
+## default artifact: corrected candidate against main, and against the previously reviewed candidate
+main-default: 30 files; rr-default: 30 files; identical path+bytes: 25; identical bytes under any name: 27
+./index.html
+./_next/static/xj9zf248iTCabAGFIapWh/_ssgManifest.js
+./index.txt
+./404.html
+./_next/static/xj9zf248iTCabAGFIapWh/_buildManifest.js
+cand-default: 30 files; rr-default: 30 files; identical path+bytes: 25; identical bytes under any name: 27
+./index.html
+./_next/static/xj9zf248iTCabAGFIapWh/_ssgManifest.js
+./index.txt
+./404.html
+./_next/static/xj9zf248iTCabAGFIapWh/_buildManifest.js
+## experimental: reviewed against corrected
+cand-exp: 58 files; rr-exp: 58 files; identical path+bytes: 48; identical bytes under any name: 50
+./index.txt
+./_next/static/chunks/webpack-057125064bb65fc7.js
+./_next/static/CjtBrdZU9ee5TFx1QsCW5/_ssgManifest.js
+./_next/static/chunks/222.fca78c243e3d7b2f.js
+./404.html
+./_next/static/CjtBrdZU9ee5TFx1QsCW5/_buildManifest.js
+./_next/static/chunks/373.e05f4220dadc8d3d.js
+./_next/static/chunks/822.f9d4851c80dd72c8.js
+## local-only: reviewed against corrected
+cand-local: 58 files; rr-local: 58 files; identical path+bytes: 48; identical bytes under any name: 50
+./_next/static/chunks/webpack-b9edd83f934e8dfd.js
+./_next/static/chunks/373.e7d34319a6e5456a.js
+./_next/static/chunks/822.606f29f92d977f6c.js
+./_next/static/OvWQwuAmTXwZjAk7Ub8xh/_ssgManifest.js
+./index.txt
+./_next/static/chunks/953.db0e2264c7b22be8.js
+./404.html
+./_next/static/chunks/222.fca78c243e3d7b2f.js
+## markers of the confirmation foundation (files holding any)
+rr-default: 0
+rr-exp: 2
+rr-local: 2
+## guards
+check-default-artifact: 30 files clean of 138 markers
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-default-artifact: 30 files clean of 138 markers
+index.html main=64168519d2303bcf corrected=b7c12ebcbca501a2 DIFFERENT
+index.txt main=50825cae90f9808b corrected=26763fc551d7d0ec DIFFERENT
+404.html main=8b5470982e7de2cb corrected=7dd5f8c3d5de332d DIFFERENT
+after normalizing the build identifier, index.html, index.txt and 404.html each differ from main's in one further generated token only (one line): oeendjWwMUM5fucxrw7-d against RohzEkwFEvw3II7-UzqYA

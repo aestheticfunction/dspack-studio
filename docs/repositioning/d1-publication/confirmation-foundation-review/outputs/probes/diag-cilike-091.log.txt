@@ -1,0 +1,31 @@
+start 10:56:40 tag=diag-cilike-091 font=ci-like project=rv-091 match=zz-review/diag-rightout.spec.ts RV_SIZES=280x620 RV_WORKERS=2
+
+Running 2 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 (4.5s)
+  ✓  2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 0.7 (4.3s)
+
+
+  1) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../results/diag-cilike-091/zz-review-diag-rightout-D--0d149-right-edge-tap-70-ms-down-1-rv-091/error-context.md
+
+  1 failed
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 
+  1 passed (10.0s)
+exit 1 end 10:56:51
