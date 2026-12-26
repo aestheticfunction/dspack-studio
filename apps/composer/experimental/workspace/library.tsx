@@ -84,9 +84,12 @@ import { ActionFlow, StatesEditor } from "./state-editor";
 import { Icon } from "./icons";
 import { checksClauseOf, standingOf as standingFor, versionStatus, type DraftFacts, type VersionFacts } from "./version-status";
 import { confirmCss } from "../confirm/confirm-css";
+import { AskDialog } from "../confirm/dialog";
+import { pressedBox } from "../confirm/pressed";
+import { focusStill } from "../confirm/put";
 import type { Box } from "../confirm/place";
-import { Answered, Ask, useQuestion, type Question } from "../confirm/question";
-import { MoreTools, VersionMenu, pressedBox, type VersionAction } from "./version-menu";
+import { Answered, AnsweredOver, Ask, useQuestion, type Question } from "../confirm/question";
+import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
 import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, optionalNote, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
@@ -414,7 +417,7 @@ export function LibraryWorkspace({
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const arrival = useRef<Notice | null>(null);
-  const [confirm, setConfirm] = useState<"discard" | null>(null);
+  const [confirm, setConfirm] = useState<{ pressed: Box | null } | null>(null);
   // V4: the New composition dialog, and the gallery's heading, where focus goes when the gallery opens.
   const [creating, setCreating] = useState(false);
   // V6b (V6.0 section 5): a screen's Reuse section in Build starts a composition from it. Read once, when Compositions
@@ -433,7 +436,7 @@ export function LibraryWorkspace({
   const versionButton = useRef<HTMLButtonElement | null>(null);
   // The approval dialog (D1.1a, item 9): approving a draft, or an approved version for the A2UI version in use. It
   // names that A2UI version in its title, its text and its button; focus returns to what opened it.
-  const [approving, setApproving] = useState<{ kind: "draft" | "protocol"; busy: boolean } | null>(null);
+  const [approving, setApproving] = useState<{ kind: "draft" | "protocol"; pressed: Box | null } | null>(null);
   // A4 review O4: a data field typed into the form but not added. Approval is of the stored draft: the dialog says so.
   const [unfinishedField, setUnfinishedField] = useState(false);
   const approveOpener = useRef<HTMLElement | null>(null);
@@ -1244,7 +1247,8 @@ export function LibraryWorkspace({
     if (!r.ok) {
       setNotice({ tone: "bad", text: sentence(r.reason) });
       setAnnounce(sentence(r.reason));
-      return;
+      focusVersionButton();
+      return sentence(r.reason);
     }
     forgetHistory(key);
     const entry = r.loaded.library.entry(definition.id);
@@ -1254,8 +1258,10 @@ export function LibraryWorkspace({
     setTab("design");
     setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${definition.version} discarded. The ${isSample ? "approved" : "finalized"} versions are unchanged.` });
     // A6.3a corrections (F-4): the same outcome is announced, not only shown.
-    setAnnounce(r.warning ? `Draft v${definition.version} discarded. ${r.warning}` : `Draft v${definition.version} discarded.`);
+    const said = r.warning ? `Draft v${definition.version} discarded. ${r.warning}` : `Draft v${definition.version} discarded.`;
+    setAnnounce(said);
     setTimeout(() => canvasHeading.current?.focus(), 0);
+    return said;
   };
 
   const approveNow = async () => {
@@ -1267,7 +1273,7 @@ export function LibraryWorkspace({
     if (!r.ok) {
       setNotice({ tone: "bad", text: `Not approved: ${r.reason}.` });
       setAnnounce(`Not approved: ${r.reason}.`);
-      return;
+      return `Not approved: ${r.reason}.`;
     }
     forgetHistory(key);
     const next = adopt(ready, r.loaded);
@@ -1281,7 +1287,9 @@ export function LibraryWorkspace({
     // The notice names the A2UI version the approval records (R11), and where it was given.
     const before = ready.loaded.library.entry(definition.id)?.approved?.version;
     setNotice({ tone: r.warning ? "warn" : "ok", text: r.warning ?? `Approved on this device for A2UI ${a2uiVersion}: v${definition.version} can’t change now${before !== undefined ? `, and v${before} stays available` : ""}. Nothing is published.` });
-    setAnnounce(`Version ${definition.version} approved on this device for A2UI ${a2uiVersion}.`);
+    const said = `Version ${definition.version} approved on this device for A2UI ${a2uiVersion}.`;
+    setAnnounce(said);
+    return said;
   };
 
   /**
@@ -1390,6 +1398,7 @@ export function LibraryWorkspace({
     const say = (tone: "ok" | "bad", text: string) => {
       setNotice({ tone, text });
       setAnnounce(text);
+      return text;
     };
     if (blocking.length > 0) return say("bad", `Not approved for A2UI ${a2uiVersion}: ${clause(blocking[0]!.text)}`);
     if (e.protocol?.approved) return say("ok", `v${definition.version} is already approved for A2UI ${a2uiVersion} ${e.protocol.source === "packaged" ? "in the sample" : "on this device"}.`);
@@ -1404,27 +1413,32 @@ export function LibraryWorkspace({
     const next = { ...(readyRef.current ?? current), authority: u.record };
     readyRef.current = next;
     setReady(next);
-    say("ok", `Approved on this device for A2UI ${a2uiVersion}: v${definition.version}. Its approval for any other A2UI version is unchanged. Nothing is published.`);
+    return say("ok", `Approved on this device for A2UI ${a2uiVersion}: v${definition.version}. Its approval for any other A2UI version is unchanged. Nothing is published.`);
   };
 
-  const openApprove = (kind: "draft" | "protocol") => {
-    approveOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setApproving({ kind, busy: false });
-  };
-  const closeApprove = () => {
-    setApproving(null);
-    // Back to what opened it; if that is gone (the next step replaced it), to the status sentence.
+  /**
+   * Cancelled, back to what opened a dialog. Once it has acted, or if that is gone, to the status sentence, or in a sheet that stands over it, to the tab
+   * shown: what opened it is leaving then, or is the same button with the next step on it (Approve… becomes Create draft), which a key held would take.
+   */
+  const returnTo = (back: HTMLElement | null) =>
     setTimeout(() => {
-      const back = approveOpener.current;
-      (back && back.isConnected && !back.closest("[hidden]") ? back : statusButton.current)?.focus();
+      if (back?.isConnected && !back.closest("[hidden]") && !(back as HTMLButtonElement).disabled) focusStill(back);
+      else (statusButton.current?.closest("[inert]") ? tabRefs.current[tab] : statusButton.current)?.focus();
     }, 0);
+  /** `pressed`: where a pointer pressed to open it, which its acting button stands clear of (CSA-2, IS-RL-11). */
+  const openApprove = (kind: "draft" | "protocol", pressed: Box | null) => {
+    approveOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setApproving({ kind, pressed });
+  };
+  const closeApprove = (acted = false) => {
+    setApproving(null);
+    returnTo(acted ? null : approveOpener.current);
   };
   const confirmApprove = async () => {
-    if (!approving || approving.busy) return;
-    setApproving({ ...approving, busy: true });
-    if (approving.kind === "draft") await approveNow();
-    else await approveProtocolNow();
-    closeApprove();
+    if (!approving) return;
+    const said = approving.kind === "draft" ? await approveNow() : await approveProtocolNow();
+    closeApprove(true);
+    return said;
   };
 
   // ---- Connected (D1.1b): Send for approval (PD18) and the authority's steps ------------------------------------
@@ -1524,11 +1538,7 @@ export function LibraryWorkspace({
   };
   const closeConnected = () => {
     setCdialog(null);
-    // Back to what opened it; if that is gone (the step replaced it), to the status sentence.
-    setTimeout(() => {
-      const back = cdialogOpener.current;
-      (back && back.isConnected && !back.closest("[hidden]") && !(back as HTMLButtonElement).disabled ? back : statusButton.current)?.focus();
-    }, 0);
+    returnTo(cdialogOpener.current);
   };
   const confirmConnected = async (extra: { group?: string; reason?: string }) => {
     if (!cdialog || cdialog.busy || !connection || !connectedTarget) return;
@@ -2386,18 +2396,18 @@ export function LibraryWorkspace({
       </button>
     ) : null;
   /** What each primary action does here; which one is offered, and its words, come from versionStatus. */
-  const primaryRuns: Record<string, () => void> = {
+  const primaryRuns: Record<string, (pressed: Box | null) => void> = {
     "draft-resolve": showPromotion,
     "draft-run-checks": () => void recheckNow(),
     "draft-show-fails": showFails,
     "draft-show-left": showLeft,
-    "draft-approve": () => openApprove("draft"),
+    "draft-approve": (pressed) => openApprove("draft", pressed),
     "primary-restore": () => openLifecycle("restore"),
-    "primary-approve-protocol": () => openApprove("protocol"),
+    "primary-approve-protocol": (pressed) => openApprove("protocol", pressed),
     "create-draft": () => void startDraft(),
   };
   /** The one next step for the version on screen, or none: "none" is a real state (decision 69). */
-  const devicePrimary: { id: string; label: string; run: () => void; tone?: "quiet" } | null = deviceStatus?.primary ? { ...deviceStatus.primary, run: primaryRuns[deviceStatus.primary.id]! } : null;
+  const devicePrimary: { id: string; label: string; run: (pressed: Box | null) => void; tone?: "quiet" } | null = deviceStatus?.primary ? { ...deviceStatus.primary, run: primaryRuns[deviceStatus.primary.id]! } : null;
   // ---- Connected (D1.1b): the status sentence and the one primary action come from the authority's answers ------
   const compositionName = (id: string) => ready.loaded.library.entry(id)?.versions.at(-1)?.name;
   const cview =
@@ -2506,8 +2516,8 @@ export function LibraryWorkspace({
       ? []
       : definition.status === "draft"
         ? [
-            ...(connectedOn && devicePrimary?.id === "draft-approve" ? [{ id: "version-approve", label: `Approve v${definition.version} on this device for A2UI ${a2uiVersion}…`, run: () => openApprove("draft") }] : []),
-            { id: "version-discard", label: `Discard draft v${definition.version}…`, run: () => setConfirm("discard") },
+            ...(connectedOn && devicePrimary?.id === "draft-approve" ? [{ id: "version-approve", label: `Approve v${definition.version} on this device for A2UI ${a2uiVersion}…`, run: (pressed: Box | null) => openApprove("draft", pressed) }] : []),
+            { id: "version-discard", label: `Discard draft v${definition.version}…`, run: (pressed) => setConfirm({ pressed }) },
           ]
         : [
             ...(entry.draft
@@ -2585,7 +2595,7 @@ export function LibraryWorkspace({
         <span>{wrappingSentence(statusText)}</span>
       </button>
       {primary && (
-        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={primary.run} disabled={connectedBusy && primary.id.startsWith("connected-")} data-primary="true" data-testid={primary.id}>
+        <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"} cl-vbar__primary`} onClick={(e) => primary.run(pressedBox(e))} disabled={connectedBusy && primary.id.startsWith("connected-")} data-primary="true" data-testid={primary.id}>
           {primary.label}
         </button>
       )}
@@ -3008,7 +3018,7 @@ export function LibraryWorkspace({
                     Each A2UI version is approved separately.{" "}
                     {protocolsOf(definition).length ? `v${definition.version} is ${approvalsOf(definition, false).replace(/^A/, "a").replace(" · ", " and ")}; that approval does not carry over.` : `v${definition.version} has no approval for any A2UI version on this device.`}
                   </p>
-                  <button className="cl-tool" onClick={() => openApprove("protocol")} disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")} data-testid="approve-protocol">
+                  <button className="cl-tool" onClick={(e) => openApprove("protocol", pressedBox(e))} disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")} data-testid="approve-protocol">
                     Approve v{definition.version} for A2UI {a2uiVersion}…
                   </button>
                 </div>
@@ -3100,7 +3110,7 @@ export function LibraryWorkspace({
                       </p>
                       <button
                         className="cl-tool"
-                        onClick={() => openApprove("protocol")}
+                        onClick={(e) => openApprove("protocol", pressedBox(e))}
                         disabled={eligibility.value.reasons.some((r) => r.kind !== "protocol")}
                         aria-describedby={eligibility.value.reasons.some((r) => r.kind !== "protocol") ? "cl-protocol-approval-why" : undefined}
                         data-testid="approve-protocol"
@@ -3642,7 +3652,7 @@ export function LibraryWorkspace({
             <div className="cl-bar cl-bar--next" data-testid="sheet-next">
               <p className="cl-bar__line cl-dim">{statusText}</p>
               {primary && (
-                <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"}`} onClick={primary.run} disabled={connectedBusy && primary.id.startsWith("connected-")} data-testid="sheet-primary" data-primary-id={primary.id}>
+                <button className={`cl-tool${primary.tone === "quiet" ? "" : " cl-tool--primary"}`} onClick={(e) => primary.run(pressedBox(e))} disabled={connectedBusy && primary.id.startsWith("connected-")} data-testid="sheet-primary" data-primary-id={primary.id}>
                   {primary.label}
                 </button>
               )}
@@ -4013,19 +4023,20 @@ export function LibraryWorkspace({
           // A3 (the review's N1): a draft made from a screen whose report still lists something to author. Said, never a gate.
           authoringLeft={approving.kind === "draft" && !!conversion && (conversionNeeds(governor, definition, new Set(wireframedNames(binding.referenceId, governor.catalog(governor.messageVersion))))?.authoring.length ?? 0) > 0}
           unfinishedField={approving.kind === "draft" && unfinishedField}
-          busy={approving.busy}
-          approve={() => void confirmApprove()}
+          pressed={approving.pressed}
+          approve={confirmApprove}
           cancel={closeApprove}
           isSample={isSample}
         />
       )}
       {newDialog}
-      {confirm === "discard" && definition?.status === "draft" && (
+      {confirm && definition?.status === "draft" && (
         <DiscardDialog
           version={definition.version}
           packaged={origin === "packaged"}
           kept={isSample ? "approved" : "finalized"}
-          discard={() => void discardNow()}
+          pressed={confirm.pressed}
+          discard={discardNow}
           cancel={() => {
             setConfirm(null);
             focusVersionButton();
@@ -4325,84 +4336,40 @@ function whatToDo(s: { expect: "ok" | "refused"; outcome: "ok" | "refused"; refu
  * The draft's lifecycle actions, at the foot of the inspector (A3, A4, A1): one primary action for the state
  * it is in, and confirmations written out in full before anything irreversible happens.
  */
-/** The approval confirmation (A4): one decision by a person, with what it means said first. */
-/**
- * The approval dialog (D1.1a, item 9; W3): a modal dialog that contains focus, closes on Escape and returns focus to
- * what opened it. It names the A2UI version it records in its title, its text and its button, and says where the
- * approval is kept: on this device only. It never says a person approved anything for an authority.
- */
-/**
- * V4.0 (C1): discarding a draft, from its version menu, asks first in a modal dialog (as approving does). Focus starts
- * on the safe choice, "Keep the draft"; Escape keeps it too, and focus goes back to the version menu's button.
- */
-function DiscardDialog({ version: v, packaged, kept, discard, cancel }: { version: number; packaged: boolean; kept: "approved" | "finalized"; discard: () => void; cancel: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const keepRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (d && !d.open) d.showModal();
-    keepRef.current?.focus();
-    return () => {
-      if (d?.open) d.close();
-    };
-  }, []);
+/** V4.0 (C1): discarding a draft, from its version menu, asks first in a modal dialog; focus then goes back to the version menu's button. */
+function DiscardDialog({ version: v, packaged, kept, pressed, discard, cancel }: { version: number; packaged: boolean; kept: "approved" | "finalized"; pressed: Box | null; discard: () => Promise<string | void>; cancel: () => void }) {
   return (
-    <dialog
-      ref={ref}
-      className="cl-dialog"
-      aria-labelledby="cl-discard-title"
-      aria-describedby="cl-discard-text"
-      onCancel={(e) => {
-        e.preventDefault();
-        cancel();
-      }}
-      data-testid="discard-confirm"
+    <AskDialog
+      title={`Discard draft v${v}?`}
+      act={{ label: `Discard draft v${v}`, doing: "Discarding…", run: discard, className: "cl-tool cl-tool--danger", testId: "discard-confirm-button" }}
+      keep={{ label: "Keep the draft", className: "cl-tool" }}
+      cancel={cancel}
+      pressed={pressed}
+      testId="discard-confirm"
     >
-      <h2 className="cl-bar__title" id="cl-discard-title">
-        Discard draft v{v}?
-      </h2>
-      <p className="cl-text" id="cl-discard-text">
+      <p className="cl-text">
         {packaged ? "This sample draft is withdrawn on this device. " : "Its changes and examples are removed from this device. "}The {kept} versions are not affected. This cannot be undone here.
       </p>
-      <div className="cl-bar__actions">
-        <button className="cl-tool cl-tool--danger" onClick={discard} data-testid="discard-confirm-button">
-          Discard draft v{v}
-        </button>
-        <button className="cl-tool" ref={keepRef} onClick={cancel}>
-          Keep the draft
-        </button>
-      </div>
-    </dialog>
+    </AskDialog>
   );
 }
 
-function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, unfinishedField, busy, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; unfinishedField: boolean; busy: boolean; approve: () => void; cancel: () => void; isSample: boolean }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (d && !d.open) d.showModal();
-    cancelRef.current?.focus();
-    return () => {
-      if (d?.open) d.close();
-    };
-  }, []);
+/**
+ * The approval dialog (A4; D1.1a, item 9; W3): one decision by a person, with what it means said first. It names the A2UI version it records in its
+ * title, its text and its button, and says where the approval is kept: on this device only. It never says a person approved anything for an authority.
+ */
+function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherApprovals, consequential, authoringLeft, unfinishedField, pressed, approve, cancel, isSample }: { kind: "draft" | "protocol"; version: number; approvedVersion: number | undefined; a2uiVersion: string; otherApprovals: string[]; consequential: boolean; authoringLeft: boolean; unfinishedField: boolean; pressed: Box | null; approve: () => Promise<string | void>; cancel: () => void; isSample: boolean }) {
   const other = a2uiVersion === "1.0" ? "0.9.1" : "1.0";
   return (
-    <dialog
-      ref={ref}
-      className="cl-dialog"
-      aria-labelledby="cl-approve-title"
-      onCancel={(e) => {
-        e.preventDefault();
-        if (!busy) cancel();
-      }}
-      data-testid="approve-confirm"
-      data-kind={kind}
+    <AskDialog
+      title={`Approve v${v} on this device for A2UI ${a2uiVersion}?`}
+      act={{ label: `Approve for A2UI ${a2uiVersion} on this device`, doing: "Approving…", run: approve, className: "cl-tool cl-tool--primary", testId: "approve-confirm-button" }}
+      keep={{ label: "Cancel", className: "cl-tool" }}
+      cancel={cancel}
+      pressed={pressed}
+      testId="approve-confirm"
+      kind={kind}
     >
-      <h2 className="cl-bar__title" id="cl-approve-title">
-        Approve v{v} on this device for A2UI {a2uiVersion}?
-      </h2>
       <ul className="cl-plain">
         {kind === "draft" ? (
           <>
@@ -4424,15 +4391,7 @@ function ApproveDialog({ kind, version: v, approvedVersion, a2uiVersion, otherAp
         {/* A4 review O4: approval is of the stored, checked draft; a field still in the form is not part of it. */}
         {unfinishedField && <li data-testid="approve-unfinished-field">Only applied changes are included in this version. An unfinished data field has not been added and will not be included.</li>}
       </ul>
-      <div className="cl-bar__actions">
-        <button className="cl-tool cl-tool--primary" onClick={approve} disabled={busy} aria-disabled={busy || undefined} data-testid="approve-confirm-button">
-          {busy ? "Approving…" : `Approve for A2UI ${a2uiVersion} on this device`}
-        </button>
-        <button className="cl-tool" ref={cancelRef} onClick={cancel} disabled={busy}>
-          Cancel
-        </button>
-      </div>
-    </dialog>
+    </AskDialog>
   );
 }
 
@@ -4541,6 +4500,7 @@ function Frame({ layout, mode, top, open, paired = false, dest, sample, widths, 
     >
       <style>{CSS}</style>
       <style>{withWorkspaceChoices(confirmCss)}</style>
+      <AnsweredOver />
       <style>{CONVERSION_PANEL_CSS}</style>
       <style>{DATA_FIELDS_CSS}</style>
       {CONNECTED_CSS ? <style>{CONNECTED_CSS}</style> : null}

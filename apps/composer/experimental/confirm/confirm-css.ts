@@ -34,6 +34,26 @@ export const confirmCss = `
 .cf[data-form]:not([data-form="over"]) > .cf__ghost, .cf[data-form="over"][style*="grid-template-columns"] > .cf__ghost { display: none; }
 /* A control that its question replaces leaves room beside it for the acting button, however narrow the panel: its words take a second line. */
 .cf-asks.cf-asks { max-inline-size: calc(100% - 132px); white-space: normal; }
+/* The same question in a modal dialog (dialog.tsx). Its place and its form are put-dialog.ts's; these are for when the window has changed size since. */
+.cfd[open] { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; width: min(460px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 16px); padding: 16px 18px; overflow: hidden; color: var(--fg-body); background: var(--bg-1); border: 1px solid var(--line); border-top: 2px solid var(--fg-dim); border-radius: 8px; box-shadow: var(--shadow-menu, 0 16px 48px rgba(0,0,0,.45)); font-family: var(--sans); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.cfd::backdrop { background: rgba(0, 0, 0, 0.5); }
+.cfd:focus { outline: none; }
+.cfd__words { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.cfd__words[data-cut] { margin-inline: -18px; padding-inline: 18px; border-bottom: 1px solid var(--line); }
+.cfd__words:focus-visible { outline: 2px solid var(--green-bright); outline-offset: -2px; }
+.cfd__title { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--fg); text-transform: none; letter-spacing: 0; }
+.cfd__what { margin-top: 8px; }
+.cfd__what > :first-child { margin-top: 0; }
+.cfd__what > :last-child { margin-bottom: 0; }
+.cfd > .cf__where { flex: none; }
+.cfd__answers { flex: none; display: flex; flex-flow: row wrap; justify-content: space-between; align-items: flex-end; gap: 12px 36px; min-width: 0; }
+.cfd__answers > button { flex: 0 1 auto; box-sizing: border-box; min-width: min-content; max-width: 100%; height: auto; padding-block: 6px; white-space: normal; overflow-wrap: normal; text-align: center; }
+.cfd[data-form^="row"] .cfd__answers { flex-wrap: nowrap; }
+.cfd[data-form="row-swapped"] .cfd__answers { flex-direction: row-reverse; }
+.cfd[data-form^="stack"] .cfd__answers { flex-flow: column nowrap; align-items: stretch; }
+.cfd[data-form="stack-swapped"] .cfd__answers { flex-flow: column-reverse nowrap; }
+.cfd[data-form="stack-swapped"] > .cf__where { order: 1; }
+@media (max-width: 900px) { .cfd__answers > button { min-height: 44px; } }
 .cf-said { margin: 8px 0; padding: 10px 12px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; line-height: 1.5; color: var(--fg-body); overflow-wrap: anywhere; }
 .cf-said--over { position: fixed; z-index: 60; margin: 0; background: var(--bg-1); }
 .cf-said:focus { outline: none; }

@@ -3,7 +3,7 @@
 // (comma-separated spec names) narrows every project's testMatch; EXTRA adds spec names; PROJECT keeps one project.
 // Adapted from interaction-readiness-evidence/tools/wrapper.config.ts, with three additions: PROBES (a directory whose
 // specs are run instead of e2e/), ART (an artifact directory's name under SERVE, served by a copy of
-// e2e/serve-composer.mjs, so that several artifacts are run side by side without touching apps/composer) and WPORT.
+// e2e/serve-composer.mjs; SERVED_BY, another checkout whose own runner serves its own local-only artifact), so that several artifacts are run side by side without touching apps/composer) and WPORT.
 const root = "/home/user/dspack-studio";
 const S = process.env.SCRATCH!;
 const cfg = process.env.CFG ?? "playwright.composer-experimental.config.ts";
@@ -27,5 +27,5 @@ export default {
   projects,
   webServer: process.env.ART
     ? [{ command: `node ${S}/serve/e2e/serve-composer.mjs`, port, reuseExistingServer: false, cwd: root, env: { PORT: String(port), COMPOSER_OUT_DIR: process.env.ART } }]
-    : servers.map((w: Record<string, unknown>) => ({ ...w, cwd: root, reuseExistingServer: false })),
+    : servers.map((w: Record<string, unknown>) => ({ ...w, cwd: process.env.SERVED_BY ?? root, reuseExistingServer: false })),
 };

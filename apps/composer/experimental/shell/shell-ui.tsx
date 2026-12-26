@@ -13,6 +13,9 @@
  *   press outside closes it. Its popup is held inside the window.
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import type { Box } from "../confirm/place";
+import { pressedBox } from "../confirm/pressed";
+import { focusStill } from "../confirm/put";
 import { THUMBNAIL_CSS } from "../workspace/thumbnail-css";
 
 export function Modal({
@@ -85,7 +88,8 @@ export function Modal({
 export interface MenuAction {
   id: string;
   label: string;
-  run: () => void;
+  /** `pressed`: where the item stood, if a pointer pressed it (CSA-2). */
+  run: (pressed: Box | null) => void;
   danger?: boolean;
 }
 
@@ -190,10 +194,11 @@ export function ActionMenu({ label, actions, testId, buttonRef, returnFocus = fa
               role="menuitem"
               tabIndex={-1}
               className={`sh-menu__item${a.danger ? " sh-menu__item--danger" : ""}`}
-              onClick={() => {
+              onClick={(e) => {
+                const pressed = pressedBox(e);
                 setOpen(false);
-                if (returnFocus) own.current?.focus();
-                a.run();
+                if (returnFocus) focusStill(own.current); // the page stays where it is: what an item asks stands by where it was pressed
+                a.run(pressed);
               }}
               data-testid={a.id}
             >

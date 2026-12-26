@@ -9,12 +9,14 @@
  * buttons whose names say the whole outcome. Without Web Locks a row explains and offers Check again only (RD-2).
  * Nothing here removes anything by itself: removal is the designer's, confirmed once, in Projects.
  */
+import type { Box } from "../confirm/place";
+import { pressedBox } from "../confirm/pressed";
 import type { RecoveryRow } from "../portability/restore";
 import { RESTORE, rowLabel, rowSentence } from "../portability/words";
 
 export type RowAction = { kind: "check" } | { kind: "finish"; id: string; name: string } | { kind: "remove"; id: string; name: string } | { kind: "unlist"; id: string; name: string };
 
-export function RestoreRows({ rows, lockable, busy, act }: { rows: RecoveryRow[]; lockable: boolean; busy: boolean; act: (a: RowAction) => void }) {
+export function RestoreRows({ rows, lockable, busy, act }: { rows: RecoveryRow[]; lockable: boolean; busy: boolean; act: (a: RowAction, pressed: Box | null) => void }) {
   if (rows.length === 0) return null;
   return (
     <div className="ph-rows" data-testid="restore-rows">
@@ -30,22 +32,22 @@ export function RestoreRows({ rows, lockable, busy, act }: { rows: RecoveryRow[]
             <p className="ph-row__text">{text}</p>
             <div className="ph-row__actions">
               {finishable && (
-                <button className="sh-btn sh-btn--primary" disabled={busy} onClick={() => act({ kind: "finish", id, name })} aria-label={named(RESTORE.finish)} data-testid={`restore-finish-${id}`}>
+                <button className="sh-btn sh-btn--primary" disabled={busy} onClick={() => act({ kind: "finish", id, name }, null)} aria-label={named(RESTORE.finish)} data-testid={`restore-finish-${id}`}>
                   {RESTORE.finish}
                 </button>
               )}
               {removable && (
-                <button className="sh-btn" disabled={busy} onClick={() => act({ kind: "remove", id, name })} aria-label={name ? `${RESTORE.remove} from “${name}”` : RESTORE.remove} data-testid={`restore-remove-${id}`}>
+                <button className="sh-btn" disabled={busy} onClick={(e) => act({ kind: "remove", id, name }, pressedBox(e))} aria-label={name ? `${RESTORE.remove} from “${name}”` : RESTORE.remove} data-testid={`restore-remove-${id}`}>
                   {RESTORE.remove}
                 </button>
               )}
               {r.kind === "content-missing" && (
-                <button className="sh-btn" disabled={busy} onClick={() => act({ kind: "unlist", id, name })} aria-label={name ? `Remove “${name}” from the list` : RESTORE.removeFromList} data-testid={`restore-unlist-${id}`}>
+                <button className="sh-btn" disabled={busy} onClick={(e) => act({ kind: "unlist", id, name }, pressedBox(e))} aria-label={name ? `Remove “${name}” from the list` : RESTORE.removeFromList} data-testid={`restore-unlist-${id}`}>
                   {RESTORE.removeFromList}
                 </button>
               )}
               {!finishable && r.kind !== "content-missing" && (
-                <button className="sh-btn" disabled={busy} onClick={() => act({ kind: "check" })} aria-label={name ? `${RESTORE.checkAgain} whether “${name}” was added` : RESTORE.checkAgain} data-testid="restore-check-again">
+                <button className="sh-btn" disabled={busy} onClick={() => act({ kind: "check" }, null)} aria-label={name ? `${RESTORE.checkAgain} whether “${name}” was added` : RESTORE.checkAgain} data-testid="restore-check-again">
                   {RESTORE.checkAgain}
                 </button>
               )}

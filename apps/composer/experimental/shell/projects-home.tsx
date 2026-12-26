@@ -28,12 +28,17 @@
  * derived from the journals and the project list whenever Projects is shown. A card's menu has **Save a copy…** where
  * Export was; a repository project keeps Export. A project made by a restore is labelled "Restored copy".
  */
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useComposer } from "../../app/state";
 import { relativeTime } from "../../app/ui";
 import { listProjects, type StoredProject } from "../../app/projects";
 import { browserDeps, finishRestoring, removeCopied, restoreCopy, sweepRestores, type RecoveryRow, type RestoreDeps } from "../portability/restore";
+import { confirmCss } from "../confirm/confirm-css";
+import { AskDialog } from "../confirm/dialog";
+import type { Box } from "../confirm/place";
+import { AnsweredOver } from "../confirm/question";
+import { compositionCount } from "../workspace/project-records";
 import { reportOnOpen, restoreRecordOf } from "../portability/report";
 import { ARRIVED, finishSentence, removeSentence, RESTORE, restoreSentence } from "../portability/words";
 import { ActionMenu, Modal, SHELL_CSS } from "./shell-ui";
@@ -85,26 +90,24 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   const [creating, setCreating] = useState<Source | null | false>(false);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
-  const [removing, setRemoving] = useState<{ project: StoredProject; count: number | null } | null>(null);
+  const [removing, setRemoving] = useState<{ project: StoredProject; count: number | null; pressed: Box | null } | null>(null);
   const [failure, setFailure] = useState<{ text: string; next: string | null } | null>(null);
   const [status, setStatus] = useState<{ text: string; busy: boolean; quiet?: boolean } | null>(null);
   const [rows, setRows] = useState<RecoveryRow[]>([]);
   const [restoring, setRestoring] = useState(false);
   const [saving, setSaving] = useState<StoredProject | null>(null);
-  const [confirming, setConfirming] = useState<Extract<RowAction, { kind: "remove" | "unlist" }> | null>(null);
+  const [confirming, setConfirming] = useState<(Extract<RowAction, { kind: "remove" | "unlist" }> & { pressed: Box | null }) | null>(null);
   const deps = useRef<RestoreDeps | null | undefined>(undefined);
   const depsNow = () => (deps.current === undefined ? (deps.current = browserDeps()) : deps.current);
   const restoreRef = useRef<HTMLButtonElement>(null);
-  const confirmKeepRef = useRef<HTMLButtonElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const menus = useRef(new Map<string, HTMLButtonElement | null>());
-  const keepRef = useRef<HTMLButtonElement>(null);
   const newRef = useRef<HTMLButtonElement>(null);
   // Keeping the project closes the confirmation and returns focus to the card's menu, where Remove was chosen.
   const keepIt = () => {
     const id = removing?.project.id;
     setRemoving(null);
-    if (id) focusLater(() => menus.current.get(id), { frames: 1 });
+    if (id) focusLater(() => menus.current.get(id), { frames: 1, preventScroll: true });
   };
 
   /**
@@ -220,7 +223,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     await sweep(true).catch(() => []);
     settleFocus(() => byTestId(retry) ?? restoreRef.current);
   };
-  const act = async (a: RowAction) => {
+  const act = async (a: RowAction, pressed: Box | null) => {
     const d = depsNow();
     if (a.kind === "check") {
       // RU-RL-1 (RL1-D2), F-3's steps: a check that stops is said, never left busy. An earlier alert is cleared when it
@@ -238,7 +241,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
       setStatus({ text: "Checked again.", busy: false, quiet: true });
       return;
     }
-    if (a.kind === "remove" || a.kind === "unlist") return setConfirming(a);
+    if (a.kind === "remove" || a.kind === "unlist") return setConfirming({ ...a, pressed });
     if (!d) return;
     chose(document.activeElement, byTestId(`restore-finish-${a.id}`));
     setFailure(null);
@@ -268,11 +271,13 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     if (a) chose(document.activeElement, byTestId(`restore-${a.kind}-${a.id}`));
     setConfirming(null);
     if (!a) return;
+    let said: string;
     // RU-RL-1 (RL1-D4): an earlier alert is cleared when either removal starts, so one raised after it is announced anew.
     setFailure(null);
     if (a.kind === "unlist") {
       deleteProject(a.id);
-      await settle(`Removed “${a.name}” from your projects.`);
+      said = `Removed “${a.name}” from your projects.`;
+      await settle(said);
     } else {
       const d = depsNow();
       if (!d) return;
@@ -284,14 +289,16 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         } catch {
           // R-1, as F-3: an exception is never a confirmation. Nothing is removed here; chosen again, Remove asks again.
           await unexpected(RESTORE.unexpectedRemove(a.name), `restore-remove-${a.id}`);
-          return;
+          return RESTORE.unexpectedRemove(a.name).text;
         }
-        await settle(removeSentence(o, a.name || "this restore"));
+        said = removeSentence(o, a.name || "this restore");
+        await settle(said);
       } finally {
         setRestoring(false);
       }
     }
     settleFocus(() => restoreRef.current);
+    return said;
   };
 
   const open = (id: string) => {
@@ -304,8 +311,14 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     // Focus goes back to the card's menu, where Rename was chosen.
     focusLater(() => menus.current.get(id), { frames: 1 });
   };
-  const askRemove = (p: StoredProject) => {
-    void import("../workspace/project-records").then((m) => setRemoving({ project: p, count: m.compositionCount(undefined, p.id) })).catch(() => setRemoving({ project: p, count: null }));
+  const askRemove = (p: StoredProject, pressed: Box | null) => {
+    let count: number | null = null;
+    try {
+      count = compositionCount(undefined, p.id);
+    } catch {
+      // Not to be read: the question says that its compositions go too, and not how many.
+    }
+    setRemoving({ project: p, count, pressed });
   };
 
   const first = projects.length === 0;
@@ -335,7 +348,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   );
   return (
     <div className={`af-page ph${first ? " ph--first" : ""}`} data-testid="projects-home">
-      <style>{SHELL_CSS + PROJECTS_CSS + ROWS_CSS}</style>
+      <style>{SHELL_CSS + PROJECTS_CSS + ROWS_CSS + confirmCss}</style>
+      <AnsweredOver />
       {first ? (
         // V4.1 (K2): a first visit opens on what Composer is for, and a picture of something made with it.
         <section className="ph-hero" data-testid="projects-intro" aria-labelledby="ph-hero-h">
@@ -390,7 +404,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
       <p className={`ph__status${status?.quiet ? " ph__sr" : ""}`} role="status" aria-busy={status?.busy ? "true" : "false"} data-testid="restore-status">
         {status?.text ?? ""}
       </p>
-      <RestoreRows rows={rows} lockable={!!depsNow()?.locks} busy={restoring} act={(a) => void act(a)} />
+      <RestoreRows rows={rows} lockable={!!depsNow()?.locks} busy={restoring} act={(a, pressed) => void act(a, pressed)} />
 
       {first && (
         <section className="ph__section ph-how" data-testid="projects-how" aria-labelledby="ph-how-h">
@@ -512,7 +526,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
                       },
                       { id: `project-duplicate-${p.id}`, label: "Duplicate", run: () => duplicateProject(p.id) },
                       p.source.kind === "agent" ? { id: `project-export-${p.id}`, label: "Export", run: () => exportProject(p.id) } : { id: `project-export-${p.id}`, label: "Save a copy…", run: () => setSaving(p) },
-                      { id: `project-delete-${p.id}`, label: "Remove…", run: () => askRemove(p), danger: true },
+                      { id: `project-delete-${p.id}`, label: "Remove…", run: (pressed) => askRemove(p, pressed), danger: true },
                     ]}
                   />
                 </div>
@@ -600,58 +614,43 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         />
       )}
       {confirming && (
-        <Modal
+        <AskDialog
           title={confirming.kind === "unlist" ? RESTORE.removeFromListConfirm(confirming.name) : confirming.name ? RESTORE.removeConfirm(confirming.name) : RESTORE.removeUnnamedConfirm}
-          initial={confirmKeepRef}
-          onClose={() => {
+          act={{ label: confirming.kind === "unlist" ? RESTORE.removeFromList : RESTORE.remove, doing: "Removing…", run: confirmRemove, className: "sh-btn sh-btn--danger", testId: "restore-remove-confirm" }}
+          keep={{ label: RESTORE.keep, className: "sh-btn" }}
+          cancel={() => {
             setConfirming(null);
             focusLater(() => restoreRef.current, { frames: 1 });
           }}
+          pressed={confirming.pressed}
           testId="restore-remove-dialog"
-        >
-          <div className="sh-dialog__actions">
-            <button
-              className="sh-btn"
-              ref={confirmKeepRef}
-              onClick={() => {
-                setConfirming(null);
-                focusLater(() => restoreRef.current, { frames: 1 });
-              }}
-            >
-              {RESTORE.keep}
-            </button>
-            <button className="sh-btn sh-btn--danger" onClick={() => void confirmRemove()} data-testid="restore-remove-confirm">
-              {confirming.kind === "unlist" ? RESTORE.removeFromList : RESTORE.remove}
-            </button>
-          </div>
-        </Modal>
+        />
       )}
       {removing && (
-        <Modal
+        <AskDialog
           title={`Remove “${removing.project.name}”?`}
-          description={
-            <>
-              Its surfaces, flows and settings are removed from this device.
-              {removing.count === null ? " Its compositions on this device go too." : removing.count > 0 ? ` ${removing.count} composition${removing.count === 1 ? "" : "s"} on this device go too.` : ""} This cannot be undone here.
-            </>
-          }
-          initial={keepRef}
-          onClose={keepIt}
-          testId="project-remove-dialog"
-        >
-          <RemoveActions
-            id={removing.project.id}
-            count={removing.count}
-            keepRef={keepRef}
-            keep={keepIt}
-            remove={() => {
+          act={{
+            label: "Remove project",
+            doing: "Removing…",
+            run: () => {
               deleteProject(removing.project.id);
               setRemoving(null);
               // The card is gone; focus goes to the page's primary.
               focusLater(() => newRef.current, { frames: 1 });
-            }}
-          />
-        </Modal>
+              return `Removed “${removing.project.name}”.`;
+            },
+            className: "sh-btn sh-btn--danger",
+            testId: `project-delete-confirm-${removing.project.id}`,
+            compositions: String(removing.count),
+          }}
+          keep={{ label: "Keep it", className: "sh-btn" }}
+          cancel={keepIt}
+          pressed={removing.pressed}
+          testId="project-remove-dialog"
+        >
+          Its surfaces, flows and settings are removed from this device.
+          {removing.count === null ? " Its compositions on this device go too." : removing.count > 0 ? ` ${removing.count} composition${removing.count === 1 ? "" : "s"} on this device go too.` : ""} This cannot be undone here.
+        </AskDialog>
       )}
     </div>
   );
@@ -663,20 +662,6 @@ function RepoGlyph({ size }: { size: number }) {
     <svg viewBox="0 0 16 16" width={size} height={size} focusable="false">
       <path d="M5 3.5v9M5 6.5c0 2 1.5 2.5 3.5 2.5H11M11 6v6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
-  );
-}
-
-/** The confirmation's two choices. The dialog puts focus on Keep it, the safe one, which comes first. */
-function RemoveActions({ id, count, keep, remove, keepRef }: { id: string; count: number | null; keep: () => void; remove: () => void; keepRef: RefObject<HTMLButtonElement | null> }) {
-  return (
-    <div className="sh-dialog__actions">
-      <button className="sh-btn" ref={keepRef} onClick={keep}>
-        Keep it
-      </button>
-      <button className="sh-btn sh-btn--danger" onClick={remove} data-testid={`project-delete-confirm-${id}`} data-compositions={String(count)}>
-        Remove project
-      </button>
-    </div>
   );
 }
 
