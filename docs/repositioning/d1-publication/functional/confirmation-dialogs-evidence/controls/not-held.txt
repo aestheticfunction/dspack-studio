@@ -1,0 +1,2 @@
+== nc-not-held: failed 1  
+  ✘  1 composer-confirm-dialogs.spec.ts:163:7 › a page pinched larger, acted on › M7 Remove…, a project's menu, of five 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does

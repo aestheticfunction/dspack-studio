@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/workspace/library.tsx b/apps/composer/experimental/workspace/library.tsx
+--- a/apps/composer/experimental/workspace/library.tsx	2026-12-26 22:59:32.683187769 +0000
++++ b/apps/composer/experimental/workspace/library.tsx	2026-12-26 23:32:22.912858979 +0000
+@@ -1432,7 +1432,7 @@
+   };
+   const closeApprove = (acted = false, byKey = true) => {
+     setApproving(null);
+-    returnTo(acted ? null : approveOpener.current, byKey);
++    returnTo(approveOpener.current, byKey);
+   };
+   const confirmApprove = async (byKey: boolean) => {
+     if (!approving) return;

@@ -1,0 +1,37 @@
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve a draft, the phone's sheet","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M1","name":"Approve a draft, the phone's sheet","size":"568x320","how":"tap","tried":6,"opened":1,"nearest":83.5,"wrong":[]}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Discard draft…, the version menu","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove…, a project's menu","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M1","name":"Approve, the Checks tab","size":"360x320","how":"tap","tried":10,"opened":1,"nearest":40,"wrong":[]}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove what was copied","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove from the list","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the Checks tab","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"tab-checks"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the bar","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"version-status"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve a draft, the phone's sheet","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"tab-design"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Discard draft…, the version menu","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"cl-canvas-title"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove…, a project's menu","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"new-project-open"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove what was copied","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"import-project"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove from the list","size":"390x844","how":"Enter","n":1,"reached":[],"focus":"import-project"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the Checks tab","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"version-status"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the bar","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"version-status"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve a draft, the phone's sheet","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"version-status"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Discard draft…, the version menu","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"cl-canvas-title"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove…, a project's menu","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"new-project-open"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove what was copied","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"import-project"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove from the list","size":"1440x900","how":"Space","n":1,"reached":[],"focus":"import-project"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the Checks tab","size":"390x844","how":"Enter held","n":1,"reached":["tab-checks","tab-checks","tab-checks","tab-checks","tab-checks","tab-checks","tab-checks","tab-checks","tab-checks","tab-checks"],"focus":"tab-checks"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the bar","size":"390x844","how":"Enter held","n":1,"reached":["version-status"],"focus":"inspector"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve a draft, the phone's sheet","size":"390x844","how":"Enter held","n":1,"reached":["tab-design","tab-design","tab-design","tab-design","tab-design","tab-design","tab-design","tab-design"],"focus":"tab-design"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Discard draft…, the version menu","size":"390x844","how":"Enter held","n":1,"reached":[],"focus":"cl-canvas-title"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove…, a project's menu","size":"390x844","how":"Enter held","n":1,"reached":["new-project-open","new-project-create","new-project-create","new-project-create","new-project-create","new-project-create","new-project-create","new-project-create","new-project-create","new-project-create","new-project-create"],"focus":"new-project-name"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove what was copied","size":"390x844","how":"Enter held","n":1,"reached":[],"focus":"BODY"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove from the list","size":"390x844","how":"Enter held","n":1,"reached":["import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input","import-project","import-project-input"],"focus":"import-project"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the Checks tab","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the bar","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve a draft, the phone's sheet","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Discard draft…, the version menu","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove…, a project's menu","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove what was copied","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Remove from the list","size":"390x844","how":"tap","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the Checks tab","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}
+{"project":"composer-experimental-a2ui-1.0","p":"M4","name":"Approve, the bar","size":"1440x900","how":"mouse","n":6,"reached":[],"focus":"confirm-answer-over"}

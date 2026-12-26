@@ -1,0 +1,20 @@
+diff -ru a/apps/composer/experimental/confirm/dialog.tsx b/apps/composer/experimental/confirm/dialog.tsx
+--- a/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:03:37.831268703 +0000
++++ b/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:50:50.693943761 +0000
+@@ -98,7 +98,6 @@
+   });
+ 
+   const run = async (button: HTMLElement, byKey: boolean) => {
+-    if (answer.current) return; // answered already
+     const { top, left, width, height } = button.getBoundingClientRect();
+     /** What stands in its place once the dialog has gone; nothing, if there is nothing to say. */
+     const say = (words: string | void) => {
+@@ -153,7 +152,7 @@
+         <button type="button" className={`cf__keep ${keep.className}`} disabled={busy} onClick={() => cancel()} data-testid={keep.testId}>
+           {keep.label}
+         </button>
+-        <button type="button" className={`cf__act ${act.className}`} disabled={busy || act.unready} onClick={(e) => void run(e.currentTarget, e.detail === 0)} data-testid={act.testId} data-compositions={act.compositions}>
++        <button type="button" className={`cf__act ${act.className}`} disabled={act.unready} onClick={(e) => void run(e.currentTarget, e.detail === 0)} data-testid={act.testId} data-compositions={act.compositions}>
+           {busy ? act.doing : act.label}
+         </button>
+       </div>

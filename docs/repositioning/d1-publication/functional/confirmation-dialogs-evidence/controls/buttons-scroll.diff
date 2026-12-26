@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/dialog-place.ts b/apps/composer/experimental/confirm/dialog-place.ts
+--- a/apps/composer/experimental/confirm/dialog-place.ts	2026-12-26 22:20:08.685487931 +0000
++++ b/apps/composer/experimental/confirm/dialog-place.ts	2026-12-26 23:21:25.208478929 +0000
+@@ -75,7 +75,7 @@
+       // Its foot may leave what is seen, never the window. So may its top, but only where as little as it can be does not fit under that.
+       const foot = Math.round(within(f, most.top + s.least, most.bottom));
+       const under = foot - room.top;
+-      const tall = Math.min(s.tall, under >= s.least ? under : foot - most.top);
++      const tall = s.tall;
+       const top = foot - tall;
+       const [acting, safe, where] = [at(s.acting, left, foot), at(s.safe, left, foot), s.where && at(s.where, left, foot)];
+       const shown = inside(acting, seen) && inside(safe, seen);

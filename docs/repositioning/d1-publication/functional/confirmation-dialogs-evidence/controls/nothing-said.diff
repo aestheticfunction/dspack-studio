@@ -1,0 +1,19 @@
+diff -ru a/apps/composer/experimental/confirm/dialog.tsx b/apps/composer/experimental/confirm/dialog.tsx
+--- a/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:03:37.831268703 +0000
++++ b/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:20:36.139034542 +0000
+@@ -82,7 +82,6 @@
+       // Closed, the browser gives the focus back to what asked. It is answered now, and where the focus goes is its owner's to say: until then a key
+       // held down is pressed on nothing, and does not ask again.
+       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+-      sayOver(answer.current);
+     };
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, []);
+@@ -104,7 +103,6 @@
+     const say = (words: string | void) => {
+       const was = answer.current;
+       answer.current = words ? { id: testId, at: { top, left, width, height }, words, focus: false, announced: true } : null;
+-      if (was && isSaid(was)) sayOver(answer.current);
+     };
+     say(act.doing);
+     try {

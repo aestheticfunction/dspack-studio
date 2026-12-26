@@ -1,0 +1,11 @@
+diff -ru a/apps/composer/experimental/confirm/put-dialog.ts b/apps/composer/experimental/confirm/put-dialog.ts
+--- a/apps/composer/experimental/confirm/put-dialog.ts	2026-12-26 22:15:47.163632151 +0000
++++ b/apps/composer/experimental/confirm/put-dialog.ts	2026-12-26 23:30:52.134434539 +0000
+@@ -68,6 +68,7 @@
+ 
+   where.hidden = true;
+   let to = place();
++  if (seen.right > 0) return void (unputDialog(d), focusStill(safe));
+   if (!to.shown) {
+     // Said by the safe choice, in the part that is seen. The dialog is taller by that, so it is placed again.
+     where.hidden = false;

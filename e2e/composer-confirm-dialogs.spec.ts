@@ -36,19 +36,21 @@ const note = (info: { project: { name: string } }, o: Record<string, unknown>) =
   if (process.env.CSA_OBS) appendFileSync(process.env.CSA_OBS, JSON.stringify({ project: info.project.name, ...o }) + "\n");
 };
 const NAMES = Object.keys(DIALOGS);
-/** Evidence sweeps only: more sizes for M4 and M6, other sizes for M1, another pinch for M2. */
+/** Evidence sweeps only: more sizes for M3, M4 and M6, other sizes for M1, another pinch for M2. */
 const WIDE = !!process.env.CSA_WIDE;
 const SIZES = JSON.parse(process.env.CSA_SIZES ?? '[["320x568","tap",[0.1,0.5,0.95]],["390x844","tap",[0.35,0.65]],["844x390","tap",[0.2,0.8]],["1440x900","mouse",[0.1,0.6]]]') as Array<[string, "tap" | "mouse", number[]]>;
+/** Where a dialog's words do not all fit: a phone on its side. */
+const TALL = [["Approve a draft, the phone's sheet", "568x320"], ["Approve, the Checks tab", "360x320"]] as const;
 /** Where in what is seen M7 presses. */
 const AIM = JSON.parse(process.env.CSA_AIM ?? "[0.5, 0.5]") as [number, number];
 const PINCH = JSON.parse(process.env.CSA_PINCH ?? "[2]") as number[];
 
 /* ================================================================== M1: repeated at one place */
 
-for (const [size, how, downs] of SIZES)
-  test.describe(`${size}, by ${how}`, () => {
+for (const [size, how, downs, names] of [...SIZES.map((s) => [...s, NAMES] as const), ...(process.env.CSA_SIZES ? [] : TALL.map(([name, size]) => [size, "tap", [0.5], [name]] as const))])
+  test.describe(`${size}, by ${how}, ${names.length}`, () => {
     test.use({ hasTouch: how === "tap" });
-    for (const name of NAMES)
+    for (const name of names)
       test(`M1 ${name} ${size} ${how} (${DIALOGS[name]!.finding}; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens`, async ({ page }, info) => {
         test.setTimeout(180_000);
         await DIALOGS[name]!.ready(page, size);
@@ -207,7 +209,7 @@ test.describe("a page pinched larger, acted on", () => {
 /* ================================================================== M3: keys, focus, Escape, words */
 
 for (const name of NAMES)
-  for (const size of ["390x844", "740x360"])
+  for (const size of ["390x844", "740x360", ...(WIDE ? ["280x653", "320x568"] : []), ...TALL.filter(([n]) => n === name).map(([, s]) => s)])
     test(`M3 ${name} ${size} (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given`, async ({ page }) => {
       test.setTimeout(180_000);
       const d = DIALOGS[name]!;
@@ -216,6 +218,7 @@ for (const name of NAMES)
       const opener = page.locator(d.opener).first();
       const around = () => page.evaluate(() => [...document.querySelectorAll("aside, [data-inspector], [data-library]")].filter((e) => e.getClientRects().length).map((e) => `${e.id} ${e.getAttribute("data-inspector")} ${e.getAttribute("data-library")}`).join());
       const panels = await around();
+      const wide = await page.evaluate(() => Math.max(window.innerWidth, document.documentElement.scrollWidth));
       const on = async (what: string | undefined, why: string) => {
         if (what === "new-project-open") return;
         await expect.poll(() => focused(page), { message: why }).toMatch(new RegExp(`^${what ?? ""}`));
@@ -256,7 +259,11 @@ for (const name of NAMES)
         expect(b.bottom - b.top, "tall enough for a finger").toBeGreaterThanOrEqual(43.5);
         expect(b.pressable && b.top >= 0 && b.bottom <= Number(size.split("x")[1]), "seen, however tall the dialog").toBe(true);
       }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "nothing wider than the window").toBe(true);
+      const whole = (await boxOf(page, d.dialog))!;
+      const words = page.locator(`${d.dialog} .cfd__words, ${d.dialog}:not(:has(.cfd__words))`);
+      expect(await words.evaluate((e) => e.scrollWidth - e.clientWidth), "no word is cut off at its side").toBeLessThanOrEqual(1);
+      expect(whole.top >= 0 && whole.left >= 0 && whole.bottom <= Number(size.split("x")[1]) && whole.right <= Number(size.split("x")[0]), "all of it is in the window: its words scroll, it does not leave").toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), "it makes the page no wider").toBeLessThanOrEqual(wide);
       const axe = await new AxeBuilder({ page }).withTags(TAGS).include(d.dialog).analyze();
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       await page.keyboard.press("Tab");
@@ -272,7 +279,7 @@ for (const name of NAMES)
       await page.keyboard.press("Shift+Tab");
       await expect(page.locator(d.acting)).toBeFocused();
       // Words that do not all fit are reached and scrolled by key.
-      const words = page.locator(`${d.dialog} .cfd__words`);
+      if (TALL.some(([n, s]) => n === name && s === size)) expect(await words.evaluate((e) => e.scrollHeight - e.clientHeight), "its words do not all fit here").toBeGreaterThan(1);
       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
         await page.keyboard.press("Shift+Tab");
         await page.keyboard.press("Shift+Tab");
@@ -313,6 +320,11 @@ for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["1440x900", "mous
         await frames(page, 2);
         const a = (await boxOf(page, d.acting))!;
         await hits(page);
+        // Where the focus is whenever the page has changed and the dialog is gone: never on what asked, where a key held down would ask again.
+        await page.evaluate((opener) => {
+          const again: string[] = ((window as unknown as { again: string[] }).again = []);
+          new MutationObserver(() => !document.querySelector("dialog[open]") && document.activeElement?.matches(opener) && again.push(document.activeElement.textContent!)).observe(document, { childList: true, subtree: true, attributes: true });
+        }, d.opener);
         if (how === "tap" || how === "mouse") await pressed(page, cdp, how, (a.left + a.right) / 2, (a.top + a.bottom) / 2, n, gap, 0);
         else {
           await page.locator(d.acting).focus();
@@ -336,6 +348,7 @@ for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["1440x900", "mous
           await frames(page, 3);
         } else if (how !== "Enter held") await expect.poll(() => focused(page), { message: "the focus has a named place" }).toMatch(typeof d.after === "string" ? new RegExp(`^${d.after}`) : d.after);
         expect(await stored(page), "pressed on, it changes nothing more").toBe(settledAt);
+        expect(await page.evaluate(() => (window as unknown as { again: string[] }).again), "the focus is not given back to what asked").toEqual([]);
         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
         // A key held is pressed on what has the focus then, and changes nothing (above).

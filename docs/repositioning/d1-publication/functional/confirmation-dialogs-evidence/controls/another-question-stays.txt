@@ -1,0 +1,2 @@
+== nc-another-question-stays: failed 1  
+  ✘  1 composer-confirm-dialogs.spec.ts:351:1 › M5 (CSA-AC8; S7): a question open in the inspector is cancelled when the version menu's Discard draft… asks, and an editor's text stays (17.1s)

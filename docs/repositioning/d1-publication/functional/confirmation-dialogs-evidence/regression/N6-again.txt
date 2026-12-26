@@ -1,0 +1,13 @@
+composer-a6-3b-tabs.spec.ts N6 failed once in 624, with the machine at a load of 15 on 4 cores. Again, 8 times each, side by side:
+here:   8 passed (2.1m)
+main:   8 passed (2.1m)
+# Error details
+
+```
+Error: expect(received).toContain(expected) // indexOf
+
+Expected value: "36908c14-bd5f-4bef-b952-194dbd9677a5"
+Received array: ["cb693323-4a69-44bf-bb0b-e1dfa64b93fa"]
+```
+
+# Page snapshot

@@ -1,0 +1,11 @@
+diff -ru a/apps/composer/experimental/confirm/dialog.tsx b/apps/composer/experimental/confirm/dialog.tsx
+--- a/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:03:37.831268703 +0000
++++ b/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:19:02.754902779 +0000
+@@ -63,7 +63,6 @@
+     // the browser then cancels the dialog, or closes a list open in it. Tab goes round inside it, either way.
+     const onKey = (e: KeyboardEvent) => {
+       if (e.key !== "Escape" && e.key !== "Tab") return;
+-      e.stopPropagation();
+       if (e.key === "Escape") return void (now.busy && e.preventDefault());
+       const stops = [...d.querySelectorAll<HTMLElement>("button:enabled, select:enabled, input:enabled, textarea:enabled, [tabindex='0']")];
+       const at = stops.indexOf(document.activeElement as HTMLElement); // -1: on the dialog itself, after a press on its words

@@ -1,0 +1,2 @@
+== nc-not-said: failed 1  
+  ✘  1 composer-confirm-dialogs.spec.ts:88:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 3 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (25.

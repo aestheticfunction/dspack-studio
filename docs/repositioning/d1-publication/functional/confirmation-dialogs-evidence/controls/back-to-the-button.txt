@@ -1,0 +1,3 @@
+== nc-back-to-the-button: failed 2  
+  ✘  1 composer-confirm-dialogs.spec.ts:305:7 › Enter 1 › M4 Approve, the bar 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (15.8s)
+  ✘  2 composer-confirm-dialogs.spec.ts:305:7 › Enter held 1 › M4 Approve, the bar 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (12.2

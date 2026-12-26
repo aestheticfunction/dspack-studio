@@ -10,11 +10,12 @@ C = {
  "keys-heard-behind": ("SD-D8", "What is behind the dialog hears Escape and Tab", [(D, "      e.stopPropagation();\n      if (e.key === \"Escape\")", "      if (e.key === \"Escape\")")], "M3 Approve (, the Checks|a draft).*390x844|M3 Approve, the Checks.*390x844"),
  "tab-leaves": ("SD-D8", "Tab does not go round in it", [(D, "      e.preventDefault();\n      stops.at(e.shiftKey ? -1 : 0)?.focus();\n", "")], "M3 Discard.*390x844"),
  "nothing-said": ("SD-D6; S6", "Nothing holds the acting button's place once it has acted", [(D, "      sayOver(answer.current);\n    };", "    };"), (D, "      if (was && isSaid(was)) sayOver(answer.current);\n", "")], "M4 (Remove…|Remove what|Remove from|Approve a draft).*390x844 tap"),
- "buttons-scroll": ("SD-D4", "A tall dialog's buttons go off with its words", [(PL, "const tall = Math.min(s.tall, under >= s.least ? under : foot - most.top);", "const tall = s.tall;")], "M3 Approve a draft.*740x360|M1 Approve a draft.*844x390"),
- "back-to-the-button": ("SD-D9; S8", "After an approval, the focus goes to the button that is the next step now", [(L, "returnTo(acted ? null : approveOpener.current);", "returnTo(approveOpener.current);")], "M4 Approve, the bar.*Enter"),
+ "buttons-scroll": ("SD-D4", "A tall dialog is as tall as its words, and leaves the window", [(PL, "const tall = Math.min(s.tall, under >= s.least ? under : foot - most.top);", "const tall = s.tall;")], "M[13] .*(568x320|360x320)"),
+ "back-to-the-button": ("SD-D9; S8", "After an approval, the focus goes to the button that is the next step now", [(L, "returnTo(acted ? null : approveOpener.current, byKey);", "returnTo(approveOpener.current, byKey);")], "M4 Approve, the bar.*Enter"),
  "asked-again": ("SD-D9; S8", "Closed, the focus goes back to what asked until its owner moves it", [(D, "      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();\n", "")], "M4 Approve.*Enter held"),
  "not-held": ("CF-D13; S4", "The browser's own scroll anchoring stays on while a dialog stands", [(D, "  useSeenHeld();\n", "")], "M7 Remove….*of five"),
  "page-moved-after": ("SD-D9; S4", "After a press that acts, the focus may move the page", [("apps/composer/experimental/shell/projects-home.tsx", "{ frames: 1, preventScroll: !byKey }", "{ frames: 1 }"), ("apps/composer/experimental/confirm/put.ts", "(byKey ? el?.focus() : focusStill(el))", "el?.focus()")], "M7 (Remove…|Discard)"),
+ "answered-again": ("SD-D6; S1", "Pressed again while it runs, it acts again (the local-only build)", [(D, "    if (answer.current) return; // answered already\n", ""), (D, "disabled={busy || act.unready}", "disabled={act.unready}")], "L2 .* tap"),
  "another-question-stays": ("S7", "A question already open stays under it", [(D, "    alone();\n", "")], "M5"),
 }
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+diff -ru a/apps/composer/experimental/confirm/put-dialog.ts b/apps/composer/experimental/confirm/put-dialog.ts
+--- a/apps/composer/experimental/confirm/put-dialog.ts	2026-12-26 22:15:47.163632151 +0000
++++ b/apps/composer/experimental/confirm/put-dialog.ts	2026-12-26 23:15:39.669700960 +0000
+@@ -70,7 +70,6 @@
+   let to = place();
+   if (!to.shown) {
+     // Said by the safe choice, in the part that is seen. The dialog is taller by that, so it is placed again.
+-    where.hidden = false;
+     for (let i = 0; i < 2; i++) {
+       where.textContent = `“${acting.textContent!.trim()}” is ${outside(to.acting, seen) || "below"}.`;
+       const own = boxOf(answers);
