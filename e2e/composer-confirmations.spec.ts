@@ -20,6 +20,8 @@
  *   - Q9 (CFR-1, CFR-3)       The canvas's Restore approval… pressed three and six times at one place on the narrowest screens, inside its edges and
  *                             up to 15 px outside, the text as it is and wider: nothing is restored, the open question does not move, and the
  *                             acting button is 36 px clear, not 35.6. Written from the independent review's probes; it failed at 5ea3f9b.
+ *   - Q10 (CSA-2, CF-N4)      Escape after a press on the question's own words, which gives the focus to the panel around it: it cancels the
+ *                             question, on a phone too, and the panel stays. Written before that was corrected; it failed at main d1a0f92.
  *
  * The suites ask for reduced motion; the presses are made with motion as most people have it. Agent-free and local; every value is synthetic.
  * Chromium at emulated sizes: real devices, other browsers and screen readers stay A8's.
@@ -281,6 +283,57 @@ for (const name of NAMES)
     expect(await page.evaluate(() => [...document.querySelectorAll('[role="dialog"], aside, [data-inspector], [data-library]')].filter((e) => e.getClientRects().length).map((e) => `${e.id}${e.getAttribute("data-inspector")}${e.getAttribute("data-library")}`)), "what was open around it is").toEqual(around);
     expect(JSON.stringify(await c.items(page))).toBe(before);
   });
+
+/* ================================================================== Q10: Escape, after a press on the question's words */
+
+for (const size of ["390x844", "844x390", "1440x900"])
+  test.describe(`Q10 ${size}`, () => {
+    test.use({ hasTouch: size !== "1440x900" });
+    for (const name of NAMES)
+      test(`Q10 ${name} ${size} (CF-N4): pressed on its words, Escape cancels the question alone`, async ({ page }, info) => {
+        test.setTimeout(180_000);
+        const c = CONTROLS[name]!;
+        await c.ready(page, size);
+        const before = JSON.stringify(await c.items(page));
+        await brought(page, c.opener, 0.6);
+        const around = () => page.evaluate(() => [...document.querySelectorAll('[role="dialog"], aside, [data-inspector], [data-library]')].filter((e) => e.getClientRects().length).map((e) => `${e.id}${e.getAttribute("data-inspector")}${e.getAttribute("data-library")}`));
+        const was = await around();
+        for (const twice of [false, true]) {
+          await page.locator(c.opener).click();
+          await expect(page.locator(c.safe)).toBeFocused();
+          const words = page.locator(".cf__words").first();
+          const press = () => (size === "1440x900" ? words.click({ position: { x: 4, y: 4 } }) : words.tap({ position: { x: 4, y: 4 } }));
+          await press();
+          if (twice) await press();
+          await expect(page.locator(c.acting), "a press on the words leaves it open").toBeVisible();
+          const on = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+          await page.keyboard.press("Escape");
+          note(info, { p: "Q10", name, size, focusWasOn: on, stillAsked: await page.locator(c.acting).count(), around: await around() });
+          await expect(page.locator(c.acting), "Escape cancels it").toHaveCount(0);
+          expect(await around(), "and nothing around it").toEqual(was);
+          await expect(page.locator(c.opener)).toBeFocused();
+        }
+        expect(JSON.stringify(await c.items(page))).toBe(before);
+      });
+  });
+
+test("Q10 the Playground's withdrawal (CF-N4): pressed on its words, Escape cancels it", async ({ page }, info) => {
+  test.setTimeout(120_000);
+  await sample(page, "1440x900");
+  await page.getByTestId("seg-playground").click();
+  await page.getByTestId("pg-start-reserve-hotel").or(page.getByTestId("pg-restart")).first().click();
+  await expect(page.getByTestId("pg-frame")).toHaveAttribute("data-composition", "hotel-search", { timeout: 30_000 });
+  await page.getByTestId("pg-mode-inspect").click();
+  if ((await page.getByTestId("pg-conditions").getAttribute("open")) === null) await page.getByTestId("pg-conditions-toggle").click();
+  await page.getByTestId("pg-withdraw").click();
+  const acting = page.getByTestId("pg-withdraw-confirm-button");
+  await expect(acting).toBeVisible();
+  await page.locator(".pg-cnote--real").click();
+  note(info, { p: "Q10", name: "Playground", focusWasOn: await page.evaluate(() => document.activeElement?.id || document.activeElement?.className || document.activeElement?.tagName) });
+  await page.keyboard.press("Escape");
+  await expect(acting).toHaveCount(0);
+  await expect(page.getByTestId("pg-withdraw")).toBeFocused();
+});
 
 /* ================================================================== Q4: aimed at, and pressed on and on */
 
