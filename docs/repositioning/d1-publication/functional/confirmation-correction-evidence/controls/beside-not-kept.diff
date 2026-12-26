@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+index 9db174c1..4b8d5851 100644
+--- a/apps/composer/experimental/confirm/put.ts
++++ b/apps/composer/experimental/confirm/put.ts
+@@ -237,7 +237,7 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
+       shapes.push({ form, height: b.bottom - b.top, acting: up(a), safe: up(s), where: where.hidden ? undefined : up(boxOf(where)) });
+     }
+     const over = !!pressed && pressed.right > row.left && pressed.left < row.right;
+-    const at = tied ? choose(stand, shapes, pressed, room, natural, over, bar) : chooseNear(shapes, pressed, room, natural, over);
++    const at = tied ? choose(stand, shapes, pressed, room, natural, over, bar) : choose("elsewhere", shapes, pressed, room, natural, over);
+     draw(at.form);
+     if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
+     else bring(q, at.top, scroller);

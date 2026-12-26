@@ -1,0 +1,18 @@
+58 files; 58 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: _next/static/chunks/373.<h>.js
+  differs only in the per-build values: _next/static/chunks/822.<h>.js
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 50 (0 of them under another hash)
+  _next/static/chunks/222.<h>.js: 28768 -> 28899 characters; 7 and 7 modules, only in one: []; differing: 1
+    module 48089: 6648 -> 6779; differs from 5860 to 6077 of the first and 6208 of the second; holds ['scrollPaddingTop', '.cf__keep', 'cf__where']
+      head's sha256 12803b39a330b77b
+      with the minifier's local names made one: 170 -> 172 statements; 0 taken out, 2 put in, in 1 places
+  _next/static/chunks/953.<h>.js: 640512 -> 640527 characters; 2 and 2 modules, only in one: []; differing: 1
+    module 24953: 637542 -> 637557; differs from 463630 to 463630 of the first and 463645 of the second; holds ['state-remove-confirm', 'withdraw-confirm-button', 'data-field-', 'tt-remove-panel', 'pg-withdraw-confirm-button', 'version-withdraw']
+      head's sha256 609955c52e6ddb3b
+      with the minifier's local names made one: 16997 -> 16997 statements; 1 taken out, 1 put in, in 1 places
+  _next/static/chunks/webpack-<h>.js: the same program with one-letter local names given out differently (c is d, d is c, f is l, l is f): True
+unexplained: 0
+exit 0

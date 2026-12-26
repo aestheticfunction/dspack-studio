@@ -1,0 +1,7 @@
+built from 7b76483ab390d3f4ea9b14c510e2a3f4a1e893fa; paths outside docs/ that differ from the merge 7394843: 0
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+ ✓ Compiled successfully in 24.0s
+ ✓ Compiled successfully in 19.0s
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-experimental-deploy: configs and artifact pass

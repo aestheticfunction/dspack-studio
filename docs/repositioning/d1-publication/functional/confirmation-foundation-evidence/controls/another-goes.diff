@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/workspace/state-editor.tsx b/apps/composer/experimental/workspace/state-editor.tsx
+--- a/apps/composer/experimental/workspace/state-editor.tsx	2026-12-25 17:26:13.934884425 +0000
++++ b/apps/composer/experimental/workspace/state-editor.tsx	2026-12-25 19:10:05.658564333 +0000
+@@ -398,7 +398,7 @@
+                 title={`Remove the ${words(current.id).toLowerCase()} state?`}
+                 act={{
+                   label: depLines.length ? `Remove it and update ${depLines.length} declaration${depLines.length > 1 ? "s" : ""}` : "Remove it",
+-                  run: () => removeNow(current.id, depLines.length > 0),
++                  run: () => removeNow(definition.states.at(-1)!.id, depLines.length > 0),
+                   doing: `Removing the ${words(current.id).toLowerCase()} state…`,
+                   className: "cl-tool cl-tool--danger",
+                   testId: "state-remove-confirm",

@@ -1,0 +1,21 @@
+## exact-head run 51730966631, attempt 1, job test (159919672397), head 82f94527: Playwright totals, in the order of the steps
+4 skipped
+109 passed (1.3m)
+294 passed (11.9m)
+91 passed (2.5m)
+5 skipped
+1587 passed (1.1h)
+69 passed (3.7m)
+10 passed (54.2s)
+## for comparison, main at 2cbb1718, job test (159753378553): Playwright totals
+4 skipped
+109 passed (1.6m)
+234 passed (9.8m)
+90 passed (3.0m)
+5 skipped
+1587 passed (1.2h)
+69 passed (4.4m)
+10 passed (59.8s)
+## unit tests at the head (vitest 'Tests' lines summed)
+4602 passed
+3 skipped

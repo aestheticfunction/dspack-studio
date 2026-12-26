@@ -1,0 +1,12 @@
+diff --git a/apps/composer/experimental/shell/focus-later.ts b/apps/composer/experimental/shell/focus-later.ts
+index d214bec9..5dca7b65 100644
+--- a/apps/composer/experimental/shell/focus-later.ts
++++ b/apps/composer/experimental/shell/focus-later.ts
+@@ -106,7 +106,6 @@ export function makeFocusLater(doc: () => FocusDocument | null, frame: (run: ()
+       const target = find();
+       if (!target) return;
+       options.before?.(target);
+-      target.focus(options.preventScroll ? { preventScroll: true } : undefined);
+     };
+     if ((options.frames ?? 2) === 1) frame(run);
+     else frame(() => frame(run));

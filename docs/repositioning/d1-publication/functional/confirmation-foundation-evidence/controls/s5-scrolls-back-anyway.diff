@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 19:00:08.095990579 +0000
+@@ -99,7 +99,7 @@
+     if (!live.current) return;
+     // Read now: once the question has gone the page is shorter, and may have been scrolled for that alone.
+     const put = placed.current;
+-    back.current = { ...live.current, put: put && Math.abs(put.scroller.scrollTop - put.now) <= 1 ? put : null };
++    back.current = { ...live.current, put };
+     over();
+   };
+   useLayoutEffect(() => {

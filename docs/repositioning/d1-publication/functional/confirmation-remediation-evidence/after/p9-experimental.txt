@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker, shard 1 of 1
+
+  ✓  1 [composer-experimental] › e2e/zz-q9-project.spec.ts:52:5 › P9 280x620 tap project (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (27.0s)
+  ✓  2 [composer-experimental] › e2e/zz-q9-project.spec.ts:52:5 › P9 280x620 mouse project (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (21.5s)
+  ✓  3 [composer-experimental] › e2e/zz-q9-project.spec.ts:52:5 › P9 300x580 tap project (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (26.9s)
+  ✓  4 [composer-experimental] › e2e/zz-q9-project.spec.ts:52:5 › P9 300x580 mouse project (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (21.1s)
+  ✓  5 [composer-experimental] › e2e/zz-q9-project.spec.ts:52:5 › P9 320x568 tap project (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (26.8s)
+  ✓  6 [composer-experimental] › e2e/zz-q9-project.spec.ts:52:5 › P9 320x568 mouse project (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (21.4s)
+
+  6 passed (2.4m)

@@ -1,0 +1,23 @@
+
+Running 18 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.7s)
+  ✓   2 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.9s)
+  ✓   3 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✓   4 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.4s)
+  ✓   5 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.8s)
+  ✓   6 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 A data field's Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.5s)
+  ✓   7 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Structure Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.2s)
+  ✓   8 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.1s)
+  ✓   9 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.7s)
+  ✓  10 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✓  11 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✓  12 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✓  13 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.1s)
+  ✓  14 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.4s)
+  ✓  15 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 A data field's Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.1s)
+  ✓  16 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Structure Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✓  17 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.1s)
+  ✓  18 [composer-experimental] › e2e/zz-frames-new.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.4s)
+
+  18 passed (1.2m)

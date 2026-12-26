@@ -27,6 +27,7 @@ import type { Screens } from "./screens";
 import { markSuggested } from "./session";
 import { closeExample, type Candidate } from "./suggest";
 import { focusLater } from "../focus-later";
+import { Ask, useQuestion } from "../../confirm/question";
 
 /** An outline step, with the screen the designer chose for it: an id, `null` to leave it waiting, or none chosen. */
 type OutlineStep = FlowPlan["steps"][number] & { chosen?: string | null };
@@ -50,6 +51,7 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
   const ids = useId();
   const [creating, setCreating] = useState(false);
   const [picking, setPicking] = useState<number | null>(null);
+  const question = useQuestion();
   const pickButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const plan = flowComposition.plan;
   const steps = (plan?.steps ?? []) as OutlineStep[];
@@ -258,18 +260,31 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
           );
         })}
       </ol>
-      <div className="bw-plan__foot">
-        <button type="button" className="sh-btn sh-btn--quiet" onClick={add} disabled={busy} data-testid="flow-plan-add">
-          Add a step
-        </button>
-        <span className="bw-spacer" />
-        <button type="button" className="sh-btn sh-btn--quiet" onClick={onDiscard} disabled={busy} data-testid="flow-plan-discard">
-          Discard the outline
-        </button>
-        <button type="button" className="sh-btn sh-btn--primary" aria-disabled={steps.length === 0 || busy || undefined} onClick={() => void create()} data-testid="flow-plan-accept">
-          {busy ? "Creating…" : makesDrafts && steps.some((s) => !pickFor(s)) ? "Create the journey and draft its steps" : "Create the journey"}
-        </button>
-      </div>
+      {question.asked === "outline" ? (
+        <Ask
+          q={question}
+          title="Discard the outline?"
+          act={{ label: "Discard it", run: () => (onDiscard(), "The outline is discarded."), doing: "Discarding the outline…", focusElsewhere: true, leaves: true, className: "sh-btn sh-btn--danger", testId: "flow-plan-discard-confirm" }}
+          keep={{ label: "Don’t discard", className: "sh-btn", testId: "flow-plan-discard-keep" }}
+          className="bw-confirm"
+          testId="flow-plan-discard-question"
+        >
+          Its {steps.length === 1 ? "one step" : `${steps.length} steps`} and what you typed in {steps.length === 1 ? "it" : "them"} are lost: an outline is not kept, and this can’t be undone. Your screens and journeys stay as they are.
+        </Ask>
+      ) : (
+        <div className="bw-plan__foot">
+          <button type="button" className="sh-btn sh-btn--quiet" onClick={add} disabled={busy} data-testid="flow-plan-add">
+            Add a step
+          </button>
+          <span className="bw-spacer" />
+          <button type="button" className="sh-btn sh-btn--quiet cf-asks" {...question.asks("outline", "instead")} disabled={busy} data-testid="flow-plan-discard">
+            Discard the outline
+          </button>
+          <button type="button" className="sh-btn sh-btn--primary" aria-disabled={steps.length === 0 || busy || undefined} onClick={() => void create()} data-testid="flow-plan-accept">
+            {busy ? "Creating…" : makesDrafts && steps.some((s) => !pickFor(s)) ? "Create the journey and draft its steps" : "Create the journey"}
+          </button>
+        </div>
+      )}
       {picking !== null && (
         <ScreenPicker
           title={`Choose a screen for step ${picking + 1}`}

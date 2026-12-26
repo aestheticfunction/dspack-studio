@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker, shard 1 of 1
+
+  ✓  1 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (7.9s)
+  ✓  2 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 320x568 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (7.5s)
+  ✓  3 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 360x640 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (8.2s)
+
+  3 passed (25.1s)

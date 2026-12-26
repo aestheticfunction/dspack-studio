@@ -1,0 +1,12 @@
+['N-f-ci', 'N-d-ci'] cases 240 | below 36: 34 -> 0 | least 35.594 -> 36.000 | least side -88.0 -> -88.0
+   underTabs most 66.8 -> 66.8 cases 12 -> 12
+   underFoot most 0.0 -> 0.0 cases 0 -> 0
+   overflow most 0.0 -> 0.0 cases 0 -> 0
+   clipped 0 -> 0 form changed []
+   moved by [-1.0, 0.0]
+['N-f-in', 'N-d-in'] cases 240 | below 36: 34 -> 0 | least 35.594 -> 36.219 | least side 2.8 -> 2.8
+   underTabs most 39.8 -> 40.8 cases 8 -> 8
+   underFoot most 0.0 -> 0.0 cases 0 -> 0
+   overflow most 0.0 -> 0.0 cases 0 -> 0
+   clipped 0 -> 0 form changed []
+   moved by [-1.0, 0.0]

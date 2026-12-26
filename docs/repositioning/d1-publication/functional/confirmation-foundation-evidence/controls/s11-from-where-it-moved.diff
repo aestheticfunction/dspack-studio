@@ -1,0 +1,11 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-25 20:35:04.618311585 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-25 20:41:24.887846661 +0000
+@@ -209,7 +209,6 @@
+       if (!can()) continue;
+       q.style.position = "relative";
+       // From where the page was, each time: "nothing moves" is not where the last try has moved it to.
+-      if (scroller.scrollTop !== was) scroller.scrollTop = was;
+       const [a, s, b] = [boxOf(acting), boxOf(safe), boxOf(q)];
+       natural = b.top;
+       const up = (x: Box): Box => ({ ...x, top: x.top - b.top, bottom: x.bottom - b.top });

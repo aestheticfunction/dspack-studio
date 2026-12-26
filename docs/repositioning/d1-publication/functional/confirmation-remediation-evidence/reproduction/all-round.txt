@@ -1,0 +1,35 @@
+The canvas's Restore approval… on the reviewed application (final-experimental, d00030c5), six presses at one place. Every sequence that restored: what was pressed,
+and each step up to the act: click and focus as the page saw them, and every scrollTop written by a script. Text +1: one px more per letter.
+
+1. 280x620, ci-like fonts, text +0, tap, right-out-10, 70 ms, clear at first 35.91 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +372 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -67 > focus restore-confirm-button > click restore-confirm-button
+2. 280x620, ci-like fonts, text +0, tap, right-out-15, 70 ms, clear at first 35.91 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +372 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -67 > focus restore-confirm-button > click restore-confirm-button
+3. 280x620, ci-like fonts, text +1, tap, centre, 70 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+4. 280x620, ci-like fonts, text +1, tap, left-in-1, 140 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+5. 280x620, ci-like fonts, text +1, tap, top-in-1, 70 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click h3.cl-label > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+6. 280x620, ci-like fonts, text +1, tap, left-out-10, 140 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+7. 280x620, ci-like fonts, text +1, tap, top-out-10, 70 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click h3.cl-label > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+8. 280x620, ci-like fonts, text +1, tap, left-out-15, 140 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+9. 280x620, ci-like fonts, text +1, tap, top-out-15, 70 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click h3.cl-label > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+10. 280x620, ci-like fonts, text +1, mouse, left-in-1, 140 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+11. 300x580, ci-like fonts, text +1, tap, right-out-10, 250 ms, clear at first 36.11 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +426 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -68 > focus restore-confirm-button > click restore-confirm-button
+12. 320x568, ci-like fonts, text +1, tap, right-out-10, 140 ms, clear at first 36.27 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +415 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -68 > focus restore-confirm-button > click restore-confirm-button
+13. 320x568, ci-like fonts, text +1, tap, right-out-15, 140 ms, clear at first 36.27 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +415 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -68 > focus restore-confirm-button > click restore-confirm-button
+14. 280x620, installed fonts, text +1, tap, right-in-1, 250 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+15. 280x620, installed fonts, text +1, tap, right-out-10, 250 ms, clear at first 35.59 px
+   focus refusal-restore > click refusal-restore > scrolled by script inspector +413 > focus button.cf__keep > focus inspector > click approval-scope > scrolled by script inspector -66 > focus restore-confirm-button > click restore-confirm-button
+
+15 sequences restored the approval. In all 15 the third press did it, and between the second press and it there is one scroll, the panel's, with the focus on the panel.

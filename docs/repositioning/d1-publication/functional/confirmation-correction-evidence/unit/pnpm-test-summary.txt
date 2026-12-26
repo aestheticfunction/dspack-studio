@@ -1,0 +1,56 @@
+packages/fonts test: Done
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/a2ui-versions test: Done
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/contracts test: Done
+packages/agui-bridge test: Done
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/a2ui-ingest test: Done
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/composer-core test: Done
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/replay test: Done
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/wireframe-renderers test: Done
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/shadcn-renderers test: Done
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/worker-runtime test: Done
+packages/block-bench test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+packages/block-bench test:  FAIL  live/dry-run.test.ts > dry run > runs on the approved sidecars with no allowance, and refuses a draft sidecar or block unless allowed, marking that run provisional
+packages/block-bench test: Error: Test timed out in 5000ms.
+packages/block-bench test:  Test Files  1 failed | 19 passed (20)
+packages/block-bench test:       Tests  1 failed | 304 passed (305)
+packages/block-bench test: Failed
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+apps/authority test: Done
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/scenarios test: Done
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+packages/shadcn-form-renderers test: Done
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/composer-runner test: Done
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/web test: Done
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/agent test: Done
+apps/composer test:  Test Files  121 passed (121)
+apps/composer test:       Tests  2443 passed (2443)
+apps/composer test: Done
+ ERR_PNPM_RECURSIVE_FAIL  

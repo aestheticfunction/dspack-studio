@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W State Remove… 280x620 +0 (12.1s)
+  ✓  2 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Withdraw approval… 280x620 +0 (16.8s)
+  ✓  3 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Restore approval… 280x620 +0 (11.0s)
+  ✓  4 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Structure Remove 280x620 +0 (9.8s)
+  ✓  5 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Menu: Withdraw approval… 280x620 +0 (12.0s)
+  ✓  6 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Menu: Restore approval… 280x620 +0 (12.2s)
+  ✓  7 [rv-10] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Canvas: Restore approval… 280x620 +0 (16.4s)
+
+  7 passed (1.6m)

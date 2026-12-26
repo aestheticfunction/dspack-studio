@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.6m)
+
+
+  1) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: the authority's record is as it was
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"composition\":\"hotel-results\",\"version\":4,\"compositionSha256\":\"1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26\",\"origin\":\"packaged\",\"generation\":1,\"withdrawnAt\":\"2026-12-26T12:39:41.542Z\"}]"
+    Received: "[{\"composition\":\"hotel-results\",\"version\":4,\"compositionSha256\":\"1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26\",\"origin\":\"packaged\",\"generation\":9,\"withdrawnAt\":\"2026-12-26T12:41:15.254Z\"}]"
+
+      162 |
+      163 |     // 5. Nothing so far was restored or recorded.
+    > 164 |     if (!restoredOnTheWay) expect(JSON.stringify(await withdrawals(page)), "the authority's record is as it was").toBe(before);
+          |                                                                                                                   ^
+      165 |     expect(await standing(page)).toBe("withdrawn");
+      166 |
+      167 |     // 6. Aimed at, the acting button acts: a tap on the canvas control, then one on the acting button.
+        at /home/user/dspack-studio/e2e/zz-review/geometry.spec.ts:164:115
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-after-G-ci-300x580/zz-review-geometry-G-300x5-9e12f-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  1 failed
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 

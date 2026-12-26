@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-moves.spec.ts:18:5 › M 280x620 down 1 second=words (5.4s)
+
+  1 passed (7.4s)

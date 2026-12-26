@@ -26,6 +26,7 @@ import { TechnicalDetails } from "../../../app/views/build-view";
 import { modelLabel } from "./new-dialog";
 import { settled } from "./unkept";
 import { releaseToastDock, setToastDock } from "../toast-dock";
+import { Ask, useQuestion } from "../../confirm/question";
 
 export type DraftState = "drafting" | "passed" | "refused" | "unavailable";
 
@@ -165,6 +166,13 @@ export interface DraftStageProps {
 export function DraftStage(props: DraftStageProps) {
   const { turn, name, system, registryId, keepable, retrying, tryFailed, keeping } = props;
   const { contract, profile } = useComposer();
+  const question = useQuestion();
+  // The draft asked about, by its own number: another one on the stage is not asked about.
+  const asks = `draft:${turn.id}`;
+  useEffect(() => {
+    question.drop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [turn.id]);
   const state = draftState(turn);
   // The safe path every surface is drawn by: a surface the gates refuse to emit is not drawn.
   const drawn = state === "passed" || state === "refused" ? drawScreen(contract, profile, `build-${turn.id}`, turn.progress.surface) : null;
@@ -282,6 +290,18 @@ export function DraftStage(props: DraftStageProps) {
               {tryFailed}
             </p>
           )}
+          {question.asked === asks ? (
+            <Ask
+              q={question}
+              title={`Discard ${turn.refinement ? "this change" : "this draft"}?`}
+              act={{ label: "Discard the draft", run: () => (props.onDiscard(), "The draft is discarded."), doing: "Discarding the draft…", focusElsewhere: true, leaves: true, className: "sh-btn sh-btn--danger", testId: "bw-draft-discard-confirm" }}
+              keep={{ label: "Don’t discard", className: "sh-btn", testId: "bw-draft-discard-keep" }}
+              className="bw-keep-bar"
+              testId="bw-draft-discard-question"
+            >
+              “{turn.prompt}” is not kept yet. Discarded, it is lost, and this can’t be undone. Your screens stay as they are.
+            </Ask>
+          ) : (
           <div className="bw-keep-bar" role="group" aria-label="This draft" data-testid="bw-keep-bar">
             {/* A try that is ready and not shown takes the bar's sentence (V6 close, A3 and A4): said once in the live
                 region, and seen here, where a designer on a phone with the list closed sees it too, in room the bar
@@ -314,7 +334,7 @@ export function DraftStage(props: DraftStageProps) {
             >
               {retrying ? "Trying again…" : "Try again"}
             </button>
-            <button type="button" className="sh-btn sh-btn--quiet" onClick={props.onDiscard} data-testid="bw-draft-discard">
+            <button type="button" className="sh-btn sh-btn--quiet" {...question.asks(asks, "over")} data-testid="bw-draft-discard">
               Discard
             </button>
             {keepable && (
@@ -323,6 +343,7 @@ export function DraftStage(props: DraftStageProps) {
               </button>
             )}
           </div>
+          )}
         </div>
       )}
     </article>

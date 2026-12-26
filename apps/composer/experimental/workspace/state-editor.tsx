@@ -15,6 +15,7 @@
  */
 import { useContext, useEffect, useId, useState } from "react";
 import { CheckRun } from "./content-editor";
+import { Answered, Ask, useQuestion } from "../confirm/question";
 import {
   addState,
   duplicateState,
@@ -211,7 +212,8 @@ export function StatesEditor({
   const intentName = (id: string) => guide.find((i) => i.id === id)?.label ?? words(id);
   const unreachable = new Set(unreachableStates(definition));
   const [result, setResult] = useState<{ error: string | null; done: string | null }>({ error: null, done: null });
-  const [panel, setPanel] = useState<"new" | "duplicate" | "remove" | null>(null);
+  const [panel, setPanel] = useState<"new" | "duplicate" | null>(null);
+  const question = useQuestion();
   const [rename, setRename] = useState("");
   const [newName, setNewName] = useState("");
   // No purpose is chosen for the designer (condition 1): it decides which rule judges the state.
@@ -224,13 +226,24 @@ export function StatesEditor({
     setTitle(current.title ?? "");
     setDescription(current.description ?? "");
     setPanel(null);
+    question.drop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current.id, current.title, current.description]);
-  useEffect(() => setResult({ error: null, done: null }), [definition.id, definition.version]);
+  useEffect(() => {
+    setResult({ error: null, done: null });
+    question.hush();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [definition.id, definition.version]);
   // Condition 4: once the checks start, an edit's "the checks need to run again" is no longer said.
   const checkRun = useContext(CheckRun);
-  useEffect(() => setResult((r) => (r.done ? { ...r, done: null } : r)), [checkRun]);
+  useEffect(() => {
+    setResult((r) => (r.done ? { ...r, done: null } : r));
+    question.hush();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkRun]);
 
   const run = async (op: (d: CompositionDefinition) => { ok: true; id: string } | { ok: false; reason: string }, done: (id: string) => string, then?: (id: string) => void) => {
+    question.hush();
     const dry = op(structuredClone(definition));
     if (!dry.ok) return setResult({ error: `${dry.reason.charAt(0).toUpperCase()}${dry.reason.slice(1)}.`, done: null });
     const refused = await edit((d) => void op(d));
@@ -239,7 +252,20 @@ export function StatesEditor({
     setPanel(null);
     then?.(dry.id);
   };
-  const deps = panel === "remove" ? stateDependencies(definition, current.id) : null;
+  /** Removed by its name, not its place: what was asked about, whatever is selected or first by then. */
+  const removeNow = async (id: string, dependents: boolean) => {
+    const name = words(id).toLowerCase();
+    const op = (d: CompositionDefinition) => removeState(d, id, dependents);
+    const dry = op(structuredClone(definition));
+    const refused = dry.ok ? await edit((d) => void op(d)) : `${dry.reason.charAt(0).toUpperCase()}${dry.reason.slice(1)}.`;
+    if (refused) return `The ${name} state is not removed: ${refused}`;
+    setResult({ error: null, done: null });
+    if (dry.ok) select(dry.id);
+    return `The ${name} state is removed. The checks need to run again.`;
+  };
+  const asksRemove = question.asks(`state:${current.id}`, "under");
+  const removing = question.asked === `state:${current.id}`;
+  const deps = removing ? stateDependencies(definition, current.id) : null;
   const depLines = deps
     ? [
         ...deps.actions.map((a) => (a.effect === "removed" ? `The “${words(a.name)}” action is removed.` : `“${words(a.name)}” is no longer sent from this state.`)),
@@ -356,21 +382,32 @@ export function StatesEditor({
               <button className="cl-tool" onClick={() => void run((d) => moveState(d, current.id, "later"), () => "Moved later.")} disabled={definition.states.at(-1)!.id === current.id} data-testid="state-later">
                 Later
               </button>
-              <button className="cl-tool" onClick={() => setPanel(panel === "duplicate" ? null : "duplicate")} aria-expanded={panel === "duplicate"} data-testid="state-duplicate">
+              <button className="cl-tool" onClick={() => (question.drop(), setPanel(panel === "duplicate" ? null : "duplicate"))} aria-expanded={panel === "duplicate"} data-testid="state-duplicate">
                 Duplicate…
               </button>
-              <button className="cl-tool cl-states__remove" onClick={() => setPanel(panel === "remove" ? null : "remove")} aria-expanded={panel === "remove"} disabled={definition.states.length === 1} data-testid="state-remove">
+              <button className="cl-tool cl-states__remove" {...asksRemove} onClick={(e) => (setPanel(null), asksRemove.onClick(e))} aria-expanded={removing} disabled={definition.states.length === 1} data-testid="state-remove">
                 Remove…
               </button>
             </div>
             {panel === "duplicate" && (
               <DuplicateForm definition={definition} from={current.id} cancel={() => setPanel(null)} apply={(id) => void run((d) => duplicateState(d, current.id, id), (x) => `${words(x)} is a copy of ${words(current.id)}: the same elements, sent the same actions.`, select)} />
             )}
-            {panel === "remove" && (
-              <div className="cl-tt__confirm" role="group" aria-labelledby="cl-state-remove-title" data-testid="state-remove-panel" onKeyDown={(e) => e.key === "Escape" && setPanel(null)}>
-                <p className="cl-tt__title" id="cl-state-remove-title">
-                  Remove the {words(current.id).toLowerCase()} state?
-                </p>
+            {removing && (
+              <Ask
+                q={question}
+                title={`Remove the ${words(current.id).toLowerCase()} state?`}
+                act={{
+                  label: depLines.length ? `Remove it and update ${depLines.length} declaration${depLines.length > 1 ? "s" : ""}` : "Remove it",
+                  run: () => removeNow(current.id, depLines.length > 0),
+                  doing: `Removing the ${words(current.id).toLowerCase()} state…`,
+                  className: "cl-tool cl-tool--danger",
+                  testId: "state-remove-confirm",
+                }}
+                keep={{ label: "Keep it", className: "cl-tool" }}
+                className="cl-tt__confirm"
+                titleClass="cl-tt__title"
+                testId="state-remove-panel"
+              >
                 {depLines.length ? (
                   <>
                     <p className="cl-text">Other declarations depend on it. Removing it also changes them, in the same step:</p>
@@ -383,23 +420,16 @@ export function StatesEditor({
                 ) : (
                   <p className="cl-text">Nothing else depends on it.</p>
                 )}
-                <div className="cl-states__confirm">
-                  <button className="cl-tool cl-tool--danger" onClick={() => void run((d) => removeState(d, current.id, depLines.length > 0), () => `The ${words(current.id).toLowerCase()} state is removed.`, select)} data-testid="state-remove-confirm">
-                    {depLines.length ? `Remove it and update ${depLines.length} declaration${depLines.length > 1 ? "s" : ""}` : "Remove it"}
-                  </button>
-                  <button className="cl-tool" onClick={() => setPanel(null)} autoFocus>
-                    Keep it
-                  </button>
-                </div>
-              </div>
+              </Ask>
             )}
+            <Answered q={question} />
           </>
         )}
       </div>
 
       {editable && (
         <div className="cl-states__new">
-          <button className="cl-tool" onClick={() => setPanel(panel === "new" ? null : "new")} aria-expanded={panel === "new"} data-testid="state-new">
+          <button className="cl-tool" onClick={() => (question.drop(), setPanel(panel === "new" ? null : "new"))} aria-expanded={panel === "new"} data-testid="state-new">
             New state…
           </button>
           {panel === "new" && (

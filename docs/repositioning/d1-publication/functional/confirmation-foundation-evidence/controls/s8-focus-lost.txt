@@ -1,0 +1,5 @@
+== nc-s8-focus-lost: passed 26  failed 4  
+  ✘  14 composer-confirmations.spec.ts:210:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (8.8s)
+  ✘  15 composer-confirmations.spec.ts:210:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (9.3s)
+  ✘   1 composer-confirmations.spec.ts:210:3 › Q3 Discard a draft 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (13.4s)
+  ✘  12 composer-confirmations.spec.ts:446:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (8.5s)

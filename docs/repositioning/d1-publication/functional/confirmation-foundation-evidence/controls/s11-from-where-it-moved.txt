@@ -1,0 +1,2 @@
+== nc-s11-from-where-it-moved: passed 2  failed 1  
+  ✘  2 composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Structure Remove 390x844 pinched to 3 (CS-1; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.6s)

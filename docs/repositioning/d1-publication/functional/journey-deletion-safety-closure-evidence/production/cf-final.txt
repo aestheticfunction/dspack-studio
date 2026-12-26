@@ -1,0 +1,15 @@
+checked (UTC): 2026-12-25T15:26:17Z
+## Deployments (newest first)
+c4537a62-b78e-410a-881b-e0a72a1dde1a 2026-12-25T13:36:34.220164Z wrangler {"workers/triggered_by": "deployment"} [('7b69fae6-7d5b-4998-aa1c-dc5fc7151b61', 100)]
+579347bf-8625-473c-aed7-59ab7fe04eff 2026-12-24T22:44:32.702459Z wrangler {"workers/triggered_by": "deployment"} [('caa33ea7-ece6-4d9c-9f87-f879d6f1c000', 100)]
+7af27b50-8be5-4e7c-98ef-3fe72a722a97 2026-12-23T23:18:40.340627Z wrangler {"workers/triggered_by": "deployment"} [('e8270b08-3e6a-466d-9ebe-2df2fa79971b', 100)]
+ab486c29-3de3-49ef-9264-4290b2c8e702 2026-12-22T12:38:21.148368Z wrangler {"workers/triggered_by": "deployment"} [('c52fc021-484f-4d61-bf21-5edafece83e5', 100)]
+## Recent versions (uploads)
+05c12a5d 2026-12-25T13:41:41.263609Z {"workers/alias": "claude-friendly-ptolemy-grxcvv", "workers/triggered_by": "version_upload"}
+7b69fae6 2026-12-25T13:36:33.789782Z {"workers/triggered_by": "version_upload"}
+3128da50 2026-12-25T12:22:41.81699Z {"workers/alias": "claude-funny-davinci-7y55ju", "workers/triggered_by": "version_upload"}
+25f59538 2026-12-25T05:21:43.576088Z {"workers/alias": "claude-friendly-ptolemy-grxcvv", "workers/triggered_by": "version_upload"}
+85ef3c3c 2026-12-25T02:37:22.956579Z {"workers/alias": "claude-happy-cori-3s891s", "workers/triggered_by": "version_upload"}
+d86ef63c 2026-12-25T02:34:27.796324Z {"workers/alias": "claude-happy-cori-3s891s", "workers/triggered_by": "version_upload"}
+2dd6ed6d 2026-12-25T00:34:50.494422Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}
+89980497 2026-12-24T22:51:57.253966Z {"workers/alias": "claude-zealous-feynman-l46w63", "workers/triggered_by": "version_upload"}

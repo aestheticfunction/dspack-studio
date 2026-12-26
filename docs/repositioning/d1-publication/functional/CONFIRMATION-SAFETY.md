@@ -1,6 +1,6 @@
 # Confirmation Safety
 
-**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Nothing is implemented, and no implementation is authorized.**
+**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. No other implementation is authorized.**
 
 | | |
 |---|---|
@@ -309,3 +309,17 @@ Documentation only. No application code, test, workflow, threshold, authority or
 | Manifests, from a clean extract of `07908db` | 74, of which 73 in full, both new ones among them; the other is the inherited `a6-2-evidence/main-ci-failure`, 27 of 28 ([identity/manifests-at-the-checkpoint.txt](confirmation-safety-evidence/identity/manifests-at-the-checkpoint.txt)) |
 
 **The next increment, PJS-1, needs its own authorization.**
+
+## 14. After PJS-1: what the owner decided on 25 December 2026
+
+PJS-1 is accepted, in production and closed ([JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17). **CS-5 is corrected.** The rest of this record's findings stay open. Sections 1 to 13 stand as written; this section governs where it differs. **Nothing in it is implemented.**
+
+| Section 9's manifest | Now |
+|---|---|
+| **CSA-1** | **Gains two questions in place: "Discard the outline"** (`flow-plan-discard`, `experimental/shell/journeys/outline.tsx`) **and "Discard an unkept draft screen"** (`bw-draft-discard`, `experimental/shell/journeys/draft.tsx`). Both files join its list. Both are Class 1 and mandatory before Pilot A. Its estimate, 4.5 to 6 h, was made without them and has not been made again |
+| **CSA-3** | Unchanged. **The recovery contract (section 7) stays limited to examples and outline steps**: neither discard gets a receipt. Put back refuses, with an explanation the person can act on, when a state it needs is gone, and receipts last for the session (A6-DECISIONS.md, JD-3) |
+| **CSA-4** | **Deferred until after Pilot A** |
+
+**For CSA-1's plan, from the source:** after an unkept draft is discarded the next one is selected, with the same Discard in the same place. CSA-AC6 therefore has to hold there across drafts: the acting button pressed again and again must not reach the next draft's question and its answer.
+
+**One exception to section 5, retained by the owner for PJS-1 (O-1):** on a page pinched larger, moving to the acting button by Tab does not always bring it wholly into view when part of it already shows. Carried to A8. The standard is not changed.

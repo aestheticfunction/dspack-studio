@@ -11,11 +11,12 @@
  * Each is tried on a copy through the loader first (the dry run), and the loader stays the authority when it is
  * confirmed. Escape or Cancel closes a panel and returns focus to the control that opened it.
  */
-import { forwardRef, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { dependenciesOf, findInStructure, structureOf, type CompositionDefinition, type Position, type StructureNode } from "@dspack-studio/composer-core/compositions";
 import { describeDependencies, insertOptions, moveTargets, siblingMove, type Insertable, type PaletteId } from "./template-editing";
 import { elementName, elementSummary, type StructureShortcut } from "./structure-panel";
 import { componentIcon, Icon, type IconName } from "./icons";
+import { Answered, Ask, useQuestion } from "../confirm/question";
 
 type Json = Record<string, any>;
 
@@ -39,7 +40,7 @@ type Option = { component: Insertable; label: string; hint: string; blocked?: st
 type Placement = Record<Position, Option[]>;
 
 /** One toolbar control: an icon with its name as the accessible name, a tooltip with its shortcut or why it is unavailable. */
-function Tool({ icon, name, shortcut, keys, reason, onClick, testid, label, refEl, expanded, danger }: { icon: IconName; name: string; shortcut?: string; keys?: string; reason?: string | null; onClick: () => void; testid: string; label?: string; refEl?: (el: HTMLButtonElement | null) => void; expanded?: boolean; danger?: boolean }) {
+function Tool({ icon, name, shortcut, keys, reason, onClick, testid, label, refEl, expanded, danger, asks }: { icon: IconName; name: string; shortcut?: string; keys?: string; reason?: string | null; onClick: (e: ReactMouseEvent<HTMLButtonElement>) => void; testid: string; label?: string; refEl?: (el: HTMLButtonElement | null) => void; expanded?: boolean; danger?: boolean; asks?: string }) {
   return (
     <button
       type="button"
@@ -50,9 +51,10 @@ function Tool({ icon, name, shortcut, keys, reason, onClick, testid, label, refE
       aria-keyshortcuts={keys}
       aria-expanded={expanded}
       title={reason ? `${name}: ${reason}` : shortcut ? `${name} (${shortcut})` : name}
-      onClick={() => {
-        if (!reason) onClick();
+      onClick={(e) => {
+        if (!reason) onClick(e);
       }}
+      data-asks={asks}
       data-testid={testid}
     >
       <Icon name={icon} />
@@ -66,7 +68,8 @@ function Tool({ icon, name, shortcut, keys, reason, onClick, testid, label, refE
  * from its registry, or null to say nothing.
  */
 export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: CompositionDefinition; contract: Json; stateId: string; selected: string | null; ops: TemplateOps; layout: "wide" | "medium" | "narrow"; extra?: ReactNode; palette?: PaletteId; drawn?: (component: Insertable) => string | null }>(function TemplateTools({ definition, contract, stateId, selected, ops, layout, extra, palette = "astryx", drawn }, handle) {
-  const [panel, setPanel] = useState<"add" | "move" | "remove" | null>(null);
+  const [panel, setPanel] = useState<"add" | "move" | null>(null);
+  const question = useQuestion();
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [moves, setMoves] = useState<Record<string, string | null> | null>(null);
   const [position, setPosition] = useState<Position>("after");
@@ -76,9 +79,9 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [at, setAt] = useState<{ top: number; left: number; maxHeight: number } | null>(null);
-  const ids = { label: useId(), target: useId(), remove: useId(), title: useId(), why: useId() };
+  const ids = { label: useId(), target: useId(), title: useId(), why: useId() };
   const errorRef = useRef<HTMLParagraphElement>(null);
-  const opener = useRef<Record<"add" | "move" | "remove", HTMLButtonElement | null>>({ add: null, move: null, remove: null });
+  const opener = useRef<Record<"add" | "move", HTMLButtonElement | null>>({ add: null, move: null });
   const firstField = useRef<HTMLInputElement | HTMLSelectElement | null>(null);
   const picker = useRef<HTMLDivElement>(null);
   // A refusal takes focus once, so it is read out and the designer is where the explanation is.
@@ -90,6 +93,8 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
     setPlacement(null);
     setMoves(null);
     setError(null);
+    question.drop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, definition.version]);
   // An opened panel takes focus at its first field.
   useEffect(() => {
@@ -121,11 +126,15 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
     remove: !selected ? "Select an element first" : isRoot ? "The outermost element cannot be removed" : null,
   };
 
-  const close = (which: "add" | "move" | "remove") => {
+  // The element asked about, by its key: with another selected, the question is no longer shown.
+  const asks = `element:${stateId}:${selected}`;
+  const removing = !!selected && question.asked === asks;
+
+  const close = (which: "add" | "move") => {
     setPanel(null);
     setTimeout(() => opener.current[which]?.focus(), 0);
   };
-  const onPanelKey = (which: "add" | "move" | "remove") => (e: KeyboardEvent) => {
+  const onPanelKey = (which: "add" | "move") => (e: KeyboardEvent) => {
     if (e.key === "Escape") {
       e.stopPropagation();
       e.preventDefault();
@@ -166,6 +175,7 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
   const openAdd = async () => {
     if (!selected) return;
     if (panel === "add") return close("add");
+    question.drop();
     setBusy(true);
     setError(null);
     const found = {} as Placement;
@@ -194,6 +204,7 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
   const openMove = async () => {
     if (!selected) return;
     if (panel === "move") return close("move");
+    question.drop();
     setBusy(true);
     const found: Record<string, string | null> = {};
     for (const t of targets) found[t.key] = await ops.checkMove(t.key);
@@ -220,7 +231,10 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
     shortcut: (s) => {
       if (s === "up" && !why.up && up) void run(ops.move(up, "Moved up."));
       if (s === "down" && !why.down && down) void run(ops.move(down, "Moved down."));
-      if (s === "remove" && !why.remove) setPanel("remove");
+      if (s === "remove" && !why.remove && !removing) {
+        setPanel(null);
+        question.ask(asks, "under", null);
+      }
     },
   }));
 
@@ -238,7 +252,7 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
         <Tool icon="down" name="Move down" shortcut="Alt+↓" keys="Alt+ArrowDown" reason={why.down} onClick={() => down && void run(ops.move(down, "Moved down."))} testid="tt-down" />
         <Tool icon="move-to" name="Move to another container" reason={busy ? "Working…" : why.move} onClick={() => void openMove()} testid="tt-move" refEl={(el) => void (opener.current.move = el)} expanded={panel === "move"} />
         <span className="cl-tt__sep" aria-hidden="true" />
-        <Tool icon="remove" name="Remove" shortcut="Delete" keys="Delete" reason={why.remove} onClick={() => (panel === "remove" ? close("remove") : setPanel("remove"))} testid="tt-remove" refEl={(el) => void (opener.current.remove = el)} expanded={panel === "remove"} danger />
+        <Tool icon="remove" name="Remove" shortcut="Delete" keys="Delete" reason={why.remove} asks={asks} onClick={(e) => (setPanel(null), question.asks(asks, "under").onClick(e))} testid="tt-remove" expanded={removing} danger />
         {extra && <span className="cl-tt__extra">{extra}</span>}
       </div>
 
@@ -350,12 +364,25 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
         </div>
       )}
 
-      {panel === "remove" && selected && (
-        <div className="cl-tt__confirm" role="group" aria-labelledby={ids.remove} data-testid="tt-remove-panel" onKeyDown={onPanelKey("remove")}>
-          <p className="cl-tt__title" id={ids.remove}>
-            Remove {named}
-            {node && node.children.length ? " and everything inside it" : ""} from this state?
-          </p>
+      {removing && (
+        <Ask
+          q={question}
+          title={`Remove ${named}${node && node.children.length ? " and everything inside it" : ""} from this state?`}
+          act={{
+            label: effects.length ? `Remove it and update ${effects.length} declaration${effects.length > 1 ? "s" : ""}` : "Remove it",
+            run: async () => {
+              const problem = await ops.remove(effects.length > 0);
+              return problem ? `Not removed: ${problem}` : `${named} is removed. Undo brings it back while you work on this draft.`;
+            },
+            doing: `Removing ${named}…`,
+            className: "cl-tool cl-tool--danger",
+            testId: "tt-remove-confirm",
+          }}
+          keep={{ label: "Keep it", className: "cl-tool" }}
+          className="cl-tt__confirm"
+          titleClass="cl-tt__title"
+          testId="tt-remove-panel"
+        >
           {effects.length ? (
             <>
               <p className="cl-text">Other declarations depend on it. Removing it also changes them, in the same step:</p>
@@ -369,16 +396,9 @@ export const TemplateTools = forwardRef<TemplateToolsHandle, { definition: Compo
             <p className="cl-text">Nothing else depends on it.</p>
           )}
           <p className="cl-dim">Undo brings it back while you work on this draft.</p>
-          <div className="cl-tt__actions">
-            <button className="cl-tool cl-tool--danger" onClick={() => void run(ops.remove(effects.length > 0))} data-testid="tt-remove-confirm">
-              {effects.length ? `Remove it and update ${effects.length} declaration${effects.length > 1 ? "s" : ""}` : "Remove it"}
-            </button>
-            <button className="cl-tool" onClick={() => close("remove")} autoFocus>
-              Keep it
-            </button>
-          </div>
-        </div>
+        </Ask>
       )}
+      <Answered q={question} />
 
       {error && (
         <p className="cl-field__error" role="alert" data-testid="tt-error" tabIndex={-1} ref={errorRef}>

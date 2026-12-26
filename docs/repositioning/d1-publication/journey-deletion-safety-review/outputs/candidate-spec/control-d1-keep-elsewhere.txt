@@ -1,0 +1,512 @@
+
+Running 60 tests using 4 workers
+
+  ✓   1 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Space (PJS-AC1): one activation asks, and deletes nothing (6.6s)
+  ✓   2 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 Enter (PJS-AC1): one activation asks, and deletes nothing (6.6s)
+  ✓   4 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 tap (PJS-AC1): one activation asks, and deletes nothing (6.5s)
+  ✓   3 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:188:7 › CS-5: a journey is deleted only by a second, different action › J1 mouse (PJS-AC1): one activation asks, and deletes nothing (6.9s)
+  ✘   5 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:209:3 › CS-5: a journey is deleted only by a second, different action › J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice (2.4s)
+  ✓   7 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 320x568, the text at 150% (PJS-AC2, AC3) (3.4s)
+  ✓   6 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 280x653, the text at 130% (PJS-AC2, AC3) (3.7s)
+  ✓   8 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 390x844, the text at 200% (PJS-AC2, AC3) (3.6s)
+  ✘  12 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place (2.8s)
+  ✓  11 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at twice its size (PJS-AC2, AC3) (3.8s)
+  ✓  10 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the page at half its size (PJS-AC2, AC3) (4.1s)
+  ✓   9 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:239:5 › CS-5: a journey is deleted only by a second, different action › J2 1440x900, the text at 200% (PJS-AC2, AC3) (5.3s)
+  ✘  13 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place (2.8s)
+  ✘  14 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place (2.7s)
+  ✘  16 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place (2.8s)
+  ✘  15 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place (3.2s)
+  ✘  18 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place (3.0s)
+  ✘  17 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place (3.3s)
+  ✘  19 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place (3.2s)
+  ✘  20 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place (2.7s)
+  ✘  21 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place (3.8s)
+  ✓  22 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:310:3 › CS-5: a journey is deleted only by a second, different action › J4 (PJS-AC2): Enter, Space, and Enter held (5.1s)
+  ✘  23 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (3.9s)
+  ✘  24 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (3.8s)
+  ✘  25 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (3.1s)
+  ✘  26 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (3.3s)
+  ✘  27 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (3.2s)
+  ✘  28 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen (3.6s)
+  ✓  30 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:383:5 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4, D8): "Delete it" outside what is seen is one Tab away, comes into view, and acts at once (3.2s)
+  ✓  29 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn sideways only, a cancel leaves what is seen there (4.2s)
+  ✓  31 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): drawn up or down, a cancel leaves what is seen there (4.4s)
+  ✓  32 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:403:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J6 390x844 pinched to 2 (PJS-AC5): not moved, a cancel puts the page back (3.8s)
+  ✓  33 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Keep it (PJS-AC5): cancelled, everything is as it was (4.0s)
+  ✓  34 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Keep it (PJS-AC5): cancelled, everything is as it was (4.0s)
+  ✓  35 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Escape (PJS-AC5): cancelled, everything is as it was (3.5s)
+  ✓  37 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 1440x900, by Enter (PJS-AC5): cancelled, everything is as it was (3.3s)
+  ✓  38 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Enter (PJS-AC5): cancelled, everything is as it was (3.3s)
+  ✓  36 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:439:7 › CS-5: a journey is deleted only by a second, different action › J6 390x844, by Escape (PJS-AC5): cancelled, everything is as it was (4.2s)
+  ✘  39 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands (3.3s)
+  ✘  40 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands (3.2s)
+  ✘  41 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands (3.2s)
+  ✓  42 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 mouse (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (12.4s)
+  ✓  46 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:523:3 › CS-5: a journey is deleted only by a second, different action › J7 (PJS-AC6): the last journey, with its own editor open: both go, and the record as it does on main (3.6s)
+  ✓  43 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 tap (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (12.3s)
+  ✓  44 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Enter (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (11.8s)
+  ✓  45 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:497:7 › CS-5: a journey is deleted only by a second, different action › J7 Space (PJS-AC6, control): aimed at, "Delete it" deletes that journey at once, and no other (11.8s)
+  ✓  48 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, flows, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (22.3s)
+  ✓  47 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 390x844, preview, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (23.0s)
+  ✓  49 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (23.2s)
+  ✓  50 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 1440x900, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (23.5s)
+  ✓  53 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1080x1920, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer (2.9s)
+  ✓  54 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:574:5 › CS-5: a journey is deleted only by a second, different action › J8 1440x1200, the page at its foot (PJS-AC7): it is shorter afterwards, and nothing moves under the pointer (2.9s)
+  ✓  56 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 280x653 (PJS-AC8): axe, the height of the targets, nothing cut off (4.0s)
+  ✓  55 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:592:3 › CS-5: a journey is deleted only by a second, different action › J9 (PJS-AC8): what the question says, for each journey, and exactly when it warns (5.3s)
+  ✓  57 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 390x844 (PJS-AC8): axe, the height of the targets, nothing cut off (4.5s)
+  ✓  58 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:642:5 › CS-5: a journey is deleted only by a second, different action › J9 1440x900 (PJS-AC8): axe, the height of the targets, nothing cut off (4.1s)
+  ✓  59 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:659:3 › CS-5: a journey is deleted only by a second, different action › J10 (PJS-D7): another journey, a surface or another project closes the question, and nothing is deleted (4.5s)
+  ✓  60 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:698:3 › CS-5: a journey is deleted only by a second, different action › J11 (PJS-AC5, AC6): made by hand over a kept screen: kept, then deleted, and the screen stays (6.3s)
+  ✓  52 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 280x653, preview, its own editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (21.3s)
+  ✓  51 [composer-smoke] › e2e/composer-journey-deletion.spec.ts:539:7 › CS-5: a journey is deleted only by a second, different action › J8 844x390, flows, another's editor open (PJS-AC7): "Delete it" pressed again and again deletes one journey and reaches nothing else (22.8s)
+
+
+  1) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:209:3 › CS-5: a journey is deleted only by a second, different action › J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice 
+
+    Error: 280: "Keep it" is the pressed place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   180,
+    +   -20,
+        80,
+        44,
+      ]
+
+      220 |         const [acting, safe] = [(await boxOf(page, actingOf(j.id)))!, (await keep(page).boundingBox())!];
+      221 |         near.push({ width, id: j.id, aside: Math.round(sideways(pressed, acting) * 10) / 10 });
+    > 222 |         expect([safe.x, safe.width, safe.height].map(Math.round), `${width}: "Keep it" is the pressed place`).toEqual([pressed.left, pressed.right - pressed.left, pressed.bottom - pressed.top].map(Math.round));
+          |                                                                                                               ^
+      223 |         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${width}: nothing overflows`).toBeLessThanOrEqual(0);
+      224 |         await page.keyboard.press("Escape");
+      225 |       }
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:222:111
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--51283-which-holds-the-safe-choice-composer-smoke/error-context.md
+
+  2) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--11e20-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  3) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--93852-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  4) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--5c5be-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  5) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--d356e-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  6) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--5c11b-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  7) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--9137e-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  8) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--cfd08-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  9) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--5b298-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  10) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--ee93f-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  11) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place 
+
+    Error: 0.02: "Keep it" stands where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   200
+
+      274 |               await asks(page, LONG.id);
+      275 |               const [safe, acting] = [(await boxOf(page, `[data-testid="flow-keep-${LONG.id}"]`))!, (await boxOf(page, actingOf(LONG.id)))!];
+    > 276 |               expect(Math.max(Math.abs(safe.left - p.left), Math.abs(safe.top - p.top), Math.abs(safe.right - p.right), Math.abs(safe.bottom - p.bottom)), `${down}: "Keep it" stands where "delete" was pressed`).toBeLessThan(1);
+          |                                                                                                                                                                                                                    ^
+      277 |               const [bar, foot] = await page.evaluate(() => [parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, window.innerHeight] as const);
+      278 |               if (Number(size.split("x")[1]) > 400) expect(acting.top >= bar - 1 && acting.bottom <= foot + 1, `${down}: "Delete it" is in view`).toBe(true);
+      279 |               await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:276:212
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--f75b3-nd-again-at-the-first-place-composer-smoke/error-context.md
+
+  12) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   200
+
+      363 |                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
+      364 |                 const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+    > 365 |                 expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+          |                                                                                                                                                                                                        ^
+      366 |                 if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
+      367 |                   outside++;
+      368 |                   const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:365:200
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--9a521-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  13) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   200
+
+      363 |                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
+      364 |                 const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+    > 365 |                 expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+          |                                                                                                                                                                                                        ^
+      366 |                 if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
+      367 |                   outside++;
+      368 |                   const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:365:200
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--690ef-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  14) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   200
+
+      363 |                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
+      364 |                 const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+    > 365 |                 expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+          |                                                                                                                                                                                                        ^
+      366 |                 if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
+      367 |                   outside++;
+      368 |                   const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:365:200
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--61b34-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  15) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   200
+
+      363 |                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
+      364 |                 const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+    > 365 |                 expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+          |                                                                                                                                                                                                        ^
+      366 |                 if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
+      367 |                   outside++;
+      368 |                   const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:365:200
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--b98d5-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  16) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   200
+
+      363 |                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
+      364 |                 const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+    > 365 |                 expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+          |                                                                                                                                                                                                        ^
+      366 |                 if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
+      367 |                   outside++;
+      368 |                   const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:365:200
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--8e34e-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  17) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+
+    Error: 0, 0: "Keep it" stands on the screen where "delete" was pressed
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1.5
+    Received:   200
+
+      363 |                 expect(sideways(p, acting), `${across}, ${down}: to the side`).toBeGreaterThanOrEqual(CLEAR);
+      364 |                 const safe = (await boxOf(page, `[data-testid="flow-keep-${CHECKOUT.id}"]`))!;
+    > 365 |                 expect(Math.abs(safe.left - now.x - (p.left - was.x)) + Math.abs(safe.top - now.y - (p.top - was.y)), `${across}, ${down}: "Keep it" stands on the screen where "delete" was pressed`).toBeLessThan(1.5);
+          |                                                                                                                                                                                                        ^
+      366 |                 if (acting.left < now.x || acting.top < now.y - 0.5 || acting.bottom > now.y + now.h + 0.5) {
+      367 |                   outside++;
+      368 |                   const hint = page.getByText(/^“Delete it” is (above|below|to the left|above, to the left|below, to the left)\.$/);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:365:200
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--e3e1d-r-delete-is-in-what-is-seen-composer-smoke/error-context.md
+
+  18) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+
+    Error: 0.02, 2 times
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "flow-keep-flow.checkout",
+    -   "flow-delete-flow.checkout",
+    +   "new-flow",
+      ]
+
+      484 |             await page.mouse.click((k.left + k.right) / 2, (k.top + k.bottom) / 2);
+      485 |           }
+    > 486 |           expect(await hits(page), `${down}, ${n} times`).toEqual(Array.from({ length: n }, (_, i) => `flow-${i % 2 ? "delete" : "keep"}-${CHECKOUT.id}`));
+          |                                                           ^
+      487 |           if (await boxOf(page, actingOf(CHECKOUT.id))) await keep(page).press("Escape");
+      488 |           await frames(page);
+      489 |           expect(Math.abs((await boxOf(page, deleteOf(CHECKOUT.id)))!.top - p.top), `${down}, ${n} times: and "delete" is where it was`).toBeLessThan(0.1);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:486:59
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--03e4c-nd-keeps-wherever-it-stands-composer-smoke/error-context.md
+
+  19) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+
+    Error: 0.02, 2 times
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "flow-keep-flow.checkout",
+    -   "flow-delete-flow.checkout",
+    +   "-",
+      ]
+
+      484 |             await page.mouse.click((k.left + k.right) / 2, (k.top + k.bottom) / 2);
+      485 |           }
+    > 486 |           expect(await hits(page), `${down}, ${n} times`).toEqual(Array.from({ length: n }, (_, i) => `flow-${i % 2 ? "delete" : "keep"}-${CHECKOUT.id}`));
+          |                                                           ^
+      487 |           if (await boxOf(page, actingOf(CHECKOUT.id))) await keep(page).press("Escape");
+      488 |           await frames(page);
+      489 |           expect(Math.abs((await boxOf(page, deleteOf(CHECKOUT.id)))!.top - p.top), `${down}, ${n} times: and "delete" is where it was`).toBeLessThan(0.1);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:486:59
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--2c0d9-nd-keeps-wherever-it-stands-composer-smoke/error-context.md
+
+  20) [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+
+    Error: 0.02, 2 times
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "flow-keep-flow.checkout",
+    -   "flow-delete-flow.checkout",
+    +   "-",
+      ]
+
+      484 |             await page.mouse.click((k.left + k.right) / 2, (k.top + k.bottom) / 2);
+      485 |           }
+    > 486 |           expect(await hits(page), `${down}, ${n} times`).toEqual(Array.from({ length: n }, (_, i) => `flow-${i % 2 ? "delete" : "keep"}-${CHECKOUT.id}`));
+          |                                                           ^
+      487 |           if (await boxOf(page, actingOf(CHECKOUT.id))) await keep(page).press("Escape");
+      488 |           await frames(page);
+      489 |           expect(Math.abs((await boxOf(page, deleteOf(CHECKOUT.id)))!.top - p.top), `${down}, ${n} times: and "delete" is where it was`).toBeLessThan(0.1);
+        at /home/user/dspack-studio/.wt-cand/e2e/composer-journey-deletion.spec.ts:486:59
+
+    Error Context: ../../../../tmp/claude-0/s/103259758588/scratchpad/review/outputs/candidate-spec/pw/results-control-d1-keep-elsewhere/composer-journey-deletion--4134f-nd-keeps-wherever-it-stands-composer-smoke/error-context.md
+
+  20 failed
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:209:3 › CS-5: a journey is deleted only by a second, different action › J2 every window width from 280 to 2560 px (PJS-AC3): never under or near the pressed place, which holds the safe choice 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 320x568, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 390x844, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 844x390, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 768x1024, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, normal motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 280x653, reduced motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 640x360, reduced motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:264:11 › CS-5: a journey is deleted only by a second, different action › J3 1440x900, reduced motion (PJS-AC2): pressed again and again at the first place 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 1.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 390x844 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 844x390 pinched to 2 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 768x1024 pinched to 2.5 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:336:7 › CS-5: a journey is deleted only by a second, different action › emulated touch, the page pinched larger › J5 1024x768 pinched to 3 (PJS-AC4): tapped again and again, wherever "delete" is in what is seen 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 390x844 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 844x390 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+    [composer-smoke] › e2e/composer-journey-deletion.spec.ts:471:5 › CS-5: a journey is deleted only by a second, different action › J6 1440x900 (PJS-AC5): "Keep it" pressed again and again only asks and keeps, wherever it stands 
+  40 passed (1.8m)

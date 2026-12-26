@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker, shard 1 of 1
+
+D7 mouse pressed {"left":34,"right":176,"top":594.625,"bottom":638.625,"pressable":true,"hidden":0} {"a":[178,264,459.2,558.7],"max":"86px","form":"over","swapped":true,"q":[0,280,266.7,570.7]}
+D7 again pressed {"left":34,"right":176,"top":554.625,"bottom":598.625,"pressable":true,"hidden":0} {"a":[178,264,419.2,518.7],"max":"86px","form":"over","swapped":true,"q":[0,280,226.7,530.7]}
+D7 again pressed {"left":34,"right":176,"top":514.625,"bottom":558.625,"pressable":true,"hidden":0} {"a":[178,264,379.2,478.7],"max":"86px","form":"over","swapped":true,"q":[0,280,186.7,490.7]}
+  ✓  1 [composer-experimental] › e2e/zz-dbg.spec.ts:3:1 › d (3.3s)
+
+  1 passed (4.0s)

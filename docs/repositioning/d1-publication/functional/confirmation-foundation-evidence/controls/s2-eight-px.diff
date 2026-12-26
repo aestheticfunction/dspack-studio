@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/place.ts b/apps/composer/experimental/confirm/place.ts
+--- a/apps/composer/experimental/confirm/place.ts	2026-12-25 17:52:05.350557633 +0000
++++ b/apps/composer/experimental/confirm/place.ts	2026-12-25 18:56:06.245620137 +0000
+@@ -18,7 +18,7 @@
+ /** The furthest a tap is moved to a control near it, in each direction, however wide the contact (Chromium: 16 px). */
+ const TAP_REACH = 16;
+ /** The space kept between the pressed box and the acting button: more than that, twice. */
+-export const GAP = 2 * TAP_REACH + 4;
++export const GAP = 8;
+ /** The narrowest the acting button is made to stand beside the pressed box: its words in three lines at most. */
+ export const NARROWEST = 96;
+ 

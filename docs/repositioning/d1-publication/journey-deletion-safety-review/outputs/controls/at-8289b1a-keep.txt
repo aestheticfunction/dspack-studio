@@ -1,0 +1,3 @@
+  WRONG {"probe":"repeat","size":"1024x480","touch":false,"state":"plain","place":"natural","how":"mouse","point":"in-bottom","n":10,"gap":60,"hold":0,"motion":"no-preference","journey":"flow.rv-zed","at":[932.9,343.8],"deleteBox":[893,313.8,972.8,345.8],"reac
+  WRONG {"probe":"repeat","size":"1024x480","touch":false,"state":"plain","place":"foot","how":"mouse","point":"in-left","n":6,"gap":1000,"hold":40,"motion":"no-preference","journey":"flow.rv-zed","at":[895,329.8],"deleteBox":[893,313.8,972.8,345.8],"reached":
+default@candidate-82f9452+preview-view-at-8289b1a [390x844t,844x390t,1024x480] [plain,many] [natural,foot] no-preference: tried 170, asked 170, wrong 40, stored changed without asking 0, least sideways 162.1
