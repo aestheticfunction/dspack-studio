@@ -198,3 +198,13 @@ export function outside(box: Box, seen: Box): string {
   const across = box.left < seen.left - 1 ? "to the left" : box.right > seen.right + 1 ? "to the right" : "";
   return [up, across].filter(Boolean).join(", ");
 }
+
+/**
+ * Asked from elsewhere (the version menu, the canvas): where the acting button can stand in no column of the pressed box with both buttons seen, only
+ * the ways that do are chosen from. Scrolling between two presses then does not bring it under the second (IS-RL-6).
+ */
+export function chooseNear(shapes: readonly Shape[], pressed: Box | null, room: Room, natural: number, cover = false): Placed {
+  const apart = pressed ? shapes.filter((s) => aside(s.acting, pressed) > 0) : [];
+  const at = apart.length ? choose("elsewhere", apart, pressed, room, natural, cover) : null;
+  return at && at.tier <= BOTH ? at : choose("elsewhere", shapes, pressed, room, natural, cover);
+}

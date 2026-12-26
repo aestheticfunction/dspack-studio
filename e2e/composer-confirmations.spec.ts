@@ -15,6 +15,8 @@
  *   - Q5 (CSA-AC8)            With an editor or another question open, and from one question to the next.
  *   - Q6 (F-7)                Opened from the version menu, the acting button is never drawn under the item pressed.
  *   - Q7 (CS-4)               Escape in the Playground's withdrawal.
+ *   - Q8 (IS-RL-6)            The text drawn at several widths, as other machines draw it: on the canvas the acting button is beside the control,
+ *                             and the two buttons stand the same whether a pointer or a key asked. Written after CI drew it wider and failed.
  *
  * The suites ask for reduced motion; the presses are made with motion as most people have it. Agent-free and local; every value is synthetic.
  * Chromium at emulated sizes: real devices, other browsers and screen readers stay A8's.
@@ -562,3 +564,61 @@ test("Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus
   }
   expect(JSON.stringify(await withdrawals(page))).toBe(before);
 });
+
+for (const size of ["280x653", "320x568", "360x640"])
+  test(`Q8 ${size} (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's`, async ({ page }, info) => {
+    test.setTimeout(120_000);
+    const own = CONTROLS["Restore approval…"]!;
+    await own.ready(page, size);
+    const canvas = id("refusal-restore");
+    const shut = async () => {
+      await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+      await expect(page.getByTestId("inspector")).toBeHidden();
+      await expect(page.getByTestId("toggle-inspector")).toBeFocused();
+    };
+    /** The two buttons: where they stand across, and how large they are. */
+    const stand = () => page.evaluate((qs) => qs.flatMap((q) => { const r = document.querySelector(q)!.getBoundingClientRect(); return [r.left, r.width, r.height].map((n) => Math.round(n * 100) / 100); }), [own.acting, own.safe]);
+    const whole = () => page.evaluate((qs) => qs.filter((q) => {
+      const e = document.querySelector<HTMLElement>(q)!;
+      const r = e.getBoundingClientRect();
+      const seen = [r.left + 4, r.right - 4].every((x) => [r.top + 4, r.bottom - 4].every((y) => e.contains(document.elementFromPoint(x, y))));
+      return !seen || e.scrollWidth > e.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth;
+    }), [own.acting, own.safe]);
+    const wrong: unknown[] = [];
+    let least = Infinity;
+    // Wider still, at 280 px, the longest word no longer fits beside the control: then only above or below it, as before.
+    for (const wider of [-0.2, 0, 0.25, 0.5]) {
+      await page.evaluate((n) => {
+        const e = document.getElementById("wider") ?? document.head.appendChild(Object.assign(document.createElement("style"), { id: "wider" }));
+        e.textContent = `body * { letter-spacing: ${n}px !important; }`;
+      }, wider);
+      await showInspector(page);
+      await page.locator(own.opener).click();
+      const pointer = await stand();
+      await cancel(page, own);
+      await shut();
+      await page.getByTestId("version-select").focus();
+      await page.keyboard.press("ArrowUp");
+      await expect(page.getByTestId("version-restore")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.locator(own.safe)).toBeFocused();
+      const key = await stand();
+      if (key.some((n, i) => Math.abs(n - pointer[i]!) > 0.1)) wrong.push({ wider, key, pointer });
+      await cancel(page, own);
+      for (const down of [1, 0.9, 0.82, 0.76, 0.7]) {
+        await shut();
+        await brought(page, canvas, down);
+        const p = (await boxOf(page, canvas))!;
+        await page.mouse.click((p.left + p.right) / 2, (p.top + p.bottom) / 2);
+        await frames(page, 4);
+        const a = (await boxOf(page, own.acting))!;
+        const [side, away] = [Math.max(a.left - p.right, p.left - a.right), Math.max(a.top - p.bottom, p.top - a.bottom)];
+        least = Math.min(least, side);
+        const not = await whole();
+        if (side <= 0 || Math.max(side, away) < CLEAR - 0.5 || not.length) wrong.push({ wider, down, side, away, not });
+        await cancel(page, own);
+      }
+    }
+    note(info, { q: "Q8", size, least });
+    expect(wrong).toEqual([]);
+  });

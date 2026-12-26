@@ -306,3 +306,41 @@ None is corrected here.
 **Checksums:** every manifest verified from a clean extract at the start and at the end ([baseline/](confirmation-foundation-evidence/baseline/)); all as before, the inherited exception of section 1 included, and this record's own in full. No earlier record was changed: under `docs/`, only this file, [A6-DECISIONS.md](A6-DECISIONS.md) and [ROADMAP.md](ROADMAP.md) were edited.
 
 Nothing is merged, deployed or activated. Production was read by GET only, before the work and after the push: deployment `c4537a62`, version `7b69fae6` at 100%, its 29 files byte-identical ([production/](confirmation-foundation-evidence/production/)). CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7 and A8 are not begun.
+
+---
+
+# The correction after CI (26 December 2026)
+
+Added, not rewritten: sections 1 to 19 stand as they were at `94e2ed7c`, where CI failed.
+
+## 20. What failed, and what is authorized
+
+CI run 51852296198, attempt 1, at `94e2ed7c`: **8 failed, 1,823 passed**. Four existing tests of `composer-inspector-safety.spec.ts`, at both A2UI versions: `IS-RL-6 E3` at 280×620, 280×653 and 300×580, and `IS-RL-6 M3` at 360×640. All pass at `main`. **The change of CSA-1 caused them.** The run was not repeated, and its logs are kept ([correction evidence](confirmation-correction-evidence/)).
+
+The product owner authorized one bounded correction: the shared placement behind those tests, nothing else; no assertion, threshold or workflow changed; 90 minutes of work, from 01:03 UTC, CI excluded; one push.
+
+**Why it passed here first.** The same font is drawn slightly wider in CI. "Restore approval…" is 134 px wide here and 142 px there. I had corrected the same tests once before (`a1701f91`), by measuring on one machine only. With CI's font settings reproduced here, all eight failures return with CI's own numbers.
+
+## 21. The causes, established before the change
+
+**E3.** Every placement the code considered was logged at every scroll position the test uses, under both font settings.
+
+- A wider control leaves the acting button a narrower column beside it. Its words take more lines, and the question is taller: 304 px, not 265, at 280 px wide.
+- At the failing positions the question, that tall, could no longer be **all in view, clear, and on the pressed place** at once. A wider form that shares the control's columns could.
+- **The order of preference put "on the pressed place" before "in no column of it".** So the form that shares columns won, although the one beside the control was measured, whole, clear and in view. Not sharing a column decided only between equals.
+
+My first guess, that the button was refused for being under 80 px wide, was wrong: it was 86 px and accepted.
+
+**M3.** Opened from its own control, the acting button gets what the control leaves of the row: 141 px in CI. Opened by a key from the version menu nothing was pressed, and the stylesheet drew the row: it held the safe choice's column to half the row, 5 px less than the control's own width, and the acting button took the 5 px. Here the control is narrower than half the row, so the two agreed by chance.
+
+## 22. The correction, as planned
+
+Where the work departed from this is in section 23.
+
+| | |
+|---|---|
+| **CC-D1** | Where all of the question can be seen, an acting button in no column of the pressed box comes before the question on the pressed place. Elsewhere the order is as it was |
+| **CC-D2** | Beside the pressed box, the acting button is as narrow as 36 px of clearance needs, or, where its words leave no room for that, as its longest word **as drawn**. The two fixed widths of that step (2 px, 80 px) go |
+| **CC-D3** | The safe choice's column may be as wide as the control it replaces may be, by the same rule. The two buttons then stand the same whatever opened the question |
+
+**Criteria.** The four tests, unchanged, under both font settings and both A2UI versions; the rest of that specification and the shared one the same way; presses repeated, at the edges, and with a scroll between them; deliberate confirming and cancelling; nothing clipped or overflowing; at least 36 px at rest; F-7, the sticky bar and pinch zoom; the local-only build; the default artifact unchanged in content; production by GET only.

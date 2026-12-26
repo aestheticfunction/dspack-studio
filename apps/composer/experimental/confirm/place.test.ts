@@ -1,6 +1,6 @@
 /** CSA-1 (F-6, F-7, N-13): where a question may stand once a control has been pressed (place.ts). Boxes only. */
 import { describe, expect, it } from "vitest";
-import { GAP, NARROWEST, aboveOrBelow, aside, beside, choose, clear, columns, outside, placeNear, placeOver, placeUnder, type Box, type Shape } from "./place";
+import { GAP, NARROWEST, aboveOrBelow, aside, beside, choose, chooseNear, clear, columns, outside, placeNear, placeOver, placeUnder, type Box, type Shape } from "./place";
 
 const box = (left: number, top: number, width: number, height = 44): Box => ({ left, top, right: left + width, bottom: top + height });
 const moved = (b: Box, by: number): Box => ({ ...b, top: b.top + by, bottom: b.bottom + by });
@@ -220,5 +220,34 @@ describe("choose: which of the ways it can be drawn", () => {
   });
   it("asked by a key, it is only brought into view", () => {
     expect(choose("instead", [over], null, room, 600)).toMatchObject({ form: "over", top: 500 });
+  });
+});
+
+describe("chooseNear: from the canvas or the version menu", () => {
+  /** Restore approval… on a canvas 280 px wide, as CI draws it: "wide" shares its columns, "narrow" does not and takes two lines more. */
+  const wide: Shape = { form: "wide", height: 265, acting: { left: 16, right: 122, top: 192, bottom: 253 }, safe: { left: 158, right: 264, top: 209, bottom: 253 } };
+  const narrow: Shape = { form: "narrow", height: 304, acting: { left: 178, right: 264, top: 192, bottom: 292 }, safe: { left: 16, right: 122, top: 248, bottom: 292 } };
+  const control = (top: number): Box => ({ left: 34, right: 176, top, bottom: top + 44 });
+  it("in no column of the control, wherever it stands, though only a way that shares one is on it, or whole: the panel's tabs stopped or not", () => {
+    for (const top of [118, 157])
+      for (let at = 440; at <= 600; at += 3) {
+        const put = chooseNear([wide, narrow], control(at), { top, foot: 653 }, 555, true);
+        expect(put.form, `room from ${top}, at ${at}`).toBe("narrow");
+        expect(clear(moved(narrow.acting, put.top), control(at))).toBe(true);
+        for (const b of [narrow.acting, narrow.safe]) {
+          expect(put.top + b.top).toBeGreaterThanOrEqual(top - 0.5);
+          expect(put.top + b.bottom).toBeLessThanOrEqual(653.5);
+        }
+      }
+  });
+  it("where both buttons can only be seen in a way that shares one: that way, clear above or below", () => {
+    const high: Shape = { ...narrow, acting: { ...narrow.acting, top: 0, bottom: 292 } };
+    const put = chooseNear([wide, high], control(300), { top: 118, foot: 400 }, 118, true);
+    expect(put.form).toBe("wide");
+    expect(clear(moved(wide.acting, put.top), control(300))).toBe(true);
+  });
+  it("asked by a key, or with none beside it, as choose does", () => {
+    expect(chooseNear([wide, narrow], null, { top: 118, foot: 653 }, 555)).toEqual(choose("elsewhere", [wide, narrow], null, { top: 118, foot: 653 }, 555));
+    expect(chooseNear([wide], control(500), { top: 118, foot: 653 }, 555, true)).toEqual(choose("elsewhere", [wide], control(500), { top: 118, foot: 653 }, 555, true));
   });
 });

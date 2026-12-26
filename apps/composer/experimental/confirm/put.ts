@@ -5,7 +5,7 @@
  *
  * Nothing here waits, ignores a press or follows a pointer.
  */
-import { GAP, NARROWEST, aside, choose, columns, outside, type Box, type Room, type Shape, type Stand } from "./place";
+import { GAP, NARROWEST, aside, beside, choose, chooseNear, columns, outside, type Box, type Room, type Shape, type Stand } from "./place";
 
 /** What was scrolled to show it, to give back when it is cancelled. */
 export interface Put {
@@ -126,7 +126,17 @@ function plain(q: HTMLElement) {
   for (const p of INLINE) q.style[p] = "";
   q.removeAttribute("data-form");
   q.removeAttribute("data-swapped");
+  q.removeAttribute("data-even");
   for (const b of q.querySelectorAll<HTMLElement>(":scope > button")) b.removeAttribute("style");
+}
+
+/** The narrowest a button can be with none of its words broken, in the font it is drawn in. */
+function wordsOf(button: HTMLElement): number {
+  const { overflowWrap, width } = button.style;
+  [button.style.overflowWrap, button.style.width] = ["normal", "min-content"];
+  const least = Math.ceil(button.getBoundingClientRect().width);
+  [button.style.overflowWrap, button.style.width] = [overflowWrap, width];
+  return least;
 }
 
 export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, opener: HTMLElement | null): Put {
@@ -144,7 +154,9 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
   const row = { left: own.left + parseFloat(css.borderLeftWidth) + parseFloat(css.paddingLeft), right: own.right - parseFloat(css.borderRightWidth) - parseFloat(css.paddingRight) };
 
   /** The ways it can stand, by name: each draws it so, and says whether it can be drawn so at all. */
-  const ways = new Map<string, () => boolean>();
+  let ways = new Map<string, () => boolean>();
+  /** The same, less tall: for where part of the question would not be seen. */
+  const shorter = new Map<string, () => boolean>();
   const fits = () => acting.scrollWidth <= acting.clientWidth + 1;
   const tied = stand !== "elsewhere" && pressed;
   if (tied) {
@@ -180,21 +192,30 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
     if (stand !== "over") ways.set("over", draw("over", true)).set("apart", draw("apart", false));
     if (stand !== "under") ways.set("apart-over", draw("apart-over", false));
   } else {
-    for (const swapped of [false, true]) {
-      // As wide as it is; or narrower, clear of the pressed box to its side; or, where there is no room for that, at least in none of its columns.
-      const draw = (by: number | null, least: number) => () => {
+    // Asked by a key there is nothing to stand clear of: one way.
+    const each = pressed ? [false, true] : [false];
+    for (const even of each) for (const swapped of each) {
+      // As wide as it is; or narrower, clear of the pressed box to its side, or, where its words leave no room for that, as far to its side as they do.
+      const draw = (narrower: boolean) => () => {
         plain(q);
         q.dataset.form = "over";
         q.toggleAttribute("data-swapped", swapped);
-        if (by === null) return true;
-        if (!pressed || aside(boxOf(acting), pressed) >= by) return false;
-        const width = Math.floor(acting.getBoundingClientRect().width - by + aside(boxOf(acting), pressed));
-        if (width < least) return false;
-        acting.style.maxWidth = px(width);
-        return aside(boxOf(acting), pressed) >= by && fits();
+        q.toggleAttribute("data-even", even);
+        if (!narrower) return true;
+        if (!pressed || beside(boxOf(acting), pressed)) return false;
+        const spare = acting.getBoundingClientRect().width + aside(boxOf(acting), pressed);
+        const least = Math.max(Math.floor(spare - GAP), wordsOf(acting));
+        const tall = (width: number) => ((acting.style.maxWidth = px(width)), acting.offsetHeight);
+        let width = least;
+        if (even) {
+          // Less tall: further to its side than a tap is moved, and from there only as much narrower as takes no further line.
+          width = Math.max(least, Math.floor(spare - GAP / 2));
+          for (const height = tall(width); width > least && tall(width - 1) === height; ) width--;
+        }
+        tall(width);
+        return aside(boxOf(acting), pressed) >= 1 && fits();
       };
-      ways.set(`${swapped}`, draw(null, 0)).set(`${swapped}, clear`, draw(GAP, NARROWEST)).set(`${swapped}, aside`, draw(2, 80));
-      if (!pressed) break;
+      (even ? shorter : ways).set(`${even}, ${swapped}`, draw(false)).set(`${even}, ${swapped}, narrower`, draw(true));
     }
   }
 
@@ -215,7 +236,8 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
       const up = (x: Box): Box => ({ ...x, top: x.top - b.top, bottom: x.bottom - b.top });
       shapes.push({ form, height: b.bottom - b.top, acting: up(a), safe: up(s), where: where.hidden ? undefined : up(boxOf(where)) });
     }
-    const at = choose(tied ? stand : "elsewhere", shapes, pressed, room, natural, !!pressed && pressed.right > row.left && pressed.left < row.right, bar);
+    const over = !!pressed && pressed.right > row.left && pressed.left < row.right;
+    const at = tied ? choose(stand, shapes, pressed, room, natural, over, bar) : chooseNear(shapes, pressed, room, natural, over);
     draw(at.form);
     if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
     else bring(q, at.top, scroller);
@@ -228,8 +250,23 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
   };
   const away = () => outside(boxOf(acting), { left: seen.left, right: seen.right, top: room.top, bottom: room.foot });
 
+  /** How much of the question is not seen, now that it has been scrolled to: a bar may have stopped over it since the room was measured. */
+  const cut = () => {
+    const [b, r] = [boxOf(q), roomOf(q, scroller)];
+    return Math.max(r.top - b.top, b.bottom - r.foot);
+  };
+
   where.hidden = true;
   place();
+  const [first, lost] = [ways, cut()];
+  if (shorter.size && lost > 0.5) {
+    ways = shorter;
+    place();
+    if (cut() > lost - 0.5) {
+      ways = first; // it shows no more
+      place();
+    }
+  }
   if (away()) {
     // Said beside the safe choice, in the part that is seen; the question is taller by that, so it is placed again.
     where.hidden = false;
