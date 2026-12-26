@@ -1,0 +1,11 @@
+start 11:28:13 tag=focus-normal-10 font=installed project=rv-10 match=zz-review/focus.spec.ts RV_FRAMES=normal RV_ROUTES=Discard the outline|Discard a draft
+
+Running 4 tests using 1 worker
+
+  ✓  1 [rv-10] › e2e/zz-review/focus.spec.ts:21:5 › F Discard the outline 390x844 Space frames=normal (1.7s)
+  ✓  2 [rv-10] › e2e/zz-review/focus.spec.ts:21:5 › F Discard the outline 390x844 Enter frames=normal (1.8s)
+  ✓  3 [rv-10] › e2e/zz-review/focus.spec.ts:21:5 › F Discard a draft 390x844 Space frames=normal (7.6s)
+  ✓  4 [rv-10] › e2e/zz-review/focus.spec.ts:21:5 › F Discard a draft 390x844 Enter frames=normal (7.5s)
+
+  4 passed (22.2s)
+exit 0 end 11:28:36

@@ -1,0 +1,19 @@
+start 11:45:53 tag=local-repeat-091 project=rv-local-091 match=zz-review/repeat.spec.ts RV_ROUTES=Remove step…|Discard the outline|State Remove…|A data field's Remove RV_SIZES=390x844
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4617 --harness-port 4618
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 4 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 0d06c986 at 2026-12-26T11:45:58.443Z
+[WebServer] composer-runner: product on http://127.0.0.1:4617, harness on http://127.0.0.1:4618
+[WebServer] composer-runner: open http://127.0.0.1:4618/ (the product alone is at http://127.0.0.1:4617/)
+  ✓  1 [rv-local-091] › e2e/zz-review/repeat.spec.ts:38:5 › R State Remove… 390x844 (18.2s)
+  ✓  2 [rv-local-091] › e2e/zz-review/repeat.spec.ts:38:5 › R Remove step… 390x844 (14.4s)
+  ✓  3 [rv-local-091] › e2e/zz-review/repeat.spec.ts:38:5 › R A data field's Remove 390x844 (17.6s)
+  ✓  4 [rv-local-091] › e2e/zz-review/repeat.spec.ts:38:5 › R Discard the outline 390x844 (19.3s)
+
+  4 passed (1.2m)
+exit 0 end 11:47:07

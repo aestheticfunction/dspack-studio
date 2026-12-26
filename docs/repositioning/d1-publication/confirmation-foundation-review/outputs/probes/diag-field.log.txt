@@ -1,0 +1,9 @@
+start 11:24:14 tag=diag-field font=installed project=rv-091 match=zz-review/diag-field.spec.ts 
+
+Running 2 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-field.spec.ts:4:44 › DF 390x844 (4.3s)
+  ✓  2 [rv-091] › e2e/zz-review/diag-field.spec.ts:4:44 › DF 320x568 (3.9s)
+
+  2 passed (9.4s)
+exit 0 end 11:24:24

@@ -1,0 +1,57 @@
+start 11:10:49 tag=smoke-r1 font=ci-like project=rv-091 match=zz-review/repeat.spec.ts RV_ROUTES=Canvas: Restore approval… RV_SIZES=280x620 RV_WORKERS=1
+
+Running 1 test using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 280x620 (12.9s)
+
+
+  1) [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 280x620 ────────────
+
+    Error: Canvas: Restore approval… 280x620: six presses at one place acted
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 25
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       191,
+    +       598,
+    +     ],
+    +     "clicks": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "gap": 250,
+    +     "how": "tap",
+    +     "place": "right-out-15",
+    +     "pressed": Array [
+    +       34,
+    +       576,
+    +       176,
+    +       620,
+    +     ],
+    +   },
+    + ]
+
+      80 |       }
+      81 |       note({ p: "R", route: r.name, size, v, sequences: seq.length, acts, lost, seq });
+    > 82 |       expect(acts, `${r.name} ${size}: six presses at one place acted`).toEqual([]);
+         |                                                                         ^
+      83 |       if (MODE === "repeat" || lost) return;
+      84 |
+      85 |       // Keys: Enter twice, Space twice on the opener never act; Escape cancels and the focus is on the opener again.
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/repeat.spec.ts:82:73
+
+    Error Context: ../../results/smoke-r1/zz-review-repeat-R-Canvas-Restore-approval…-280x620-rv-091/error-context.md
+
+  1 failed
+    [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 280x620 ─────────────
+exit 1 end 11:11:03

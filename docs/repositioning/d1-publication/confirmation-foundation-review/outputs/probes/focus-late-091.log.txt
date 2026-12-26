@@ -1,0 +1,17 @@
+start 11:26:11 tag=focus-late-091 font=installed project=rv-091 match=zz-review/focus.spec.ts RV_FRAMES=late
+
+Running 10 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove step… 390x844 Space frames=late (3.8s)
+  ✓   2 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove step… 390x844 Enter frames=late (3.6s)
+  ✓   3 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove this screen… 390x844 Space frames=late (3.3s)
+  ✓   4 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Remove this screen… 390x844 Enter frames=late (3.4s)
+  ✓   5 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard the outline 390x844 Space frames=late (2.3s)
+  ✓   6 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard the outline 390x844 Enter frames=late (2.3s)
+  ✓   7 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard a draft 390x844 Space frames=late (8.2s)
+  ✓   8 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F Discard a draft 390x844 Enter frames=late (8.3s)
+  ✓   9 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F State Remove… 390x844 Space frames=late (3.1s)
+  ✓  10 [rv-091] › e2e/zz-review/focus.spec.ts:21:5 › F State Remove… 390x844 Enter frames=late (3.1s)
+
+  10 passed (42.2s)
+exit 0 end 11:26:54

@@ -1,0 +1,139 @@
+start 11:31:14 tag=geo2-installed-091 font=installed project=rv-091 match=zz-review/geometry.spec.ts RV_SIZES=280x620,280x653,300x580,320x568 RV_WIDER=0,1
+
+Running 4 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.0m)
+  ✘  2 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x653: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (56.9s)
+  ✘  3 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.1m)
+  ✓  4 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 320x568: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.2m)
+
+
+  1) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: 280x620 wider 1: six presses (tap, 70 ms, right-out) restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |           const did = await acted();
+      92 |           tried.push({ down, dx, how, gap, clicks, did });
+    > 93 |           expect.soft(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+         |                                                                                                                    ^
+      94 |           expect.soft(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+      95 |           if (did) await withdrawAgain();
+      96 |           else await cancel(page, own).catch(() => {});
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:93:116
+
+    Error: 280x620 wider 1: a press reached the acting button
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "restore-confirm-button",
+    + ]
+
+      92 |           tried.push({ down, dx, how, gap, clicks, did });
+      93 |           expect.soft(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+    > 94 |           expect.soft(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+         |                                                                                                                                          ^
+      95 |           if (did) await withdrawAgain();
+      96 |           else await cancel(page, own).catch(() => {});
+      97 |         }
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:94:138
+
+    Error Context: ../../results/geo2-installed-091/zz-review-geometry-G-280x6-537dd-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  2) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x653: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: 280x653 wider 1: six presses (tap, 70 ms, right-out) restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |           const did = await acted();
+      92 |           tried.push({ down, dx, how, gap, clicks, did });
+    > 93 |           expect.soft(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+         |                                                                                                                    ^
+      94 |           expect.soft(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+      95 |           if (did) await withdrawAgain();
+      96 |           else await cancel(page, own).catch(() => {});
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:93:116
+
+    Error: 280x653 wider 1: a press reached the acting button
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "restore-confirm-button",
+    + ]
+
+      92 |           tried.push({ down, dx, how, gap, clicks, did });
+      93 |           expect.soft(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+    > 94 |           expect.soft(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+         |                                                                                                                                          ^
+      95 |           if (did) await withdrawAgain();
+      96 |           else await cancel(page, own).catch(() => {});
+      97 |         }
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:94:138
+
+    Error Context: ../../results/geo2-installed-091/zz-review-geometry-G-280x6-9e531-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  3) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: 300x580 wider 1: six presses (tap, 70 ms, right-out) restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |           const did = await acted();
+      92 |           tried.push({ down, dx, how, gap, clicks, did });
+    > 93 |           expect.soft(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+         |                                                                                                                    ^
+      94 |           expect.soft(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+      95 |           if (did) await withdrawAgain();
+      96 |           else await cancel(page, own).catch(() => {});
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:93:116
+
+    Error: 300x580 wider 1: a press reached the acting button
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "restore-confirm-button",
+    + ]
+
+      92 |           tried.push({ down, dx, how, gap, clicks, did });
+      93 |           expect.soft(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+    > 94 |           expect.soft(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+         |                                                                                                                                          ^
+      95 |           if (did) await withdrawAgain();
+      96 |           else await cancel(page, own).catch(() => {});
+      97 |         }
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:94:138
+
+    Error Context: ../../results/geo2-installed-091/zz-review-geometry-G-300x5-9e12f-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  3 failed
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x653: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+  1 passed (4.4m)
+exit 1 end 11:35:37

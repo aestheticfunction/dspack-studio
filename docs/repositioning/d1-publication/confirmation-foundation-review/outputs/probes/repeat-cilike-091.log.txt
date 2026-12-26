@@ -1,0 +1,119 @@
+start 11:11:44 tag=repeat-cilike-091 font=ci-like project=rv-091 match=zz-review/repeat.spec.ts RV_SIZES=280x620,320x568,390x844 RV_WORKERS=2
+
+Running 36 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R State Remove… 280x620 (14.2s)
+  ✓   2 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R State Remove… 320x568 (14.2s)
+  ✓   3 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R State Remove… 390x844 (17.5s)
+  ✓   4 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Withdraw approval… 280x620 (19.2s)
+  ✓   5 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Withdraw approval… 320x568 (19.0s)
+  ✓   6 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Withdraw approval… 390x844 (19.1s)
+  ✓   7 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Restore approval… 280x620 (13.2s)
+  ✓   8 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Restore approval… 320x568 (16.6s)
+  ✓   9 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Restore approval… 390x844 (19.1s)
+  ✓  10 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Remove step… 280x620 (14.2s)
+  ✓  11 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Remove step… 320x568 (14.2s)
+  ✓  12 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Remove step… 390x844 (13.0s)
+  ✓  13 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Remove this screen… 280x620 (16.0s)
+  ✓  14 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Remove this screen… 320x568 (16.1s)
+  ✓  15 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Remove this screen… 390x844 (13.6s)
+  ✓  16 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R A data field's Remove 280x620 (17.9s)
+  ✓  17 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R A data field's Remove 320x568 (14.6s)
+  ✘  18 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R A data field's Remove 390x844 (16.7s)
+  ✓  19 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Structure Remove 280x620 (12.3s)
+  ✓  20 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Structure Remove 320x568 (12.1s)
+  ✓  21 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Structure Remove 390x844 (12.2s)
+  ✓  22 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Discard the outline 280x620 (18.7s)
+  ✓  23 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Discard the outline 320x568 (18.9s)
+  ✓  24 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Discard the outline 390x844 (18.9s)
+  ✓  25 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Discard a draft 280x620 (22.8s)
+  ✓  26 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Discard a draft 320x568 (22.6s)
+  ✓  27 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Discard a draft 390x844 (20.0s)
+  ✓  28 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Menu: Withdraw approval… 280x620 (14.8s)
+  ✓  29 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Menu: Withdraw approval… 320x568 (17.9s)
+  ✓  30 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Menu: Withdraw approval… 390x844 (18.2s)
+  ✓  31 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Menu: Restore approval… 280x620 (15.1s)
+  ✓  32 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Menu: Restore approval… 320x568 (18.2s)
+  ✓  33 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Menu: Restore approval… 390x844 (18.0s)
+  ✘  34 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 280x620 (12.9s)
+  ✓  35 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 320x568 (18.9s)
+  ✓  36 [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 390x844 (18.9s)
+
+
+  1) [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R A data field's Remove 390x844 ────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="data-field-floor-remove-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="data-field-floor-remove-confirm"]')
+
+
+      125 |       const p = (await rect(page, r.opener))!;
+      126 |       await press(page, cdp, "tap", (p.left + p.right) / 2, (p.top + p.bottom) / 2, 1, 0, 0, 8);
+    > 127 |       await expect(page.locator(c.acting)).toBeVisible();
+          |                                            ^
+      128 |       const role = await page.locator(c.acting).evaluate((a) => { const q = a.closest('[role="group"], [role="dialog"], [role="alertdialog"]'); const by = (attr: string) => (q?.getAttribute(attr) ?? "").split(" ").map((i) => document.getElementById(i)?.textContent?.trim() ?? "").join(" ").trim(); return { role: q?.getAttribute("role") ?? null, name: by("aria-labelledby").slice(0, 80), description: by("aria-describedby").slice(0, 120), acting: a.textContent!.trim(), actingH: a.getBoundingClientRect().height, focus: document.activeElement?.textContent?.trim().slice(0, 40) }; });
+      129 |       await page.locator(c.acting).scrollIntoViewIfNeeded();
+      130 |       const a = (await rect(page, c.acting))!;
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/repeat.spec.ts:127:44
+
+    Error Context: ../../results/repeat-cilike-091/zz-review-repeat-R-A-data-field-s-Remove-390x844-rv-091/error-context.md
+
+  2) [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 280x620 ────────────
+
+    Error: Canvas: Restore approval… 280x620: six presses at one place acted
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 25
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       191,
+    +       598,
+    +     ],
+    +     "clicks": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "gap": 250,
+    +     "how": "tap",
+    +     "place": "right-out-15",
+    +     "pressed": Array [
+    +       34,
+    +       576,
+    +       176,
+    +       620,
+    +     ],
+    +   },
+    + ]
+
+      91 |       }
+      92 |       note({ p: "R", route: r.name, size, v, sequences: seq.length, acts, lost, seq });
+    > 93 |       expect(acts, `${r.name} ${size}: six presses at one place acted`).toEqual([]);
+         |                                                                         ^
+      94 |       if (MODE === "repeat" || lost) return;
+      95 |
+      96 |       // Keys: Enter twice, Space twice on the opener never act; Escape cancels and the focus is on the opener again.
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/repeat.spec.ts:93:73
+
+    Error Context: ../../results/repeat-cilike-091/zz-review-repeat-R-Canvas-Restore-approval…-280x620-rv-091/error-context.md
+
+  2 failed
+    [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R A data field's Remove 390x844 ─────────────────
+    [rv-091] › e2e/zz-review/repeat.spec.ts:32:5 › R Canvas: Restore approval… 280x620 ─────────────
+  34 passed (10.0m)
+exit 1 end 11:21:48

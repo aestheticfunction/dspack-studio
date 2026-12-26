@@ -1,0 +1,81 @@
+start 11:24:52 tag=repeat-cilike-10 font=ci-like project=rv-10 match=zz-review/repeat.spec.ts RV_SIZES=280x620,390x844
+
+Running 24 tests using 1 worker
+
+  ✓   1 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R State Remove… 280x620 (14.5s)
+  ✓   2 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R State Remove… 390x844 (17.7s)
+  ✓   3 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Withdraw approval… 280x620 (19.4s)
+  ✓   4 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Withdraw approval… 390x844 (18.9s)
+  ✓   5 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Restore approval… 280x620 (13.9s)
+  ✓   6 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Restore approval… 390x844 (12.4s)
+  ✓   7 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Remove step… 280x620 (14.7s)
+  ✓   8 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Remove step… 390x844 (13.6s)
+  ✓   9 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Remove this screen… 280x620 (16.6s)
+  ✓  10 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Remove this screen… 390x844 (13.7s)
+  ✓  11 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R A data field's Remove 280x620 (18.6s)
+  ✓  12 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R A data field's Remove 390x844 (17.3s)
+  ✓  13 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Structure Remove 280x620 (12.6s)
+  ✓  14 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Structure Remove 390x844 (12.4s)
+  ✓  15 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Discard the outline 280x620 (19.0s)
+  ✓  16 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Discard the outline 390x844 (19.3s)
+  ✓  17 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Discard a draft 280x620 (23.2s)
+  ✓  18 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Discard a draft 390x844 (20.2s)
+  ✓  19 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Menu: Withdraw approval… 280x620 (15.0s)
+  ✓  20 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Menu: Withdraw approval… 390x844 (17.7s)
+  ✓  21 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Menu: Restore approval… 280x620 (14.9s)
+  ✓  22 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Menu: Restore approval… 390x844 (17.7s)
+  ✘  23 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Canvas: Restore approval… 280x620 (12.8s)
+  ✓  24 [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Canvas: Restore approval… 390x844 (18.5s)
+
+
+  1) [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Canvas: Restore approval… 280x620 ─────────────
+
+    Error: Canvas: Restore approval… 280x620: six presses at one place acted
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 25
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       191,
+    +       598,
+    +     ],
+    +     "clicks": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "gap": 250,
+    +     "how": "tap",
+    +     "place": "right-out-15",
+    +     "pressed": Array [
+    +       34,
+    +       576,
+    +       176,
+    +       620,
+    +     ],
+    +   },
+    + ]
+
+       98 |       }
+       99 |       note({ p: "R", route: r.name, size, v, sequences: seq.length, acts, lost, seq });
+    > 100 |       expect(acts, `${r.name} ${size}: six presses at one place acted`).toEqual([]);
+          |                                                                         ^
+      101 |       if (MODE === "repeat" || lost) return;
+      102 |
+      103 |       // Keys: Enter twice, Space twice on the opener never act; Escape cancels and the focus is on the opener again.
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/repeat.spec.ts:100:73
+
+    Error Context: ../../results/repeat-cilike-10/zz-review-repeat-R-Canvas-Restore-approval…-280x620-rv-10/error-context.md
+
+  1 failed
+    [rv-10] › e2e/zz-review/repeat.spec.ts:38:5 › R Canvas: Restore approval… 280x620 ──────────────
+  23 passed (6.7m)
+exit 1 end 11:31:36

@@ -1,0 +1,29 @@
+start 11:44:57 tag=local-shared-091 project=rv-local-091 match=composer-confirmations.spec.ts RV_GREP=Q3 (State|Remove|A data|Structure|Discard)|Q5 data fields|Q4 (Remove step…|Discard the outline|State Remove…) 390x844 (Enter|Space) RV_MOTION=on
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4617 --harness-port 4618
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 14 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 620a2cd9 at 2026-12-26T11:45:02.283Z
+[WebServer] composer-runner: product on http://127.0.0.1:4617, harness on http://127.0.0.1:4618
+[WebServer] composer-runner: open http://127.0.0.1:4618/ (the product alone is at http://127.0.0.1:4617/)
+  ✓   1 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.9s)
+  ✓   2 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.8s)
+  ✓   3 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove this screen… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.6s)
+  ✓   4 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 A data field's Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (4.5s)
+  ✓   5 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Structure Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (3.2s)
+  ✓   6 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (2.4s)
+  ✓   7 [rv-local-091] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard a draft 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (8.1s)
+  ✓   8 [rv-local-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.9s)
+  ✓   9 [rv-local-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.0s)
+  ✓  10 [rv-local-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (1.6s)
+  ✓  11 [rv-local-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.9s)
+  ✓  12 [rv-local-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✓  13 [rv-local-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (1.6s)
+  ✓  14 [rv-local-091] › e2e/composer-confirmations.spec.ts:392:1 › Q5 data fields 390x844 (CSA-AC8): one question at a time; what is typed in an open editor stays; from one to the next, nothing acts (7.4s)
+
+  14 passed (55.0s)
+exit 0 end 11:45:53

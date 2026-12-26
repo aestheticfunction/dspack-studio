@@ -1,0 +1,104 @@
+start 10:52:21 tag=geo-installed-091 font=installed project=rv-091 match=zz-review/geometry.spec.ts RV_WIDER=0,1,2 RV_WORKERS=2
+
+Running 6 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (25.8s)
+  ✘  2 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x653: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (26.2s)
+  ✘  3 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (25.7s)
+  ✘  4 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 320x568: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (45.1s)
+  ✓  5 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 360x640: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.1m)
+  ✓  6 [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 390x844: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.1m)
+
+
+  1) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: 280x620 wider 1: six presses (tap, 70 ms, right-out) restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      82 |           const did = await acted();
+      83 |           tried.push({ down, dx, how, gap, clicks, did });
+    > 84 |           expect(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+         |                                                                                                               ^
+      85 |           expect(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+      86 |           await cancel(page, own).catch(() => {});
+      87 |         }
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:84:111
+
+    Error Context: ../../results/geo-installed-091/zz-review-geometry-G-280x6-537dd-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  2) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x653: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: 280x653 wider 1: six presses (tap, 70 ms, right-out) restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      82 |           const did = await acted();
+      83 |           tried.push({ down, dx, how, gap, clicks, did });
+    > 84 |           expect(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+         |                                                                                                               ^
+      85 |           expect(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+      86 |           await cancel(page, own).catch(() => {});
+      87 |         }
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:84:111
+
+    Error Context: ../../results/geo-installed-091/zz-review-geometry-G-280x6-9e531-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  3) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: 300x580 wider 1: six presses (tap, 70 ms, right-out) restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      82 |           const did = await acted();
+      83 |           tried.push({ down, dx, how, gap, clicks, did });
+    > 84 |           expect(did, `${size} wider ${wider}: six presses (${how}, ${gap} ms, ${dx}) restored the approval`).toBe(false);
+         |                                                                                                               ^
+      85 |           expect(clicks.filter((c) => c === "restore-confirm-button"), `${size} wider ${wider}: a press reached the acting button`).toEqual([]);
+      86 |           await cancel(page, own).catch(() => {});
+      87 |         }
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:84:111
+
+    Error Context: ../../results/geo-installed-091/zz-review-geometry-G-300x5-9e12f-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  4) [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 320x568: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="restore-confirm-button"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm-button"]')
+
+
+      101 |             const [x, y] = [dx === "centre" ? (p.left + p.right) / 2 : p.right - 1, (p.top + p.bottom) / 2];
+      102 |             await press(page, cdp, "tap", x, y, 1, 0);
+    > 103 |             await expect(page.locator(own.acting)).toBeVisible();
+          |                                                    ^
+      104 |             await nextFrames(page, 3);
+      105 |             openings++;
+      106 |             const moved = await page.evaluate(([a, d]) => {
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:103:52
+
+    Error Context: ../../results/geo-installed-091/zz-review-geometry-G-320x5-92a42-tween-presses-then-aimed-at-rv-091/error-context.md
+
+  4 failed
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x653: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+    [rv-091] › e2e/zz-review/geometry.spec.ts:16:3 › G 320x568: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+  2 passed (4.3m)
+exit 1 end 10:56:40

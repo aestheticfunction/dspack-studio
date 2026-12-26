@@ -1,0 +1,161 @@
+start 10:59:04 tag=rightout-cilike-091 font=ci-like project=rv-091 match=zz-review/diag-rightout.spec.ts RV_SIZES=280x620,280x653,300x580,320x568,360x640,390x844 RV_OUT_PX=4,10,15 RV_GAPS=70,250 RV_WORKERS=2
+
+Running 72 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 4px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓   2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 4px outside the right edge, tap, 70 ms, down 0.7 (4.3s)
+  ✓   3 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 4px outside the right edge, tap, 250 ms, down 1 (5.3s)
+  ✓   4 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 4px outside the right edge, tap, 250 ms, down 0.7 (5.0s)
+  ✘   5 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 (4.3s)
+  ✓   6 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✘   7 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓   8 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 0.7 (5.2s)
+  ✓   9 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  10 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 0.7 (4.0s)
+  ✓  11 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  12 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  13 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 4px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓  14 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 4px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓  15 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 4px outside the right edge, tap, 250 ms, down 1 (5.1s)
+  ✓  16 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 4px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✘  17 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓  18 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 0.7 (4.3s)
+  ✘  19 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  20 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 0.7 (5.2s)
+  ✓  21 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓  22 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓  23 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 1 (5.1s)
+  ✓  24 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  25 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 4px outside the right edge, tap, 70 ms, down 1 (4.4s)
+  ✓  26 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 4px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓  27 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 4px outside the right edge, tap, 250 ms, down 1 (5.1s)
+  ✓  28 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 4px outside the right edge, tap, 250 ms, down 0.7 (4.9s)
+  ✓  29 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓  30 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓  31 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 250 ms, down 1 (5.3s)
+  ✓  32 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 250 ms, down 0.7 (5.4s)
+  ✓  33 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓  34 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 70 ms, down 0.7 (4.3s)
+  ✓  35 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 250 ms, down 1 (5.1s)
+  ✓  36 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  37 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 4px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  38 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 4px outside the right edge, tap, 70 ms, down 0.7 (4.3s)
+  ✓  39 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 4px outside the right edge, tap, 250 ms, down 1 (5.4s)
+  ✓  40 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 4px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  41 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 10px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  42 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 10px outside the right edge, tap, 70 ms, down 0.7 (4.1s)
+  ✓  43 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 10px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  44 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 10px outside the right edge, tap, 250 ms, down 0.7 (4.9s)
+  ✓  45 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 15px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  46 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 15px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓  47 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 15px outside the right edge, tap, 250 ms, down 1 (5.3s)
+  ✓  48 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 320x568 15px outside the right edge, tap, 250 ms, down 0.7 (4.9s)
+  ✓  49 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 4px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓  50 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 4px outside the right edge, tap, 70 ms, down 0.7 (4.3s)
+  ✓  51 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 4px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  52 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 4px outside the right edge, tap, 250 ms, down 0.7 (4.8s)
+  ✓  53 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 10px outside the right edge, tap, 70 ms, down 1 (3.8s)
+  ✓  54 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 10px outside the right edge, tap, 70 ms, down 0.7 (4.0s)
+  ✓  55 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 10px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  56 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 10px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  57 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 15px outside the right edge, tap, 70 ms, down 1 (4.3s)
+  ✓  58 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 15px outside the right edge, tap, 70 ms, down 0.7 (4.1s)
+  ✓  59 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 15px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  60 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 360x640 15px outside the right edge, tap, 250 ms, down 0.7 (5.2s)
+  ✓  61 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 4px outside the right edge, tap, 70 ms, down 1 (4.3s)
+  ✓  62 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 4px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓  63 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 4px outside the right edge, tap, 250 ms, down 1 (5.1s)
+  ✓  64 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 4px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  65 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 10px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  66 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 10px outside the right edge, tap, 70 ms, down 0.7 (4.0s)
+  ✓  67 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 10px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓  68 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 10px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓  69 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 15px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  70 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 15px outside the right edge, tap, 70 ms, down 0.7 (4.1s)
+  ✓  71 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 15px outside the right edge, tap, 250 ms, down 1 (5.0s)
+  ✓  72 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 390x844 15px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+
+
+  1) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../results/rightout-cilike-091/zz-review-diag-rightout-D--0d149-right-edge-tap-70-ms-down-1-rv-091/error-context.md
+
+  2) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../results/rightout-cilike-091/zz-review-diag-rightout-D--daecc-ight-edge-tap-250-ms-down-1-rv-091/error-context.md
+
+  3) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../results/rightout-cilike-091/zz-review-diag-rightout-D--182c7-right-edge-tap-70-ms-down-1-rv-091/error-context.md
+
+  4) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../results/rightout-cilike-091/zz-review-diag-rightout-D--803ca-ight-edge-tap-250-ms-down-1-rv-091/error-context.md
+
+  4 failed
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 
+  68 passed (5.6m)
+exit 1 end 11:04:43

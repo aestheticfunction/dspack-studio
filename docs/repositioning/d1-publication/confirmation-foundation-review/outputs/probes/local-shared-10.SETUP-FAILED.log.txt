@@ -1,0 +1,73 @@
+start 11:48:51 tag=local-shared-10 project=rv-local-10 match=composer-confirmations.spec.ts RV_GREP=Q3 (State|Remove step|Discard the outline) RV_MOTION=on
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4617 --harness-port 4618
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 3 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 350952da at 2026-12-26T11:48:55.663Z
+[WebServer] composer-runner: product on http://127.0.0.1:4617, harness on http://127.0.0.1:4618
+[WebServer] composer-runner: open http://127.0.0.1:4618/ (the product alone is at http://127.0.0.1:4617/)
+  ✘  1 [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (1ms)
+  ✘  2 [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (2ms)
+  ✘  3 [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (1ms)
+
+
+  1) [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: hotel-results v4 cannot be approved for A2UI 1.0: no "Approve for A2UI 1.0…" action
+
+       at a2ui-version.ts:53
+
+      51 |     const approve = page.getByTestId("primary-approve-protocol");
+      52 |     await approve.waitFor({ timeout: 30_000 }).catch(() => {
+    > 53 |       throw new Error(`${composition} v${version} cannot be approved for A2UI ${v}: no "Approve for A2UI ${v}…" action`);
+         |             ^
+      54 |     });
+      55 |     await approve.click();
+      56 |     await page.getByTestId("approve-confirm-button").click();
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:53:13
+        at approvePackagedFor (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:52:5)
+        at Object.base.extend.approvedState.scope (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:75:7)
+
+  2) [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: hotel-results v4 cannot be approved for A2UI 1.0: no "Approve for A2UI 1.0…" action
+
+       at a2ui-version.ts:53
+
+      51 |     const approve = page.getByTestId("primary-approve-protocol");
+      52 |     await approve.waitFor({ timeout: 30_000 }).catch(() => {
+    > 53 |       throw new Error(`${composition} v${version} cannot be approved for A2UI ${v}: no "Approve for A2UI ${v}…" action`);
+         |             ^
+      54 |     });
+      55 |     await approve.click();
+      56 |     await page.getByTestId("approve-confirm-button").click();
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:53:13
+        at approvePackagedFor (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:52:5)
+        at Object.base.extend.approvedState.scope (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:75:7)
+
+  3) [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: hotel-results v4 cannot be approved for A2UI 1.0: no "Approve for A2UI 1.0…" action
+
+       at a2ui-version.ts:53
+
+      51 |     const approve = page.getByTestId("primary-approve-protocol");
+      52 |     await approve.waitFor({ timeout: 30_000 }).catch(() => {
+    > 53 |       throw new Error(`${composition} v${version} cannot be approved for A2UI ${v}: no "Approve for A2UI ${v}…" action`);
+         |             ^
+      54 |     });
+      55 |     await approve.click();
+      56 |     await page.getByTestId("approve-confirm-button").click();
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:53:13
+        at approvePackagedFor (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:52:5)
+        at Object.base.extend.approvedState.scope (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/a2ui-version.ts:75:7)
+
+  3 failed
+    [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [rv-local-10] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+exit 1 end 11:50:32

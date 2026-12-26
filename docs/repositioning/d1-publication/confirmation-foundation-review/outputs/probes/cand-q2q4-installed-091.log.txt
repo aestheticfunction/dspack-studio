@@ -1,0 +1,28 @@
+start 11:46:45 tag=cand-q2q4-installed-091 font=installed project=rv-091 match=composer-confirmations.spec.ts,composer-inspector-safety.spec.ts RV_GREP=Q2 (Restore approval…|Remove step…|A data field) |Q4 [^0-9]+ 390x844 (Space|Enter) 1 times|Q5 \(CSA-AC4\)|I4  RV_MOTION=on
+
+Running 21 tests using 2 workers
+
+  ✓   1 [rv-091] › e2e/composer-confirmations.spec.ts:137:5 › a page pinched larger › Q2 Restore approval… 390x844 pinched to 2 (IS-RL-16; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (11.4s)
+  ✓   2 [rv-091] › e2e/composer-confirmations.spec.ts:137:5 › a page pinched larger › Q2 Remove step… 390x844 pinched to 2 (IS-RL-13, CS-3; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (12.3s)
+  ✓   3 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.7s)
+  ✓   4 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (1.9s)
+  ✓   5 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.1s)
+  ✓   6 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.3s)
+  ✓   7 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✓   8 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 A data field's Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.2s)
+  ✓   9 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Structure Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.6s)
+  ✓  10 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.2s)
+  ✓  12 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.5s)
+  ✓  13 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (1.8s)
+  ✓  11 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  14 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.1s)
+  ✓  15 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.3s)
+  ✓  16 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.4s)
+  ✓  18 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Structure Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✓  17 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 A data field's Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.3s)
+  ✓  19 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.0s)
+  ✓  21 [rv-091] › e2e/composer-confirmations.spec.ts:493:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (3.2s)
+  ✓  20 [rv-091] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.9s)
+
+  21 passed (46.6s)
+exit 0 end 11:47:32
