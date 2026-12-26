@@ -1341,3 +1341,22 @@ CI run 51883693694 passed everything 7.62 corrected and failed one of CSA-1's ow
 ### 7.64 CSA-1, the independent review's CFR-1 corrected: at independent re-review once CI passes
 
 CI passed at `5ea3f9b1`. The independent review then showed that a press on the panel's words made the application scroll the panel, so that an open question moved under the next press and an approval was restored. The panel is no longer scrolled for that, and a new test presses on and on at and around the control on the narrowest screens. The 36 px clearance the review measured at 35.6 px is closed ([A6-DECISIONS.md](A6-DECISIONS.md), section 41). **To A8:** CFR-4 and CFR-5. Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40. **CSA-1 is not accepted.** Nothing merged, deployed or activated.
+
+### 7.65 CSA-1 accepted, integrated and closed
+
+7.61 to 7.64 stand as written; they describe the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent re-review of pull request 203 at `a583fe58` (`cbcd1844`): **ACCEPT**. It and the first review are preserved unedited (`3c82a7cf`) |
+| The merge | #203 merged as `d1a0f92d`; parents `73948438` and `a583fe58`; tree `40962759`, the accepted head's |
+| Main CI | Run 51992465771: **every job passed on the first attempt**, with the accepted head's counts |
+| Production | Version `867f251b` (deployment `1d5a2ee2`) serves 100%. **Its content is unchanged.** Hosted AI off; no authority; no experimental or local-only code served |
+| **CFR-1** | **Closed.** Clearance 36.000 px at the least, measured independently |
+| **CC-RL-1** | Accepted as a documented limitation |
+| To A8 | CFR-4, CFR-5, the clearance on pinched pages and high-density screens, and all assigned before |
+| To the reliability checkpoint | A failed CI run keeps no Playwright report; O-4 and all assigned before |
+| Post-merge | GitHub's automatic reviewer posted six unrequested comments. Recorded as CF-N3 to CF-N6 for the owner to place; not implemented |
+| Next | **CSA-2, mandatory before Pilot A, requires its own authorization.** Nothing in it has started |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41; [A6-DECISIONS.md](A6-DECISIONS.md), section 42; evidence [confirmation-foundation-closure-evidence/](confirmation-foundation-closure-evidence/).

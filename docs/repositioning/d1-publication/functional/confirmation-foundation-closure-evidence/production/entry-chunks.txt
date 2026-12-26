@@ -1,0 +1,2 @@
+Every script, style sheet and font production serves after the merge is byte-identical to the one it served before (mirror-vs-before.txt: 24 of 24).
+Three entry chunks of a build made here (page, layout, main-app) carry other names and module numbers than Cloudflare's build of the same source. So it was before the merge, and at the closure of PJS-1.

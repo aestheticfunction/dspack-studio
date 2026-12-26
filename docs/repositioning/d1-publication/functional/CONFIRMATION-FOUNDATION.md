@@ -1,6 +1,6 @@
 # Shared Confirmation Foundation and Inline Safety · CSA-1
 
-**Sections 1 to 9 are the plan, written before any code or test of the increment.** The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 38. The standard is [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md) ("the standard" below), sections 4 to 6, 8 to 10 and 14.
+**Sections 1 to 9 are the plan, written before any code or test of the increment. Accepted, merged as `d1a0f92d` and formally closed (section 41).** The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 38. The standard is [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md) ("the standard" below), sections 4 to 6, 8 to 10 and 14.
 
 | | |
 |---|---|
@@ -591,3 +591,68 @@ Read as text; nothing of theirs was installed or run. Revisions and checksums ar
 | CF-N1, CF-N2 | As decided |
 
 New findings: none. The timebox began at 12:02 UTC. **CSA-1 is not accepted.** Nothing is merged, deployed or activated, and CSA-2 is not begun. The result of the new CI run is in the pull request, because this file cannot name the commit that holds it.
+
+## 41. Accepted, integrated and closed
+
+Sections 1 to 40 stand as written. Evidence: [confirmation-foundation-closure-evidence/](confirmation-foundation-closure-evidence/).
+
+### 41.1 Acceptance
+
+The owner accepted CSA-1 at `a583fe58e6f2284148fd48f60a5685c3740e0cc3` on the independent re-review ([../confirmation-foundation-rereview/REREVIEW.md](../confirmation-foundation-rereview/REREVIEW.md), `cbcd1844`, **ACCEPT**, no new finding), and authorized the merge, its verification and this closure. The first review ([../confirmation-foundation-review/REVIEW.md](../confirmation-foundation-review/REVIEW.md), `268c818b`, targeted revisions required) stands beside it. Both are preserved unedited at `3c82a7cf`: 113 of 113 and 75 of 75 checksums.
+
+| Finding | Now |
+|---|---|
+| **CFR-1** | **Closed.** The re-review pressed on with the probes that found it and restored nothing |
+| **CFR-3**, 36 px | **Closed: 36.000 px at the least**, measured by the re-review itself, at one device pixel to a CSS pixel and unzoomed |
+| **CC-RL-1**, with CFR-2 | **Accepted as a documented limitation**, as section 37 describes it: a person who scrolls on purpose between two presses can bring the acting button under the next one, at 280 px wide and, with wider text, at 300 and 320 px |
+| CFR-4, CFR-5 | A8 |
+| CF-N1, CF-N2 | As decided: low, not corrected |
+
+### 41.2 The merge and main CI
+
+Before merging: the candidate, `main`, the reviewed tree and the required CI were as accepted; no review comment; nothing outside `docs/` changed after `626d6a57`.
+
+| | |
+|---|---|
+| **Merge commit** | **`d1a0f92ddb869b528ee083353fb734120652adff`**, 2026-12-26T18:49:35Z, the call pinned to the accepted head |
+| Parents | `73948438710dce589c1d00f275f2b4b67181beb1` and `a583fe58e6f2284148fd48f60a5685c3740e0cc3` |
+| **Tree** | `4096275977c9b79fa8910564fa8b995d5121f2b5`, **the accepted head's** and the tested merge's (`350fb898`) |
+| **Main CI** | Run **51992465771**, `push`, **attempt 1: every job passed**, to 20:45:31Z. Nothing was rerun |
+| Counts | The accepted head's: units 4,622; web 109, 4 skipped; smoke 294; agent 91; experimental 1,849, 5 skipped; local-only 69; local agent 10 |
+| Performance | Strip 1.0511, Overview 1.6298; at the accepted head 1.1026 and 1.6543 (limits 1.35 and 2.1). Nothing recalibrated |
+| The pull request's four runs | Preserved, each at attempt 1: 51852296198 and 51883693694 failed, 51899670043 and 51950789935 passed |
+
+### 41.3 Artifacts and production
+
+| Check | Result |
+|---|---|
+| Default artifact, built at the merge | Against `main`'s before it: per-build values and module numbers only; unexplained 0. **It carries nothing of CSA-1** |
+| Experimental and local-only | Against the accepted code's: per-build values only; unexplained 0. The guards pass |
+| **Deployment** | The existing integration deployed the merge: deployment **`1d5a2ee2`**, version **`867f251b`**, 100% since 18:51:31Z. Its settings are `7b69fae6`'s. Nothing was deployed by hand |
+| **Served** | 29 files: the 24 scripts, style sheets and fonts are byte-identical to before; the pages differ in the build id and render key. Clean of the 138 markers of experimental and local-only code. The same 29, byte for byte, after main CI |
+| Hosted AI; authority | **Off**; **absent**, `/api/authority` 404 |
+
+**Production's behavior does not change with CSA-1.** Its controls are in the experimental and local-only builds, which nothing deployed.
+
+### 41.4 Found after the merge, not corrected
+
+GitHub's automatic Copilot reviewer posted six comments at 19:01Z, after the acceptance, which did not consider them. Tried on a local build of the merge ([post-merge/](confirmation-foundation-closure-evidence/post-merge/)), **none removed anything unasked or restored an approval nobody confirmed.** They are recorded for the owner to place. They do not reopen CSA-1, and no reply was posted.
+
+| | |
+|---|---|
+| **CF-N3** | **While a restoration runs, the canvas can ask again and a second one can be confirmed.** The approval is restored once and rightly, but the second can then say "Not restored: it changed in another tab", which is untrue. Seen in 3 of 4 trials with the processor slowed 20 times, 0 of 4 without: a restoration takes about 34 ms here |
+| **CF-N4** | **After a press on the question's own words, Escape does not cancel it**, because the panel then has the focus: 4 of 4. On a phone Escape closes the panel instead. Nothing is acted on. **This narrows "Met" for Escape in CSA-AC5 (section 13)** to a focus in the question, on its control or on nothing |
+| **CF-N5** | Three comments: where a removal is refused (a step, a screen, a data field), the keyboard focus may be lost. **Not reproduced**: with storage made to fail, the application did not refuse. By the source it looks possible |
+| **CF-N6** | An empty item stands before the data fields: no height, one gap in the layout, one empty entry for a screen reader. Not there at `main` before |
+
+### 41.5 Closed
+
+| | |
+|---|---|
+| **To A8, carried** | CFR-4, CFR-5, CF-RL-1; clearance on pinched pages and high-density screens; real devices, browsers, screen readers and browser zoom; PJS-RL-13, PJS-RL-14 and everything assigned before |
+| **To the reliability checkpoint, carried** | A failed CI run keeps no Playwright report (section 31); O-4; its six items and RO-1 to RO-4. The cause of the second CI failure stays inferred (section 29) |
+| Limitations that stay | CC-RL-1 to CC-RL-3, CF-RL-1 to CF-RL-7 |
+| The inherited exception | `a6-2-evidence/main-ci-failure`, 27 of 28. Every other manifest verifies in full |
+| For the owner to place | CF-N3 to CF-N6 |
+
+**CSA-1 is merged and formally closed, and the plan is ready to go on to CSA-2, which needs its own authorization.** Nothing in CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7 or A8 has begun. The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `3c82a7cf` the reviews, then the closure.

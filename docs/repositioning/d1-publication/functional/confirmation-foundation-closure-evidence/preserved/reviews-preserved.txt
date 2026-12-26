@@ -1,0 +1,6 @@
+checked (UTC): 2026-12-26T21:02:31Z
+confirmation-foundation-review: tree here 0a0f9e06c44a2ce4ae0af8de62c5e9382a3e6caa, on the review branch at cbcd1844 0a0f9e06c44a2ce4ae0af8de62c5e9382a3e6caa
+  checksums 113 of 113
+confirmation-foundation-rereview: tree here 081c04a6ae4fb3208e16acd09ff0092df32963ca, on the review branch at cbcd1844 081c04a6ae4fb3208e16acd09ff0092df32963ca
+  checksums 75 of 75
+the first review's tree at 268c818b: 0a0f9e06c44a2ce4ae0af8de62c5e9382a3e6caa

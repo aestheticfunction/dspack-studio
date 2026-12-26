@@ -1,0 +1,2 @@
+settings of 867f251b: {"bindings": [["AI", "ai", ""], ["ASSETS", "assets", ""], ["BETA_OPERATOR_LOG", "plain_text", "off"], ["HOSTED_AI", "plain_text", "off"], ["PROPOSE_RATE_LIMIT", "ratelimit", ""]], "runtime": {"assets": {"not_found_handling": "404-page", "static_routing": {"user_worker": ["/api/*"]}, "serve_directly": true, "raw_run_worker_first": ["/api/*"], "base_path": "/"}, "compatibility_date": "2026-08-08", "compatibility_flags": ["nodejs_compat"], "usage_model": "standard"}, "handlers": ["fetch"]}
+identical to 7b69fae6's: True

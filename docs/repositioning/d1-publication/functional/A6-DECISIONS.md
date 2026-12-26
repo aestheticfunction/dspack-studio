@@ -1099,3 +1099,17 @@ CI passed at `5ea3f9b1` (run 51899670043, attempt 1). The independent review the
 | Stop | Independent re-review, once CI has passed |
 
 Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40.
+
+## 42. CSA-1 accepted and closed (26 December 2026)
+
+The product owner accepted CSA-1 at `a583fe58e6f2284148fd48f60a5685c3740e0cc3` on the independent re-review (`cbcd1844`, ACCEPT) and authorized the merge of pull request 203, its verification and the closure. Sections 38 to 41 stand as written.
+
+It merged as `d1a0f92d`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51992465771). Production serves the merge (`867f251b`), its content unchanged. The increment is closed ([CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41).
+
+| | Decision |
+|---|---|
+| **CFR-1** | **Corrected and accepted** |
+| **CC-RL-1** | **Accepted as a documented limitation**: a person's own scroll between two presses |
+| CFR-2, CFR-4, CFR-5, CF-N1, CF-N2, A8 | As agreed before |
+| **After the merge** | GitHub's automatic reviewer posted six comments: CF-N3 to CF-N6. **The owner has not decided on them.** Not corrected |
+| Not authorized | CSA-2 or any later increment; activation |
