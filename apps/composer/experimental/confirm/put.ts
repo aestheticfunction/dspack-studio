@@ -241,6 +241,10 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
     draw(at.form);
     if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
     else bring(q, at.top, scroller);
+    // A page scrolls by whole pixels, to the nearest: where that took less than one from the gap above or below, one more, away from the pressed box.
+    const a = boxOf(acting);
+    const apart = pressed ? Math.max(a.top - pressed.bottom, pressed.top - a.bottom) : GAP;
+    if (apart < GAP && apart > GAP - 1 && !beside(a, pressed!)) bring(q, off(q, 0) + (a.bottom <= pressed!.top ? -1 : 1), scroller);
     // As a sticky bar again, if it can stand in the same place: it is drawn up by as much as its margin takes it below its part of the page.
     const [stood, above] = [off(q, 0), q.style.marginTop];
     q.style.position = "";

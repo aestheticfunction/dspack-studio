@@ -147,7 +147,9 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
     arrived = false;
     if (!el || el !== watched || !panel.contains(el)) return;
     if (arriving && !bar?.contains(el)) clearTabs(el);
-    if (!bar) return;
+    // What holds the bar is not a control under it: the panel itself, which has the focus after a press on its words. Moving it moved an open
+    // question under the next press at that place (CFR-1).
+    if (!bar || el.contains(bar)) return;
     const edge = bar.getBoundingClientRect();
     const barTop = edge.top;
     // How far the bar can move down before it reaches the foot: scrolling the panel back moves a bar in the flow down by
