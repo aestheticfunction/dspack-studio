@@ -415,3 +415,51 @@ Production was read by GET only before the push: deployment `c4537a62`, version 
 The timebox began at 01:03 UTC; the last local test ended at 02:23 UTC. The failed run is kept as it was, at attempt 1: its logs, my account of it and the reproduction are in [failed-ci/](confirmation-correction-evidence/failed-ci/). Sections 1 to 19 and their evidence are unchanged. The result of the new run is in the pull request, because this file cannot name the commit that holds it.
 
 Nothing is merged, deployed or activated. No later increment is begun.
+
+## 28. CI failed a second time, and what is authorized
+
+CI run 51883693694, attempt 1, failed at `6cae3e87`: **one test failed, 1,836 passed, 5 were skipped**. `E3`, `M3` and `Q8`, which sections 20 to 27 are about, passed at both A2UI versions. The run is preserved in [failed-ci/](confirmation-synchronization-evidence/failed-ci/) and was not repeated; the first failed run and its evidence are unchanged.
+
+The test is CSA-1's own: `Q4 Discard a draft 390x844 Space 1 times`, at A2UI 0.9.1. The draft was discarded, once, and only that one. Its last check, "the focus is not lost", then found the focus on nothing. It had passed in run 51852296198.
+
+The owner authorized one change ([A6-DECISIONS.md](A6-DECISIONS.md), section 40): that assertion, its records, one push, one CI run, in 30 minutes. No application code.
+
+## 29. What is known of the cause, and what is not
+
+**Observed.**
+
+- When an act takes the focused button with it, the application gives the focus its new place **two frames later** (`focusLater`; one for a removed screen). That code is as at `main`.
+- After a draft is discarded by key, the focus is on nothing for 8 to 22 ms at normal speed, and for up to 0.47 s with the processor slowed 20 times. It then reached the next draft in all 48 runs of the corrected build, and in all 24 of `main`.
+- The old assertion read the focus once. With each frame made 100 ms late it fails in 8 of 18 cases, **on CI's line and with CI's message**: by both keys, for the four controls whose focus is given later.
+- With the processor slowed 6 and 20 times instead, the old assertion passes 36 of 36: the test's own reading is then slowed too. So a busy machine alone does not explain the failure. Late frames can.
+
+**Inferred, not confirmed: that this is what happened in CI.** CI kept no trace, picture or timing of it, and the unmodified test never failed here without the frames being delayed.
+
+## 30. The change, and its verification
+
+One assertion in `e2e/composer-confirmations.spec.ts`. It was read once: the focused element is not the page's body. It is now asked again until it holds, for at most the suite's ordinary 5 seconds, and asks for more: **an element that is in the page, is drawn, and says what it is** (a label or words). That is where the focus ends after each of the 45 acts, measured first. There is no sleep, retry, longer timeout, skip or condition, and every other assertion stands: acts at once, once, one item gone, the others and their order as they were, nothing reached where it stood.
+
+| | A2UI 0.9.1 | A2UI 1.0 |
+|---|---|---|
+| By key, all nine controls, twice | 36 of 36 | 36 of 36 |
+| By mouse and tap, all nine controls | 27 of 27 | 27 of 27 |
+| Processor slowed 6 and 20 times, by key | 36 of 36 | Not run |
+| Each frame 100 ms late, by key | 18 of 18 (old: 10 of 18) | 18 of 18 |
+| **A build that never makes the deferred focus move**, by key | **Fails 8 of 18**: the four controls that need it, "nothing" has the focus | Fails 4 of 4, the two discards |
+
+On that build the other five controls pass, rightly: their focus does not come from the deferred move.
+
+**The application is the failed head's**: since `6cae3e87` only this test file and these records change. `E3`, `M3`, `Q8` and `F-7` were not run again; their evidence stands and CI runs them.
+
+## 31. For the owner and the independent review
+
+**An observation for the reliability checkpoint, not corrected.** Neither failed run kept a Playwright report. The workflow uploads `playwright-report/`, but no Playwright configuration asks for the reporter that writes it, so there is nothing to upload. Playwright did write its own account of the failure under `test-results/`, which is not uploaded. A failure that does not recur here, like this one, then has only the log's text to go by.
+
+**Limits that stay, for the independent review:**
+
+- **Narrow width (CC-RL-1).** At 280 px wide with text about a sixth wider than here, the acting button stands above or below the canvas's control, not beside it.
+- **Scrolled on purpose (CC-RL-1).** There, a scroll between two presses can bring the acting button to where the finger is.
+- **Part of a pixel.** At rest the clearance measures 35.5 px at least, not 36: the browser scrolls in whole pixels. The tests allow for it, as they did.
+- CC-RL-2, CC-RL-3, CF-RL-1 to CF-RL-7, CF-N1 and CF-N2 are unchanged.
+
+Nothing is merged, deployed or activated. No later increment is begun. The result of the new run is in the pull request.

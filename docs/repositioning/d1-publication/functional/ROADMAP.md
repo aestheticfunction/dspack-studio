@@ -1333,3 +1333,7 @@ Record: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17; [A
 | Corrected | The acting button stays beside the canvas's control wherever a row there shows both buttons, and a key's question stands as a pointer's. Widths come from the space and the words as drawn. A new test draws the text at several widths, so that no machine's font decides it |
 | Record | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to 27 |
 | Not begun | As in 7.61. Nothing merged, deployed or activated |
+
+### 7.63 CSA-1, one test synchronized after CI's second failure: at independent acceptance once CI passes
+
+CI run 51883693694 passed everything 7.62 corrected and failed one of CSA-1's own tests, which read the keyboard focus once, before the application had given it. One assertion now waits for it; the application is unchanged ([A6-DECISIONS.md](A6-DECISIONS.md), section 40). **To the reliability checkpoint:** a failed CI run keeps no Playwright report, because none is written. Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 28 to 31. Nothing merged, deployed or activated.

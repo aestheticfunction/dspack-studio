@@ -325,8 +325,16 @@ for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["320x568", "tap",
           const gone = left.findIndex((b, i) => b !== now[i]);
           expect([...left.slice(0, gone), ...left.slice(gone + 1)]).toEqual(now);
         }
-        // The focus is somewhere, and named: never lost to the page.
-        expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+        // The focus is somewhere, and named: never lost to the page. An act can take the focused button with it, and the focus is given its new
+        // place a frame or two later (shell/focus-later.ts): so it is waited for, on an element that is in the page, drawn, and says what it is.
+        const focused = () =>
+          page.evaluate(() => {
+            const e = document.activeElement;
+            if (!e || e === document.body || e === document.documentElement) return "nothing";
+            const says = e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.textContent?.trim();
+            return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+          });
+        await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
       });
   });
 

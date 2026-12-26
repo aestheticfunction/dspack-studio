@@ -1072,3 +1072,9 @@ CI run 51852296198 failed at `94e2ed7c`: four existing approval tests, at both A
 | Stop | Independent acceptance, once CI has passed |
 
 Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to 27.
+
+## 40. CSA-1: one test assertion synchronized after CI's second failure (26 December 2026)
+
+CI run 51883693694 failed at `6cae3e87` on one of CSA-1's own tests, which read the keyboard focus once. The product owner authorized a change to **that assertion only**: it waits, within bounds, for the focus to reach a meaningful element, and must still fail if the focus is lost. No application code, sleep, retry, longer timeout, skip or workflow change. Both failed runs are preserved. The timing explanation is recorded as **inferred** for CI. Timebox 30 minutes, one push, one CI run; if it fails, the work stops. Not authorized: a merge, a deployment, activation, a later increment.
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 28 to 31.
