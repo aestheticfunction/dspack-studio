@@ -1322,3 +1322,14 @@ Record: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17; [A
 | The default artifact | **Unchanged in content**: only build identifiers differ |
 | Record | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md): the plan, sections 1 to 9; the results, sections 10 to 19 |
 | Not begun | CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7, A8. Nothing merged, deployed or activated |
+
+### 7.62 CSA-1, corrected after CI failed: at independent acceptance once CI passes
+
+| | Decision or result |
+|---|---|
+| What failed | CI run 51852296198 at `94e2ed7c`: `IS-RL-6 E3` at three narrow sizes and `M3` at 360×640, at both A2UI versions. **Caused by 7.61.** The run is preserved, not repeated |
+| Why it was not seen | CI draws the same font slightly wider. 7.61 was measured on one machine only |
+| Authorization | One bounded correction within CSA-1, 90 minutes, one push, one new CI run ([A6-DECISIONS.md](A6-DECISIONS.md), section 39) |
+| Corrected | The acting button stays beside the canvas's control wherever a row there shows both buttons, and a key's question stands as a pointer's. Widths come from the space and the words as drawn. A new test draws the text at several widths, so that no machine's font decides it |
+| Record | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to 27 |
+| Not begun | As in 7.61. Nothing merged, deployed or activated |

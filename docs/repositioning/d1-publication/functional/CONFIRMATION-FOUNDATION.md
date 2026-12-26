@@ -344,3 +344,74 @@ Where the work departed from this is in section 23.
 | **CC-D3** | The safe choice's column may be as wide as the control it replaces may be, by the same rule. The two buttons then stand the same whatever opened the question |
 
 **Criteria.** The four tests, unchanged, under both font settings and both A2UI versions; the rest of that specification and the shared one the same way; presses repeated, at the edges, and with a scroll between them; deliberate confirming and cancelling; nothing clipped or overflowing; at least 36 px at rest; F-7, the sticky bar and pinch zoom; the local-only build; the default artifact unchanged in content; production by GET only.
+
+## 23. What was made, and where it departed from the plan
+
+Four files of `experimental/confirm/` in one commit, `d00030c5`. It reaches only a question opened **from somewhere else**: the version menu, the canvas, or a key. A control that asks in its own place does not run this code. `choose()` and every earlier assertion are as they were.
+
+| | As made |
+|---|---|
+| **CC-D1** | **Replaced.** Putting "in no column" before "on the pressed place" passed every failed test, and still let the columns be shared when the panel had been scrolled before: its tabs are then already at the top, the true room is smaller, and the row beside the control showed both buttons but not the whole question. My scroll probe reached the acting button that way 6 times at 280×620. Now, if a row in no column of the pressed box shows both buttons, **only such rows are chosen from** (`chooseNear`). That is what `main` did |
+| **CC-D2** | As planned |
+| **CC-D3** | As planned |
+| **CC-D4** | **Added.** CC-D2 and CC-D3 can cost a line, and so height. At 320×568, asked from the version menu, the question's top then stood 5 px above the foot of the panel's tabs, with this machine's fonts only, and one existing test failed: the room is measured before the tabs have stopped at the top. So once placed, the question is measured against the room again. If part of it is outside, a row less tall is tried, and kept if more is then inside |
+
+The row less tall first stood 6 px from the control. A tap is moved by up to 16 px, and 4 taps on the control's right edge, after a scroll, reached the acting button. It now keeps 18 px, or as much as its words leave.
+
+**In the unit tests**, "from elsewhere, to the side only if that serves as well" still holds for `choose()`. From the canvas and the menu `chooseNear` now comes before it: to the side also where only both buttons, not the whole question, are then seen. The owner's instruction to keep the side-by-side protection decides that.
+
+**A test for any machine.** `Q8` draws the text at four widths, from a little narrower than here to well beyond CI's, on the canvas and by key. At the failed head it fails with this machine's own fonts at two of its three sizes, where every existing test passed, and with CI's at all three. The correction passes all of it. `main` passes with this machine's fonts; with CI's, and text a little wider still, it shares columns at 280 and 320 px.
+
+## 24. The criteria
+
+"CI's fonts" are CI's settings reproduced here; "own fonts" are this machine's. All on the artifacts of `d00030c5`, unless it says otherwise.
+
+| | Before, `94e2ed7c` | After |
+|---|---|---|
+| The four tests CI failed, unchanged | CI's fonts: 8 of 8 fail, with CI's own numbers | Pass: both font settings, both A2UI versions |
+| `composer-inspector-safety.spec.ts`, A2UI 0.9.1 | 4 fail with CI's fonts | CI's fonts: **all 182 pass** |
+| What the correction can reach, in that and the shared specification | | Own fonts, 0.9.1: **127 of 127**. CI's fonts, 1.0: **127 of 127**. Own fonts, 1.0, a smaller set: 26 of 26. CI's fonts, 0.9.1: the shared ones are in the 70 of 70 that also hold part of the 182 |
+| Pressed, the panel scrolled, pressed again at the middle and at every edge | A second press reached the acting button in **27 of 118** openings, at two sizes | **0 of 336**, at four sizes and under both font settings. At `main` 27 of 280, all taps on the right edge |
+| Pressed twice and many times without a scroll, five routes, four sizes (the second review's probe, unedited) | | Mouse: 0 of 742 presses acted. Tap: 0 of 742 |
+| Aimed at, or by key | | Every deliberate press acted, 40 of 40. Keys: 80 of 80 cases pass, 40 under each font setting |
+| Beside the canvas's control | Up to 98 px of shared columns | At least 17 px to its side at 280 px wide, 36 px from 300 px. `main`: 4 to 12 px up to 300 px |
+| Clearance at rest | 35.7 px at least | 35.5 px at least: 36, less what the browser's scrolling in whole pixels takes. A tap is moved by 16 px, twice that is 32 |
+| Clipped words, overflow | None | None, in 336 openings |
+| By pointer and by key | 5 px apart in CI | The same to 0.1 px, at three sizes and four text widths |
+| F-7 | | `Q6` passes in all of the runs above. The window probe: 0 of 40 openings under the item, 0 of 864 second presses |
+| The sticky bar (`I4`); pinch | | CI's fonts: 33 of 33; the approvals pinched to 1.5 and 3 times, 4 of 4, and to 2 times in the runs above |
+| Local-only: approvals in a project; its own suite; the agent with the experimental and local-only builds | The last two never ran in CI | 12 of 12; 69 of 69; 10 of 10. The shared tests of keys, Escape and one question at a time on the local-only build: 11 of 11 |
+| Unit tests; types | | The Composer's 2,443 pass, three of them new; types pass |
+
+**Not run again here:** the shared tests of controls that ask in their own place. This code is not on their way, and CI passed them at `94e2ed7c`. I had begun a full run and stopped two of its four parts for time; what they had done had passed. CI runs all of it.
+
+**One failure on the way, explained.** In `pnpm test`, one test of `packages/block-bench` ran past its five seconds while my own runs had the machine at nearly three times its capacity. Alone it passes, in 1.6 seconds. Nothing under `packages/` differs from `main`.
+
+## 25. Negative controls
+
+| One part undone | Noticed by |
+|---|---|
+| Rows beside the control no longer preferred | `E3` at two of the three sizes, `Q8` |
+| The safe choice's column held to half the row again | `M3` at 360×640, `Q8` |
+| The question not looked at again once placed | `E3` at 320×568, with own fonts |
+
+## 26. The builds, and production
+
+The three artifacts were built at `d00030c5`, and their guards pass. **The default artifact is unchanged in content**: 27 of its 30 files are byte-identical to `main`'s and three differ only in per-build values. In all three artifacts nothing differs unexplained. `preview-view.tsx` is untouched.
+
+Production was read by GET only before the push: deployment `c4537a62`, version `7b69fae6` at 100%, 29 of 29 files byte-identical.
+
+## 27. What remains, and the state
+
+| | |
+|---|---|
+| **CC-RL-1** | At 280 px wide, with text about a sixth wider than here, the longest word of "Run checks and restore v4" no longer fits beside the control. The acting button is then above or below it, at least 36 px away, and a scroll between two presses can bring it there. `main` gives up sooner |
+| **CC-RL-2** | At 280 px wide the question can stand over the panel's tabs by up to 34 px. All its words are seen. `main` does the same, by up to 28 px |
+| **CC-RL-3** | Asked from the version menu with a pointer, where the question would not all be seen, the row is drawn less tall and its buttons are not as wide as when a key asks. On the narrowest screens the menu's item is as wide as the row, so the acting button is above or below it, not beside it, as at `main` |
+| Unchanged | CF-RL-1 to CF-RL-7, CF-N1, CF-N2. Real devices, browsers and browser zoom are A8's |
+
+**New findings outside this correction:** none.
+
+The timebox began at 01:03 UTC; the last local test ended at 02:23 UTC. The failed run is kept as it was, at attempt 1: its logs, my account of it and the reproduction are in [failed-ci/](confirmation-correction-evidence/failed-ci/). Sections 1 to 19 and their evidence are unchanged. The result of the new run is in the pull request, because this file cannot name the commit that holds it.
+
+Nothing is merged, deployed or activated. No later increment is begun.

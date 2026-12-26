@@ -1053,3 +1053,22 @@ The product owner accepted the formal closure of PJS-1 (`63885617`) and authoriz
 | Stop | Independent acceptance |
 
 Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md).
+
+## 39. CSA-1: one bounded correction after CI failed (26 December 2026)
+
+CI run 51852296198 failed at `94e2ed7c`: four existing approval tests, at both A2UI versions, all because of CSA-1's own placement code. Section 38 stands as written. The product owner authorized one correction **within CSA-1**.
+
+| | Decision |
+|---|---|
+| Corrected | Only the shared placement behind `IS-RL-6 E3` at 280×620, 280×653 and 300×580, and `IS-RL-6 M3` at 360×640 |
+| Kept | **The side-by-side protection of the canvas's confirmation at narrow widths, also when the page is scrolled between two presses** |
+| Made the same | A question's geometry, whether a pointer or a key opened it |
+| Measured from | The space there is and the controls as drawn; not a font, a browser version or a fixed text width |
+| Unchanged | Every test assertion, threshold and safety guarantee; the workflow; `preview-view.tsx`; the default artifact's content |
+| Outside it | CF-N1, CF-N2 and every retained finding |
+| Timebox | 90 minutes, CI excluded; if it is not enough, the remaining problem is reported |
+| CI | The failed run is preserved and not repeated. **One push, one new run**; if that fails, it is preserved and the work stops |
+| Not authorized | A merge, a deployment, activation, any later increment |
+| Stop | Independent acceptance, once CI has passed |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to 27.

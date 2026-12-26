@@ -1,0 +1,13 @@
+
+Running 8 tests using 1 worker, shard 2 of 2
+
+  ✓  1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 280x620: the control tapped twice and many times at one place does not act (17.5s)
+  ✓  2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 280x653: the control tapped twice and many times at one place does not act (16.3s)
+  ✓  3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 300x580: the control tapped twice and many times at one place does not act (16.1s)
+  ✓  4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 360x640: the control tapped twice and many times at one place does not act (16.4s)
+  ✓  5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 280x620: the control tapped twice and many times at one place does not act (28.0s)
+  ✓  6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 280x653: the control tapped twice and many times at one place does not act (27.2s)
+  ✓  7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 300x580: the control tapped twice and many times at one place does not act (27.9s)
+  ✓  8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 360x640: the control tapped twice and many times at one place does not act (14.3s)
+
+  8 passed (2.7m)

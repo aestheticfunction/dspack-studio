@@ -1,0 +1,49 @@
+Every placement considered for the canvas's Restore approval… at 71b0edff's application (CI's head 94e2ed7c), ci fonts; written by an instrumented scratch build
+280x620 canvas scrolled   0: pressed x 34-176 y 595-639; room y 112-620 (508 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled  24: pressed x 34-176 y 571-615; room y 112-620 (508 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled  48: pressed x 34-176 y 547-591; room y 112-620 (508 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled  72: pressed x 34-176 y 523-567; room y 112-620 (508 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled  96: pressed x 34-176 y 499-543; room y 112-620 (508 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled 120: pressed x 34-176 y 475-519; room y 112-620 (508 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled 144: pressed x 34-176 y 451-495; room y 112-620 (508 high); row 16-264; taken: false, tier 0, SHARES by 88
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled 168: pressed x 34-176 y 451-495; room y 112-620 (508 high); row 16-264; taken: false, tier 0, SHARES by 88
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x620 canvas scrolled 192: pressed x 34-176 y 451-495; room y 112-620 (508 high); row 16-264; taken: false, tier 0, SHARES by 88
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled   0: pressed x 34-176 y 595-639; room y 118-653 (535 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled  24: pressed x 34-176 y 571-615; room y 118-653 (535 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled  48: pressed x 34-176 y 547-591; room y 118-653 (535 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled  72: pressed x 34-176 y 523-567; room y 118-653 (535 high); row 16-264; taken: true, aside, tier 1, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled  96: pressed x 34-176 y 499-543; room y 118-653 (535 high); row 16-264; taken: false, tier 0, SHARES by 88
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled 120: pressed x 34-176 y 475-519; room y 118-653 (535 high); row 16-264; taken: false, tier 0, SHARES by 88
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+280x653 canvas scrolled 144: pressed x 34-176 y 454-498; room y 118-653 (535 high); row 16-264; taken: true, aside, tier 0, BESIDE by 2
+      false: 265 high, acting x 16-122, y 192-253; true: 265 high, acting x 158-264, y 192-253; true, aside: 304 high, acting x 178-264, y 192-292
+300x580 canvas scrolled   0: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled  24: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled  48: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled  72: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled  96: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled 120: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled 144: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253
+300x580 canvas scrolled 168: pressed x 34-176 y 529-573; room y 104-580 (476 high); row 16-284; taken: true, aside, tier 1, BESIDE by 2
+      false: 248 high, acting x 16-132, y 192-236; true: 248 high, acting x 168-284, y 192-236; true, aside: 265 high, acting x 178-284, y 192-253

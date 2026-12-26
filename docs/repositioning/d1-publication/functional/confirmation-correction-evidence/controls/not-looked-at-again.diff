@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+index 9db174c1..66e1bbaa 100644
+--- a/apps/composer/experimental/confirm/put.ts
++++ b/apps/composer/experimental/confirm/put.ts
+@@ -259,7 +259,7 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
+   where.hidden = true;
+   place();
+   const [first, lost] = [ways, cut()];
+-  if (shorter.size && lost > 0.5) {
++  if (shorter.size && lost > 1e9) {
+     ways = shorter;
+     place();
+     if (cut() > lost - 0.5) {
