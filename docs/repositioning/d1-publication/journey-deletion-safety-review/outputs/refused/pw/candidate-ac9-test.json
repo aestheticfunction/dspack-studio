@@ -1,0 +1,132 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/dspack-studio/.wt-cand/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "/tmp/claude-0/s/103259758588/scratchpad/review/probes/zz-review.playwright.config.ts",
+      "-g",
+      "deleting one asks first"
+    ],
+    "configFile": "/tmp/claude-0/s/103259758588/scratchpad/review/probes/zz-review.playwright.config.ts",
+    "rootDir": "/home/user/dspack-studio/.wt-cand/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/s/103259758588/scratchpad/review/outputs/refused/pw/results-candidate-ac9-test",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "composer-agent",
+        "name": "composer-agent",
+        "testDir": "/home/user/dspack-studio/.wt-cand/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "composer-agent.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/claude-0/s/103259758588/scratchpad/review/outputs/refused/pw/candidate-ac9-test.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "composer-agent.spec.ts",
+      "file": "composer-agent.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "persistence closeout",
+          "file": "composer-agent.spec.ts",
+          "line": 633,
+          "column": 6,
+          "specs": [
+            {
+              "title": "flows: deleting one asks first; not saved, it stays and says why; saved, it goes once, however often it is pressed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "composer-agent",
+                  "projectName": "composer-agent",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3233,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T12:00:29.364Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4d7823d7705bbe7a73b3-a35b50856eeb812ed5ae",
+              "file": "composer-agent.spec.ts",
+              "line": 729,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T12:00:22.716Z",
+    "duration": 10283.179999999998,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

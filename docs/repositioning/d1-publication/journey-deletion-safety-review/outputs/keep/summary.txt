@@ -1,0 +1,7 @@
+default@candidate-82f9452 (aim: keep): tried 586, asked 298, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 1570; sizes ['1024x480', '1440x900', '320x568', '390x844', '844x390']; states ['many', 'own-editor', 'plain']; places ['foot', 'natural', 'top']; ways ['contact', 'mouse', 'tap']; motion ['no-preference']
+  asked, by n: 2: 72, 3: 76, 6: 75, 10: 75
+  asked, by gap: 0: 25, 10: 28, 20: 28, 30: 28, 40: 26, 60: 28, 90: 27, 150: 27, 250: 28, 350: 28, 1000: 25
+  asked, by hold: 0: 161, 40: 68, 80: 69
+  'Delete it' from the pressed box, sideways, where the question was left open: least 92.1 px (498 measured)
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-more-8: 6, flow-flow.rv-zed: 3, flow-edit-flow.rv-more-8: 1

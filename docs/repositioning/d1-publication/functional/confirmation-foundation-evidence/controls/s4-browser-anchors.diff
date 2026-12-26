@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-25 20:35:04.618311585 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-25 20:40:10.446989114 +0000
+@@ -34,7 +34,7 @@
+  */
+ export function holdSeen(): () => void {
+   const root = document.documentElement;
+-  if (!holds++) root.style.setProperty("overflow-anchor", "none");
++  holds++;
+   return () => {
+     root.getBoundingClientRect();
+     if (!--holds) root.style.removeProperty("overflow-anchor");

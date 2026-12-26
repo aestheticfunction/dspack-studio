@@ -1,0 +1,40 @@
+default@candidate-82f9452 (aim: delete): tried 816, asked 474, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 2474; sizes ['320x568', '360x740', '390x844', '844x390']; states ['many', 'other-editor', 'own-editor', 'plain']; places ['foot', 'natural', 'top']; ways ['contact', 'tap']; motion ['no-preference']
+  asked, by n: 2: 120, 3: 119, 6: 118, 10: 117
+  asked, by gap: 0: 43, 10: 41, 20: 44, 30: 44, 40: 45, 60: 42, 90: 44, 150: 44, 250: 40, 350: 45, 1000: 42
+  asked, by hold: 0: 258, 40: 108, 80: 108
+  'Delete it' from the pressed box, sideways, where the question was left open: least 92.1 px (154 measured)
+  'Keep it' against the box first pressed: most 0.5 px apart
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-more-8: 18, flow-flow.rv-zed: 18, flow-flow.rv-refund: 15, flow-edit-flow.rv-signup: 14, flow-flow.rv-close: 8
+default@candidate-82f9452 (aim: delete): tried 306, asked 87, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 466; sizes ['1024x480', '1366x768', '1440x900']; states ['many', 'other-editor', 'own-editor', 'plain']; places ['foot', 'natural', 'top']; ways ['mouse']; motion ['no-preference']
+  asked, by n: 2: 22, 3: 20, 6: 22, 10: 23
+  asked, by gap: 0: 8, 10: 7, 20: 8, 30: 9, 40: 8, 60: 7, 90: 8, 150: 8, 250: 7, 350: 8, 1000: 9
+  asked, by hold: 0: 48, 40: 20, 80: 19
+  'Delete it' from the pressed box, sideways, where the question was left open: least 372.1 px (20 measured)
+  'Keep it' against the box first pressed: most 0.5 px apart
+  sequences that fell outside the button and reached another control (not counted): flow-edit-flow.rv-more-8: 8
+default@candidate-82f9452 (aim: delete): tried 153, asked 70, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 362; sizes ['1024x480', '390x844']; states ['own-editor', 'plain']; places ['foot', 'natural', 'top']; ways ['contact', 'mouse', 'tap']; motion ['reduce']
+  asked, by n: 2: 17, 3: 18, 6: 19, 10: 16
+  asked, by gap: 0: 8, 10: 5, 20: 6, 30: 7, 40: 6, 60: 7, 90: 5, 150: 8, 250: 6, 350: 6, 1000: 6
+  asked, by hold: 0: 36, 40: 18, 80: 16
+  'Delete it' from the pressed box, sideways, where the question was left open: least 162.1 px (19 measured)
+  'Keep it' against the box first pressed: most 0.5 px apart
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-zed: 12
+experimental@candidate-82f9452 (aim: delete): tried 204, asked 98, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 509; sizes ['1440x900', '390x844']; states ['many', 'other-editor', 'own-editor', 'plain']; places ['foot', 'natural', 'top']; ways ['contact', 'mouse', 'tap']; motion ['no-preference']
+  asked, by n: 2: 25, 3: 25, 6: 24, 10: 24
+  asked, by gap: 0: 12, 10: 6, 20: 8, 30: 11, 40: 10, 60: 7, 90: 7, 150: 13, 250: 7, 350: 8, 1000: 9
+  asked, by hold: 0: 54, 40: 20, 80: 24
+  'Delete it' from the pressed box, sideways, where the question was left open: least 162.1 px (30 measured)
+  'Keep it' against the box first pressed: most 0.5 px apart
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-zed: 13, flow-flow.rv-more-8: 5, flow-edit-flow.rv-more-8: 2, nav-design-system: 1
+local-only@candidate-82f9452 (aim: delete): tried 204, asked 98, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 509; sizes ['1440x900', '390x844']; states ['many', 'other-editor', 'own-editor', 'plain']; places ['foot', 'natural', 'top']; ways ['contact', 'mouse', 'tap']; motion ['no-preference']
+  asked, by n: 2: 25, 3: 25, 6: 24, 10: 24
+  asked, by gap: 0: 12, 10: 6, 20: 8, 30: 11, 40: 10, 60: 7, 90: 7, 150: 13, 250: 7, 350: 8, 1000: 9
+  asked, by hold: 0: 54, 40: 20, 80: 24
+  'Delete it' from the pressed box, sideways, where the question was left open: least 162.1 px (30 measured)
+  'Keep it' against the box first pressed: most 0.5 px apart
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-zed: 13, flow-flow.rv-more-8: 5, flow-edit-flow.rv-more-8: 2, nav-design-system: 1

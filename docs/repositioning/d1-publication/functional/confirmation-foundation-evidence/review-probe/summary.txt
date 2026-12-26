@@ -1,0 +1,7 @@
+# The second review's probe (inspector-safety-review/probes/zz-accept-is.spec.ts), unedited, at 71b0edff, experimental artifact, A2UI 0.9.1
+# 12 ways to a confirmation, at 320x568, 390x844, 844x390 and 1440x900
+
+D  pressed twice by mouse: 48 cases, 854 second presses; acted 0; stored record unchanged in 48 of 48
+DT  tapped twice: 48 cases, 854 second presses; acted 0; stored record unchanged in 48 of 48
+K  by Enter, Space: 96 cases; focus on the safe choice 96; Escape closed it and did nothing 96; the safe choice did nothing 96; the acting button reached by Tab 96; and acted when pressed 96
+A  aimed at: 48 cases; the acting button pressable 48; did what it says 48 (the Sample's withdrawals by the stored record, a project's by the approval's standing, a state's removal by the states left)

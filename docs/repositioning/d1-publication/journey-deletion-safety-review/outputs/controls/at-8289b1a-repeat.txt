@@ -1,0 +1,1 @@
+default@candidate-82f9452+preview-view-at-8289b1a [390x844t,844x390t,1024x480] [plain,many] [natural,foot] no-preference: tried 170, asked 94, wrong 0, stored changed without asking 0, least sideways 

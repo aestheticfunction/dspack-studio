@@ -1,0 +1,557 @@
+copilot-pull-request-reviewer[bot] COMMENTED 2026-12-25T13:43:08Z on 82f94527aee3e33c93b717945f9f7325594f479e
+<!-- ccr-overview-v2 -->
+
+### 🟡 Changes recommended
+
+Incorrect height calculations at 50% zoom can shift controls during repeated confirmations, and Escape fails to cancel confirmation when focus is in the editor.
+
+<details open>
+<summary><strong>2 open issues</strong></summary>
+
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png" alt="High severity" width="62" height="18" align="texttop"></picture> [Scaled measurements understate minimum heights at 50% zoom](https://github.com/aestheticfunction/dspack-studio/pull/202#discussion_r5055343844) · New
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Escape does not dismiss the question when an editor has focus](https://github.com/aestheticfunction/dspack-studio/pull/202#discussion_r5055343861) · New
+</details>
+
+<details>
+<summary><strong>What changed in this PR</strong></summary>
+
+This PR adds confirmation before deleting journeys in Composer’s Preview, with stable button placement to prevent repeated presses from triggering unintended actions.
+
+**Changes:**
+- Adds explicit deletion confirmation, cancellation, and unsaved-edit warnings.
+- Registers journey-deletion regression coverage in the smoke configuration.
+- Preserves local verification evidence and earlier confirmation-safety records.
+
+| File | Description |
+| ---- | ----------- |
+| `playwright.composer-smoke.config.ts` | Registers journey-deletion tests. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​zz-review.playwright.config.ts` | Configures historical review tests. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​verify-manifests.py` | Checks evidence manifests. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​variants-old.sh` | Builds historical negative controls. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​variant-setup.sh` | Prepares isolated control builds. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-under-bar-after-cancel.py` | Summarizes cancellation positioning. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-spec-runs.py` | Summarizes historical test outcomes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-reflow.py` | Summarizes layout movement. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-after-keep-back.py` | Summarizes zoomed cancellation positioning. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​spec-run.sh` | Records individual test runs. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-what-is-stored.mjs` | Compares stored project records. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-serve.mjs` | Serves local review artifacts. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​run-under-bar.sh` | Runs toolbar-adjacent interaction probes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​run-twice.sh` | Runs repeated-confirmation probes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​run-repeat.sh` | Runs repeated-press probes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​run-pinch.sh` | Runs pinch-zoom probes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​regression-summary.py` | Summarizes regression results. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-zoom-other.sh` | Combines zoom and open-control probes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-rename-open.sh` | Queues rename interaction probes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-other2-now.sh` | Probes neighboring open controls. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-m4.sh` | Queues a focus-restoration control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-lifted-first.sh` | Probes initial card movement. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-gap2.sh` | Probes taps between controls. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-controls.sh` | Queues negative-control tests. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​compare-leaves.py` | Compares movement when leaving confirmations. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​ci-reduce.py` | Reduces CI records for review. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​candidate-controls-check.py` | Cross-checks negative-control results. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​revised-css-0.5.txt` | Records half-size CSS zoom results. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​revised-css-0.5-other-open.txt` | Records zoom with other controls open. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​revised-browser-0.5.txt` | Records emulated browser zoom results. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​00bf1b1-css-0.5.txt` | Preserves earlier zoom comparison. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​after-cancel.txt` | Records cancellation position comparisons. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​summary-revised.txt` | Records repeated project-confirmation outcomes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​regression/​summary.txt` | Preserves regression totals. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​regression/​progress.txt` | Identifies the regression run. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​reflow/​summary-revised.txt` | Records scrollbar and layout movement. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​queue-progress-original-probes.txt` | Records original probe completion. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​queue-progress-new-probes.txt` | Records additional probe completion. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​revised.txt` | Records revised positioning cases. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​revised-no-anchoring.txt` | Records cases without scroll anchoring. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​172449a.txt` | Preserves baseline positioning cases. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​summary.txt` | Compares card movement across builds. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​isolation/​build-at-536efd1.txt` | Records historical artifact builds. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​identity/​state-at-the-end.txt` | Preserves historical PR state. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​identity/​scope.txt` | Records historical change scope. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap-left/​revised-no-preference.txt` | Records revised gap-tap outcomes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap-left/​172449a-no-preference.txt` | Records baseline gap-tap outcomes. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​old-c17-moved-further-than-it-takes.diff` | Preserves excessive-scroll control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​old-c16-not-brought-into-view.diff` | Preserves missing-scroll control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n09-the-card-lifts.diff` | Defines card-movement control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n08-by-the-window-not-what-is-seen.diff` | Defines viewport-coordinate control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n07-not-brought-into-view-after-a-scroll.diff` | Defines post-scroll visibility control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n06-not-put-back-by-a-bare-press.diff` | Defines background-cancellation control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n05-put-back-however-it-is-left.diff` | Defines unconditional-restoration control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n04-put-back-though-the-person-scrolled.diff` | Defines ignored-user-scroll control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n03-put-back-by-a-sum.diff` | Defines stale-position control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n02-focus-scrolls-when-given-back.diff` | Defines focus-induced scrolling control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n01-page-not-put-back.diff` | Defines missing-restoration control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​m2-the-window-not-what-is-seen.diff` | Defines layout-viewport control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​m1-focus-scrolls-on-asking.diff` | Defines initial-focus scrolling control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​c17-moved-further-than-it-takes.diff` | Defines excessive-scroll control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​c16-not-brought-into-view.diff` | Defines missing-visibility control. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​build.txt` | Records negative-control builds. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​at-00bf1b1.diff` | Recreates historical card movement. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​ci/​job-logs-sha256.txt` | Preserves CI log checksums. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​candidate-spec/​progress.txt` | Records historical specification runs. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​after-keep/​summary-revised.txt` | Summarizes zoomed cancellation traces. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​after-keep/​summary-back.txt` | Compares restored button positions. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​after-keep/​revised-1.txt` | Records landscape zoom cases. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​after-keep/​revised-0.txt` | Records additional zoom cases. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​probe-404.cjs` | Observes production page-load errors. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​manifests.sh` | Verifies archived evidence manifests. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​main-ci.sh` | Collects historical CI records. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​ci_row.py` | Extracts CI test summaries. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​cf.sh` | Reads deployment configuration snapshots. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​build-merge.sh` | Builds historical merge artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​authority.sh` | Reads authority-resource configuration. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​README.md` | Indexes project-deletion closure evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​version-settings.txt` | Preserves deployment settings. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-mirror-log.txt` | Records served-artifact collection. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-mirror-final.txt` | Records unchanged served files. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-mirror-final-log.txt` | Records final artifact collection. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-hosted-ai.txt` | Records hosted-generation configuration. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-hosted-ai-final.txt` | Records final hosted-generation configuration. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-check-default.txt` | Records served-artifact guard results. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​page-load.txt` | Preserves observed page-load errors. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​mirror-vs-e8270b08.txt` | Compares historical served artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​masked-comparison.txt` | Compares normalized build output. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​entry-chunks.txt` | Records unchanged entry chunks. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​correction-served.txt` | Identifies the served project-deletion correction. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​authority.txt` | Records authority-resource state. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​authority-final.txt` | Records final authority-resource state. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​preserved/​review-preserved.txt` | Verifies preserved review evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​post-merge/​sideways-only.diff` | Preserves a horizontal-pan test adjustment. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​ready-response.json` | Records historical ready-state response. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​merge.txt` | Records historical merge identity. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​merge-response.json` | Preserves historical merge response. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​authority-premerge.txt` | Records pre-merge authority state. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​local-against-main.txt` | Compares local-only artifacts with baseline. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​local-against-accepted.txt` | Compares accepted local-only artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​experimental-against-main.txt` | Compares experimental artifacts with baseline. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​experimental-against-accepted.txt` | Compares accepted experimental artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​default-against-accepted.txt` | Compares accepted default artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​builds.txt` | Records historical build guards. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​identities.txt` | Identifies historical closure artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​run.txt` | Records historical PR CI outcome. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​run-51630693640-production-hosted-ai-off.txt` | Preserves unavailable-job-log response. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​jobs.tsv` | Records historical PR job outcomes. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​check-runs.txt` | Records historical PR checks. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​run.txt` | Records historical main CI outcome. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​jobs.tsv` | Records historical main job outcomes. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​check-runs.txt` | Records historical main checks. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​summary.py` | Summarizes journey test reports. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​suite.sh` | Runs repository suites through a wrapper. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​spec.sh` | Runs journey tests against local artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​serve.mjs` | Serves journey-test artifacts locally. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​queue.sh` | Queues local verification commands. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​controls-run.sh` | Runs journey negative-control tests. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​build-three.sh` | Builds three Composer variants. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​build-one.sh` | Builds individual negative controls. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​shots.mjs` | Captures confirmation screenshots. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​bytes.sh` | Compares deletion storage across builds. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​bytes.mjs` | Captures normalized stored records. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​keep-pinched.txt` | Records zoomed repeated-cancellation results. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​keep-local.txt` | Records local-only cancellation results. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​keep-2.txt` | Records narrow and landscape cancellation results. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​keep-1.txt` | Records mobile and desktop cancellation results. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-reduced.txt` | Records reduced-motion repeated presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-pinched-3.txt` | Records triple-scale repeated presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-pinched-2.txt` | Records double-scale repeated presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-pinched-1.5.txt` | Records landscape pinch-zoom presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-own.txt` | Records presses with the journey editor open. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-local.txt` | Records local-only repeated presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-experimental.txt` | Records experimental repeated presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-default-3.txt` | Records additional viewport cases. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-default-2.txt` | Records mobile and landscape cases. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-default-1.txt` | Records narrow and desktop cases. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​first-cpu4.txt` | Records CPU-throttled repeated presses. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​after-delete-pinched.txt` | Records zoomed repeated confirmations. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​after-delete-local.txt` | Records local-only repeated confirmations. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​after-delete-experimental.txt` | Records experimental repeated confirmations. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​after-delete-cpu4.txt` | Records CPU-throttled repeated confirmations. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​after-delete-2.txt` | Records narrow and landscape confirmations. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​sweep/​after-delete-1.txt` | Records mobile and desktop confirmations. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​scrolled.txt` | Records interactions after scrolling. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​foot.txt` | Records page-bottom stability cases. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​bytes.txt` | Records storage-equivalence results. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​at-8289b1a/​keep.txt` | Preserves earlier cancellation regression evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​at-8289b1a/​delete.txt` | Preserves earlier confirmation results. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​isolation/​builds-main.txt` | Records baseline artifact builds. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​isolation/​builds-4fb5f06.txt` | Identifies tested correction artifacts. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​warn-never.txt` | Records missing-warning control failure. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​warn-never.diff` | Defines missing-warning control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​warn-always.txt` | Records unconditional-warning control failure. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​warn-always.diff` | Defines unconditional-warning control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d9-another-goes.txt` | Records wrong-journey deletion failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d9-another-goes.diff` | Defines wrong-journey deletion control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d8-not-said.txt` | Records missing-position-hint failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d8-not-said.diff` | Defines missing-position-hint control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d7-place-not-held.txt` | Records surface-selection stability failure. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d7-place-not-held.diff` | Defines surface-selection stability control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d7-comes-back.txt` | Records an undetected cancellation control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d7-comes-back.diff` | Defines stale-confirmation control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-place-not-held.txt` | Records post-deletion stability failure. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-place-not-held.diff` | Defines missing-space-reservation control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-page-not-held.txt` | Records page-height preservation failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-page-not-held.diff` | Defines missing-page-height control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-page-not-held-made-wrongly/​d6-page-not-held.txt` | Preserves an incorrectly constructed control run. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-page-not-held-made-wrongly/​d6-page-not-held.diff` | Preserves the incorrect control mutation. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-no-focus.txt` | Records post-deletion focus failure. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d6-no-focus.diff` | Defines missing-status-focus control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-scroll-into-view.txt` | Records automatic-scrolling failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-scroll-into-view.diff` | Defines automatic-scrolling control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-place-moves.txt` | Records button-position failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-place-moves.diff` | Defines missing-position-correction control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-drifts.txt` | Records cumulative-position drift failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-drifts.diff` | Defines fractional-position drift control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-always-below.txt` | Records fixed-below placement failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d5-always-below.diff` | Defines fixed-below placement control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d3-no-escape.txt` | Records missing-Escape failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d3-no-escape.diff` | Defines missing-Escape control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d3-focus-on-act.txt` | Records unsafe-initial-focus failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d3-focus-on-act.diff` | Defines destructive-initial-focus control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d3-focus-lost.txt` | Records focus-restoration failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d3-focus-lost.diff` | Defines missing-focus-restoration control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d2-delete-in-the-row.txt` | Records delete-button placement failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d2-delete-in-the-row.diff` | Defines delete-button alignment control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d2-act-at-the-end.txt` | Records confirmation-button separation failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d2-act-at-the-end.diff` | Defines confirmation-button alignment control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d1-keep-elsewhere.txt` | Records displaced-cancellation failures. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d1-keep-elsewhere.diff` | Defines displaced-cancellation control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d1-act-at-the-place.diff` | Defines destructive-repeat control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​ac8-old-name.txt` | Records stale-journey-name failure. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​ac8-old-name.diff` | Defines stale-journey-name control. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​ac1-at-once.diff` | Defines immediate-deletion control. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​verification/​loader-check.txt` | Records draft-loader acceptance behavior. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​tools/​manifests.sh` | Verifies assessment evidence manifests. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​tools/​cf.sh` | Reads assessment deployment snapshots. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​tools/​authority.sh` | Reads assessment authority configuration. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​README.md` | Indexes confirmation-safety evidence. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​production/​journey-delete.txt` | Identifies the existing served deletion behavior. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​README.md` | Indexes the original safety assessment. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​probes/​zz.config.ts` | Configures assessment browser probes. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​probes/​zz-local.config.ts` | Configures local-runner assessment probes. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​X.jsonl` | Records unconfirmed repeated removals. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​W.jsonl` | Records actions reached after step removal. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​U.jsonl` | Records unavailable undo behavior. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​L.jsonl` | Records local authority-dialog interactions. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​D.jsonl` | Records immediate journey deletion baseline. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​B.jsonl` | Records editing and simultaneous-confirmation cases. |
+| `e2e/​composer-journey-deletion.spec.ts` | This file's changes may not have been reviewed. |
+| `e2e/​composer-agent.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​REVIEW.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​variants.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-under-bar.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-twice.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-repeat.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-rename-open.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-put-back.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-put-back-own.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-pinch.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-other.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-again.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​summarise-after-keep.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-rename-open.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-put-back.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-lifted-first.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-hover.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-d1-trace.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-card-heights.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv2-again.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-under-bar.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-twice.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-repeat.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-reflow.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-pinch.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-pinch-trace.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-lib.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​rv-deliberate.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​resum-candidate.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-spec2.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-spec.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-rest2.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-rest.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-probes.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-originals.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​queue-new.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​production-read-only.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​make-trace-probe.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​controls.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​probes/​artifact-compare.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​revised-css-0.5-other-open-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​revised-css-0.5-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​revised-browser-0.5-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​zoom/​00bf1b1-css-0.5-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-3-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-2-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​under-bar/​revised-0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-3-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-2-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​twice/​revised-0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​summary-revised.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-3-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-2-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​repeat/​revised-0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​revised-b.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​revised-b-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​revised-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​revised-a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​main-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​main-a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​card-heights.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​172449a-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​rename-open/​172449a-a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​regression/​default-artifact-suites-at-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​reflow/​revised.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​reflow/​revised-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​summary-no-anchoring.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​revised-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​revised-no-anchoring-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​leaves-compared.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​put-back/​172449a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​production/​served-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​production/​reading-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​production/​reading-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​summary-revised.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-3.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-3-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-2-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​pinch/​revised-0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other2/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other2/​revised-b.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other2/​revised-b-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other2/​revised-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other2/​revised-a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other/​revised.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other/​revised-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other/​172449a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​other/​172449a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​nudge/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​nudge/​revised-by-12.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​nudge/​revised-by-12-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​nudge/​revised-by--12.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​nudge/​revised-by--12-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​revised-reduce.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​revised-reduce-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​revised-no-preference.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​revised-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​172449a-reduce.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​172449a-reduce-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​172449a-no-preference.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​172449a-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​00bf1b1-no-preference.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​lifted-first/​00bf1b1-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​identity/​probes-unchanged.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​identity/​manifests-at-536efd1e.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​hover/​revised.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​hover/​revised-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​hover/​172449a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​hover/​172449a-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​revised-reduce.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​revised-reduce-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​revised-no-preference.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​revised-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​172449a-reduce.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​172449a-reduce-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​172449a-no-preference.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​172449a-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​00bf1b1-reduce.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​00bf1b1-reduce-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​00bf1b1-no-preference.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap/​00bf1b1-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap-left/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap-left/​revised-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​gap-left/​172449a-no-preference-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​deliberate/​revised.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​deliberate/​revised-stored-after-removal.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​deliberate/​revised-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​d1-trace/​revised.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​d1-trace/​c17-on-revised.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​d1-trace/​c17-on-172449a.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​d1-trace/​c16-on-revised.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​d1-trace/​c16-on-172449a.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​old-c17-moved-further-than-it-takes.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​old-c16-not-brought-into-view.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n09-the-card-lifts.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n08-by-the-window-not-what-is-seen.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n07-not-brought-into-view-after-a-scroll.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n06-not-put-back-by-a-bare-press.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n05-put-back-however-it-is-left.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n04-put-back-though-the-person-scrolled.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n03-put-back-by-a-sum.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n02-focus-scrolls-when-given-back.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​n01-page-not-put-back.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​m2-the-window-not-what-is-seen.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​m1-focus-scrolls-on-asking.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​c17-moved-further-than-it-takes.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​c16-not-brought-into-view.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls/​at-00bf1b1.build.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​progress.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​old-c17-moved-further-than-it-takes.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​old-c16-not-brought-into-view.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n09-the-card-lifts.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n08-by-the-window-not-what-is-seen.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n07-not-brought-into-view-after-a-scroll.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n06-not-put-back-by-a-bare-press.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n05-put-back-however-it-is-left.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n04-put-back-though-the-person-scrolled.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n03-put-back-by-a-sum.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n02-focus-scrolls-when-given-back.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​n01-page-not-put-back.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​m2-the-window-not-what-is-seen.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​m1-focus-scrolls-on-asking.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​c17-moved-further-than-it-takes.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​controls-spec/​c16-not-brought-into-view.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​ci/​totals-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​ci/​job-159588971415.log.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​ci/​job-159588970991.log.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​ci/​ci-records.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​candidate-spec/​spec-at-536efd1-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​candidate-spec/​spec-at-536efd1-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​candidate-spec/​spec-at-172449a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​candidate-spec/​failing-first-compared.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​candidate-spec/​d19-at-00bf1b1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​artifacts/​local-main-against-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​artifacts/​local-172449a-against-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​artifacts/​experimental-main-against-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​artifacts/​experimental-172449a-against-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​artifacts/​default-main-against-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​artifacts/​default-172449a-against-536efd1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​after-keep/​revised-1-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​outputs/​after-keep/​revised-0-observations.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​project-deletion-safety-revisions-review/​LIMITATIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​ROADMAP.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​PROJECT-DELETION-SAFETY.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​prod_served.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​premerge.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​mirror.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​tools/​masked.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-served.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​cf-postmerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​production/​cf-final.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​post-merge/​sideways-only.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​post-merge/​automatic-review.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​manifests-premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​merge/​cf-premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​isolation/​default-against-main.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​identity/​manifests-at-the-closure.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​steps.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​run-51630693640-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​pr/​run-51630693640-protocol-p0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​steps.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​run-51680158810-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​run-51680158810-protocol-p0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​main/​run-51680158810-production-hosted-ai-off.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​project-deletion-safety-closure-evidence/​ci/​ci-history.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​JOURNEY-DELETION-SAFETY.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​wrapper.config.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​controls.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​tools/​controls-table.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​web.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​smoke.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​pnpm-test-and-typecheck.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​experimental-stopped-by-hand.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​experimental-preview-specs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​agent.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​regression/​agent-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​production/​before.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​production/​after.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​sweep.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​scrolled.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​lib.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​foot.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​baseline.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​probes/​after.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​spec-local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​spec-exp.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​spec-default-2.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​passing/​spec-default-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​isolation/​what-changed.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​isolation/​local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​isolation/​experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​isolation/​default.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​identity/​manifests-at-the-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​identity/​manifests-at-the-end.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​failing-first/​local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​failing-first/​final-default.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​failing-first/​exp.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​failing-first/​default.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​summary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​d1-act-at-the-place.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​controls/​ac1-at-once.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​baseline/​baseline-local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​baseline/​baseline-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​journey-deletion-safety-evidence/​baseline/​baseline-default.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​CONFIRMATION-SAFETY.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​verification/​recount.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​verification/​preserved.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​tools/​recount.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​tools/​mirror.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​tools/​loader-check.test.ts.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​production/​served-before-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​production/​served-after-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​production/​before.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​production/​after.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​identity/​manifests-at-the-start.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​confirmation-safety-evidence/​identity/​manifests-at-the-checkpoint.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​A6-DECISIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​probes/​zzlib.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​probes/​zz-ccsa.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​probes/​zz-b.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​S.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​R.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​P.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​near.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​N2.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​N.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​M.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​K.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​inv.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​edge.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​evidence/​observations/​A.jsonl` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​confirmation-safety-assessment/​CONFIRMATION-SAFETY-ASSESSMENT.md` | This file's changes may not have been reviewed. |
+| `apps/​composer/​app/​views/​preview-view.tsx` | This file's changes may not have been reviewed. |
+</details>
+
+<sub>Review effort: Balanced</sub>
+
+== inline comments
+5055343844 2026-12-25T13:43:07Z apps/composer/app/views/preview-view.tsx:343
+At `html { zoom: 0.5 }`, these assignments use scaled `getBoundingClientRect()` heights as unscaled `min-height` values, reserving only half the intended rendered height. Replacing the question with the shorter status can therefore move controls below it under subsequent presses. Convert both height measurements and the page's spare space to layout units before assigning these minima, and test repeated confirmation at this zoom.
+
+5055343861 2026-12-25T13:43:08Z apps/composer/app/views/preview-view.tsx:480
+Escape only cancels while focus is inside the flows row. With an editor already open, click “delete”, focus the flow-name or step-title input (the question remains open), then press Escape: the editor is a sibling of this row, so this handler never receives the event and the question stays open. Handle Escape on the containing Preview section while asking, preserving the editor draft.
+

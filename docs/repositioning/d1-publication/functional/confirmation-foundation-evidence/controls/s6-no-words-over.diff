@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 19:01:50.584602136 +0000
+@@ -291,7 +291,7 @@
+       for (const k of kinds) document.removeEventListener(k, away, true);
+     };
+   }, [answer]);
+-  if (!answer) return null;
++  if (!answer || answer.at) return null;
+   const { top, left, width, height } = answer.at;
+   const wide = Math.min(Math.max(width + 2 * GAP, 240), window.innerWidth);
+   return (

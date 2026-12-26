@@ -1,0 +1,52 @@
+== toast091: passed 20  
+== toast10: passed 20  
+
+Running 20 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (22.8s)
+  ✓   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.7s)
+  ✓   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.5s)
+  ✓   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (7.9s)
+  ✓   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (23.0s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.3s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.6s)
+  ✓   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (8.9s)
+  ✓   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (23.8s)
+  ✓  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.6s)
+  ✓  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.9s)
+  ✓  12 [composer-experimental] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (8.0s)
+  ✓  13 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (21.9s)
+  ✓  14 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.2s)
+  ✓  15 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.6s)
+  ✓  16 [composer-experimental] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (7.4s)
+  ✓  17 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (21.9s)
+  ✓  18 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.4s)
+  ✓  19 [composer-experimental] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.1s)
+  ✓  20 [composer-experimental] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (7.9s)
+
+  20 passed (5.5m)
+
+Running 20 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (22.1s)
+  ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.0s)
+  ✓   3 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (21.9s)
+  ✓   4 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (10.8s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (26.7s)
+  ✓   6 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (19.0s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.1s)
+  ✓   8 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (9.0s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (24.1s)
+  ✓  10 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.4s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.3s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (7.8s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (22.5s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (19.4s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (20.4s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (9.4s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard a draft 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (25.9s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Discard a draft 844x390 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.3s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:114:7 › 1440x900, by mouse › Q1 Discard a draft 1440x900 mouse (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.3s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:422:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (10.5s)
+
+  20 passed (6.6m)

@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/place.ts b/apps/composer/experimental/confirm/place.ts
+--- a/apps/composer/experimental/confirm/place.ts	2026-12-25 17:52:05.350557633 +0000
++++ b/apps/composer/experimental/confirm/place.ts	2026-12-25 18:57:22.484130353 +0000
+@@ -125,7 +125,7 @@
+     for (const top of tops) {
+       const stays = top === natural;
+       const covers = top <= last + 0.5 && top >= first - 0.5;
+-      if ((!stays && !covers) || !clear(down(s.acting, top), pressed)) continue;
++      if (!clear(down(s.acting, top), pressed)) continue;
+       const seen = (from: number, to: number) => top + from >= room.top - 0.5 && top + to <= room.foot + 0.5;
+       const tier = seen(0, s.height) ? (stays ? 0 : 1) : !covers ? 5 : seen(buttons.top, buttons.foot) ? BOTH : seen(says.top, says.foot) ? TOLD : 4;
+       const by = Math.abs(top - natural);

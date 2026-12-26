@@ -1,0 +1,31 @@
+
+Running 24 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W State Remove… 320x568 +0 (12.7s)
+  ✓   2 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W State Remove… 320x568 +1 (10.9s)
+  ✓   3 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Withdraw approval… 320x568 +0 (17.8s)
+  ✓   4 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Withdraw approval… 320x568 +1 (18.5s)
+  ✓   5 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Restore approval… 320x568 +0 (15.6s)
+  ✓   6 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Restore approval… 320x568 +1 (11.2s)
+  ✓   7 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Remove step… 320x568 +0 (12.4s)
+  ✓   8 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Remove step… 320x568 +1 (12.4s)
+  ✓   9 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Remove this screen… 320x568 +0 (13.9s)
+  ✓  10 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Remove this screen… 320x568 +1 (11.7s)
+  ✓  11 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W A data field's Remove 320x568 +0 (13.1s)
+  ✓  12 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W A data field's Remove 320x568 +1 (12.8s)
+  ✓  13 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Structure Remove 320x568 +0 (9.7s)
+  ✓  14 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Structure Remove 320x568 +1 (10.1s)
+  ✓  15 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Discard the outline 320x568 +0 (16.9s)
+  ✓  16 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Discard the outline 320x568 +1 (16.5s)
+  ✓  17 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Discard a draft 320x568 +0 (21.4s)
+  ✓  18 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Discard a draft 320x568 +1 (20.8s)
+  ✓  19 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Menu: Withdraw approval… 320x568 +0 (15.6s)
+  ✓  20 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Menu: Withdraw approval… 320x568 +1 (15.9s)
+  ✓  21 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Menu: Restore approval… 320x568 +0 (15.9s)
+  ✓  22 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Menu: Restore approval… 320x568 +1 (15.6s)
+  ✓  23 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Canvas: Restore approval… 320x568 +0 (16.3s)
+  ✓  24 [rv-091] › e2e/zz-review/zz-moved.spec.ts:38:5 › W Canvas: Restore approval… 320x568 +1 (16.3s)
+
+  Slow test file: [rv-091] › e2e/zz-review/zz-moved.spec.ts (5.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  24 passed (5.9m)

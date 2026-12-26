@@ -1,0 +1,5 @@
+== nc-s2-eight-px: passed 26  failed 4  
+  ✘   2 composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.9s)
+  ✘   5 composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard the outline 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (23.5s)
+  ✘   4 composer-confirmations.spec.ts:280:7 › tap 6 › Q4 Discard the outline 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.1s)
+  ✘   5 composer-confirmations.spec.ts:280:7 › tap 3 › Q4 Remove this screen… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.4s)

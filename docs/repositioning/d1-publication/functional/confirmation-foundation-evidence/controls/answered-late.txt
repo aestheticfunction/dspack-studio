@@ -1,0 +1,2 @@
+== nc-answered-late: passed 30  failed 1  
+  ✘   1 composer-confirmations.spec.ts:280:7 › tap 6 › Q4 State Remove… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.3s)

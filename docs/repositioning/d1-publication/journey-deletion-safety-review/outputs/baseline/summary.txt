@@ -1,0 +1,11 @@
+default@candidate-82f9452 (candidate-default.jsonl): one activation of 'delete' tried 40; reached 'delete' 40; of those the journey was deleted 0, a question was asked 40; sizes ['390x844']; by {'mouse': 10, 'tap': 10, 'Enter': 10, 'Space': 10}
+default@main-2cbb171 (main-default-1440.jsonl): one activation of 'delete' tried 80; reached 'delete' 70; of those the journey was deleted 70, a question was asked 0; sizes ['1440x900', '320x568']; by {'mouse': 15, 'tap': 15, 'Enter': 20, 'Space': 20}
+   did not reach 'delete' (it stood outside the window; the probe does not scroll): {('320x568', 'mouse', True, '-'): 5, ('320x568', 'tap', True, 'nothing'): 5} ; deleted among them: 0
+   deleted: stored records changed: {('local:composer.project.flows.rv-journeys changed',): 70}; focus afterwards: {'body': 70}; its editor was open with something typed in 30, and was closed afterwards in 30
+default@main-2cbb171 (main-default.jsonl): one activation of 'delete' tried 40; reached 'delete' 40; of those the journey was deleted 40, a question was asked 0; sizes ['390x844']; by {'mouse': 10, 'tap': 10, 'Enter': 10, 'Space': 10}
+   deleted: stored records changed: {('local:composer.project.flows.rv-journeys changed',): 40}; focus afterwards: {'body': 40}; its editor was open with something typed in 20, and was closed afterwards in 20
+experimental@main-2cbb171 (main-experimental.jsonl): one activation of 'delete' tried 80; reached 'delete' 80; of those the journey was deleted 80, a question was asked 0; sizes ['1440x900', '390x844']; by {'mouse': 20, 'tap': 20, 'Enter': 20, 'Space': 20}
+   deleted: stored records changed: {('local:composer.project.flows.rv-journeys changed',): 80}; focus afterwards: {'body': 80}; its editor was open with something typed in 40, and was closed afterwards in 40
+local-only@main-2cbb171 (main-local.jsonl): one activation of 'delete' tried 40; reached 'delete' 40; of those the journey was deleted 40, a question was asked 0; sizes ['1440x900']; by {'mouse': 10, 'tap': 10, 'Enter': 10, 'Space': 10}
+   deleted: stored records changed: {('local:composer.project.flows.rv-journeys changed',): 40}; focus afterwards: {'body': 40}; its editor was open with something typed in 20, and was closed afterwards in 20
+main, all three builds: tried 240, reached 'delete' 230, deleted on that one activation 230

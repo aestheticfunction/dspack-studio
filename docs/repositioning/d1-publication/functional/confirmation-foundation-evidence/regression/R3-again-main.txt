@@ -1,0 +1,43 @@
+
+Running 20 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.1s)
+  ✓   2 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.7s)
+  ✓   3 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.6s)
+  ✓   4 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.2s)
+  ✓   5 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (7.2s)
+  ✓   6 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.7s)
+  ✓   7 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.4s)
+  ✓   8 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (7.2s)
+  ✓   9 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.1s)
+  ✓  10 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.3s)
+  ✓  11 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.7s)
+  ✓  12 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.1s)
+  ✓  13 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.8s)
+  ✓  14 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (4.8s)
+  ✓  15 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (2.7s)
+  ✓  16 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (3.2s)
+  ✓  17 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (3.2s)
+  ✓  18 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (3.7s)
+  ✓  19 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (3.6s)
+  ✓  20 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (3.2s)
+
+  20 passed (2.4m)
+
+Running 4 tests using 1 worker, shard 2 of 3
+
+  ✓  1 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.0s)
+  ✓  2 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.2s)
+  ✓  3 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.4s)
+  ✓  4 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.7s)
+
+  4 passed (32.1s)
+
+Running 4 tests using 1 worker, shard 3 of 3
+
+  ✓  1 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.4s)
+  ✓  2 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.3s)
+  ✓  3 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (6.3s)
+  ✓  4 [composer-experimental] › e2e/composer-v6a.spec.ts:611:3 › V6a, refinements R1 to R3 › R3: Edit's scroll region is named for its screen (5.7s)
+
+  4 passed (31.4s)

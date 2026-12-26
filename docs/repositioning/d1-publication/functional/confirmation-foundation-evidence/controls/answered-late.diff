@@ -1,0 +1,19 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 19:09:20.019365889 +0000
+@@ -139,7 +139,6 @@
+         const id = live.current?.id;
+         if (!id) return; // answered already
+         const { top, left, width, height } = button.getBoundingClientRect();
+-        over();
+         const mine: Answer = { id, at: { top, left, width, height }, words, focus };
+         if (leaves) sayOver(mine);
+         else {
+@@ -147,6 +146,7 @@
+           said = me.current;
+         }
+         void Promise.resolve(run(byKey)).then((result) => {
++          over();
+           if (!result) return;
+           if (!leaves) setAnswer((a) => (a && a.at === mine.at ? { ...a, words: result } : a));
+           else if (page.answer === mine) sayOver({ ...mine, words: result });

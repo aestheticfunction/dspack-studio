@@ -1,0 +1,101 @@
+
+Running 4 tests using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (6.4s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (6.4s)
+  ✘  3 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.9s)
+  ✘  4 [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts (2.8s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -88
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-pre10-1/composer-inspector-safety--47fa2-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -88
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-pre10-1/composer-inspector-safety--2b1e1-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -98
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-pre10-1/composer-inspector-safety--fa044-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        16,
+    -   193,
+    -   141,
+    +   198,
+    +   146,
+        44,
+      ]
+
+      1363 |       await page.keyboard.press("Enter");
+      1364 |       await expect(keep, "focus opens on the safe button").toBeFocused();
+    > 1365 |       expect(await stand()).toEqual(own);
+           |                             ^
+      1366 |       await page.keyboard.press("Enter");
+      1367 |       await expect(page.getByTestId("withdraw-confirm"), "a second Enter cancels").toHaveCount(0);
+      1368 |
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1365:29
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-pre10-1/composer-inspector-safety--69192-ets-and-axe-hold-Enter-acts-composer-experimental-a2ui-1-0/error-context.md
+
+  4 failed
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts 

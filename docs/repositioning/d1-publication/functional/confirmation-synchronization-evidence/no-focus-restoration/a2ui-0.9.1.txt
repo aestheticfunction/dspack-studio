@@ -1,0 +1,233 @@
+
+Running 18 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.9s)
+  ✓   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.3s)
+  ✓   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✘   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.2s)
+  ✘   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.9s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 A data field's Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.7s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Structure Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✘   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.8s)
+  ✘   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (12.4s)
+  ✓  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✓  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.0s)
+  ✓  12 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.1s)
+  ✘  13 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.8s)
+  ✘  14 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  15 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 A data field's Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.9s)
+  ✓  16 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Structure Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.5s)
+  ✘  17 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.7s)
+  ✘  18 [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (12.3s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Ent-34c65-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Ent-16e89-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Ent-90081-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Ent-11742-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Spa-964f6-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Spa-03ace-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Spa-27a64-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "an element"
+    Received: "nothing"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      335 |             return e.isConnected && e.getClientRects().length > 0 && says ? "an element" : `not one a person can find: ${e.outerHTML.slice(0, 120)}`;
+      336 |           });
+    > 337 |         await expect.poll(focused, { message: "the focus is not lost" }).toBe("an element");
+          |                                                                          ^
+      338 |       });
+      339 |   });
+      340 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:337:74
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-sync-nofocus-1/composer-confirmations-Spa-cec9f-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  8 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+  10 passed (1.8m)

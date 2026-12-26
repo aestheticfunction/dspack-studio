@@ -1,0 +1,3 @@
+== nc-s6-no-words-over: passed 28  failed 2  
+  ✘   4 composer-confirmations.spec.ts:280:7 › tap 6 › Q4 Discard the outline 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✘   5 composer-confirmations.spec.ts:280:7 › tap 3 › Q4 Remove this screen… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.8s)

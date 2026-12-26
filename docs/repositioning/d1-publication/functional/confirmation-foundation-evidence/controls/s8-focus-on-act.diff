@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-25 18:38:16.928757498 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-25 19:03:22.861038315 +0000
+@@ -214,7 +214,7 @@
+     }
+     if (!away()) where.hidden = true;
+   }
+-  focusStill(safe);
++  focusStill(acting);
+   return { scroller, was, now: scroller.scrollTop };
+ }
+ 

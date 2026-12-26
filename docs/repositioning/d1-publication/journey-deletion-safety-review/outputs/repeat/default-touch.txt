@@ -1,0 +1,1 @@
+default@candidate-82f9452 [320x568t,390x844t,844x390t,360x740t] [plain,other-editor,own-editor,many] [natural,top,foot] no-preference: tried 816, asked 474, wrong 0, stored changed without asking 0, least sideways 92.1

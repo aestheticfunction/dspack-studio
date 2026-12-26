@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-25 20:35:04.618311585 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-25 20:42:32.488764207 +0000
+@@ -70,7 +70,7 @@
+   const seen = seenNow();
+   const box = page ? { top: parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0, bottom: window.innerHeight } : scroller.getBoundingClientRect();
+   // From the edges it stays at, not from what is seen: pinched, a bar that has not stopped yet can be at the top of that, and is moved by scrolling.
+-  let [top, foot] = [box.top, box.bottom];
++  let [top, foot] = [Math.max(seen.top, box.top), Math.min(seen.bottom, box.bottom)];
+   for (const bar of scroller.querySelectorAll(".cl-tabs, .cl-tt__row, .cl-bar, .bw-keep")) {
+     if (bar.contains(el) || el.contains(bar) || !bar.getClientRects().length || !sticky(bar)) continue;
+     const b = bar.getBoundingClientRect();

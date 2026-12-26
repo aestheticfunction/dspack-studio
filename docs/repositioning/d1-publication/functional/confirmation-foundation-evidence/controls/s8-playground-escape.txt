@@ -1,0 +1,2 @@
+== nc-s8-playground-escape: passed 30  failed 1  
+  ✘  15 composer-confirmations.spec.ts:532:1 › Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus is where it was (7.4s)

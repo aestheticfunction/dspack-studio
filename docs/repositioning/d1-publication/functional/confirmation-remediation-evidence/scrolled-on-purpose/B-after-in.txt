@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/zz-delib.spec.ts:10:144 › B 280x620 +0 (22.4s)
+  ✓  2 [rv-091] › e2e/zz-review/zz-delib.spec.ts:10:144 › B 280x620 +1 (23.4s)
+  ✓  3 [rv-091] › e2e/zz-review/zz-delib.spec.ts:10:144 › B 300x580 +0 (22.5s)
+  ✓  4 [rv-091] › e2e/zz-review/zz-delib.spec.ts:10:144 › B 300x580 +1 (23.6s)
+  ✓  5 [rv-091] › e2e/zz-review/zz-delib.spec.ts:10:144 › B 320x568 +0 (22.8s)
+  ✓  6 [rv-091] › e2e/zz-review/zz-delib.spec.ts:10:144 › B 320x568 +1 (22.9s)
+
+  6 passed (2.3m)

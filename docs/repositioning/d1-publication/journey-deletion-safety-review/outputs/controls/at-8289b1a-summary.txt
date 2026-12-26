@@ -1,0 +1,17 @@
+default@candidate-82f9452+preview-view-at-8289b1a (aim: keep): tried 170, asked 88, wrong 22; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 532; sizes ['1024x480', '390x844', '844x390']; states ['many', 'plain']; places ['foot', 'natural']; ways ['contact', 'mouse', 'tap']; motion ['no-preference']
+  asked, by n: 2: 22, 3: 20, 6: 22, 10: 24
+  asked, by gap: 0: 9, 10: 6, 20: 8, 30: 9, 40: 8, 60: 8, 90: 8, 150: 9, 250: 8, 350: 7, 1000: 8
+  asked, by hold: 0: 49, 40: 21, 80: 18
+  'Delete it' from the pressed box, sideways, where the question was left open: least 162.1 px (86 measured)
+  wrong, by what was reached: ('a:', 'export-catalog'): 12, ('flow-flow.rv-more-6',): 7, ('flow-flow.rv-refund',): 2, ('flow-flow.rv-more-7',): 1
+  wrong, by size, state, place: ('390x844', 'many', 'foot'): 8, ('844x390', 'plain', 'foot'): 8, ('1024x480', 'plain', 'natural'): 2, ('390x844', 'plain', 'natural'): 1, ('390x844', 'plain', 'foot'): 1, ('844x390', 'plain', 'natural'): 1, ('1024x480', 'plain', 'foot'): 1
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-zed: 6, flow-flow.rv-more-8: 6, flow-flow.rv-refund: 6
+default@candidate-82f9452+preview-view-at-8289b1a (aim: delete): tried 170, asked 94, wrong 0; anything stored changed in any sequence, asked or not: 0; journeys gone: 0
+  presses that arrived in asked sequences: 495; sizes ['1024x480', '390x844', '844x390']; states ['many', 'plain']; places ['foot', 'natural']; ways ['contact', 'mouse', 'tap']; motion ['no-preference']
+  asked, by n: 2: 24, 3: 21, 6: 24, 10: 25
+  asked, by gap: 0: 10, 10: 7, 20: 8, 30: 10, 40: 8, 60: 9, 90: 8, 150: 10, 250: 8, 350: 8, 1000: 8
+  asked, by hold: 0: 53, 40: 22, 80: 19
+  'Delete it' from the pressed box, sideways, where the question was left open: least 162.1 px (74 measured)
+  'Keep it' against the box first pressed: most 178 px apart
+  sequences that fell outside the button and reached another control (not counted): flow-flow.rv-zed: 6, flow-flow.rv-more-8: 6, flow-flow.rv-refund: 6

@@ -1,0 +1,39 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 12 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration c6dbadad at 2026-12-26T12:43:00.787Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✓   1 [composer-local] › e2e/composer-local-agents.spec.ts:117:1 › ready and eligible with the full key; screens in place but not eligible with the find-only key; each answer is its own key's (2.5s)
+[WebServer] composer-runner: seeded demonstration f19599ff at 2026-12-26T12:43:04.540Z
+  ✓   2 [composer-local] › e2e/composer-local-agents.spec.ts:166:1 › several blocked steps are all listed; v5 without a reviewed confirmation step; v4 stays offered; stop publishing v5 and v4 is selected again (3.4s)
+[WebServer] composer-runner: seeded demonstration e3be2a79 at 2026-12-26T12:43:07.868Z
+  ✓   3 [composer-local] › e2e/composer-local-agents.spec.ts:216:1 › published for A2UI 0.9.1 and not offered in 1.0; the 0.9.1 answer is kept for 0.9.1 (3.8s)
+[WebServer] composer-runner: seeded demonstration a0606b15 at 2026-12-26T12:43:12.076Z
+  ✓   4 [composer-local] › e2e/composer-local-agents.spec.ts:238:1 › staging first: a composition missing in one group; open the exact version; publish it to the intended group separately; observe that group (4.5s)
+[WebServer] composer-runner: seeded demonstration 046e805a at 2026-12-26T12:43:16.217Z
+  ✓   5 [composer-local] › e2e/composer-local-agents.spec.ts:292:1 › navigation opens only the exact version: a different v5 on this device is said, and nothing else is opened (4.3s)
+[WebServer] composer-runner: seeded demonstration 40d61dfc at 2026-12-26T12:43:20.698Z
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":true}
+[WebServer] composer-runner: faults: {"lose":null,"loseOnly":null,"offline":false}
+  ✓   6 [composer-local] › e2e/composer-local-agents.spec.ts:322:1 › a lost observation keeps the earlier answer, dated, as not current; Ask now recovers; a changed publication makes an answer old (3.6s)
+[WebServer] composer-runner: seeded demonstration 1101296b at 2026-12-26T12:43:24.222Z
+[WebServer] composer-runner: seeded demonstration df68a0dc at 2026-12-26T12:43:27.439Z
+  ✓   7 [composer-local] › e2e/composer-local-agents.spec.ts:348:1 › the demonstration changes: nothing asked before is drawn as this session's (4.5s)
+[WebServer] composer-runner: seeded demonstration 2cd98ff5 at 2026-12-26T12:43:29.083Z
+  ✓   8 [composer-local] › e2e/composer-local-agents.spec.ts:359:1 › switching group, key or A2UI version while an ask is in flight: the answer lands on its own identity only (4.2s)
+[WebServer] composer-runner: seeded demonstration 4cf223fd at 2026-12-26T12:43:32.753Z
+  ✓   9 [composer-local] › e2e/composer-local-agents.spec.ts:407:1 › the device's own evaluation stays, closed, under the group's answer; Agents and the Publish panel lead to each other (2.7s)
+[WebServer] composer-runner: seeded demonstration 51fcef62 at 2026-12-26T12:43:35.530Z
+  ✓  10 [composer-local] › e2e/composer-local-agents.spec.ts:440:3 › the Agents view at 1440 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone (3.5s)
+[WebServer] composer-runner: seeded demonstration 2b05bf97 at 2026-12-26T12:43:39.106Z
+  ✓  11 [composer-local] › e2e/composer-local-agents.spec.ts:440:3 › the Agents view at 820 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone (3.6s)
+[WebServer] composer-runner: seeded demonstration d7a0161f at 2026-12-26T12:43:42.804Z
+  ✓  12 [composer-local] › e2e/composer-local-agents.spec.ts:440:3 › the Agents view at 390 px: no axe finding, no overflow, keyboard to Ask now, targets of 24 px, and 44 px on a phone (3.5s)
+
+  12 passed (48.0s)

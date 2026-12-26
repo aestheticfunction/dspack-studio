@@ -11,7 +11,7 @@
  * - 1  A result is a draft artboard, with its pill, caption and outcome; no "Create", no starting points, no count line,
  *      no bridge paragraph. An example is never a draft.
  * - 2  One Keep, on the bar under the artboard; the list's draft rows have none. Keep keeps under the Inspector's name,
- *      into the step chosen there. Discard asks nothing; focus moves to the next draft, then to New….
+ *      into the step chosen there. Discard asks first (CSA-1); focus moves to the next draft, then to New….
  * - 3  A refused draft offers no Keep; its Inspector leads with why; the gate's code only under Technical details; where
  *      the gates do not let it be drawn, nothing is drawn.
  * - 4  New… is a modal dialog; Escape returns focus to New…; the guided first build and the empty press still hold.
@@ -152,7 +152,7 @@ test.describe("V6b criteria 1, 2 and 6: a draft artboard with one Keep", () => {
     await expect.poll(async () => (await storedFlows(page, id)).find((f) => f.id === "flow.teammate-1")!.steps.map((s) => s.surfaceId)).toEqual(["ex.kept-invite", "ex.kept-notify", second]);
   });
 
-  test("2: Discard asks nothing; focus moves to the next draft, then to New…", async ({ page }) => {
+  test("2: Discard asks first; focus moves to the next draft, then to New…", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await withModel(page, () => "structured-input", () => ok(surfaceOf("ex.expense-report-form")));
     await newProject(page, "Discard");
@@ -162,11 +162,13 @@ test.describe("V6b criteria 1, 2 and 6: a draft artboard with one Keep", () => {
     await expect(page.getByTestId("build-accept-2")).toBeVisible();
 
     await page.getByTestId("bw-draft-discard").click();
+    await page.getByTestId("bw-draft-discard-confirm").click();
     await expect(page.getByTestId("build-turn-2")).toHaveCount(0);
     await expect(page.getByTestId("build-turn-1")).toBeVisible();
     await expect.poll(() => focusedTestId(page)).toBe("build-turn-1");
 
     await page.getByTestId("bw-draft-discard").click();
+    await page.getByTestId("bw-draft-discard-confirm").click();
     await expect(page.getByTestId("build-turn-1")).toHaveCount(0);
     await expect(page.getByTestId("bw-new")).toBeFocused();
     await expect(page.getByTestId("bw-unkept")).toHaveCount(0);
@@ -454,6 +456,7 @@ test.describe("V6b M1: Try again repeats what made the draft, and never removes 
     // The draft the change was made from is discarded; the changed one is chosen again.
     await page.getByTestId("bw-unkept-1").click();
     await page.getByTestId("bw-draft-discard").click();
+    await page.getByTestId("bw-draft-discard-confirm").click();
     await expect(page.getByTestId("bw-unkept-1")).toHaveCount(0);
     await page.getByTestId("bw-unkept-2").click();
     await expect(page.getByTestId("build-turn-2")).toBeVisible();

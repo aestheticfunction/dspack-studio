@@ -1,0 +1,40 @@
+checked (UTC): 2026-12-25T13:33:51Z
+== PR ==
+#202 state open draft true merged false head 82f94527aee3e33c93b717945f9f7325594f479e (claude/friendly-ptolemy-grxcvv) base main 2cbb1718e8a2eaead6282da9544ed6231d932cda mergeable true mergeable_state clean commits 16
+reviews: 0; review comments: 0; issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches, by the API ==
+main: 2cbb1718e8a2eaead6282da9544ed6231d932cda
+claude/friendly-ptolemy-grxcvv: 82f94527aee3e33c93b717945f9f7325594f479e
+claude/funny-davinci-7y55ju: e639ab5cc186cbc14eb00e6ef2b83d82c4ac72af
+2cbb171 is an ancestor of the accepted head
+b7f4a6b is an ancestor of the accepted head
+4fb5f06 is an ancestor of the accepted head
+a455bd3 is an ancestor of the accepted head
+merge base: 2cbb1718e8a2eaead6282da9544ed6231d932cda; commits not on main: 16
+accepted head's tree: dfa7f198c2482c27317db50fbbdbd5e5ab13512c; a merge into main would give: dfa7f198c2482c27317db50fbbdbd5e5ab13512c
+== the independent review ==
+e639ab5cc186cbc14eb00e6ef2b83d82c4ac72af parents: 2cbb1718e8a2eaead6282da9544ed6231d932cda; subject: docs(review): independent acceptance review of PJS-1 (Production Journey Deletion Safety) at 82f9452; author date 2026-12-25T12:20:50+00:00
+verdict line: **ACCEPT.**; names head 82f94527aee3e33c93b717945f9f7325594f479e and base 2cbb1718e8a2eaead6282da9544ed6231d932cda
+paths it changes from its parent outside its directory: 0
+tracked files: 203; tree f8c2cd640ee2ac1f595fa5d83f5ee68098c4bcf5
+checksums 202/202 OK from a clean extract; files not listed: []
+present at the accepted head: 0 entries
+== unreviewed changes ==
+a455bd3..accepted head, paths outside docs/: 0
+2cbb1718e8a2eaead6282da9544ed6231d932cda..accepted head, paths outside docs/:
+   apps/composer/app/views/preview-view.tsx | 185 +++++++-
+   e2e/composer-agent.spec.ts               |  56 +++
+   e2e/composer-journey-deletion.spec.ts    | 734 +++++++++++++++++++++++++++++++
+   playwright.composer-smoke.config.ts      |   2 +-
+   4 files changed, 969 insertions(+), 8 deletions(-)
+== records (b7f4a6b against the accepted head), under docs/ outside PJS-1's evidence ==
+  21	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  291	0	docs/repositioning/d1-publication/functional/JOURNEY-DELETION-SAFETY.md
+  8	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories: 51, changed: 0
+== CI on the pull request ==
+51730966631 ci 82f9452 attempt 1 completed success pull_request 2026-12-25T05:19:45Z
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

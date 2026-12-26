@@ -1,0 +1,28 @@
+local: main 2cbb171 against candidate 82f9452: files 58 and 58; byte-identical under the same name 46; same name, different content 3; only in the first 9; only in the second 9
+  differs: 404.html (10065 and 10065 bytes)
+  differs: index.html (7891 and 7891 bytes)
+  differs: index.txt (4507 and 4507 bytes)
+  only in the first:  _next/static/aY5cbsr3VrfGd71qcv_4M/_buildManifest.js (505 bytes)
+  only in the first:  _next/static/aY5cbsr3VrfGd71qcv_4M/_ssgManifest.js (80 bytes)
+  only in the first:  _next/static/chunks/176.4a20576bedf583b2.js (710497 bytes)
+  only in the first:  _next/static/chunks/373.97c8557f13a1da40.js (62479 bytes)
+  only in the first:  _next/static/chunks/822.2038edb848d9cd6f.js (270280 bytes)
+  only in the first:  _next/static/chunks/app/layout-f1306695aafd724b.js (1345 bytes)
+  only in the first:  _next/static/chunks/app/page-45513bfb11a1ba95.js (3559 bytes)
+  only in the first:  _next/static/chunks/main-app-1e1167d3b1bdacf4.js (528 bytes)
+  only in the first:  _next/static/chunks/webpack-269930c39e435f40.js (5481 bytes)
+  only in the second: _next/static/RZ5jJgtXOIvbFk5wD66Nk/_buildManifest.js (505 bytes)
+  only in the second: _next/static/RZ5jJgtXOIvbFk5wD66Nk/_ssgManifest.js (80 bytes)
+  only in the second: _next/static/chunks/176.9852a93f0d76b973.js (715391 bytes)
+  only in the second: _next/static/chunks/373.9dce8e4ebd79eeba.js (62479 bytes)
+  only in the second: _next/static/chunks/822.a337cb0106d5e49b.js (270280 bytes)
+  only in the second: _next/static/chunks/app/layout-4849d71315caf5cb.js (1345 bytes)
+  only in the second: _next/static/chunks/app/page-37dad0ec0ff83438.js (3559 bytes)
+  only in the second: _next/static/chunks/main-app-fa138e382194f37f.js (530 bytes)
+  only in the second: _next/static/chunks/webpack-d5e8c218ced8e80e.js (5481 bytes)
+  first: 'flow-delete-confirm-' in 0 file(s): 
+  first: 'flow-keep-' in 0 file(s): 
+  first: 'flow-delete-' in 1 file(s): _next/static/chunks/176.4a20576bedf583b2.js
+  second: 'flow-delete-confirm-' in 1 file(s): _next/static/chunks/176.9852a93f0d76b973.js
+  second: 'flow-keep-' in 1 file(s): _next/static/chunks/176.9852a93f0d76b973.js
+  second: 'flow-delete-' in 1 file(s): _next/static/chunks/176.9852a93f0d76b973.js

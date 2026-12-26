@@ -1,0 +1,9 @@
+== nc-s5-page-not-returned: passed 22  failed 8  
+  ✘   2 composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (17.5s)
+  ✘   3 composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Remove step… 320x568 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (20.1s)
+  ✘   5 composer-confirmations.spec.ts:114:7 › 320x568, by tap › Q1 Discard the outline 320x568 tap (discard; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (19.4s)
+  ✘   6 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 State Remove… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (4.4s)
+  ✘   7 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Restore approval… 844x390 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.2s)
+  ✘   8 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Remove step… 844x390 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (9.2s)
+  ✘   9 composer-confirmations.spec.ts:114:7 › 844x390, by tap › Q1 Structure Remove 844x390 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (9.3s)
+  ✘  10 composer-confirmations.spec.ts:403:3 › the phone's sheet › Q5 state Remove… 390x844 (CSA-AC8): above the sheet's own button, which says Approve…, repeated taps ask for nothing but this (32.8s)

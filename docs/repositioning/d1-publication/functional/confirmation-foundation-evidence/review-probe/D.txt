@@ -1,0 +1,72 @@
+
+Running 12 tests using 1 worker, shard 1 of 4
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-dependents 320x568: the control pressed twice and many times at one place does not act (22.2s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-dependents 390x844: the control pressed twice and many times at one place does not act (22.0s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-dependents 844x390: the control pressed twice and many times at one place does not act (30.6s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-dependents 1440x900: the control pressed twice and many times at one place does not act (34.1s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-alone 320x568: the control pressed twice and many times at one place does not act (21.6s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-alone 390x844: the control pressed twice and many times at one place does not act (22.2s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-alone 844x390: the control pressed twice and many times at one place does not act (31.5s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D state-remove-alone 1440x900: the control pressed twice and many times at one place does not act (25.6s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-sample 320x568: the control pressed twice and many times at one place does not act (29.0s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-sample 390x844: the control pressed twice and many times at one place does not act (17.4s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-sample 844x390: the control pressed twice and many times at one place does not act (28.0s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-sample 1440x900: the control pressed twice and many times at one place does not act (16.3s)
+
+  Slow test file: [composer-experimental] › e2e/zz-accept-is.spec.ts (5.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  12 passed (5.0m)
+
+Running 12 tests using 1 worker, shard 2 of 4
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-project 320x568: the control pressed twice and many times at one place does not act (31.3s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-project 390x844: the control pressed twice and many times at one place does not act (31.2s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-project 844x390: the control pressed twice and many times at one place does not act (28.9s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D withdraw-project 1440x900: the control pressed twice and many times at one place does not act (19.8s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-sample 320x568: the control pressed twice and many times at one place does not act (28.7s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-sample 390x844: the control pressed twice and many times at one place does not act (16.6s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-sample 844x390: the control pressed twice and many times at one place does not act (28.9s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-sample 1440x900: the control pressed twice and many times at one place does not act (18.7s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-project 320x568: the control pressed twice and many times at one place does not act (32.0s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-project 390x844: the control pressed twice and many times at one place does not act (32.3s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-project 844x390: the control pressed twice and many times at one place does not act (30.4s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D restore-project 1440x900: the control pressed twice and many times at one place does not act (19.6s)
+
+  Slow test file: [composer-experimental] › e2e/zz-accept-is.spec.ts (5.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  12 passed (5.3m)
+
+Running 12 tests using 1 worker, shard 3 of 4
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 320x568: the control pressed twice and many times at one place does not act (18.9s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 390x844: the control pressed twice and many times at one place does not act (18.6s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 844x390: the control pressed twice and many times at one place does not act (16.7s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D playground-withdraw 1440x900: the control pressed twice and many times at one place does not act (13.9s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 320x568: the control pressed twice and many times at one place does not act (15.7s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 390x844: the control pressed twice and many times at one place does not act (15.4s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 844x390: the control pressed twice and many times at one place does not act (15.8s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-sample 1440x900: the control pressed twice and many times at one place does not act (15.0s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 320x568: the control pressed twice and many times at one place does not act (17.2s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 390x844: the control pressed twice and many times at one place does not act (17.6s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 844x390: the control pressed twice and many times at one place does not act (18.4s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-withdraw-project 1440x900: the control pressed twice and many times at one place does not act (18.1s)
+
+  12 passed (3.4m)
+
+Running 12 tests using 1 worker, shard 4 of 4
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 320x568: the control pressed twice and many times at one place does not act (16.6s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 390x844: the control pressed twice and many times at one place does not act (15.6s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 844x390: the control pressed twice and many times at one place does not act (16.0s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-sample 1440x900: the control pressed twice and many times at one place does not act (14.9s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 320x568: the control pressed twice and many times at one place does not act (17.2s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 390x844: the control pressed twice and many times at one place does not act (17.0s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 844x390: the control pressed twice and many times at one place does not act (17.4s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D menu-restore-project 1440x900: the control pressed twice and many times at one place does not act (16.4s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 320x568: the control pressed twice and many times at one place does not act (15.2s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 390x844: the control pressed twice and many times at one place does not act (14.4s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 844x390: the control pressed twice and many times at one place does not act (16.6s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › D: pressed again for real › D canvas-restore-sample 1440x900: the control pressed twice and many times at one place does not act (14.9s)
+
+  12 passed (3.2m)

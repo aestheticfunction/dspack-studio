@@ -1,0 +1,1110 @@
+
+Running 58 tests using 1 worker, shard 2 of 2
+
+  ✘   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 A data field's Remove 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.6s)
+  ✘   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Structure Remove 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.3s)
+  ✘   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Discard the outline 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.0s)
+  ✘   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Discard a draft 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.3s)
+  ✓   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 State Remove… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.1s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Withdraw approval… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.7s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Restore approval… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.0s)
+  ✘   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Remove step… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.4s)
+  ✘   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Remove this screen… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.2s)
+  ✘  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 A data field's Remove 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.3s)
+  ✘  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Structure Remove 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✘  12 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Discard the outline 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.8s)
+  ✘  13 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Discard a draft 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.1s)
+  ✘  14 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.0s)
+  ✘  15 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.2s)
+  ✘  16 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.7s)
+  ✓  17 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.5s)
+  ✘  18 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✓  19 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 A data field's Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.5s)
+  ✓  20 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Structure Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.5s)
+  ✘  21 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.0s)
+  ✘  22 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.2s)
+  ✘  23 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.6s)
+  ✘  24 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.2s)
+  ✘  25 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.5s)
+  ✓  26 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.0s)
+  ✘  27 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.5s)
+  ✓  28 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 A data field's Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.6s)
+  ✓  29 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Structure Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✘  30 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.6s)
+  ✘  31 [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  32 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 State Remove… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (5.5s)
+  ✓  33 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Withdraw approval… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (3.7s)
+  ✓  34 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Restore approval… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (3.7s)
+  ✓  35 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Remove step… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (5.6s)
+  ✓  36 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Remove this screen… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (4.7s)
+  ✓  37 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 A data field's Remove 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (5.9s)
+  ✓  38 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Structure Remove 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (2.6s)
+  ✘  39 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Discard the outline 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (7.1s)
+  ✘  40 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Discard a draft 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing (8.6s)
+  ✓  41 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 State Remove… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (4.8s)
+  ✓  42 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Withdraw approval… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (3.4s)
+  ✓  43 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Restore approval… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (3.8s)
+  ✘  44 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Remove step… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (3.6s)
+  ✓  45 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Remove this screen… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (4.7s)
+  ✓  46 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 A data field's Remove 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (5.7s)
+  ✓  47 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Structure Remove 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (4.2s)
+  ✘  48 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Discard the outline 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (6.7s)
+  ✘  49 [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Discard a draft 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing (8.6s)
+  ✘  50 [composer-experimental] › e2e/composer-confirmations.spec.ts:359:1 › Q4 the words after a removal (CSA-AC6): they stay until the checks run, and then no longer say that they need to (8.4s)
+  ✓  51 [composer-experimental] › e2e/composer-confirmations.spec.ts:374:1 › Q5 data fields 390x844 (CSA-AC8): one question at a time; what is typed in an open editor stays; from one to the next, nothing acts (6.6s)
+  ✘  52 [composer-experimental] › e2e/composer-confirmations.spec.ts:402:3 › the phone's sheet › Q5 state Remove… 390x844 (CSA-AC8): above the sheet's own button, which says Approve…, repeated taps ask for nothing but this (18.6s)
+  ✘  53 [composer-experimental] › e2e/composer-confirmations.spec.ts:421:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (8.1s)
+  ✘  54 [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 360x640 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (4.5s)
+  ✘  55 [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 390x844 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (4.6s)
+  ✘  56 [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (4.6s)
+  ✘  57 [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (4.6s)
+  ✘  58 [composer-experimental] › e2e/composer-confirmations.spec.ts:477:1 › Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus is where it was (7.4s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 A data field's Remove 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "add-data-field",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    + ]
+
+      305 |           const reached = (await hits(page)).filter((h) => h !== "-" && !c.acting.includes(`"${h}"`));
+      306 |           note(info, { p: "Q4", name, size, how, n, reached });
+    > 307 |           expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                  ^
+      308 |         }
+      309 |         const after = await c.items(page);
+      310 |         if (!APPROVALS.includes(name)) {
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:307:66
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-tap-58689-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Structure Remove 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "structure-ready@1.0.0",
+    + ]
+
+      305 |           const reached = (await hits(page)).filter((h) => h !== "-" && !c.acting.includes(`"${h}"`));
+      306 |           note(info, { p: "Q4", name, size, how, n, reached });
+    > 307 |           expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                  ^
+      308 |         }
+      309 |         const after = await c.items(page);
+      310 |         if (!APPROVALS.includes(name)) {
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:307:66
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-tap-bae8f-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Discard the outline 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="flow-plan-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="flow-plan-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-tap-07739-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Discard a draft 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="bw-draft-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-tap-f2f4a-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Remove step… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: pressed on, it changes nothing more
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"one\",\"title\":\"Step one\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in one.\"},{\"id\":\"three\",\"title\":\"Step three\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in three.\"},{\"id\":\"four\",\"title\":\"Step four\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in four.\"},{\"id\":\"five\",\"title\":\"Step five\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in five.\"},{\"id\":\"six\",\"title\":\"Step six\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in six.\"}]"
+    Received: "[{\"id\":\"three\",\"title\":\"Step three\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in three.\"},{\"id\":\"one\",\"title\":\"Step one\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in one.\"},{\"id\":\"four\",\"title\":\"Step four\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in four.\"},{\"id\":\"five\",\"title\":\"Step five\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in five.\"},{\"id\":\"six\",\"title\":\"Step six\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in six.\"}]"
+
+      302 |             for (let i = 0; i < 2; i++) await pressed(page, cdp, how, Math.max(1, x), y, 1, 0, 0);
+      303 |           await frames(page, 3);
+    > 304 |           expect(JSON.stringify(await c.items(page)), "pressed on, it changes nothing more").toBe(settledAt);
+          |                                                                                              ^
+      305 |           const reached = (await hits(page)).filter((h) => h !== "-" && !c.acting.includes(`"${h}"`));
+      306 |           note(info, { p: "Q4", name, size, how, n, reached });
+      307 |           expect(reached, "the controls that came to its place").toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:304:94
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-mou-74753-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Remove this screen… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "starter-ex.import-run-status",
+    + ]
+
+      305 |           const reached = (await hits(page)).filter((h) => h !== "-" && !c.acting.includes(`"${h}"`));
+      306 |           note(info, { p: "Q4", name, size, how, n, reached });
+    > 307 |           expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                  ^
+      308 |         }
+      309 |         const after = await c.items(page);
+      310 |         if (!APPROVALS.includes(name)) {
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:307:66
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-mou-bd61a-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 A data field's Remove 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   "add-data-field",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "new-field-name",
+    +   "add-data-field-form What it is called",
+    +   "new-field-name",
+    +   "add-data-field-form What it is called",
+    +   "new-field-name",
+    + ]
+
+      305 |           const reached = (await hits(page)).filter((h) => h !== "-" && !c.acting.includes(`"${h}"`));
+      306 |           note(info, { p: "Q4", name, size, how, n, reached });
+    > 307 |           expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                  ^
+      308 |         }
+      309 |         const after = await c.items(page);
+      310 |         if (!APPROVALS.includes(name)) {
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:307:66
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-mou-10701-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Structure Remove 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#new-search",
+    +   "structure-#choose",
+    +   "structure-#choose",
+    +   "structure-keys Keyboard shortcuts",
+    +   "structure-keys Keyboard shortcuts",
+    + ]
+
+      305 |           const reached = (await hits(page)).filter((h) => h !== "-" && !c.acting.includes(`"${h}"`));
+      306 |           note(info, { p: "Q4", name, size, how, n, reached });
+    > 307 |           expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                  ^
+      308 |         }
+      309 |         const after = await c.items(page);
+      310 |         if (!APPROVALS.includes(name)) {
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:307:66
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-mou-c409a-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Discard the outline 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="flow-plan-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="flow-plan-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-mou-70bc7-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Discard a draft 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="bw-draft-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-mou-ad5eb-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Ent-da376-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Ent-22c7d-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Ent-d9156-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Ent-16e89-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="flow-plan-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="flow-plan-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Ent-90081-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="bw-draft-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Ent-11742-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Spa-26b3a-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Spa-c3ae3-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Spa-3c0f2-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      317 |         }
+      318 |         // The focus is somewhere, and named: never lost to the page.
+    > 319 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      320 |       });
+      321 |   });
+      322 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:319:145
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Spa-03ace-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="flow-plan-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="flow-plan-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Spa-27a64-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  22) [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="bw-draft-discard-confirm"]')
+
+
+      286 |         await watched(page);
+      287 |         await page.locator(c.opener).click();
+    > 288 |         await expect(page.locator(c.acting)).toBeVisible();
+          |                                              ^
+      289 |         await frames(page, 3);
+      290 |         const a = (await boxOf(page, c.acting))!;
+      291 |         await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:288:46
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Spa-cec9f-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  23) [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Discard the outline 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="flow-plan-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="flow-plan-discard-confirm"]')
+
+
+      341 |           await brought(page, c.opener, down);
+      342 |           await page.locator(c.opener).click();
+    > 343 |           await expect(page.locator(c.acting)).toBeVisible();
+          |                                                ^
+      344 |           await frames(page, 3);
+      345 |           const s = (await boxOf(page, c.safe))!;
+      346 |           await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:343:48
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-the-61118-d-on-by-tap-changes-nothing-composer-experimental/error-context.md
+
+  24) [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Discard a draft 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="bw-draft-discard-confirm"]')
+
+
+      341 |           await brought(page, c.opener, down);
+      342 |           await page.locator(c.opener).click();
+    > 343 |           await expect(page.locator(c.acting)).toBeVisible();
+          |                                                ^
+      344 |           await frames(page, 3);
+      345 |           const s = (await boxOf(page, c.safe))!;
+      346 |           await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:343:48
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-the-7fc13-d-on-by-tap-changes-nothing-composer-experimental/error-context.md
+
+  25) [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Remove step… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing 
+
+    Error: pressed 3 times, 40 ms apart
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"one\",\"title\":\"Step one\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in one.\"},{\"id\":\"two\",\"title\":\"Step two\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in two.\"},{\"id\":\"three\",\"title\":\"Step three\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in three.\"},{\"id\":\"four\",\"title\":\"Step four\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in four.\"},{\"id\":\"five\",\"title\":\"Step five\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in five.\"},{\"id\":\"six\",\"title\":\"Step six\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in six.\"}]"
+    Received: "[{\"id\":\"one\",\"title\":\"Step one\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in one.\"},{\"id\":\"three\",\"title\":\"Step three\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in three.\"},{\"id\":\"two\",\"title\":\"Step two\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in two.\"},{\"id\":\"four\",\"title\":\"Step four\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in four.\"},{\"id\":\"five\",\"title\":\"Step five\",\"surfaceId\":\"ex.kept-invite\",\"description\":\"What happens in five.\"},{\"id\":\"six\",\"title\":\"Step six\",\"surfaceId\":\"ex.kept-notify\",\"description\":\"What happens in six.\"}]"
+
+      349 |           await page.waitForTimeout(40);
+      350 |           reached.push(...(await hits(page)).slice(1));
+    > 351 |           expect(JSON.stringify(await c.items(page)), `pressed ${n} times, ${gap} ms apart`).toBe(before);
+          |                                                                                              ^
+      352 |           if (name === "Structure Remove") continue; // a press that went on may have selected something else, or closed the drawer
+      353 |           await cancel(page, c);
+      354 |         }
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:351:94
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-the-6a991-on-by-mouse-changes-nothing-composer-experimental/error-context.md
+
+  26) [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Discard the outline 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="flow-plan-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="flow-plan-discard-confirm"]')
+
+
+      341 |           await brought(page, c.opener, down);
+      342 |           await page.locator(c.opener).click();
+    > 343 |           await expect(page.locator(c.acting)).toBeVisible();
+          |                                                ^
+      344 |           await frames(page, 3);
+      345 |           const s = (await boxOf(page, c.safe))!;
+      346 |           await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:343:48
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-the-b3abd-on-by-mouse-changes-nothing-composer-experimental/error-context.md
+
+  27) [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Discard a draft 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="bw-draft-discard-confirm"]')
+
+
+      341 |           await brought(page, c.opener, down);
+      342 |           await page.locator(c.opener).click();
+    > 343 |           await expect(page.locator(c.acting)).toBeVisible();
+          |                                                ^
+      344 |           await frames(page, 3);
+      345 |           const s = (await boxOf(page, c.safe))!;
+      346 |           await hits(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:343:48
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-the-42cda-on-by-mouse-changes-nothing-composer-experimental/error-context.md
+
+  28) [composer-experimental] › e2e/composer-confirmations.spec.ts:359:1 › Q4 the words after a removal (CSA-AC6): they stay until the checks run, and then no longer say that they need to 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('confirm-answer')
+    Expected: "The second state is removed. The checks need to run again."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('confirm-answer')
+
+
+      363 |   await page.getByTestId("state-remove-confirm").click();
+      364 |   const said = page.getByTestId("confirm-answer");
+    > 365 |   await expect(said).toHaveText("The second state is removed. The checks need to run again.");
+          |                      ^
+      366 |   await expect(said).toBeFocused();
+      367 |   await page.getByTestId("draft-run-checks").click();
+      368 |   await settled(page);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:365:22
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q4--89621-onger-say-that-they-need-to-composer-experimental/error-context.md
+
+  29) [composer-experimental] › e2e/composer-confirmations.spec.ts:402:3 › the phone's sheet › Q5 state Remove… 390x844 (CSA-AC8): above the sheet's own button, which says Approve…, repeated taps ask for nothing but this 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 59
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.75,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2596,
+    +       ],
+    +       "from": 641.140625,
+    +       "to": 240.140625,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2195,
+    +       ],
+    +     },
+    +   },
+    +   Object {
+    +     "down": 0.8,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2596,
+    +       ],
+    +       "from": 673.140625,
+    +       "to": 240.140625,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2163,
+    +       ],
+    +     },
+    +   },
+    +   Object {
+    +     "down": 0.85,
+    +     "notReturned": Object {
+    +       "back": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2596,
+    +       ],
+    +       "from": 704.140625,
+    +       "to": 240.140625,
+    +       "was": Array [
+    +         0,
+    +         0,
+    +         0,
+    +         2132,
+    +       ],
+    +     },
+    +   },
+    + ]
+
+      412 |     const c = CONTROLS["State Remove…"]!;
+      413 |     const { wrong, tried } = await repeated(page, "State Remove…", "tap", [0.5, 0.75, 0.8, 0.85]);
+    > 414 |     expect(wrong).toEqual([]);
+          |                   ^
+      415 |     expect(tried).toBeGreaterThan(10);
+      416 |     await expect(page.getByTestId("approve-confirm"), "approval was never asked about").toHaveCount(0);
+      417 |     expect(await asked(page, c)).toBe(false);
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:414:19
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-the-c6929-ps-ask-for-nothing-but-this-composer-experimental/error-context.md
+
+  30) [composer-experimental] › e2e/composer-confirmations.spec.ts:421:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid="state-remove"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for locator('[data-testid="state-remove"]')
+        14 × locator resolved to <button aria-expanded="false" data-testid="state-remove" class="cl-tool cl-states__remove">Remove…</button>
+           - unexpected value "inactive"
+
+
+      438 |   await page.keyboard.press("Escape");
+      439 |   await expect(page.locator(c.acting)).toHaveCount(0);
+    > 440 |   await expect(page.locator(c.opener)).toBeFocused();
+          |                                        ^
+      441 |   expect(Math.abs((await at()) - moved), "the panel stays where the person put it").toBeLessThanOrEqual(1);
+      442 |   expect(JSON.stringify(await c.items(page))).toBe(before);
+      443 | });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:440:40
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q5--acac7-ocus-and-nothing-is-changed-composer-experimental/error-context.md
+
+  31) [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 360x640 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+
+    Error: withdraw: readings with it under the item
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      468 |     note(info, { p: "Q6", size, under });
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+    > 470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+          |                                                                         ^
+      471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+      472 |     }
+      473 |   });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:470:73
+
+    Error: withdraw: the nearest it came
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 35.4
+    Received:    -43.7
+
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+      470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+    > 471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+          |                                                               ^
+      472 |     }
+      473 |   });
+      474 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:471:63
+
+    Error: restore: readings with it under the item
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      468 |     note(info, { p: "Q6", size, under });
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+    > 470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+          |                                                                         ^
+      471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+      472 |     }
+      473 |   });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:470:73
+
+    Error: restore: the nearest it came
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 35.4
+    Received:    -31.1
+
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+      470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+    > 471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+          |                                                               ^
+      472 |     }
+      473 |   });
+      474 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:471:63
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q6--79a0b-from-the-moment-it-is-there-composer-experimental/error-context.md
+
+  32) [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 390x844 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+
+    Error: withdraw: readings with it under the item
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      468 |     note(info, { p: "Q6", size, under });
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+    > 470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+          |                                                                         ^
+      471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+      472 |     }
+      473 |   });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:470:73
+
+    Error: withdraw: the nearest it came
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 35.4
+    Received:    -13.5
+
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+      470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+    > 471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+          |                                                               ^
+      472 |     }
+      473 |   });
+      474 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:471:63
+
+    Error: restore: the nearest it came
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 35.4
+    Received:    5.7
+
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+      470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+    > 471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+          |                                                               ^
+      472 |     }
+      473 |   });
+      474 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:471:63
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q6--7465d-from-the-moment-it-is-there-composer-experimental/error-context.md
+
+  33) [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+
+    Error: restore: readings with it under the item
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      468 |     note(info, { p: "Q6", size, under });
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+    > 470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+          |                                                                         ^
+      471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+      472 |     }
+      473 |   });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:470:73
+
+    Error: restore: the nearest it came
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 35.4
+    Received:    -22.1
+
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+      470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+    > 471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+          |                                                               ^
+      472 |     }
+      473 |   });
+      474 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:471:63
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q6--8aebd-from-the-moment-it-is-there-composer-experimental/error-context.md
+
+  34) [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+
+    Error: restore: readings with it under the item
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      468 |     note(info, { p: "Q6", size, under });
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+    > 470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+          |                                                                         ^
+      471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+      472 |     }
+      473 |   });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:470:73
+
+    Error: restore: the nearest it came
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 35.4
+    Received:    -10.6
+
+      469 |     for (const [which, s] of Object.entries(under) as Array<[string, { under: number; nearest: number }]>) {
+      470 |       expect.soft(s.under, `${which}: readings with it under the item`).toBe(0);
+    > 471 |       expect.soft(s.nearest, `${which}: the nearest it came`).toBeGreaterThanOrEqual(CLEAR - 0.6);
+          |                                                               ^
+      472 |     }
+      473 |   });
+      474 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:471:63
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q6--6f63b-from-the-moment-it-is-there-composer-experimental/error-context.md
+
+  35) [composer-experimental] › e2e/composer-confirmations.spec.ts:477:1 › Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus is where it was 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('pg-withdraw-confirm-button')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for getByTestId('pg-withdraw-confirm-button')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      489 |   await expect(page.getByRole("button", { name: "Cancel", exact: true })).toBeFocused();
+      490 |   await page.keyboard.press("Escape");
+    > 491 |   await expect(page.getByTestId("pg-withdraw-confirm-button")).toHaveCount(0);
+          |                                                                ^
+      492 |   await expect(withdraw).toBeVisible();
+      493 |   await expect(withdraw).toBeFocused();
+      494 |   for (const key of ["Enter", "Space"]) {
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:491:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-ff-2/composer-confirmations-Q7--59f71-d-the-focus-is-where-it-was-composer-experimental/error-context.md
+
+  35 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 A data field's Remove 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Structure Remove 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Discard the outline 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › tap 3 › Q4 Discard a draft 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Remove step… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Remove this screen… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 A data field's Remove 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Structure Remove 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Discard the outline 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › mouse 6 › Q4 Discard a draft 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:279:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Discard the outline 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 320x568 › Q4 Discard a draft 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Remove step… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Discard the outline 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:327:7 › the safe choice, 1440x900 › Q4 Discard a draft 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:359:1 › Q4 the words after a removal (CSA-AC6): they stay until the checks run, and then no longer say that they need to 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:402:3 › the phone's sheet › Q5 state Remove… 390x844 (CSA-AC8): above the sheet's own button, which says Approve…, repeated taps ask for nothing but this 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:421:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 360x640 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 390x844 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:448:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:477:1 › Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus is where it was 
+  23 passed (5.5m)

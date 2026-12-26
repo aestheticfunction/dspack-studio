@@ -13,7 +13,9 @@
  *   here to change it with the editing that already exists.
  * - What a person types is not data: it is declared on a text field, under "What a person types", and listed apart.
  */
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { focusStill } from "../confirm/put";
+import { Answered, Ask, useQuestion } from "../confirm/question";
 import { DATA_FIELD_DEFAULTS, dataFieldKind, dataFieldSpec, dataFieldStanding, declareDataField, removeDataField, type CompositionDefinition, type DataFieldDeclaration, type DataFieldKind, type ItemFieldDeclaration } from "@dspack-studio/composer-core/compositions";
 import { plainDataIssue } from "./authoring";
 import { declarationProblem, fieldLabel, fieldNameFrom, fieldSummary, KIND_LABEL, removalRefusal, usePlaces } from "./data-fields";
@@ -89,35 +91,33 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
   const [adding, setAdding] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<{ name: string; text: string } | null>(null);
-  const [confirming, setConfirming] = useState<string | null>(null);
+  const question = useQuestion();
+  /** Where in the list the last field that was asked to go stood: what was done is said there. */
+  const [gone, setGone] = useState(0);
   const addButton = useRef<HTMLButtonElement>(null);
-  const keep = useRef<HTMLButtonElement>(null);
   const refusalRef = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (confirming) keep.current?.focus();
-  }, [confirming]);
   useEffect(() => {
     if (refusal) refusalRef.current?.scrollIntoView?.({ block: "nearest" });
   }, [refusal]);
   const focusAdd = () => setTimeout(() => addButton.current?.focus(), 0);
 
-  const askRemove = (name: string) => {
+  const askRemove = (name: string, ask: () => void) => {
     setSaid(null);
     const refused = removalRefusal(definition, name);
-    if (refused) {
-      setConfirming(null);
-      return setRefusal({ name, text: refused });
-    }
-    setRefusal(null);
-    setConfirming(name);
+    setRefusal(refused ? { name, text: refused } : null);
+    if (refused) return question.drop();
+    ask();
   };
-  const remove = async (name: string) => {
+  const remove = async (name: string, byKey: boolean) => {
+    setGone(definition.data.findIndex((spec) => String(spec.name) === name));
     const refused = await edit((d) => removeDataField(d, name));
-    setConfirming(null);
-    if (refused) return setRefusal({ name, text: refused });
-    setSaid(`“${fieldLabel(name)}” was removed, with its value in ${definition.scenarios.length === 1 ? "the example" : "each example"}. The checks need to run again.`);
-    focusAdd();
+    if (refused) return `“${fieldLabel(name)}” was not removed: ${refused}`;
+    // On to what can be done next. By a pointer the page stays: scrolled, it would bring something else under it.
+    if (byKey) focusAdd();
+    else focusStill(addButton.current);
+    return `“${fieldLabel(name)}” was removed, with its value in ${definition.scenarios.length === 1 ? "the example" : "each example"}. The checks need to run again.`;
   };
+  const answered = (at: number) => at === Math.min(gone, definition.data.length) && <Answered q={question} className="cl-ok" testId="data-fields-said" />;
 
   return (
     <div className="cl-df" data-testid="data-fields">
@@ -130,19 +130,21 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
         </p>
       ) : (
         <ul className="cl-df__list">
-          {definition.data.map((spec) => {
+          {definition.data.map((spec, at) => {
             const name = String(spec.name);
             const label = fieldLabel(name);
             const s = standing.find((x) => x.name === name);
             const uses = usePlaces(definition, name);
             return (
-              <li key={name} className="cl-df__item" data-testid={`data-field-${name}`}>
+              <Fragment key={name}>
+              {answered(at) && <li>{answered(at)}</li>}
+              <li className="cl-df__item" data-testid={`data-field-${name}`}>
                 <div className="cl-df__head">
                   <div className="cl-df__what">
                     <strong>{label}</strong>
                     <span className="cl-df__kind">{fieldSummary(spec)}</span>
                   </div>
-                  <button type="button" className="cl-tool" onClick={() => askRemove(name)} aria-label={`Remove the data field “${label}”`} aria-describedby={refusal?.name === name ? `cl-df-refusal-${name}` : undefined} data-testid={`data-field-${name}-remove`}>
+                  <button type="button" className="cl-tool" {...question.asks(name, "under")} onClick={(e) => askRemove(name, () => question.asks(name, "under").onClick(e))} aria-expanded={question.asked === name} aria-label={`Remove the data field “${label}”`} aria-describedby={refusal?.name === name ? `cl-df-refusal-${name}` : undefined} data-testid={`data-field-${name}-remove`}>
                     Remove
                   </button>
                 </div>
@@ -173,29 +175,17 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
                     Not read from each item yet: {s.unread!.map(fieldLabel).join(", ")}.
                   </p>
                 )}
-                {confirming === name && (
-                  <div className="cl-df__confirm" role="group" aria-label={`Remove “${label}”?`} data-testid={`data-field-${name}-confirm`}>
-                    <p className="cl-text">
-                      Remove “{label}”? Its value is removed from {definition.scenarios.length === 1 ? "the example" : `each of the ${definition.scenarios.length} examples`} too.
-                    </p>
-                    <div className="cl-df__actions">
-                      <button
-                        type="button"
-                        className="cl-tool"
-                        ref={keep}
-                        onClick={() => {
-                          setConfirming(null);
-                          setTimeout(() => document.querySelector<HTMLElement>(`[data-testid="data-field-${name}-remove"]`)?.focus(), 0);
-                        }}
-                        data-testid={`data-field-${name}-keep`}
-                      >
-                        Keep it
-                      </button>
-                      <button type="button" className="cl-tool cl-tool--danger" onClick={() => void remove(name)} data-testid={`data-field-${name}-remove-confirm`}>
-                        Remove the field
-                      </button>
-                    </div>
-                  </div>
+                {question.asked === name && (
+                  <Ask
+                    q={question}
+                    title={`Remove “${label}”?`}
+                    act={{ label: "Remove the field", run: (byKey) => remove(name, byKey), doing: `Removing “${label}”…`, focusElsewhere: !adding, className: "cl-tool cl-tool--danger", testId: `data-field-${name}-remove-confirm` }}
+                    keep={{ label: "Keep it", className: "cl-tool", testId: `data-field-${name}-keep` }}
+                    className="cl-df__confirm"
+                    testId={`data-field-${name}-confirm`}
+                  >
+                    Its value is removed from {definition.scenarios.length === 1 ? "the example" : `each of the ${definition.scenarios.length} examples`} too.
+                  </Ask>
                 )}
                 {refusal?.name === name && (
                   <p className="cl-field__error" role="alert" id={`cl-df-refusal-${name}`} ref={refusalRef} data-testid={`data-field-${name}-refusal`}>
@@ -203,10 +193,12 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
                   </p>
                 )}
               </li>
+              </Fragment>
             );
           })}
         </ul>
       )}
+      {answered(definition.data.length)}
       {said && (
         <p className="cl-ok" role="status" data-testid="data-fields-said">
           {said}
@@ -231,7 +223,8 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
           onClick={() => {
             setSaid(null);
             setRefusal(null);
-            setConfirming(null);
+            question.drop();
+            question.hush();
             setAdding(true);
           }}
           data-testid="add-data-field"
@@ -494,8 +487,7 @@ export const DATA_FIELDS_CSS = `
 .cl-df__use { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .cl-df__use--none { color: var(--fg-dim); }
 .cl-df__use .cl-link { text-align: left; }
-.cl-df__confirm { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
-.cl-df__confirm .cl-text { margin: 0; }
+.cl-df__confirm { border-top: 1px solid var(--line); padding-top: 6px; }
 .cl-df__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cl-df__form { border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; gap: 4px; min-width: 0; }
 .cl-df__itemfields { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 8px; }

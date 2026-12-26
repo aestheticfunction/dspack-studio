@@ -1,0 +1,124 @@
+
+Running 4 tests using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (7.6s)
+  ✘  2 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (6.4s)
+  ✘  3 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (6.4s)
+  ✓  4 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (7.0s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 51
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "away": 36.53125,
+    +     "down": 0.82,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": -0.2,
+    +   },
+    +   Object {
+    +     "away": 73.53125,
+    +     "down": 0.76,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": -0.2,
+    +   },
+    +   Object {
+    +     "away": 36.53125,
+    +     "down": 0.82,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "away": 73.53125,
+    +     "down": 0.76,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "away": 36.53125,
+    +     "down": 0.82,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": 0.25,
+    +   },
+    +   Object {
+    +     "away": 73.53125,
+    +     "down": 0.76,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": 0.25,
+    +   },
+    +   Object {
+    +     "away": 53.6875,
+    +     "down": 0.76,
+    +     "not": Array [],
+    +     "side": -78,
+    +     "wider": 0.5,
+    +   },
+    + ]
+
+      621 |     }
+      622 |     note(info, { q: "Q8", size, least });
+    > 623 |     expect(wrong).toEqual([]);
+          |                   ^
+      624 |   });
+      625 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:623:19
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-beside-not-kept-1/composer-confirmations-Q8--4a9b7-stion-stands-as-a-pointer-s-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -78
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-beside-not-kept-1/composer-inspector-safety--47fa2-nd-both-buttons-are-in-view-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -78
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-beside-not-kept-1/composer-inspector-safety--2b1e1-nd-both-buttons-are-in-view-composer-experimental/error-context.md
+
+  3 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+  1 passed (32.1s)

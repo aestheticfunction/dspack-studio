@@ -1,0 +1,1 @@
+default@candidate-82f9452 [390x844,844x390,1024x768] x [1.5,2,3]: tried 153, asked 153, wrong 0; asking moved what is seen sideways 0; "Delete it" outside what is seen 69, said so 69, said wrongly 0; Tab from "Keep it" showed it 35 of 39; drawn to and deleted on purpose 22 of 22

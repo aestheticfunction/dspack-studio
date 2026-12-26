@@ -1,0 +1,1 @@
+default@candidate-82f9452 [390x844t,1024x480] [plain,own-editor] [natural,top,foot] reduce: tried 153, asked 70, wrong 0, stored changed without asking 0, least sideways 162.1

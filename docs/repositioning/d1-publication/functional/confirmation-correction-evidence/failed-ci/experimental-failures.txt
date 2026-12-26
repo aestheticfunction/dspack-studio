@@ -1,0 +1,306 @@
+##[group]Run pnpm --filter composer build:experimental
+pnpm --filter composer build:experimental
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+##[endgroup]
+
+> composer@0.1.0 build:experimental /home/runner/work/dspack-studio/dspack-studio/apps/composer
+> pnpm --filter @dspack-studio/shadcn-renderers --filter @dspack-studio/shadcn-form-renderers build:css && node scripts/demo-assets.mjs && NEXT_PUBLIC_COMPOSER_EXPERIMENTAL=1 COMPOSER_OUT_DIR=out-experimental next build
+
+Scope: 2 of 20 workspace projects
+../../packages/shadcn-renderers build:css$ tailwindcss -i src/styles.css -o dist/shadcn.css --minify
+../../packages/shadcn-renderers build:css: ≈ tailwindcss v4.3.2
+../../packages/shadcn-renderers build:css: Done in 81ms
+../../packages/shadcn-renderers build:css: Done
+../../packages/shadcn-form-renderers build:css$ tailwindcss -i src/styles.css -o dist/shadcn-forms.css --minify
+../../packages/shadcn-form-renderers build:css: ≈ tailwindcss v4.3.2
+../../packages/shadcn-form-renderers build:css: Done in 61ms
+../../packages/shadcn-form-renderers build:css: Done
+[composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+   ▲ Next.js 15.3.2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 23.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/3) ...
+ ✓ Exporting (3/3)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.32 kB         104 kB
+└ ○ /_not-found                            984 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/306-7c60e70206ebc56c.js       46.7 kB
+  ├ chunks/fa638812-11ea60f7d26df845.js  53.2 kB
+  └ other shared chunks (total)          3.02 kB
+
+
+○  (Static)  prerendered as static content
+
+##[group]Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+pnpm exec playwright test --config playwright.composer-experimental.config.ts
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+##[endgroup]
+
+Running 1836 tests using 2 workers
+··············································································[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":75}}
+··[shadcn/ui v3 a11y, information only] {"block":"records-table","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":568}}
+
+··[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+··[shadcn/ui v3 a11y, information only] {"block":"auth-form","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+··[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"example","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·[shadcn/ui v3 a11y, information only] {"block":"guide-steps","variant":"max","axe1280":[],"headings":1,"axe320":[],"reflow320":{"pageOverflow":0,"canvasOverflow":0}}
+·········································································
+················································································
+················································································
+················································································
+················································································
+················································································
+················································································
+············FF·F··························F·····································
+················································································
+················································································
+······························································V5 budget: {"counts":{"12":{"strip":{"mounted":6,"stageElements":531},"overview":{"mounted":12,"stageElements":831}},"20":{"strip":{"mounted":6,"stageElements":598},"overview":{"mounted":20,"stageElements":1368}}},"medians":{"12":{"strip":60.89999999990687,"overview":353.25000000046566},"20":{"strip":60.49999999953434,"overview":577.1000000000931}},"ratio":{"strip":0.9934318554946939,"overview":1.6336871903731986}}
+··················
+················································································
+················································································
+················································································
+················································································
+················································································
+·········································································°······
+···········°·°··············°°··················································
+················································································
+······················FF·F··························F···························
+················································································
+············································································
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -88
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: test-results/composer-inspector-safety--47fa2-nd-both-buttons-are-in-view-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -88
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: test-results/composer-inspector-safety--2b1e1-nd-both-buttons-are-in-view-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -98
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: test-results/composer-inspector-safety--fa044-nd-both-buttons-are-in-view-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        16,
+    -   193,
+    -   141,
+    +   198,
+    +   146,
+        44,
+      ]
+
+      1363 |       await page.keyboard.press("Enter");
+      1364 |       await expect(keep, "focus opens on the safe button").toBeFocused();
+    > 1365 |       expect(await stand()).toEqual(own);
+           |                             ^
+      1366 |       await page.keyboard.press("Enter");
+      1367 |       await expect(page.getByTestId("withdraw-confirm"), "a second Enter cancels").toHaveCount(0);
+      1368 |
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1365:29
+
+    Error Context: test-results/composer-inspector-safety--69192-ets-and-axe-hold-Enter-acts-composer-experimental/error-context.md
+
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -88
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: test-results/composer-inspector-safety--47fa2-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -88
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: test-results/composer-inspector-safety--2b1e1-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: canvas: and in no column of it
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   -98
+
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+    > 1284 |         if (which === "canvas") expect.soft(Math.min(...by.map(apart)), `${which}: and in no column of it`).toBeGreaterThan(0);
+           |                                                                                                             ^
+      1285 |       }
+      1286 |     });
+      1287 |   test("C1 640x360 (IX-AC4): Restore approval… on the canvas: the restoring button is clear of it; pressed twice, nothing is restored", async ({ page }, info) => {
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1284:109
+
+    Error Context: test-results/composer-inspector-safety--fa044-nd-both-buttons-are-in-view-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        16,
+    -   193,
+    -   141,
+    +   198,
+    +   146,
+        44,
+      ]
+
+      1363 |       await page.keyboard.press("Enter");
+      1364 |       await expect(keep, "focus opens on the safe button").toBeFocused();
+    > 1365 |       expect(await stand()).toEqual(own);
+           |                             ^
+      1366 |       await page.keyboard.press("Enter");
+      1367 |       await expect(page.getByTestId("withdraw-confirm"), "a second Enter cancels").toHaveCount(0);
+      1368 |
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-inspector-safety.spec.ts:1365:29
+
+    Error Context: test-results/composer-inspector-safety--69192-ets-and-axe-hold-Enter-acts-composer-experimental-a2ui-1-0/error-context.md
+
+  8 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+    [composer-experimental-a2ui-1.0] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts 
+  5 skipped
+  1823 passed (1.5h)
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@v4
+with:
+  name: playwright-report
+  path: playwright-report/
+  retention-days: 7
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+##[endgroup]
+(node:61048) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+##[warning]No files were found with the provided path: playwright-report/. No artifacts will be uploaded.
+Post job cleanup.
+Pruning is unnecessary.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/4fe4d4f7-d728-4599-8a99-32338372ac27' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

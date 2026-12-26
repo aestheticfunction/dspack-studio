@@ -1,0 +1,1 @@
+default@candidate-82f9452: one activation of "delete": tried 40, journey deleted 0, a question asked 40

@@ -1008,3 +1008,94 @@ The product owner accepted CSA-0 at `b7f4a6b` and authorized **PJS-1 only**. Sec
 | Authorized | A draft pull request; ordinary branch preview uploads |
 | Not authorized | CSA-1 to CSA-4; a change to storage, authority, execution, publication, approval semantics, thresholds or workflows; a merge, a production deployment, activation |
 | Stop | Independent acceptance |
+
+## 37. PJS-1 accepted with PJS-AC4 qualified, and closed; the placement of the two discards; CSA-4 deferred (25 December 2026)
+
+The product owner accepted the independent review of pull request 202 ([../journey-deletion-safety-review/REVIEW.md](../journey-deletion-safety-review/REVIEW.md), `e639ab5c`, ACCEPT) and authorized its merge, pinned to `82f94527aee3e33c93b717945f9f7325594f479e`, the ordinary production deployment that results, and the formal closure. Section 36 stands as written.
+
+It merged as `73948438`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51793136043). Production serves it (`7b69fae6`). The increment is closed ([JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17).
+
+| | Decision |
+|---|---|
+| **CS-5** | **Corrected, accepted and in production** |
+| **O-1** | A retained limitation, under A8. **PJS-AC4 is accepted with that one exception; not unconditionally satisfied**: on a pinched page, Tab does not always bring "Delete it" wholly into view |
+| **O-2** | The record corrected by addition. The missing test is kept for the next authorized change to that spec |
+| **O-3** | Accepted |
+| **O-4** | **An inherited data-integrity concern about concurrent saves, outside PJS-1.** Its relevance to the workflows intended for Pilot A is to be assessed at the reliability checkpoint, beside that checkpoint's six items. No correction |
+| **O-5** | Carried under A8 |
+| **O-6** | The baseline figures corrected by addition |
+| **JD-5** | **Discarding the outline and discarding an unkept draft screen both belong in CSA-1.** This settles JD-4 |
+| **JD-6** | **The recovery receipt for CSA-3 stays limited to examples and outline steps.** OD-3 is not extended; JD-3 stands |
+| **JD-7** | **CSA-4 is deferred until after Pilot A** |
+| **After the merge** | GitHub's automatic reviewer posted two findings, both confirmed locally and neither able to delete an unconfirmed journey: Escape in the editor's fields does not close the question (PJS-RL-13), and the held height is wrong under a page style the application does not set (PJS-RL-14). **The owner has not decided on either.** Not corrected |
+| Not authorized | A further correction to the application or the tests in PJS-1; a destructive test in production, or a change to a browser's storage there; hosted AI; authority deployment; **CSA-1 or any later increment** |
+
+## 38. CSA-1 authorized; the two post-merge findings placed (25 December 2026)
+
+The product owner accepted the formal closure of PJS-1 (`63885617`) and authorized **CSA-1 only**. Section 37 stands as written.
+
+| | Decision |
+|---|---|
+| **CSA-1** | The smallest shared confirmation foundation, for: IS-RL-16 (state removal first); IS-RL-13 and N-9; structure Remove; CS-1, CS-3 and CS-4 for these; F-7 and N-13; the Playground's Escape, without reopening its placement; discarding the outline; discarding an unkept draft screen |
+| Both discards | **A confirmation, not a recovery receipt** |
+| Boundaries | The foundation owns presentation and interaction only. No state framework, storage format, general Undo or runtime contract. It is to serve CSA-2 and CSA-3, **neither begun** |
+| **36 px** | **A placement minimum, not proof of behavioral safety** |
+| **F-7** | Its cause is established before it is called resolved; otherwise it is reported as unresolved |
+| **PJS-RL-13** | A retained limitation, under A8 |
+| **PJS-RL-14** | Accepted as a documented limitation; the check with real browser zoom stays under A8 |
+| **CSA-4** | Still deferred until after Pilot A |
+| Builds | The experimental artifact is the target; the local-only one where it applies; both A2UI versions. **The default artifact is unchanged in content. A control that cannot be corrected without changing it stops the work for a decision** |
+| Timebox | Six hours of implementation and local verification, CI waiting excluded; then a bounded checkpoint, not a silent extension |
+| If CI fails | It is preserved and the work stops. No automatic rerun |
+| Production | GET only |
+| Authorized | A draft pull request; ordinary branch preview uploads |
+| Not authorized | A change to `preview-view.tsx`; CSA-2, CSA-3, CSA-4; the reliability checkpoint; A7; A8; a merge, a production deployment, activation |
+| Stop | Independent acceptance |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md).
+
+## 39. CSA-1: one bounded correction after CI failed (26 December 2026)
+
+CI run 51852296198 failed at `94e2ed7c`: four existing approval tests, at both A2UI versions, all because of CSA-1's own placement code. Section 38 stands as written. The product owner authorized one correction **within CSA-1**.
+
+| | Decision |
+|---|---|
+| Corrected | Only the shared placement behind `IS-RL-6 E3` at 280×620, 280×653 and 300×580, and `IS-RL-6 M3` at 360×640 |
+| Kept | **The side-by-side protection of the canvas's confirmation at narrow widths, also when the page is scrolled between two presses** |
+| Made the same | A question's geometry, whether a pointer or a key opened it |
+| Measured from | The space there is and the controls as drawn; not a font, a browser version or a fixed text width |
+| Unchanged | Every test assertion, threshold and safety guarantee; the workflow; `preview-view.tsx`; the default artifact's content |
+| Outside it | CF-N1, CF-N2 and every retained finding |
+| Timebox | 90 minutes, CI excluded; if it is not enough, the remaining problem is reported |
+| CI | The failed run is preserved and not repeated. **One push, one new run**; if that fails, it is preserved and the work stops |
+| Not authorized | A merge, a deployment, activation, any later increment |
+| Stop | Independent acceptance, once CI has passed |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to 27.
+
+## 40. CSA-1: one test assertion synchronized after CI's second failure (26 December 2026)
+
+CI run 51883693694 failed at `6cae3e87` on one of CSA-1's own tests, which read the keyboard focus once. The product owner authorized a change to **that assertion only**: it waits, within bounds, for the focus to reach a meaningful element, and must still fail if the focus is lost. No application code, sleep, retry, longer timeout, skip or workflow change. Both failed runs are preserved. The timing explanation is recorded as **inferred** for CI. Timebox 30 minutes, one push, one CI run; if it fails, the work stops. Not authorized: a merge, a deployment, activation, a later increment.
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 28 to 31.
+
+## 41. CSA-1: one bounded remediation of the independent review's CFR-1 (26 December 2026)
+
+CI passed at `5ea3f9b1` (run 51899670043, attempt 1). The independent review then found that the application itself could move an open approval question under a repeated press, and asked for targeted revisions. Sections 38 to 40 stand as written. **CSA-1 stays unaccepted.** The product owner authorized one remediation.
+
+| | Decision |
+|---|---|
+| Corrected | **CFR-1**: presses repeated at the place first pressed, a tap's reach included, never cause a consequential act through a focus or a scroll the application makes. As narrowly as the demonstrated mechanism permits |
+| Not by | A delay, ignored presses, a disabled button, or scrolling for accessibility switched off everywhere |
+| Kept | Deliberate confirmation and cancellation; keyboard navigation and its reveal of the focus; a person's own scrolling; the sticky bar's protections; approval, storage, authority and execution |
+| **36 px** | To be closed if that is safe within the time; otherwise the exact deviation comes back for an explicit decision. **It is not to be called met unless it is** |
+| CC-RL-1 | Its description is corrected from CFR-2. A person's own scroll is kept apart from one the application makes |
+| CFR-4, CFR-5 | Recorded for A8, not corrected |
+| CF-N1, CF-N2 | As decided before |
+| Review | Its record is not modified |
+| Timebox | 90 minutes, CI excluded. If it is not enough, the blocker is reported |
+| CI | One push, one new run. If it fails, it is preserved and the work stops |
+| Not authorized | A merge, a deployment, activation, a workflow change, CSA-2 |
+| Stop | Independent re-review, once CI has passed |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40.

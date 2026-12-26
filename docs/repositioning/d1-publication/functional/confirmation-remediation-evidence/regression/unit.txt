@@ -1,0 +1,8 @@
+ ✓ experimental/workspace/icons.test.ts (2 tests) 4ms
+ ✓ experimental/workspace/tasks-moved.test.ts (2 tests) 3ms
+
+ Test Files  60 passed (60)
+      Tests  1015 passed (1015)
+   Start at  12:33:11
+   Duration  79.18s (transform 3.78s, setup 0ms, collect 23.85s, tests 199.26s, environment 14ms, prepare 4.42s)
+

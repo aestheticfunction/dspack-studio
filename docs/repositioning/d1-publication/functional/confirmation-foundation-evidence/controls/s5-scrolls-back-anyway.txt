@@ -1,0 +1,2 @@
+== nc-s5-scrolls-back-anyway: passed 29  failed 1  
+  ✘  12 composer-confirmations.spec.ts:446:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (4.0s)

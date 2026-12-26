@@ -1,0 +1,24 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 11 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 0eb6b40b at 2026-12-26T02:21:38.495Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✓   1 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.8s)
+  ✓   2 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (9.8s)
+  ✓   3 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Remove this screen… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.8s)
+  ✓   4 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 A data field's Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (9.9s)
+  ✓   5 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Structure Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (5.9s)
+  ✓   6 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (4.8s)
+  ✓   7 [composer-local] › e2e/composer-confirmations.spec.ts:219:3 › Q3 Discard a draft 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (11.5s)
+  ✓   8 [composer-local] › e2e/composer-confirmations.spec.ts:384:1 › Q5 data fields 390x844 (CSA-AC8): one question at a time; what is typed in an open editor stays; from one to the next, nothing acts (10.4s)
+  ✓   9 [composer-local] › e2e/composer-confirmations.spec.ts:410:1 › Q5 a data field and a state 1440x900 (CSA-AC8): two questions of one panel, one at a time; from one to the next, and pressed on, nothing acts (6.3s)
+  ✓  10 [composer-local] › e2e/composer-confirmations.spec.ts:461:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (8.4s)
+  ✓  11 [composer-local] › e2e/composer-confirmations.spec.ts:485:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (4.2s)
+
+  11 passed (1.6m)

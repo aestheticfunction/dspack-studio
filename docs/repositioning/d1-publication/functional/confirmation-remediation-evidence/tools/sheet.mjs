@@ -1,0 +1,7 @@
+import { createRequire } from "node:module"; const { chromium } = createRequire("/home/user/dspack-studio/")("@playwright/test");
+import { readFileSync } from "node:fs"; const D = process.argv[2];
+const img = (a, n) => `data:image/png;base64,${readFileSync(`${D}/${a}/${n}.png`).toString("base64")}`;
+const row = (a, t) => `<h2>${t}</h2><div class=r>${["Before the first tap", "After the first tap", "After the second, at the same place"].map((c, i) => `<figure><img src="${img(a, i)}"><figcaption>${c}</figcaption></figure>`).join("")}</div>`;
+const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" }); const p = await b.newPage({ viewport: { width: 920, height: 100 }, deviceScaleFactor: 2 });
+await p.setContent(`<style>body{font:14px system-ui,sans-serif;margin:20px;background:#fff;color:#111}h2{font-size:15px;margin:14px 0 8px}.r{display:flex;gap:20px}figure{margin:0}img{width:280px;border:1px solid #999;display:block}figcaption{margin-top:6px}</style><b>Restore approval… on the canvas, tapped 10 px outside its right edge (ring)</b><br>Experimental build, A2UI 0.9.1, 280×620, CI's fonts reproduced. Synthetic data.${row("final-experimental", "Reviewed candidate 5ea3f9b1 (application of d00030c5): the panel moves, and the acting button comes under the ring")}${row("cfr-experimental", "Corrected, 626d6a57: nothing moves")}`);
+await p.screenshot({ path: `${D}/before-and-after.png`, fullPage: true }); await b.close();

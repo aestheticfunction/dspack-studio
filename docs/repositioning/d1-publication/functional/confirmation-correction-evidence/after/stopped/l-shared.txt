@@ -1,0 +1,12 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 92 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 3b2a931e at 2026-12-26T02:21:00.299Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✓   1 [composer-local] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 State Remove… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.9s)

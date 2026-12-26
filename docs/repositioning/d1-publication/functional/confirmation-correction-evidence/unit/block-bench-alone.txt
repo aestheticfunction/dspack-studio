@@ -1,0 +1,22 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/packages/block-bench
+
+ ✓ live/dry-run.test.ts (14 tests) 47406ms
+   ✓ dry run > runs on the approved sidecars with no allowance, and refuses a draft sidecar or block unless allowed, marking that run provisional  1592ms
+   ✓ dry run > runs every cell prompt-major, logs each record, writes the summary and the report, and never touches the network  16951ms
+   ✓ dry run > a resume keeps the original run id and preflight, and refuses a run whose provider, corpus, sidecars, deployment or selection changed  412ms
+   ✓ dry run > with faults, provider failures are re-run on request and the log stays one record per cell  839ms
+   ✓ a run directory stays whole across resumes > re-running a failed fresh cell re-runs the refinements skipped for want of it, and keeps what the failed attempt spent  1641ms
+   ✓ a run directory stays whole across resumes > a torn last line (an append cut off) is set aside and its cell runs again; a corrupt line elsewhere is refused with its file and line  389ms
+   ✓ a run directory stays whole across resumes > keeps every invocation's pacing and waits, and the report states them all  512ms
+   ✓ a run directory stays whole across resumes > refuses a resume when a sidecar's content, the emit profile, the code or the local model changed, even under the same ids and versions  374ms
+   ✓ named against positional in the report (ADR-B2) > sets the two encodings side by side per condition, and the ADR-B3 decision is the same with or without the positional arm  8311ms
+   ✓ named against positional in the report (ADR-B2) > tells an arm left out of the selection from one the run stopped before reaching  705ms
+   ✓ the run log keeps no raw model output > leaves out invalid answers, repair text, literal positional answers and the sentinel's words, and keeps validated calls, hashes and issue paths  676ms
+   ✓ a dry run on corpus v2 (ADR-B3 amendment 2) > records v2 in its manifest, scores the add and remove check as binding in every arm alike, and never resumes a run made on v1  14730ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  02:01:22
+   Duration  50.82s (transform 946ms, setup 0ms, collect 2.69s, tests 47.41s, environment 0ms, prepare 108ms)
+

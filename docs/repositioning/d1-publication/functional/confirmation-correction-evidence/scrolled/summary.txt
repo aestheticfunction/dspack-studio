@@ -1,0 +1,41 @@
+main 73948438, the failed head 94e2ed7c, the correction d00030c5 (its uncommitted build, byte for byte the same source). Restore approval… on the canvas pressed; the panel scrolled so that the acting button passes the pressed place; pressed again there. A press that reached the acting button was caught, not carried out.
+== s-main-ci.jsonl
+  280x620 tap opened 30, second presses 126; to the side 4.0..34.0; clear at least 36.1; acting width 0..84; clipped/overflow 0; ACTED 6 ['right']
+  280x620 mouse opened 30, second presses 135; to the side 4.0..34.0; clear at least 36.1; acting width 0..84; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 30, second presses 126; to the side 4.0..4.0; clear at least 36.6; acting width 104..104; clipped/overflow 0; ACTED 6 ['right']
+  300x580 mouse opened 30, second presses 126; to the side 4.0..4.0; clear at least 36.6; acting width 104..104; clipped/overflow 0; ACTED 0 []
+== s-main-local-a.jsonl
+  280x620 tap opened 30, second presses 126; to the side 11.8..34.0; clear at least 36.4; acting width 0..84; clipped/overflow 0; ACTED 6 ['right']
+  280x620 mouse opened 30, second presses 130; to the side 11.8..34.0; clear at least 36.4; acting width 0..84; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 20, second presses 84; to the side 11.8..11.8; clear at least 36.3; acting width 104..104; clipped/overflow 0; ACTED 8 ['right']
+  300x580 mouse opened 20, second presses 84; to the side 11.8..11.8; clear at least 36.3; acting width 104..104; clipped/overflow 0; ACTED 0 []
+== s-main-local-b.jsonl
+  280x653 tap opened 25, second presses 105; to the side 11.8..11.8; clear at least 36.5; acting width 84..84; clipped/overflow 0; ACTED 5 ['right']
+  280x653 mouse opened 25, second presses 109; to the side 11.8..11.8; clear at least 36.5; acting width 84..84; clipped/overflow 0; ACTED 0 []
+  360x640 tap opened 5, second presses 21; to the side 36.8..36.8; clear at least 103.9; acting width 139..139; clipped/overflow 0; ACTED 0 []
+  360x640 mouse opened 5, second presses 21; to the side 36.8..36.8; clear at least 103.9; acting width 139..139; clipped/overflow 0; ACTED 0 []
+== s-94e2-ci.jsonl
+  280x620 tap opened 29, second presses 73; to the side -88.0..2.0; clear at least 35.9; acting width 86..106; clipped/overflow 0; ACTED 12 ['foot', 'left', 'middle', 'right', 'top']
+  280x620 mouse opened 29, second presses 112; to the side -88.0..2.0; clear at least 35.9; acting width 86..106; clipped/overflow 0; ACTED 8 ['foot', 'left', 'middle', 'top']
+  300x580 tap opened 30, second presses 58; to the side -98.0..2.0; clear at least 36.4; acting width 106..116; clipped/overflow 0; ACTED 8 ['middle', 'right']
+  300x580 mouse opened 30, second presses 82; to the side -98.0..2.0; clear at least 36.4; acting width 106..116; clipped/overflow 0; ACTED 1 ['middle']
+== s-fix8-ci-a.jsonl
+  280x620 tap opened 29, second presses 53; to the side 17.0..17.0; clear at least 35.9; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  280x620 mouse opened 29, second presses 112; to the side 17.0..17.0; clear at least 35.9; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 30, second presses 54; to the side 36.0..36.0; clear at least 36.0; acting width 72..72; clipped/overflow 0; ACTED 0 []
+  300x580 mouse opened 30, second presses 88; to the side 36.0..36.0; clear at least 36.0; acting width 72..72; clipped/overflow 0; ACTED 0 []
+== s-fix8-ci-b.jsonl
+  280x653 tap opened 25, second presses 45; to the side 17.0..17.0; clear at least 35.5; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  280x653 mouse opened 25, second presses 98; to the side 17.0..17.0; clear at least 35.5; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  360x640 tap opened 5, second presses 9; to the side 36.0..36.0; clear at least 36.0; acting width 132..132; clipped/overflow 0; ACTED 0 []
+  360x640 mouse opened 5, second presses 9; to the side 36.0..36.0; clear at least 36.0; acting width 132..132; clipped/overflow 0; ACTED 0 []
+== s-fix8-local-a.jsonl
+  280x620 tap opened 29, second presses 53; to the side 29.8..29.8; clear at least 35.9; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  280x620 mouse opened 29, second presses 112; to the side 29.8..29.8; clear at least 35.9; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 20, second presses 36; to the side 36.8..36.8; clear at least 36.8; acting width 79..79; clipped/overflow 0; ACTED 0 []
+  300x580 mouse opened 20, second presses 77; to the side 36.8..36.8; clear at least 36.8; acting width 79..79; clipped/overflow 0; ACTED 0 []
+== s-fix8-local-b.jsonl
+  280x653 tap opened 25, second presses 45; to the side 29.8..29.8; clear at least 35.5; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  280x653 mouse opened 25, second presses 98; to the side 29.8..29.8; clear at least 35.5; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  360x640 tap opened 5, second presses 9; to the side 36.8..36.8; clear at least 36.8; acting width 139..139; clipped/overflow 0; ACTED 0 []
+  360x640 mouse opened 5, second presses 9; to the side 36.8..36.8; clear at least 36.8; acting width 139..139; clipped/overflow 0; ACTED 0 []

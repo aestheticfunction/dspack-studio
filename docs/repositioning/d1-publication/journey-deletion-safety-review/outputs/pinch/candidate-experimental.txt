@@ -1,0 +1,1 @@
+experimental@candidate-82f9452 [390x844] x [2,3]: tried 40, asked 40, wrong 0; asking moved what is seen sideways 0; "Delete it" outside what is seen 21, said so 21, said wrongly 0; Tab from "Keep it" showed it 10 of 10; drawn to and deleted on purpose 7 of 7

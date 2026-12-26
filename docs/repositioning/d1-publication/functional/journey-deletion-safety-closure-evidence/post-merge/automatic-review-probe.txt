@@ -1,0 +1,31 @@
+== 1. The height held when the question goes, at half size
+100% | mouse: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 40.0 px; reached another control 0 []
+100% | tap: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 40.0 px; reached another control 0 []
+CSS html{zoom:.5} | mouse: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 73.9 px; reached another control 27 [
+  'flow.checkout@0.15/0.1,0.1: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.15/0.5,0.5: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.5/0.1,0.1: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.5/0.5,0.5: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.85/0.1,0.1: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.85/0.5,0.5: surface-ex.delete-account-confirmation'
+]
+CSS html{zoom:.5} | tap: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 73.9 px; reached another control 36 [
+  'flow.checkout@0.15/0.1,0.1: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.15/0.5,0.5: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.15/0.9,0.9: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.5/0.1,0.1: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.5/0.5,0.5: surface-ex.delete-account-confirmation',
+  'flow.checkout@0.5/0.9,0.9: surface-ex.delete-account-confirmation'
+]
+CSS html{zoom:2} | mouse: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 687.0 px; reached another control 0 []
+CSS html{zoom:2} | tap: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 687.0 px; reached another control 0 []
+browser zoom 50% (viewport doubled, density halved) | mouse: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 0.0 px; reached another control 0 []
+browser zoom 50% (viewport doubled, density halved) | tap: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 0.0 px; reached another control 0 []
+browser zoom 200% (viewport halved, density doubled) | mouse: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 98.0 px; reached another control 0 []
+browser zoom 200% (viewport halved, density doubled) | tap: 36 sequences of 6; exactly the named journey removed 36; what is below moved at most 98.0 px; reached another control 0 []
+== 2. Escape while the question is open, by where the focus is
+focus on Keep it: open before 1, after Escape closed; edit kept true; journeys 4 of 4
+focus on Delete it: open before 1, after Escape closed; edit kept true; journeys 4 of 4
+focus on journey-name field: open before 1, after Escape STILL OPEN; edit kept true; journeys 4 of 4; then Enter in the field: journeys 4, question open; "Keep it" closes it: true, edit kept: true
+focus on step-title field: open before 1, after Escape STILL OPEN; edit kept true; journeys 4 of 4; then Enter in the field: journeys 4, question open; "Keep it" closes it: true, edit kept: true
+exit 0

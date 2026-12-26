@@ -1,0 +1,11 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 19:02:35.131098873 +0000
+@@ -82,7 +82,6 @@
+   me.current.hush = () => setAnswer(null);
+ 
+   const ask: Question["ask"] = (id, stand, pressed) => {
+-    if (open !== me.current) open?.close();
+     open = me.current;
+     said?.hush();
+     said = null;

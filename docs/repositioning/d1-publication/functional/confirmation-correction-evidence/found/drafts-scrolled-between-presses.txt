@@ -1,0 +1,42 @@
+Drafts of the correction, never committed; each line one size and one kind of press
+
+## fix5: CC-D1 as planned, the question on the pressed place put second
+== s-fix5-ci.jsonl
+  280x620 tap opened 29, second presses 65; to the side -78.0..17.0; clear at least 35.6; acting width 71..96; clipped/overflow 0; ACTED 3 ['top']
+  280x620 mouse opened 29, second presses 115; to the side -78.0..17.0; clear at least 35.6; acting width 71..96; clipped/overflow 0; ACTED 3 ['top']
+  300x580 tap opened 30, second presses 54; to the side 36.0..36.0; clear at least 36.0; acting width 72..72; clipped/overflow 0; ACTED 0 []
+  300x580 mouse opened 30, second presses 88; to the side 36.0..36.0; clear at least 36.0; acting width 72..72; clipped/overflow 0; ACTED 0 []
+
+## fix6: chooseNear; the row less tall 1 px from the control
+== s-fix6-ci-a.jsonl
+  280x620 tap opened 29, second presses 53; to the side 17.0..17.0; clear at least 35.9; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  280x620 mouse opened 29, second presses 112; to the side 17.0..17.0; clear at least 35.9; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 30, second presses 54; to the side 36.0..36.0; clear at least 36.0; acting width 72..72; clipped/overflow 0; ACTED 0 []
+  300x580 mouse opened 30, second presses 88; to the side 36.0..36.0; clear at least 36.0; acting width 72..72; clipped/overflow 0; ACTED 0 []
+== s-fix6-ci-b.jsonl
+  280x653 tap opened 25, second presses 45; to the side 17.0..17.0; clear at least 35.5; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  280x653 mouse opened 25, second presses 98; to the side 17.0..17.0; clear at least 35.5; acting width 71..71; clipped/overflow 0; ACTED 0 []
+  360x640 tap opened 5, second presses 9; to the side 36.0..36.0; clear at least 36.0; acting width 132..132; clipped/overflow 0; ACTED 0 []
+  360x640 mouse opened 5, second presses 9; to the side 36.0..36.0; clear at least 36.0; acting width 132..132; clipped/overflow 0; ACTED 0 []
+== s-fix6-local-a.jsonl
+  280x620 tap opened 29, second presses 53; to the side 5.8..29.8; clear at least 35.9; acting width 66..90; clipped/overflow 0; ACTED 3 ['right']
+  280x620 mouse opened 29, second presses 79; to the side 5.8..29.8; clear at least 35.6; acting width 66..90; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 20, second presses 36; to the side 18.0..18.0; clear at least 36.2; acting width 98..98; clipped/overflow 0; ACTED 0 []
+  300x580 mouse opened 20, second presses 36; to the side 18.0..18.0; clear at least 36.2; acting width 98..98; clipped/overflow 0; ACTED 0 []
+== s-fix6-local-b.jsonl
+  280x653 tap opened 25, second presses 45; to the side 5.8..29.8; clear at least 35.5; acting width 66..90; clipped/overflow 0; ACTED 1 ['right']
+  280x653 mouse opened 25, second presses 86; to the side 5.8..29.8; clear at least 35.5; acting width 66..90; clipped/overflow 0; ACTED 0 []
+  360x640 tap opened 5, second presses 9; to the side 18.0..18.0; clear at least 35.9; acting width 158..158; clipped/overflow 0; ACTED 0 []
+  360x640 mouse opened 5, second presses 9; to the side 18.0..18.0; clear at least 35.9; acting width 158..158; clipped/overflow 0; ACTED 0 []
+
+## fix7: that row half the gap from it
+== s-fix7-local-a.jsonl
+  280x620 tap opened 29, second presses 53; to the side 29.8..29.8; clear at least 35.9; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  280x620 mouse opened 29, second presses 112; to the side 29.8..29.8; clear at least 35.9; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  300x580 tap opened 20, second presses 36; to the side 18.0..18.0; clear at least 36.2; acting width 98..98; clipped/overflow 0; ACTED 0 []
+  300x580 mouse opened 20, second presses 36; to the side 18.0..18.0; clear at least 36.2; acting width 98..98; clipped/overflow 0; ACTED 0 []
+== s-fix7-local-b.jsonl
+  280x653 tap opened 25, second presses 45; to the side 29.8..29.8; clear at least 35.5; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  280x653 mouse opened 25, second presses 98; to the side 29.8..29.8; clear at least 35.5; acting width 66..66; clipped/overflow 0; ACTED 0 []
+  360x640 tap opened 5, second presses 9; to the side 18.0..18.0; clear at least 35.9; acting width 158..158; clipped/overflow 0; ACTED 0 []
+  360x640 mouse opened 5, second presses 9; to the side 18.0..18.0; clear at least 35.9; acting width 158..158; clipped/overflow 0; ACTED 0 []

@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [rv-10] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 tap (19.2s)
+  ✓  2 [rv-10] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 mouse (10.1s)
+  ✓  3 [rv-10] › e2e/zz-review/zz-around.spec.ts:16:7 › A 300x580 +1 tap (19.3s)
+  ✓  4 [rv-10] › e2e/zz-review/zz-around.spec.ts:16:7 › A 300x580 +1 mouse (11.7s)
+  ✓  5 [rv-10] › e2e/zz-review/zz-around.spec.ts:16:7 › A 320x568 +1 tap (15.5s)
+  ✓  6 [rv-10] › e2e/zz-review/zz-around.spec.ts:16:7 › A 320x568 +1 mouse (10.1s)
+
+  6 passed (1.5m)

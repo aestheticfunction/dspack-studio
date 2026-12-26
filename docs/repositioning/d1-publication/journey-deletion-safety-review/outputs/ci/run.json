@@ -1,0 +1,14 @@
+{
+ "id": 51730966631,
+ "name": "ci",
+ "head_sha": "82f94527aee3e33c93b717945f9f7325594f479e",
+ "head_branch": "claude/friendly-ptolemy-grxcvv",
+ "event": "pull_request",
+ "status": "completed",
+ "conclusion": "success",
+ "run_attempt": 1,
+ "run_number": 665,
+ "created_at": "2026-12-25T05:19:45Z",
+ "updated_at": "2026-12-25T06:54:57Z",
+ "path": ".github/workflows/ci.yml"
+}

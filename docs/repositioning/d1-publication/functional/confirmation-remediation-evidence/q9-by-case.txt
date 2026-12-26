@@ -1,0 +1,94 @@
+# reproduction
+## p9-local-before
+   280x620 tap pressed 18 least 35.69 wrong 10 restored [(1, 1, 'left', -1, 3)] moved 10 near 8
+   280x620 mouse pressed 16 least 35.69 wrong 9 restored [(1, 1, 'left', -1, 3)] moved 9 near 7
+   300x580 tap pressed 19 least 35.89 wrong 3 restored [(1, 1, 'right', -1, 6)] moved 3 near 3
+   300x580 mouse pressed 28 least 35.89 wrong 7 restored [] moved 7 near 7
+   320x568 tap pressed 23 least 36.00 wrong 7 restored [(1, 1, 'right', 10, 6)] moved 7 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+## q9-f-ci-10
+   280x620 tap pressed 18 least 35.59 wrong 10 restored [(1, 1, 'left', -1, 3)] moved 10 near 10
+   280x620 mouse pressed 16 least 35.59 wrong 9 restored [(1, 1, 'left', -1, 3)] moved 9 near 9
+   300x580 tap pressed 19 least 36.00 wrong 3 restored [(1, 1, 'right', -1, 6)] moved 3 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+   320x568 tap pressed 23 least 36.00 wrong 7 restored [(1, 1, 'right', 10, 6)] moved 7 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+## q9-f-ci
+   280x620 tap pressed 17 least 35.59 wrong 9 restored [(1, 1, 'centre', 0, 6)] moved 9 near 9
+   280x620 mouse pressed 16 least 35.59 wrong 9 restored [(1, 1, 'left', -1, 3)] moved 9 near 9
+   300x580 tap pressed 19 least 36.00 wrong 3 restored [(1, 1, 'right', -1, 6)] moved 3 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+   320x568 tap pressed 23 least 36.00 wrong 7 restored [(1, 1, 'right', 10, 6)] moved 7 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+## q9-f-in
+   280x620 tap pressed 19 least 35.59 wrong 11 restored [(1, 1, 'right', -1, 6)] moved 11 near 11
+   280x620 mouse pressed 28 least 35.59 wrong 14 restored [] moved 14 near 14
+   300x580 tap pressed 19 least 35.61 wrong 3 restored [(1, 1, 'right', -1, 6)] moved 3 near 3
+   300x580 mouse pressed 28 least 35.61 wrong 7 restored [] moved 7 near 7
+   320x568 tap pressed 32 least 36.83 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.83 wrong 0 restored [] moved 0 near 0
+# after
+## p9-experimental
+   280x620 tap pressed 32 least 36.38 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.38 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+## p9-local
+   280x620 tap pressed 32 least 36.38 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.38 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+## q9-d-ci-10
+   280x620 tap pressed 32 least 36.59 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.59 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+## q9-d-ci
+   280x620 tap pressed 32 least 36.59 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.59 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+## q9-d-in
+   280x620 tap pressed 32 least 36.59 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.59 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.61 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.61 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.83 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.83 wrong 0 restored [] moved 0 near 0
+## q9-in-10
+   280x620 tap pressed 32 least 36.59 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.59 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.61 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.61 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.83 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.83 wrong 0 restored [] moved 0 near 0
+## q9-reduce-ci
+   280x620 tap pressed 32 least 36.59 wrong 0 restored [] moved 0 near 0
+   280x620 mouse pressed 28 least 36.59 wrong 0 restored [] moved 0 near 0
+   300x580 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+# controls
+## q9-clearance-only
+   280x620 tap pressed 18 least 36.59 wrong 10 restored [(1, 1, 'left', -1, 3)] moved 10 near 0
+   280x620 mouse pressed 16 least 36.59 wrong 9 restored [(1, 1, 'left', -1, 3)] moved 9 near 0
+   300x580 tap pressed 19 least 36.00 wrong 3 restored [(1, 1, 'right', -1, 6)] moved 3 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+   320x568 tap pressed 23 least 36.00 wrong 7 restored [(1, 1, 'right', 10, 6)] moved 7 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 7 restored [] moved 7 near 0
+## q9-panel-rule-only
+   280x620 tap pressed 32 least 35.59 wrong 16 restored [] moved 0 near 16
+   280x620 mouse pressed 28 least 35.59 wrong 14 restored [] moved 0 near 14
+   300x580 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   300x580 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 tap pressed 32 least 36.00 wrong 0 restored [] moved 0 near 0
+   320x568 mouse pressed 28 least 36.00 wrong 0 restored [] moved 0 near 0

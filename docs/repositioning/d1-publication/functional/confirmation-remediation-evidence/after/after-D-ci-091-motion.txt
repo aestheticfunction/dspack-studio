@@ -1,0 +1,21 @@
+
+Running 16 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 (3.9s)
+  ✓   2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✓   3 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 (5.2s)
+  ✓   4 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 0.7 (5.2s)
+  ✓   5 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 1 (3.7s)
+  ✓   6 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 0.7 (4.0s)
+  ✓   7 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 1 (5.0s)
+  ✓   8 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 0.7 (5.1s)
+  ✓   9 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 (4.3s)
+  ✓  10 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 0.7 (3.9s)
+  ✓  11 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 (4.6s)
+  ✓  12 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 0.7 (4.8s)
+  ✓  13 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 1 (4.0s)
+  ✓  14 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 0.7 (4.0s)
+  ✓  15 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 1 (5.0s)
+  ✓  16 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 0.7 (4.8s)
+
+  16 passed (1.2m)

@@ -12,7 +12,7 @@
  * `version-select`, and carries the version shown as `data-version`.
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
-import type { Box } from "./confirm-place";
+import type { Box } from "../confirm/place";
 import { Icon } from "./icons";
 
 /** The box of a control a pointer pressed; null for a keyboard's or an assistive technology's click (`detail` 0). */

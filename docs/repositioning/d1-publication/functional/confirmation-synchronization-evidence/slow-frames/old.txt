@@ -1,0 +1,193 @@
+
+Running 18 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.1s)
+  ✓   2 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✓   3 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✘   4 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.9s)
+  ✘   5 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.5s)
+  ✓   6 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 A data field's Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.5s)
+  ✓   7 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Structure Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.3s)
+  ✘   8 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (1.8s)
+  ✘   9 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  10 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.5s)
+  ✓  11 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.7s)
+  ✓  12 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.8s)
+  ✘  13 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.4s)
+  ✘  14 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.3s)
+  ✓  15 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 A data field's Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.2s)
+  ✓  16 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Structure Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.7s)
+  ✘  17 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (1.8s)
+  ✘  18 [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.8s)
+
+
+  1) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Enter-1-Q4-R-75ef4-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Enter-1-Q4-R-c80c7-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Enter-1-Q4-D-35a59-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Enter-1-Q4-D-9b632-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Space-1-Q4-R-95810-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Space-1-Q4-R-9f83c-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Space-1-Q4-D-db09a-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus is not lost
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      331 |         }
+      332 |         // The focus is somewhere, and named: never lost to the page.
+    > 333 |         expect(await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null), "the focus is not lost").toBe(true);
+          |                                                                                                                                                 ^
+      334 |       });
+      335 |   });
+      336 |
+        at /home/user/dspack-studio/e2e/zz-frames-old.spec.ts:333:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-frames-old-1/zz-frames-old-Space-1-Q4-D-c3d29-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  8 failed
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/zz-frames-old.spec.ts:289:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+  10 passed (1.2m)

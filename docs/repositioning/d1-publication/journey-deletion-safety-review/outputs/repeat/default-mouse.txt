@@ -1,0 +1,1 @@
+default@candidate-82f9452 [1440x900,1366x768,1024x480] [plain,other-editor,own-editor,many] [natural,top,foot] no-preference: tried 306, asked 87, wrong 0, stored changed without asking 0, least sideways 372.1

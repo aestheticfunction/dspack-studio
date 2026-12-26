@@ -1,0 +1,287 @@
+
+Running 3 tests using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental] › e2e/composer-confirmations.spec.ts:116:7 › 800x360, by tap › Q1 Structure Remove 800x360 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (19.9s)
+  ✘  2 [composer-experimental] › e2e/composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Structure Remove 390x844 pinched to 3 (CS-1; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (10.8s)
+  ✘  3 [composer-experimental] › e2e/composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (11.1s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:116:7 › 800x360, by tap › Q1 Structure Remove 800x360 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, reached another control, came closer than 36 px or moved the page
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 39
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       1,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.3,
+    +     "gap": 0,
+    +     "hold": 80,
+    +     "lost": false,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "changed": false,
+    +     "down": 0.3,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "lost": false,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +       "tt-undo",
+    +     ],
+    +   },
+    + ]
+
+      119 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      120 |         note(info, { p: "Q1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 121 |         expect(wrong, "where a press acted, reached another control, came closer than 36 px or moved the page").toEqual([]);
+          |                                                                                                                 ^
+      122 |         expect(opened, "it asked").toBeGreaterThan(0);
+      123 |         expect(tried).toBeGreaterThanOrEqual(6);
+      124 |       });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:121:113
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-f3-1/composer-confirmations-800-04899-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Structure Remove 390x844 pinched to 3 (CS-1; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 78
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.1,
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 30,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +       "tt-undo",
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 90,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 30,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +       "tt-undo",
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "changed": false,
+    +     "down": 0.1,
+    +     "gap": 90,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "tt-remove",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +       "tt-undo",
+    +     ],
+    +   },
+    + ]
+
+      207 |         }
+      208 |       note(info, { p: "Q2", name, pinch, tried, outside, wrong });
+    > 209 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+          |                                                                                                                          ^
+      210 |       expect(tried).toBeGreaterThanOrEqual(6);
+      211 |     });
+      212 | });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:209:122
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-f3-1/composer-confirmations-a-p-61465-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 92
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "hidden": 8,
+    +     "moved": -156,
+    +     "placeMoved": 8,
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 653,
+    +         "hidden": 44,
+    +         "left": 29,
+    +         "pressable": true,
+    +         "right": 119.703125,
+    +         "top": 609,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 752,
+    +         "hidden": 44,
+    +         "left": 223.125,
+    +         "pressable": true,
+    +         "right": 361,
+    +         "top": 708,
+    +       },
+    +       "seen": Object {
+    +         "h": 281.3333435058594,
+    +         "left": 260,
+    +         "top": 315,
+    +         "w": 130,
+    +         "x": 260,
+    +         "y": 315,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.1,
+    +     "down": 0.95,
+    +     "notBack": Array [
+    +       0,
+    +       44,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "hidden": 8,
+    +     "moved": -156,
+    +     "placeMoved": 8,
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 653,
+    +         "hidden": 44,
+    +         "left": 29,
+    +         "pressable": true,
+    +         "right": 119.703125,
+    +         "top": 609,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 752,
+    +         "hidden": 44,
+    +         "left": 223.125,
+    +         "pressable": true,
+    +         "right": 361,
+    +         "top": 708,
+    +       },
+    +       "seen": Object {
+    +         "h": 281.3333435058594,
+    +         "left": 182,
+    +         "top": 315,
+    +         "w": 130,
+    +         "x": 182,
+    +         "y": 315,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.9,
+    +     "down": 0.95,
+    +     "notBack": Array [
+    +       0,
+    +       44,
+    +     ],
+    +   },
+    + ]
+
+      207 |         }
+      208 |       note(info, { p: "Q2", name, pinch, tried, outside, wrong });
+    > 209 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+          |                                                                                                                          ^
+      210 |       expect(tried).toBeGreaterThanOrEqual(6);
+      211 |     });
+      212 | });
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:209:122
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-f3-1/composer-confirmations-a-p-687fc-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  3 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:116:7 › 800x360, by tap › Q1 Structure Remove 800x360 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Structure Remove 390x844 pinched to 3 (CS-1; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 

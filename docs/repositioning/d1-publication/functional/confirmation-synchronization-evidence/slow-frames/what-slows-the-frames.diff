@@ -1,0 +1,8 @@
+303c303,307
+<         else await page.locator(c.acting).press(how);
+---
+>         else {
+>           // Slow frames, not a slow processor: each frame the page asks for comes 100 ms later.
+>           await page.evaluate(() => { const real = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => window.setTimeout(() => real(f), 100); });
+>           await page.locator(c.acting).press(how);
+>         }

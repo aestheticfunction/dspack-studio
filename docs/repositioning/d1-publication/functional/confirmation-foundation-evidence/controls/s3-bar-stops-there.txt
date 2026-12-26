@@ -1,0 +1,2 @@
+== nc-s3-bar-stops-there: passed 2  failed 1  
+  ✘  1 composer-confirmations.spec.ts:116:7 › 800x360, by tap › Q1 Structure Remove 800x360 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (20.8s)

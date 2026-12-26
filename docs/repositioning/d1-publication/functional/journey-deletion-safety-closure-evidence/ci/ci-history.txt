@@ -1,0 +1,25 @@
+The one CI run of #202, and the merge's (tools/ci_row.py).
+
+== 51730966631 attempt 1, 82f9452: the accepted head, passed
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 0.9793, overview 1.6155
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== 51793136043 attempt 1, 7394843: the merge, on main, passed
+Composer units: 2419 passed (2419)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 1587 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 69 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0788, overview 1.6421
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

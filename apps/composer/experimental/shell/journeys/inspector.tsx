@@ -30,6 +30,7 @@ import { MovesOnField } from "./moves-on";
 import { useJourneyEdits } from "./edits";
 import { MoveTo } from "./position";
 import { focusLater } from "../focus-later";
+import { Answered, Ask, useQuestion, type Question } from "../../confirm/question";
 
 export interface InspectorProps {
   titleId: string;
@@ -41,13 +42,13 @@ export interface InspectorProps {
   onClose?: () => void;
   /** V6b: drafting a waiting step's screen; absent with no model, where a step's screen is chosen instead. */
   onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
-  onRemoved: () => void;
+  onRemoved: (byKey: boolean) => void;
   /** The design system's name, as the project knows it. */
   system: string;
   /** Select a step of the journey shown (V5-2: a moved step keeps the selection). */
   onSelectStep: (at: number) => void;
   /** A step was removed; the selection is already on the step that took its place. */
-  onStepRemoved: () => void;
+  onStepRemoved: (byKey: boolean) => void;
 }
 
 export function Inspector(props: InspectorProps) {
@@ -87,6 +88,12 @@ const REUSE_UNAVAILABLE: Record<"example" | "source" | "id", string> = {
   id: "This project’s identifier cannot hold compositions on this device.",
 };
 
+/** A sentence that asks and then says what follows, in its two parts. */
+function questionAndWhat(sentence: string): [string, string] {
+  const end = sentence.lastIndexOf("”? ") + 2;
+  return [sentence.slice(0, end), sentence.slice(end).trim()];
+}
+
 function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRemoved, close, system }: InspectorProps & { screen: Screen; close: ReactNode }) {
   const { flows, contract, saveContract, activeProject, isExample, blockProvenanceFor } = useComposer();
   const uses = usedIn(flows, screen.id);
@@ -103,20 +110,19 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
   // A1: a kept screen made from an example names its source from the stored record, still after a rename or removal,
   // and says when the two differ now (provenance.ts).
   const sourceSaid = sourceLine(screen, (id) => screens.byId.get(id), system);
-  const [asking, setAsking] = useState(false);
-  const removeButton = useRef<HTMLButtonElement>(null);
-  const keepButton = useRef<HTMLButtonElement>(null);
+  const question = useQuestion();
+  const [asks, consequence] = questionAndWhat(removalSentence(screen.name, uses));
   useEffect(() => {
-    if (asking) keepButton.current?.focus();
-  }, [asking]);
-  useEffect(() => {
-    setAsking(false);
+    question.drop();
     setConverting(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen.id]);
-  const remove = async () => {
-    if (!contract) return;
+  const remove = async (byKey: boolean) => {
+    if (!contract) return "Not removed: the project is not ready.";
     const outcome = await saveContract({ ...contract, examples: ((contract.examples ?? []) as Array<{ id: string }>).filter((e) => e.id !== screen.id) }, { label: `Remove “${screen.name}”` });
-    if (outcome.saved) onRemoved();
+    if (!outcome.saved) return `“${screen.name}” is not removed: it could not be saved.`;
+    onRemoved(byKey);
+    return `“${screen.name}” is removed.`;
   };
   const what = screen.reference ? "Example" : "Screen";
   return (
@@ -220,31 +226,19 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
         />
       )}
       {!screen.reference &&
-        (asking ? (
-          <div className="bw-confirm" role="group" aria-labelledby={`${titleId}-remove`}>
-            <p id={`${titleId}-remove`} data-testid="bw-remove-question">
-              {removalSentence(screen.name, uses)}
-            </p>
-            <div className="bw-actions">
-              <button type="button" className="sh-btn sh-btn--danger" onClick={() => void remove()} data-testid="bw-remove-confirm">
-                Remove
-              </button>
-              <button
-                ref={keepButton}
-                type="button"
-                className="sh-btn"
-                onClick={() => {
-                  setAsking(false);
-                  focusLater(() => removeButton.current, { frames: 1 });
-                }}
-                data-testid="bw-remove-keep"
-              >
-                Keep
-              </button>
-            </div>
-          </div>
+        (question.asked === screen.id ? (
+          <Ask
+            q={question}
+            title={asks}
+            act={{ label: "Remove", run: remove, doing: `Removing “${screen.name}”…`, focusElsewhere: true, leaves: true, className: "sh-btn sh-btn--danger", testId: "bw-remove-confirm" }}
+            keep={{ label: "Keep", className: "sh-btn", testId: "bw-remove-keep" }}
+            className="bw-confirm"
+            wordsTestId="bw-remove-question"
+          >
+            {consequence}
+          </Ask>
         ) : (
-          <button ref={removeButton} type="button" className="sh-btn sh-btn--quiet" onClick={() => setAsking(true)} data-testid="bw-remove-screen">
+          <button type="button" className="sh-btn sh-btn--quiet cf-asks" {...question.asks(screen.id, "instead")} data-testid="bw-remove-screen">
             Remove this screen…
           </button>
         ))}
@@ -290,6 +284,12 @@ function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose,
   const index = Math.min(at, journey.steps.length - 1);
   const step = journey.steps[index];
   const edits = useJourneyEdits(journey, onSelectStep);
+  // Here, not in the step's own fields: they go with the step, and what was done is still said in the next one's.
+  const question = useQuestion();
+  useEffect(() => {
+    question.drop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [journey.id, step?.id]);
   const saveStep = async (patch: Partial<FlowStep>) => {
     if (!step) return;
     // V6b: a step whose screen is chosen again no longer shows a suggestion.
@@ -312,9 +312,12 @@ function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose,
           onBuildForStep={onBuildForStep}
           onMove={(delta) => edits.move(index, delta)}
           onMoveTo={(to) => edits.moveTo(index, to)}
-          onRemove={async () => {
-            if ((await edits.remove(index)) !== null) onStepRemoved();
+          onRemove={async (byKey) => {
+            if ((await edits.remove(index)) === null) return "The removal wasn’t saved. The step is where it was.";
+            onStepRemoved(byKey);
+            return `Step ${index + 1} is removed.${step.surfaceId ? " Its screen is still in the list." : ""}`;
           }}
+          question={question}
           close={close}
         />
       ) : (
@@ -325,6 +328,7 @@ function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose,
           {close}
         </div>
       )}
+      {!step && <Answered q={question} />}
       <JourneyName key={journey.id} journey={journey} />
     </>
   );
@@ -343,6 +347,7 @@ function StepFields({
   onMove,
   onMoveTo,
   onRemove,
+  question,
   close,
 }: {
   journey: Flow;
@@ -356,7 +361,8 @@ function StepFields({
   onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
   onMove: (delta: -1 | 1) => Promise<boolean>;
   onMoveTo: (to: number) => Promise<boolean>;
-  onRemove: () => Promise<void>;
+  onRemove: (byKey: boolean) => Promise<string>;
+  question: Question;
   close: ReactNode;
 }) {
   const { flows } = useComposer();
@@ -453,7 +459,7 @@ function StepFields({
 
       <MovesOnField step={step} number={number} total={journey.steps.length} moves={moves} titleId={titleId} onSave={onSave} />
 
-      <StepPosition number={number} total={journey.steps.length} name={title.trim() || screen?.name || step.title} hasScreen={screen !== null} titleId={titleId} onMove={onMove} onMoveTo={onMoveTo} onRemove={onRemove} />
+      <StepPosition question={question} id={step.id} number={number} total={journey.steps.length} name={title.trim() || screen?.name || step.title} hasScreen={screen !== null} titleId={titleId} onMove={onMove} onMoveTo={onMoveTo} onRemove={onRemove} />
 
       <Technical>
         <dl className="bw-dl">
@@ -535,6 +541,8 @@ function StepFields({
  * (aria-disabled, not disabled). No keyboard shortcut: Alt+arrow is the browser's. Removing asks once, in place.
  */
 function StepPosition({
+  question,
+  id,
   number,
   total,
   name,
@@ -544,6 +552,9 @@ function StepPosition({
   onMoveTo,
   onRemove,
 }: {
+  question: Question;
+  /** The step: a question is about it, wherever it is moved. */
+  id: string;
   number: number;
   total: number;
   name: string;
@@ -551,17 +562,11 @@ function StepPosition({
   titleId: string;
   onMove: (delta: -1 | 1) => Promise<boolean>;
   onMoveTo: (to: number) => Promise<boolean>;
-  onRemove: () => Promise<void>;
+  onRemove: (byKey: boolean) => Promise<string>;
 }) {
   const [said, setSaid] = useState("");
   const say = (words: string) => setSaid(words);
   const step = async (delta: -1 | 1) => say((await onMove(delta)) ? movedWords(number - 1 + delta, total) : "The move wasn’t saved. The step is where it was.");
-  const [asking, setAsking] = useState(false);
-  const removeButton = useRef<HTMLButtonElement>(null);
-  const keepButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (asking) keepButton.current?.focus();
-  }, [asking]);
   const first = number === 1;
   const last = number === total;
   return (
@@ -588,34 +593,23 @@ function StepPosition({
       <p className="bw-position__said" role="status" data-testid="bw-step-position-status">
         {said}
       </p>
-      {asking ? (
-        <div className="bw-confirm" role="group" aria-labelledby={`${titleId}-remove-step`}>
-          <p id={`${titleId}-remove-step`} data-testid="bw-step-remove-question">
-            Remove step {number}, “{name}”? {hasScreen ? "Its screen stays in the list." : "Its title and sentence go with it."}
-          </p>
-          <div className="bw-actions">
-            <button type="button" className="sh-btn sh-btn--danger" onClick={() => void onRemove()} data-testid="bw-step-remove-confirm">
-              Remove step
-            </button>
-            <button
-              ref={keepButton}
-              type="button"
-              className="sh-btn"
-              onClick={() => {
-                setAsking(false);
-                focusLater(() => removeButton.current, { frames: 1 });
-              }}
-              data-testid="bw-step-remove-cancel"
-            >
-              Keep it
-            </button>
-          </div>
-        </div>
+      {question.asked === id ? (
+        <Ask
+          q={question}
+          title={`Remove step ${number}, “${name}”?`}
+          act={{ label: "Remove step", run: onRemove, doing: `Removing step ${number}…`, focusElsewhere: true, className: "sh-btn sh-btn--danger", testId: "bw-step-remove-confirm" }}
+          keep={{ label: "Keep it", className: "sh-btn", testId: "bw-step-remove-cancel" }}
+          className="bw-confirm"
+          wordsTestId="bw-step-remove-question"
+        >
+          {hasScreen ? "Its screen stays in the list." : "Its title and sentence go with it."}
+        </Ask>
       ) : (
-        <button ref={removeButton} type="button" className="sh-btn sh-btn--quiet bw-remove-step" onClick={() => setAsking(true)} data-testid="bw-step-remove">
+        <button type="button" className="sh-btn sh-btn--quiet bw-remove-step cf-asks" {...question.asks(id, "instead")} data-testid="bw-step-remove">
           Remove step…
         </button>
       )}
+      <Answered q={question} />
     </section>
   );
 }

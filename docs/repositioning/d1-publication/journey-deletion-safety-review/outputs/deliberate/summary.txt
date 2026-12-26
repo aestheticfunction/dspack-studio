@@ -1,0 +1,12 @@
+default: main: 72 deletions; exact 72; focus {'body': 72}
+default: candidate: 72 deletions; exact 72; focus {'status': 72}
+default:   stored journeys byte-identical to main for the same deletion: 72 of 72
+default:   nine more presses at the place of 'Delete it': 36 sequences, 324 presses arrived; reached a control or changed anything: 0; changed by asking alone: 0; Tab from 'Keep it' reached 'Delete it': 36 of 36
+experimental: main: 36 deletions; exact 36; focus {'body': 36}
+experimental: candidate: 36 deletions; exact 36; focus {'status': 36}
+experimental:   stored journeys byte-identical to main for the same deletion: 36 of 36
+experimental:   nine more presses at the place of 'Delete it': 18 sequences, 162 presses arrived; reached a control or changed anything: 0; changed by asking alone: 0; Tab from 'Keep it' reached 'Delete it': 18 of 18
+local: main: 36 deletions; exact 36; focus {'body': 36}
+local: candidate: 36 deletions; exact 36; focus {'status': 36}
+local:   stored journeys byte-identical to main for the same deletion: 36 of 36
+local:   nine more presses at the place of 'Delete it': 18 sequences, 162 presses arrived; reached a control or changed anything: 0; changed by asking alone: 0; Tab from 'Keep it' reached 'Delete it': 18 of 18

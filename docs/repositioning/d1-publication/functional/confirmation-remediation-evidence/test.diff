@@ -1,0 +1,102 @@
+diff --git a/e2e/composer-confirmations.spec.ts b/e2e/composer-confirmations.spec.ts
+index bc0aa240..1eab3071 100644
+--- a/e2e/composer-confirmations.spec.ts
++++ b/e2e/composer-confirmations.spec.ts
+@@ -17,6 +17,9 @@
+  *   - Q7 (CS-4)               Escape in the Playground's withdrawal.
+  *   - Q8 (IS-RL-6)            The text drawn at several widths, as other machines draw it: on the canvas the acting button is beside the control,
+  *                             and the two buttons stand the same whether a pointer or a key asked. Written after CI drew it wider and failed.
++ *   - Q9 (CFR-1, CFR-3)       The canvas's Restore approval… pressed three and six times at one place on the narrowest screens, inside its edges and
++ *                             up to 15 px outside, the text as it is and wider: nothing is restored, the open question does not move, and the
++ *                             acting button is 36 px clear, not 35.6. Written from the independent review's probes; it failed at 5ea3f9b.
+  *
+  * The suites ask for reduced motion; the presses are made with motion as most people have it. Agent-free and local; every value is synthetic.
+  * Chromium at emulated sizes: real devices, other browsers and screen readers stay A8's.
+@@ -630,3 +633,87 @@ for (const size of ["280x653", "320x568", "360x640"])
+     note(info, { q: "Q8", size, least });
+     expect(wrong).toEqual([]);
+   });
++
++for (const size of ["280x620", "300x580", "320x568"])
++  for (const how of ["tap", "mouse"] as const)
++    test(`Q9 ${size} ${how} (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is`, async ({ page }, info) => {
++      test.setTimeout(180_000);
++      const own = CONTROLS["Restore approval…"]!;
++      await own.ready(page, size);
++      const cdp = await page.context().newCDPSession(page);
++      const canvas = id("refusal-restore");
++      const [W, H] = size.split("x").map(Number) as [number, number];
++      const before = JSON.stringify(await own.items(page));
++      await watched(page);
++      const wrong: unknown[] = [];
++      let [tried, least, k] = [0, Infinity, 0];
++      pressing: for (const wider of [0, 1]) {
++        await page.evaluate((n) => {
++          const e = document.getElementById("wider") ?? document.head.appendChild(Object.assign(document.createElement("style"), { id: "wider" }));
++          e.textContent = `body * { letter-spacing: ${n}px !important; }`;
++        }, wider);
++        // At the foot of what is seen, where the question opens above the control; and higher, where it opens under it.
++        for (const down of [1, 0.7])
++          for (const [edge, out] of [["", 0], ["left", -1], ["right", -1], ["top", -1], ["bottom", -1], ...(how === "tap" ? [["left", 10], ["right", 10], ["top", 10], ["left", 15], ["right", 15], ["bottom", 15]] : [["left", -6], ["right", -6]])] as Array<[string, number]>) {
++            await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
++            await expect(page.getByTestId("inspector")).toBeHidden();
++            await expect(page.getByTestId("toggle-inspector")).toBeFocused();
++            await brought(page, canvas, down);
++            const p = (await boxOf(page, canvas))!;
++            const x = edge === "left" ? p.left - out : edge === "right" ? p.right + out : (p.left + p.right) / 2;
++            const y = edge === "top" ? p.top - out : edge === "bottom" ? p.bottom + out : (p.top + p.bottom) / 2;
++            const inside = x > 0 && y > 0 && x < W && y < H;
++            await hits(page);
++            if (inside) await pressed(page, cdp, how, x, y, 1, 0, 0, 12 + 4 * (k % 2));
++            await frames(page, 3);
++            // Outside the window, or so near another control that the tap was that one's: nothing was asked.
++            if (!(await asked(page, own))) {
++              await showInspector(page);
++              continue;
++            }
++            const [first, safe] = [(await boxOf(page, own.acting))!, (await boxOf(page, own.safe))!];
++            const clear = Math.max(first.left - p.right, p.left - first.right, first.top - p.bottom, p.top - first.bottom);
++            least = Math.min(least, clear);
++            const [n, gap] = [k % 2 ? 3 : 6, [70, 0, 140, 25, 250][k % 5]!];
++            k++;
++            await page.waitForTimeout(gap);
++            await pressed(page, cdp, how, x, y, n - 1, gap, 0, 12 + 4 * (k % 2));
++            await frames(page, 5);
++            tried++;
++            const reached = await hits(page);
++            const last = await boxOf(page, own.acting);
++            const changed = reached.some((h) => own.acting.includes(`"${h}"`)) || JSON.stringify(await own.items(page)) !== before;
++            // The question may close only by its own safe choice, if that is where the presses fell from the first.
++            const over = Math.max(safe.left - x, x - safe.right, safe.top - y, y - safe.bottom) <= REACH;
++            const moved = last ? Math.abs(last.top - first.top) > 0.5 || Math.abs(last.left - first.left) > 0.5 : !over;
++            if (changed || moved || clear < CLEAR - 0.01) wrong.push({ wider, down, edge, out, n, gap, clear, changed, moved: last ? last.top - first.top : "gone", reached });
++            if (changed) break pressing;
++            await cancel(page, own);
++          }
++      }
++      note(info, { q: "Q9", size, how, tried, least, wrong });
++      expect(wrong).toEqual([]);
++      expect(tried, "the places it was pressed at").toBeGreaterThan(20);
++      // Meant, it is cancelled and restored at once, from the same place.
++      await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
++      await expect(page.getByTestId("toggle-inspector")).toBeFocused();
++      const meant = async (q: string) => {
++        const b = (await boxOf(page, q))!;
++        await pressed(page, cdp, how, (b.left + b.right) / 2, (b.top + b.bottom) / 2, 1, 0, 0);
++      };
++      for (const answer of [own.safe, own.acting]) {
++        if (answer === own.acting) {
++          await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
++          await expect(page.getByTestId("toggle-inspector")).toBeFocused();
++        }
++        await brought(page, canvas, 1);
++        await meant(canvas);
++        await expect(page.locator(own.acting)).toBeVisible();
++        await frames(page, 3);
++        await page.locator(answer).evaluate((e) => e.scrollIntoView({ block: "nearest", behavior: "instant" }));
++        await meant(answer);
++        await expect(page.locator(own.acting)).toHaveCount(0, { timeout: 30_000 });
++        if (answer === own.safe) expect(JSON.stringify(await own.items(page)), "cancelled, nothing is changed").toBe(before);
++      }
++      await expect(page.getByTestId("version-status"), "meant, it restores").not.toHaveAttribute("data-standing", "withdrawn", { timeout: 30_000 });
++    });

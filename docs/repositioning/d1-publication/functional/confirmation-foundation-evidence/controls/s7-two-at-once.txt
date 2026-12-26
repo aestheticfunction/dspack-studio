@@ -1,0 +1,1 @@
+== nc-s7-two-at-once: passed 30  

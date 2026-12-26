@@ -1,0 +1,1 @@
+default@candidate-82f9452: questions asked and cancelled 75; with something not as required 0

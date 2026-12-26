@@ -1,0 +1,10 @@
+
+Running 154 tests using 1 worker, shard 1 of 2
+
+  ✓    1 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 State Remove… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (13.2s)
+  ✓    2 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 Withdraw approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.5s)
+  ✓    3 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 Restore approval… 320x568 tap (IS-RL-16; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.0s)
+  ✓    4 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 Remove step… 320x568 tap (IS-RL-13, CS-3; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.8s)
+  ✓    5 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 Remove this screen… 320x568 tap (IS-RL-13; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (15.7s)
+  ✓    6 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 A data field's Remove 320x568 tap (N-9; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (14.1s)
+  ✓    7 [composer-experimental] › e2e/composer-confirmations.spec.ts:118:7 › 320x568, by tap › Q1 Structure Remove 320x568 tap (CS-1; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.8s)

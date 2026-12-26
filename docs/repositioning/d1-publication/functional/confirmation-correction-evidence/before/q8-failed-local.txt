@@ -1,0 +1,227 @@
+
+Running 3 tests using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (9.5s)
+  ✘  2 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 320x568 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (9.1s)
+  ✓  3 [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 360x640 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (10.3s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 99
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       106,
+    +       44,
+    +       158,
+    +       106,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       96,
+    +       60.5,
+    +       148,
+    +       116,
+    +       44,
+    +     ],
+    +     "wider": -0.2,
+    +   },
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       106,
+    +       60.5,
+    +       158,
+    +       106,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       96,
+    +       60.5,
+    +       148,
+    +       116,
+    +       44,
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       106,
+    +       60.5,
+    +       158,
+    +       106,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       96,
+    +       60.5,
+    +       148,
+    +       116,
+    +       44,
+    +     ],
+    +     "wider": 0.25,
+    +   },
+    +   Object {
+    +     "away": 36.53125,
+    +     "down": 0.82,
+    +     "not": Array [],
+    +     "side": -88,
+    +     "wider": 0.25,
+    +   },
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       106,
+    +       60.5,
+    +       158,
+    +       106,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       96,
+    +       60.5,
+    +       148,
+    +       116,
+    +       44,
+    +     ],
+    +     "wider": 0.5,
+    +   },
+    +   Object {
+    +     "away": 36.53125,
+    +     "down": 0.82,
+    +     "not": Array [],
+    +     "side": -88,
+    +     "wider": 0.5,
+    +   },
+    +   Object {
+    +     "away": 73.53125,
+    +     "down": 0.76,
+    +     "not": Array [],
+    +     "side": -88,
+    +     "wider": 0.5,
+    +   },
+    + ]
+
+      621 |     }
+      622 |     note(info, { q: "Q8", size, least });
+    > 623 |     expect(wrong).toEqual([]);
+          |                   ^
+      624 |   });
+      625 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:623:19
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q8-failed-local-1/composer-confirmations-Q8--4a9b7-stion-stands-as-a-pointer-s-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 320x568 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 78
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       126,
+    +       44,
+    +       178,
+    +       126,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       121.22,
+    +       44,
+    +       173.22,
+    +       130.77,
+    +       44,
+    +     ],
+    +     "wider": -0.2,
+    +   },
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       126,
+    +       44,
+    +       178,
+    +       126,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       117.83,
+    +       44,
+    +       169.83,
+    +       134.16,
+    +       44,
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       126,
+    +       44,
+    +       178,
+    +       126,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       113.58,
+    +       44,
+    +       165.58,
+    +       138.41,
+    +       44,
+    +     ],
+    +     "wider": 0.25,
+    +   },
+    +   Object {
+    +     "key": Array [
+    +       16,
+    +       126,
+    +       44,
+    +       178,
+    +       126,
+    +       44,
+    +     ],
+    +     "pointer": Array [
+    +       16,
+    +       109.33,
+    +       60.5,
+    +       161.33,
+    +       142.66,
+    +       44,
+    +     ],
+    +     "wider": 0.5,
+    +   },
+    + ]
+
+      621 |     }
+      622 |     note(info, { q: "Q8", size, least });
+    > 623 |     expect(wrong).toEqual([]);
+          |                   ^
+      624 |   });
+      625 |
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:623:19
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q8-failed-local-1/composer-confirmations-Q8--e900c-stion-stands-as-a-pointer-s-composer-experimental/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:569:3 › Q8 320x568 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's 
+  1 passed (34.9s)

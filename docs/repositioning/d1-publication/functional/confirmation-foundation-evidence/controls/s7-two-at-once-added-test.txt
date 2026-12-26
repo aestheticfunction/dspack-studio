@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental] › e2e/composer-confirmations.spec.ts:401:1 › Q5 a data field and a state 1440x900 (CSA-AC8): two questions of one panel, one at a time; from one to the next, and pressed on, nothing acts (9.1s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:401:1 › Q5 a data field and a state 1440x900 (CSA-AC8): two questions of one panel, one at a time; from one to the next, and pressed on, nothing acts 
+
+    Error: the first question has gone (1 presses)
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="data-field-roomNote-remove-confirm"]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - the first question has gone (1 presses) with timeout 5000ms
+      - waiting for locator('[data-testid="data-field-roomNote-remove-confirm"]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      421 |       await pressed(page, cdp, "mouse", (p.left + p.right) / 2, (p.top + p.bottom) / 2, n, 40, 0);
+      422 |       await frames(page, 3);
+    > 423 |       await expect(page.locator(first.acting), `the first question has gone (${n} presses)`).toHaveCount(0);
+          |                                                                                              ^
+      424 |       await expect(page.locator(second.acting), `the second is asked: each control opens and closes its own, and the presses are odd (${n})`).toBeVisible();
+      425 |       expect(await now(), "nothing removed").toBe(before);
+      426 |       await page.keyboard.press("Escape");
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:423:94
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-s7b-1/composer-confirmations-Q5--04737-and-pressed-on-nothing-acts-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:401:1 › Q5 a data field and a state 1440x900 (CSA-AC8): two questions of one panel, one at a time; from one to the next, and pressed on, nothing acts 

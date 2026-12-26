@@ -1,0 +1,2 @@
+== nc-s4-browser-anchors: passed 2  failed 1  
+  ✘  1 composer-confirmations.spec.ts:135:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (11.9s)

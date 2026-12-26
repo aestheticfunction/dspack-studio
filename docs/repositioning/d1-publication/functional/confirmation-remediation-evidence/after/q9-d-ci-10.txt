@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker, shard 1 of 1
+
+  ✓  1 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (26.2s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (20.6s)
+  ✓  3 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (25.8s)
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (20.0s)
+  ✓  5 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (25.9s)
+  ✓  6 [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (19.8s)
+
+  6 passed (2.4m)

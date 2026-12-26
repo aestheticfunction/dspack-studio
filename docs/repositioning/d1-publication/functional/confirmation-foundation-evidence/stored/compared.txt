@@ -1,0 +1,18 @@
+State Remove…              A2UI 0.9.1  8 entries, 13289 characters at main; 8, 13289 here: the same
+Withdraw approval…         A2UI 0.9.1  7 entries, 7733 characters at main; 7, 7733 here: the same
+Restore approval…          A2UI 0.9.1  7 entries, 7929 characters at main; 7, 7929 here: the same
+Remove step…               A2UI 0.9.1  8 entries, 12790 characters at main; 8, 12790 here: the same
+Remove this screen…        A2UI 0.9.1  7 entries, 9264 characters at main; 7, 9264 here: the same
+A data field's Remove      A2UI 0.9.1  11 entries, 4274 characters at main; 11, 4274 here: the same
+Structure Remove           A2UI 0.9.1  8 entries, 12805 characters at main; 8, 12805 here: the same
+Discard the outline        A2UI 0.9.1  5 entries, 356 characters at main; 5, 356 here: the same
+Discard a draft            A2UI 0.9.1  5 entries, 355 characters at main; 5, 355 here: the same
+State Remove…              A2UI 1.0  8 entries, 14050 characters at main; 8, 14050 here: the same
+Withdraw approval…         A2UI 1.0  7 entries, 8494 characters at main; 7, 8494 here: the same
+Restore approval…          A2UI 1.0  7 entries, 8483 characters at main; 7, 8483 here: the same
+Remove step…               A2UI 1.0  9 entries, 13623 characters at main; 9, 13623 here: the same
+Remove this screen…        A2UI 1.0  8 entries, 10097 characters at main; 8, 10097 here: the same
+A data field's Remove      A2UI 1.0  12 entries, 5105 characters at main; 12, 5105 here: the same
+Structure Remove           A2UI 1.0  8 entries, 13566 characters at main; 8, 13566 here: the same
+Discard the outline        A2UI 1.0  6 entries, 1189 characters at main; 6, 1189 here: the same
+Discard a draft            A2UI 1.0  6 entries, 1188 characters at main; 6, 1188 here: the same

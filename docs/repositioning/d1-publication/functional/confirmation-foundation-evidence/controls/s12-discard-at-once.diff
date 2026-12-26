@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/shell/journeys/outline.tsx b/apps/composer/experimental/shell/journeys/outline.tsx
+--- a/apps/composer/experimental/shell/journeys/outline.tsx	2026-12-25 16:56:16.458520660 +0000
++++ b/apps/composer/experimental/shell/journeys/outline.tsx	2026-12-25 19:08:29.614235243 +0000
+@@ -277,7 +277,7 @@
+             Add a step
+           </button>
+           <span className="bw-spacer" />
+-          <button type="button" className="sh-btn sh-btn--quiet cf-asks" {...question.asks("outline", "instead")} disabled={busy} data-testid="flow-plan-discard">
++          <button type="button" className="sh-btn sh-btn--quiet cf-asks" onClick={onDiscard} disabled={busy} data-testid="flow-plan-discard">
+             Discard the outline
+           </button>
+           <button type="button" className="sh-btn sh-btn--primary" aria-disabled={steps.length === 0 || busy || undefined} onClick={() => void create()} data-testid="flow-plan-accept">

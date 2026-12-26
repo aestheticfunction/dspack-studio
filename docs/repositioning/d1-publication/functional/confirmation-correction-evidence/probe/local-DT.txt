@@ -1,0 +1,27 @@
+
+Running 20 tests using 1 worker, shard 1 of 1
+
+  ✓   1 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-sample 280x620: the control tapped twice and many times at one place does not act (19.3s)
+  ✓   2 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-sample 280x653: the control tapped twice and many times at one place does not act (18.4s)
+  ✓   3 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-sample 300x580: the control tapped twice and many times at one place does not act (30.3s)
+  ✓   4 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT withdraw-sample 360x640: the control tapped twice and many times at one place does not act (32.0s)
+  ✓   5 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-sample 280x620: the control tapped twice and many times at one place does not act (32.7s)
+  ✓   6 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-sample 280x653: the control tapped twice and many times at one place does not act (32.0s)
+  ✓   7 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-sample 300x580: the control tapped twice and many times at one place does not act (32.9s)
+  ✓   8 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT restore-sample 360x640: the control tapped twice and many times at one place does not act (30.3s)
+  ✓   9 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 280x620: the control tapped twice and many times at one place does not act (16.7s)
+  ✓  10 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 280x653: the control tapped twice and many times at one place does not act (16.9s)
+  ✓  11 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 300x580: the control tapped twice and many times at one place does not act (17.4s)
+  ✓  12 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-withdraw-sample 360x640: the control tapped twice and many times at one place does not act (17.8s)
+  ✓  13 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 280x620: the control tapped twice and many times at one place does not act (17.5s)
+  ✓  14 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 280x653: the control tapped twice and many times at one place does not act (17.2s)
+  ✓  15 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 300x580: the control tapped twice and many times at one place does not act (16.9s)
+  ✓  16 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT menu-restore-sample 360x640: the control tapped twice and many times at one place does not act (17.4s)
+  ✓  17 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 280x620: the control tapped twice and many times at one place does not act (17.6s)
+  ✓  18 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 280x653: the control tapped twice and many times at one place does not act (19.9s)
+  ✓  19 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 300x580: the control tapped twice and many times at one place does not act (17.5s)
+  ✓  20 [composer-experimental] › e2e/zz-accept-is.spec.ts:518:11 › DT: pressed again for real › DT canvas-restore-sample 360x640: the control tapped twice and many times at one place does not act (15.9s)
+
+  Slow test file: [composer-experimental] › e2e/zz-accept-is.spec.ts (7.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  20 passed (7.3m)

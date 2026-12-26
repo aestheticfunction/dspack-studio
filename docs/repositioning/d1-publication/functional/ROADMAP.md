@@ -1281,3 +1281,63 @@ PJS-1 is authorized across all three builds ([A6-DECISIONS.md](A6-DECISIONS.md),
 **"delete" in Preview now asks, and "Keep it" stands exactly where it was pressed.** The question names the journey, its steps, what stays and what is unsaved; "Delete it" is always to the side of the pressed place. One application file, no delay, storage and deletion as before. **Not merged and not deployed: production still deletes a journey on one press.** What was not completed, and the limitations, are in sections 15 and 16 of the record.
 
 **Two controls join the mandatory pre-Pilot inventory**: discarding the outline and discarding an unkept draft screen. Proposed, for the owner to decide: the first in CSA-1, the second in CSA-3 (section 9 of that record). CSA-1 to CSA-4 each still need their own authorization.
+
+### 7.60 Production Journey Deletion Safety accepted, integrated and closed
+
+7.59 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 202 at `82f9452` (`e639ab5c`): **ACCEPT**. Preserved unedited (`7b76483a`), 202 of 202 checksums |
+| The merge | #202 merged as `73948438`; parents `2cbb171` and `82f9452`; tree `dfa7f198`, the accepted head's |
+| Main CI | Run 51793136043: **every job passed on the first attempt**. The counts are the accepted head's: smoke 294, agent 91, experimental 1,587, local-only 69 |
+| Production | Version `7b69fae6` (deployment `c4537a62`) serves 100%. **All three artifacts changed as intended, in Preview only.** Hosted AI off; no authority; no experimental or local-only code served |
+| **CS-5** | **Corrected in production** |
+| **PJS-AC4** | **Qualified**: one retained exception, O-1, under A8. No journey removed by it |
+| To A8 | O-1 and O-5 |
+| **To the reliability checkpoint** | **O-4**: two saves in flight at once in a repository project, the later undoing the earlier. Inherited. **Its relevance to the workflows intended for Pilot A is to be assessed there**, beside the six items; no correction is authorized |
+| To the next authorized change of the journey deletion spec | O-2's test |
+| Post-merge | GitHub's Copilot reviewer, started automatically at the merge, posted two unrequested findings on #202. Both confirmed on a local build, neither able to delete an unconfirmed journey: PJS-RL-13 and PJS-RL-14. Recorded for the owner to place; not implemented |
+| Next | **CSA-1 requires its own authorization.** Nothing in it has started |
+
+**The confirmation increments, as now decided.** This replaces the rows for them in 7.58 and the proposal at the end of 7.59.
+
+| Increment | What | Before Pilot A |
+|---|---|---|
+| **CSA-1** | As in 7.58, **with discarding the outline and discarding an unkept draft screen** | **Mandatory** |
+| **CSA-2** | Unchanged | **Mandatory**, as in 7.58 |
+| **CSA-3** | Examples and outline steps only | **Mandatory** |
+| **CSA-4** | Unchanged | **Deferred until after Pilot A** |
+
+Record: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17; [A6-DECISIONS.md](A6-DECISIONS.md), section 37; evidence [journey-deletion-safety-closure-evidence/](journey-deletion-safety-closure-evidence/).
+
+### 7.61 CSA-1, the shared confirmation foundation and inline safety: implemented, at independent acceptance
+
+| | Decision or result |
+|---|---|
+| Authorization | The product owner accepted 7.60's closure and authorized **CSA-1 only**, with a timebox of six hours ([A6-DECISIONS.md](A6-DECISIONS.md), section 38) |
+| Placed | **PJS-RL-13** retained under A8. **PJS-RL-14** accepted as documented; real browser zoom under A8. **CSA-4** still after Pilot A |
+| What was made | `experimental/confirm/`, one question in place, used by the nine inline controls of the inventory. Escape and the focus in the Playground's withdrawal. **Both discards now ask first** |
+| **F-7** | **Resolved for what was measured.** Its cause was a timer's focus that scrolled the panel after the question was placed; opening is now one step |
+| The default artifact | **Unchanged in content**: only build identifiers differ |
+| Record | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md): the plan, sections 1 to 9; the results, sections 10 to 19 |
+| Not begun | CSA-2, CSA-3, CSA-4, the reliability checkpoint, A7, A8. Nothing merged, deployed or activated |
+
+### 7.62 CSA-1, corrected after CI failed: at independent acceptance once CI passes
+
+| | Decision or result |
+|---|---|
+| What failed | CI run 51852296198 at `94e2ed7c`: `IS-RL-6 E3` at three narrow sizes and `M3` at 360×640, at both A2UI versions. **Caused by 7.61.** The run is preserved, not repeated |
+| Why it was not seen | CI draws the same font slightly wider. 7.61 was measured on one machine only |
+| Authorization | One bounded correction within CSA-1, 90 minutes, one push, one new CI run ([A6-DECISIONS.md](A6-DECISIONS.md), section 39) |
+| Corrected | The acting button stays beside the canvas's control wherever a row there shows both buttons, and a key's question stands as a pointer's. Widths come from the space and the words as drawn. A new test draws the text at several widths, so that no machine's font decides it |
+| Record | [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to 27 |
+| Not begun | As in 7.61. Nothing merged, deployed or activated |
+
+### 7.63 CSA-1, one test synchronized after CI's second failure: at independent acceptance once CI passes
+
+CI run 51883693694 passed everything 7.62 corrected and failed one of CSA-1's own tests, which read the keyboard focus once, before the application had given it. One assertion now waits for it; the application is unchanged ([A6-DECISIONS.md](A6-DECISIONS.md), section 40). **To the reliability checkpoint:** a failed CI run keeps no Playwright report, because none is written. Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 28 to 31. Nothing merged, deployed or activated.
+
+### 7.64 CSA-1, the independent review's CFR-1 corrected: at independent re-review once CI passes
+
+CI passed at `5ea3f9b1`. The independent review then showed that a press on the panel's words made the application scroll the panel, so that an open question moved under the next press and an approval was restored. The panel is no longer scrolled for that, and a new test presses on and on at and around the control on the narrowest screens. The 36 px clearance the review measured at 35.6 px is closed ([A6-DECISIONS.md](A6-DECISIONS.md), section 41). **To A8:** CFR-4 and CFR-5. Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40. **CSA-1 is not accepted.** Nothing merged, deployed or activated.

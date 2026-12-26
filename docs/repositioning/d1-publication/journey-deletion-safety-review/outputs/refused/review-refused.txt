@@ -1,0 +1,11 @@
+
+Running 5 tests using 1 worker
+
+  ✓  1 [composer-agent] › ../../../../tmp/claude-0/s/103259758588/scratchpad/review/probes/specs/pj-refused.spec.ts:31:3 › refused (status 500): the journey stays and is said to; "Delete it" pressed on reaches nothing; a later question about another journey acts on that one only (7.3s)
+  ✓  2 [composer-agent] › ../../../../tmp/claude-0/s/103259758588/scratchpad/review/probes/specs/pj-refused.spec.ts:31:3 › refused (status 409): the journey stays and is said to; "Delete it" pressed on reaches nothing; a later question about another journey acts on that one only (5.9s)
+  ✓  3 [composer-agent] › ../../../../tmp/claude-0/s/103259758588/scratchpad/review/probes/specs/pj-refused.spec.ts:31:3 › refused (connection lost): the journey stays and is said to; "Delete it" pressed on reaches nothing; a later question about another journey acts on that one only (6.1s)
+  ✓  4 [composer-agent] › ../../../../tmp/claude-0/s/103259758588/scratchpad/review/probes/specs/pj-refused.spec.ts:79:1 › a slow save: another journey chosen and asked about while the first is being deleted; what the file then holds (6.1s)
+OBSERVED two deletions in flight: file ["flow.flow-1=First walk","flow.flow-2=Second walk"]; shown ["flow-flow.flow-1","flow-flow.flow-2"]
+  ✓  5 [composer-agent] › ../../../../tmp/claude-0/s/103259758588/scratchpad/review/probes/specs/pj-refused.spec.ts:105:1 › observation, inherited from main's deleteFlow: two deletions confirmed while the first save is still on its way (7.3s)
+
+  5 passed (41.3s)

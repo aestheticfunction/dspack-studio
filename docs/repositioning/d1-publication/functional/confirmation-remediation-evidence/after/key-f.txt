@@ -1,0 +1,35 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/zz-key.spec.ts:5:37 › the menu by key, settled false (9.7s)
+  ✓  2 [rv-091] › e2e/zz-review/zz-key.spec.ts:5:37 › the menu by key, settled true (5.8s)
+
+
+  1) [rv-091] › e2e/zz-review/zz-key.spec.ts:5:37 › the menu by key, settled false ─────────────────
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-testid="restore-confirm"] button:last-child')
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-confirm"] button:last-child')
+
+
+      14 |     await page.getByTestId("version-select").focus();
+      15 |     await page.keyboard.press("ArrowUp"); await nextFrames(page, 6);
+    > 16 |     if (await page.getByTestId("version-restore").count()) { opened++; await page.keyboard.press("Enter"); await expect(page.locator(own.safe)).toBeFocused(); await cancel(page, own); }
+         |                                                                                                                                                 ^
+      17 |     else lost.push(await page.evaluate(() => document.activeElement?.getAttribute("data-testid") ?? document.activeElement?.tagName));
+      18 |   }
+      19 |   note({ settle, opened, lost });
+        at /home/user/dspack-studio/e2e/zz-review/zz-key.spec.ts:16:145
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-key-f/zz-review-zz-key-the-menu-by-key-settled-false-rv-091/error-context.md
+
+  1 failed
+    [rv-091] › e2e/zz-review/zz-key.spec.ts:5:37 › the menu by key, settled false ──────────────────
+  1 passed (16.9s)

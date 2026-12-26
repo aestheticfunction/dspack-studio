@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/confirm/confirm-css.ts b/apps/composer/experimental/confirm/confirm-css.ts
+index 8a6d9102..90510758 100644
+--- a/apps/composer/experimental/confirm/confirm-css.ts
++++ b/apps/composer/experimental/confirm/confirm-css.ts
+@@ -3,7 +3,7 @@
+  * once the question is placed; these are for one asked by a key from elsewhere, and after the window changes size.
+  */
+ export const confirmCss = `
+-.cf.cf { display: grid; grid-template-columns: minmax(0, 1fr) 36px fit-content(calc(100% - 132px)); gap: 8px 0; align-items: start; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
++.cf.cf { display: grid; grid-template-columns: minmax(0, 1fr) 36px fit-content(calc(50% - 18px)); gap: 8px 0; align-items: start; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
+ .cf > * { grid-column: 1 / -1; min-width: 0; box-sizing: border-box; }
+ .cf > button { white-space: normal; max-width: 100%; }
+ .cf__words { grid-row: 1; display: grid; gap: 6px; min-width: 0; }

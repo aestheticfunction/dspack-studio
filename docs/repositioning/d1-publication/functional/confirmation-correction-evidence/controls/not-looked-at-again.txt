@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (6.9s)
+
+
+  1) [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 
+
+    Error: withdraw: the question is not under the tabs
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   0,
+    +   60,
+    +   120,
+    + ]
+
+      1278 |         expect.soft(by.filter((b) => !b.inView).map((b) => b.at), `${which}: both buttons are wholly in view, wherever they were moved`).toEqual([]);
+      1279 |         // Where the question fits: on the narrowest screens, and on a phone held sideways, it can be taller than the sheet.
+    > 1280 |         if (Number(size.split("x")[0]) >= 320 && Number(size.split("x")[1]) > 500) expect.soft(by.filter((b) => b.head < -1).map((b) => b.at), `${which}: the question is not under the tabs`).toEqual([]);
+           |                                                                                                                                                                                                ^
+      1281 |         // On a phone held sideways, to the side, so that scrolling between the two presses cannot undo it (section 34's limit).
+      1282 |         if (["640x360", "844x390"].includes(size)) expect.soft(Math.min(...by.map(apart)), `${which}: and to the side of it`).toBeGreaterThan(2 * REACH);
+      1283 |         // As it was: on the canvas the two never share a column.
+        at /home/user/dspack-studio/e2e/composer-inspector-safety.spec.ts:1280:192
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-nc-not-looked-at-again-1/composer-inspector-safety--56825-nd-both-buttons-are-in-view-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view 

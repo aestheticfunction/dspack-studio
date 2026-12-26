@@ -1,0 +1,12 @@
+diff --git a/apps/composer/app/views/preview-view.tsx b/apps/composer/app/views/preview-view.tsx
+index aa2992a9..ae2f5727 100644
+--- a/apps/composer/app/views/preview-view.tsx
++++ b/apps/composer/app/views/preview-view.tsx
+@@ -340,6 +340,7 @@ export function PreviewView({ focus }: { focus?: "flows" } = {}) {
+     const [row, page] = [flowRow.current!, section.current!];
+     row.style.minHeight = `${row.getBoundingClientRect().height}px`;
+     const spare = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
++    if (page.isConnected) return;
+     page.style.minHeight = `${page.getBoundingClientRect().height - Math.max(0, spare)}px`;
+   };
+   const confirmDelete = (flow: Flow) => {

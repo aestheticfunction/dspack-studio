@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/question.tsx b/apps/composer/experimental/confirm/question.tsx
+--- a/apps/composer/experimental/confirm/question.tsx	2026-12-25 17:52:05.350882047 +0000
++++ b/apps/composer/experimental/confirm/question.tsx	2026-12-25 18:59:01.038564822 +0000
+@@ -108,7 +108,7 @@
+     if (now || !to) return;
+     // The page as it was, unless the person has moved it: the control where it was pressed. The focus is on it again.
+     const opener = openerOf(to.id);
+-    if (to.put) {
++    if (to.put && to.put.was < 0) {
+       if (to.stand !== "elsewhere" && to.pressed && opener) bring(opener, to.pressed.top, to.put.scroller, null);
+       else to.put.scroller.scrollTop = to.put.was;
+     }

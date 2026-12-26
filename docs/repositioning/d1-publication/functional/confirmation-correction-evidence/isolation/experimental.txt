@@ -1,0 +1,42 @@
+  chunk 725 is chunk 652 in the second
+  chunk 812 is chunk 222 in the second
+58 files; 58 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: _next/static/chunks/373.<h>.js
+  differs only in the per-build values: _next/static/chunks/822.<h>.js
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 44 (0 of them under another hash)
+  _next/static/chunks/113.<h>.js: 326108 -> 327542 characters; 3 and 3 modules, only in one: []; differing: 1
+    module 57113: 321154 -> 322588; differs from 39 to 321078 of the first and 322512 of the second; holds ['bw-step-remove-confirm', 'flow-plan-discard', 'bw-draft-discard']
+      head's sha256 d9e2d1af11c9aea0
+      with the minifier's local names made one: 10016 -> 10028 statements; 63 taken out, 75 put in, in 26 places
+  _next/static/chunks/14.<h>.js: 1513 -> 1513 characters; 1 and 1 modules, only in one: []; differing: 0
+  _next/static/chunks/176.<h>.js: 714087 -> 714087 characters; 38 and 38 modules, only in one: []; differing: 0
+    module 54725 is module 52652 in the second
+  _next/static/chunks/725.<h>.js: 545970 -> 542523 characters; 2 and 2 modules, only in one: []; differing: 1
+    module 54725: 543000 -> 539553; differs from 46 to 542995 of the first and 539548 of the second; holds ['state-remove-confirm', 'withdraw-confirm-button', 'data-field-', 'tt-remove-panel', 'pg-withdraw-confirm-button', 'version-withdraw']
+      head's sha256 150e8a48303aa3ea
+      with the minifier's local names made one: 14985 -> 14849 statements; 293 taken out, 157 put in, in 78 places
+    module 10406 is new: confirm/question.tsx
+    module 16555 is new: confirm/place.ts
+    module 48089 is new: confirm/put.ts
+    module 70474 is new: confirm/confirm-css.ts
+  _next/static/chunks/812.<h>.js: 8564 -> 28768 characters; 3 and 3 modules, only in one: []; differing: 3
+    module 15307: 679 -> 679; differs from 1 to 632 of the first and 632 of the second; holds []
+      head's sha256 035fc494860c8aac
+      with the minifier's local names made one: 28 -> 28 statements; 0 taken out, 0 put in, in 0 places
+    module 76640: 3293 -> 3293; differs from 1 to 3196 of the first and 3196 of the second; holds []
+      head's sha256 a6f4ba4553fc2c5d
+      with the minifier's local names made one: 81 -> 81 statements; 0 taken out, 0 put in, in 0 places
+    module 93305: 4494 -> 4494; differs from 1 to 4456 of the first and 4456 of the second; holds []
+      head's sha256 eeeea0f79e256ef7
+      with the minifier's local names made one: 106 -> 106 statements; 0 taken out, 0 put in, in 0 places
+    module 23615 is module 70348 in the second, otherwise the same
+  _next/static/chunks/app/layout-<h>.js: 1345 -> 1345 characters; 11 and 11 modules, only in one: []; differing: 0
+    module 71546 is module 68333 in the second, otherwise the same
+  _next/static/chunks/app/page-<h>.js: 3559 -> 3559 characters; 9 and 9 modules, only in one: []; differing: 0
+    module 27698 is module 82862 in the second, otherwise the same
+  _next/static/chunks/main-app-<h>.js: 530 -> 530 characters; 1 and 1 modules, only in one: []; differing: 0
+  _next/static/chunks/webpack-<h>.js: the same program with one-letter local names given out differently (c is d, d is i, i is c): True
+unexplained: 0

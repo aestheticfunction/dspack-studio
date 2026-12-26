@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-25 18:38:16.928757498 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-25 18:48:49.485135856 +0000
+@@ -21,7 +21,7 @@
+ export function focusStill(el: HTMLElement | null | undefined) {
+   still = true;
+   try {
+-    el?.focus({ preventScroll: true });
++    el?.focus();
+   } finally {
+     still = false;
+   }

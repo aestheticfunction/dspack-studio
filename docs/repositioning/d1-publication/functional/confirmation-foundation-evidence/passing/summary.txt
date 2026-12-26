@@ -1,0 +1,63 @@
+# 'did more': presses that acted, reached another control, or left the acting button nearer than 36 px, the page moved or its place unsaid
+
+## main, A2UI 0.9.1
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+A data field's Remove                   34        3      4.4 |      18       14       6 | {'add-data-field': 3, 'new-field-name': 31, 'add-data-field-form What it is called': 2}
+Structure Remove                        48        2      180 |       2        5       2 | {'structure-ready@1.0.0': 1, 'structure-#new-search': 11, 'structure-#choose': 2, 'structure-keys Keyboard shortcuts': 2, 'structure-ready@1.0': 1, 'element-technical Technical details': 12}
+State Remove…                           45        2    126.1 |      18        8       6 | {'state-new': 1, 'state-new-panel Name': 1, 'state-new-name': 3}
+Withdraw approval…                      61       14       18 |      18       12       6 | nothing
+Restore approval…                       60       11     29.8 |      18       12       6 | nothing
+Remove this screen…                     43       13       21 |      18        9       3 | {'starter-ex.import-run-status': 1, 'starter-ex.expense-report-form': 1, 'starter-ex.invite-teammates-dialog': 1}
+Remove step…                            26       13        0 |      18       15       3 | {'bw-moves-on “Send invitations”': 7, 'bw-moves-on': 13, 'bw-moves-on “Send invitations” · goes to step 3': 6, 'bw-step-screen Invite a teammateKept · used in 3 journe': 1}
+Discard the outline                      0        3        - |       0        0       0 | nothing
+Discard a draft                          0        3        - |       0        2       0 | nothing
+all                                    317       64          |     110       77      32
+Q6 F-7 360x640 {"withdraw": {"under": 2, "nearest": -43.7}, "restore": {"under": 2, "nearest": -31.1}}
+Q6 F-7 390x844 {"withdraw": {"under": 2, "nearest": -13.5}, "restore": {"under": 0, "nearest": 5.7}}
+Q6 F-7 320x568 {"withdraw": {"under": 0, "nearest": 118.7}, "restore": {"under": 2, "nearest": -22.1}}
+Q6 F-7 375x548 {"withdraw": {"under": 0, "nearest": 49.2}, "restore": {"under": 2, "nearest": -10.6}}
+
+## here, 71b0edff, A2UI 0.9.1
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+A data field's Remove                   47        0     76.1 |      18        0       6 | nothing
+Structure Remove                        80        0       36 |      36        0      12 | nothing
+Discard the outline                     73        0       37 |      36        0      12 | nothing
+State Remove…                           45        0    126.1 |      18        0       6 | nothing
+Remove step…                            48        0     37.7 |      18        0       6 | nothing
+Withdraw approval…                      71        0       36 |      18        0       6 | nothing
+Discard a draft                         58        0     36.4 |      18        0       6 | nothing
+Restore approval…                       60        0       36 |      18        0       6 | nothing
+Remove this screen…                     53        0     37.3 |      18        0       6 | nothing
+all                                    535        0          |     198        0      66
+Q6 F-7 360x640 {"withdraw": {"under": 0, "nearest": 199.8}, "restore": {"under": 0, "nearest": 104.9}}
+Q6 F-7 390x844 {"withdraw": {"under": 0, "nearest": 265.5}, "restore": {"under": 0, "nearest": 104.7}}
+Q6 F-7 320x568 {"withdraw": {"under": 0, "nearest": 127.7}, "restore": {"under": 0, "nearest": 127.9}}
+Q6 F-7 375x548 {"withdraw": {"under": 0, "nearest": 91.2}, "restore": {"under": 0, "nearest": 72}}
+
+## here, 71b0edff, A2UI 1.0
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+A data field's Remove                   47        0     76.1 |      18        0       6 | nothing
+Structure Remove                        80        0       36 |      36        0      12 | nothing
+State Remove…                           45        0    126.1 |      18        0       6 | nothing
+Discard the outline                     71        0       37 |      36        0      12 | nothing
+Remove step…                            48        0     37.7 |      18        0       6 | nothing
+Withdraw approval…                      70        0       36 |      18        0       6 | nothing
+Discard a draft                         58        0     36.4 |      18        0       6 | nothing
+Restore approval…                       60        0       36 |      18        0       6 | nothing
+Remove this screen…                     53        0     37.3 |      18        0       6 | nothing
+all                                    532        0          |     198        0      66
+Q6 F-7 360x640 {"withdraw": {"under": 0, "nearest": 199.8}, "restore": {"under": 0, "nearest": 104.9}}
+Q6 F-7 390x844 {"withdraw": {"under": 0, "nearest": 265.5}, "restore": {"under": 0, "nearest": 104.7}}
+Q6 F-7 320x568 {"withdraw": {"under": 0, "nearest": 127.7}, "restore": {"under": 0, "nearest": 127.9}}
+Q6 F-7 375x548 {"withdraw": {"under": 0, "nearest": 91.2}, "restore": {"under": 0, "nearest": 72}}
+
+## here, 71b0edff, local-only: the Sample's approval is the connected authority's there, CSA-2's; a project's is in local-only-approval-in-a-project.txt
+control                            Q1 sent did more least px | Q2 sent did more outside | after the act, presses reached
+State Remove…                           44        0    126.1 |      18        0       6 | nothing
+Remove step…                            48        0     37.7 |      18        0       6 | nothing
+Remove this screen…                     53        0     37.3 |      18        0       6 | nothing
+A data field's Remove                   47        0     76.1 |      18        0       6 | nothing
+Structure Remove                        80        0       36 |      36        0      12 | nothing
+Discard the outline                     71        0       37 |      36        0      12 | nothing
+Discard a draft                         58        0     36.4 |      18        0       6 | nothing
+all                                    401        0          |     162        0      54

@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-trace.spec.ts:7:1 › T 280x620: the scroll after a press on the words (2.9s)
+
+  1 passed (3.7s)
