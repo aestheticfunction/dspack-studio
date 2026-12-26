@@ -1,0 +1,23 @@
+start 16:02:02 tag=rightout-cilike-10 font=ci-like project=rv-10 match=zz-review/diag-rightout.spec.ts RV_SIZES=280x620,280x653 RV_OUT_PX=10,15 RV_GAPS=70,250
+
+Running 16 tests using 1 worker
+
+  ✓   1 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 (4.2s)
+  ✓   2 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 0.7 (4.4s)
+  ✓   3 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 (5.4s)
+  ✓   4 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 0.7 (5.4s)
+  ✓   5 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 1 (4.4s)
+  ✓   6 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 0.7 (4.5s)
+  ✓   7 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 1 (5.1s)
+  ✓   8 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 0.7 (5.4s)
+  ✓   9 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 (4.8s)
+  ✓  10 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 0.7 (5.1s)
+  ✓  11 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 (5.4s)
+  ✓  12 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 0.7 (5.5s)
+  ✓  13 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 1 (4.3s)
+  ✓  14 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 0.7 (4.7s)
+  ✓  15 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 1 (5.5s)
+  ✓  16 [rv-10] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 0.7 (5.8s)
+
+  16 passed (1.4m)
+exit 0 end 16:03:27

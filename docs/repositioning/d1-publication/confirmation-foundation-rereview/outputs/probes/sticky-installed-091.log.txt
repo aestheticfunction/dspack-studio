@@ -1,0 +1,44 @@
+start 16:01:59 tag=sticky-installed-091 font=installed project=rv-091 match=zz-review/sticky.spec.ts 
+
+Running 3 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 280x620: the focus given to each thing in the panel, the question open (31.2s)
+  ✓  2 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 320x568: the focus given to each thing in the panel, the question open (3.2s)
+  ✓  3 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 390x844: the focus given to each thing in the panel, the question open (2.9s)
+
+
+  1) [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 280x620: the focus given to each thing in the panel, the question open 
+
+    Error: expect(locator).not.toHaveAttribute(expected) failed
+
+    Locator: getByTestId('check-pill')
+    Expected: not "loading"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toHaveAttribute" with timeout 30000ms
+      - waiting for getByTestId('check-pill')
+
+
+       at confirmations.ts:37
+
+      35 |   return { width: width!, height: height! };
+      36 | };
+    > 37 | export const settled = (page: Page) => expect(page.getByTestId("check-pill")).not.toHaveAttribute("data-state", "loading", { timeout: 30_000 });
+         |                                                                                   ^
+      38 |
+      39 | export async function sample(page: Page, size: string) {
+      40 |   await page.setViewportSize(sizeOf(size));
+        at settled (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:37:83)
+        at sample (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:45:9)
+        at approval (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:51:3)
+        at Object.ready (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:206:7)
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/sticky.spec.ts:16:5
+
+    Error Context: ../../results/rr-sticky-installed-091/zz-review-sticky-S-280x620-a1309-the-panel-the-question-open-rv-091/error-context.md
+
+  1 failed
+    [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 280x620: the focus given to each thing in the panel, the question open 
+  2 passed (38.9s)
+exit 1 end 16:02:39

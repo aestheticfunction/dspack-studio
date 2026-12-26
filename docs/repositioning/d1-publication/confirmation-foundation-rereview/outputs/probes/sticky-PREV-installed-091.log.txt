@@ -1,0 +1,10 @@
+start 16:02:39 tag=sticky-PREV-installed-091 font=installed project=rv-091 match=zz-review/sticky.spec.ts 
+
+Running 3 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 280x620: the focus given to each thing in the panel, the question open (3.1s)
+  ✓  2 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 320x568: the focus given to each thing in the panel, the question open (2.6s)
+  ✓  3 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 390x844: the focus given to each thing in the panel, the question open (3.2s)
+
+  3 passed (9.7s)
+exit 0 end 16:02:49

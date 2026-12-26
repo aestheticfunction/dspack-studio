@@ -1,0 +1,115 @@
+start 16:05:50 tag=cand-sticky-cilike-091 font=ci-like project=rv-091 match=composer-interaction-readiness.spec.ts 
+
+Running 53 tests using 2 workers
+
+  ✓   1 [rv-091] › e2e/composer-interaction-readiness.spec.ts:253:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 390x844 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.8s)
+  ✓   2 [rv-091] › e2e/composer-interaction-readiness.spec.ts:253:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P1 360x800 (I4-AC1, AC6): the A4 review's path by keyboard alone: "Always supplied" and its hint are wholly above sheet-next, before and after Space; no overflow; no axe finding (4.7s)
+  ✓   3 [rv-091] › e2e/composer-interaction-readiness.spec.ts:290:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 360x800 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.4s)
+  ✓   4 [rv-091] › e2e/composer-interaction-readiness.spec.ts:290:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 390x844 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.6s)
+  ✓   6 [rv-091] › e2e/composer-interaction-readiness.spec.ts:323:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1440x900 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.2s)
+  ✓   7 [rv-091] › e2e/composer-interaction-readiness.spec.ts:323:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 1024x768 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (3.1s)
+  ✓   5 [rv-091] › e2e/composer-interaction-readiness.spec.ts:290:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P2 768x1024 (I4-AC2, AC3): every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (15.5s)
+  ✓   8 [rv-091] › e2e/composer-interaction-readiness.spec.ts:323:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 390x844 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.7s)
+  ✓  10 [rv-091] › e2e/composer-interaction-readiness.spec.ts:339:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1440x900 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.5s)
+  ✓  11 [rv-091] › e2e/composer-interaction-readiness.spec.ts:339:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 1024x768 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.8s)
+  ✓   9 [rv-091] › e2e/composer-interaction-readiness.spec.ts:323:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P3 360x800 (I4-AC4): with withdraw-confirm open in the Sample, every control reached by Tab in the inspector is wholly clear of it (17.8s)
+  ✓  12 [rv-091] › e2e/composer-interaction-readiness.spec.ts:339:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 390x844 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.9s)
+  ✓  13 [rv-091] › e2e/composer-interaction-readiness.spec.ts:339:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P5 360x800 (I4-AC4): with withdraw-confirm open, the panel scrolled by the wheel until the confirmation is over the tabs, then Tab to the active tab: the tab is wholly clear of it (3.3s)
+  ✓  14 [rv-091] › e2e/composer-interaction-readiness.spec.ts:378:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1024x768 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.1s)
+  ✓  15 [rv-091] › e2e/composer-interaction-readiness.spec.ts:378:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 1440x900 (I4-AC5, control): no sticky bar is shown and the panel's scroll padding is left alone at every stop (8.2s)
+  ✓  16 [rv-091] › e2e/composer-interaction-readiness.spec.ts:395:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P4 390x844 (I4-AC5): the padding follows sheet-next as it appears, changes height and goes; its primary is reached and used by keyboard (3.9s)
+  ✓  17 [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 360x800 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.6s)
+  ✓  18 [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 390x844 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.8s)
+  ✓  19 [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 768x1024 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (7.4s)
+  ✓  20 [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 800x360 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.9s)
+  ✘  22 [rv-091] › e2e/composer-interaction-readiness.spec.ts:528:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (1.2s)
+  ✘  21 [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it (6.5s)
+  ✓  23 [rv-091] › e2e/composer-interaction-readiness.spec.ts:528:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 844x390 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it (19.9s)
+  ✓  24 [rv-091] › e2e/composer-interaction-readiness.spec.ts:579:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 800x360 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it (1.2m)
+  ✓  26 [rv-091] › e2e/composer-interaction-readiness.spec.ts:720:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 390x844 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (6.9s)
+  ✓  27 [rv-091] › e2e/composer-interaction-readiness.spec.ts:720:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 768x1024 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (6.6s)
+  ✓  28 [rv-091] › e2e/composer-interaction-readiness.spec.ts:720:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P9 844x390 (TR3-AC1, AC2): a checkbox and a button pressed with the mouse near sheet-next receive the click; once the press is over the checkbox and its hint are clear of the bar (6.7s)
+  ✓  29 [rv-091] › e2e/composer-interaction-readiness.spec.ts:763:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 390x844 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there (4.1s)
+  ✓  25 [rv-091] › e2e/composer-interaction-readiness.spec.ts:579:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P8 844x390 (TR4-AC1): from every whole-pixel panel position near or under the bar's line, one Tab: each multi-line field ends at or above sheet-next, its focus indicator too, and Summary's hint 8 px above it (1.4m)
+  ✓  30 [rv-091] › e2e/composer-interaction-readiness.spec.ts:763:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P10 844x390 (TR3-AC4): the mouse on a text field partly under sheet-next: focused, typed into, then cleared with its hint; a press during which focus is moved elsewhere leaves focus there (4.5s)
+  ✓  31 [rv-091] › e2e/composer-interaction-readiness.spec.ts:807:7 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › emulated touch › P10 390x844 touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint (4.4s)
+  ✓  32 [rv-091] › e2e/composer-interaction-readiness.spec.ts:807:7 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › emulated touch › P10 844x390 touch (TR3-AC3): tapped near sheet-next, the checkbox changes, Cancel acts, and Summary has focus and is then cleared with its hint (4.8s)
+  ✓  33 [rv-091] › e2e/composer-interaction-readiness.spec.ts:841:3 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P11 390x844 (TR3-AC5): a press whose release the page never sees does not hold the keyboard back: Tab onto Summary partly under sheet-next clears it (4.2s)
+  ✓  35 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1040:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 astryx (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (3.0s)
+  ✓  34 [rv-091] › e2e/composer-interaction-readiness.spec.ts:999:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 astryx (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (4.1s)
+  ✓  36 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1060:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 astryx (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (3.4s)
+  ✓  37 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1079:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 astryx (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (4.6s)
+  ✓  38 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1104:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 astryx (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.8s)
+  ✓  39 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1120:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 astryx (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (3.3s)
+  ✓  40 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1152:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 astryx (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (4.2s)
+  ✓  41 [rv-091] › e2e/composer-interaction-readiness.spec.ts:999:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K1 shadcn (RL1-AC1, AC8): Check again while every Web Locks request rejects, by keyboard alone: not busy; the alert; focus stays; the rows and storage as they were; again, alerted anew; without the fault, "Checked again." (4.9s)
+  ✓  42 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1040:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K2 shadcn (RL1-AC2, AC8): Finish restoring returns a refusal, then its sweep's lock request rejects, by keyboard alone: the refusal said, not busy; the alert; focus on Finish restoring; storage unchanged (3.3s)
+  ✓  43 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1060:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K3 shadcn (RL1-AC3): Remove what was copied removes, then its sweep's lock request rejects: the removal said, not busy; the alert; focus on Restore a copy; only that restore's keys gone (3.5s)
+  ✓  44 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1079:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K4 shadcn (RL1-AC4): Projects shown while every Web Locks request rejects: the alert, no page error, storage unchanged; shown again without the fault: the row, no alert (4.7s)
+  ✓  45 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1104:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K5 shadcn (RL1-AC5): a file that is not a copy, while every Web Locks request rejects: its own refusal, not busy, no page error, storage unchanged (3.4s)
+  ✓  46 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1120:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 shadcn (RL1-AC7, control): with no fault, Check again says "Checked again.", a refusal of Finish restoring keeps focus on it, and Remove what was copied focuses Restore a copy (3.7s)
+  ✓  47 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1152:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K7 shadcn (RL1-D4, RL1-AC3): Remove from the list, then its sweep's lock request rejects, with an earlier alert shown: the removal said; the alert of RL1-D1 inserted anew; focus on Restore a copy (4.6s)
+  ✓  48 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1220:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 astryx (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.1s)
+  ✓  49 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1251:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 astryx (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (11.4s)
+  ✓  51 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1220:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A1 shadcn (RL1a-AC1): the page's frames answered on the next microtask: after a returned refusal of Finish restoring, and after R-1's exception, pressed by Enter, focus is on Finish restoring 10 of 10 (5.2s)
+  ✓  50 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1267:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 astryx (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (26.4s)
+  ✓  52 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1251:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A2 shadcn (RL1a-AC2): ordinary timing, repeated: after a returned refusal pressed by Enter and by click, focus is on Finish restoring after every press (12.9s)
+  ✓  53 [rv-091] › e2e/composer-interaction-readiness.spec.ts:1267:5 › RU-RL-1a: focus after a refused recovery action is never lost, and never taken from where the designer moved it › A3 shadcn (RL1a-AC3, AC4): a delayed restore lock: focus moved by Tab or by script while Finish restoring (refusal, exception) or Remove what was copied is pending stays there; with no move, or a key that moves nothing, focus goes to the target (27.3s)
+
+
+  1) [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('app-bar')
+    Expected: "true"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('app-bar')
+
+
+       at v5.ts:110
+
+      108 |   );
+      109 |   await page.reload();
+    > 110 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+          |                                             ^
+      111 |   await expect(page.getByTestId("build-frame")).toBeVisible();
+      112 | }
+      113 |
+        at seed (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/v5.ts:110:45)
+        at converted (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/composer-interaction-readiness.spec.ts:106:3)
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/composer-interaction-readiness.spec.ts:452:7
+
+    Error Context: ../../results/rr-cand-sticky-cilike-091/composer-interaction-readi-449c9-ummary-s-hint-ends-above-it-rv-091/error-context.md
+
+  2) [rv-091] › e2e/composer-interaction-readiness.spec.ts:528:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3415/
+    Call log:
+      - navigating to "http://localhost:3415/", waiting until "load"
+
+
+       at v5.ts:27
+
+      25 |   }, DISMISSED);
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+    > 27 |   await page.goto("/");
+         |              ^
+      28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      29 | }
+      30 |
+        at start (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/v5.ts:27:14)
+        at converted (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/composer-interaction-readiness.spec.ts:104:3)
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/composer-interaction-readiness.spec.ts:531:7
+
+    Error Context: ../../results/rr-cand-sticky-cilike-091/composer-interaction-readi-dd37e--its-guidance-ends-above-it-rv-091/error-context.md
+
+  2 failed
+    [rv-091] › e2e/composer-interaction-readiness.spec.ts:449:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P6 844x390 (TR1-AC1): from every panel position with the field across the bar's line, one Tab from the control before it: edit-summary and state-description-input are wholly clear of sheet-next, and Summary's hint ends above it 
+    [rv-091] › e2e/composer-interaction-readiness.spec.ts:528:5 › I4: a control reached by keyboard in the inspector is not hidden by its sticky bar › P7 800x360 (TR1-AC2): a phone on its side: every control reached by Tab, forwards and backwards, is wholly above sheet-next; its guidance ends above it 
+  51 passed (4.7m)
+exit 1 end 16:10:31

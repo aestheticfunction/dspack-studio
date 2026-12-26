@@ -1,0 +1,31 @@
+start 15:55:30 tag=rightout-cilike-091 font=ci-like project=rv-091 match=zz-review/diag-rightout.spec.ts RV_SIZES=280x620,280x653,300x580 RV_OUT_PX=10,15 RV_GAPS=70,250
+
+Running 24 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 (6.2s)
+  ✓   2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 0.7 (4.8s)
+  ✓   3 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 (5.8s)
+  ✓   4 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 0.7 (5.7s)
+  ✓   5 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 1 (5.0s)
+  ✓   6 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 70 ms, down 0.7 (5.4s)
+  ✓   7 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 1 (6.0s)
+  ✓   8 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, tap, 250 ms, down 0.7 (5.7s)
+  ✓   9 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 (4.6s)
+  ✓  10 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 0.7 (4.9s)
+  ✓  11 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 (5.3s)
+  ✓  12 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 0.7 (5.4s)
+  ✓  13 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 1 (4.6s)
+  ✓  14 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 70 ms, down 0.7 (4.6s)
+  ✓  15 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 1 (5.9s)
+  ✓  16 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 15px outside the right edge, tap, 250 ms, down 0.7 (5.6s)
+  ✓  17 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 70 ms, down 1 (5.2s)
+  ✓  18 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 70 ms, down 0.7 (4.9s)
+  ✓  19 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 250 ms, down 1 (5.9s)
+  ✓  20 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 10px outside the right edge, tap, 250 ms, down 0.7 (5.5s)
+  ✓  21 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 70 ms, down 1 (4.8s)
+  ✓  22 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 70 ms, down 0.7 (4.8s)
+  ✓  23 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 250 ms, down 1 (5.5s)
+  ✓  24 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 300x580 15px outside the right edge, tap, 250 ms, down 0.7 (5.5s)
+
+  24 passed (2.2m)
+exit 0 end 15:57:42

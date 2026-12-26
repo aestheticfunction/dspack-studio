@@ -1,0 +1,13 @@
+start 16:10:56 tag=f7-installed-091 font=installed project=rv-091 match=zz-review/f7.spec.ts RV_SIZES=280x653,360x640,390x844
+
+Running 6 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 280x653 (11.2s)
+  ✓  2 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 280x653 (11.1s)
+  ✓  3 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 360x640 (10.8s)
+  ✓  4 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 360x640 (11.0s)
+  ✓  5 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 390x844 (10.9s)
+  ✓  6 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 390x844 (11.7s)
+
+  6 passed (1.1m)
+exit 0 end 16:12:05

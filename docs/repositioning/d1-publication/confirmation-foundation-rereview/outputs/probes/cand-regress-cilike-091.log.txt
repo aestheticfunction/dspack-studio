@@ -1,0 +1,101 @@
+start 16:04:07 tag=cand-regress-cilike-091 font=ci-like project=rv-091 match=composer-inspector-safety.spec.ts,composer-confirmations.spec.ts RV_GREP=(E3|M3) [0-9x]+ |Q8 |Q6 |Q7 |Q4 [^0-9]+ 390x844 (Space|Enter) 1 times|Q5 \(CSA-AC4\) RV_MOTION=on
+
+Running 45 tests using 2 workers
+
+  ✓   2 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Withdraw approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✓   1 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 State Remove… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.3s)
+  ✓   3 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.5s)
+  ✓   4 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Remove step… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.4s)
+  ✓   5 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Remove this screen… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.5s)
+  ✓   6 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 A data field's Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.9s)
+  ✓   7 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Structure Remove 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.3s)
+  ✓   8 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Discard the outline 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.0s)
+  ✓  10 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 State Remove… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.5s)
+  ✓  11 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Withdraw approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.3s)
+  ✓   9 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Enter 1 › Q4 Discard a draft 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  12 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.7s)
+  ✓  13 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Remove step… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.6s)
+  ✓  14 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Remove this screen… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.6s)
+  ✓  15 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 A data field's Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.9s)
+  ✓  16 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Structure Remove 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (3.2s)
+  ✓  17 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Discard the outline 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (2.4s)
+  ✓  19 [rv-091] › e2e/composer-confirmations.spec.ts:496:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (3.7s)
+  ✓  18 [rv-091] › e2e/composer-confirmations.spec.ts:292:7 › Space 1 › Q4 Discard a draft 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.1s)
+  ✓  20 [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 360x640 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (4.7s)
+  ✓  21 [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 390x844 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (4.9s)
+  ✘  22 [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (3.3s)
+  ✘  23 [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there (1.2s)
+  ✓  24 [rv-091] › e2e/composer-confirmations.spec.ts:552:1 › Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus is where it was (3.0s)
+  ✓  25 [rv-091] › e2e/composer-confirmations.spec.ts:580:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (7.0s)
+  ✓  26 [rv-091] › e2e/composer-confirmations.spec.ts:580:3 › Q8 320x568 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (6.7s)
+  ✓  27 [rv-091] › e2e/composer-confirmations.spec.ts:580:3 › Q8 360x640 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's (6.6s)
+  ✓  28 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x620 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (6.4s)
+  ✓  29 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 280x653 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.8s)
+  ✓  30 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 300x580 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.8s)
+  ✓  31 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.9s)
+  ✓  32 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.9s)
+  ✓  33 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.9s)
+  ✓  34 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.7s)
+  ✓  35 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 375x548 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.3s)
+  ✓  36 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.5s)
+  ✓  37 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x844 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.4s)
+  ✓  38 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.7s)
+  ✓  39 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.5s)
+  ✓  40 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 844x390 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.0s)
+  ✓  41 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 844x390 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.4s)
+  ✓  42 [rv-091] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 1440x900 Sample (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (3.9s)
+  ✓  43 [rv-091] › e2e/composer-inspector-safety.spec.ts:1333:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › emulated touch › M3 844x390 touch (IX-AC5, control): opened from the menu, the withdrawing button tapped as soon as it is shown withdraws (2.4s)
+  ✓  45 [rv-091] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 844x390 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Space acts (3.5s)
+  ✓  44 [rv-091] › e2e/composer-inspector-safety.spec.ts:1345:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › M3 360x640 (IX-AC5 to AC7, control): opened by keyboard the buttons stand as they did; opened by mouse the focus, the names, targets and axe hold; Enter acts (3.6s)
+
+
+  1) [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3415/
+    Call log:
+      - navigating to "http://localhost:3415/", waiting until "load"
+
+
+       at confirmations.ts:43
+
+      41 |   await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+      42 |   await page.addInitScript(() => localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } })));
+    > 43 |   await page.goto("/");
+         |              ^
+      44 |   await openSample(page);
+      45 |   await settled(page);
+      46 | }
+        at sample (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:43:14)
+        at approval (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:51:3)
+        at Object.ready (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:206:7)
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/composer-confirmations.spec.ts:527:7
+
+    Error Context: ../../results/rr-cand-regress-cilike-091/composer-confirmations-Q6--8aebd-from-the-moment-it-is-there-rv-091/error-context.md
+
+  2) [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3415/
+    Call log:
+      - navigating to "http://localhost:3415/", waiting until "load"
+
+
+       at confirmations.ts:43
+
+      41 |   await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }));
+      42 |   await page.addInitScript(() => localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } })));
+    > 43 |   await page.goto("/");
+         |              ^
+      44 |   await openSample(page);
+      45 |   await settled(page);
+      46 | }
+        at sample (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:43:14)
+        at Object.approval (/tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/confirmations.ts:51:3)
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/composer-confirmations.spec.ts:527:7
+
+    Error Context: ../../results/rr-cand-regress-cilike-091/composer-confirmations-Q6--6f63b-from-the-moment-it-is-there-rv-091/error-context.md
+
+  2 failed
+    [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+    [rv-091] › e2e/composer-confirmations.spec.ts:523:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there 
+  43 passed (1.7m)
+exit 1 end 16:05:50

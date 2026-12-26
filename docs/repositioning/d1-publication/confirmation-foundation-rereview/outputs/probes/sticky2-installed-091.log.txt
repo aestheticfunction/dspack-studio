@@ -1,0 +1,9 @@
+start 16:03:55 tag=sticky2-installed-091 font=installed project=rv-091 match=zz-review/sticky.spec.ts RV_SIZES=280x620,280x653
+
+Running 2 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 280x620: the focus given to each thing in the panel, the question open (3.3s)
+  ✓  2 [rv-091] › e2e/zz-review/sticky.spec.ts:13:3 › S 280x653: the focus given to each thing in the panel, the question open (3.2s)
+
+  2 passed (7.1s)
+exit 0 end 16:04:03
