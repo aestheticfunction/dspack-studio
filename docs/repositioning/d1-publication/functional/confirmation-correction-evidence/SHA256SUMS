@@ -11,6 +11,7 @@ f6c9f412be27a1bb8f0e69122e1691d586c764ec60b75589749a18d6176ae6ba  after/own-font
 f98e9d7b2a21c40329b2d2d11028e7b818b52f075cd1f711d4f9647b7fa20e4a  after/stopped/g-local-091-1.txt
 9dd3233d7bdcdf9a112ecd5f90db77cdd73902222ad60aa32e38fafbfed8a07d  after/stopped/g-local-091-2.txt
 1990c9c03b380f73534eba6547475580f01f4b57b0ff12b5820981ea4345c0b0  after/stopped/l-shared.txt
+d9eeb4fad8f42ea07248c5562d0845d1028519ac9b3940e8d8dbc65d9b05551c  baseline/manifests-from-a-clean-extract.txt
 906c1e1ee3a75af6f16fe9bd59517ee3d7b0b06e3229a5bf2f69293bcd1120a8  before/four-tests-ci-fonts-a2ui-0.9.1.txt
 dbea85cc2e9df91436b79c0149c087d5245feb3373cabf7ba19c9d979c1a6daa  before/four-tests-ci-fonts-a2ui-1.0.txt
 25b7964762f6d1fea53e9df6a71eda461a8b3b8fbc45807acb5917cf1371c65c  before/q8-failed-ci.txt
