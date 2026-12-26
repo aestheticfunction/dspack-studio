@@ -1,0 +1,13 @@
+30 files; 30 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 24 (0 of them under another hash)
+    module 23615 is module 70348 in the second, otherwise the same
+  _next/static/chunks/app/layout-<h>.js: 1345 -> 1345 characters; 11 and 11 modules, only in one: []; differing: 0
+    module 71546 is module 68333 in the second, otherwise the same
+  _next/static/chunks/app/page-<h>.js: 3559 -> 3559 characters; 9 and 9 modules, only in one: []; differing: 0
+    module 27698 is module 82862 in the second, otherwise the same
+  _next/static/chunks/main-app-<h>.js: 530 -> 530 characters; 1 and 1 modules, only in one: []; differing: 0
+unexplained: 0
+exit 0

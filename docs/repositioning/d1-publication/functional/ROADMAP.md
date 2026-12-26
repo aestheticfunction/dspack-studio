@@ -1337,3 +1337,7 @@ Record: [JOURNEY-DELETION-SAFETY.md](JOURNEY-DELETION-SAFETY.md), section 17; [A
 ### 7.63 CSA-1, one test synchronized after CI's second failure: at independent acceptance once CI passes
 
 CI run 51883693694 passed everything 7.62 corrected and failed one of CSA-1's own tests, which read the keyboard focus once, before the application had given it. One assertion now waits for it; the application is unchanged ([A6-DECISIONS.md](A6-DECISIONS.md), section 40). **To the reliability checkpoint:** a failed CI run keeps no Playwright report, because none is written. Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 28 to 31. Nothing merged, deployed or activated.
+
+### 7.64 CSA-1, the independent review's CFR-1 corrected: at independent re-review once CI passes
+
+CI passed at `5ea3f9b1`. The independent review then showed that a press on the panel's words made the application scroll the panel, so that an open question moved under the next press and an approval was restored. The panel is no longer scrolled for that, and a new test presses on and on at and around the control on the narrowest screens. The 36 px clearance the review measured at 35.6 px is closed ([A6-DECISIONS.md](A6-DECISIONS.md), section 41). **To A8:** CFR-4 and CFR-5. Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40. **CSA-1 is not accepted.** Nothing merged, deployed or activated.

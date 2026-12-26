@@ -463,3 +463,131 @@ On that build the other five controls pass, rightly: their focus does not come f
 - CC-RL-2, CC-RL-3, CF-RL-1 to CF-RL-7, CF-N1 and CF-N2 are unchanged.
 
 Nothing is merged, deployed or activated. No later increment is begun. The result of the new run is in the pull request.
+
+## 32. The independent review, and what is authorized
+
+The independent review of `5ea3f9b1` ([branch `claude/great-archimedes-vj080x` at `268c818b`](https://github.com/aestheticfunction/dspack-studio/tree/268c818bc2648f50ad6c827bcf71996a75d9a93e/docs/repositioning/d1-publication/confirmation-foundation-review)) asked for targeted revisions. It is not changed here. **Its CFR-1 is right, and it corrects this record:** pressed on and on at one place just outside the canvas's **Restore approval…**, on a phone 280 px wide, the application itself moved the question and a later press restored the approval. Sections 13 and 24 say that no repeated press acted. My own probes had pressed that control only inside its edges.
+
+The owner authorized one bounded remediation ([A6-DECISIONS.md](A6-DECISIONS.md), section 41): 90 minutes, one push, one CI run.
+
+## 33. The mechanism, confirmed
+
+Reproduced first, with the review's probes unedited, on the reviewed build: 4 of 8 at each A2UI version, 4 of 8 with motion on ([reproduction/](confirmation-remediation-evidence/reproduction/)). The review's account is right in each step:
+
+1. The first tap opens the question. Its acting button is 36 px above the finger and 17 px to its side.
+2. The second tap meets the panel's words. The browser then gives the focus to the nearest thing that can have it, **the panel itself**.
+3. `sticky-clearance.ts` keeps a focused control clear of the panel's sticky bar. It took the panel, which **holds** the bar, for a control lying under it, and scrolled it back by 67 px. That is one write to `scrollTop`, from 372 to 305, and nothing else scrolled.
+4. The question came down 67 px, so the next tap, moved by the browser to the nearest button, reached **Run checks and restore v4**.
+
+**It was wider than reported.** With the text 1 px wider per letter (about an eighth), at 280 px, the third tap in the **middle** of the control restored the approval too, and by mouse the third press near its left edge. An approval given in a project, on the local-only build, was restored the same way. Each of the 15 restorations traced here has the same steps and the same single scroll ([reproduction/all-round.txt](confirmation-remediation-evidence/reproduction/all-round.txt)); no second mechanism was found.
+
+## 34. The correction
+
+Two changes, seven lines added to the application and one taken out, comments included ([application.diff](confirmation-remediation-evidence/application.diff)):
+
+| | Where | What |
+|---|---|---|
+| **CFR-1** | `workspace/sticky-clearance.ts`, `reveal()` | What **holds** the bar is not a control under it, so the panel is not scrolled for it |
+| **CFR-3** | `confirm/put.ts`, `place()` | The browser scrolls to the nearest whole pixel. Where that left the acting button less than one pixel short of 36, above or below, the question is moved one pixel more, away from the pressed control |
+
+**The one fact it is safe because of:** scrolling a panel cannot uncover the panel from a bar inside it, so the move left out never helped anyone. Every real control, a tab, a field, a text area, its guidance, is treated as before. No delay, ignored press, disabled button or suppressed scroll is involved, and no handler that decides, stores or runs is touched.
+
+## 35. Before and after
+
+`Q9` is the regression test, written from the review's probes: the canvas's control pressed three and six times, at its centre, inside each edge and up to 15 px outside, by tap and by mouse, at 280, 300 and 320 px, with the text as it is and 1 px wider. It asks that nothing is restored, **that the open question does not move**, that the acting button is 36 px clear with nothing allowed for rounding, and that a deliberate cancel and a deliberate restoration still work.
+
+| | Reviewed, `5ea3f9b1` | Corrected, `626d6a57` |
+|---|---|---|
+| `Q9`, A2UI 0.9.1, CI's fonts | **6 of 6 fail**; the approval restored in four | 6 of 6 pass |
+| `Q9`, A2UI 1.0, CI's fonts | **6 of 6 fail**; restored in four | 6 of 6 pass |
+| `Q9`, own fonts | **4 of 6 fail**; restored in two (0.9.1) | 6 of 6 pass at each version |
+| `Q9`, reduced motion, CI's fonts | Not run | 6 of 6 pass |
+| **In all of `Q9`'s runs here** | | **0 of 900** sequences restored it or moved the question; 36.0 px clear at least |
+| The same test on an approval **in a project, local-only build** | **6 of 6 fail**; restored in four | 6 of 6 pass; on the experimental build 6 of 6 |
+| The review's sequence (its probe D, unedited): taps 4 to 15 px outside the right edge, six sizes, and the mouse | 12 of 24 restored | **0 of 124** |
+| Six presses at thirteen points all round (its method), text as it is and wider | 15 of 176 restored; the panel scrolled in 75 | **0 of 432**, under both font settings, at both versions, with and without reduced motion; the rule scrolled the panel in none |
+| **All twelve ways to a confirmation**, six presses at ten points, 280 and 320 px, text as it is and wider | Only the canvas's was run, at 280 px: restored in 2 of 2 tests | **0 of 363** acted, and no open question moved; seven of the ways at A2UI 1.0 too, 0 of 50 |
+| Meant: cancelled, and restored | | Both at once, in every `Q9` |
+
+At some places the second press falls on **Cancel**, which then closes the question; the presses that go on meet words. That is what the safe choice is there for. The picture shows the sequence on both builds: [before-and-after.png](confirmation-remediation-evidence/pictures/before-and-after.png).
+
+## 36. The clearance (CFR-3)
+
+**Closed in everything measured here.** Not rounded, from the moment the button is in the document until it rests:
+
+| | Reviewed | Corrected |
+|---|---|---|
+| The canvas's question, 480 openings: six sizes from 280 to 390 px wide, ten places, four text widths, both font settings | 68 under 36 px, **35.594** at least | None under 36, **36.000** at least |
+| All nine controls in their own places, 276 openings: 280, 320, 844 and 1,440 px wide, text as it is and wider | Not measured so | None under 36, 36.000 at least |
+| From the version menu, 160 openings (the review's probe) | | 52 px at least |
+
+The question stands one pixel further away in those 68 openings and where it stood in the others. Its form, clipping and overflow are the same. **Not measured to the fraction:** pages pinched larger, where `Q2` rounds to a tenth and passes, and screens that draw more than one pixel to a CSS pixel; there the browser can stop between whole pixels, and the added pixel can only add.
+
+## 37. Corrections to this record
+
+**CC-RL-1 is wider than I wrote (CFR-2).** It is about a person who scrolls on purpose between two presses, which the standard keeps as a limit (section 5). **CFR-1 was not that: there the application scrolled.** It is now described as follows, and replaces the row in section 27 and the two lines in section 31:
+
+> **CC-RL-1.** Where the acting button does not stand 36 px to the side of the canvas's control, a person who scrolls the panel between two presses can bring it to where the finger is, and the second press then restores. Measured with six scrolls of 50 to 120 px, at five points, from two places:
+
+| Width | Text as it is | A little wider (+0.5 px a letter) | An eighth wider (+1 px) |
+|---|---|---|---|
+| 280 px | **5 of 60**: 10 px outside the right edge | **10 of 60**: that, and just inside the right edge | **15 of 60**: the middle, the left edge and 10 px outside it |
+| 300 px | 0 of 60 | **10 of 60**: just inside the right edge and 10 px outside it | **5 of 60**: 10 px outside it |
+| 320 px | 0 of 60 | 0 of 60 | **5 of 60**: 10 px outside it |
+
+> These are CI's fonts. With this machine's narrower ones: 10 of 60 at 280 and at 300 px with the wider text, otherwise none. **With CI's fonts the reviewed build gives the same numbers, cell for cell**, so this correction neither narrows nor widens the limit. `main` gives 1 of 360 in the first and last columns.
+
+| Where this record says | It is |
+|---|---|
+| Section 13, CSA-AC3: met, 36.0 px at least | It was not met: 35.594 px on the canvas's question. Section 36 has what holds now |
+| Section 24, "0 of 336" with a scroll between presses | True only inside the control's edges, with the text as it is |
+| Section 13, CSA-AC6, and section 24: the presses that go on reach no control | After **Withdraw** at 280 and 320 px they reach the panel's **Design** tab (CFR-4). Nothing authored changes |
+| CC-RL-2: the question stands over the panel's tabs by up to 34 px, at 280 px | Up to 36 px there, and with wider text also at 300 and 320 px, up to 67 px. Before this correction it was the same to a pixel. Its words are on top of the tabs, but with wider text at 320 px the panel's edge cuts the top of the first line ([picture](confirmation-remediation-evidence/pictures/over-the-tabs-320x568-wider-text-experimental-626d6a57.png)) |
+
+**For A8, recorded and not corrected:** **CFR-4**, above; **CFR-5**, on a phone on its side (844×390) the acting buttons of **Remove this screen…**, **Discard the outline** and **Discard a draft** are 40 px high, not 44. **CF-N1** and **CF-N2** stay as they were decided.
+
+## 38. What else was run
+
+All on the experimental artifact of `626d6a57`, or one shown to be the same program, with CI's fonts unless it says otherwise.
+
+| | Result |
+|---|---|
+| **F-7**, the review's probe, unedited, both font settings | 160 openings: the acting button never over or under the pressed item; 0 of 960 later presses acted |
+| `E3` and `M3` | 18 of 18 at each A2UI version; own fonts 18 of 18 |
+| `Q1` to `Q8`, A2UI 0.9.1 | 125 of 125 |
+| `Q4`, `Q6`, `Q8`, A2UI 1.0 | 71 of 71 |
+| **The sticky bar and the focus** (`composer-interaction-readiness.spec.ts`: tabs, fields, text areas, guidance, by key and by pointer) | 53 of 53 at A2UI 0.9.1; 53 of 53 at 1.0 |
+| The review's geometry probe: six presses; a key's question against a pointer's | 0 of 64 acted; the same to 0.1 px |
+| Local-only build: approvals in a project; keys, Escape and one question at a time; its agents | 12 of 12; 11 of 11; 12 of 12 |
+| Unit tests of the workspace and the confirmation; types | 1,015 pass; types pass |
+
+**Three things that look like failures and are not the application's.** The geometry probe ends each run in a failure: its last check expects no restoration, and its own step of scrolling on purpose restores one (CC-RL-1). On the reviewed build an earlier failure hid that check. Where its key step found no menu, the focus was still on its way back to another button when the probe pressed; with that waited for, 20 of 20 on both builds. And `Q9` itself cannot start on the local-only build, where the Sample's approval belongs to the connected authority (CF-RL-7), so the project's approval stands in for it above.
+
+**Negative controls.** Without the rule for the panel, `Q9` fails 6 of 6 again and the approval is restored in four. Without the added pixel it fails at 280 px, for the clearance alone.
+
+**Isolation.** All three artifacts were built from `626d6a57` and their guards pass. **The default artifact is unchanged in content** against `main`'s: 24 of its 30 files are byte-identical, and the other six differ only in build identifiers and module numbers. The experimental and local-only ones differ from the reviewed candidate's in two modules, the two files above ([isolation/](confirmation-remediation-evidence/isolation/)). `preview-view.tsx`, the domain handlers, the workflows and `packages/` are untouched.
+
+**Production**, by GET only, before the push: deployment `c4537a62`, version `7b69fae6` at 100%, 29 of 29 files byte-identical to PJS-1's closure, hosted generation off.
+
+## 39. How gstack, pstack and tstack were applied
+
+Read as text; nothing of theirs was installed or run. Revisions and checksums are in [skills.md](confirmation-remediation-evidence/skills.md).
+
+- **pstack, root causes first:** the review's sequence was reproduced and its scroll traced to one line before anything was changed. "Find every place with the same fault" is why all twelve ways to a confirmation were watched for movement, not only the canvas.
+- **pstack, blast radius:** the one fact in section 34, shown by running the panel's own focus and sticky-bar tests, and by a build without the rule, which fails.
+- **pstack, tests of behavior:** `Q9` judges by what is stored, which control was reached and where the question stands.
+- **gstack, gate integrity:** no existing test, threshold or allowance is changed. `Q9` allows nothing for rounding where the older tests allow 0.5 to 0.6 px.
+- **tstack, stop at the gate:** one push, then CI, then the independent re-review. Its steps that open or merge a pull request do not apply.
+
+## 40. What remains, and the state
+
+| | |
+|---|---|
+| CSA-AC1, for the canvas's control | Holds in every sequence above. The review's CFR-1 stands corrected **subject to its re-review** |
+| CSA-AC3 | At least 36 px in every opening measured, with the two gaps in the measuring that section 36 names |
+| **CC-RL-1** | Stays, as described in section 37 |
+| CC-RL-2, CC-RL-3, CF-RL-1 to CF-RL-7 | Stay |
+| CFR-4, CFR-5, CF-RL-1 | **A8.** Real devices, other browsers, screen readers and browser zoom are untested |
+| CF-N1, CF-N2 | As decided |
+
+New findings: none. The timebox began at 12:02 UTC. **CSA-1 is not accepted.** Nothing is merged, deployed or activated, and CSA-2 is not begun. The result of the new CI run is in the pull request, because this file cannot name the commit that holds it.

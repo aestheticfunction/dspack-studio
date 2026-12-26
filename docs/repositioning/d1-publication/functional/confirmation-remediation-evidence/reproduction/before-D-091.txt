@@ -1,0 +1,95 @@
+
+Running 8 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 (5.2s)
+  ✓  2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✘  3 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 (4.9s)
+  ✓  4 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 0.7 (5.3s)
+  ✘  5 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 (4.4s)
+  ✓  6 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 0.7 (4.2s)
+  ✘  7 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 (5.0s)
+  ✓  8 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 0.7 (5.6s)
+
+
+  1) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /home/user/dspack-studio/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-D-091/zz-review-diag-rightout-D--0d149-right-edge-tap-70-ms-down-1-rv-091/error-context.md
+
+  2) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /home/user/dspack-studio/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-D-091/zz-review-diag-rightout-D--daecc-ight-edge-tap-250-ms-down-1-rv-091/error-context.md
+
+  3) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /home/user/dspack-studio/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-D-091/zz-review-diag-rightout-D--182c7-right-edge-tap-70-ms-down-1-rv-091/error-context.md
+
+  4) [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 
+
+    Error: six presses at one place restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      62 |           const restored = (await standing(page)) !== "withdrawn" || JSON.stringify(await withdrawals(page)) !== before;
+      63 |           note({ p: "D", size, v, how: HOW, out, gap, down, radius: RADIUS, point: [x, y], pressed: [p.left, p.top, p.right, p.bottom], restored, trail, steps, after });
+    > 64 |           expect(restored, "six presses at one place restored the approval").toBe(false);
+         |                                                                              ^
+      65 |         });
+      66 |
+        at /home/user/dspack-studio/e2e/zz-review/diag-rightout.spec.ts:64:78
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-D-091/zz-review-diag-rightout-D--803ca-ight-edge-tap-250-ms-down-1-rv-091/error-context.md
+
+  4 failed
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 70 ms, down 1 
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, tap, 250 ms, down 1 
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 70 ms, down 1 
+    [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x653 10px outside the right edge, tap, 250 ms, down 1 
+  4 passed (43.0s)

@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 280x653 (9.8s)
+  ✓   2 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 280x653 (10.1s)
+  ✓   3 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 320x568 (9.7s)
+  ✓   4 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 320x568 (9.5s)
+  ✓   5 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 360x640 (9.4s)
+  ✓   6 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 360x640 (10.4s)
+  ✓   7 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 375x548 (10.2s)
+  ✓   8 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 375x548 (10.5s)
+  ✓   9 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 390x844 (10.3s)
+  ✓  10 [rv-091] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 390x844 (11.3s)
+
+  10 passed (1.7m)

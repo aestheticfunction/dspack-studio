@@ -1078,3 +1078,24 @@ Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 20 to
 CI run 51883693694 failed at `6cae3e87` on one of CSA-1's own tests, which read the keyboard focus once. The product owner authorized a change to **that assertion only**: it waits, within bounds, for the focus to reach a meaningful element, and must still fail if the focus is lost. No application code, sleep, retry, longer timeout, skip or workflow change. Both failed runs are preserved. The timing explanation is recorded as **inferred** for CI. Timebox 30 minutes, one push, one CI run; if it fails, the work stops. Not authorized: a merge, a deployment, activation, a later increment.
 
 Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 28 to 31.
+
+## 41. CSA-1: one bounded remediation of the independent review's CFR-1 (26 December 2026)
+
+CI passed at `5ea3f9b1` (run 51899670043, attempt 1). The independent review then found that the application itself could move an open approval question under a repeated press, and asked for targeted revisions. Sections 38 to 40 stand as written. **CSA-1 stays unaccepted.** The product owner authorized one remediation.
+
+| | Decision |
+|---|---|
+| Corrected | **CFR-1**: presses repeated at the place first pressed, a tap's reach included, never cause a consequential act through a focus or a scroll the application makes. As narrowly as the demonstrated mechanism permits |
+| Not by | A delay, ignored presses, a disabled button, or scrolling for accessibility switched off everywhere |
+| Kept | Deliberate confirmation and cancellation; keyboard navigation and its reveal of the focus; a person's own scrolling; the sticky bar's protections; approval, storage, authority and execution |
+| **36 px** | To be closed if that is safe within the time; otherwise the exact deviation comes back for an explicit decision. **It is not to be called met unless it is** |
+| CC-RL-1 | Its description is corrected from CFR-2. A person's own scroll is kept apart from one the application makes |
+| CFR-4, CFR-5 | Recorded for A8, not corrected |
+| CF-N1, CF-N2 | As decided before |
+| Review | Its record is not modified |
+| Timebox | 90 minutes, CI excluded. If it is not enough, the blocker is reported |
+| CI | One push, one new run. If it fails, it is preserved and the work stops |
+| Not authorized | A merge, a deployment, activation, a workflow change, CSA-2 |
+| Stop | Independent re-review, once CI has passed |
+
+Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40.

@@ -1,0 +1,2 @@
+/api/authority 404
+/api/authority/health 404

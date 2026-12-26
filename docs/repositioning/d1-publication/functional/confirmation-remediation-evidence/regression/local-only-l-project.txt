@@ -1,0 +1,25 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 12 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 9a8f99f8 at 2026-12-26T12:40:29.916Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✓   1 [composer-local] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 320x568 project (IW-AC1): the same in a project, whose approval is at Checks (8.0s)
+  ✓   2 [composer-local] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 844x390 project (IW-AC1): the same in a project, whose approval is at Checks (6.8s)
+  ✓   3 [composer-local] › e2e/composer-inspector-safety.spec.ts:665:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W1 1440x900 project (IW-AC1): the same in a project, whose approval is at Checks (8.0s)
+  ✓   4 [composer-local] › e2e/composer-inspector-safety.spec.ts:710:5 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › W2 320x568 project (IW-AC2): Withdraw approval… pressed twice with the mouse at the same place withdraws nothing (14.6s)
+  ✓   5 [composer-local] › e2e/composer-inspector-safety.spec.ts:717:7 › IS-RL-1: a second press where Withdraw approval… was pressed does not withdraw › emulated touch › W2 320x568 project touch (IW-AC2): Withdraw approval… tapped twice at the same place withdraws nothing (13.8s)
+  ✓   6 [composer-local] › e2e/composer-inspector-safety.spec.ts:1000:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 320x568 project (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (10.4s)
+  ✓   7 [composer-local] › e2e/composer-inspector-safety.spec.ts:1000:5 › IS-RL-7: a second press where Restore approval… was pressed does not restore › X1 844x390 project (IX-AC1): wherever Restore approval… is pressed, the restoring button is never in its columns (8.0s)
+  ✓   8 [composer-local] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 320x568 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.0s)
+  ✓   9 [composer-local] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 360x640 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.9s)
+  ✓  10 [composer-local] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 390x664 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.0s)
+  ✓  11 [composer-local] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 640x360 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (5.1s)
+  ✓  12 [composer-local] › e2e/composer-inspector-safety.spec.ts:1261:5 › IS-RL-6: a second press where an approval item of the version menu, or the canvas's Restore approval…, was pressed › E3 844x390 project (TR1-AC3): the acting button is further from the menu's item, and from the canvas's button, than a repeated tap reaches, and both buttons are in view (4.8s)
+
+  12 passed (1.6m)

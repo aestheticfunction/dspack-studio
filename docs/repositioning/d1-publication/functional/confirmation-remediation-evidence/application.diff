@@ -1,0 +1,30 @@
+diff --git a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+index 9db174c1..3c683c72 100644
+--- a/apps/composer/experimental/confirm/put.ts
++++ b/apps/composer/experimental/confirm/put.ts
+@@ -241,6 +241,10 @@ export function putQuestion(q: HTMLElement, stand: Stand, pressed: Box | null, o
+     draw(at.form);
+     if (tied && stand !== "under") bring(safe, at.top + shapes.find((s) => s.form === at.form)!.safe.top, scroller, q);
+     else bring(q, at.top, scroller);
++    // A page scrolls by whole pixels, to the nearest: where that took less than one from the gap above or below, one more, away from the pressed box.
++    const a = boxOf(acting);
++    const apart = pressed ? Math.max(a.top - pressed.bottom, pressed.top - a.bottom) : GAP;
++    if (apart < GAP && apart > GAP - 1 && !beside(a, pressed!)) bring(q, off(q, 0) + (a.bottom <= pressed!.top ? -1 : 1), scroller);
+     // As a sticky bar again, if it can stand in the same place: it is drawn up by as much as its margin takes it below its part of the page.
+     const [stood, above] = [off(q, 0), q.style.marginTop];
+     q.style.position = "";
+diff --git a/apps/composer/experimental/workspace/sticky-clearance.ts b/apps/composer/experimental/workspace/sticky-clearance.ts
+index 473a1f7e..4a07c196 100644
+--- a/apps/composer/experimental/workspace/sticky-clearance.ts
++++ b/apps/composer/experimental/workspace/sticky-clearance.ts
+@@ -147,7 +147,9 @@ export function keepClearOfStickyBar(panel: HTMLElement): () => void {
+     arrived = false;
+     if (!el || el !== watched || !panel.contains(el)) return;
+     if (arriving && !bar?.contains(el)) clearTabs(el);
+-    if (!bar) return;
++    // What holds the bar is not a control under it: the panel itself, which has the focus after a press on its words. Moving it moved an open
++    // question under the next press at that place (CFR-1).
++    if (!bar || el.contains(bar)) return;
+     const edge = bar.getBoundingClientRect();
+     const barTop = edge.top;
+     // How far the bar can move down before it reaches the foot: scrolling the panel back moves a bar in the flow down by

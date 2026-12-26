@@ -1,0 +1,910 @@
+
+Running 6 tests using 1 worker, shard 1 of 1
+
+  ✘  1 [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (14.9s)
+  ✘  2 [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (12.4s)
+  ✘  3 [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (15.7s)
+  ✘  4 [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (19.6s)
+  ✘  5 [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (18.6s)
+  ✘  6 [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is (19.6s)
+
+
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 177
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 140,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "top",
+    +     "gap": 25,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "bottom",
+    +     "gap": 250,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": 10,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": 10,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "top",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": 10,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.59375,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 0,
+    +     "moved": 67,
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": true,
+    +     "clear": 36.59375,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +     ],
+    +     "wider": 1,
+    +   },
+    + ]
+
+      693 |       }
+      694 |       note(info, { q: "Q9", size, how, tried, least, wrong });
+    > 695 |       expect(wrong).toEqual([]);
+          |                     ^
+      696 |       expect(tried, "the places it was pressed at").toBeGreaterThan(20);
+      697 |       // Meant, it is cancelled and restored at once, from the same place.
+      698 |       await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:695:21
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q9-clearance-only-1/composer-confirmations-Q9--7e6a4--question-stays-where-it-is-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 161
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 140,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "top",
+    +     "gap": 25,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "bottom",
+    +     "gap": 250,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -6,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.90625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -6,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 0,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.59375,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 250,
+    +     "moved": 67,
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": true,
+    +     "clear": 36.59375,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +     ],
+    +     "wider": 1,
+    +   },
+    + ]
+
+      693 |       }
+      694 |       note(info, { q: "Q9", size, how, tried, least, wrong });
+    > 695 |       expect(wrong).toEqual([]);
+          |                     ^
+      696 |       expect(tried, "the places it was pressed at").toBeGreaterThan(20);
+      697 |       // Meant, it is cancelled and restored at once, from the same place.
+      698 |       await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:695:21
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q9-clearance-only-1/composer-confirmations-Q9--6ac36--question-stays-where-it-is-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 56
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": true,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 25,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    + ]
+
+      693 |       }
+      694 |       note(info, { q: "Q9", size, how, tried, least, wrong });
+    > 695 |       expect(wrong).toEqual([]);
+          |                     ^
+      696 |       expect(tried, "the places it was pressed at").toBeGreaterThan(20);
+      697 |       // Meant, it is cancelled and restored at once, from the same place.
+      698 |       await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:695:21
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q9-clearance-only-1/composer-confirmations-Q9--c5047--question-stays-where-it-is-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 126
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 250,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "top",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "bottom",
+    +     "gap": 25,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 250,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -6,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.109375,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 70,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -6,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    + ]
+
+      693 |       }
+      694 |       note(info, { q: "Q9", size, how, tried, least, wrong });
+    > 695 |       expect(wrong).toEqual([]);
+          |                     ^
+      696 |       expect(tried, "the places it was pressed at").toBeGreaterThan(20);
+      697 |       // Meant, it is cancelled and restored at once, from the same place.
+      698 |       await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:695:21
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q9-clearance-only-1/composer-confirmations-Q9--68f65--question-stays-where-it-is-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 126
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 25,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "top",
+    +     "gap": 250,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "bottom",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 3,
+    +     "out": 10,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": true,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": 10,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm-button",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    + ]
+
+      693 |       }
+      694 |       note(info, { q: "Q9", size, how, tried, least, wrong });
+    > 695 |       expect(wrong).toEqual([]);
+          |                     ^
+      696 |       expect(tried, "the places it was pressed at").toBeGreaterThan(20);
+      697 |       // Meant, it is cancelled and restored at once, from the same place.
+      698 |       await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:695:21
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q9-clearance-only-1/composer-confirmations-Q9--c9fc8--question-stays-where-it-is-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 126
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "",
+    +     "gap": 250,
+    +     "moved": "gone",
+    +     "n": 6,
+    +     "out": 0,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 70,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 0,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "top",
+    +     "gap": 140,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "bottom",
+    +     "gap": 25,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -1,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "left",
+    +     "gap": 250,
+    +     "moved": "gone",
+    +     "n": 3,
+    +     "out": -6,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "restore-confirm Cancel",
+    +     ],
+    +     "wider": 1,
+    +   },
+    +   Object {
+    +     "changed": false,
+    +     "clear": 36.265625,
+    +     "down": 1,
+    +     "edge": "right",
+    +     "gap": 70,
+    +     "moved": 68,
+    +     "n": 6,
+    +     "out": -6,
+    +     "reached": Array [
+    +       "refusal-restore",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +     "wider": 1,
+    +   },
+    + ]
+
+      693 |       }
+      694 |       note(info, { q: "Q9", size, how, tried, least, wrong });
+    > 695 |       expect(wrong).toEqual([]);
+          |                     ^
+      696 |       expect(tried, "the places it was pressed at").toBeGreaterThan(20);
+      697 |       // Meant, it is cancelled and restored at once, from the same place.
+      698 |       await page.getByTestId("inspector").getByRole("button", { name: "Close", exact: true }).click();
+        at /home/user/dspack-studio/e2e/composer-confirmations.spec.ts:695:21
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/results-playwright-composer-experimental-config-ts-q9-clearance-only-1/composer-confirmations-Q9--0d2a1--question-stays-where-it-is-composer-experimental/error-context.md
+
+  6 failed
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 280x620 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 300x580 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 
+    [composer-experimental] › e2e/composer-confirmations.spec.ts:639:5 › Q9 320x568 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is 

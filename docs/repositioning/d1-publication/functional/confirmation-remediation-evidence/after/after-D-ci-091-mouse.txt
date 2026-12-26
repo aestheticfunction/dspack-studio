@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 -1px outside the right edge, mouse, 70 ms, down 1 (4.0s)
+  ✓  2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 -1px outside the right edge, mouse, 70 ms, down 0.7 (3.8s)
+  ✓  3 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 -1px outside the right edge, mouse, 140 ms, down 1 (4.5s)
+  ✓  4 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 -1px outside the right edge, mouse, 140 ms, down 0.7 (4.3s)
+
+  4 passed (17.2s)

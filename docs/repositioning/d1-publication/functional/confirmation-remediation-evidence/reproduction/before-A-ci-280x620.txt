@@ -1,0 +1,71 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +0 tap (22.0s)
+  ✓  2 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +0 mouse (13.6s)
+  ✘  3 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 tap (19.2s)
+  ✘  4 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 mouse (11.0s)
+
+
+  1) [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +0 tap ────────────────────────────
+
+    Error: sequences of six presses at one place that restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      70 |             } else await cancel(page, own).catch(() => {});
+      71 |           }
+    > 72 |         expect(bad.length, "sequences of six presses at one place that restored the approval").toBe(0);
+         |                                                                                                ^
+      73 |       });
+      74 |
+        at /home/user/dspack-studio/e2e/zz-review/zz-around.spec.ts:72:96
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-A-ci-280x620/zz-review-zz-around-A-280x620-0-tap-rv-091/error-context.md
+
+  2) [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 tap ────────────────────────────
+
+    Error: sequences of six presses at one place that restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 7
+
+      70 |             } else await cancel(page, own).catch(() => {});
+      71 |           }
+    > 72 |         expect(bad.length, "sequences of six presses at one place that restored the approval").toBe(0);
+         |                                                                                                ^
+      73 |       });
+      74 |
+        at /home/user/dspack-studio/e2e/zz-review/zz-around.spec.ts:72:96
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-A-ci-280x620/zz-review-zz-around-A-280x620-1-tap-rv-091/error-context.md
+
+  3) [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 mouse ──────────────────────────
+
+    Error: sequences of six presses at one place that restored the approval
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      70 |             } else await cancel(page, own).catch(() => {});
+      71 |           }
+    > 72 |         expect(bad.length, "sequences of six presses at one place that restored the approval").toBe(0);
+         |                                                                                                ^
+      73 |       });
+      74 |
+        at /home/user/dspack-studio/e2e/zz-review/zz-around.spec.ts:72:96
+
+    Error Context: ../../../tmp/claude-0/s/651311929823/scratchpad/pw/rv-before-A-ci-280x620/zz-review-zz-around-A-280x620-1-mouse-rv-091/error-context.md
+
+  3 failed
+    [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +0 tap ─────────────────────────────
+    [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 tap ─────────────────────────────
+    [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 mouse ───────────────────────────
+  1 passed (1.1m)

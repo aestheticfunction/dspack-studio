@@ -1,0 +1,30 @@
+B-after-ci-280x620 280x620 +0 second press restored 5 of 60 {'right +10': 5} skipped 0 least to the side 17.0 moved by less than the scroll: 10
+B-after-ci-280x620 280x620 +0.5 second press restored 10 of 60 {'right -1': 5, 'right +10': 5} skipped 0 least to the side 4.5 moved by less than the scroll: 10
+B-after-ci-280x620 280x620 +1 second press restored 15 of 60 {'centre': 5, 'left -1': 5, 'left +10': 5} skipped 0 least to the side -78.0 moved by less than the scroll: 10
+B-after-ci-300x580 300x580 +0 second press restored 0 of 60 {} skipped 0 least to the side 36.0 moved by less than the scroll: 0
+B-after-ci-300x580 300x580 +0.5 second press restored 10 of 60 {'right -1': 5, 'right +10': 5} skipped 0 least to the side 3.5 moved by less than the scroll: 10
+B-after-ci-300x580 300x580 +1 second press restored 5 of 60 {'right +10': 5} skipped 0 least to the side 13.0 moved by less than the scroll: 10
+B-after-ci-320x568 320x568 +0 second press restored 0 of 60 {} skipped 0 least to the side 36.0 moved by less than the scroll: 0
+B-after-ci-320x568 320x568 +0.5 second press restored 0 of 60 {} skipped 0 least to the side 36.5 moved by less than the scroll: 0
+B-after-ci-320x568 320x568 +1 second press restored 5 of 60 {'right +10': 5} skipped 0 least to the side 15.0 moved by less than the scroll: 10
+B-after-in 280x620 +0 second press restored 0 of 60 {} skipped 0 least to the side 29.8 moved by less than the scroll: 10
+B-after-in 280x620 +1 second press restored 10 of 60 {'right -1': 5, 'right +10': 5} skipped 0 least to the side 5.8 moved by less than the scroll: 10
+B-after-in 300x580 +0 second press restored 0 of 60 {} skipped 0 least to the side 36.8 moved by less than the scroll: 0
+B-after-in 300x580 +1 second press restored 10 of 60 {'right -1': 5, 'right +10': 5} skipped 0 least to the side 2.8 moved by less than the scroll: 10
+B-after-in 320x568 +0 second press restored 0 of 60 {} skipped 0 least to the side 36.8 moved by less than the scroll: 0
+B-after-in 320x568 +1 second press restored 0 of 60 {} skipped 0 least to the side 36.8 moved by less than the scroll: 0
+B-before-ci-280x620 280x620 +0 second press restored 5 of 60 {'right +10': 5} skipped 0 least to the side 17.0 moved by less than the scroll: 10
+B-before-ci-280x620 280x620 +0.5 second press restored 10 of 60 {'right -1': 5, 'right +10': 5} skipped 0 least to the side 4.5 moved by less than the scroll: 10
+B-before-ci-280x620 280x620 +1 second press restored 15 of 60 {'centre': 5, 'left -1': 5, 'left +10': 5} skipped 0 least to the side -78.0 moved by less than the scroll: 10
+B-before-ci-300x580 300x580 +0 second press restored 0 of 60 {} skipped 0 least to the side 36.0 moved by less than the scroll: 0
+B-before-ci-300x580 300x580 +0.5 second press restored 10 of 60 {'right -1': 5, 'right +10': 5} skipped 0 least to the side 3.5 moved by less than the scroll: 10
+B-before-ci-300x580 300x580 +1 second press restored 5 of 60 {'right +10': 5} skipped 0 least to the side 13.0 moved by less than the scroll: 10
+B-before-ci-320x568 320x568 +0 second press restored 0 of 60 {} skipped 0 least to the side 36.0 moved by less than the scroll: 0
+B-before-ci-320x568 320x568 +0.5 second press restored 0 of 60 {} skipped 0 least to the side 36.5 moved by less than the scroll: 0
+B-before-ci-320x568 320x568 +1 second press restored 5 of 60 {'right +10': 5} skipped 0 least to the side 15.0 moved by less than the scroll: 10
+B-main-ci 280x620 +0 second press restored 0 of 60 {} skipped 0 least to the side 4.0 moved by less than the scroll: 0
+B-main-ci 280x620 +1 second press restored 0 of 60 {} skipped 0 least to the side -66.0 moved by less than the scroll: 6
+B-main-ci 300x580 +0 second press restored 1 of 60 {'right -1': 1} skipped 0 least to the side 4.0 moved by less than the scroll: 0
+B-main-ci 300x580 +1 second press restored 0 of 60 {} skipped 0 least to the side -86.0 moved by less than the scroll: 5
+B-main-ci 320x568 +0 second press restored 0 of 60 {} skipped 0 least to the side 4.0 moved by less than the scroll: 40
+B-main-ci 320x568 +1 second press restored 0 of 60 {} skipped 0 least to the side -106.0 moved by less than the scroll: 0

@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+  ✓   1 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +0 tap (21.4s)
+  ✓   2 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +0 mouse (13.4s)
+  ✓   3 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 tap (19.6s)
+  ✓   4 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 280x620 +1 mouse (11.3s)
+  ✓   5 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 300x580 +0 tap (21.4s)
+  ✓   6 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 300x580 +0 mouse (13.6s)
+  ✓   7 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 300x580 +1 tap (16.4s)
+  ✓   8 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 300x580 +1 mouse (11.8s)
+  ✓   9 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 320x568 +0 tap (24.4s)
+  ✓  10 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 320x568 +0 mouse (14.5s)
+  ✓  11 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 320x568 +1 tap (15.2s)
+  ✓  12 [rv-091] › e2e/zz-review/zz-around.spec.ts:16:7 › A 320x568 +1 mouse (9.7s)
+
+  12 passed (3.2m)

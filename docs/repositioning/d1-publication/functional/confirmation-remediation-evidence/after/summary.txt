@@ -1,0 +1,50 @@
+## W-after-10 routes 7 tests 7 sequences of six 50 acted 0 lost []
+## W-after-280x620 routes 12 tests 24 sequences of six 180 acted 0 lost []
+## W-after-320x568 routes 12 tests 24 sequences of six 183 acted 0 lost []
+## W-smoke routes 2 tests 4 sequences of six 18 acted 2 lost []
+   Canvas: Restore approval… 280x620 0 acts [('right-out-15', 'tap')] moved in 5 [('centre', 'tap', [['restore-confirm', 0, 67, 'inspector']]), ('left-in', 'mouse', [['restore-confirm', 0, 67, 'inspector']]), ('top-in', 'mouse', [['restore-confirm', 0, 67, 'inspector']])]
+   Canvas: Restore approval… 280x620 1 acts [('centre', 'tap')] moved in 1 [('centre', 'tap', [['restore-confirm', 0, 66, 'inspector']])]
+after-G-ci-280x620 +0 openings 5 least clear 36.906 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-ci-280x620 +1 openings 3 least clear 36.594 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-ci-300x580 +0 openings 5 least clear 36.000 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-ci-300x580 +1 openings 3 least clear 36.109 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-ci-320x568 +0 openings 5 least clear 36.000 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-ci-320x568 +1 openings 4 least clear 36.266 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-in-280x620 +0 openings 5 least clear 36.906 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-G-in-280x620 +1 openings 4 least clear 36.594 overlap 0 clipped 0 overflow 0 | six presses acted 0 of 8 | key against pointer [0]
+after-A-ci-091 280x620 0 mouse 0.9.1 | opened 10 restored 0 [] | moved [] | gone [] | least clear 36.91
+after-A-ci-091 280x620 0 tap 0.9.1 | opened 18 restored 0 [] | moved [] | gone [] | least clear 36.91
+after-A-ci-091 280x620 1 mouse 0.9.1 | opened 8 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-ci-091 280x620 1 tap 0.9.1 | opened 16 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-ci-091 300x580 0 mouse 0.9.1 | opened 10 restored 0 [] | moved [] | gone [('centre', 1), ('left-in-1', 1), ('top-in-1', 1), ('top-in-1', 0.7)] | least clear 36.00
+after-A-ci-091 300x580 0 tap 0.9.1 | opened 19 restored 0 [] | moved [] | gone [('centre', 1), ('left-in-1', 1), ('top-in-1', 1), ('bottom-in-1', 1), ('left-out-10', 1), ('top-out-10', 1), ('left-in-1', 0.7), ('top-in-1', 0.7), ('left-out-10', 0.7), ('top-out-10', 0.7)] | least clear 36.00
+after-A-ci-091 300x580 1 mouse 0.9.1 | opened 8 restored 0 [] | moved [] | gone [] | least clear 36.11
+after-A-ci-091 300x580 1 tap 0.9.1 | opened 14 restored 0 [] | moved [] | gone [] | least clear 36.11
+after-A-ci-091 320x568 0 mouse 0.9.1 | opened 10 restored 0 [] | moved [] | gone [('bottom-in-1', 1), ('bottom-in-1', 0.7)] | least clear 36.00
+after-A-ci-091 320x568 0 tap 0.9.1 | opened 19 restored 0 [] | moved [] | gone [('bottom-in-1', 1)] | least clear 36.00
+after-A-ci-091 320x568 1 mouse 0.9.1 | opened 6 restored 0 [] | moved [] | gone [] | least clear 36.27
+after-A-ci-091 320x568 1 tap 0.9.1 | opened 11 restored 0 [] | moved [] | gone [] | least clear 36.27
+after-A-ci-10 280x620 1 mouse 1.0 | opened 7 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-ci-10 280x620 1 tap 1.0 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-ci-10 300x580 1 mouse 1.0 | opened 8 restored 0 [] | moved [] | gone [] | least clear 36.11
+after-A-ci-10 300x580 1 tap 1.0 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.11
+after-A-ci-10 320x568 1 mouse 1.0 | opened 6 restored 0 [] | moved [] | gone [] | least clear 36.27
+after-A-ci-10 320x568 1 tap 1.0 | opened 11 restored 0 [] | moved [] | gone [] | least clear 36.27
+after-A-ci-motion 280x620 1 mouse 0.9.1 | opened 7 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-ci-motion 280x620 1 tap 0.9.1 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-ci-motion 300x580 1 mouse 0.9.1 | opened 8 restored 0 [] | moved [] | gone [] | least clear 36.11
+after-A-ci-motion 300x580 1 tap 0.9.1 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.11
+after-A-ci-motion 320x568 1 mouse 0.9.1 | opened 7 restored 0 [] | moved [] | gone [] | least clear 36.27
+after-A-ci-motion 320x568 1 tap 0.9.1 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.27
+after-A-in-091 280x620 0 mouse 0.9.1 | opened 10 restored 0 [] | moved [] | gone [] | least clear 36.91
+after-A-in-091 280x620 0 tap 0.9.1 | opened 18 restored 0 [] | moved [] | gone [] | least clear 36.91
+after-A-in-091 280x620 1 mouse 0.9.1 | opened 8 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-in-091 280x620 1 tap 0.9.1 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.59
+after-A-in-091 300x580 0 mouse 0.9.1 | opened 10 restored 0 [] | moved [] | gone [('bottom-in-1', 1), ('bottom-in-1', 0.7)] | least clear 36.83
+after-A-in-091 300x580 0 tap 0.9.1 | opened 19 restored 0 [] | moved [] | gone [('centre', 1), ('left-in-1', 1), ('bottom-in-1', 1), ('left-out-10', 1), ('left-out-15', 1), ('left-in-1', 0.7), ('bottom-in-1', 0.7), ('left-out-10', 0.7)] | least clear 36.83
+after-A-in-091 300x580 1 mouse 0.9.1 | opened 7 restored 0 [] | moved [] | gone [] | least clear 36.61
+after-A-in-091 300x580 1 tap 0.9.1 | opened 15 restored 0 [] | moved [] | gone [] | least clear 36.61
+after-A-in-091 320x568 0 mouse 0.9.1 | opened 10 restored 0 [] | moved [] | gone [('bottom-in-1', 1), ('bottom-in-1', 0.7)] | least clear 36.83
+after-A-in-091 320x568 0 tap 0.9.1 | opened 19 restored 0 [] | moved [] | gone [('bottom-in-1', 1), ('bottom-in-1', 0.7)] | least clear 36.83
+after-A-in-091 320x568 1 mouse 0.9.1 | opened 7 restored 0 [] | moved [] | gone [('centre', 1), ('left-in-1', 1), ('top-in-1', 1)] | least clear 36.83
+after-A-in-091 320x568 1 tap 0.9.1 | opened 16 restored 0 [] | moved [] | gone [('centre', 1), ('left-in-1', 1), ('top-in-1', 1), ('left-out-10', 1), ('top-out-10', 1), ('left-out-15', 1), ('top-out-15', 1)] | least clear 36.83
