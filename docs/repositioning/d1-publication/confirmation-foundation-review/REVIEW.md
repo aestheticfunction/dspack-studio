@@ -2,7 +2,7 @@
 
 **Verdict: TARGETED REVISIONS REQUIRED.** One finding blocks acceptance (CFR-1). Everything else that was checked holds.
 
-Pull request 203, candidate `5ea3f9b159adc96f8cb0d70dcaa5f3eb7cced45d`, reviewed on 26 December 2026 between 10:43 and 12:05 UTC, inside the three-hour timebox. Nothing was merged, deployed, activated or rerun; the candidate branch was not written to; production was read by GET only. CSA-2 is not begun. The review stops here, at the product owner's decision.
+Pull request 203, candidate `5ea3f9b159adc96f8cb0d70dcaa5f3eb7cced45d`, reviewed on 26 December 2026 between 10:43 and 11:58 UTC, inside the three-hour timebox. Nothing was merged, deployed, activated or rerun; the candidate branch was not written to; production was read by GET only. CSA-2 is not begun. The review stops here, at the product owner's decision.
 
 What was not verified is in [LIMITATIONS.md](LIMITATIONS.md). The skill packs and how they were applied are in [skills/revisions.md](skills/revisions.md).
 
