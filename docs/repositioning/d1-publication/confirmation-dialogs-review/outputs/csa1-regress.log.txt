@@ -1,0 +1,39 @@
+Running 36 tests using 2 workers
+[1/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:357:7 › tap 6 › Q4 Restore approval… 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed
+[2/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:357:7 › tap 3 › Q4 Restore approval… 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed
+[3/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:357:7 › mouse 6 › Q4 Restore approval… 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed
+[4/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:357:7 › Enter 1 › Q4 Restore approval… 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed
+[5/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:357:7 › Space 1 › Q4 Restore approval… 390x844 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed
+[6/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 State Remove… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[7/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Withdraw approval… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[8/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Restore approval… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[9/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Remove step… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[10/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Remove this screen… 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[11/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 A data field's Remove 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[12/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Structure Remove 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[13/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Discard the outline 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[14/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 320x568 › Q4 Discard a draft 320x568 (CSA-AC1, AC5): the safe choice pressed on and on by tap changes nothing
+[15/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 State Remove… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[16/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Withdraw approval… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[17/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Restore approval… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[18/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Remove step… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[19/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Remove this screen… 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[20/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 A data field's Remove 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[21/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Structure Remove 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[22/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Discard the outline 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[23/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:413:7 › the safe choice, 1440x900 › Q4 Discard a draft 1440x900 (CSA-AC1, AC5): the safe choice pressed on and on by mouse changes nothing
+[24/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:588:3 › Q6 360x640 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there
+[25/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:588:3 › Q6 390x844 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there
+[26/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:588:3 › Q6 320x568 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there
+[27/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:588:3 › Q6 375x548 (F-7): from the version menu, the acting button is never drawn under the item pressed, from the moment it is there
+[28/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:645:3 › Q8 280x653 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's
+[29/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:645:3 › Q8 320x568 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's
+[30/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:645:3 › Q8 360x640 (IS-RL-6): however wide the text is drawn, Restore approval… on the canvas is beside its question's acting button, and a key's question stands as a pointer's
+[31/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:704:5 › Q9 280x620 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is
+[32/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:704:5 › Q9 280x620 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is
+[33/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:704:5 › Q9 300x580 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is
+[34/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:704:5 › Q9 300x580 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is
+[35/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:704:5 › Q9 320x568 tap (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is
+[36/36] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:704:5 › Q9 320x568 mouse (CFR-1, CFR-3; CSA-AC1, AC3): Restore approval… on the canvas, pressed on and on at one place, restores nothing, and the open question stays where it is
+  36 passed (2.3m)
+RUN-DONE

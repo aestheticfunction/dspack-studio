@@ -1,0 +1,25 @@
+Production, read only (GET), 2026-12-27T08:17:22Z. Account id redacted.
+deployments listed: 10
+ deployment 1d5a2ee2 created 2026-12-26T18:51:31.687873Z versions [('867f251b', 100)] source wrangler
+ deployment c4537a62 created 2026-12-25T13:36:34.220164Z versions [('7b69fae6', 100)] source wrangler
+ deployment 579347bf created 2026-12-24T22:44:32.702459Z versions [('caa33ea7', 100)] source wrangler
+ version d6a7f4f4 number 800 created 2026-12-27T04:28:05.57861Z source wrangler
+ version 7092cef0 number 799 created 2026-12-27T01:26:55.665455Z source wrangler
+ version c063c090 number 798 created 2026-12-26T21:05:37.949431Z source wrangler
+ version e80433d3 number 797 created 2026-12-26T18:55:42.356511Z source wrangler
+ version 867f251b number 796 created 2026-12-26T18:51:31.258284Z source wrangler
+  differs: /404.html 0 bytes
+  differs: /index.html 7891 bytes
+served files compared with the list recorded at the start of CSA-2 (deployment 1d5a2ee2): 27 of 29 byte-identical
+  marker cfd__answers in the served index: False
+  marker confirm-answer-over in the served index: False
+  marker cf__keep in the served index: False
+  marker connected-confirm in the served index: False
+GET /api/models: {"models":["scripted"]}
+
+served index: length 7885 | build id RS7NLYbgZdSZ-x7xXC4Q0
+against the reviewer's own default build of main d1a0f92d: token counts 1799 1799 | differing token pairs: [('41pssdZN8B5i-NYe60q4p', 'j9HfcD78Boy7GhBbO_6fX'), ('RS7NLYbgZdSZ-x7xXC4Q0', 'Q3aCgyQ7Li8tDHudiB27V'), ('main-app-392e6a9158150230', 'main-app-1fff37bd125e978d'), ('page-267d1ce63e7dcce8', 'page-a173277ea79e02a8'), ('webpack-fb3b91d138d727ba', 'webpack-0407422127b44961')]
+note: curl through this session's proxy returns the index 6 bytes longer than the list recorded by the candidate (7885); see the tokens above for what differs
+the two pages, fetched as the candidate's mirror fetched them (urllib, Accept: text/html,*/*):
+  / 200 8258 bytes 06e373021203f51d | as recorded at the start of CSA-2: True | content-encoding None
+  /404 200 10432 bytes 4f86830fd1b8333b | as recorded at the start of CSA-2: True | content-encoding None

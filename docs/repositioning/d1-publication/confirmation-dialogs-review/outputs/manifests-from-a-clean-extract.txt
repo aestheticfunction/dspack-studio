@@ -1,0 +1,5 @@
+Checksum manifests (files named SHA256SUMS), verified from a clean extract (git archive) of 35803639bb6933a828e954b85a2aa9cf223698c9.
+Each is read against the folder its names resolve in: its own, or one or two above it (older reviews list ./REVIEW.md and ./evidence/... from the review folder).
+manifests: 87; entries: 8494; verified in full: 86; not in full: 1
+added by this pull request: ['docs/repositioning/d1-publication/confirmation-foundation-rereview/SHA256SUMS', 'docs/repositioning/d1-publication/confirmation-foundation-review/SHA256SUMS', 'docs/repositioning/d1-publication/functional/confirmation-dialogs-evidence/SHA256SUMS', 'docs/repositioning/d1-publication/functional/confirmation-foundation-closure-evidence/SHA256SUMS']
+  NOT IN FULL (inherited): ./docs/repositioning/d1-publication/functional/a6-2-evidence/main-ci-failure/SHA256SUMS: 27 of 28: ['missing production/prod-specs.log']
