@@ -30,7 +30,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, sampleDraft, saw, scrolls, seen, settled, states, toStates, watched, withdrawals } from "./confirmations";
+import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, type Why, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, sampleDraft, saw, scrolls, seen, settled, states, toStates, unpressed, watched, withdrawals } from "./confirmations";
 import { newProject, openNew, start, stubModel } from "./v5";
 import { draftFrom, openVersionMenu, showInspector } from "./workspace";
 
@@ -151,11 +151,17 @@ test.describe("a page pinched larger", () => {
       const safe: Array<string | null> = [];
       const wrong: unknown[] = [];
       let [tried, outside] = [0, 0];
+      // The outline's failed in CI with nothing pressed (run 52037814039): it says in the log why a place is not pressed. Nothing else is told, and no check is changed.
+      const why: Why | undefined = name === "Discard the outline" ? {} : undefined;
+      let unmade = 0;
       for (const across of [0.1, 0.9])
         for (const down of [0.1, 0.5, 0.95]) {
           // What is seen is moved over the page with a finger, until the control is there, as nearly as the page's ends allow.
+          const moves: number[][] = [];
           for (let i = 0; i < 6; i++) {
-            const [p, v] = [(await boxOf(page, c.opener))!, await seen(page)];
+            const [p, v] = [(await boxOf(page, c.opener, why))!, await seen(page)];
+            if (!p && why) unpressed({ name, pinch, across, down, x: 0, y: 0, ax: 0, ay: 0, p, v, moves, why });
+            moves.push([p.left, p.top, v.x, v.y, v.left, v.top]);
             const [dx, dy] = [(p.left + p.right) / 2 - v.x - across * v.w, (p.top + p.bottom) / 2 - v.y - down * v.h];
             if (Math.abs(dx) < 4 && Math.abs(dy) < 4) break;
             await page.evaluate(([a, b]) => {
@@ -168,9 +174,14 @@ test.describe("a page pinched larger", () => {
             }, [dx, dy]);
             await frames(page, 2);
           }
-          const [p, v] = [(await boxOf(page, c.opener))!, await seen(page)];
+          const [p, v] = [(await boxOf(page, c.opener, why))!, await seen(page)];
+          if (!p && why) unpressed({ name, pinch, across, down, x: 0, y: 0, ax: 0, ay: 0, p, v, moves, why });
           const [x, y] = [(p.left + p.right) / 2 - v.x, (p.top + p.bottom) / 2 - v.y];
-          if (!p.pressable || x < 2 || y < 2 || x > v.w - 2 || y > v.h - 2) continue;
+          if (!p.pressable || x < 2 || y < 2 || x > v.w - 2 || y > v.h - 2) {
+            unmade++;
+            if (why) unpressed({ name, pinch, across, down, x, y, ax: across * v.w, ay: down * v.h, p, v, moves, why });
+            continue;
+          }
           await pressed(page, cdp, "tap", x, y, 1, 0, 0, REACH / pinch);
           await frames(page, 4);
           if (!(await asked(page, c))) {
@@ -213,6 +224,7 @@ test.describe("a page pinched larger", () => {
           if (JSON.stringify(await c.items(page)) !== before) break;
         }
       note(info, { p: "Q2", name, pinch, tried, outside, wrong });
+      if (why) console.log(`Q2 ${name}, pinched to ${pinch}, ${info.project.name}: ${unmade} of 6 places not pressed, ${tried} sequences of presses made`);
       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
       expect(tried).toBeGreaterThanOrEqual(6);
     });
