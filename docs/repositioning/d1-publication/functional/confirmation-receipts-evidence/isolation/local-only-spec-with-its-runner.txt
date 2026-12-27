@@ -1,0 +1,14 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+Running 15 tests using 2 workers
+[WebServer] composer-runner: seeded demonstration 02778855 at 2026-12-27T15:39:15.891Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✘   1 [composer-local] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (31.9s)
+  ✘   2 [composer-local] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (32.0s)
+  ✘   4 [composer-local] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing (31.7s)
+  ✘   3 [composer-local] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen (31.9s)
+stopped by hand at 15:40:36: the setup does not reach a draft in the connected Sample

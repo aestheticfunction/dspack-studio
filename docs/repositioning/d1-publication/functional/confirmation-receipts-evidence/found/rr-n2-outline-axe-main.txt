@@ -1,0 +1,16 @@
+# RR-N2, against main's experimental artifact (tool: tools/zz-rr-outline-axe.spec.ts)
+320x568 scrolled the page through 78 positions, 24 px apart, to 1840: 
+320x568   at 1 of 78 (scrolled to 216): target-size: input[data-testid="flow-plan-name"]
+320x568   at 1 of 78 (scrolled to 480): target-size: button[aria-label="Move step 1 earlier"], button[aria-label="Move step 1 later"], button[aria-label="Remove step 1"]
+320x568   at 1 of 78 (scrolled to 600): target-size: button[aria-label="Change the screen for step 1"], button[aria-label="Leave step 1 waiting"]
+320x568   at 1 of 78 (scrolled to 672): target-size: button[aria-label="Change the screen for step 1"]
+320x568   at 1 of 78 (scrolled to 864): target-size: button[aria-label="Move step 2 earlier"], button[aria-label="Move step 2 later"], button[aria-label="Remove step 2"]
+320x568   at 1 of 78 (scrolled to 984): target-size: button[aria-label="Change the screen for step 2"], button[aria-label="Leave step 2 waiting"]
+320x568   at 1 of 78 (scrolled to 1056): target-size: button[aria-label="Change the screen for step 2"]
+320x568   at 1 of 78 (scrolled to 1248): target-size: button[aria-label="Move step 3 earlier"], button[aria-label="Move step 3 later"], button[aria-label="Remove step 3"]
+320x568   at 1 of 78 (scrolled to 1368): target-size: button[aria-label="Change the screen for step 3"], button[aria-label="Leave step 3 waiting"]
+320x568   at 1 of 78 (scrolled to 1440): target-size: button[aria-label="Change the screen for step 3"]
+320x568   at 1 of 78 (scrolled to 1632): target-size: button[aria-label="Move step 4 earlier"], button[aria-label="Move step 4 later"], button[aria-label="Remove step 4"]
+320x568   at 2 of 78 (scrolled to 1752, 1824): target-size: button[aria-label="Choose a screen for step 4"]
+390x844 scrolled bw-stage through 67 positions, 24 px apart, to 1564: nothing found at any
+  2 passed (1.6m)

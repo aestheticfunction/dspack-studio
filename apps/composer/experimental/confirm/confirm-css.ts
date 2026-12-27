@@ -58,4 +58,17 @@ export const confirmCss = `
 .cf-said--over { position: fixed; z-index: 60; margin: 0; background: var(--bg-1); }
 .cf-said:focus { outline: none; }
 .cf-said:focus-visible { outline: 2px solid var(--fg-dim); outline-offset: 1px; }
+/* A receipt, where a removed item stood (receipt.tsx). Its least height, how far down its words start and which side Put back is on are receipt-place.ts's. */
+.cf-rc { --cf-rc-pad: 10px; display: flex; flex-flow: row-reverse nowrap; align-items: flex-start; gap: 8px 12px; box-sizing: border-box; min-width: 0; padding: var(--cf-rc-pad) 12px; border: 1px dashed var(--line); border-radius: 6px; font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--fg-body); overflow-wrap: anywhere; }
+.cf-rc[data-side="right"] { flex-direction: row; }
+.cf-rc[data-form="below"] { flex-flow: column nowrap; }
+.cf-rc__said { flex: 1 1 0; min-width: 0; display: grid; gap: 4px; align-content: start; }
+.cf-rc[data-form="below"] > .cf-rc__said { flex: none; }
+.cf-rc__words, .cf-rc__refused { margin: 0; }
+.cf-rc__words:focus { outline: none; }
+.cf-rc__words:focus-visible { outline: 2px solid var(--fg-dim); outline-offset: 2px; border-radius: 2px; }
+.cf-rc__note { color: var(--fg-dim); }
+.cf-rc__refused { color: var(--fg); font-weight: 600; }
+.cf-rc > .cf-rc__back { flex: none; align-self: flex-start; white-space: nowrap; }
+@media (max-width: 900px) { .cf-rc > .cf-rc__back { min-height: 44px; } }
 `;

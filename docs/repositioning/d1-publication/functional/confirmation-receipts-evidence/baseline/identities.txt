@@ -1,0 +1,15 @@
+CSA-3 baseline, checked 27 December 2026 (UTC 13:57)
+main (#204 merged):            efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e  tree 1519e43da5cd094c3444871c14e5d5b989a876e7
+accepted head of #204:         35803639bb6933a828e954b85a2aa9cf223698c9  tree 1519e43da5cd094c3444871c14e5d5b989a876e7
+CSA-2 closure branch:          d59c6c4214a68cf380a3a236d7b2ec87a7535b3c  tree 6cdf842765b20a58e9fa83653f63700b07539101
+closure merged onto main here: d0e8459c917cfda53f38440232a5911c5d958448  tree 6cdf842765b20a58e9fa83653f63700b07539101  parents efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e d59c6c4214a68cf380a3a236d7b2ec87a7535b3c
+plan committed:                9e887c7794c74a0693ae7939059f84ebe99915f5
+
+# main's tree is the accepted head's tree: yes
+# the merge's tree is the closure branch's tree: yes
+# paths that differ between main and the merge, by top directory:
+    116 docs
+# paths changed between the closure branch and this branch's plan commit (added lines, removed lines, path): the decisions ledger gains
+# section 46 and loses nothing; the new record is new. No file of the closure's or the review's evidence is among them.
+  22	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  93	0	docs/repositioning/d1-publication/functional/CONFIRMATION-RECEIPTS.md

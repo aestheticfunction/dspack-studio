@@ -1,0 +1,50 @@
+# the local-only artifact: main's against this commit's
+  chunk 271 is chunk 227 in the second
+  chunk 273 is chunk 861 in the second
+58 files; 58 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: _next/static/chunks/373.<h>.js
+  differs only in the per-build values: _next/static/chunks/822.<h>.js
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 46 (0 of them under another hash)
+  _next/static/chunks/113.<h>.js: 327327 -> 329506 characters; 3 and 3 modules, only in one: []; differing: 1
+    module 57113: 322373 -> 324552; differs from 39 to 322297 of the first and 324476 of the second; holds ['bw-step-remove-confirm', 'flow-plan-discard', 'bw-draft-discard', 'restore-remove-dialog', 'restore-unlist-', 'project-remove-dialog', 'menuitem', 'flow-plan-gone', 'flow-plan-step-', 'Put back']
+      head's sha256 74cea05e68211117
+      with the minifier's local names made one: 10017 -> 10077 statements; 15 taken out, 75 put in, in 14 places
+  _next/static/chunks/176.<h>.js: 714087 -> 714087 characters; 38 and 38 modules, only in one: []; differing: 0
+    module 54541 is new: confirm/receipts.ts
+  _next/static/chunks/271.<h>.js: 83274 -> 84270 characters; 11 and 11 modules, only in one: []; differing: 3
+    module 22454: 19361 -> 19361; differs from 132 to 13184 of the first and 13184 of the second; holds []
+      head's sha256 a69ef65fea6ecca3
+      with the minifier's local names made one: 157 -> 157 statements; 0 taken out, 0 put in, in 0 places
+    module 48089: 6847 -> 6847; differs from 3446 to 6511 of the first and 6511 of the second; holds ['scrollPaddingTop', '.cf__keep', 'cf__where']
+      head's sha256 46c2158d2f1ccfce
+      with the minifier's local names made one: 172 -> 172 statements; 0 taken out, 0 put in, in 0 places
+    module 62037: 34247 -> 34247; differs from 177 to 33437 of the first and 33437 of the second; holds []
+      head's sha256 ef62667b408dfc20
+      with the minifier's local names made one: 1195 -> 1195 statements; 0 taken out, 0 put in, in 0 places
+    module 18467 is new: confirm/receipt.tsx (and what webpack joined to it)
+  _next/static/chunks/273.<h>.js: 26788 -> 31722 characters; 6 and 6 modules, only in one: []; differing: 2
+    module 1835: 6366 -> 6366; differs from 571 to 6339 of the first and 6339 of the second; holds ['cf__where']
+      head's sha256 0a076a3f5bff664e
+      with the minifier's local names made one: 150 -> 150 statements; 0 taken out, 0 put in, in 0 places
+    module 70474: 5339 -> 6559; differs from 5336 to 5332 of the first and 6552 of the second; holds ['.cf__keep', 'cf__where', 'cf-rc', 'Put back']
+      head's sha256 d556141af195b9db
+      with the minifier's local names made one: 254 -> 315 statements; 0 taken out, 61 put in, in 1 places
+    module 8147 is new: workspace/example-receipts.ts
+  _next/static/chunks/855.<h>.js: 27326 -> 28133 characters; 2 and 2 modules, only in one: []; differing: 2
+    module 23626: 2882 -> 2882; differs from 23 to 1748 of the first and 1748 of the second; holds []
+      head's sha256 194a3da15f6e0d2e
+      with the minifier's local names made one: 115 -> 115 statements; 0 taken out, 0 put in, in 0 places
+    module 79855: 24356 -> 24434; differs from 35 to 18406 of the first and 18484 of the second; holds ['scrollPaddingTop']
+      head's sha256 b3b1fe7453228681
+      with the minifier's local names made one: 886 -> 890 statements; 2 taken out, 6 put in, in 2 places
+    module 8147 is new: workspace/example-receipts.ts
+  _next/static/chunks/953.<h>.js: 638948 -> 642536 characters; 2 and 2 modules, only in one: []; differing: 1
+    module 24953: 635978 -> 638837; differs from 46 to 635531 of the first and 638390 of the second; holds ['state-remove-confirm', 'withdraw-confirm-button', 'data-field-', 'tt-remove-panel', 'pg-withdraw-confirm-button', 'version-withdraw', 'menuitem', 'connected-dialog', 'version-discard', 'examples-list', 'cl-examples__gone', 'Put back', 'data-field-', 'The checks need to run again']
+      head's sha256 1a73e165890e2e31
+      with the minifier's local names made one: 16926 -> 17017 statements; 563 taken out, 654 put in, in 25 places
+  _next/static/chunks/webpack-<h>.js: the same program with one-letter local names given out differently (c is d, d is c, f is l, l is f): True
+unexplained: 0
+exit 0

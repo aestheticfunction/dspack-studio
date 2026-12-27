@@ -1,0 +1,29 @@
+# What this branch changes from main (efa45d91), outside docs/: git diff --stat, then the files of the kinds that must not change
+ apps/composer/experimental/confirm/confirm-css.ts  |  13 +
+ .../experimental/confirm/receipt-place.test.ts     |  76 ++
+ .../composer/experimental/confirm/receipt-place.ts |  41 +
+ apps/composer/experimental/confirm/receipt.tsx     | 188 ++++
+ .../composer/experimental/confirm/receipts.test.ts | 214 +++++
+ apps/composer/experimental/confirm/receipts.ts     | 110 +++
+ .../experimental/shell/journeys/outline.tsx        | 127 ++-
+ apps/composer/experimental/shell/project-chip.tsx  |   5 +
+ .../experimental/workspace/data-fields-panel.tsx   |  11 +-
+ apps/composer/experimental/workspace/editors.tsx   | 131 ++-
+ .../workspace/example-receipts.test.ts             | 124 +++
+ .../experimental/workspace/example-receipts.ts     |  38 +
+ apps/composer/experimental/workspace/library.tsx   |   8 +
+ e2e/composer-receipts.spec.ts                      | 965 +++++++++++++++++++++
+ playwright.composer-experimental.config.ts         |   4 +-
+ 15 files changed, 2031 insertions(+), 24 deletions(-)
+
+## workflows, deployment configuration, dependencies, lockfile, Playwright configurations, performance specs and thresholds: files changed (outside docs/, where the closure's merge brought three probe configurations of the CSA-2 review)
+playwright.composer-experimental.config.ts
+
+## the one configuration changed: the new spec's name in its two lists, nothing else (words removed and added)
+-"composer-confirm-dialogs.spec.ts"]
++"composer-confirm-dialogs.spec.ts", "composer-receipts.spec.ts"]
+-"composer-confirm-dialogs.spec.ts"],
++"composer-confirm-dialogs.spec.ts", "composer-receipts.spec.ts"],
+
+## existing specs and helpers changed under e2e/ (the new spec is the only file)
+A	e2e/composer-receipts.spec.ts

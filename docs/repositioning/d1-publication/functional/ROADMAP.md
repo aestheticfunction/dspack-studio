@@ -1373,3 +1373,39 @@ Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41; [A
 | Next | Independent acceptance, once CI has passed. **CSA-3 requires its own authorization**, and has not started |
 
 Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).
+
+### 7.67 CSA-2 accepted, integrated and closed
+
+7.66 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 204 at `35803639` (`a21c5813`): **ACCEPT**. Preserved unedited (`115bfc45`) |
+| The pull request's CI | Run 52037814039 failed at `74165177`; one test-only diagnostic commit and one more run were authorized; run 52056601705 passed at `35803639`. **The failure is unexplained** |
+| The merge | #204 merged as `efa45d91`; parents `d1a0f92d` and `35803639`; tree `1519e43d`, the accepted head's |
+| Main CI | Run 52089938765: **every job passed on the first attempt**, with the accepted head's counts |
+| Production | Version `a09b9a5d` (deployment `e26020f2`) serves 100%. **Its content is unchanged.** Hosted AI off; no authority; no experimental or local-only code served |
+| **Closed** | CF-N4, IS-RL-11, IS-RL-12, IS-RL-14 |
+| **SD-RL-3** | Accepted as Class 3B within its documented conditions |
+| To A8 | RV-3, RV-4, RV-5, CF-N5, and all assigned before |
+| To the reliability checkpoint | The unexplained Q2 failure, CF-N3, and all assigned before |
+| To connected-execution readiness | What of the connected dialogs is not verified. Not a Pilot A blocker; **connected execution is not authorized** |
+| Post-merge | GitHub's automatic reviewer posted four unrequested comments. SD-N3 and SD-N4 are for the owner to place; not implemented |
+| Next | **CSA-3, mandatory before Pilot A, requires its own authorization.** Nothing in it has started |
+
+Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18; [A6-DECISIONS.md](A6-DECISIONS.md), sections 44 and 45; evidence [confirmation-dialogs-closure-evidence/](confirmation-dialogs-closure-evidence/).
+
+### 7.68 CSA-3: implemented; CI, then independent acceptance
+
+7.67 stands as written. The owner accepted CSA-2's closure and authorized CSA-3, recoverable removals only (A6-DECISIONS.md, section 46).
+
+| | |
+|---|---|
+| Done | **CS-2**, for exactly two removals: an example in a draft, a step in an outline. Each leaves a receipt in its place, with **Put back**, under the recovery contract of CONFIRMATION-SAFETY.md, section 7, every row as written. CF-N1's words corrected. One draft pull request. **The default artifact does not change** |
+| Not done, by instruction | No receipt for a project, a composition, a kept screen, a structure element, a data field, a discarded draft or a discarded outline. No stored-format migration, authority mechanism, general Undo, runtime contract change, publication or execution capability |
+| Not accepted | It waits for its one CI run, then for independent acceptance. Not merged, deployed or activated |
+| New, not corrected | RR-N1: an example's State field does not keep a choice, as at `main`. RR-N2: axe's target-size rule on the outline at 320 px, by scroll position, as at `main`. Limitations RR-L1 to RR-L8 |
+| Carried | SD-N3 and SD-N4 stay unconfirmed A8 observations. Every earlier limitation and every obligation of the reliability checkpoint stands. The reliability checkpoint has not begun |
+| Next | Independent acceptance, once CI has passed. **CSA-4 stays deferred until after Pilot A** |
+
+Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md); evidence [confirmation-receipts-evidence/](confirmation-receipts-evidence/).

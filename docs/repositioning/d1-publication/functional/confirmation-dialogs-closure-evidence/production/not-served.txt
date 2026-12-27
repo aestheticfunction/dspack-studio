@@ -1,0 +1,7 @@
+checked (UTC): 2026-12-27T09:46:50Z
+# words only the experimental and local-only builds hold
+"Restore approval": in 0 served file(s)
+"cf__keep": in 0 served file(s)
+"connected-confirm": in 0 served file(s)
+"Discard the outline": in 0 served file(s)
+"Run checks and restore": in 0 served file(s)

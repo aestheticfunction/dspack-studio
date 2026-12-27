@@ -1,6 +1,6 @@
 # Shared Confirmation Dialogs · CSA-2
 
-**Sections 1 to 7 are the plan, written before any code or test of the increment.** The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 43. The standard is [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md) ("the standard" below), sections 4 to 6 and 8 to 10. It extends [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md) (CSA-1), which stays as accepted.
+**Sections 1 to 7 are the plan, written before any code or test of the increment. Accepted, merged as `efa45d91` and formally closed (section 18).** The authorization is [A6-DECISIONS.md](A6-DECISIONS.md), section 43. The standard is [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md) ("the standard" below), sections 4 to 6 and 8 to 10. It extends [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md) (CSA-1), which stays as accepted.
 
 | | |
 |---|---|
@@ -279,3 +279,93 @@ None is corrected here.
 | Next | If CI passes, **independent acceptance**. If it fails, the result is kept and the work stops for the owner's decision; it is not run again |
 | Not done, by instruction | A merge, a deployment, an activation, CSA-3's receipts, PJS-1, CSA-4. Production was only read |
 | Practices | gstack, pstack and tstack were **read as text at fixed revisions; nothing of them was installed or run** ([skills/revisions.md](confirmation-dialogs-evidence/skills/revisions.md) says what was taken from each) |
+
+## 18. Accepted, integrated and closed
+
+Sections 1 to 17 stand as written. Evidence: [confirmation-dialogs-closure-evidence/](confirmation-dialogs-closure-evidence/).
+
+### 18.1 Acceptance
+
+The owner accepted CSA-2 at `35803639bb6933a828e954b85a2aa9cf223698c9` on the independent review ([../confirmation-dialogs-review/REVIEW.md](../confirmation-dialogs-review/REVIEW.md), `a21c5813`, **ACCEPT**), and authorized the merge, its verification and this closure. The review is preserved unedited at `115bfc45`: 36 of 36 checksums.
+
+| Finding | Now |
+|---|---|
+| **RV-1**, the CI history was in no record | **Written: section 18.2** |
+| **RV-2**, which is **SD-RL-3** | **Accepted by the owner as Class 3B, within its documented conditions**: section 18.4 |
+| **RV-3**, **RV-4**, **RV-5** | **A8**: section 18.5 |
+
+### 18.2 The pull request's CI, the failure and its authorization (RV-1)
+
+Section 43 of the decisions allowed one run, and said that the work stops if it fails. It failed, and the work stopped.
+
+| | First run | Second run |
+|---|---|---|
+| Run | **52037814039**, attempt 1 | **52056601705**, attempt 1 |
+| Head | `7416517733952d2fc3a3703cae2c2225c250e06b` | `35803639bb6933a828e954b85a2aa9cf223698c9`; the merge tested was `bca3b199`, tree `1519e43d` |
+| Result | **Failed**, at the experimental browser tests | **Passed**, every job that runs on a pull request |
+| Units; web; smoke; agent | 4,647; 109, 4 skipped; 294; 91 | The same |
+| Experimental | **2 failed**, 2,131 passed, 5 skipped | 2,133 passed, 5 skipped |
+| Local-only; local agent | **Did not run** | 97; 10 |
+| Logs | Preserved with the review, in [ci/](../confirmation-dialogs-review/ci/), and byte-identical to GitHub's as downloaded here | The same |
+
+- **What failed:** one of CSA-1's tests, `Q2 Discard the outline 390x844 pinched to 3`, once at each A2UI version. It pressed none of its six places (`Expected: >= 6`, `Received: 0`). Nothing acted wrongly; nothing was checked there either. The log did not say why each place was passed over. The failure did not come back in repeated local runs, here or at `main`.
+- **What the owner then authorized**, on 27 December 2026: **one test-only diagnostic commit and one new CI run**, with every assertion, threshold and required press kept, no wait, retry or skip added, and no change to the application, the builds or the workflows.
+- **What was done:** `35803639` changes `e2e/composer-confirmations.spec.ts` and `e2e/confirmations.ts`, and nothing else. The test now says in the log why it does not press a place. **The application is the same in both runs**: the trees of `apps/`, `packages/` and `.github/` are identical at both heads.
+- **What it found: nothing to explain.** In the second run, and in main CI, all six places were pressed every time.
+- **The cause is not established.** The passing runs do not show that it is gone, and the review notes that the diagnosis changes that one test's timing a little. No evidence of a fault of the product was found. **It is kept for the reliability checkpoint.** If it comes back, the log's lines that begin `Q2 not pressed:` say what was found.
+
+### 18.3 The merge, main CI, the artifacts and production
+
+Before merging: the candidate, `main`, the reviewed tree and the required CI were as accepted; no review comment stood.
+
+| | |
+|---|---|
+| **Merge commit** | **`efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e`**, 2026-12-27T09:44:14Z, the call pinned to the accepted head |
+| Parents | `d1a0f92ddb869b528ee083353fb734120652adff` and `35803639bb6933a828e954b85a2aa9cf223698c9` |
+| **Tree** | `1519e43da5cd094c3444871c14e5d5b989a876e7`, **the accepted head's** and the tested merge's |
+| **Main CI** | Run **52089938765**, `push`, **attempt 1: every job passed**, to 11:56:44Z. Nothing was rerun. Its counts are the accepted head's |
+| Performance | Strip 1.0788, Overview 1.6546; at the accepted head 1.0335 and 1.6601 (limits 1.35 and 2.1). Nothing recalibrated |
+| Default artifact, built at the merge | Against `main`'s before it: per-build values only; unexplained 0. **It carries nothing of CSA-2** |
+| Experimental and local-only | Against the accepted head's: per-build values and, in one file, the minifier's one-letter names; unexplained 0. The guards pass |
+| **Deployment** | The existing integration deployed the merge: deployment **`e26020f2`**, version **`a09b9a5d`**, 100% since 09:46:30Z. Its settings are `867f251b`'s. Nothing was deployed by hand |
+| **Served** | 29 files: the 24 scripts, style sheets and fonts are byte-identical to before; the pages differ in the build id and render key. Clean of the 138 markers. The same 29, byte for byte, after main CI |
+| Hosted AI; authority | **Off**; **absent**, `/api/authority` 404 |
+
+**Production's behavior does not change with CSA-2, and no connected execution is activated or authorized.**
+
+### 18.4 SD-RL-3, accepted as Class 3B
+
+The safe choice of a dialog, pressed on and on, cancels, and later taps can reach the page. What was measured, on emulated phones:
+
+- **Finish restoring**, after "Keep it" on Remove what was copied: it finishes the restore, so the copy the person chose to keep joins the list of projects, from which it can be removed. Seen once at `main` and once here in this record's evidence; the review did not reach it in 9 sequences on each.
+- **A project's card**, after "Keep it": the project opens. The same at `main`.
+- **"Add a data field"**, after Cancel on the phone's sheet: its form opens, and nothing is stored. **Correction to section 15, which calls it new here: it is not.** The review reached it at `main`.
+
+No acting button was reached, at `main` or here. The acceptance covers these conditions and no others.
+
+### 18.5 What the acceptance does not cover, and what is carried
+
+The review's evidence is emulated Chromium on Linux, partly on a newer Chromium than CI's. Its section 3 says what it did not run and its section 7 which criteria it read and did not repeat. **It could not establish which five experimental tests are skipped**: the log does not name them, only that their number was the same in both runs. It is the same in main CI.
+
+| | |
+|---|---|
+| **To A8** | **RV-3**: after Remove project at 844 × 390 the page stood 204 px from where it was, its cause not established; so "nothing moves after an act" was shown pinched, and does not hold there. **RV-4**: in the Checks tab, with the control partly under the panel's tabs, it stood 11 or 26 px away after cancelling, not compared with `main`. **RV-5**: three Enters at once on a project menu's "Remove…" leave the focus on the page body, as at `main`. **CF-N5**, CFR-4, CFR-5, CF-RL-1, and everything assigned before: real devices, browsers, screen readers, browser zoom |
+| **To the reliability checkpoint** | **The unexplained Q2 failure**; **CF-N3**; that a failed CI run keeps no Playwright report; O-4 and all assigned before |
+| **To connected-execution readiness**, not Pilot A | **Not verified:** Publish and Stop publishing on a pinched page; Withdraw with wider letters and with a slowed processor; any of them beyond the sizes tried. The review filled Approve and Withdraw pinched to 2 and 3, and Approve, Publish and Stop with wider letters and at four times slower. To carry with it: repeated taps where Withdraw asks can reach the dialog's own Reason list; no reason was chosen by them, and the acting button stayed disabled |
+| Deferred, or kept as they are | CF-N6; SD-N1, SD-N2 (at `main` too); CF-N1, CF-N2 |
+| Limitations that stay | SD-RL-1, SD-RL-2, SD-RL-4 to SD-RL-6; CC-RL-1 to CC-RL-3; CF-RL-1 to CF-RL-6; O-1 |
+| The inherited exception | `a6-2-evidence/main-ci-failure`, 27 of 28. Every other manifest verifies in full |
+
+### 18.6 Found after the merge, not corrected
+
+GitHub's automatic Copilot reviewer posted four comments at 09:55Z, after the acceptance, which did not consider them ([post-merge/](confirmation-dialogs-closure-evidence/post-merge/)). They do not reopen CSA-2, and no reply was posted.
+
+| | |
+|---|---|
+| **SD-N3**, for the owner to place | **Remove project may not be announced to a screen reader**: its words are shown with announcing turned off. Read in the source, where it looks right; not tried. At `main` before, nothing was said or shown at all |
+| **SD-N4**, for the owner to place | **When a discard is refused, the page may scroll on a pinched page**: the focus goes to the version's button by the ordinary call, not the one that holds the page still. Read in the source; not tried. Nothing is discarded |
+| Two on the evidence tools | That `what-changed.py` can take a changed number for one of webpack's, and that `mirror.py` can miss a file only an entry script names. **Neither affects a result here**: asked again without those allowances, no difference beyond the per-build values and one-letter names, and no reference to a file not mirrored ([tools-checked.txt](confirmation-dialogs-closure-evidence/isolation/tools-checked.txt)). The tools stay as they are |
+
+### 18.7 Closed
+
+**CSA-2 is merged and formally closed, and the plan is ready to go on to CSA-3, which needs its own authorization.** Nothing in CSA-3, CSA-4, the reliability checkpoint, A7 or A8 has begun. The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `115bfc45` the review, then the closure.

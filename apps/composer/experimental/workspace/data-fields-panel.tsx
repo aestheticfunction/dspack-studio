@@ -13,11 +13,12 @@
  *   here to change it with the editing that already exists.
  * - What a person types is not data: it is declared on a text field, under "What a person types", and listed apart.
  */
-import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { Fragment, useContext, useEffect, useId, useRef, useState } from "react";
 import { focusStill } from "../confirm/put";
 import { Answered, Ask, useQuestion } from "../confirm/question";
 import { DATA_FIELD_DEFAULTS, dataFieldKind, dataFieldSpec, dataFieldStanding, declareDataField, removeDataField, type CompositionDefinition, type DataFieldDeclaration, type DataFieldKind, type ItemFieldDeclaration } from "@dspack-studio/composer-core/compositions";
 import { plainDataIssue } from "./authoring";
+import { CheckRun } from "./content-editor";
 import { declarationProblem, fieldLabel, fieldNameFrom, fieldSummary, KIND_LABEL, removalRefusal, usePlaces } from "./data-fields";
 
 type Json = Record<string, any>;
@@ -100,6 +101,14 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
     if (refusal) refusalRef.current?.scrollIntoView?.({ block: "nearest" });
   }, [refusal]);
   const focusAdd = () => setTimeout(() => addButton.current?.focus(), 0);
+  // CF-N1 (CSA-3), as the states' editor has it: once the checks start, "The checks need to run again." is no longer said. Words only: when the
+  // checks run, and what they decide, are not touched.
+  const checkRun = useContext(CheckRun);
+  useEffect(() => {
+    setSaid(null);
+    question.hush();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkRun]);
 
   const askRemove = (name: string, ask: () => void) => {
     setSaid(null);

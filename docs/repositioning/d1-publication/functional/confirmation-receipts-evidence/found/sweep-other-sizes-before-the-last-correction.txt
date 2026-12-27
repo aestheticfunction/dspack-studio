@@ -1,0 +1,169 @@
+Running 34 tests using 3 workers
+  ✓   1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 280x653, by tap › R1 an outline's step 280x653 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.3s)
+  ✓   2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 280x653, by tap › R1 an example 280x653 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.3s)
+  ✓   3 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an example 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (9.0s)
+  ✓   5 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 640x320, by tap › R1 an example 640x320 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.0s)
+  ✘   4 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (7.0s)
+  ✓   6 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 640x320, by tap › R1 an outline's step 640x320 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.9s)
+  ✓   7 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1024x768, by mouse › R1 an example 1024x768 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (7.5s)
+  ✓   8 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1024x768, by mouse › R1 an outline's step 1024x768 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (6.0s)
+  ✓   9 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1920x1080, by mouse › R1 an example 1920x1080 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.5s)
+  ✓  11 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by mouse › R1 an example 390x844 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.0s)
+  ✓  12 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by mouse › R1 an outline's step 390x844 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.7s)
+  ✓  10 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1920x1080, by mouse › R1 an outline's step 1920x1080 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.9s)
+  ✓  13 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 320x568, letters 1.2 px further apart: as R1 (4.2s)
+  ✓  14 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 390x844, letters 0.6 px further apart: as R1 (4.3s)
+  ✓  15 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 320x568, letters 1.2 px further apart: as R1 (3.9s)
+  ✓  16 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 390x844, letters 0.6 px further apart: as R1 (3.9s)
+  ✓  18 [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an outline's step 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen (4.8s)
+  ✓  19 [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an example 390x844, the processor four times slower: as R1 (6.1s)
+  ✓  20 [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing (7.3s)
+  ✓  17 [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen (12.4s)
+  ✓  21 [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844, the processor four times slower: as R1 (5.3s)
+  ✓  23 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 280x653, by tap, Put back › R2 an example 280x653 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (4.5s)
+  ✓  24 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 280x653, by tap, Put back › R2 an outline's step 280x653 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (4.0s)
+  ✓  22 [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing (7.0s)
+  ✓  27 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 640x320, by tap, Put back › R2 an example 640x320 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (3.4s)
+  ✓  26 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an outline's step 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.4s)
+  ✓  25 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an example 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (8.4s)
+  ✓  28 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 640x320, by tap, Put back › R2 an outline's step 640x320 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (4.2s)
+  ✓  31 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1920x1080, by mouse, Put back › R2 an example 1920x1080 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (4.6s)
+  ✓  30 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1024x768, by mouse, Put back › R2 an outline's step 1024x768 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.2s)
+  ✓  29 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1024x768, by mouse, Put back › R2 an example 1024x768 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.2s)
+  ✓  32 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1920x1080, by mouse, Put back › R2 an outline's step 1920x1080 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (3.8s)
+  ✓  33 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by mouse, Put back › R2 an example 390x844 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (3.9s)
+  ✓  34 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by mouse, Put back › R2 an outline's step 390x844 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (5.5s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 115
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "pressedAt": Array [
+    +       125,
+    +       238,
+    +       169,
+    +       282,
+    +     ],
+    +     "receiptAt": Array [
+    +       16,
+    +       -164,
+    +       344,
+    +       110,
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "flow-plan-intent-1",
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "afterTab": "flow-plan-intent-1",
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Invite a teammate",
+    +     "n": 2,
+    +     "pressedAt": Array [
+    +       125,
+    +       238,
+    +       169,
+    +       282,
+    +     ],
+    +     "receiptAt": Array [
+    +       16,
+    +       -164,
+    +       344,
+    +       110,
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "flow-plan-step-0",
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Invite a teammate",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "afterTab": "flow-plan-title-0",
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Invite a teammate",
+    +     "n": 2,
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-other-sizes/composer-receipts-360x640--7b65e--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  1 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+  33 passed (1.1m)
+exit 1

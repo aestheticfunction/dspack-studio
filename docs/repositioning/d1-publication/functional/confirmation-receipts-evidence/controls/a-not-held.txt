@@ -1,0 +1,275 @@
+# Negative control a-not-held
+# Taken out: The receipt is not held where its item was pressed while the list around it changes (receipt.tsx: `kept` starts false).
+# Built from the candidate's source with only this changed; exit 0; 36 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx
+index c6bebde1..f342bd34 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx
+@@ -100,7 +100,7 @@ export function Receipt({ n, words, notes, refused, pressed, back, backName, bac
+   const button = useRef<HTMLButtonElement>(null);
+   const [stood, setStood] = useState<Stood | null>(null);
+   /** Just taken: it is kept where its item was pressed. Drawn again later (the outline shown again), it stands where the list puts it. */
+-  const [kept, setKept] = useState(() => !!pressed && !told.has(n));
++  const [kept, setKept] = useState(false);
+   const held = useRef<{ scroller: HTMLElement; top: number } | null>(null);
+   const free = useRef<(() => void) | null>(null);
+   useSeenHeld(kept);
+# Run: the tests named by /R1 an outline's step (360x640|390x844) tap/, against this build
+Running 2 tests using 2 workers
+  ✘  1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (7.0s)
+  ✘  2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (7.3s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 101
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "All set",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "pressedAt": Array [
+    +       125,
+    +       344,
+    +       169,
+    +       388,
+    +     ],
+    +     "receiptAt": Array [
+    +       16,
+    +       -324,
+    +       374,
+    +       -50,
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "focus": "flow-plan-gone-2-words",
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "afterTab": "flow-plan-gone-2-back",
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "again": Array [
+    +       "flow-plan-gone-0-back",
+    +     ],
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "back": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "All set",
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "receipt": null,
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-a/composer-receipts-390x844--35af4--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  2) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 116
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "All set",
+    +     ],
+    +     "n": 6,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "pressedAt": Array [
+    +       125,
+    +       238,
+    +       169,
+    +       282,
+    +     ],
+    +     "receiptAt": Array [
+    +       16,
+    +       -736,
+    +       344,
+    +       -462,
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "under": "flow-plan-intent-1",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "flow-plan-intent-1",
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "afterTab": "flow-plan-intent-1",
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "again": Array [
+    +       "flow-plan-gone-0-back",
+    +     ],
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "back": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "All set",
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "receipt": null,
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-a/composer-receipts-360x640--7b65e--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  2 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+exit 1
+# What each case observed (JSON lines):
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"360x640","how":"tap","tried":[[6,60,0]],"missed":0,"clear":736,"wrong":[{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"reached":["flow-plan-remove-1","flow-plan-remove-1","flow-plan-remove-1","flow-plan-intent-1","flow-plan-intent-1","flow-plan-intent-1"]},{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"removed":3,"left":["Invite a teammate","All set"]},{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"receiptAt":[16,-736,344,-462],"pressedAt":[125,238,169,282]},{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"under":"flow-plan-intent-1"},{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"focus":"flow-plan-intent-1"},{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"afterTab":"flow-plan-intent-1"},{"down":0.2,"key":"Notification settings","at":[59,22],"n":6,"gap":60,"hold":0,"back":["Invite a teammate","Notification settings","All set"],"receipt":null,"again":["flow-plan-gone-0-back"]}]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"390x844","how":"tap","tried":[[3,350,0]],"missed":0,"clear":430,"wrong":[{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"reached":["flow-plan-remove-1","flow-plan-remove-1","flow-plan-remove-1"]},{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"removed":3,"left":["Invite a teammate","All set"]},{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"receiptAt":[16,-324,374,-50],"pressedAt":[125,344,169,388]},{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"focus":"flow-plan-gone-2-words"},{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"afterTab":"flow-plan-gone-2-back"},{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"back":["Invite a teammate","Notification settings","All set"],"receipt":null,"again":["flow-plan-gone-0-back"]}]}

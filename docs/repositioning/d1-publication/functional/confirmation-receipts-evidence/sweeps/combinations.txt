@@ -1,0 +1,16 @@
+Remove by mouse: 67 of 90 combinations of count [2, 3, 6] x gap [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms x hold [0, 40, 80] ms
+  pressed 2 times: hold 0: gaps [10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 20, 30, 40, 90, 150, 250]; hold 80: gaps [10, 20, 40, 60, 250, 350]
+  pressed 3 times: hold 0: gaps [10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [20, 30, 60, 90, 150, 350]; hold 80: gaps [0, 10, 30, 40, 60, 250, 350]
+  pressed 6 times: hold 0: gaps [10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 90, 150, 250]; hold 80: gaps [10, 20, 40, 60, 90, 250, 350]
+Remove by tap: 90 of 90 combinations of count [2, 3, 6] x gap [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms x hold [0, 40, 80] ms
+  pressed 2 times: hold 0: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]
+  pressed 3 times: hold 0: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]
+  pressed 6 times: hold 0: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]
+Put back by mouse: 67 of 90 combinations of count [2, 3, 6] x gap [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms x hold [0, 40, 80] ms
+  pressed 2 times: hold 0: gaps [0, 10, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 40, 60, 90, 350]; hold 80: gaps [0, 10, 30, 40, 60, 150, 250, 350]
+  pressed 3 times: hold 0: gaps [0, 10, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 60, 90, 150, 350]; hold 80: gaps [0, 10, 30, 40, 60, 150, 250]
+  pressed 6 times: hold 0: gaps [0, 10, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 30, 60, 90, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 90, 150, 250]
+Put back by tap: 89 of 90 combinations of count [2, 3, 6] x gap [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms x hold [0, 40, 80] ms
+  pressed 2 times: hold 0: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 60, 90, 150, 350]
+  pressed 3 times: hold 0: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]
+  pressed 6 times: hold 0: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 40: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]; hold 80: gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350]

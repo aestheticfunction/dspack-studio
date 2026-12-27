@@ -74,6 +74,7 @@ import { CheckRun } from "./content-editor";
 import { acceptedSurfaces, promoteAcceptedSurface, type AcceptedSurface } from "./build-blocks";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { DetailsEditor, ExamplesEditor, ParametersEditor } from "./editors";
+import { exampleReceipts, receiptsOwner } from "./example-receipts";
 import { applyInputChange, describeInteractionChanges, interactionIssues, withoutMasks } from "./interaction";
 import { ElementInspector, type ItemContext } from "./element-inspector";
 import { SelectionLayer } from "./selection-layer";
@@ -809,6 +810,12 @@ export function LibraryWorkspace({
     };
   }, [ready, definition, promotionsKnown, promotionTick]);
   const key = definition ? versionKey(definition.id, definition.version) : "";
+  // CSA-3: the draft whose removed examples can be put back (example-receipts.ts): the one shown, in this project. Once another version or
+  // composition is shown, or this one is approved or discarded, what was removed from it has lapsed. Not known until the workspace has loaded.
+  const receiptsOf = !ready ? undefined : definition?.status === "draft" ? receiptsOwner(contextKey(context), definition.id, definition.version) : null;
+  useEffect(() => {
+    if (receiptsOf !== undefined) exampleReceipts.show(receiptsOf);
+  }, [receiptsOf]);
   // One authoritative result per version and rule set; undefined means not checked under these rules yet.
   const check = ready?.checks.get(whatIf)?.get(key);
   // A draft's check counts only for the exact definition it checked: an edit makes a new definition (A3).
@@ -3453,6 +3460,7 @@ export function LibraryWorkspace({
                 nameOf={(s) => scenarioName(s, definition.id)}
                 refusingRule={shown && !shown.ok ? (((shown.refusal as Json).failures?.[0]?.rule as string | undefined) ?? ((shown.refusal as Json).stage === "data" ? "data" : undefined)) : undefined}
                 results={draftResults}
+                owner={receiptsOf ?? ""}
               />
             </div>
           )}

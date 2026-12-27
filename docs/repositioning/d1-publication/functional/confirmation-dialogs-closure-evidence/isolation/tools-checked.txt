@@ -1,0 +1,8 @@
+After GitHub's automatic review said the two tools can miss things: the same questions asked without what it doubts.
+ref-main-default and merge-default: only the build id, render key, build time and content hashes masked, no other number: differing files []
+ref-accepted-default and merge-default: only the build id, render key, build time and content hashes masked, no other number: differing files []
+ref-accepted-experimental and merge-experimental: only the build id, render key, build time and content hashes masked, no other number: differing files []
+ref-accepted-local and merge-local: only the build id, render key, build time and content hashes masked, no other number: differing files ['_next/static/chunks/webpack-H.js']
+close-mirror-before: 78 references in every mirrored file, entry scripts included; to a file not mirrored: []
+close-mirror-after: 78 references in every mirrored file, entry scripts included; to a file not mirrored: []
+close-mirror-final: 78 references in every mirrored file, entry scripts included; to a file not mirrored: []

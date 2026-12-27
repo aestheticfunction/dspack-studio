@@ -1,0 +1,102 @@
+# Negative control e-no-lapse
+# Taken out: Receipts do not lapse (receipts.ts: the holder keeps them whatever is shown, and gives them to whoever asks).
+# Built from the candidate's source with only this changed; exit 0; 35 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/confirm/receipts.ts (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/confirm/receipts.ts
+index 94fb0880..61f0fd72 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/confirm/receipts.ts (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/confirm/receipts.ts
+@@ -83,9 +83,6 @@ export function holder<R extends Receipt<unknown>>() {
+   const show = (next: string | null) => {
+     if (next === owner) return;
+     owner = next;
+-    if (held === none) return;
+-    held = none;
+-    tell();
+   };
+   return {
+     /** The list shown now: `null` for one that has no receipts (not a draft, or nothing). Anything but the owner empties them. */
+@@ -94,9 +91,8 @@ export function holder<R extends Receipt<unknown>>() {
+     within(of: string) {
+       if (owner !== null && !owner.startsWith(`${of}|`)) show(null);
+     },
+-    of: (who: string): readonly R[] => (who === owner ? held : none),
++    of: (_who: string): readonly R[] => held,
+     change(who: string, to: (held: readonly R[]) => readonly R[]) {
+-      if (who !== owner) return;
+       const next = to(held);
+       if (next === held) return;
+       held = next.length ? next : none;
+# Run: the tests named by /R5 an example/, against this build
+Running 3 tests using 3 workers
+  ✘  3 [composer-experimental] › e2e/composer-receipts.spec.ts:680:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (7.8s)
+  ✘  2 [composer-experimental] › e2e/composer-receipts.spec.ts:736:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (8.3s)
+  ✘  1 [composer-experimental] › e2e/composer-receipts.spec.ts:763:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (8.5s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:680:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload 
+    Error: another version was shown: no receipt
+    expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('examples-list').locator('[data-receipt]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+    Call log:
+      - another version was shown: no receipt with timeout 5000ms
+      - waiting for getByTestId('examples-list').locator('[data-receipt]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+      700 |   await chooseVersion(page, 5);
+      701 |   await toExamples();
+    > 702 |   await expect(page.getByTestId("examples-list").locator("[data-receipt]"), "another version was shown: no receipt").toHaveCount(0);
+          |                                                                                                                      ^
+      703 |   expect(await EXAMPLES.items(page), "what was removed stays removed").toEqual(rest);
+      704 |   // Another composition, and back.
+      705 |   await removed(page, EXAMPLES, "one");
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:702:118
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-e/composer-receipts-R5-an-ex-f1171-tion-a-discard-and-a-reload-composer-experimental/error-context.md
+  2) [composer-experimental] › e2e/composer-receipts.spec.ts:736:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone 
+    Error: the next draft has no receipt
+    expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('examples-list').locator('[data-receipt]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+    Call log:
+      - the next draft has no receipt with timeout 5000ms
+      - waiting for getByTestId('examples-list').locator('[data-receipt]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+      757 |   await page.getByTestId("tab-examples").click();
+      758 |   await expect(page.getByTestId("examples-list")).toBeVisible();
+    > 759 |   await expect(page.getByTestId("examples-list").locator("[data-receipt]"), "the next draft has no receipt").toHaveCount(0);
+          |                                                                                                              ^
+      760 |   await expect(page.getByTestId("example-one"), "what was approved without it is without it").toHaveCount(0);
+      761 | });
+      762 |
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:759:110
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-e/composer-receipts-R5-an-ex-0ae7f-pproved-the-receipt-is-gone-composer-experimental/error-context.md
+  3) [composer-experimental] › e2e/composer-receipts.spec.ts:763:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt 
+    Error: another project was opened: no receipt
+    expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('examples-list').locator('[data-receipt]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+    Call log:
+      - another project was opened: no receipt with timeout 5000ms
+      - waiting for getByTestId('examples-list').locator('[data-receipt]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+      779 |   await expect(page.getByTestId("examples-list")).toBeVisible();
+      780 |   // The same draft of the same composition of the same project is shown again: what was removed from it before the other project was opened has lapsed.
+    > 781 |   await expect(page.getByTestId("examples-list").locator("[data-receipt]"), "another project was opened: no receipt").toHaveCount(0);
+          |                                                                                                                       ^
+      782 |   expect(await EXAMPLES.items(page), "what was removed stays removed").toEqual(before.filter((x) => x.id !== "two"));
+      783 | });
+      784 |
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:781:119
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-e/composer-receipts-R5-an-ex-938fb--what-it-had-and-no-receipt-composer-experimental/error-context.md
+  3 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:680:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:736:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:763:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt 
+exit 1

@@ -1131,3 +1131,56 @@ The product owner accepted CSA-1's closure and authorized **CSA-2, Shared Confir
 | Not authorized | CSA-3's receipts, reopening PJS-1, CSA-4, a merge, a deployment, activation |
 
 Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).
+
+## 44. CSA-2's first CI run failed: one diagnostic commit and one more run (27 December 2026)
+
+Run 52037814039 failed at `74165177` on CSA-1's test `Q2 Discard the outline`, pinched to 3, at both A2UI versions: it pressed none of its six places, and the log did not say why. The work stopped, as section 43 says.
+
+| | Decision |
+|---|---|
+| Authorized | **One test-only diagnostic commit and one new CI run** |
+| Kept | Every assertion, threshold and required press. A run that presses nothing still fails |
+| Not by | Waits, retries or skips; a change to the application, the builds or the workflows |
+| If it passes | The failure is recorded as unexplained and kept for the reliability checkpoint |
+| If it fails | The evidence is kept and the work stops |
+
+It passed at `35803639` (run 52056601705, attempt 1). **The failure stays unexplained.** Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18.2.
+
+## 45. CSA-2 accepted and closed (27 December 2026)
+
+The product owner accepted CSA-2 at `35803639bb6933a828e954b85a2aa9cf223698c9` on the independent review (`a21c5813`, ACCEPT) and authorized the merge of pull request 204, its verification and the closure. Sections 43 and 44 stand as written.
+
+It merged as `efa45d91`, its tree the accepted head's. Main CI passed every job on its first attempt (run 52089938765). Production serves the merge (`a09b9a5d`), its content unchanged. The increment is closed ([CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18).
+
+| | Decision |
+|---|---|
+| **SD-RL-3** | **Accepted as Class 3B, within its documented conditions** |
+| **RV-1** | Addressed in the closure record |
+| **RV-3, RV-4, RV-5** | A8 |
+| **The connected dialogs' verification gaps** | **Requirements for connected-execution readiness, not Pilot A blockers** |
+| CF-N3, the unexplained Q2 failure | The reliability checkpoint |
+| CF-N5; CF-N6 | A8; deferred polish |
+| **After the merge** | GitHub's automatic reviewer posted four comments: SD-N3, SD-N4 and two on the evidence tools. **The owner has not decided on them.** Not corrected |
+| Not authorized | **Connected execution**; CSA-3 or any later increment; activation |
+
+## 46. CSA-3 authorized: recoverable removals (27 December 2026)
+
+The product owner accepted CSA-2's closure and authorized **CSA-3, Recoverable Removals, only**.
+
+| | Decision |
+|---|---|
+| Baseline | `main` at `efa45d91`; the closure's records at `d59c6c42`; production deployment `e26020f2`, version `a09b9a5d` |
+| Scope | The receipt of section 7 of the standard, for **exactly two interactions**: removing an example within a draft, and removing a step within an outline. **No receipt for** a project, a composition, a kept screen, a structure element, a data field, a discarded draft or a discarded outline |
+| The recovery contract | **Every row of section 7, its semantics unchanged.** The whole item kept; an example's own id, reserved while a receipt holds it; an outline step's identity in memory only. Restored after the nearest surviving earlier neighbour, else before the nearest surviving later one, else at the end. Several receipts, in any order. **Whole or refused**: never overwriting, silently adapting, or going round a handler's safeguards |
+| Lifecycle | In memory only. A receipt does not survive a reload, an inappropriate project or version change, approval, or the disposal or creation of its draft or outline. Putting back is an ordinary edit: no check, approval or publication comes back. The last example stays non-removable |
+| Interaction | The receipt stands in the item's place and is announced. Nothing actionable at the place pressed; repeated presses neither remove another item nor put the first back. The focus goes to the receipt's words, Put back the next Tab stop. Put back acts at once, and once; the focus then goes to the item, its Remove not under the place just pressed |
+| Not by | Artificial delays, ignored presses, pointer tracking, or a separate general Undo |
+| **CF-N1** | May get its narrow wording correction **if straightforward and without changing check semantics**; otherwise it stays a documented limitation |
+| Criteria | CSA-AC6, AC7, AC9, AC10, AC11 and AC13, with the relevant S1 to S12; both A2UI versions; narrow and landscape sizes, a simulated pinch, letter widths, motion on and reduced. Omitted combinations are recorded as such |
+| **SD-N3, SD-N4** | **Stay unconfirmed A8 observations** |
+| Kept | Every accepted limitation and every obligation of the reliability checkpoint |
+| Timebox | Four hours of active implementation and local verification, CI excluded. If it ends, the completed scope and the blockers are reported; the assignment is not widened |
+| CI | One draft pull request, one run. If it fails, it is preserved and the work stops; no automatic rerun. If it passes, it stops at independent acceptance |
+| Not authorized | A stored-format migration, a new authority mechanism, a general Undo, a runtime contract change, a publication or execution capability; a merge, a deployment, activation; the reliability checkpoint; any later increment. **CSA-4 stays deferred until after Pilot A** |
+
+Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md).

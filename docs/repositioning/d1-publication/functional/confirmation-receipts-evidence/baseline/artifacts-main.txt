@@ -1,0 +1,8 @@
+# main's three artifacts, built here from efa45d91 before any change (build log's end, then each artifact's files and one hash over them)
+
+builds exit 0
+13:09:21
+copied
+out: 30 files; sha256 of the sorted list of (sha256, path): 51c09aaf602c947a184e63f7b8b961bac367e96eaa349a1d8347864db9f1d6ee
+out-experimental: 58 files; sha256 of the sorted list of (sha256, path): 91a22e4c98d32544c3cd627c5f09b55bfbd3775b20b6ce597b5230da5d993bfd
+out-local: 58 files; sha256 of the sorted list of (sha256, path): c2a20b52c2130a02771425ba0b8227991f50755c6fb95fc62cb47b82ff65d471

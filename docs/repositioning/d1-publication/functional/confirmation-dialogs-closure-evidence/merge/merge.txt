@@ -1,0 +1,12 @@
+merge efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e
+parents d1a0f92ddb869b528ee083353fb734120652adff 35803639bb6933a828e954b85a2aa9cf223698c9
+tree 1519e43da5cd094c3444871c14e5d5b989a876e7
+committed 2026-12-27T04:44:14-05:00
+
+Merge pull request #204: Shared Confirmation Dialogs (CSA-2), with CF-N4, IS-RL-11, IS-RL-12 and IS-RL-14 (experimental)
+
+Accepted by the independent review a21c5813 (ACCEPT) and by the product owner. Merged at the exact accepted head 35803639bb6933a828e954b85a2aa9cf223698c9.
+
+SD-RL-3 is accepted as Class 3B within its documented conditions: the safe choice of a dialog pressed on and on cancels, and later taps can reach the page. This does not authorize connected execution.
+accepted head's tree 1519e43da5cd094c3444871c14e5d5b989a876e7; tested merge's 1519e43da5cd094c3444871c14e5d5b989a876e7
+paths differing from the accepted head: 0
