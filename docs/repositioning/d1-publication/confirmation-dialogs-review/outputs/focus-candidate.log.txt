@@ -1,0 +1,25 @@
+Running 4 tests using 1 worker
+[1/4] [rv-0.9.1] › e2e/rv-focus.spec.ts:16:1 › F1 keys repeated on a project menu's Remove…
+[2/4] [rv-0.9.1] › e2e/rv-focus.spec.ts:35:3 › F2 Escape and the safe choice, the Checks tab 320x568
+[3/4] [rv-0.9.1] › e2e/rv-focus.spec.ts:35:3 › F2 Escape and the safe choice, the Checks tab 844x390
+[4/4] [rv-0.9.1] › e2e/rv-focus.spec.ts:66:1 › F3 after Remove project at 844x390
+  1) [rv-0.9.1] › e2e/rv-focus.spec.ts:66:1 › F3 after Remove project at 844x390 ───────────────────
+    Error: Playwright Test did not expect test.use() to be called here.
+    Most common reasons include:
+    - You are calling test.use() in a configuration file.
+    - You are calling test.use() in a file that is imported by the configuration file.
+    - You have two different versions of @playwright/test. This usually happens
+      when one of the dependencies in your package.json depends on @playwright/test.
+    - You are calling test.use() from an async test.describe() block. Only sync ones are supported.
+      65 |
+      66 | test("F3 after Remove project at 844x390", async ({ page }) => {
+    > 67 |   test.use({});
+         |        ^
+      68 |   const d = DIALOGS["Remove…, a project's menu"]!;
+      69 |   await d.ready(page, "844x390");
+      70 |   await d.show!(page);
+        at <scratch>/cand/e2e/rv-focus.spec.ts:67:8
+    Error Context: test-results/rv-focus-F3-after-Remove-project-at-844x390-rv-0-9-1/error-context.md
+  1 failed
+    [rv-0.9.1] › e2e/rv-focus.spec.ts:66:1 › F3 after Remove project at 844x390 ────────────────────
+  3 passed (15.2s)

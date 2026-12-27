@@ -1,0 +1,27 @@
+Running 8 tests using 1 worker
+[1/8] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-0.9.1: 0 of 6 places not pressed, 18 sequences of presses made
+[2/8] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-0.9.1: 0 of 6 places not pressed, 18 sequences of presses made
+[3/8] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-0.9.1: 0 of 6 places not pressed, 18 sequences of presses made
+[4/8] [rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-0.9.1] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-0.9.1: 0 of 6 places not pressed, 18 sequences of presses made
+[5/8] [rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+[6/8] [rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+[7/8] [rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+[8/8] [rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+[rv-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+Q2 Discard the outline, pinched to 3, rv-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+  8 passed (1.7m)
+RUN-DONE

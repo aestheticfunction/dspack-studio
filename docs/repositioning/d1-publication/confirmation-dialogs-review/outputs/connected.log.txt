@@ -1,0 +1,171 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start <scratch>/cand/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+Running 16 tests using 1 worker
+[1/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 approve 390x844 pinched to 2
+[WebServer] composer-runner: seeded demonstration f4f1249e at 2026-12-27T08:16:26.196Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+[2/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 publish 390x844 pinched to 2
+[WebServer] composer-runner: seeded demonstration 71fcfb31 at 2026-12-27T08:16:35.064Z
+  1) [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 publish 390x844 pinched to 2 ─────────────────
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="connected-dialog"]')
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for locator('[data-testid="connected-dialog"]')
+        64 × locator resolved to 0 elements
+           - unexpected value "0"
+      180 |         const v = await view(page);
+      181 |         await tap(page, cdp, (p.left + p.right) / 2 - v.ox, (p.top + p.bottom) / 2 - v.oy, 1, 0, 16 / c.pinch);
+    > 182 |         await expect(page.locator(DIALOG)).toHaveCount(1);
+          |                                            ^
+      183 |         await frames(page, 3);
+      184 |         if (kind === "withdraw") {
+      185 |           // No reason, no withdrawal: six taps on the acting button while it is not ready.
+        at <scratch>/cand/e2e/rv-connected.spec.ts:182:44
+    Error Context: test-results/rv-connected-C1-publish-390x844-pinched-to-2-rv-local/error-context.md
+[3/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 stop 390x844 pinched to 2
+[WebServer] composer-runner: seeded demonstration 767ef58e at 2026-12-27T08:17:10.694Z
+  2) [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 stop 390x844 pinched to 2 ────────────────────
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="connected-dialog"]')
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for locator('[data-testid="connected-dialog"]')
+        64 × locator resolved to 0 elements
+           - unexpected value "0"
+      180 |         const v = await view(page);
+      181 |         await tap(page, cdp, (p.left + p.right) / 2 - v.ox, (p.top + p.bottom) / 2 - v.oy, 1, 0, 16 / c.pinch);
+    > 182 |         await expect(page.locator(DIALOG)).toHaveCount(1);
+          |                                            ^
+      183 |         await frames(page, 3);
+      184 |         if (kind === "withdraw") {
+      185 |           // No reason, no withdrawal: six taps on the acting button while it is not ready.
+        at <scratch>/cand/e2e/rv-connected.spec.ts:182:44
+    Error Context: test-results/rv-connected-C1-stop-390x844-pinched-to-2-rv-local/error-context.md
+[4/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 withdraw 390x844 pinched to 2
+[WebServer] composer-runner: seeded demonstration 2936d835 at 2026-12-27T08:17:46.262Z
+[5/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 approve 390x844 pinched to 3
+[WebServer] composer-runner: seeded demonstration fed7d85d at 2026-12-27T08:17:55.697Z
+[6/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 publish 390x844 pinched to 3
+[WebServer] composer-runner: seeded demonstration e8bb6d23 at 2026-12-27T08:18:04.631Z
+  3) [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 publish 390x844 pinched to 3 ─────────────────
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="connected-dialog"]')
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for locator('[data-testid="connected-dialog"]')
+        64 × locator resolved to 0 elements
+           - unexpected value "0"
+      180 |         const v = await view(page);
+      181 |         await tap(page, cdp, (p.left + p.right) / 2 - v.ox, (p.top + p.bottom) / 2 - v.oy, 1, 0, 16 / c.pinch);
+    > 182 |         await expect(page.locator(DIALOG)).toHaveCount(1);
+          |                                            ^
+      183 |         await frames(page, 3);
+      184 |         if (kind === "withdraw") {
+      185 |           // No reason, no withdrawal: six taps on the acting button while it is not ready.
+        at <scratch>/cand/e2e/rv-connected.spec.ts:182:44
+    Error Context: test-results/rv-connected-C1-publish-390x844-pinched-to-3-rv-local/error-context.md
+[7/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 stop 390x844 pinched to 3
+[WebServer] composer-runner: seeded demonstration 4be261b3 at 2026-12-27T08:18:40.813Z
+  4) [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 stop 390x844 pinched to 3 ────────────────────
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="connected-dialog"]')
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for locator('[data-testid="connected-dialog"]')
+        64 × locator resolved to 0 elements
+           - unexpected value "0"
+      180 |         const v = await view(page);
+      181 |         await tap(page, cdp, (p.left + p.right) / 2 - v.ox, (p.top + p.bottom) / 2 - v.oy, 1, 0, 16 / c.pinch);
+    > 182 |         await expect(page.locator(DIALOG)).toHaveCount(1);
+          |                                            ^
+      183 |         await frames(page, 3);
+      184 |         if (kind === "withdraw") {
+      185 |           // No reason, no withdrawal: six taps on the acting button while it is not ready.
+        at <scratch>/cand/e2e/rv-connected.spec.ts:182:44
+    Error Context: test-results/rv-connected-C1-stop-390x844-pinched-to-3-rv-local/error-context.md
+[8/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 withdraw 390x844 pinched to 3
+[WebServer] composer-runner: seeded demonstration 4dd7a4f7 at 2026-12-27T08:19:15.710Z
+[9/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C2 approve 390x844 letters 1.2 px further apart
+[WebServer] composer-runner: seeded demonstration a905b055 at 2026-12-27T08:19:24.491Z
+[10/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C2 publish 390x844 letters 1.2 px further apart
+[WebServer] composer-runner: seeded demonstration 2c73329b at 2026-12-27T08:19:34.339Z
+[11/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C2 stop 390x844 letters 1.2 px further apart
+[WebServer] composer-runner: seeded demonstration d376c4a8 at 2026-12-27T08:19:43.815Z
+[12/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C2 withdraw 390x844 letters 1.2 px further apart
+[WebServer] composer-runner: seeded demonstration 5b55a2c7 at 2026-12-27T08:19:53.493Z
+  5) [rv-local] › e2e/rv-connected.spec.ts:128:5 › C2 withdraw 390x844 letters 1.2 px further apart 
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="connected-dialog"]')
+    Expected: 0
+    Received: 1
+    Timeout:  30000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for locator('[data-testid="connected-dialog"]')
+        64 × locator resolved to 1 element
+           - unexpected value "1"
+      108 |   await frames(page, 2);
+      109 | }
+    > 110 | const cancel = async (page: Page) => { if (await page.locator(DIALOG).count()) await page.keyboard.press("Escape"); await expect(page.locator(DIALOG)).toHaveCount(0); await frames(page, 3); };
+          |                                                                                                                                                        ^
+      111 |
+      112 | test.beforeEach(async ({ request }) => {
+      113 |   const r = await request.post(`${HARNESS}/harness/v1/reset`, { headers: { "X-Composer-Harness": "1", Origin: HARNESS }, data: {} });
+        at cancel (<scratch>/cand/e2e/rv-connected.spec.ts:110:152)
+        at <scratch>/cand/e2e/rv-connected.spec.ts:172:9
+    Error Context: test-results/rv-connected-C2-withdraw-3-781f9-etters-1-2-px-further-apart-rv-local/error-context.md
+[13/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C3 approve 390x844 processor slowed four times
+[WebServer] composer-runner: seeded demonstration 82005460 at 2026-12-27T08:20:32.130Z
+[14/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C3 publish 390x844 processor slowed four times
+[WebServer] composer-runner: seeded demonstration 0ed96432 at 2026-12-27T08:20:46.139Z
+[15/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C3 stop 390x844 processor slowed four times
+[WebServer] composer-runner: seeded demonstration d2a51d97 at 2026-12-27T08:21:00.239Z
+[16/16] [rv-local] › e2e/rv-connected.spec.ts:128:5 › C3 withdraw 390x844 processor slowed four times
+[WebServer] composer-runner: seeded demonstration 1c73274c at 2026-12-27T08:21:15.136Z
+  6) [rv-local] › e2e/rv-connected.spec.ts:128:5 › C3 withdraw 390x844 processor slowed four times ─
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="connected-dialog"]')
+    Expected: 0
+    Received: 1
+    Timeout:  30000ms
+    Call log:
+      - Expect "toHaveCount" with timeout 30000ms
+      - waiting for locator('[data-testid="connected-dialog"]')
+        63 × locator resolved to 1 element
+           - unexpected value "1"
+      108 |   await frames(page, 2);
+      109 | }
+    > 110 | const cancel = async (page: Page) => { if (await page.locator(DIALOG).count()) await page.keyboard.press("Escape"); await expect(page.locator(DIALOG)).toHaveCount(0); await frames(page, 3); };
+          |                                                                                                                                                        ^
+      111 |
+      112 | test.beforeEach(async ({ request }) => {
+      113 |   const r = await request.post(`${HARNESS}/harness/v1/reset`, { headers: { "X-Composer-Harness": "1", Origin: HARNESS }, data: {} });
+        at cancel (<scratch>/cand/e2e/rv-connected.spec.ts:110:152)
+        at <scratch>/cand/e2e/rv-connected.spec.ts:172:9
+    Error Context: test-results/rv-connected-C3-withdraw-390x844-processor-slowed-four-times-rv-local/error-context.md
+  6 failed
+    [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 publish 390x844 pinched to 2 ──────────────────
+    [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 stop 390x844 pinched to 2 ─────────────────────
+    [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 publish 390x844 pinched to 3 ──────────────────
+    [rv-local] › e2e/rv-connected.spec.ts:128:5 › C1 stop 390x844 pinched to 3 ─────────────────────
+    [rv-local] › e2e/rv-connected.spec.ts:128:5 › C2 withdraw 390x844 letters 1.2 px further apart ─
+    [rv-local] › e2e/rv-connected.spec.ts:128:5 › C3 withdraw 390x844 processor slowed four times ──
+  10 passed (5.5m)
+RUN-DONE

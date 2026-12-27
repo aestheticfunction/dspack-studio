@@ -1,0 +1,31 @@
+Default (production) artifact, built by the reviewer. Candidate 35803639; main d1a0f92d.
+
+A. SAME FOLDER: candidate built in the folder main was built in (scratch/main), against main built there
+  build ids: tvBiajH_CyAshgIBHZ2YM | Q3aCgyQ7Li8tDHudiB27V
+  files: 30 30 | same names (build id folder normalized): True
+  byte-identical: 27 | differing: 3
+    404.html | identical once the build id is replaced: False
+    index.html | identical once the build id is replaced: False
+    index.txt | identical once the build id is replaced: False
+  only in first: []
+  only in second: []
+
+B. DIFFERENT FOLDERS: candidate built in scratch/cand, against main built in scratch/main (webpack module ids are derived from the folder; shown for completeness)
+  build ids: rSe5jGjmtUfAhDWk0o8Cb | Q3aCgyQ7Li8tDHudiB27V
+  files: 30 30 | same names (build id folder normalized): False
+  byte-identical: 21 | differing: 3
+    404.html | identical once the build id is replaced: False
+    index.html | identical once the build id is replaced: False
+    index.txt | identical once the build id is replaced: False
+  only in first: ['_next/static/chunks/923.fcda34a89fe1c446.js', '_next/static/chunks/app/layout-9d9c4c491895718c.js', '_next/static/chunks/app/page-20b0850618140e8e.js', '_next/static/chunks/c76334c5.bc46fd541d8533cf.js', '_next/static/chunks/main-app-73432925c914d4a3.js', '_next/static/chunks/webpack-fb3b91d138d727ba.js']
+  only in second: ['_next/static/chunks/923.41283876ee0bef66.js', '_next/static/chunks/app/layout-8c5f91234e015aff.js', '_next/static/chunks/app/page-a173277ea79e02a8.js', '_next/static/chunks/c76334c5.7467977c7bb3c198.js', '_next/static/chunks/main-app-1fff37bd125e978d.js', '_next/static/chunks/webpack-0407422127b44961.js']
+
+Markers of the converted dialogs, files that contain each:
+  default artifact (candidate): {'cfd__answers': 0, 'cfd__words': 0, 'confirm-answer-over': 0, 'cf__where': 0, 'restore-remove-confirm': 0, 'project-remove-dialog': 0, 'connected-confirm': 0, 'approve-confirm': 0}
+  out-experimental (candidate): {'cfd__answers': 1, 'cfd__words': 1, 'confirm-answer-over': 2, 'cf__where': 2, 'restore-remove-confirm': 1, 'project-remove-dialog': 1, 'connected-confirm': 0, 'approve-confirm': 1}
+  out-local (candidate): {'cfd__answers': 1, 'cfd__words': 1, 'confirm-answer-over': 2, 'cf__where': 2, 'restore-remove-confirm': 1, 'project-remove-dialog': 1, 'connected-confirm': 1, 'approve-confirm': 1}
+
+What differs in the three files of comparison A, token by token:
+  404.html | length 10059 10059 | differing token pairs: [('ANaNZMjQmhTNYpOV91n56', 'X2_l1fAVf80XX4YgM3nSA'), ('tvBiajH_CyAshgIBHZ2YM', 'Q3aCgyQ7Li8tDHudiB27V')]
+  index.html | length 7885 7885 | differing token pairs: [('EirWSFW4DKkGuoa0aY6JJ', 'j9HfcD78Boy7GhBbO_6fX'), ('tvBiajH_CyAshgIBHZ2YM', 'Q3aCgyQ7Li8tDHudiB27V')]
+  index.txt | length 4504 4504 | differing token pairs: [('EirWSFW4DKkGuoa0aY6JJ', 'j9HfcD78Boy7GhBbO_6fX'), ('tvBiajH_CyAshgIBHZ2YM', 'Q3aCgyQ7Li8tDHudiB27V')]

@@ -1,0 +1,196 @@
+Running 98 tests using 4 workers
+[1/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Approve a draft, the phone's sheet 320x568 tap
+[2/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Approve, the bar 320x568 tap
+[3/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Approve, the Checks tab 320x568 tap
+[4/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Discard draft…, the version menu 320x568 tap
+[5/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Remove…, a project's menu 320x568 tap
+[6/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Remove what was copied 320x568 tap
+[7/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 320x568 tap › R1 Remove from the list 320x568 tap
+[8/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Approve, the Checks tab 390x844 tap
+[9/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Approve, the bar 390x844 tap
+[10/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Approve a draft, the phone's sheet 390x844 tap
+[11/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Discard draft…, the version menu 390x844 tap
+[12/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Remove…, a project's menu 390x844 tap
+[13/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Remove what was copied 390x844 tap
+[14/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Remove from the list 390x844 tap
+[15/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Approve, the Checks tab 844x390 tap
+[16/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Approve, the bar 844x390 tap
+[17/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Approve a draft, the phone's sheet 844x390 tap
+[18/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Discard draft…, the version menu 844x390 tap
+[19/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Remove…, a project's menu 844x390 tap
+[20/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Remove what was copied 844x390 tap
+[21/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 844x390 tap › R1 Remove from the list 844x390 tap
+[22/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Approve, the Checks tab 1440x900 mouse
+[23/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Approve, the bar 1440x900 mouse
+[24/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Approve a draft, the phone's sheet 1440x900 mouse
+[25/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Discard draft…, the version menu 1440x900 mouse
+[26/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Remove…, a project's menu 1440x900 mouse
+[27/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Remove what was copied 1440x900 mouse
+[28/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Remove from the list 1440x900 mouse
+[29/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Approve, the Checks tab 390x844 pinched to 2
+[30/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Approve, the bar 390x844 pinched to 2
+[31/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Approve a draft, the phone's sheet 390x844 pinched to 2
+[32/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Discard draft…, the version menu 390x844 pinched to 2
+[33/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Remove…, a project's menu 390x844 pinched to 2
+[34/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Remove what was copied 390x844 pinched to 2
+[35/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 2 › R2 Remove from the list 390x844 pinched to 2
+[36/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Approve, the Checks tab 390x844 pinched to 3
+[37/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Approve, the bar 390x844 pinched to 3
+[38/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Approve a draft, the phone's sheet 390x844 pinched to 3
+[39/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Discard draft…, the version menu 390x844 pinched to 3
+[40/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Remove…, a project's menu 390x844 pinched to 3
+[41/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Remove what was copied 390x844 pinched to 3
+[42/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:217:9 › R2 pinched to 3 › R2 Remove from the list 390x844 pinched to 3
+[43/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the Checks tab 390x844 keys
+[44/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the bar 390x844 keys
+[45/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve a draft, the phone's sheet 390x844 keys
+[46/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Discard draft…, the version menu 390x844 keys
+[47/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove…, a project's menu 390x844 keys
+[48/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove what was copied 390x844 keys
+[49/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove from the list 390x844 keys
+[50/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the Checks tab 1440x900 keys
+[51/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the bar 1440x900 keys
+[52/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve a draft, the phone's sheet 1440x900 keys
+[53/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Discard draft…, the version menu 1440x900 keys
+[54/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove…, a project's menu 1440x900 keys
+[55/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove what was copied 1440x900 keys
+[56/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove from the list 1440x900 keys
+[57/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the Checks tab 568x320 keys
+[58/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the bar 568x320 keys
+[59/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve a draft, the phone's sheet 568x320 keys
+[60/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Discard draft…, the version menu 568x320 keys
+[61/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove…, a project's menu 568x320 keys
+[62/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove what was copied 568x320 keys
+[63/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove from the list 568x320 keys
+[64/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve, the Checks tab 390x844 tap gap 0
+[65/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve, the bar 390x844 tap gap 0
+[66/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve a draft, the phone's sheet 390x844 tap gap 0
+[67/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Discard draft…, the version menu 390x844 tap gap 0
+[68/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove…, a project's menu 390x844 tap gap 0
+  1) [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve, the Checks tab 390x844 tap gap 0 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('[data-testid="approve-confirm-button"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="approve-confirm-button"]')
+      387 |           const p = (await box(page, d.opener))!;
+      388 |           await press(page, cdp, how, (p.left + p.right) / 2, (p.top + p.bottom) / 2, 1, 0, 0);
+    > 389 |           await expect(page.locator(d.acting)).toBeVisible();
+          |                                                ^
+      390 |           await frames(page, 3);
+      391 |           const a = (await box(page, d.acting))!;
+      392 |           const v0 = await view(page);
+        at <scratch>/cand/e2e/rv-dialogs.spec.ts:389:48
+    Error Context: test-results/rv-dialogs-R4-390x844-tap--df50f-hecks-tab-390x844-tap-gap-0-rv-0-9-1/error-context.md
+[69/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove from the list 390x844 tap gap 0
+[70/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove what was copied 390x844 tap gap 0
+[71/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Approve, the Checks tab 844x390 tap gap 40
+[72/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Approve, the bar 844x390 tap gap 40
+[73/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Approve a draft, the phone's sheet 844x390 tap gap 40
+[74/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Discard draft…, the version menu 844x390 tap gap 40
+  2) [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove what was copied 390x844 tap gap 0 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('[data-testid="restore-remove-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-remove-confirm"]')
+      387 |           const p = (await box(page, d.opener))!;
+      388 |           await press(page, cdp, how, (p.left + p.right) / 2, (p.top + p.bottom) / 2, 1, 0, 0);
+    > 389 |           await expect(page.locator(d.acting)).toBeVisible();
+          |                                                ^
+      390 |           await frames(page, 3);
+      391 |           const a = (await box(page, d.acting))!;
+      392 |           const v0 = await view(page);
+        at <scratch>/cand/e2e/rv-dialogs.spec.ts:389:48
+    Error Context: test-results/rv-dialogs-R4-390x844-tap--273f1-as-copied-390x844-tap-gap-0-rv-0-9-1/error-context.md
+[75/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Remove…, a project's menu 844x390 tap gap 40
+  3) [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Approve, the Checks tab 844x390 tap gap 40 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('[data-testid="approve-confirm-button"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="approve-confirm-button"]')
+      387 |           const p = (await box(page, d.opener))!;
+      388 |           await press(page, cdp, how, (p.left + p.right) / 2, (p.top + p.bottom) / 2, 1, 0, 0);
+    > 389 |           await expect(page.locator(d.acting)).toBeVisible();
+          |                                                ^
+      390 |           await frames(page, 3);
+      391 |           const a = (await box(page, d.acting))!;
+      392 |           const v0 = await view(page);
+        at <scratch>/cand/e2e/rv-dialogs.spec.ts:389:48
+    Error Context: test-results/rv-dialogs-R4-844x390-tap--de2d9-ecks-tab-844x390-tap-gap-40-rv-0-9-1/error-context.md
+[76/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Remove what was copied 844x390 tap gap 40
+[77/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Remove from the list 844x390 tap gap 40
+[78/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Approve, the Checks tab 1440x900 mouse gap 0
+[79/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Approve, the bar 1440x900 mouse gap 0
+[80/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Approve a draft, the phone's sheet 1440x900 mouse gap 0
+[81/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Discard draft…, the version menu 1440x900 mouse gap 0
+  4) [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Remove what was copied 844x390 tap gap 40 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('[data-testid="restore-remove-confirm"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="restore-remove-confirm"]')
+      387 |           const p = (await box(page, d.opener))!;
+      388 |           await press(page, cdp, how, (p.left + p.right) / 2, (p.top + p.bottom) / 2, 1, 0, 0);
+    > 389 |           await expect(page.locator(d.acting)).toBeVisible();
+          |                                                ^
+      390 |           await frames(page, 3);
+      391 |           const a = (await box(page, d.acting))!;
+      392 |           const v0 = await view(page);
+        at <scratch>/cand/e2e/rv-dialogs.spec.ts:389:48
+    Error Context: test-results/rv-dialogs-R4-844x390-tap--3a231-s-copied-844x390-tap-gap-40-rv-0-9-1/error-context.md
+[82/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Remove what was copied 1440x900 mouse gap 0
+[83/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Remove…, a project's menu 1440x900 mouse gap 0
+[84/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 1440x900 mouse 0 › R4 Remove from the list 1440x900 mouse gap 0
+[85/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Approve, the Checks tab 390x844 tap safe choice
+[86/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Approve, the bar 390x844 tap safe choice
+[87/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Approve a draft, the phone's sheet 390x844 tap safe choice
+[88/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Discard draft…, the version menu 390x844 tap safe choice
+[89/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Remove…, a project's menu 390x844 tap safe choice
+[90/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Remove what was copied 390x844 tap safe choice
+[91/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Remove from the list 390x844 tap safe choice
+[92/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Approve, the Checks tab 1440x900 mouse safe choice
+[93/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Approve, the bar 1440x900 mouse safe choice
+[94/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Approve a draft, the phone's sheet 1440x900 mouse safe choice
+[95/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Discard draft…, the version menu 1440x900 mouse safe choice
+[96/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Remove…, a project's menu 1440x900 mouse safe choice
+[97/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Remove what was copied 1440x900 mouse safe choice
+[98/98] [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 1440x900 mouse › R5 Remove from the list 1440x900 mouse safe choice
+  5) [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Remove…, a project's menu 390x844 tap safe choice 
+    TimeoutError: locator.getAttribute: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid^="project-menu-"]').first()
+       at confirm-dialogs.ts:82
+      80 | /** A menu's button, as assistive technology clicks it: a pointer's click is misplaced on a page pinched larger, and is not what is tried here. */
+      81 | const opened = async (menu: Locator) => {
+    > 82 |   if ((await menu.getAttribute("aria-expanded")) !== "true") await menu.evaluate((e) => (e as HTMLElement).click());
+         |                   ^
+      83 | };
+      84 | /** Projects' picture is drawn later than the page, taller than the place kept for it, and moves what is under it. */
+      85 | export const pictured = (page: Page) => expect(page.locator(".ph-art-wait")).toHaveCount(0, { timeout: 30_000 });
+        at opened (<scratch>/cand/e2e/confirm-dialogs.ts:82:19)
+        at Object.call (<scratch>/cand/e2e/confirm-dialogs.ts:176:13)
+        at shown (<scratch>/cand/e2e/rv-dialogs.spec.ts:123:9)
+        at <scratch>/cand/e2e/rv-dialogs.spec.ts:441:21
+    Error Context: test-results/rv-dialogs-R5-390x844-tap--23223-enu-390x844-tap-safe-choice-rv-0-9-1/error-context.md
+  5 failed
+    [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve, the Checks tab 390x844 tap gap 0 
+    [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove what was copied 390x844 tap gap 0 
+    [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Approve, the Checks tab 844x390 tap gap 40 
+    [rv-0.9.1] › e2e/rv-dialogs.spec.ts:379:9 › R4 844x390 tap 40 › R4 Remove what was copied 844x390 tap gap 40 
+    [rv-0.9.1] › e2e/rv-dialogs.spec.ts:429:9 › R5 390x844 tap › R5 Remove…, a project's menu 390x844 tap safe choice 
+  93 passed (3.2m)
+RUN-DONE
