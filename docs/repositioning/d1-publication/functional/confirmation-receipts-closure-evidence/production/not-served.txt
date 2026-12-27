@@ -1,0 +1,10 @@
+checked (UTC): 2026-12-27T20:43:33Z
+# words only the experimental and local-only builds hold
+"Put back": in 0 served file(s)
+"cf-rc": in 0 served file(s)
+"data-receipt": in 0 served file(s)
+"Restore approval": in 0 served file(s)
+"cf__keep": in 0 served file(s)
+"connected-confirm": in 0 served file(s)
+"Discard the outline": in 0 served file(s)
+"Run checks and restore": in 0 served file(s)

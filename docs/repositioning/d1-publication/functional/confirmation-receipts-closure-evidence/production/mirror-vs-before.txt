@@ -1,0 +1,10 @@
+checked (UTC): 2026-12-27T20:43:33Z
+served before (deployment e26020f2): 29 files; now: 29
+byte-identical under the same name: 24
+   ./404.html changed
+   ./_next/static/HJJh0kJ5aGCbz6M39gyfF/_buildManifest.js only before
+   ./_next/static/HJJh0kJ5aGCbz6M39gyfF/_ssgManifest.js only before
+   ./_next/static/Zu8JxAP6HY7aZ2lPWM4tE/_buildManifest.js only now
+   ./_next/static/Zu8JxAP6HY7aZ2lPWM4tE/_ssgManifest.js only now
+   ./index.html changed
+   ./index.txt changed

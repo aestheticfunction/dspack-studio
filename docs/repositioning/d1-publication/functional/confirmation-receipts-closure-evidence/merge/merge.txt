@@ -1,0 +1,12 @@
+merge e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+parents efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e d4f62f6386a759093b003a84886cc2fd8b77cc40
+tree e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7
+committed 2026-12-27T15:40:13-05:00
+
+Merge pull request #205: Recoverable Removals (CSA-3), with CF-N1 (experimental)
+
+Accepted by the independent review bd09dd84 (ACCEPT) and by the product owner. Merged at the exact accepted head d4f62f6386a759093b003a84886cc2fd8b77cc40.
+
+RA-1 and RA-2 are accepted within their documented conditions: a receipt can be drawn on the other side of an added, copied or moved item from where Put back returns its own, what is stored always following the recovery contract; and a project's receipt can outlast the Sample opened and left at once, and can only return into its own draft.
+accepted head's tree e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7; tested merge's e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7
+paths differing from the accepted head: 0
