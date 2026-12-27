@@ -1361,13 +1361,15 @@ CI passed at `5ea3f9b1`. The independent review then showed that a press on the 
 
 Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41; [A6-DECISIONS.md](A6-DECISIONS.md), section 42; evidence [confirmation-foundation-closure-evidence/](confirmation-foundation-closure-evidence/).
 
-### 7.66 CSA-2 authorized: in progress
+### 7.66 CSA-2: implemented; CI, then independent acceptance
 
 7.65 stands as written; CF-N3 to CF-N6 were placed by the owner with this authorization (A6-DECISIONS.md, section 43).
 
 | | |
 |---|---|
-| Scope | CF-N4; IS-RL-11; IS-RL-12; IS-RL-14 last |
-| Next | Independent acceptance, once CI has passed. **CSA-3 requires its own authorization** |
+| Done | CF-N4; IS-RL-11; IS-RL-12; IS-RL-14 last, by its drawing alone. One draft pull request. **The default artifact does not change** |
+| Not accepted | It waits for its one CI run, then for independent acceptance. Not merged, deployed or activated |
+| New, not corrected | SD-N1, SD-N2: two layout faults of Projects, as at `main`. Limitations SD-RL-1 to SD-RL-6 |
+| Next | Independent acceptance, once CI has passed. **CSA-3 requires its own authorization**, and has not started |
 
 Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).
