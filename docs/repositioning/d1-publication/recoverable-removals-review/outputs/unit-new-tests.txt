@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 <scratch>/cand/apps/composer
+
+ ✓ experimental/workspace/example-receipts.test.ts (7 tests) 13ms
+ ✓ experimental/confirm/receipt-place.test.ts (7 tests) 120ms
+ ✓ experimental/confirm/receipts.test.ts (20 tests) 523ms
+   ✓ several receipts, put back in any order > every set of removals from a list of five, taken in every order and put back in every order, gives the list as it was  517ms
+
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  20:00:35
+   Duration  1.32s (transform 500ms, setup 0ms, collect 816ms, tests 655ms, environment 13ms, prepare 473ms)
+

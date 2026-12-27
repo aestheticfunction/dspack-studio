@@ -1,0 +1,15 @@
+
+Running 10 tests using 3 workers
+
+[1/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 example, seed 11: removals, returns, additions, copies, edits and moves in a random order
+[2/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 example, seed 5: removals, returns, additions, copies, edits and moves in a random order
+[3/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 example, seed 29: removals, returns, additions, copies, edits and moves in a random order
+[4/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 example, seed 47: removals, returns, additions, copies, edits and moves in a random order
+[5/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 example, seed 83: removals, returns, additions, copies, edits and moves in a random order
+[6/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 outline step, seed 11: removals, returns, additions, copies, edits and moves in a random order
+[7/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 outline step, seed 29: removals, returns, additions, copies, edits and moves in a random order
+[8/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 outline step, seed 5: removals, returns, additions, copies, edits and moves in a random order
+[9/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 outline step, seed 47: removals, returns, additions, copies, edits and moves in a random order
+[10/10] [rv-0.9.1] › e2e/rv-receipts.spec.ts:116:5 › P3 outline step, seed 83: removals, returns, additions, copies, edits and moves in a random order
+  10 passed (20.4s)
+exit 0

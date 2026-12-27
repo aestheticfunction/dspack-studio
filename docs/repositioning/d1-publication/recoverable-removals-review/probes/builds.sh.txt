@@ -1,0 +1,10 @@
+#!/bin/bash
+S=/tmp/claude-0/s/952493442990/scratchpad
+cd $S/cand && pnpm --filter composer build > $S/build-cand-default.log 2>&1; echo "exit $?" >> $S/build-cand-default.log
+cd $S/main && pnpm install --frozen-lockfile > $S/install-main.log 2>&1; echo "exit $?" >> $S/install-main.log
+cd $S/main && pnpm --filter composer build:experimental > $S/build-main-exp.log 2>&1; echo "exit $?" >> $S/build-main-exp.log
+cd $S/main && pnpm --filter composer build > $S/build-main-default.log 2>&1; echo "exit $?" >> $S/build-main-default.log
+cd $S/cand && pnpm --filter composer build:local > $S/build-cand-local.log 2>&1; echo "exit $?" >> $S/build-cand-local.log
+cd $S/cand && node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact > $S/guard-local.log 2>&1; echo "exit $?" >> $S/guard-local.log
+cd $S/main && pnpm --filter composer build:local > $S/build-main-local.log 2>&1; echo "exit $?" >> $S/build-main-local.log
+echo done > $S/builds.done

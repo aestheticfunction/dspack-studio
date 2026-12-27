@@ -1,0 +1,17 @@
+# The default artifact, main efa45d91 and the candidate d4f62f63, both built in one folder (scratch), one after the other
+build ids: main RfE-PoFaO229MYFCQ-e0Q candidate KYmmxJ890I99notPq8Oek
+files: 30 30 only in one: []
+byte-identical as built: 27
+ differs: 404.html 10065 -> 10065 | identical once the build id is put aside: False
+ differs: index.html 7891 -> 7891 | identical once the build id is put aside: False
+ differs: index.txt 4507 -> 4507 | identical once the build id is put aside: False
+candidate default artifact files holding Put back : []
+candidate default artifact files holding cf-rc : []
+candidate default artifact files holding data-receipt : []
+candidate default artifact files holding receipt- : ['_next/static/chunks/923.fcda34a89fe1c446.js', '_next/static/chunks/414.330f200b38a75f60.js']
+one hash over every file, build id put aside: main 90ebf18a19123b64 candidate 77997f05d22fd39a equal: False
+index.html tokens 838 838 differing tokens: [('RfE-PoFaO229MYFCQ-e0Q', 'KYmmxJ890I99notPq8Oek'), ('liv2Z1_UO8MU8Kv-fq8jP', 'Cd3cE3LVwbJFwpb14WsDb')]
+404.html tokens 1134 1134 differing tokens: [('0NIxEZGGzigfwI6H59W66', 'eB8a3jdvy886XGE-5bRmV'), ('RfE-PoFaO229MYFCQ-e0Q', 'KYmmxJ890I99notPq8Oek')]
+index.txt tokens 507 507 differing tokens: [('RfE-PoFaO229MYFCQ-e0Q', 'KYmmxJ890I99notPq8Oek'), ('liv2Z1_UO8MU8Kv-fq8jP', 'Cd3cE3LVwbJFwpb14WsDb')]
+_next/static/chunks/923.fcda34a89fe1c446.js same file in main: True
+_next/static/chunks/414.330f200b38a75f60.js same file in main: True
