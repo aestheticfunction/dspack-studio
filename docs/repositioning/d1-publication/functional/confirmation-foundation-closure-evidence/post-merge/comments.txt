@@ -1,0 +1,18 @@
+5062298088 2026-12-26T19:01:03Z apps/composer/experimental/workspace/library.tsx 1575 
+   The version menu and canvas can reopen this confirmation while restoration is pending, and the new `Ask` lets the user start a second restore/recheck concurrently. That second attempt can report an “another tab” conflict caused by this tab itself. Refuse external openings while `lifecycleBusy` is true, as the inspector’s opener already does. 
+
+5062298119 2026-12-26T19:01:03Z apps/composer/experimental/confirm/question.tsx 201 
+   Pressing the question’s words can focus the containing inspector, so this guard ignores Escape; on phones, Escape then closes the sheet instead of cancelling only the question. Allow focused ancestors containing the question while still excluding unrelated fields and dialogs. The same guard needs correction in `useSafeChoice` at line 339. 
+
+5062298144 2026-12-26T19:01:04Z apps/composer/experimental/shell/journeys/inspector.tsx 123 
+   If screen removal is refused, this return skips `onRemoved`, the path that restores focus. The confirmation button has already unmounted and the overlay does not take focus, leaving keyboard users on the body. Restore focus to the remaining Remove this screen control on both refusal paths. 
+
+5062298153 2026-12-26T19:01:04Z apps/composer/experimental/shell/journeys/inspector.tsx 316 
+   A refused step removal loses keyboard focus: the confirmation button unmounts, `focusElsewhere: true` prevents the answer from taking focus, and this return skips `onStepRemoved`. Restore focus to the remaining Remove step control when `edits.remove` returns null. 
+
+5062298170 2026-12-26T19:01:04Z apps/composer/experimental/workspace/data-fields-panel.tsx 114 
+   When removal is refused with the add-field editor closed, the confirmation button has unmounted and `focusElsewhere: !adding` prevents the answer from taking focus. This return also skips focus restoration, leaving keyboard users on the page body. Restore focus on the refusal branch too. 
+
+5062298191 2026-12-26T19:01:05Z apps/composer/experimental/workspace/data-fields-panel.tsx 120 
+   `answered(at)` returns a truthy JSX element at the matching index even when `Answered` renders null. The caller at line 140 therefore inserts an empty list item on initial render and after an answer is cleared, adding a grid gap and an empty entry for assistive technology. Check that an answer exists before returning the JSX element. 
+

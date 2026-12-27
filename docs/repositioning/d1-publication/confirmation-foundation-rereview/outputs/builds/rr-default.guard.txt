@@ -1,0 +1,3 @@
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+ ✓ Compiled successfully in 27.0s
+check-default-artifact: 30 files clean of 138 markers

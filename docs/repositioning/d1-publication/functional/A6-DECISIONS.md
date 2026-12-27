@@ -1099,3 +1099,35 @@ CI passed at `5ea3f9b1` (run 51899670043, attempt 1). The independent review the
 | Stop | Independent re-review, once CI has passed |
 
 Record: [CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), sections 32 to 40.
+
+## 42. CSA-1 accepted and closed (26 December 2026)
+
+The product owner accepted CSA-1 at `a583fe58e6f2284148fd48f60a5685c3740e0cc3` on the independent re-review (`cbcd1844`, ACCEPT) and authorized the merge of pull request 203, its verification and the closure. Sections 38 to 41 stand as written.
+
+It merged as `d1a0f92d`, its tree the accepted head's. Main CI passed every job on its first attempt (run 51992465771). Production serves the merge (`867f251b`), its content unchanged. The increment is closed ([CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41).
+
+| | Decision |
+|---|---|
+| **CFR-1** | **Corrected and accepted** |
+| **CC-RL-1** | **Accepted as a documented limitation**: a person's own scroll between two presses |
+| CFR-2, CFR-4, CFR-5, CF-N1, CF-N2, A8 | As agreed before |
+| **After the merge** | GitHub's automatic reviewer posted six comments: CF-N3 to CF-N6. **The owner has not decided on them.** Not corrected |
+| Not authorized | CSA-2 or any later increment; activation |
+
+## 43. CSA-2 authorized: the shared confirmation dialogs (26 December 2026)
+
+The product owner accepted CSA-1's closure and authorized **CSA-2, Shared Confirmation Dialogs, only**.
+
+| | Decision |
+|---|---|
+| Baseline | `main` at `d1a0f92d`; the closure's records at `6722ec15` |
+| In this order | **A.** CF-N4, a narrow follow-up, not a reopening of CSA-1. **B.** IS-RL-11, on every route that uses the approval dialog. **C.** IS-RL-12: Remove what was copied, Remove from list, Remove project, Discard draft. **D.** IS-RL-14, last: the connected Approve, Stop publishing and Publish |
+| Kept | Each operation's consequence, eligibility, refusal and persistence. The connected withdrawal's reason. Connected authority, publication and execution. **D gives Pilot A no connected execution** |
+| D stops | If it needs substantial architectural or domain changes, for a separate decision |
+| Not by | Timers, ignored presses, delays, pointer tracking, or conditions on what is visible |
+| Findings | **CF-N3** to the reliability checkpoint. **CF-N4** corrected here. **CF-N5** unconfirmed, to A8. **CF-N6** deferred visual polish |
+| Timebox | 4.5 hours of active work, CI excluded |
+| CI | One draft pull request, one run. If it fails, it is preserved and the work stops. If it passes, it stops at independent acceptance |
+| Not authorized | CSA-3's receipts, reopening PJS-1, CSA-4, a merge, a deployment, activation |
+
+Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).

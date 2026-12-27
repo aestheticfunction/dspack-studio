@@ -1,0 +1,3 @@
+== nc-buttons-scroll: passed 2  failed 2  
+  ✘  3 composer-confirm-dialogs.spec.ts:213:5 › M3 Approve, the Checks tab 360x320 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (5.3s)
+  ✘  4 composer-confirm-dialogs.spec.ts:213:5 › M3 Approve a draft, the phone's sheet 568x320 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (4.3s)

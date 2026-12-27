@@ -1,0 +1,24 @@
+diff -ru a/apps/composer/experimental/confirm/put.ts b/apps/composer/experimental/confirm/put.ts
+--- a/apps/composer/experimental/confirm/put.ts	2026-12-26 22:59:32.679122189 +0000
++++ b/apps/composer/experimental/confirm/put.ts	2026-12-26 23:27:44.610310841 +0000
+@@ -27,7 +27,7 @@
+   }
+ }
+ /** The focus after an act. A key brings what gets it into view; after a press nothing moves, or a press repeated there would meet what came. */
+-export const focusAfter = (el: HTMLElement | null | undefined, byKey: boolean) => (byKey ? el?.focus() : focusStill(el));
++export const focusAfter = (el: HTMLElement | null | undefined, byKey: boolean) => el?.focus();
+ 
+ let holds = 0;
+ /**
+diff -ru a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+--- a/apps/composer/experimental/shell/projects-home.tsx	2026-12-26 22:59:18.713884808 +0000
++++ b/apps/composer/experimental/shell/projects-home.tsx	2026-12-26 23:27:44.610049154 +0000
+@@ -636,7 +636,7 @@
+               deleteProject(removing.project.id);
+               setRemoving(null);
+               // The card is gone; focus goes to the page's primary. After a press the page is not brought to it: a press repeated there would meet what came.
+-              focusLater(() => newRef.current, { frames: 1, preventScroll: !byKey });
++              focusLater(() => newRef.current, { frames: 1 });
+               return `Removed “${removing.project.name}”.`;
+             },
+             className: "sh-btn sh-btn--danger",

@@ -1,0 +1,3 @@
+== nc-nothing-said: passed 2  failed 2  
+  ✘  2 composer-confirm-dialogs.spec.ts:305:7 › tap 6 › M4 Remove…, a project's menu 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.1s)
+  ✘  4 composer-confirm-dialogs.spec.ts:305:7 › tap 6 › M4 Remove from the list 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (10.2s)

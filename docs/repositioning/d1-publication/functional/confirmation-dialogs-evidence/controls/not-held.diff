@@ -1,0 +1,11 @@
+diff -ru a/apps/composer/experimental/confirm/dialog.tsx b/apps/composer/experimental/confirm/dialog.tsx
+--- a/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:03:37.831268703 +0000
++++ b/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:24:04.877411886 +0000
+@@ -49,7 +49,6 @@
+   const latest = useRef({ busy, cancel, gone: false });
+   Object.assign(latest.current, { busy, cancel });
+ 
+-  useSeenHeld();
+   useLayoutEffect(() => {
+     const [d, now] = [root.current!, latest.current];
+     now.gone = false;

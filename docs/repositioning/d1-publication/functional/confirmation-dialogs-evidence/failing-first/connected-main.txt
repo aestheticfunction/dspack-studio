@@ -1,0 +1,422 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start <scratch>/base/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 28 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration 2960ae7f at 2026-12-26T22:21:14.197Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✘   1 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Approve for A2UI 1.0… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (23.7s)
+[WebServer] composer-runner: seeded demonstration 342394be at 2026-12-26T22:21:39.881Z
+  ✘   2 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Publish to an agent group… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (20.5s)
+[WebServer] composer-runner: seeded demonstration 01043343 at 2026-12-26T22:22:01.274Z
+  ✘   3 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Stop publishing… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (14.1s)
+[WebServer] composer-runner: seeded demonstration 8286202c at 2026-12-26T22:22:16.177Z
+  ✘   4 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Withdraw approval… 390x844 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (23.2s)
+[WebServer] composer-runner: seeded demonstration 42bb74fd at 2026-12-26T22:22:41.415Z
+  ✓   5 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Approve for A2UI 1.0… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (18.1s)
+[WebServer] composer-runner: seeded demonstration 98ec8fb9 at 2026-12-26T22:23:00.098Z
+  ✘   6 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Publish to an agent group… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (20.6s)
+[WebServer] composer-runner: seeded demonstration ba9796e9 at 2026-12-26T22:23:20.977Z
+  ✓   7 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Stop publishing… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (20.5s)
+[WebServer] composer-runner: seeded demonstration 5b84be5e at 2026-12-26T22:23:41.246Z
+  ✘   8 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Withdraw approval… 844x390 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (15.8s)
+[WebServer] composer-runner: seeded demonstration d7fa27e6 at 2026-12-26T22:23:58.025Z
+  ✓   9 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 320x568, by tap › L1 Approve for A2UI 1.0… 320x568 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (11.1s)
+[WebServer] composer-runner: seeded demonstration 26a41210 at 2026-12-26T22:24:08.810Z
+  ✓  10 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 320x568, by tap › L1 Publish to an agent group… 320x568 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (11.6s)
+[WebServer] composer-runner: seeded demonstration 763ca8f1 at 2026-12-26T22:24:20.958Z
+  ✓  11 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 320x568, by tap › L1 Stop publishing… 320x568 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (12.5s)
+[WebServer] composer-runner: seeded demonstration 5f695c99 at 2026-12-26T22:24:33.869Z
+  ✓  12 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 320x568, by tap › L1 Withdraw approval… 320x568 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (13.5s)
+[WebServer] composer-runner: seeded demonstration f9c6cb4e at 2026-12-26T22:24:47.300Z
+  ✓  13 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 1440x900, by mouse › L1 Approve for A2UI 1.0… 1440x900 mouse (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (12.4s)
+[WebServer] composer-runner: seeded demonstration 70a34611 at 2026-12-26T22:24:59.310Z
+  ✓  14 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 1440x900, by mouse › L1 Publish to an agent group… 1440x900 mouse (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (11.4s)
+[WebServer] composer-runner: seeded demonstration 8026eeda at 2026-12-26T22:25:11.567Z
+  ✓  15 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 1440x900, by mouse › L1 Stop publishing… 1440x900 mouse (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (12.9s)
+[WebServer] composer-runner: seeded demonstration 1394623c at 2026-12-26T22:25:24.099Z
+  ✓  16 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 1440x900, by mouse › L1 Withdraw approval… 1440x900 mouse (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (12.5s)
+[WebServer] composer-runner: seeded demonstration 4d4f04f9 at 2026-12-26T22:25:36.097Z
+  ✘  17 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Approve for A2UI 1.0… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.4s)
+[WebServer] composer-runner: seeded demonstration d4509ee2 at 2026-12-26T22:25:43.372Z
+  ✓  18 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Publish to an agent group… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.4s)
+[WebServer] composer-runner: seeded demonstration ea895e62 at 2026-12-26T22:25:49.698Z
+  ✓  19 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Stop publishing… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.6s)
+[WebServer] composer-runner: seeded demonstration 5aead0ca at 2026-12-26T22:25:55.525Z
+  ✘  20 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Withdraw approval… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.9s)
+[WebServer] composer-runner: seeded demonstration 6a95d95a at 2026-12-26T22:26:02.355Z
+  ✘  21 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Approve for A2UI 1.0… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (7.5s)
+[WebServer] composer-runner: seeded demonstration cd729c08 at 2026-12-26T22:26:11.524Z
+  ✓  22 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Publish to an agent group… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.8s)
+[WebServer] composer-runner: seeded demonstration 727caf9c at 2026-12-26T22:26:17.682Z
+  ✓  23 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Stop publishing… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.0s)
+[WebServer] composer-runner: seeded demonstration 4781fc28 at 2026-12-26T22:26:23.690Z
+  ✘  24 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Withdraw approval… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.9s)
+[WebServer] composer-runner: seeded demonstration 15a7757d at 2026-12-26T22:26:30.483Z
+  ✘  25 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Approve for A2UI 1.0… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (5.4s)
+[WebServer] composer-runner: seeded demonstration 368e3fd1 at 2026-12-26T22:26:36.845Z
+  ✘  26 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Publish to an agent group… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (5.0s)
+[WebServer] composer-runner: seeded demonstration 304856e4 at 2026-12-26T22:26:42.525Z
+  ✘  27 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Stop publishing… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (4.9s)
+[WebServer] composer-runner: seeded demonstration 9f199bc4 at 2026-12-26T22:26:48.279Z
+  ✘  28 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Withdraw approval… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (5.0s)
+
+
+  1) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Approve for A2UI 1.0… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -138.7,
+    +       "away": 23,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    + ]
+
+      88 |         const { tried, opened, wrong } = await repeated(page, { ...d, acted: async () => sent.length > 0 }, how, downs, async () => String(sent.length));
+      89 |         expect(sent, "asked of the authority").toEqual([]);
+    > 90 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+         |                                                                                                      ^
+      91 |         expect(opened).toBeGreaterThan(0);
+      92 |         expect(tried).toBeGreaterThanOrEqual(5);
+      93 |         expect(await held(request), "the authority holds what it held").toBe(before);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:90:102
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-92f17-g-is-asked-of-the-authority-composer-local/error-context.md
+
+  2) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Publish to an agent group… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+
+    Error: asked of the authority
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "POST /runner/v1/publications",
+    + ]
+
+      87 |         const before = await held(request);
+      88 |         const { tried, opened, wrong } = await repeated(page, { ...d, acted: async () => sent.length > 0 }, how, downs, async () => String(sent.length));
+    > 89 |         expect(sent, "asked of the authority").toEqual([]);
+         |                                                ^
+      90 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+      91 |         expect(opened).toBeGreaterThan(0);
+      92 |         expect(tried).toBeGreaterThanOrEqual(5);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:89:48
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-4f40d-g-is-asked-of-the-authority-composer-local/error-context.md
+
+  3) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Stop publishing… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+
+    Error: asked of the authority
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "DELETE /runner/v1/publications/fb0a7fc62cc64a548363e3ba5b7b16ba",
+    + ]
+
+      87 |         const before = await held(request);
+      88 |         const { tried, opened, wrong } = await repeated(page, { ...d, acted: async () => sent.length > 0 }, how, downs, async () => String(sent.length));
+    > 89 |         expect(sent, "asked of the authority").toEqual([]);
+         |                                                ^
+      90 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+      91 |         expect(opened).toBeGreaterThan(0);
+      92 |         expect(tried).toBeGreaterThanOrEqual(5);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:89:48
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-dbe88-g-is-asked-of-the-authority-composer-local/error-context.md
+
+  4) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Withdraw approval… 390x844 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": 11.8,
+    +       "away": 19.4,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    + ]
+
+      88 |         const { tried, opened, wrong } = await repeated(page, { ...d, acted: async () => sent.length > 0 }, how, downs, async () => String(sent.length));
+      89 |         expect(sent, "asked of the authority").toEqual([]);
+    > 90 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+         |                                                                                                      ^
+      91 |         expect(opened).toBeGreaterThan(0);
+      92 |         expect(tried).toBeGreaterThanOrEqual(5);
+      93 |         expect(await held(request), "the authority holds what it held").toBe(before);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:90:102
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-b588f-g-is-asked-of-the-authority-composer-local/error-context.md
+
+  5) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Publish to an agent group… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -76.8,
+    +       "away": 4.6,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.7,
+    +   },
+    + ]
+
+      88 |         const { tried, opened, wrong } = await repeated(page, { ...d, acted: async () => sent.length > 0 }, how, downs, async () => String(sent.length));
+      89 |         expect(sent, "asked of the authority").toEqual([]);
+    > 90 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+         |                                                                                                      ^
+      91 |         expect(opened).toBeGreaterThan(0);
+      92 |         expect(tried).toBeGreaterThanOrEqual(5);
+      93 |         expect(await held(request), "the authority holds what it held").toBe(before);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:90:102
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-af123-g-is-asked-of-the-authority-composer-local/error-context.md
+
+  6) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Withdraw approval… 844x390 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -117.7,
+    +       "away": 17.8,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.7,
+    +   },
+    + ]
+
+      88 |         const { tried, opened, wrong } = await repeated(page, { ...d, acted: async () => sent.length > 0 }, how, downs, async () => String(sent.length));
+      89 |         expect(sent, "asked of the authority").toEqual([]);
+    > 90 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+         |                                                                                                      ^
+      91 |         expect(opened).toBeGreaterThan(0);
+      92 |         expect(tried).toBeGreaterThanOrEqual(5);
+      93 |         expect(await held(request), "the authority holds what it held").toBe(before);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:90:102
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-501b2-g-is-asked-of-the-authority-composer-local/error-context.md
+
+  7) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Approve for A2UI 1.0… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+
+    Error: POST /runner/v1/definitions/hotel-results/4/validations, POST /runner/v1/definitions/hotel-results/4/approvals
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      124 |         if (how !== "Enter held") for (let i = 0; i < 3; i++) await pressed(page, cdp, how, (a.left + a.right) / 2, (a.top + a.bottom) / 2, 1, 0, 0);
+      125 |         await page.waitForTimeout(400);
+    > 126 |         expect(sent.length, sent.join(", ")).toBe(1);
+          |                                              ^
+      127 |         expect(sent[0]!.split(" ")[1]).toMatch(d.path);
+      128 |         expect(await held(request)).not.toBe(before);
+      129 |         expect((await hits(page)).filter((h) => h !== "-" && h !== "connected-confirm"), "the controls that came to its place").toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:126:46
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-b8a3f-is-asked-once-and-held-once-composer-local/error-context.md
+
+  8) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Withdraw approval… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /\/definitions\/hotel-results\/4\/withdraw$/
+    Received string:  "/runner/v1/definitions/hotel-results/4/withdrawals"
+
+      125 |         await page.waitForTimeout(400);
+      126 |         expect(sent.length, sent.join(", ")).toBe(1);
+    > 127 |         expect(sent[0]!.split(" ")[1]).toMatch(d.path);
+          |                                        ^
+      128 |         expect(await held(request)).not.toBe(before);
+      129 |         expect((await hits(page)).filter((h) => h !== "-" && h !== "connected-confirm"), "the controls that came to its place").toEqual([]);
+      130 |         await expect(page.locator("dialog[open]")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:127:40
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-713da-is-asked-once-and-held-once-composer-local/error-context.md
+
+  9) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Approve for A2UI 1.0… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+
+    Error: POST /runner/v1/definitions/hotel-results/4/validations, POST /runner/v1/definitions/hotel-results/4/approvals
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      124 |         if (how !== "Enter held") for (let i = 0; i < 3; i++) await pressed(page, cdp, how, (a.left + a.right) / 2, (a.top + a.bottom) / 2, 1, 0, 0);
+      125 |         await page.waitForTimeout(400);
+    > 126 |         expect(sent.length, sent.join(", ")).toBe(1);
+          |                                              ^
+      127 |         expect(sent[0]!.split(" ")[1]).toMatch(d.path);
+      128 |         expect(await held(request)).not.toBe(before);
+      129 |         expect((await hits(page)).filter((h) => h !== "-" && h !== "connected-confirm"), "the controls that came to its place").toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:126:46
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-01615-is-asked-once-and-held-once-composer-local/error-context.md
+
+  10) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Withdraw approval… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /\/definitions\/hotel-results\/4\/withdraw$/
+    Received string:  "/runner/v1/definitions/hotel-results/4/withdrawals"
+
+      125 |         await page.waitForTimeout(400);
+      126 |         expect(sent.length, sent.join(", ")).toBe(1);
+    > 127 |         expect(sent[0]!.split(" ")[1]).toMatch(d.path);
+          |                                        ^
+      128 |         expect(await held(request)).not.toBe(before);
+      129 |         expect((await hits(page)).filter((h) => h !== "-" && h !== "connected-confirm"), "the controls that came to its place").toEqual([]);
+      130 |         await expect(page.locator("dialog[open]")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:127:40
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-aa552-is-asked-once-and-held-once-composer-local/error-context.md
+
+  11) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Approve for A2UI 1.0… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+
+    Error: where it goes, and who is asking
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Local test authority (synthetic) · signed in as Ana"
+    Received string:    ""
+
+      153 |       const said = await dialog.evaluate((e) => ["aria-labelledby", "aria-describedby"].map((a) => (e.getAttribute(a) ?? "").split(/\s+/).filter(Boolean).map((i) => document.getElementById(i)!.textContent).join(" ")));
+      154 |       expect(said[0]).toMatch(/\?$/);
+    > 155 |       expect(said[1], "where it goes, and who is asking").toContain("Local test authority (synthetic) · signed in as Ana");
+          |                                                           ^
+      156 |       if (from === "words") await dialog.locator("h2").click();
+      157 |       await page.keyboard.press("Escape");
+      158 |       await expect(dialog).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:155:59
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-43e1c--what-is-still-to-be-chosen-composer-local/error-context.md
+
+  12) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Publish to an agent group… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+
+    Error: where it goes, and who is asking
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Local test authority (synthetic) · signed in as Ana"
+    Received string:    ""
+
+      153 |       const said = await dialog.evaluate((e) => ["aria-labelledby", "aria-describedby"].map((a) => (e.getAttribute(a) ?? "").split(/\s+/).filter(Boolean).map((i) => document.getElementById(i)!.textContent).join(" ")));
+      154 |       expect(said[0]).toMatch(/\?$/);
+    > 155 |       expect(said[1], "where it goes, and who is asking").toContain("Local test authority (synthetic) · signed in as Ana");
+          |                                                           ^
+      156 |       if (from === "words") await dialog.locator("h2").click();
+      157 |       await page.keyboard.press("Escape");
+      158 |       await expect(dialog).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:155:59
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-8e782--what-is-still-to-be-chosen-composer-local/error-context.md
+
+  13) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Stop publishing… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+
+    Error: where it goes, and who is asking
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Local test authority (synthetic) · signed in as Ana"
+    Received string:    ""
+
+      153 |       const said = await dialog.evaluate((e) => ["aria-labelledby", "aria-describedby"].map((a) => (e.getAttribute(a) ?? "").split(/\s+/).filter(Boolean).map((i) => document.getElementById(i)!.textContent).join(" ")));
+      154 |       expect(said[0]).toMatch(/\?$/);
+    > 155 |       expect(said[1], "where it goes, and who is asking").toContain("Local test authority (synthetic) · signed in as Ana");
+          |                                                           ^
+      156 |       if (from === "words") await dialog.locator("h2").click();
+      157 |       await page.keyboard.press("Escape");
+      158 |       await expect(dialog).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:155:59
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-1267b--what-is-still-to-be-chosen-composer-local/error-context.md
+
+  14) [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Withdraw approval… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+
+    Error: where it goes, and who is asking
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Local test authority (synthetic) · signed in as Ana"
+    Received string:    ""
+
+      153 |       const said = await dialog.evaluate((e) => ["aria-labelledby", "aria-describedby"].map((a) => (e.getAttribute(a) ?? "").split(/\s+/).filter(Boolean).map((i) => document.getElementById(i)!.textContent).join(" ")));
+      154 |       expect(said[0]).toMatch(/\?$/);
+    > 155 |       expect(said[1], "where it goes, and who is asking").toContain("Local test authority (synthetic) · signed in as Ana");
+          |                                                           ^
+      156 |       if (from === "words") await dialog.locator("h2").click();
+      157 |       await page.keyboard.press("Escape");
+      158 |       await expect(dialog).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-local-confirm-dialogs.spec.ts:155:59
+
+    Error Context: <scratch>/pw/results-playwright-composer-local-config-ts-l-main/composer-local-confirm-dia-16bd0--what-is-still-to-be-chosen-composer-local/error-context.md
+
+  14 failed
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Approve for A2UI 1.0… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Publish to an agent group… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Stop publishing… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 390x844, by tap › L1 Withdraw approval… 390x844 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Publish to an agent group… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:83:7 › 844x390, by tap › L1 Withdraw approval… 844x390 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Approve for A2UI 1.0… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted tap › L2 Withdraw approval… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Approve for A2UI 1.0… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:101:7 › acted mouse › L2 Withdraw approval… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Approve for A2UI 1.0… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Publish to an agent group… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Stop publishing… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+    [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:135:3 › L3 Withdraw approval… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen 
+  14 passed (5.7m)

@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/dialog.tsx b/apps/composer/experimental/confirm/dialog.tsx
+--- a/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:03:37.831268703 +0000
++++ b/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:19:52.385669424 +0000
+@@ -68,8 +68,6 @@
+       const stops = [...d.querySelectorAll<HTMLElement>("button:enabled, select:enabled, input:enabled, textarea:enabled, [tabindex='0']")];
+       const at = stops.indexOf(document.activeElement as HTMLElement); // -1: on the dialog itself, after a press on its words
+       if (e.shiftKey ? at > 0 : at >= 0 && at < stops.length - 1) return;
+-      e.preventDefault();
+-      stops.at(e.shiftKey ? -1 : 0)?.focus();
+     };
+     window.addEventListener("resize", onResize);
+     window.addEventListener("keydown", onKey, true);

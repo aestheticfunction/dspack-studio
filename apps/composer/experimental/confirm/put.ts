@@ -26,6 +26,8 @@ export function focusStill(el: HTMLElement | null | undefined) {
     still = false;
   }
 }
+/** The focus after an act. A key brings what gets it into view; after a press nothing moves, or a press repeated there would meet what came. */
+export const focusAfter = (el: HTMLElement | null | undefined, byKey: boolean) => (byKey ? el?.focus() : focusStill(el));
 
 let holds = 0;
 /**
@@ -41,13 +43,13 @@ export function holdSeen(): () => void {
   };
 }
 
-const boxOf = (el: Element): Box => {
+export const boxOf = (el: Element): Box => {
   const { left, top, right, bottom } = el.getBoundingClientRect();
   return { left, top, right, bottom };
 };
 const sticky = (el: Element) => getComputedStyle(el).position === "sticky";
 /** The part of the window that is seen: on a page pinched larger, less than all of it. */
-function seenNow(): Box {
+export function seenNow(): Box {
   const v = window.visualViewport ?? { offsetLeft: 0, offsetTop: 0, width: window.innerWidth, height: window.innerHeight };
   return { left: v.offsetLeft, top: v.offsetTop, right: v.offsetLeft + v.width, bottom: v.offsetTop + v.height };
 }

@@ -1,0 +1,64 @@
+  chunk 222 is chunk 273 in the second
+58 files; 58 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: _next/static/chunks/373.<h>.js
+  differs only in the per-build values: _next/static/chunks/822.<h>.js
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 47 (0 of them under another hash)
+  _next/static/chunks/113.<h>.js: 327542 -> 327327 characters; 3 and 3 modules, only in one: []; differing: 1
+    module 57113: 322588 -> 322373; differs from 39 to 322353 of the first and 322138 of the second; holds ['bw-step-remove-confirm', 'flow-plan-discard', 'bw-draft-discard', 'restore-remove-dialog', 'restore-unlist-', 'project-remove-dialog', 'menuitem']
+      head's sha256 fb5137698657b237
+      with the minifier's local names made one: 10028 -> 10017 statements; 65 taken out, 54 put in, in 24 places
+  _next/static/chunks/176.<h>.js: 714087 -> 714087 characters; 38 and 38 modules, only in one: []; differing: 0
+    module 48089 is module 1835 in the second
+  _next/static/chunks/222.<h>.js: 28899 -> 26788 characters; 7 and 6 modules, only in one: ['16555']; differing: 6
+    module 10406: 6333 -> 6502; differs from 1 to 6328 of the first and 6497 of the second; holds ['cf__where']
+      head's sha256 7218a3a64636a527
+      with the minifier's local names made one: 203 -> 207 statements; 9 taken out, 13 put in, in 5 places
+    module 15307: 679 -> 679; differs from 1 to 632 of the first and 632 of the second; holds []
+      head's sha256 350a74400fd7a935
+      with the minifier's local names made one: 28 -> 28 statements; 0 taken out, 0 put in, in 0 places
+    module 48089: 6779 -> 6366; differs from 1 to 6777 of the first and 6364 of the second; holds ['scrollPaddingTop', '.cf__keep', 'cf__where']
+      head's sha256 95f3a065543c598e
+      with the minifier's local names made one: 172 -> 150 statements; 158 taken out, 136 put in, in 11 places
+    module 70474: 3194 -> 5339; differs from 1 to 2776 of the first and 4921 of the second; holds ['.cf__keep', 'cf__where']
+      head's sha256 dc4e9a9bdba6a50f
+      with the minifier's local names made one: 149 -> 254 statements; 0 taken out, 105 put in, in 1 places
+    module 76640: 3293 -> 3293; differs from 1 to 3196 of the first and 3196 of the second; holds []
+      head's sha256 c386afbc48ee2f5f
+      with the minifier's local names made one: 81 -> 81 statements; 0 taken out, 0 put in, in 0 places
+    module 93305: 4494 -> 4494; differs from 1 to 4456 of the first and 4456 of the second; holds []
+      head's sha256 11e4fb9bd3964a11
+      with the minifier's local names made one: 106 -> 106 statements; 0 taken out, 0 put in, in 0 places
+    module 16555 is new: confirm/place.ts
+    module 48089 is new: confirm/put.ts
+    module 89302 is new: confirm/pressed.ts
+  _next/static/chunks/271.<h>.js: 72282 -> 83274 characters; 8 and 8 modules, only in one: []; differing: 7
+    module 22454: 19361 -> 19361; differs from 24 to 19357 of the first and 19357 of the second; holds []
+      head's sha256 c2c37b094b5e7fe4
+      with the minifier's local names made one: 157 -> 157 statements; 0 taken out, 0 put in, in 0 places
+    module 30160: 3875 -> 3875; differs from 33 to 3466 of the first and 3466 of the second; holds []
+      head's sha256 2685ebe14c89eec2
+      with the minifier's local names made one: 137 -> 137 statements; 0 taken out, 0 put in, in 0 places
+    module 39930: 1876 -> 1876; differs from 33 to 1271 of the first and 1271 of the second; holds []
+      head's sha256 b48e1775c6c33d7b
+      with the minifier's local names made one: 55 -> 55 statements; 0 taken out, 0 put in, in 0 places
+    module 40714: 2024 -> 2024; differs from 24 to 2021 of the first and 2021 of the second; holds []
+      head's sha256 ab96d769ce6aa8dd
+      with the minifier's local names made one: 71 -> 71 statements; 0 taken out, 0 put in, in 0 places
+    module 62037: 34247 -> 34247; differs from 42 to 34139 of the first and 34139 of the second; holds []
+      head's sha256 08e9c5d051a51dfa
+      with the minifier's local names made one: 1195 -> 1195 statements; 0 taken out, 0 put in, in 0 places
+    module 71073: 8153 -> 8173; differs from 24 to 3612 of the first and 3632 of the second; holds ['menuitem']
+      head's sha256 9495209bf408d55c
+      with the minifier's local names made one: 336 -> 336 statements; 4 taken out, 4 put in, in 2 places
+    module 92343: 900 -> 900; differs from 77 to 738 of the first and 738 of the second; holds []
+      head's sha256 f4ed7298b1e16869
+      with the minifier's local names made one: 39 -> 39 statements; 0 taken out, 0 put in, in 0 places
+  _next/static/chunks/953.<h>.js: 640527 -> 638948 characters; 2 and 2 modules, only in one: []; differing: 1
+    module 24953: 637557 -> 635978; differs from 46 to 637110 of the first and 635531 of the second; holds ['state-remove-confirm', 'withdraw-confirm-button', 'data-field-', 'tt-remove-panel', 'pg-withdraw-confirm-button', 'version-withdraw', 'menuitem', 'connected-dialog', 'version-discard']
+      head's sha256 688a871895600ba2
+      with the minifier's local names made one: 16997 -> 16926 statements; 199 taken out, 128 put in, in 76 places
+  _next/static/chunks/webpack-<h>.js: the same program with one-letter local names given out differently (c is d, d is c): True
+unexplained: 1

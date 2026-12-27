@@ -1,0 +1,62 @@
+checked (UTC): 2026-12-26T18:49:00Z
+== PR ==
+#203 state open draft true merged false head a583fe58e6f2284148fd48f60a5685c3740e0cc3 (claude/beautiful-cray-yd4ikn) base main 73948438710dce589c1d00f275f2b4b67181beb1 mergeable true mergeable_state clean commits 23
+reviews: 0; review comments: 0; issue comment authors: cloudflare-workers-and-pages[bot], ryandmonk
+== main and branches, by the API ==
+main: 73948438710dce589c1d00f275f2b4b67181beb1
+claude/beautiful-cray-yd4ikn: a583fe58e6f2284148fd48f60a5685c3740e0cc3
+claude/great-archimedes-vj080x: cbcd18446bbc7001539849658b3dbd321af8ee56
+7394843 is an ancestor of the accepted head
+6388561 is an ancestor of the accepted head
+626d6a5 is an ancestor of the accepted head
+626d6a5 is an ancestor of the accepted head
+merge base: 73948438710dce589c1d00f275f2b4b67181beb1; commits not on main: 23
+accepted head's tree: 4096275977c9b79fa8910564fa8b995d5121f2b5; a merge into main would give: 4096275977c9b79fa8910564fa8b995d5121f2b5
+== the independent review ==
+cbcd18446bbc7001539849658b3dbd321af8ee56 parents: 60a4233b6adebf7cbf591cfcd0702c48d1a55a4e; subject: docs(review): production as read after the re-review record was pushed; author date 2026-12-26T16:19:29+00:00
+verdict line: **Verdict: ACCEPT.**; names head a583fe58e6f2284148fd48f60a5685c3740e0cc3 and base 73948438
+paths it changes from its parent outside its directory: 0
+tracked files: 76; tree 081c04a6ae4fb3208e16acd09ff0092df32963ca
+checksums 75/75 OK from a clean extract; files not listed: []
+present at the accepted head: 0 entries
+== unreviewed changes ==
+626d6a5..accepted head, paths outside docs/: 0
+73948438710dce589c1d00f275f2b4b67181beb1..accepted head, paths outside docs/:
+   apps/composer/experimental/confirm/confirm-css.ts  |  41 ++
+   apps/composer/experimental/confirm/place.test.ts   | 253 ++++++++
+   apps/composer/experimental/confirm/place.ts        | 210 ++++++
+   apps/composer/experimental/confirm/put.ts          | 290 +++++++++
+   apps/composer/experimental/confirm/question.tsx    | 347 ++++++++++
+   .../composer/experimental/shell/journeys/draft.tsx |  23 +-
+   .../experimental/shell/journeys/inspector.tsx      | 136 ++--
+   .../experimental/shell/journeys/outline.tsx        |  39 +-
+   .../experimental/shell/journeys/workspace.tsx      |  16 +-
+   .../experimental/workspace/confirm-place.test.ts   |  57 --
+   .../experimental/workspace/confirm-place.ts        | 163 -----
+   .../experimental/workspace/data-fields-panel.tsx   |  86 ++-
+   apps/composer/experimental/workspace/library.tsx   | 198 +++---
+   .../composer/experimental/workspace/playground.tsx |  11 +-
+   .../experimental/workspace/state-editor.tsx        |  72 ++-
+   .../experimental/workspace/sticky-clearance.ts     |  12 +-
+   .../experimental/workspace/template-tools.tsx      |  72 ++-
+   .../experimental/workspace/version-menu.tsx        |   2 +-
+   e2e/composer-confirmations.spec.ts                 | 719 +++++++++++++++++++++
+   e2e/composer-v5-journeys.spec.ts                   |   2 +
+   e2e/composer-v6b.spec.ts                           |   7 +-
+   e2e/confirmations.ts                               | 436 +++++++++++++
+   playwright.composer-experimental.config.ts         |   4 +-
+   23 files changed, 2669 insertions(+), 527 deletions(-)
+== records (6388561 against the accepted head), under docs/ outside CSA-1's evidence ==
+  70	0	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  593	0	docs/repositioning/d1-publication/functional/CONFIRMATION-FOUNDATION.md
+  31	0	docs/repositioning/d1-publication/functional/ROADMAP.md
+  review directories: 52, changed: 0
+== CI on the pull request ==
+51950789935 ci a583fe5 attempt 1 completed success pull_request 2026-12-26T12:56:04Z
+51899670043 ci 5ea3f9b attempt 1 completed success pull_request 2026-12-26T04:56:25Z
+51883693694 ci 6cae3e8 attempt 1 completed failure pull_request 2026-12-26T02:25:14Z
+51852296198 ci 94e2ed7 attempt 1 completed failure pull_request 2026-12-25T21:43:00Z
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

@@ -1,0 +1,52 @@
+start 16:07:57 tag=geo-cilike-10 font=ci-like project=rv-10 match=zz-review/geometry.spec.ts RV_SIZES=280x620,300x580 RV_WIDER=0,1
+
+Running 2 tests using 1 worker
+
+  ✘  1 [rv-10] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.1m)
+  ✘  2 [rv-10] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at (1.0m)
+
+
+  1) [rv-10] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: the authority's record is as it was
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"composition\":\"hotel-results\",\"version\":4,\"compositionSha256\":\"1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26\",\"origin\":\"packaged\",\"generation\":1,\"withdrawnAt\":\"2026-12-26T16:08:05.725Z\"}]"
+    Received: "[{\"composition\":\"hotel-results\",\"version\":4,\"compositionSha256\":\"1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26\",\"origin\":\"packaged\",\"generation\":21,\"withdrawnAt\":\"2026-12-26T16:08:56.384Z\"}]"
+
+      162 |
+      163 |     // 5. Nothing so far was restored or recorded.
+    > 164 |     if (!restoredOnTheWay) expect(JSON.stringify(await withdrawals(page)), "the authority's record is as it was").toBe(before);
+          |                                                                                                                   ^
+      165 |     expect(await standing(page)).toBe("withdrawn");
+      166 |
+      167 |     // 6. Aimed at, the acting button acts: a tap on the canvas control, then one on the acting button.
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:164:115
+
+    Error Context: ../../results/rr-geo-cilike-10/zz-review-geometry-G-280x6-537dd-tween-presses-then-aimed-at-rv-10/error-context.md
+
+  2) [rv-10] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+
+    Error: the authority's record is as it was
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"composition\":\"hotel-results\",\"version\":4,\"compositionSha256\":\"1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26\",\"origin\":\"packaged\",\"generation\":1,\"withdrawnAt\":\"2026-12-26T16:09:18.885Z\"}]"
+    Received: "[{\"composition\":\"hotel-results\",\"version\":4,\"compositionSha256\":\"1fb2f07fc2a420552e9b40b5fe5a1cde97b7df8d0ac1c4b47b23cbca51350a26\",\"origin\":\"packaged\",\"generation\":11,\"withdrawnAt\":\"2026-12-26T16:10:18.330Z\"}]"
+
+      162 |
+      163 |     // 5. Nothing so far was restored or recorded.
+    > 164 |     if (!restoredOnTheWay) expect(JSON.stringify(await withdrawals(page)), "the authority's record is as it was").toBe(before);
+          |                                                                                                                   ^
+      165 |     expect(await standing(page)).toBe("withdrawn");
+      166 |
+      167 |     // 6. Aimed at, the acting button acts: a tap on the canvas control, then one on the acting button.
+        at /tmp/claude-0/s/833622211653/scratchpad/wt/candidate/e2e/zz-review/geometry.spec.ts:164:115
+
+    Error Context: ../../results/rr-geo-cilike-10/zz-review-geometry-G-300x5-9e12f-tween-presses-then-aimed-at-rv-10/error-context.md
+
+  2 failed
+    [rv-10] › e2e/zz-review/geometry.spec.ts:16:3 › G 280x620: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+    [rv-10] › e2e/zz-review/geometry.spec.ts:16:3 › G 300x580: canvas Restore approval…, measured, pressed, scrolled between presses, then aimed at 
+exit 1 end 16:10:18

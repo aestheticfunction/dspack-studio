@@ -1,0 +1,10 @@
+== cand-default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+== main-default
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+== cand-exp
+== cand-local
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-default-artifact: 30 files clean of 138 markers

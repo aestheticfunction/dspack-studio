@@ -1,0 +1,63 @@
+
+Running 11 tests using 1 worker, shard 1 of 4
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 State Remove… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.3s)
+  ✓   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Withdraw approval… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (5.7s)
+  ✓   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Restore approval… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (4.7s)
+  ✓   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Remove step… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.5s)
+  ✓   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Remove this screen… 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (5.3s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 A data field's Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (6.9s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Structure Remove 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (5.6s)
+  ✓   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Discard the outline 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (4.2s)
+  ✓   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:224:3 › Q3 Discard a draft 390x844 (CS-4; CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (9.4s)
+  ✓  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 State Remove… 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (3.3s)
+  ✓  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Withdraw approval… 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (2.5s)
+
+  11 passed (1.1m)
+
+Running 11 tests using 1 worker, shard 2 of 4
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Restore approval… 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (4.1s)
+  ✓   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Remove step… 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (6.0s)
+  ✓   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Remove this screen… 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (5.6s)
+  ✓   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 A data field's Remove 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (6.4s)
+  ✓   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Structure Remove 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (3.4s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Discard the outline 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (2.7s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 390x844 › Q10 Discard a draft 390x844 (CF-N4): pressed on its words, Escape cancels the question alone (8.7s)
+  ✓   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 State Remove… 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (4.2s)
+  ✓   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Withdraw approval… 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (3.5s)
+  ✓  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Restore approval… 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (3.5s)
+  ✓  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Remove step… 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (4.8s)
+
+  11 passed (55.2s)
+
+Running 11 tests using 1 worker, shard 3 of 4
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Remove this screen… 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (6.4s)
+  ✓   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 A data field's Remove 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (7.0s)
+  ✓   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Structure Remove 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (3.4s)
+  ✓   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Discard the outline 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (3.5s)
+  ✓   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 844x390 › Q10 Discard a draft 844x390 (CF-N4): pressed on its words, Escape cancels the question alone (9.0s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 State Remove… 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (4.7s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Withdraw approval… 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (2.5s)
+  ✓   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Restore approval… 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (3.5s)
+  ✓   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Remove step… 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (5.4s)
+  ✓  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Remove this screen… 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (4.5s)
+  ✓  11 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 A data field's Remove 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (5.3s)
+
+  11 passed (57.3s)
+
+Running 10 tests using 1 worker, shard 4 of 4
+
+  ✓   1 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Structure Remove 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (3.9s)
+  ✓   2 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Discard the outline 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (4.0s)
+  ✓   3 [composer-experimental] › e2e/composer-confirmations.spec.ts:293:7 › Q10 1440x900 › Q10 Discard a draft 1440x900 (CF-N4): pressed on its words, Escape cancels the question alone (9.3s)
+  ✓   4 [composer-experimental] › e2e/composer-confirmations.spec.ts:320:1 › Q10 the Playground's withdrawal (CF-N4): pressed on its words, Escape cancels it (3.7s)
+  ✓   5 [composer-experimental] › e2e/composer-confirmations.spec.ts:448:1 › Q5 data fields 390x844 (CSA-AC8): one question at a time; what is typed in an open editor stays; from one to the next, nothing acts (10.4s)
+  ✓   6 [composer-experimental] › e2e/composer-confirmations.spec.ts:474:1 › Q5 a data field and a state 1440x900 (CSA-AC8): two questions of one panel, one at a time; from one to the next, and pressed on, nothing acts (5.6s)
+  ✓   7 [composer-experimental] › e2e/composer-confirmations.spec.ts:506:3 › the phone's sheet › Q5 state Remove… 390x844 (CSA-AC8): above the sheet's own button, which says Approve…, repeated taps ask for nothing but this (31.7s)
+  ✓   8 [composer-experimental] › e2e/composer-confirmations.spec.ts:525:1 › Q5 discard 320x568 (S11): what is said in the draft's bar goes by itself while the question is open; neither answer moves (7.6s)
+  ✓   9 [composer-experimental] › e2e/composer-confirmations.spec.ts:549:1 › Q5 (CSA-AC4): a deliberate scroll while the question is open is kept; cancelled, the control has the focus and nothing is changed (3.8s)
+  ✓  10 [composer-experimental] › e2e/composer-confirmations.spec.ts:605:1 › Q7 (CS-4): Escape in the Playground's withdrawal cancels it, and the focus is where it was (2.6s)
+
+  10 passed (1.4m)

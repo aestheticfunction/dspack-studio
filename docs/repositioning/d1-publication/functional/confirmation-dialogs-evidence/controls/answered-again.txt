@@ -1,0 +1,5 @@
+== nc-answered-again: failed 4
+  ✘  1 composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Approve for A2UI 1.0… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (34.0s)
+  ✘  2 composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Publish to an agent group… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (8.2s)
+  ✘  3 composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Stop publishing… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (7.6s)
+  ✘  4 composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Withdraw approval… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (7.8s)

@@ -1,0 +1,12 @@
+merge d1a0f92ddb869b528ee083353fb734120652adff
+parents 73948438710dce589c1d00f275f2b4b67181beb1 a583fe58e6f2284148fd48f60a5685c3740e0cc3
+tree 4096275977c9b79fa8910564fa8b995d5121f2b5
+committed 2026-12-26T13:49:35-05:00
+
+Merge pull request #203: Shared Confirmation Foundation and Inline Safety (CSA-1), with CFR-1 corrected (experimental)
+
+Accepted by the independent re-review cbcd1844 (ACCEPT) and by the product owner. Merged at the exact accepted head a583fe58e6f2284148fd48f60a5685c3740e0cc3.
+
+CC-RL-1 is accepted as a documented limitation: a person who scrolls on purpose between two presses can bring the acting button under the next one.
+accepted head's tree 4096275977c9b79fa8910564fa8b995d5121f2b5; tested merge's 4096275977c9b79fa8910564fa8b995d5121f2b5
+paths differing from the accepted head: 0

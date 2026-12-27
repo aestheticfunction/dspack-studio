@@ -1,0 +1,32 @@
+checked (UTC): 2026-12-26T10:54:36Z; GET only; Accept: text/html, as a browser asks (without it Cloudflare serves the two HTML files 367 bytes shorter: see NOTE)
+same 200 /404
+same 200 /_next/static/FeAMvjSy54zVaXtQi2iry/_buildManifest.js
+same 200 /_next/static/FeAMvjSy54zVaXtQi2iry/_ssgManifest.js
+same 200 /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+same 200 /_next/static/chunks/414.330f200b38a75f60.js
+same 200 /_next/static/chunks/690246ab.f7be032e2720f66b.js
+same 200 /_next/static/chunks/923.fcda34a89fe1c446.js
+same 200 /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+same 200 /_next/static/chunks/app/page-267d1ce63e7dcce8.js
+same 200 /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+same 200 /_next/static/chunks/fa638812-86c14648ca955a2a.js
+same 200 /_next/static/chunks/framework-9e1f9d888983ce30.js
+same 200 /_next/static/chunks/main-app-392e6a9158150230.js
+same 200 /_next/static/chunks/main-ba22ddacde7fbf9d.js
+same 200 /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+same 200 /_next/static/chunks/pages/_error-6db8525219b864ad.js
+same 200 /_next/static/chunks/polyfills-42372ed130431b0a.js
+same 200 /_next/static/chunks/webpack-fb3b91d138d727ba.js
+same 200 /_next/static/css/187a16d83569bf31.css
+same 200 /_next/static/css/31d4f04958e0faa5.css
+same 200 /_next/static/css/bd69822ffaa2e6c5.css
+same 200 /_next/static/media/26d4368bf94c0ec4.p.woff2
+same 200 /_next/static/media/295ddeef6cfadcce.p.woff2
+same 200 /_next/static/media/98e207f02528a563.p.woff2
+same 200 /_next/static/media/d3ebbfd689654d3a.p.woff2
+same 200 /_next/static/media/db96af6b531dc71f.p.woff2
+same 200 /_next/static/media/dd843ebd3ff03195.p.woff2
+same 200 /
+same 200 /index.txt
+recorded: 29 files; served now with the same bytes: 29; different: 0
+NOTE: asked without 'Accept: text/html', / and /404 are served 367 bytes shorter (Cloudflare adds its Insights beacon script only to HTML a browser asks for). The hashes recorded by the candidate were taken with it; so were these.

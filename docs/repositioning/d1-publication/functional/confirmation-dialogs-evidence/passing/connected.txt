@@ -1,0 +1,68 @@
+[WebServer] 
+[WebServer] > composer-runner@0.1.0 start /home/user/dspack-studio/apps/composer-runner
+[WebServer] > node ../authority/scripts/prepare-gates.mjs && tsx src/main.ts -- --product-port 4517 --harness-port 4518
+[WebServer] 
+[WebServer] prepare-gates: artifact 038449ff6372c0dff99a5ed419a311418f8e9ea87046f98568eb11fa2620aea6 matches its lock
+
+Running 28 tests using 1 worker
+
+[WebServer] composer-runner: seeded demonstration a9d8a8d3 at 2026-12-26T23:07:58.342Z
+[WebServer] composer-runner: product on http://127.0.0.1:4517, harness on http://127.0.0.1:4518
+[WebServer] composer-runner: open http://127.0.0.1:4518/ (the product alone is at http://127.0.0.1:4517/)
+  ✓   1 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 390x844, by tap › L1 Approve for A2UI 1.0… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (24.9s)
+[WebServer] composer-runner: seeded demonstration 834e64be at 2026-12-26T23:08:25.541Z
+  ✓   2 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 390x844, by tap › L1 Publish to an agent group… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (30.3s)
+[WebServer] composer-runner: seeded demonstration 89ab0418 at 2026-12-26T23:08:55.199Z
+  ✓   3 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 390x844, by tap › L1 Stop publishing… 390x844 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (31.6s)
+[WebServer] composer-runner: seeded demonstration 644b581f at 2026-12-26T23:09:27.028Z
+  ✓   4 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 390x844, by tap › L1 Withdraw approval… 390x844 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (24.5s)
+[WebServer] composer-runner: seeded demonstration f0f8cc4c at 2026-12-26T23:09:51.607Z
+  ✓   5 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 844x390, by tap › L1 Approve for A2UI 1.0… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (12.4s)
+[WebServer] composer-runner: seeded demonstration b1759b96 at 2026-12-26T23:10:04.307Z
+  ✓   6 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 844x390, by tap › L1 Publish to an agent group… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (13.0s)
+[WebServer] composer-runner: seeded demonstration 6f21d4e8 at 2026-12-26T23:10:17.379Z
+  ✓   7 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 844x390, by tap › L1 Stop publishing… 844x390 tap (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (13.9s)
+[WebServer] composer-runner: seeded demonstration 2ec17cb4 at 2026-12-26T23:10:31.260Z
+  ✓   8 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 844x390, by tap › L1 Withdraw approval… 844x390 tap (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (13.1s)
+[WebServer] composer-runner: seeded demonstration 51ec0757 at 2026-12-26T23:10:44.097Z
+  ✓   9 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 1440x900, by mouse › L1 Approve for A2UI 1.0… 1440x900 mouse (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (8.2s)
+[WebServer] composer-runner: seeded demonstration 87cb407a at 2026-12-26T23:10:52.213Z
+  ✓  10 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 1440x900, by mouse › L1 Publish to an agent group… 1440x900 mouse (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (7.6s)
+[WebServer] composer-runner: seeded demonstration 6faf6df9 at 2026-12-26T23:10:59.788Z
+  ✓  11 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 1440x900, by mouse › L1 Stop publishing… 1440x900 mouse (IS-RL-14; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (8.6s)
+[WebServer] composer-runner: seeded demonstration 55087525 at 2026-12-26T23:11:09.374Z
+  ✓  12 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:84:7 › 1440x900, by mouse › L1 Withdraw approval… 1440x900 mouse (IS-RL-14 (safe before, and kept so); CSA-AC1, AC3, AC4): pressed again and again at one place, nothing is asked of the authority (9.0s)
+[WebServer] composer-runner: seeded demonstration aa983c76 at 2026-12-26T23:11:17.694Z
+  ✓  13 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Approve for A2UI 1.0… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.6s)
+[WebServer] composer-runner: seeded demonstration e33708ef at 2026-12-26T23:11:24.360Z
+  ✓  14 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Publish to an agent group… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.3s)
+[WebServer] composer-runner: seeded demonstration 178fc848 at 2026-12-26T23:11:30.932Z
+  ✓  15 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Stop publishing… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.5s)
+[WebServer] composer-runner: seeded demonstration ef64cf70 at 2026-12-26T23:11:37.298Z
+  ✓  16 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted tap › L2 Withdraw approval… 390x844 tap (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.7s)
+[WebServer] composer-runner: seeded demonstration dc8d3f6a at 2026-12-26T23:11:43.320Z
+  ✓  17 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted mouse › L2 Approve for A2UI 1.0… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.5s)
+[WebServer] composer-runner: seeded demonstration 51cf42cb at 2026-12-26T23:11:49.816Z
+  ✓  18 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted mouse › L2 Publish to an agent group… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (7.5s)
+[WebServer] composer-runner: seeded demonstration 25917c9c at 2026-12-26T23:11:56.752Z
+  ✓  19 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted mouse › L2 Stop publishing… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.9s)
+[WebServer] composer-runner: seeded demonstration 37f38ff2 at 2026-12-26T23:12:03.055Z
+  ✓  20 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted mouse › L2 Withdraw approval… 1440x900 mouse (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.5s)
+[WebServer] composer-runner: seeded demonstration 90e5098f at 2026-12-26T23:12:09.001Z
+  ✓  21 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted Enter held › L2 Approve for A2UI 1.0… 1440x900 Enter held (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (6.3s)
+[WebServer] composer-runner: seeded demonstration d40aa6ef at 2026-12-26T23:12:16.156Z
+  ✓  22 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted Enter held › L2 Publish to an agent group… 1440x900 Enter held (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (7.3s)
+[WebServer] composer-runner: seeded demonstration cc661db4 at 2026-12-26T23:12:22.395Z
+  ✓  23 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted Enter held › L2 Stop publishing… 1440x900 Enter held (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.7s)
+[WebServer] composer-runner: seeded demonstration 3214617c at 2026-12-26T23:12:28.285Z
+  ✓  24 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:102:7 › acted Enter held › L2 Withdraw approval… 1440x900 Enter held (CSA-AC6, AC9, AC13): confirmed, it is asked once and held once (5.9s)
+[WebServer] composer-runner: seeded demonstration 73633635 at 2026-12-26T23:12:34.548Z
+  ✓  25 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:137:3 › L3 Approve for A2UI 1.0… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (6.6s)
+[WebServer] composer-runner: seeded demonstration 8b37b2a0 at 2026-12-26T23:12:40.980Z
+  ✓  26 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:137:3 › L3 Publish to an agent group… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (6.1s)
+[WebServer] composer-runner: seeded demonstration 441015db at 2026-12-26T23:12:47.352Z
+  ✓  27 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:137:3 › L3 Stop publishing… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (6.1s)
+[WebServer] composer-runner: seeded demonstration df3c79d7 at 2026-12-26T23:12:52.922Z
+  ✓  28 [composer-local] › e2e/composer-local-confirm-dialogs.spec.ts:137:3 › L3 Withdraw approval… 390x844 (CSA-AC5, AC10): keys, the focus, Escape; what is still to be chosen (5.8s)
+
+  28 passed (5.1m)

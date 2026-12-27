@@ -1,0 +1,3723 @@
+
+Running 31 tests using 1 worker, shard 1 of 4
+
+  ✘   1 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Approve, the Checks tab 320x568 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (13.4s)
+  ✓   2 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Approve, the bar 320x568 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.6s)
+  ✓   3 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Approve a draft, the phone's sheet 320x568 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (9.6s)
+  ✘   4 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Discard draft…, the version menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (5.5s)
+  ✘   5 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove…, a project's menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.1s)
+  ✘   6 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove what was copied 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (26.3s)
+  ✘   7 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove from the list 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.9s)
+  ✓   8 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Approve, the Checks tab 390x844 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (26.3s)
+  ✓   9 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Approve, the bar 390x844 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (12.1s)
+  ✓  10 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Approve a draft, the phone's sheet 390x844 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (9.8s)
+  ✓  11 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Discard draft…, the version menu 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (9.2s)
+  ✘  12 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove…, a project's menu 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (13.9s)
+  ✘  13 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove what was copied 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (27.2s)
+  ✘  14 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove from the list 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (18.7s)
+  ✘  15 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Approve, the Checks tab 844x390 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (14.9s)
+  ✓  16 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Approve, the bar 844x390 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.6s)
+  ✓  17 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Approve a draft, the phone's sheet 844x390 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (11.5s)
+  ✓  18 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Discard draft…, the version menu 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (9.0s)
+  ✘  19 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove…, a project's menu 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (13.9s)
+  ✘  20 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove what was copied 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (24.8s)
+  ✘  21 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove from the list 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (25.4s)
+  ✓  22 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Approve, the Checks tab 1440x900 mouse (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (19.1s)
+  ✓  23 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Approve, the bar 1440x900 mouse (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.7s)
+  ✓  24 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Approve a draft, the phone's sheet 1440x900 mouse (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (10.2s)
+  ✓  25 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Discard draft…, the version menu 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (7.4s)
+  ✘  26 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove…, a project's menu 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.0s)
+  ✘  27 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove what was copied 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (21.0s)
+  ✓  28 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove from the list 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (16.5s)
+  ✘  29 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 320x568, letters 1.2 px further apart: as M1 (12.3s)
+  ✘  30 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 390x844, letters 0.6 px further apart: as M1 (8.1s)
+  ✘  31 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 844x390, letters 0.6 px further apart: as M1 (13.7s)
+
+
+  1) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Approve, the Checks tab 320x568 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 27
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -167.8,
+    +       "away": 14.5,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       94,
+    +       43,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 250,
+    +     "hold": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "approve-protocol",
+    +       "approve-confirm-button",
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-8a870-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Discard draft…, the version menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -103.6,
+    +       "away": -28.5,
+    +       "outside": false,
+    +       "over": true,
+    +     },
+    +     "down": 0,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "changed": true,
+    +     "down": 0,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "version-discard",
+    +       "discard-confirm-button",
+    +       "-",
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-35cdc-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove…, a project's menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 24
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -149.7,
+    +       "away": 15.9,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "down": 0.5,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         393,
+    +       ],
+    +       Array [
+    +         0,
+    +         392,
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-892ad-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove what was copied 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -251,
+    +       "away": 26.6,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-f73a7-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove from the list 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 41
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         473,
+    +       ],
+    +       Array [
+    +         0,
+    +         460,
+    +       ],
+    +     ],
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -166.8,
+    +       "away": 12.5,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       126,
+    +       43,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 40,
+    +     "hold": 0,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "restore-unlist-f572cc8d-ece7-4a50-8f18-b66e258fade8",
+    +       "restore-remove-confirm",
+    +       "project-open-fda275ca-0fa1-4764-ab4b-d233d265bf63",
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-09651-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove…, a project's menu 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -170,
+    +       "away": 35.3,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.65,
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-58775-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove what was copied 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 20
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -216.7,
+    +       "away": -29.1,
+    +       "outside": false,
+    +       "over": true,
+    +     },
+    +     "down": 0.35,
+    +   },
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -216.7,
+    +       "away": 30.9,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.65,
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-d7c54-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove from the list 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 31
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -201.8,
+    +       "away": -26.9,
+    +       "outside": false,
+    +       "over": true,
+    +     },
+    +     "down": 0.65,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       161,
+    +       22,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.65,
+    +     "gap": 20,
+    +     "hold": 80,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "restore-unlist-5ad211d3-883f-456e-ae0e-a5987b3b7ade",
+    +       "restore-remove-confirm",
+    +       "project-open-58851beb-9a9c-46d4-b62c-2972a80a28d5",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-3-2658f-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Approve, the Checks tab 844x390 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": 7.2,
+    +       "away": -17,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.8,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       187,
+    +       22,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.8,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "approve-protocol",
+    +       "approve-confirm-button",
+    +       "-",
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-8-5a19e-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove…, a project's menu 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 15
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.2,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         450,
+    +       ],
+    +       Array [
+    +         0,
+    +         157,
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-8-3a51f-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove what was copied 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -40.4,
+    +       "away": 32,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.8,
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-8-1430d-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove from the list 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -10.7,
+    +       "away": 31.8,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.8,
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-8-cfc98-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove…, a project's menu 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 15
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         365,
+    +       ],
+    +       Array [
+    +         0,
+    +         333,
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-1-2b832-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove what was copied 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 15
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.1,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         486,
+    +       ],
+    +       Array [
+    +         0,
+    +         544,
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      118 |         const { tried, opened, near, wrong } = await repeated(page, name, how, downs);
+      119 |         note(info, { p: "M1", name, size, how, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 120 |         expect(wrong, "where a press acted, or the acting button was nearer than 36 px or not seen").toEqual([]);
+          |                                                                                                      ^
+      121 |         expect(opened, "it asked").toBeGreaterThan(0);
+      122 |         expect(tried).toBeGreaterThanOrEqual(5);
+      123 |       });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:120:102
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-1-ba745-t-one-place-nothing-happens-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 320x568, letters 1.2 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 31
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -199,
+    +       "away": 25.3,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       109,
+    +       59,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "n": 6,
+    +     "reached": Array [
+    +       "approve-protocol",
+    +       "approve-confirm-button",
+    +       "-",
+    +       "-",
+    +       "-",
+    +       "-",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-o-03d05--1-2-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 390x844, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 27
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -183.4,
+    +       "away": -28.1,
+    +       "outside": false,
+    +       "over": true,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       102,
+    +       22,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "approve-protocol",
+    +       "approve-confirm-button",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-o-85476--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 844x390, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -8.4,
+    +       "away": 11,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-1/composer-confirm-dialogs-o-ca63c--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  17 failed
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Approve, the Checks tab 320x568 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Discard draft…, the version menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove…, a project's menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove what was copied 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 320x568, by tap › M1 Remove from the list 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove…, a project's menu 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove what was copied 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 390x844, by tap › M1 Remove from the list 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Approve, the Checks tab 844x390 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove…, a project's menu 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove what was copied 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 844x390, by tap › M1 Remove from the list 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove…, a project's menu 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:115:7 › 1440x900, by mouse › M1 Remove what was copied 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 320x568, letters 1.2 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 390x844, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the Checks tab 844x390, letters 0.6 px further apart: as M1 
+  14 passed (8.3m)
+
+Running 31 tests using 1 worker, shard 2 of 4
+
+  ✓   1 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the bar 320x568, letters 1.2 px further apart: as M1 (12.3s)
+  ✓   2 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the bar 390x844, letters 0.6 px further apart: as M1 (13.1s)
+  ✓   3 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve, the bar 844x390, letters 0.6 px further apart: as M1 (10.9s)
+  ✘   4 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve a draft, the phone's sheet 320x568, letters 1.2 px further apart: as M1 (6.4s)
+  ✓   5 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve a draft, the phone's sheet 390x844, letters 0.6 px further apart: as M1 (8.8s)
+  ✓   6 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve a draft, the phone's sheet 844x390, letters 0.6 px further apart: as M1 (11.7s)
+  ✘   7 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 320x568, letters 1.2 px further apart: as M1 (8.5s)
+  ✓   8 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 390x844, letters 0.6 px further apart: as M1 (10.1s)
+  ✘   9 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 844x390, letters 0.6 px further apart: as M1 (8.6s)
+  ✘  10 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 320x568, letters 1.2 px further apart: as M1 (7.0s)
+  ✘  11 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 390x844, letters 0.6 px further apart: as M1 (10.4s)
+  ✘  12 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 844x390, letters 0.6 px further apart: as M1 (9.6s)
+  ✓  13 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 320x568, letters 1.2 px further apart: as M1 (14.7s)
+  ✘  14 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 390x844, letters 0.6 px further apart: as M1 (10.3s)
+  ✘  15 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 844x390, letters 0.6 px further apart: as M1 (9.5s)
+  ✓  16 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 320x568, letters 1.2 px further apart: as M1 (19.6s)
+  ✘  17 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 390x844, letters 0.6 px further apart: as M1 (12.0s)
+  ✘  18 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 844x390, letters 0.6 px further apart: as M1 (10.3s)
+  ✘  19 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (8.1s)
+  ✘  20 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the bar 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (23.2s)
+  ✘  21 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve a draft, the phone's sheet 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (26.1s)
+  ✘  22 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Discard draft…, the version menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (15.2s)
+  ✘  23 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove…, a project's menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (26.3s)
+  ✘  24 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove what was copied 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (8.6s)
+  ✘  25 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove from the list 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (12.6s)
+  ✘  26 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 3 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (14.0s)
+  ✘  27 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove what was copied 390x844 pinched to 3 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (12.3s)
+  ✘  28 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove…, a project's menu 390x844 pinched to 1.5 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (26.1s)
+  ✘  29 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the Checks tab 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (10.3s)
+  ✘  30 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the Checks tab 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (11.7s)
+  ✘  31 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the bar 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (9.0s)
+
+
+  1) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve a draft, the phone's sheet 320x568, letters 1.2 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 27
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -179.8,
+    +       "away": 7.7,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       100,
+    +       1,
+    +     ],
+    +     "changed": true,
+    +     "down": 0,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "sheet-primary",
+    +       "approve-confirm-button",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-19190--1-2-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 320x568, letters 1.2 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -122.8,
+    +       "away": 31,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0,
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-75f11--1-2-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 844x390, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -180.6,
+    +       "away": 32,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0,
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-718a7--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 320x568, letters 1.2 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 24
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -153.8,
+    +       "away": 15.9,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "down": 0.5,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         393,
+    +       ],
+    +       Array [
+    +         0,
+    +         392,
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-aff83--1-2-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 390x844, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 27
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -170,
+    +       "away": 5.7,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       85,
+    +       35,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "project-delete-2cb459ad-c9df-4a31-8499-813abe15497a",
+    +       "project-delete-confirm-2cb459ad-c9df-4a31-8499-813abe15497a",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-a8f49--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 844x390, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 15
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "down": 0.5,
+    +     "scrolled": Array [
+    +       Array [
+    +         0,
+    +         344,
+    +       ],
+    +       Array [
+    +         0,
+    +         157,
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-28531--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 390x844, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 29
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -221.2,
+    +       "away": 1.5,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       161,
+    +       43,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "restore-remove-ea4a67eb-39e6-43a6-8287-cd92b1f996ec",
+    +       "restore-remove-confirm",
+    +       "import-project",
+    +       "import-project-input",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-69fc8--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 844x390, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 27
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -53.6,
+    +       "away": -7,
+    +       "outside": false,
+    +       "over": true,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       1,
+    +       20,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "restore-remove-5f6dd003-febe-4db5-8bc9-141a9e318677",
+    +       "restore-remove-confirm",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-f158b--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 390x844, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -205.7,
+    +       "away": 0.9,
+    +       "outside": false,
+    +       "over": false,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       161,
+    +       43,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "restore-unlist-bce51505-50a4-4f1c-bb0e-28e7f01d0499",
+    +       "restore-remove-confirm",
+    +       "project-open-8af447d4-e9b3-4fbc-bab2-e9b93bd2c08b",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-ed12c--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 844x390, letters 0.6 px further apart: as M1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 28
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "clearance": Object {
+    +       "aside": -22.7,
+    +       "away": -6.7,
+    +       "outside": false,
+    +       "over": true,
+    +     },
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "acted": true,
+    +     "at": Array [
+    +       1,
+    +       20,
+    +     ],
+    +     "changed": true,
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "n": 3,
+    +     "reached": Array [
+    +       "restore-unlist-fd019abd-9c33-4bf2-99f3-e3636c1c2aa8",
+    +       "restore-remove-confirm",
+    +       "-",
+    +     ],
+    +   },
+    + ]
+
+      137 |         const { tried, opened, near, wrong } = await repeated(page, name, "tap", [0.5]);
+      138 |         note(info, { p: "M6", name, size, spacing, tried, opened, nearest: near.length ? Math.min(...near) : null, wrong });
+    > 139 |         expect(wrong).toEqual([]);
+          |                       ^
+      140 |         expect(opened).toBeGreaterThan(0);
+      141 |       });
+      142 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:139:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-o-bc109--0-6-px-further-apart-as-M1-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 6
+    Received:    0
+
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+      224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+    > 225 |       expect(tried).toBeGreaterThanOrEqual(6);
+          |                     ^
+      226 |     });
+      227 | });
+      228 |
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:225:21
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-fb0a6-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the bar 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 394
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 490.5625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 490.5625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 128,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 128,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "notReached": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 490.5625,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 195,
+    +       "top": 128,
+    +       "w": 195,
+    +       "x": 195,
+    +       "y": 128,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "moved": Array [
+    +       0,
+    +       302,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 490.5625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 490.5625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 302,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 302,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "notReached": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 490.5625,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 195,
+    +       "top": 302,
+    +       "w": 195,
+    +       "x": 195,
+    +       "y": 302,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "moved": Array [
+    +       0,
+    +       302,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 490.5625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 490.5625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 302,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 302,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "notReached": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 490.5625,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 195,
+    +       "top": 302,
+    +       "w": 195,
+    +       "x": 195,
+    +       "y": 302,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "safeNotSeen": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 290.765625,
+    +       "pressable": true,
+    +       "right": 353.15625,
+    +       "top": 490.5625,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 128,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 128,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 490.5625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 490.5625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 122,
+    +         "top": 128,
+    +         "w": 195,
+    +         "x": 122,
+    +         "y": 128,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notReached": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 490.5625,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 128,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 128,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "moved": Array [
+    +       0,
+    +       302,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "safeNotSeen": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 290.765625,
+    +       "pressable": true,
+    +       "right": 353.15625,
+    +       "top": 490.5625,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 302,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 302,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 490.5625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 490.5625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 122,
+    +         "top": 302,
+    +         "w": 195,
+    +         "x": 122,
+    +         "y": 302,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "notReached": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 490.5625,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 302,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 302,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "moved": Array [
+    +       0,
+    +       302,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "safeNotSeen": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 290.765625,
+    +       "pressable": true,
+    +       "right": 353.15625,
+    +       "top": 490.5625,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 302,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 302,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 490.5625,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 534.5625,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 490.5625,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 122,
+    +         "top": 302,
+    +         "w": 195,
+    +         "x": 122,
+    +         "y": 302,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "notReached": Object {
+    +       "bottom": 534.5625,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 490.5625,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 302,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 302,
+    +     },
+    +   },
+    + ]
+
+      222 |         }
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+    > 224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+          |                                                                                                            ^
+      225 |       expect(tried).toBeGreaterThanOrEqual(6);
+      226 |     });
+      227 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:224:108
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-bdaa3-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve a draft, the phone's sheet 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 362
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 547.78125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 547.78125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "notReached": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 547.78125,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 195,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 195,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 547.78125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 547.78125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "notReached": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 547.78125,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 195,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 195,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 547.78125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 547.78125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 195,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 195,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "notReached": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 547.78125,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 195,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 195,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "safeNotSeen": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 290.765625,
+    +       "pressable": true,
+    +       "right": 353.15625,
+    +       "top": 547.78125,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 547.78125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 547.78125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 122,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 122,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notReached": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 547.78125,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "safeNotSeen": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 290.765625,
+    +       "pressable": true,
+    +       "right": 353.15625,
+    +       "top": 547.78125,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 547.78125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 547.78125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 122,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 122,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "notReached": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 547.78125,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "safeNotSeen": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 290.765625,
+    +       "pressable": true,
+    +       "right": 353.15625,
+    +       "top": 547.78125,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 36,
+    +         "pressable": true,
+    +         "right": 282.765625,
+    +         "top": 547.78125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 591.78125,
+    +         "hidden": 0,
+    +         "left": 290.765625,
+    +         "pressable": true,
+    +         "right": 353.15625,
+    +         "top": 547.78125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 122,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 122,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "notReached": Object {
+    +       "bottom": 591.78125,
+    +       "hidden": 0,
+    +       "left": 36,
+    +       "pressable": true,
+    +       "right": 282.765625,
+    +       "top": 547.78125,
+    +     },
+    +     "then": Object {
+    +       "h": 422,
+    +       "left": 122,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 122,
+    +       "y": 422,
+    +     },
+    +   },
+    + ]
+
+      222 |         }
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+    > 224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+          |                                                                                                            ^
+      225 |       expect(tried).toBeGreaterThanOrEqual(6);
+      226 |     });
+      227 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:224:108
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-e4c3b-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Discard draft…, the version menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByTestId('version-select')
+        - locator resolved to <button data-version="5" aria-haspopup="menu" aria-expanded="false" class="cl-vmenu__button" data-testid="version-select" title="v5 · Draft. Versions and version actions">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="cl-vbar__head">…</div> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <h1 tabindex="-1" class="cl-title" id="cl-canvas-title" title="Hotel results">Hotel results</h1> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        4 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <h1 tabindex="-1" class="cl-title" id="cl-canvas-title" title="Hotel results">Hotel results</h1> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="cl-vbar__head">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <h1 tabindex="-1" class="cl-title" id="cl-canvas-title" title="Hotel results">Hotel results</h1> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <h1 tabindex="-1" class="cl-title" id="cl-canvas-title" title="Hotel results">Hotel results</h1> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1 tabindex="-1" class="cl-title" id="cl-canvas-title" title="Hotel results">Hotel results</h1> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="cl-vbar__head">…</div> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1 tabindex="-1" class="cl-title" id="cl-canvas-title" title="Hotel results">Hotel results</h1> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+       at workspace.ts:214
+
+      212 | export async function openVersionMenu(page: Page) {
+      213 |   const button = page.getByTestId("version-select");
+    > 214 |   if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+          |                                                                             ^
+      215 |   await expect(page.getByTestId("version-menu")).toBeVisible();
+      216 | }
+      217 |
+        at openVersionMenu (/home/user/dspack-studio/e2e/workspace.ts:214:77)
+        at Object.show (/home/user/dspack-studio/e2e/confirm-dialogs.ts:138:7)
+        at aim (/home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:163:9)
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:181:11
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-3a105-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove…, a project's menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 266
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "moved": Array [
+    +       -194,
+    +       0,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 1,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 1,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "moved": Array [
+    +       -194,
+    +       0,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 1,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 1,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "moved": Array [
+    +       -194,
+    +       0,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 1,
+    +         "top": 274,
+    +         "w": 195,
+    +         "x": 1,
+    +         "y": 274,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 105,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 105,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 105,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 105,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 105,
+    +       "top": 422,
+    +       "w": 195,
+    +       "x": 105,
+    +       "y": 422,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 105,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 105,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 422,
+    +       "left": 105,
+    +       "top": 274,
+    +       "w": 195,
+    +       "x": 105,
+    +       "y": 274,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 105,
+    +         "top": 274,
+    +         "w": 195,
+    +         "x": 105,
+    +         "y": 274,
+    +       },
+    +     },
+    +   },
+    + ]
+
+      222 |         }
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+    > 224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+          |                                                                                                            ^
+      225 |       expect(tried).toBeGreaterThanOrEqual(6);
+      226 |     });
+      227 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:224:108
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-ac2dc-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove what was copied 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 6
+    Received:    0
+
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+      224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+    > 225 |       expect(tried).toBeGreaterThanOrEqual(6);
+          |                     ^
+      226 |     });
+      227 | });
+      228 |
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:225:21
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-90228-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove from the list 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 177
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "moved": Array [
+    +       -167,
+    +       0,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "clear": -26.90625,
+    +     "down": 0.1,
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 155.1875,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.078125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 147.1875,
+    +         "top": 445.078125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 0,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 0,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "moved": Array [
+    +       -167,
+    +       0,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "clear": -26.90625,
+    +     "down": 0.5,
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 155.1875,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.078125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 147.1875,
+    +         "top": 445.078125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 0,
+    +         "top": 273,
+    +         "w": 195,
+    +         "x": 0,
+    +         "y": 273,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "moved": Array [
+    +       -167,
+    +       0,
+    +     ],
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "clear": -26.90625,
+    +     "down": 0.9,
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 155.1875,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.078125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 147.1875,
+    +         "top": 445.078125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 0,
+    +         "top": 104,
+    +         "w": 195,
+    +         "x": 0,
+    +         "y": 104,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "clear": -26.90625,
+    +     "down": 0.1,
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 155.1875,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.078125,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.078125,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 147.1875,
+    +         "top": 445.078125,
+    +       },
+    +       "seen": Object {
+    +         "h": 422,
+    +         "left": 30,
+    +         "top": 422,
+    +         "w": 195,
+    +         "x": 30,
+    +         "y": 422,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "changed": true,
+    +     "down": 0.1,
+    +     "gap": 0,
+    +     "n": 2,
+    +     "reached": Array [
+    +       "restore-unlist-3c08040f-4e3d-4d17-bec9-b35328d29870",
+    +       "restore-remove-confirm",
+    +     ],
+    +   },
+    + ]
+
+      222 |         }
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+    > 224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+          |                                                                                                            ^
+      225 |       expect(tried).toBeGreaterThanOrEqual(6);
+      226 |     });
+      227 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:224:108
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-5ab0b-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  18) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 3 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 6
+    Received:    0
+
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+      224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+    > 225 |       expect(tried).toBeGreaterThanOrEqual(6);
+          |                     ^
+      226 |     });
+      227 | });
+      228 |
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:225:21
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-ad87d-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  19) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove what was copied 390x844 pinched to 3 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 6
+    Received:    0
+
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+      224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+    > 225 |       expect(tried).toBeGreaterThanOrEqual(6);
+          |                     ^
+      226 |     });
+      227 | });
+      228 |
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:225:21
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-442d3-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  20) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove…, a project's menu 390x844 pinched to 1.5 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 212
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.1,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 562.6666870117188,
+    +       "left": 130,
+    +       "top": 281,
+    +       "w": 260,
+    +       "x": 130,
+    +       "y": 281,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.5,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 562.6666870117188,
+    +       "left": 130,
+    +       "top": 281,
+    +       "w": 260,
+    +       "x": 130,
+    +       "y": 281,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.15,
+    +     "down": 0.9,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 562.6666870117188,
+    +       "left": 130,
+    +       "top": 148,
+    +       "w": 260,
+    +       "x": 130,
+    +       "y": 148,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 562.6666870117188,
+    +       "left": 50,
+    +       "top": 281,
+    +       "w": 260,
+    +       "x": 50,
+    +       "y": 281,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.1,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 562.6666870117188,
+    +         "left": 50,
+    +         "top": 281,
+    +         "w": 260,
+    +         "x": 50,
+    +         "y": 281,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 562.6666870117188,
+    +       "left": 50,
+    +       "top": 281,
+    +       "w": 260,
+    +       "x": 50,
+    +       "y": 281,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.5,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 562.6666870117188,
+    +         "left": 50,
+    +         "top": 281,
+    +         "w": 260,
+    +         "x": 50,
+    +         "y": 281,
+    +       },
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "safeNotSeen": Object {
+    +       "bottom": 489.6875,
+    +       "hidden": 0,
+    +       "left": 34,
+    +       "pressable": true,
+    +       "right": 163.34375,
+    +       "top": 445.6875,
+    +     },
+    +     "seen": Object {
+    +       "h": 562.6666870117188,
+    +       "left": 50,
+    +       "top": 148,
+    +       "w": 260,
+    +       "x": 50,
+    +       "y": 148,
+    +     },
+    +   },
+    +   Object {
+    +     "across": 0.85,
+    +     "down": 0.9,
+    +     "notSaid": Object {
+    +       "acting": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 171.34375,
+    +         "pressable": true,
+    +         "right": 356,
+    +         "top": 445.6875,
+    +       },
+    +       "safe": Object {
+    +         "bottom": 489.6875,
+    +         "hidden": 0,
+    +         "left": 34,
+    +         "pressable": true,
+    +         "right": 163.34375,
+    +         "top": 445.6875,
+    +       },
+    +       "seen": Object {
+    +         "h": 562.6666870117188,
+    +         "left": 50,
+    +         "top": 148,
+    +         "w": 260,
+    +         "x": 50,
+    +         "y": 148,
+    +       },
+    +     },
+    +   },
+    + ]
+
+      222 |         }
+      223 |       note(info, { p: "M2", name, pinch, tried, outside, wrong });
+    > 224 |       expect(wrong, "where a tap acted, or the acting button was nearer than 36 px or could not be found").toEqual([]);
+          |                                                                                                            ^
+      225 |       expect(tried).toBeGreaterThanOrEqual(6);
+      226 |     });
+      227 | });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:224:108
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-a-9d2b1-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  21) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the Checks tab 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: the consequence is given
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 20
+    Received:   0
+
+      272 |       expect(said.name, "the question is named").toMatch(/\?/);
+      273 |       // What happens is its description; the two restore dialogs say it in the question itself (words.ts).
+    > 274 |       expect((said.about || said.name.split("?")[1]!).length, "the consequence is given").toBeGreaterThan(20);
+          |                                                                                           ^
+      275 |       expect(await page.locator(d.acting).textContent(), "the button names the act").toMatch(/^(Remove|Discard draft|Approve for A2UI)/);
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:274:91
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-M-0852e-sistive-technology-is-given-composer-experimental/error-context.md
+
+  22) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the Checks tab 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: the consequence is given
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 20
+    Received:   0
+
+      272 |       expect(said.name, "the question is named").toMatch(/\?/);
+      273 |       // What happens is its description; the two restore dialogs say it in the question itself (words.ts).
+    > 274 |       expect((said.about || said.name.split("?")[1]!).length, "the consequence is given").toBeGreaterThan(20);
+          |                                                                                           ^
+      275 |       expect(await page.locator(d.acting).textContent(), "the button names the act").toMatch(/^(Remove|Discard draft|Approve for A2UI)/);
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:274:91
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-M-7ca27-sistive-technology-is-given-composer-experimental/error-context.md
+
+  23) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the bar 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: the consequence is given
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 20
+    Received:   0
+
+      272 |       expect(said.name, "the question is named").toMatch(/\?/);
+      273 |       // What happens is its description; the two restore dialogs say it in the question itself (words.ts).
+    > 274 |       expect((said.about || said.name.split("?")[1]!).length, "the consequence is given").toBeGreaterThan(20);
+          |                                                                                           ^
+      275 |       expect(await page.locator(d.acting).textContent(), "the button names the act").toMatch(/^(Remove|Discard draft|Approve for A2UI)/);
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:274:91
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-2/composer-confirm-dialogs-M-107c1-sistive-technology-is-given-composer-experimental/error-context.md
+
+  23 failed
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Approve a draft, the phone's sheet 320x568, letters 1.2 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 320x568, letters 1.2 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Discard draft…, the version menu 844x390, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 320x568, letters 1.2 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 390x844, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove…, a project's menu 844x390, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 390x844, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove what was copied 844x390, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 390x844, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:132:7 › other fonts › M6 Remove from the list 844x390, letters 0.6 px further apart: as M1 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the bar 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve a draft, the phone's sheet 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Discard draft…, the version menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove…, a project's menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove what was copied 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove from the list 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Approve, the Checks tab 390x844 pinched to 3 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove what was copied 390x844 pinched to 3 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:151:5 › a page pinched larger › M2 Remove…, a project's menu 390x844 pinched to 1.5 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the Checks tab 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the Checks tab 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the bar 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+  8 passed (7.4m)
+
+Running 31 tests using 1 worker, shard 3 of 4
+
+  ✘   1 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the bar 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.7s)
+  ✘   2 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve a draft, the phone's sheet 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (6.1s)
+  ✘   3 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve a draft, the phone's sheet 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.0s)
+  ✘   4 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Discard draft…, the version menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (13.0s)
+  ✘   5 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Discard draft…, the version menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (13.1s)
+  ✘   6 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove…, a project's menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (16.8s)
+  ✘   7 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove…, a project's menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (7.3s)
+  ✘   8 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove what was copied 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (19.4s)
+  ✘   9 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove what was copied 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (10.5s)
+  ✘  10 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove from the list 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (20.1s)
+  ✘  11 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove from the list 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (10.3s)
+  ✓  12 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve, the Checks tab 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.5s)
+  ✓  13 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve, the bar 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.6s)
+  ✓  14 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve a draft, the phone's sheet 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.6s)
+  ✓  15 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Discard draft…, the version menu 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.7s)
+  ✘  16 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove…, a project's menu 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.9s)
+  ✘  17 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove what was copied 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.7s)
+  ✘  18 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove from the list 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (10.2s)
+  ✓  19 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Approve, the Checks tab 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.0s)
+  ✓  20 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Approve, the bar 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.1s)
+  ✘  21 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Approve a draft, the phone's sheet 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.5s)
+  ✓  22 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Discard draft…, the version menu 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.2s)
+  ✘  23 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Remove…, a project's menu 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.5s)
+  ✓  24 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Remove what was copied 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.5s)
+  ✓  25 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Remove from the list 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.2s)
+  ✓  26 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve, the Checks tab 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.9s)
+  ✓  27 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve, the bar 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.2s)
+  ✘  28 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve a draft, the phone's sheet 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.0s)
+  ✓  29 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Discard draft…, the version menu 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  30 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove…, a project's menu 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.0s)
+  ✓  31 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove what was copied 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.6s)
+
+
+  1) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the bar 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: the consequence is given
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 20
+    Received:   0
+
+      272 |       expect(said.name, "the question is named").toMatch(/\?/);
+      273 |       // What happens is its description; the two restore dialogs say it in the question itself (words.ts).
+    > 274 |       expect((said.about || said.name.split("?")[1]!).length, "the consequence is given").toBeGreaterThan(20);
+          |                                                                                           ^
+      275 |       expect(await page.locator(d.acting).textContent(), "the button names the act").toMatch(/^(Remove|Discard draft|Approve for A2UI)/);
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:274:91
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-f84d8-sistive-technology-is-given-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve a draft, the phone's sheet 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: the consequence is given
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 20
+    Received:   0
+
+      272 |       expect(said.name, "the question is named").toMatch(/\?/);
+      273 |       // What happens is its description; the two restore dialogs say it in the question itself (words.ts).
+    > 274 |       expect((said.about || said.name.split("?")[1]!).length, "the consequence is given").toBeGreaterThan(20);
+          |                                                                                           ^
+      275 |       expect(await page.locator(d.acting).textContent(), "the button names the act").toMatch(/^(Remove|Discard draft|Approve for A2UI)/);
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:274:91
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-34071-sistive-technology-is-given-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve a draft, the phone's sheet 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: the consequence is given
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 20
+    Received:   0
+
+      272 |       expect(said.name, "the question is named").toMatch(/\?/);
+      273 |       // What happens is its description; the two restore dialogs say it in the question itself (words.ts).
+    > 274 |       expect((said.about || said.name.split("?")[1]!).length, "the consequence is given").toBeGreaterThan(20);
+          |                                                                                           ^
+      275 |       expect(await page.locator(d.acting).textContent(), "the button names the act").toMatch(/^(Remove|Discard draft|Approve for A2UI)/);
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:274:91
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-d2366-sistive-technology-is-given-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Discard draft…, the version menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid="discard-confirm-button"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for locator('[data-testid="discard-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="discard-confirm-button">Discard draft v5</button>
+           - unexpected value "inactive"
+
+
+      283 |       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      284 |       await page.keyboard.press("Tab");
+    > 285 |       await expect(page.locator(d.acting)).toBeFocused();
+          |                                            ^
+      286 |       // Words that do not all fit are reached and scrolled by key.
+      287 |       const words = page.locator(`${d.dialog} .cfd__words`);
+      288 |       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:285:44
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-b3d62-sistive-technology-is-given-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Discard draft…, the version menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid="discard-confirm-button"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for locator('[data-testid="discard-confirm-button"]')
+        14 × locator resolved to <button class="cl-tool cl-tool--danger" data-testid="discard-confirm-button">Discard draft v5</button>
+           - unexpected value "inactive"
+
+
+      283 |       expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+      284 |       await page.keyboard.press("Tab");
+    > 285 |       await expect(page.locator(d.acting)).toBeFocused();
+          |                                            ^
+      286 |       // Words that do not all fit are reached and scrolled by key.
+      287 |       const words = page.locator(`${d.dialog} .cfd__words`);
+      288 |       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:285:44
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-4eb7d-sistive-technology-is-given-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove…, a project's menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    TimeoutError: locator.evaluate: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="project-remove-dialog"] .cfd__words')
+
+
+      286 |       // Words that do not all fit are reached and scrolled by key.
+      287 |       const words = page.locator(`${d.dialog} .cfd__words`);
+    > 288 |       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
+          |                       ^
+      289 |         await page.keyboard.press("Shift+Tab");
+      290 |         await page.keyboard.press("Shift+Tab");
+      291 |         await expect(words).toBeFocused();
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:288:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-98738-sistive-technology-is-given-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove…, a project's menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: tall enough for a finger
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 43.5
+    Received:    40
+
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+    > 278 |         expect(b.bottom - b.top, "tall enough for a finger").toBeGreaterThanOrEqual(43.5);
+          |                                                              ^
+      279 |         expect(b.pressable && b.top >= 0 && b.bottom <= Number(size.split("x")[1]), "seen, however tall the dialog").toBe(true);
+      280 |       }
+      281 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "nothing wider than the window").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:278:62
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-7b376-sistive-technology-is-given-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove what was copied 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    TimeoutError: locator.evaluate: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="restore-remove-dialog"] .cfd__words')
+
+
+      286 |       // Words that do not all fit are reached and scrolled by key.
+      287 |       const words = page.locator(`${d.dialog} .cfd__words`);
+    > 288 |       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
+          |                       ^
+      289 |         await page.keyboard.press("Shift+Tab");
+      290 |         await page.keyboard.press("Shift+Tab");
+      291 |         await expect(words).toBeFocused();
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:288:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-b7c18-sistive-technology-is-given-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove what was copied 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: tall enough for a finger
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 43.5
+    Received:    40
+
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+    > 278 |         expect(b.bottom - b.top, "tall enough for a finger").toBeGreaterThanOrEqual(43.5);
+          |                                                              ^
+      279 |         expect(b.pressable && b.top >= 0 && b.bottom <= Number(size.split("x")[1]), "seen, however tall the dialog").toBe(true);
+      280 |       }
+      281 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "nothing wider than the window").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:278:62
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-0d72a-sistive-technology-is-given-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove from the list 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    TimeoutError: locator.evaluate: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="restore-remove-dialog"] .cfd__words')
+
+
+      286 |       // Words that do not all fit are reached and scrolled by key.
+      287 |       const words = page.locator(`${d.dialog} .cfd__words`);
+    > 288 |       if (await words.evaluate((e) => e.scrollHeight > e.clientHeight + 1)) {
+          |                       ^
+      289 |         await page.keyboard.press("Shift+Tab");
+      290 |         await page.keyboard.press("Shift+Tab");
+      291 |         await expect(words).toBeFocused();
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:288:23
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-c9da7-sistive-technology-is-given-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove from the list 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+
+    Error: tall enough for a finger
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 43.5
+    Received:    40
+
+      276 |       for (const q of [d.acting, d.safe]) {
+      277 |         const b = (await boxOf(page, q))!;
+    > 278 |         expect(b.bottom - b.top, "tall enough for a finger").toBeGreaterThanOrEqual(43.5);
+          |                                                              ^
+      279 |         expect(b.pressable && b.top >= 0 && b.bottom <= Number(size.split("x")[1]), "seen, however tall the dialog").toBe(true);
+      280 |       }
+      281 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "nothing wider than the window").toBe(true);
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:278:62
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-M-ed4c9-sistive-technology-is-given-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove…, a project's menu 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "project-open-cdb4f02f-cede-4568-97b2-48c538dc5426",
+    +   "starter-ex.invite-teammates-dialog",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-t-f1ff3-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  13) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove what was copied 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-t-30b8d-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  14) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove from the list 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "project-open-b2d3c7da-a2da-475f-b893-ad2bb708a36b",
+    +   "build-tour-start",
+    +   "build-prompt",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-t-a5cd8-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  15) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Approve a draft, the phone's sheet 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "state-preview",
+    +   "state-preview",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-t-d8a78-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  16) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Remove…, a project's menu 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: pressed on, it changes nothing more
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{\"composer.appearance.v1\":\"default\",\"composer.projects.v1\":\"[{\\\"id\\\":\\\"b0979ce4-b1a8-4e6b-a1db-f19291ae6c68\\\",\\\"name\\\":\\\"Stays\\\",\\\"description\\\":\\\"\\\",\\\"source\\\":{\\\"kind\\\":\\\"reference\\\",\\\"referenceId\\\":\\\"shadcn\\\"},\\\"createdAt\\\":1798322722251,\\\"updatedAt\\\":1798322722251,\\\"lastOpenedAt\\\":1798322722251}]\"}"
+    Received: "{\"composer.appearance.v1\":\"default\",\"composer.lastProject.v1\":\"b0979ce4-b1a8-4e6b-a1db-f19291ae6c68\",\"composer.projects.v1\":\"[{\\\"id\\\":\\\"b0979ce4-b1a8-4e6b-a1db-f19291ae6c68\\\",\\\"name\\\":\\\"Stays\\\",\\\"description\\\":\\\"\\\",\\\"source\\\":{\\\"kind\\\":\\\"reference\\\",\\\"referenceId\\\":\\\"shadcn\\\"},\\\"createdAt\\\":1798322722251,\\\"updatedAt\\\":1798322722251,\\\"lastOpenedAt\\\":1798322724538}]\"}"
+
+      348 |           await frames(page, 3);
+      349 |         } else await expect.poll(() => focused(page), { message: "the focus has a named place" }).toMatch(typeof d.after === "string" ? new RegExp(`^${d.after}`) : d.after);
+    > 350 |         expect(await stored(page), "pressed on, it changes nothing more").toBe(settledAt);
+          |                                                                           ^
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+      353 |         expect(reached, "the controls that came to its place").toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:350:75
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-t-6a3c6-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  17) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve a draft, the phone's sheet 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    +   "state-row-empty",
+    +   "state-row-empty",
+    +   "state-row-ready",
+    +   "state-row-ready",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-3/composer-confirm-dialogs-t-f1634-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  17 failed
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve, the bar 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve a draft, the phone's sheet 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Approve a draft, the phone's sheet 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Discard draft…, the version menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Discard draft…, the version menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove…, a project's menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove…, a project's menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove what was copied 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove what was copied 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove from the list 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:233:5 › M3 Remove from the list 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove…, a project's menu 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove what was copied 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove from the list 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Approve a draft, the phone's sheet 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 3 › M4 Remove…, a project's menu 320x568 tap 3 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Approve a draft, the phone's sheet 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+  14 passed (5.3m)
+
+Running 30 tests using 1 worker, shard 4 of 4
+
+  ✓   1 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › tap 6 › M4 Remove from the list 844x390 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.7s)
+  ✓   2 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Approve, the Checks tab 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.1s)
+  ✓   3 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Approve, the bar 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.4s)
+  ✓   4 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Approve a draft, the phone's sheet 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.0s)
+  ✓   5 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Discard draft…, the version menu 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.2s)
+  ✓   6 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Remove…, a project's menu 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.5s)
+  ✓   7 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Remove what was copied 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.9s)
+  ✓   8 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › mouse 6 › M4 Remove from the list 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.8s)
+  ✓   9 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Approve, the Checks tab 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (7.1s)
+  ✘  10 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Approve, the bar 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (11.7s)
+  ✓  11 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Approve a draft, the phone's sheet 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.5s)
+  ✓  12 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Discard draft…, the version menu 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.6s)
+  ✓  13 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Remove…, a project's menu 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (4.5s)
+  ✓  14 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Remove what was copied 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.0s)
+  ✓  15 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Remove from the list 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (9.4s)
+  ✓  16 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Approve, the Checks tab 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.6s)
+  ✘  17 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Approve, the bar 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (12.5s)
+  ✓  18 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Approve a draft, the phone's sheet 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.7s)
+  ✓  19 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Discard draft…, the version menu 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.4s)
+  ✓  20 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Remove…, a project's menu 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.5s)
+  ✓  21 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Remove what was copied 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.9s)
+  ✓  22 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Remove from the list 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (11.4s)
+  ✓  23 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Approve, the Checks tab 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.5s)
+  ✘  24 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Approve, the bar 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (11.5s)
+  ✓  25 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Approve a draft, the phone's sheet 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (6.7s)
+  ✓  26 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Discard draft…, the version menu 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.9s)
+  ✘  27 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove…, a project's menu 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (11.1s)
+  ✘  28 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove what was copied 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (8.1s)
+  ✘  29 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove from the list 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (10.0s)
+  ✘  30 [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:360:1 › M5 (CSA-AC8; S7): a question open in the inspector is cancelled when the version menu's Discard draft… asks, and an editor's text stays (11.4s)
+
+
+  1) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Approve, the bar 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus has a named place
+
+    the focus has a named place
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /^version-status/
+    Received string:  "create-draft"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      347 |             for (let i = 0; i < 2; i++) await pressed(page, cdp, how, Math.max(1, x), y, 1, 0, 0);
+      348 |           await frames(page, 3);
+    > 349 |         } else await expect.poll(() => focused(page), { message: "the focus has a named place" }).toMatch(typeof d.after === "string" ? new RegExp(`^${d.after}`) : d.after);
+          |                                                                                                   ^
+      350 |         expect(await stored(page), "pressed on, it changes nothing more").toBe(settledAt);
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:349:99
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-E-42013-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Approve, the bar 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus has a named place
+
+    the focus has a named place
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /^version-status/
+    Received string:  "create-draft"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      347 |             for (let i = 0; i < 2; i++) await pressed(page, cdp, how, Math.max(1, x), y, 1, 0, 0);
+      348 |           await frames(page, 3);
+    > 349 |         } else await expect.poll(() => focused(page), { message: "the focus has a named place" }).toMatch(typeof d.after === "string" ? new RegExp(`^${d.after}`) : d.after);
+          |                                                                                                   ^
+      350 |         expect(await stored(page), "pressed on, it changes nothing more").toBe(settledAt);
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:349:99
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-S-7e390-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Approve, the bar 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: it acts
+
+    it acts
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      338 |         }
+      339 |         await expect(page.locator(d.dialog), "answered").toHaveCount(0, { timeout: 30_000 });
+    > 340 |         await expect.poll(() => d.acted(page), { message: "it acts" }).toBe(true);
+          |                                                                        ^
+      341 |         await page.waitForTimeout(350);
+      342 |         const settledAt = await stored(page);
+      343 |         expect(settledAt).not.toBe(before);
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:340:72
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-E-9dae0-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove…, a project's menu 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the focus has a named place
+
+    the focus has a named place
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /^new-project-open/
+    Received string:  "new-project-name"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      347 |             for (let i = 0; i < 2; i++) await pressed(page, cdp, how, Math.max(1, x), y, 1, 0, 0);
+      348 |           await frames(page, 3);
+    > 349 |         } else await expect.poll(() => focused(page), { message: "the focus has a named place" }).toMatch(typeof d.after === "string" ? new RegExp(`^${d.after}`) : d.after);
+          |                                                                                                   ^
+      350 |         expect(await stored(page), "pressed on, it changes nothing more").toBe(settledAt);
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:349:99
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-E-57b66-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove what was copied 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 24
+
+    - Array []
+    + Array [
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-E-7a054-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove from the list 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+
+    Error: the controls that came to its place
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 24
+
+    - Array []
+    + Array [
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    +   "import-project",
+    +   "import-project-input",
+    + ]
+
+      351 |         const reached = (await hits(page)).filter((h) => h !== "-" && !d.acting.includes(`"${h}"`) && !h.startsWith("project-delete-confirm-"));
+      352 |         note(info, { p: "M4", name, size, how, n, reached, focus: await focused(page) });
+    > 353 |         expect(reached, "the controls that came to its place").toEqual([]);
+          |                                                                ^
+      354 |         expect(await page.locator("dialog[open]").count()).toBe(0);
+      355 |       });
+      356 |   });
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:353:64
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-E-da65c-t-follows-it-is-not-pressed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:360:1 › M5 (CSA-AC8; S7): a question open in the inspector is cancelled when the version menu's Discard draft… asks, and an editor's text stays 
+
+    Error: one question at a time
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="data-field-floor-remove-confirm"]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - one question at a time with timeout 5000ms
+      - waiting for locator('[data-testid="data-field-floor-remove-confirm"]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      375 |   await page.getByTestId("version-discard").click();
+      376 |   await expect(page.locator(d.acting)).toBeVisible();
+    > 377 |   await expect(page.locator(id("data-field-floor-remove-confirm")), "one question at a time").toHaveCount(0);
+          |                                                                                               ^
+      378 |   await page.locator(d.safe).click();
+      379 |   await expect(page.locator(d.dialog)).toHaveCount(0);
+      380 |   expect(JSON.stringify(await projectDraft(page))).toBe(fields);
+        at /home/user/dspack-studio/e2e/composer-confirm-dialogs.spec.ts:377:95
+
+    Error Context: ../../..<scratch>/pw/results-playwright-composer-experimental-config-ts-m-main-4/composer-confirm-dialogs-M-889af--and-an-editor-s-text-stays-composer-experimental/error-context.md
+
+  7 failed
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter 1 › M4 Approve, the bar 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Space 1 › M4 Approve, the bar 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Approve, the bar 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove…, a project's menu 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove what was copied 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:317:7 › Enter held 1 › M4 Remove from the list 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    [composer-experimental] › e2e/composer-confirm-dialogs.spec.ts:360:1 › M5 (CSA-AC8; S7): a question open in the inspector is cancelled when the version menu's Discard draft… asks, and an editor's text stays 
+  23 passed (4.2m)

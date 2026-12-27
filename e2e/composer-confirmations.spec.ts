@@ -20,6 +20,8 @@
  *   - Q9 (CFR-1, CFR-3)       The canvas's Restore approval… pressed three and six times at one place on the narrowest screens, inside its edges and
  *                             up to 15 px outside, the text as it is and wider: nothing is restored, the open question does not move, and the
  *                             acting button is 36 px clear, not 35.6. Written from the independent review's probes; it failed at 5ea3f9b.
+ *   - Q10 (CSA-2, CF-N4)      Escape after a press on the question's own words, which gives the focus to the panel around it: it cancels the
+ *                             question, on a phone too, and the panel stays. Written before that was corrected; it failed at main d1a0f92.
  *
  * The suites ask for reduced motion; the presses are made with motion as most people have it. Agent-free and local; every value is synthetic.
  * Chromium at emulated sizes: real devices, other browsers and screen readers stay A8's.
@@ -28,7 +30,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, sampleDraft, saw, scrolls, seen, settled, states, toStates, watched, withdrawals } from "./confirmations";
+import { CLEAR, CONTROLS, GAPS, HOLDS, REACH, type Why, asked, boxOf, brought, cancel, dataFields, frames, hits, id, points, pressed, projectDraft, recorded, sample, sampleDraft, saw, scrolls, seen, settled, states, toStates, unpressed, watched, withdrawals } from "./confirmations";
 import { newProject, openNew, start, stubModel } from "./v5";
 import { draftFrom, openVersionMenu, showInspector } from "./workspace";
 
@@ -149,11 +151,17 @@ test.describe("a page pinched larger", () => {
       const safe: Array<string | null> = [];
       const wrong: unknown[] = [];
       let [tried, outside] = [0, 0];
+      // The outline's failed in CI with nothing pressed (run 52037814039): it says in the log why a place is not pressed. Nothing else is told, and no check is changed.
+      const why: Why | undefined = name === "Discard the outline" ? {} : undefined;
+      let unmade = 0;
       for (const across of [0.1, 0.9])
         for (const down of [0.1, 0.5, 0.95]) {
           // What is seen is moved over the page with a finger, until the control is there, as nearly as the page's ends allow.
+          const moves: number[][] = [];
           for (let i = 0; i < 6; i++) {
-            const [p, v] = [(await boxOf(page, c.opener))!, await seen(page)];
+            const [p, v] = [(await boxOf(page, c.opener, why))!, await seen(page)];
+            if (!p && why) unpressed({ name, pinch, across, down, x: 0, y: 0, ax: 0, ay: 0, p, v, moves, why });
+            moves.push([p.left, p.top, v.x, v.y, v.left, v.top]);
             const [dx, dy] = [(p.left + p.right) / 2 - v.x - across * v.w, (p.top + p.bottom) / 2 - v.y - down * v.h];
             if (Math.abs(dx) < 4 && Math.abs(dy) < 4) break;
             await page.evaluate(([a, b]) => {
@@ -166,9 +174,14 @@ test.describe("a page pinched larger", () => {
             }, [dx, dy]);
             await frames(page, 2);
           }
-          const [p, v] = [(await boxOf(page, c.opener))!, await seen(page)];
+          const [p, v] = [(await boxOf(page, c.opener, why))!, await seen(page)];
+          if (!p && why) unpressed({ name, pinch, across, down, x: 0, y: 0, ax: 0, ay: 0, p, v, moves, why });
           const [x, y] = [(p.left + p.right) / 2 - v.x, (p.top + p.bottom) / 2 - v.y];
-          if (!p.pressable || x < 2 || y < 2 || x > v.w - 2 || y > v.h - 2) continue;
+          if (!p.pressable || x < 2 || y < 2 || x > v.w - 2 || y > v.h - 2) {
+            unmade++;
+            if (why) unpressed({ name, pinch, across, down, x, y, ax: across * v.w, ay: down * v.h, p, v, moves, why });
+            continue;
+          }
           await pressed(page, cdp, "tap", x, y, 1, 0, 0, REACH / pinch);
           await frames(page, 4);
           if (!(await asked(page, c))) {
@@ -211,6 +224,7 @@ test.describe("a page pinched larger", () => {
           if (JSON.stringify(await c.items(page)) !== before) break;
         }
       note(info, { p: "Q2", name, pinch, tried, outside, wrong });
+      if (why) console.log(`Q2 ${name}, pinched to ${pinch}, ${info.project.name}: ${unmade} of 6 places not pressed, ${tried} sequences of presses made`);
       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
       expect(tried).toBeGreaterThanOrEqual(6);
     });
@@ -281,6 +295,57 @@ for (const name of NAMES)
     expect(await page.evaluate(() => [...document.querySelectorAll('[role="dialog"], aside, [data-inspector], [data-library]')].filter((e) => e.getClientRects().length).map((e) => `${e.id}${e.getAttribute("data-inspector")}${e.getAttribute("data-library")}`)), "what was open around it is").toEqual(around);
     expect(JSON.stringify(await c.items(page))).toBe(before);
   });
+
+/* ================================================================== Q10: Escape, after a press on the question's words */
+
+for (const size of ["390x844", "844x390", "1440x900"])
+  test.describe(`Q10 ${size}`, () => {
+    test.use({ hasTouch: size !== "1440x900" });
+    for (const name of NAMES)
+      test(`Q10 ${name} ${size} (CF-N4): pressed on its words, Escape cancels the question alone`, async ({ page }, info) => {
+        test.setTimeout(180_000);
+        const c = CONTROLS[name]!;
+        await c.ready(page, size);
+        const before = JSON.stringify(await c.items(page));
+        await brought(page, c.opener, 0.6);
+        const around = () => page.evaluate(() => [...document.querySelectorAll('[role="dialog"], aside, [data-inspector], [data-library]')].filter((e) => e.getClientRects().length).map((e) => `${e.id}${e.getAttribute("data-inspector")}${e.getAttribute("data-library")}`));
+        const was = await around();
+        for (const twice of [false, true]) {
+          await page.locator(c.opener).click();
+          await expect(page.locator(c.safe)).toBeFocused();
+          const words = page.locator(".cf__words").first();
+          const press = () => (size === "1440x900" ? words.click({ position: { x: 4, y: 4 } }) : words.tap({ position: { x: 4, y: 4 } }));
+          await press();
+          if (twice) await press();
+          await expect(page.locator(c.acting), "a press on the words leaves it open").toBeVisible();
+          const on = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+          await page.keyboard.press("Escape");
+          note(info, { p: "Q10", name, size, focusWasOn: on, stillAsked: await page.locator(c.acting).count(), around: await around() });
+          await expect(page.locator(c.acting), "Escape cancels it").toHaveCount(0);
+          expect(await around(), "and nothing around it").toEqual(was);
+          await expect(page.locator(c.opener)).toBeFocused();
+        }
+        expect(JSON.stringify(await c.items(page))).toBe(before);
+      });
+  });
+
+test("Q10 the Playground's withdrawal (CF-N4): pressed on its words, Escape cancels it", async ({ page }, info) => {
+  test.setTimeout(120_000);
+  await sample(page, "1440x900");
+  await page.getByTestId("seg-playground").click();
+  await page.getByTestId("pg-start-reserve-hotel").or(page.getByTestId("pg-restart")).first().click();
+  await expect(page.getByTestId("pg-frame")).toHaveAttribute("data-composition", "hotel-search", { timeout: 30_000 });
+  await page.getByTestId("pg-mode-inspect").click();
+  if ((await page.getByTestId("pg-conditions").getAttribute("open")) === null) await page.getByTestId("pg-conditions-toggle").click();
+  await page.getByTestId("pg-withdraw").click();
+  const acting = page.getByTestId("pg-withdraw-confirm-button");
+  await expect(acting).toBeVisible();
+  await page.locator(".pg-cnote--real").click();
+  note(info, { p: "Q10", name: "Playground", focusWasOn: await page.evaluate(() => document.activeElement?.id || document.activeElement?.className || document.activeElement?.tagName) });
+  await page.keyboard.press("Escape");
+  await expect(acting).toHaveCount(0);
+  await expect(page.getByTestId("pg-withdraw")).toBeFocused();
+});
 
 /* ================================================================== Q4: aimed at, and pressed on and on */
 

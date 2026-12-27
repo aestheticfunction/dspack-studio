@@ -1,0 +1,15 @@
+start 16:14:48 tag=rightout-mouse-cilike-091 font=ci-like project=rv-091 match=zz-review/diag-rightout.spec.ts RV_SIZES=280x620 RV_OUT_PX=10,15 RV_GAPS=70,250 RV_HOW=mouse
+
+Running 8 tests using 1 worker
+
+  ✓  1 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, mouse, 70 ms, down 1 (5.2s)
+  ✓  2 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, mouse, 70 ms, down 0.7 (4.8s)
+  ✓  3 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, mouse, 250 ms, down 1 (5.3s)
+  ✓  4 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 10px outside the right edge, mouse, 250 ms, down 0.7 (5.3s)
+  ✓  5 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, mouse, 70 ms, down 1 (4.2s)
+  ✓  6 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, mouse, 70 ms, down 0.7 (4.5s)
+  ✓  7 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, mouse, 250 ms, down 1 (5.0s)
+  ✓  8 [rv-091] › e2e/zz-review/diag-rightout.spec.ts:21:9 › D 280x620 15px outside the right edge, mouse, 250 ms, down 0.7 (5.2s)
+
+  8 passed (40.8s)
+exit 0 end 16:15:30

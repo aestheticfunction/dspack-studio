@@ -22,23 +22,27 @@ interface Asked {
   stand: Stand;
   pressed: Box | null;
 }
-interface Answer {
+export interface Answer {
   id: string;
   /** Where the acting button stood when it was pressed. */
   at: { top: number; left: number; width: number; height: number };
   words: string;
   /** Whether the words take the focus: not where the act itself gives it a place. */
   focus: boolean;
+  /** The act is already said in a live region: these are only seen. */
+  announced?: boolean;
 }
 /** The words of an act that takes the question's part of the page with it: they are said over what comes to its place (AnsweredOver). */
 const page: { answer: Answer | null; draw: (() => void) | null } = { answer: null, draw: null };
-const sayOver = (answer: Answer | null) => {
+export const sayOver = (answer: Answer | null) => {
   if (page.answer === answer) return;
   page.answer = answer;
   page.draw?.();
 };
+/** Whether these are the words that stand. */
+export const isSaid = (answer: Answer) => page.answer === answer;
 /** What the act does, by whoever asks. It may return what is then said: that it was done, or why not. */
-type Run = (byKey: boolean) => void | string | Promise<void | string>;
+export type Run = (byKey: boolean) => void | string | Promise<void | string>;
 export interface Question {
   /** Which question is open. */
   asked: string | null;
@@ -61,12 +65,28 @@ export interface Question {
   };
 }
 
+/**
+ * Whether Escape is `question`'s: the focus is in it, on what holds it, or nowhere. A press on its words gives the focus to the panel around it
+ * (CF-N4), and that is no other field. In another field, or another dialog, Escape is that one's.
+ */
+function escapes(question: Element | null | undefined) {
+  const at = document.activeElement;
+  return !at || at === document.body || (!!question && (question.contains(at) || at.contains(question)));
+}
+
 /** The one that is open in the page, and the one whose answer is shown. */
 let open: { close: () => void } | null = null;
 let said: { hush: () => void } | null = null;
+/** A dialog is to ask (dialog.tsx): it is the one question, and nothing said before it stays. */
+export function alone() {
+  open?.close();
+  said?.hush();
+  open = said = null;
+  sayOver(null);
+}
 
 /** While `on`, what is seen is held (put.ts): from before what is drawn is laid out until after it has gone. */
-function useSeenHeld(on = true) {
+export function useSeenHeld(on = true) {
   const free = useRef<(() => void) | null>(null);
   useLayoutEffect(() => {
     if (on) free.current ??= holdSeen();
@@ -196,9 +216,7 @@ export function Ask({ q, title, children, act, keep, className = "", titleClass,
     const el = root.current!;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      // From the question, its control, or nowhere (a press on its words). In another field or dialog Escape is that one's.
-      const at = document.activeElement;
-      if (at && at !== document.body && !el.contains(at) && at.getAttribute("data-asks") !== asked.current.asked) return;
+      if (!escapes(el) && document.activeElement?.getAttribute("data-asks") !== asked.current.asked) return;
       e.preventDefault();
       e.stopPropagation();
       asked.current.keep();
@@ -313,7 +331,7 @@ export function AnsweredOver() {
   const { top, left, width, height } = answer.at;
   const wide = Math.min(Math.max(width + 2 * GAP, 240), window.innerWidth);
   return (
-    <p className="cf-said cf-said--over" role="status" aria-live="polite" tabIndex={-1} ref={el} style={{ top: top - GAP, minHeight: height + 2 * GAP, width: wide, left: Math.max(0, Math.min(left - GAP, window.innerWidth - wide)) }} data-testid="confirm-answer-over">
+    <p className="cf-said cf-said--over" role={answer.announced ? undefined : "status"} aria-live={answer.announced ? "off" : "polite"} tabIndex={-1} ref={el} style={{ top: top - GAP, minHeight: height + 2 * GAP, width: wide, left: Math.max(0, Math.min(left - GAP, window.innerWidth - wide)) }} data-testid="confirm-answer-over">
       {answer.words}
     </p>
   );
@@ -335,8 +353,7 @@ export function useSafeChoice(open: boolean, safe: RefObject<HTMLElement | null>
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      const at = document.activeElement;
-      if (e.key !== "Escape" || e.defaultPrevented || (at && at !== document.body && !safe.current?.parentElement?.contains(at))) return;
+      if (e.key !== "Escape" || e.defaultPrevented || !escapes(safe.current?.parentElement)) return;
       e.preventDefault();
       e.stopPropagation();
       latest.current.cancel();

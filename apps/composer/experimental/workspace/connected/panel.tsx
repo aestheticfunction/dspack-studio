@@ -10,7 +10,10 @@
  * states the rule, what is not known and what was last observed, and makes no statement about the review status of
  * the version being published (AC25).
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { AskDialog } from "../../confirm/dialog";
+import type { Box } from "../../confirm/place";
+import { pressedBox } from "../../confirm/pressed";
 import { KEY_WORDS, knownRefusal, rolesText } from "./codes";
 import type { Connection, ConnectionState, Outcome } from "./connection";
 import { validationKey } from "./connection";
@@ -101,7 +104,8 @@ interface PanelProps {
   draftDetails: ReactNode;
   versionsList: ReactNode;
   names: (id: string) => string | undefined;
-  open: (spec: DialogSpec) => void;
+  /** `pressed`: where a pointer pressed to ask (CSA-2, IS-RL-14). */
+  open: (spec: DialogSpec, pressed: Box | null) => void;
   notify: (o: Outcome) => void;
   onOpenVersion: (v: number) => void;
   /** Show this group's answer, for this key, in the Agents view (D1.2): every task, not only this version's. */
@@ -343,17 +347,17 @@ function ApprovedFor(p: PanelProps & { sha: string; roles: string[]; busy: boole
         <div className="cl-pub-actions" data-testid="approved-for-actions">
           {steps.map(({ line, a }) =>
             a.state === "withdrawn" ? (
-              <button key={line} className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "restore", protocol: line })} data-testid={`restore-${line}`}>
+              <button key={line} className="cl-tool" disabled={!canWrite} onClick={(e) => p.open({ kind: "restore", protocol: line }, pressedBox(e))} data-testid={`restore-${line}`}>
                 Restore for A2UI {line}…
               </button>
             ) : (
-              <button key={line} className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "approve", protocol: line, again: a.state === "needs-recheck" })} data-testid={`authority-approve-${line}`}>
+              <button key={line} className="cl-tool" disabled={!canWrite} onClick={(e) => p.open({ kind: "approve", protocol: line, again: a.state === "needs-recheck" }, pressedBox(e))} data-testid={`authority-approve-${line}`}>
                 Approve for A2UI {line}…
               </button>
             ),
           )}
           {!withdrawn && anyApproved && (
-            <button className="cl-tool" disabled={!canWrite} onClick={() => p.open({ kind: "withdraw" })} data-testid="authority-withdraw">
+            <button className="cl-tool" disabled={!canWrite} onClick={(e) => p.open({ kind: "withdraw" }, pressedBox(e))} data-testid="authority-withdraw">
               Withdraw approval…
             </button>
           )}
@@ -399,7 +403,7 @@ function PublishedTo(p: PanelProps & { sha: string; roles: string[]; busy: boole
               <li key={`${g.slug}-${line}`} data-group={g.slug} data-a2ui={line} data-record={live ? "live" : "none"}>
                 <span className="cl-record">Record</span> {live ? `Published to ${g.slug} for A2UI ${line}` : `Not published to ${g.slug} for A2UI ${line}`}
                 {live && (
-                  <button className="cl-tool cl-tool--inline" disabled={!canWrite} onClick={() => p.open({ kind: "stop", record: live })} data-testid={`stop-${g.slug}-${line}`}>
+                  <button className="cl-tool cl-tool--inline" disabled={!canWrite} onClick={(e) => p.open({ kind: "stop", record: live }, pressedBox(e))} data-testid={`stop-${g.slug}-${line}`}>
                     Stop publishing…
                   </button>
                 )}
@@ -420,7 +424,7 @@ function PublishedTo(p: PanelProps & { sha: string; roles: string[]; busy: boole
         <p className="cl-dim" data-testid="publish-private">Not offered for publishing: it asks for a private value.</p>
       ) : approved ? (
         <div className="cl-pub-actions">
-          <button className="cl-tool" disabled={!canWrite || groups.length === 0} onClick={() => p.open({ kind: "publish", protocol: p.protocol })} data-testid="authority-publish">
+          <button className="cl-tool" disabled={!canWrite || groups.length === 0} onClick={(e) => p.open({ kind: "publish", protocol: p.protocol }, pressedBox(e))} data-testid="authority-publish">
             Publish to an agent group for A2UI {p.protocol}…
           </button>
         </div>
@@ -606,25 +610,16 @@ interface DialogProps {
   sha: string | null;
   protocol: Protocol;
   names: (id: string) => string | undefined;
-  busy: boolean;
-  confirm: (extra: { group?: string; reason?: string }) => void;
+  pressed: Box | null;
+  /** What the authority answered. */
+  confirm: (extra: { group?: string; reason?: string }, byKey: boolean) => Promise<string | void>;
   cancel: () => void;
 }
 
 export function ConnectedDialog(d: DialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
   const groups = d.state.publications?.audiences ?? [];
   const [group, setGroup] = useState(groups[0]?.slug ?? "");
   const [reason, setReason] = useState("");
-  useEffect(() => {
-    const el = ref.current;
-    if (el && !el.open) el.showModal();
-    cancelRef.current?.focus();
-    return () => {
-      if (el?.open) el.close();
-    };
-  }, []);
   const v = d.def.version;
   const consequential = d.def.actions.some((a) => a.consequential);
   const spec = d.spec;
@@ -800,31 +795,18 @@ export function ConnectedDialog(d: DialogProps) {
     }
   }
   return (
-    <dialog
-      ref={ref}
-      className="cl-dialog"
-      aria-labelledby="cl-connected-title"
-      onCancel={(e) => {
-        e.preventDefault();
-        if (!d.busy) d.cancel();
-      }}
-      data-testid="connected-dialog"
-      data-kind={spec.kind}
+    <AskDialog
+      title={title}
+      act={{ label: button, doing: "Working…", run: (byKey) => d.confirm({ group, reason }, byKey), className: `cl-tool ${spec.kind === "withdraw" || spec.kind === "stop" ? "cl-tool--danger" : "cl-tool--primary"}`, testId: "connected-confirm", unready: !ready }}
+      keep={{ label: "Cancel", className: "cl-tool", testId: "connected-cancel" }}
+      cancel={d.cancel}
+      pressed={d.pressed}
+      testId="connected-dialog"
+      kind={spec.kind}
     >
-      <h2 className="cl-bar__title" id="cl-connected-title">
-        {title}
-      </h2>
       <p className="cl-dim cl-dialog__where">Local test authority (synthetic) · signed in as {d.state.session?.person.name ?? "a test person"}</p>
       {body}
-      <div className="cl-bar__actions">
-        <button className={`cl-tool ${spec.kind === "withdraw" || spec.kind === "stop" ? "cl-tool--danger" : "cl-tool--primary"}`} onClick={() => d.confirm({ group, reason })} disabled={d.busy || !ready} data-testid="connected-confirm">
-          {d.busy ? "Working…" : button}
-        </button>
-        <button className="cl-tool" ref={cancelRef} onClick={d.cancel} disabled={d.busy} data-testid="connected-cancel">
-          Cancel
-        </button>
-      </div>
-    </dialog>
+    </AskDialog>
   );
 }
 

@@ -1,6 +1,6 @@
 # Confirmation Safety
 
-**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. No other implementation is authorized.**
+**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. CSA-1 is implemented, merged and closed too (section 15). No other implementation is authorized.**
 
 | | |
 |---|---|
@@ -323,3 +323,7 @@ PJS-1 is accepted, in production and closed ([JOURNEY-DELETION-SAFETY.md](JOURNE
 **For CSA-1's plan, from the source:** after an unkept draft is discarded the next one is selected, with the same Discard in the same place. CSA-AC6 therefore has to hold there across drafts: the acting button pressed again and again must not reach the next draft's question and its answer.
 
 **One exception to section 5, retained by the owner for PJS-1 (O-1):** on a page pinched larger, moving to the acting button by Tab does not always bring it wholly into view when part of it already shows. Carried to A8. The standard is not changed.
+
+## 15. After CSA-1: 26 December 2026
+
+CSA-1 is accepted, merged and closed ([CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41). The nine inline controls of its inventory, both discards among them, ask through one shared question in the experimental and local-only builds. Sections 1 to 14 stand as written, and the standard is not changed. **CSA-2 and CSA-3 are not implemented**; CSA-4 stays deferred until after Pilot A.

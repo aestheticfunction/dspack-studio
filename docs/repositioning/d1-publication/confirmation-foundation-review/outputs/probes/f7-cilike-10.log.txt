@@ -1,0 +1,13 @@
+start 11:43:25 tag=f7-cilike-10 font=ci-like project=rv-10 match=zz-review/f7.spec.ts RV_SIZES=280x653,360x640,390x844
+
+Running 6 tests using 1 worker
+
+  ✓  1 [rv-10] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 280x653 (10.4s)
+  ✓  2 [rv-10] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 280x653 (10.7s)
+  ✓  3 [rv-10] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 360x640 (10.8s)
+  ✓  4 [rv-10] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 360x640 (10.7s)
+  ✓  5 [rv-10] › e2e/zz-review/f7.spec.ts:13:5 › V withdraw from the menu 390x844 (10.7s)
+  ✓  6 [rv-10] › e2e/zz-review/f7.spec.ts:13:5 › V restore from the menu 390x844 (10.2s)
+
+  6 passed (1.1m)
+exit 0 end 11:44:34

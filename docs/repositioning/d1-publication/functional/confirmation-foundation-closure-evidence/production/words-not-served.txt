@@ -1,0 +1,6 @@
+checked (UTC): 2026-12-26T18:53:04Z
+# words only the experimental and local-only builds hold
+"Restore approval": in 0 served file(s)
+"cf__keep": in 0 served file(s)
+"Discard the outline": in 0 served file(s)
+"Run checks and restore": in 0 served file(s)

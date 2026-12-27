@@ -1,0 +1,1 @@
+== sw-cpu-4: passed 14  

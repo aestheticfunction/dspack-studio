@@ -1,0 +1,12 @@
+diff -ru a/apps/composer/experimental/confirm/dialog.tsx b/apps/composer/experimental/confirm/dialog.tsx
+--- a/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:03:37.831268703 +0000
++++ b/apps/composer/experimental/confirm/dialog.tsx	2026-12-26 23:13:24.131765969 +0000
+@@ -54,7 +54,7 @@
+     const [d, now] = [root.current!, latest.current];
+     now.gone = false;
+     alone();
+-    if (!d.open) openDialog(d);
++    if (!d.open) d.showModal();
+     putDialog(d, pressed);
+     const width = window.innerWidth;
+     // The window changed: the place taken in the old one no longer holds.

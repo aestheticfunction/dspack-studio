@@ -1,0 +1,11 @@
+The Composer's unit tests, while six browser runs shared the machine:
+      1       Tests  3 failed | 2465 passed (2468)
+      3      → Test timed out in 5000ms.
+      1  Test Files  1 failed | 121 passed (122)
+      2 Error: Test timed out in 5000ms.
+
+experimental/workspace/conversion.test.ts alone, its 5-second limit unchanged:
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+
+pnpm -r typecheck: exit 0

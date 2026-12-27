@@ -12,6 +12,10 @@ export const CLEAR = 36;
 export const REACH = 16;
 export type Json = Record<string, any>;
 export interface Box { left: number; right: number; top: number; bottom: number }
+/** What `boxOf` found around a control as it measured it, for a test that has to say why it did not press. */
+export interface Why {
+  told?: { hit: { is: string | null; layer: { is: string | null } | null } | null; depth: number | null; control: { disabled: boolean; inert: boolean; display: string } | null; setup: { editor: boolean; question: boolean }; view: { w: number; h: number; pageLeft: number; pageTop: number }; layout: { page: number[] } } & Record<string, unknown> | null;
+}
 
 export const id = (testId: string) => `[data-testid="${testId}"]`;
 
@@ -300,7 +304,7 @@ export const CONTROLS: Record<string, Control> = {
 /** Record every press that arrives, by the control it reached ("-": none); and what the acting button does from the moment it is there. */
 export async function watched(page: Page) {
   await page.evaluate(() => {
-    const w = window as unknown as { hits: string[]; look: (acting: string, pressed: DOMRect | null) => void; saw: Array<Record<string, unknown>> };
+    const w = window as unknown as { hits: string[]; look: (acting: string, pressed: DOMRect | null, frames?: number) => void; saw: Array<Record<string, unknown>> };
     w.hits = [];
     w.saw = [];
     document.addEventListener(
@@ -312,7 +316,7 @@ export async function watched(page: Page) {
       true,
     );
     let stop = () => {};
-    w.look = (acting, p) => {
+    w.look = (acting, p, frames = 14) => {
       stop();
       w.saw = [];
       if (!p) return;
@@ -328,7 +332,7 @@ export async function watched(page: Page) {
       const seen = new MutationObserver(at);
       seen.observe(document.body, { childList: true, subtree: true, attributes: true });
       document.addEventListener("scroll", at, true);
-      let left = 14;
+      let left = frames;
       const frame = () => (at(), left-- > 0 ? requestAnimationFrame(frame) : stop());
       stop = () => {
         seen.disconnect();
@@ -346,19 +350,67 @@ export const frames = (page: Page, n = 3) =>
     const next = (left: number) => (left ? requestAnimationFrame(() => next(left - 1)) : done());
     next(k);
   }), n);
-export const boxOf = (page: Page, q: string): Promise<(Box & { pressable: boolean; hidden: number }) | null> =>
-  page.evaluate((s) => {
+export const boxOf = async (page: Page, q: string, why?: Why): Promise<(Box & { pressable: boolean; hidden: number }) | null> => {
+  const [box, told] = await page.evaluate(([s, tell]) => {
     const e = document.querySelector(s);
-    if (!e || getComputedStyle(e).visibility === "hidden") return null;
+    // Diagnosis only, where it is asked for: what is at a point, and how everything stands, read in the same call as the measure itself.
+    const said = (hit: Element | null, x: number, y: number) => {
+      const n = (k: number) => Math.round(k * 10) / 10;
+      const box = (o: Element) => { const b = o.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(n); };
+      const named = (o: Element | null) => o && `${o.tagName.toLowerCase()}${o.getAttribute("data-testid") ? `[${o.getAttribute("data-testid")}]` : ""}${(o.getAttribute("class") ?? "").trim().split(/\s+/).filter(Boolean).slice(0, 3).map((k) => "." + k).join("")}`;
+      const up = (o: Element | null) => { const all: Element[] = []; for (let k = o; k; k = k.parentElement) all.push(k); return all; };
+      const [v, d, stack] = [window.visualViewport!, document.documentElement, document.elementsFromPoint(x, y)];
+      const [layer, css] = [up(hit).find((o) => getComputedStyle(o).position !== "static"), e && getComputedStyle(e)];
+      const toast = document.querySelector('[data-testid="toast"]');
+      return {
+        middle: [n(x), n(y)],
+        hit: hit && { is: named(hit), within: named(hit.closest("[data-testid]")), box: box(hit), layer: layer ? { is: named(layer), position: getComputedStyle(layer).position, z: getComputedStyle(layer).zIndex, box: box(layer) } : null },
+        stack: stack.slice(0, 8).map(named),
+        depth: e ? stack.findIndex((o) => o === e || e.contains(o)) : null,
+        corners: e && [[4, 4], [-4, 4], [4, -4], [-4, -4]].map(([a, b]) => { const r = e.getBoundingClientRect(); const o = document.elementFromPoint(a! > 0 ? r.left + a! : r.right + a!, b! > 0 ? r.top + b! : r.bottom + b!); return o && (o === e || e.contains(o)) ? "own" : named(o); }),
+        control: e && css && { is: named(e), box: box(e), disabled: (e as HTMLButtonElement).disabled, inert: !!e.closest("[inert]"), display: css.display, visibility: css.visibility, opacity: css.opacity, pointer: css.pointerEvents },
+        scrollers: up(e).slice(1).filter((o) => o.scrollHeight > o.clientHeight + 1 || o.scrollWidth > o.clientWidth + 1).map((o) => ({ is: named(o), overflow: getComputedStyle(o).overflowY, top: n(o.scrollTop), left: n(o.scrollLeft), height: [o.scrollHeight, o.clientHeight], width: [o.scrollWidth, o.clientWidth] })),
+        view: { x: n(v.offsetLeft), y: n(v.offsetTop), w: n(v.width), h: n(v.height), scale: n(v.scale), pageLeft: n(v.pageLeft), pageTop: n(v.pageTop) },
+        layout: { inner: [innerWidth, innerHeight], client: [d.clientWidth, d.clientHeight], scroll: [n(scrollX), n(scrollY)], page: [d.scrollWidth, d.scrollHeight], ratio: devicePixelRatio },
+        setup: {
+          ready: document.readyState, fonts: document.fonts.status, hash: location.hash, editor: !!document.querySelector('[data-testid="flow-plan-editor"]'), question: !!document.querySelector('[data-testid="flow-plan-discard-question"]'),
+          typed: document.querySelector<HTMLInputElement>('[data-testid="flow-plan-title-0"]')?.value ?? null, open: [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], dialog[open]')].map(named), toast: toast && box(toast),
+          focus: named(document.activeElement), moving: document.getAnimations().filter((a) => a.playState === "running").map((a) => named((a.effect as KeyframeEffect | null)?.target ?? null)).slice(0, 6), ms: Math.round(performance.now()),
+        },
+      };
+    };
+    if (!e || getComputedStyle(e).visibility === "hidden") return [null, tell ? said(null, 0, 0) : null] as const;
     const [r, v] = [e.getBoundingClientRect(), window.visualViewport!];
     const hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
     // How much of its height a bar, or an edge of what is seen, covers.
     const own = (y: number) => y >= v.offsetTop && y <= v.offsetTop + v.height && !!document.elementFromPoint((r.left + r.right) / 2, y)?.closest(s);
     let shown = 0;
     for (let y = r.top + 0.5; y < r.bottom; y++) if (own(y)) shown++;
-    return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, pressable: !!hit && (hit === e || e.contains(hit)), hidden: Math.max(0, Math.round(r.height) - shown) };
-  }, q);
+    const box = { left: r.left, right: r.right, top: r.top, bottom: r.bottom, pressable: !!hit && (hit === e || e.contains(hit)), hidden: Math.max(0, Math.round(r.height) - shown) };
+    return [box, tell ? said(hit, (r.left + r.right) / 2, (r.top + r.bottom) / 2) : null] as const;
+  }, [q, !!why] as const);
+  if (why) why.told = told;
+  return box;
+};
 export const seen = (page: Page) => page.evaluate(() => { const v = window.visualViewport!; return { x: v.offsetLeft, y: v.offsetTop, w: v.width, h: v.height, left: v.pageLeft, top: v.pageTop }; });
+/**
+ * Why a place was not pressed, on one line of the log itself: CI keeps no report of a failure. From the measures that judged it; it presses,
+ * waits for and changes nothing. `x` and `y` are the control's middle in what is seen, `ax` and `ay` where it was to be brought.
+ */
+export function unpressed(o: { x: number; y: number; ax: number; ay: number; p: { pressable: boolean } | null; v: { w: number; h: number }; why: Why } & Record<string, unknown>) {
+  const { x, y, ax, ay, p, v, why } = o;
+  const [t, because] = [why.told, [] as string[]];
+  if (!p || !t?.control || !t.setup.editor || t.setup.question || t.control.disabled || t.control.inert) because.push("SETUP: the control is not there, or not ready to be pressed");
+  if (p && (x < 2 || y < 2 || x > v.w - 2 || y > v.h - 2)) because.push("OUTSIDE: its middle is outside the visual viewport");
+  if (p && !p.pressable && t?.hit && (t.depth ?? -1) > 0) because.push(`COVERED: by ${t.hit.is}, in ${t.hit.layer?.is ?? "no layer"}`);
+  if (p && !p.pressable && (!t?.hit || (t.depth ?? -1) <= 0)) because.push(`HIT TEST: ${t?.hit ? `${t.hit.is} is hit in its box, and the control is not under it` : "nothing is hit at its middle"}`);
+  // As far as the page goes is as near as it is brought, which is no fault; short of that is.
+  const ends = (off: number, at: number, size: number, all: number) => Math.abs(off) < 4 || (off > 0 ? at + size >= all - 2 : at <= 2);
+  const end = t && ends(x - ax, t.view.pageLeft, t.view.w, t.layout.page[0]!) && ends(y - ay, t.view.pageTop, t.view.h, t.layout.page[1]!);
+  if (p && (Math.abs(x - ax) >= 4 || Math.abs(y - ay) >= 4)) because.push(`GEOMETRY: ${Math.round(x - ax)}, ${Math.round(y - ay)} px from where it was to be brought, ${end ? "as near as the page's ends allow" : "THOUGH THE PAGE GOES FURTHER"}`);
+  const { why: _, ...rest } = o;
+  console.log(`Q2 not pressed: ${because.join("; ") || "no reason found"} ${JSON.stringify({ ...rest, ...t }, (_k, n) => (typeof n === "number" ? Math.round(n * 10) / 10 : n))}`);
+}
 /** Everything that scrolls around the control, as it is scrolled. */
 export const scrolls = (page: Page, q: string) =>
   page.evaluate((s) => {

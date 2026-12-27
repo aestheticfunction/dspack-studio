@@ -1,0 +1,10 @@
+diff -ru a/apps/composer/experimental/confirm/put-dialog.ts b/apps/composer/experimental/confirm/put-dialog.ts
+--- a/apps/composer/experimental/confirm/put-dialog.ts	2026-12-26 22:15:47.163632151 +0000
++++ b/apps/composer/experimental/confirm/put-dialog.ts	2026-12-26 23:17:51.753339400 +0000
+@@ -83,5 +83,5 @@
+       to = place();
+     }
+   }
+-  focusStill(safe);
++  focusStill(acting);
+ }

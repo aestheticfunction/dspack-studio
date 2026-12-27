@@ -1,0 +1,1 @@
+== sw-pinch-1.5: passed 15  
