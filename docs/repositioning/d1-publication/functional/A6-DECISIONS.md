@@ -1131,3 +1131,34 @@ The product owner accepted CSA-1's closure and authorized **CSA-2, Shared Confir
 | Not authorized | CSA-3's receipts, reopening PJS-1, CSA-4, a merge, a deployment, activation |
 
 Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).
+
+## 44. CSA-2's first CI run failed: one diagnostic commit and one more run (27 December 2026)
+
+Run 52037814039 failed at `74165177` on CSA-1's test `Q2 Discard the outline`, pinched to 3, at both A2UI versions: it pressed none of its six places, and the log did not say why. The work stopped, as section 43 says.
+
+| | Decision |
+|---|---|
+| Authorized | **One test-only diagnostic commit and one new CI run** |
+| Kept | Every assertion, threshold and required press. A run that presses nothing still fails |
+| Not by | Waits, retries or skips; a change to the application, the builds or the workflows |
+| If it passes | The failure is recorded as unexplained and kept for the reliability checkpoint |
+| If it fails | The evidence is kept and the work stops |
+
+It passed at `35803639` (run 52056601705, attempt 1). **The failure stays unexplained.** Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18.2.
+
+## 45. CSA-2 accepted and closed (27 December 2026)
+
+The product owner accepted CSA-2 at `35803639bb6933a828e954b85a2aa9cf223698c9` on the independent review (`a21c5813`, ACCEPT) and authorized the merge of pull request 204, its verification and the closure. Sections 43 and 44 stand as written.
+
+It merged as `efa45d91`, its tree the accepted head's. Main CI passed every job on its first attempt (run 52089938765). Production serves the merge (`a09b9a5d`), its content unchanged. The increment is closed ([CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18).
+
+| | Decision |
+|---|---|
+| **SD-RL-3** | **Accepted as Class 3B, within its documented conditions** |
+| **RV-1** | Addressed in the closure record |
+| **RV-3, RV-4, RV-5** | A8 |
+| **The connected dialogs' verification gaps** | **Requirements for connected-execution readiness, not Pilot A blockers** |
+| CF-N3, the unexplained Q2 failure | The reliability checkpoint |
+| CF-N5; CF-N6 | A8; deferred polish |
+| **After the merge** | GitHub's automatic reviewer posted four comments: SD-N3, SD-N4 and two on the evidence tools. **The owner has not decided on them.** Not corrected |
+| Not authorized | **Connected execution**; CSA-3 or any later increment; activation |

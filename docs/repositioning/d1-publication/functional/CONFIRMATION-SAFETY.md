@@ -1,6 +1,6 @@
 # Confirmation Safety
 
-**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. CSA-1 is implemented, merged and closed too (section 15). No other implementation is authorized.**
+**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. CSA-1 and CSA-2 are implemented, merged and closed too (sections 15 and 16). No other implementation is authorized.**
 
 | | |
 |---|---|
@@ -327,3 +327,7 @@ PJS-1 is accepted, in production and closed ([JOURNEY-DELETION-SAFETY.md](JOURNE
 ## 15. After CSA-1: 26 December 2026
 
 CSA-1 is accepted, merged and closed ([CONFIRMATION-FOUNDATION.md](CONFIRMATION-FOUNDATION.md), section 41). The nine inline controls of its inventory, both discards among them, ask through one shared question in the experimental and local-only builds. Sections 1 to 14 stand as written, and the standard is not changed. **CSA-2 and CSA-3 are not implemented**; CSA-4 stays deferred until after Pilot A.
+
+## 16. After CSA-2: 27 December 2026
+
+CSA-2 is accepted, merged and closed ([CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18). The approval, removal and discard dialogs, and the connected ones, ask through one shared dialog in the experimental and local-only builds. Of section 3's Class 3B, the taps after the safe choice are accepted by the owner within their documented conditions (SD-RL-3). Sections 1 to 15 stand as written, and the standard is not changed. **CSA-3 is not implemented**; CSA-4 stays deferred until after Pilot A.

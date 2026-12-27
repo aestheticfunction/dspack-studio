@@ -1,0 +1,5 @@
+merge and origin/main: efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e, 2026-12-27T09:44:14Z, parents d1a0f92ddb869b528ee083353fb734120652adff 35803639bb6933a828e954b85a2aa9cf223698c9, tree 1519e43da5cd094c3444871c14e5d5b989a876e7
+accepted head: 35803639bb6933a828e954b85a2aa9cf223698c9, tree 1519e43da5cd094c3444871c14e5d5b989a876e7; tested merge bca3b19957de389f9380b9359513d6bab82951c2, the same tree
+independent review: a21c5813681e780397e45c343ff9358dde6f0ff3, ACCEPT; preserved: 115bfc45b29f9b605017acb481c4489ff25385f1
+pull request CI: 52037814039 failure at 7416517733952d2fc3a3703cae2c2225c250e06b; 52056601705 success at the accepted head; each attempt 1. Main CI: 52089938765, attempt 1, success
+production: deployment e26020f2-1cf1-485b-a453-d2d74a6b136a serving a09b9a5d-a709-46c8-a3b5-9b34831e8fc5 at 100% since 2026-12-27T09:46:30Z; before: 1d5a2ee2 serving 867f251b

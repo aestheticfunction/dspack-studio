@@ -1,0 +1,60 @@
+checked (UTC): 2026-12-27T09:43:47Z
+== PR ==
+#204 state open draft true merged false head 35803639bb6933a828e954b85a2aa9cf223698c9 (claude/focused-cori-vf099u) base main d1a0f92ddb869b528ee083353fb734120652adff mergeable true mergeable_state clean commits 11; test merge bca3b19957de389f9380b9359513d6bab82951c2
+reviews: 0; review comments: 0; issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches, by the API ==
+main: d1a0f92ddb869b528ee083353fb734120652adff
+claude/focused-cori-vf099u: 35803639bb6933a828e954b85a2aa9cf223698c9
+claude/beautiful-clarke-jn42c9: a21c5813681e780397e45c343ff9358dde6f0ff3
+d1a0f92d is an ancestor of the accepted head
+6722ec15 is an ancestor of the accepted head
+1bd33c97 is an ancestor of the accepted head
+74165177 is an ancestor of the accepted head
+merge base: d1a0f92ddb869b528ee083353fb734120652adff; commits not on main: 11
+accepted head's tree: 1519e43da5cd094c3444871c14e5d5b989a876e7; a merge into main would give: 1519e43da5cd094c3444871c14e5d5b989a876e7
+tested merge bca3b19957de389f9380b9359513d6bab82951c2 tree 1519e43da5cd094c3444871c14e5d5b989a876e7 parents d1a0f92ddb869b528ee083353fb734120652adff 35803639bb6933a828e954b85a2aa9cf223698c9
+== the independent review ==
+a21c5813681e780397e45c343ff9358dde6f0ff3 parents: 4344d9da3160dd8042a287a221203a91d776bc92; subject: CSA-2 review: add the four CI job logs the ignore rule left out; author date 2026-12-27T08:27:38+00:00
+verdict line: **Verdict: ACCEPT**, wit; names head 35803639bb6933a828e954b85a2aa9cf223698c9, base d1a0f92ddb869b528ee083353fb734120652adff, tested merge bca3b199, tree 1519e43d
+paths its branch changes from main outside its directory: 0
+tracked files: 37; tree 58c19f56e763a889bd9bc5ac35c1ca1894e8815f
+checksums 36/36 OK from a clean extract; files not listed: []
+present at the accepted head: 0 entries
+== what changed ==
+between the failed head 74165177 and the accepted head: e2e/composer-confirmations.spec.ts e2e/confirmations.ts 
+  apps: b27317b5cff0f39057001d136485d7093b2019aa and b27317b5cff0f39057001d136485d7093b2019aa
+  packages: ca1f7a68f0fe1502a7e1aeaeac98a7f041f154a8 and ca1f7a68f0fe1502a7e1aeaeac98a7f041f154a8
+  .github: 92bb660c6c6fad8d3f7a13e4e6370a2d9dd5af80 and 92bb660c6c6fad8d3f7a13e4e6370a2d9dd5af80
+  docs: 74dd1a3f30617c56cf79129f556518b44fcdbda0 and 74dd1a3f30617c56cf79129f556518b44fcdbda0
+after the last application change 1bd33c97, paths outside docs/: e2e/composer-confirm-dialogs.spec.ts e2e/composer-confirmations.spec.ts e2e/confirm-dialogs.ts e2e/confirmations.ts 
+main..accepted head, paths outside docs/:
+   apps/composer/experimental/confirm/confirm-css.ts  |  20 ++
+   .../experimental/confirm/dialog-place.test.ts      | 100 ++++++
+   apps/composer/experimental/confirm/dialog-place.ts |  91 +++++
+   apps/composer/experimental/confirm/dialog.tsx      | 162 +++++++++
+   apps/composer/experimental/confirm/pressed.ts      |   5 +
+   apps/composer/experimental/confirm/put-dialog.ts   |  87 +++++
+   apps/composer/experimental/confirm/put.ts          |   6 +-
+   apps/composer/experimental/confirm/question.tsx    |  37 +-
+   apps/composer/experimental/shell/projects-home.tsx | 137 ++++----
+   apps/composer/experimental/shell/restore-rows.tsx  |  12 +-
+   apps/composer/experimental/shell/shell-ui.tsx      |  13 +-
+   .../experimental/workspace/connected/panel.tsx     |  64 ++--
+   apps/composer/experimental/workspace/library.tsx   | 254 ++++++--------
+   .../experimental/workspace/version-menu.tsx        |   6 +-
+   e2e/composer-confirm-dialogs.spec.ts               | 384 +++++++++++++++++++++
+   e2e/composer-confirmations.spec.ts                 |  73 +++-
+   e2e/composer-local-confirm-dialogs.spec.ts         | 180 ++++++++++
+   e2e/confirm-dialogs.ts                             | 351 +++++++++++++++++++
+   e2e/confirmations.ts                               |  68 +++-
+   playwright.composer-experimental.config.ts         |   4 +-
+   playwright.composer-local.config.ts                |   2 +-
+   21 files changed, 1751 insertions(+), 305 deletions(-)
+review directories: 54, changed: 0
+== CI on the pull request ==
+52056601705 ci 35803639 attempt 1 completed success pull_request 2026-12-27T04:26:10Z
+52037814039 ci 74165177 attempt 1 completed failure pull_request 2026-12-27T01:25:30Z
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

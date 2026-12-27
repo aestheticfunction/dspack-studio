@@ -1,0 +1,31 @@
+Running 28 tests using 2 workers
+[1/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Approve, the Checks tab 390x844 tap
+[2/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Approve, the bar 390x844 tap
+[3/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Approve a draft, the phone's sheet 390x844 tap
+[4/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Discard draft…, the version menu 390x844 tap
+[5/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Remove…, a project's menu 390x844 tap
+[6/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Remove what was copied 390x844 tap
+[7/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 390x844 tap › R1 Remove from the list 390x844 tap
+[8/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Approve, the Checks tab 1440x900 mouse
+[9/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Approve, the bar 1440x900 mouse
+[10/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Approve a draft, the phone's sheet 1440x900 mouse
+[11/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Discard draft…, the version menu 1440x900 mouse
+[12/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Remove…, a project's menu 1440x900 mouse
+[13/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Remove what was copied 1440x900 mouse
+[14/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:151:9 › R1 1440x900 mouse › R1 Remove from the list 1440x900 mouse
+[15/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the Checks tab 390x844 keys
+[16/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve, the bar 390x844 keys
+[17/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Approve a draft, the phone's sheet 390x844 keys
+[18/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Discard draft…, the version menu 390x844 keys
+[19/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove…, a project's menu 390x844 keys
+[20/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove what was copied 390x844 keys
+[21/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:296:7 › R3 Remove from the list 390x844 keys
+[22/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve, the Checks tab 390x844 tap gap 0
+[23/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve, the bar 390x844 tap gap 0
+[24/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Approve a draft, the phone's sheet 390x844 tap gap 0
+[25/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Discard draft…, the version menu 390x844 tap gap 0
+[26/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove…, a project's menu 390x844 tap gap 0
+[27/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove what was copied 390x844 tap gap 0
+[28/28] [rv-1.0] › e2e/rv-dialogs.spec.ts:379:9 › R4 390x844 tap 0 › R4 Remove from the list 390x844 tap gap 0
+  28 passed (1.8m)
+RUN-DONE
