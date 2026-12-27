@@ -20,7 +20,10 @@ for (const [size, how] of [["390x844", "tap"], ["1440x900", "mouse"]] as const)
         await watched(page);
         const before = await stored(page);
         const reached: string[] = [];
+        const asked = d.show ? '[data-testid="version-select"], [data-testid^="project-menu-"]' : d.opener;
+        let on = "";
         for (const down of d.scrolls && !d.show ? [0.3, 0.6] : [0]) {
+          if (!(await page.locator(asked).count())) break;
           if (down) await brought(page, d.opener, down);
           for (const [n, gap] of [[2, 0], [3, 40], [6, 90]] as const) {
             if (await page.locator("dialog[open], [role=menu]").count()) await page.keyboard.press("Escape");
@@ -29,13 +32,16 @@ for (const [size, how] of [["390x844", "tap"], ["1440x900", "mouse"]] as const)
             await hits(page);
             await pressed(page, cdp, how, (s.left + s.right) / 2, (s.top + s.bottom) / 2, n, gap, 0);
             await frames(page, 4);
-            reached.push(...(await hits(page)).filter((h) => h !== "-"));
-            if (!(await page.locator(d.opener).count()) && !d.show) break;
+            const now = (await hits(page)).filter((h) => h !== "-");
+            reached.push(...now);
+            on ||= now.length > 1 ? `${n} presses, ${gap} ms apart` : "";
+            await page.waitForTimeout(400);
+            if (!(await page.locator(asked).count())) break; // what they reached took the page elsewhere
           }
         }
         await page.waitForTimeout(400);
         const changed = (await stored(page)) !== before;
-        appendFileSync(process.env.SAFE_OUT!, JSON.stringify({ name, size, how, reached: [...new Set(reached.map((r) => r.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/, "<id>")))], changed, acted: await d.acted(page) }) + "\n");
-        expect(await d.acted(page)).toBe(false);
+        appendFileSync(process.env.SAFE_OUT!, JSON.stringify({ name, size, how, reached: [...new Set(reached.map((r) => r.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/, "<id>")))], changed, first: on }) + "\n");
+        expect(reached.some((h) => d.acting.includes(`"${h}"`) || h.startsWith("project-delete-confirm-")), "the acting button").toBe(false);
       });
   });

@@ -81,6 +81,17 @@ async function draft(page: Page, size: string) {
 const opened = async (menu: Locator) => {
   if ((await menu.getAttribute("aria-expanded")) !== "true") await menu.evaluate((e) => (e as HTMLElement).click());
 };
+/** Projects' picture is drawn later than the page, taller than the place kept for it, and moves what is under it. */
+export const pictured = (page: Page) => expect(page.locator(".ph-art-wait")).toHaveCount(0, { timeout: 30_000 });
+/** What is stored, once nothing more of what was done is still being stored. */
+export async function settledStore(page: Page) {
+  for (let [last, i] = [await stored(page), 0]; ; i++) {
+    await page.waitForTimeout(350);
+    const now = await stored(page);
+    if (now === last || i > 20) return now;
+    last = now;
+  }
+}
 const standing = (page: Page) => page.getByTestId("version-status").getAttribute("data-standing", { timeout: 1_000 }).catch(() => null);
 const approve = { dialog: id("approve-confirm"), acting: id("approve-confirm-button"), safe: `${id("approve-confirm")} button:not(${id("approve-confirm-button")})` };
 const restores = { dialog: id("restore-remove-dialog"), acting: id("restore-remove-confirm"), safe: `${id("restore-remove-dialog")} button:not(${id("restore-remove-confirm")})` };
@@ -159,6 +170,7 @@ export const DIALOGS: Record<string, Dialog> = {
       await toProjects(page);
       await newProject(page, "Goes");
       await toProjects(page);
+      await pictured(page);
     },
     show: async (page) => {
       await opened(page.locator('[data-testid^="project-menu-"]').first());
@@ -196,8 +208,7 @@ export const DIALOGS: Record<string, Dialog> = {
       });
       await restoreThroughChooser(page, asUpload("Pilot copy", text));
       await expect(page.getByTestId("restore-row-did-not-finish")).toBeVisible({ timeout: 30_000 });
-      // The page's picture is drawn later than the page, taller than the place kept for it, and moves the rows under it.
-      await expect(page.locator(".ph-art-wait")).toHaveCount(0, { timeout: 30_000 });
+      await pictured(page);
       expect(newIds(before, await storedKeys(page)).length).toBe(1);
     },
     opener: '[data-testid^="restore-remove-"]:not([data-testid="restore-remove-confirm"]):not([data-testid="restore-remove-dialog"])',
@@ -219,6 +230,7 @@ export const DIALOGS: Record<string, Dialog> = {
       await page.reload();
       await toProjects(page);
       await expect(page.getByTestId("restore-row-content-missing")).toBeVisible({ timeout: 30_000 });
+      await pictured(page);
     },
     opener: '[data-testid^="restore-unlist-"]',
     ...restores,
@@ -288,8 +300,8 @@ export async function repeated(page: Page, d: Dialog, how: "mouse" | "tap", down
     await show();
     const p = await boxOf(page, d.opener);
     if (!p?.pressable) continue;
-    // Once, slowly: it asks, and the acting button is clear from its first moment.
-    await page.evaluate(([a, q]) => (window as unknown as { look: (a: string, b: DOMRect) => void }).look(a!, document.querySelector(q!)!.getBoundingClientRect()), [d.acting, d.opener]);
+    // Once, slowly: it asks, and the acting button is clear from its first moment. Looked for until it has been seen, however late a busy machine presses.
+    await page.evaluate(([a, q]) => (window as unknown as { look: (a: string, b: DOMRect, frames: number) => void }).look(a!, document.querySelector(q!)!.getBoundingClientRect(), 3_000), [d.acting, d.opener]);
     // Where it, or the button of the menu it is in, stands: content that arrives above it changes how far the page is scrolled, and not this.
     const stands = d.show ? `[data-testid^="${d.back}"]` : d.opener;
     const at = () => boxOf(page, stands).then((b) => b && [Math.round(b.left), Math.round(b.top)]);
@@ -299,6 +311,7 @@ export async function repeated(page: Page, d: Dialog, how: "mouse" | "tap", down
     await page.waitForTimeout(120);
     opened++;
     const closest = (await saw(page)).sort((a, b) => Math.max(a.aside, a.away) - Math.max(b.aside, b.away))[0];
+    await page.evaluate(() => (window as unknown as { look: (a: string, b: null) => void }).look("", null));
     if (closest) near.push(Math.max(closest.aside, closest.away));
     if (!closest || near.at(-1)! < CLEAR) wrong.push({ down, clearance: closest ?? "never seen" });
     const v = await seen(page);

@@ -21,7 +21,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { appendFileSync } from "node:fs";
 import { expect, test } from "./a2ui-version";
-import { DIALOGS, aimed, ask, focused, keep, open, projects, repeated, stored } from "./confirm-dialogs";
+import { DIALOGS, aimed, ask, focused, keep, open, pictured, projects, repeated, settledStore, stored } from "./confirm-dialogs";
 import { CLEAR, REACH, boxOf, brought, dataFields, frames, hits, id, pressed, projectDraft, seen, watched } from "./confirmations";
 import { toProjects } from "./a6-3b";
 import { newProject } from "./v5";
@@ -171,6 +171,7 @@ test.describe("a page pinched larger, acted on", () => {
           await newProject(page, `Another ${i}`);
           await toProjects(page);
         }
+        if (others) await pictured(page);
         const count = (await projects(page)).length;
         const cdp = await page.context().newCDPSession(page);
         await watched(page);
@@ -192,8 +193,7 @@ test.describe("a page pinched larger, acted on", () => {
         await hits(page);
         await pressed(page, cdp, "tap", a.x, a.y, 6, 90, 0, REACH / pinch);
         await expect.poll(async () => (others ? (await projects(page)).length === count - 1 : d.acted(page)), { message: "it acts" }).toBe(true);
-        await page.waitForTimeout(350);
-        const settledAt = await stored(page);
+        const settledAt = await settledStore(page);
         expect(settledAt).not.toBe(before);
         for (let i = 0; i < 3; i++) await pressed(page, cdp, "tap", a.x, a.y, 1, 0, 0, REACH / pinch);
         await frames(page, 3);
@@ -338,8 +338,7 @@ for (const [size, how, n, gap] of [["390x844", "tap", 6, 60], ["1440x900", "mous
         }
         await expect(page.locator(d.dialog), "answered").toHaveCount(0, { timeout: 30_000 });
         await expect.poll(() => d.acted(page), { message: "it acts" }).toBe(true);
-        await page.waitForTimeout(350);
-        const settledAt = await stored(page);
+        const settledAt = await settledStore(page);
         expect(settledAt).not.toBe(before);
         if (how === "tap" || how === "mouse") {
           // Then more, later, at every part of the place it stood, its edges and a tap's reach outside them included.

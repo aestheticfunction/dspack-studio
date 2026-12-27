@@ -1,0 +1,14 @@
+Approve, the Checks tab    A2UI 0.9.1  10 entries, 2301 characters at main; 10, 2301 here: the same
+Approve, the bar           A2UI 0.9.1  10 entries, 2299 characters at main; 10, 2299 here: the same
+Approve a draft, the phone's sheet A2UI 0.9.1  9 entries, 14237 characters at main; 9, 14237 here: the same
+Discard draft…, the version menu A2UI 0.9.1  8 entries, 7629 characters at main; 8, 7629 here: the same
+Remove…, a project's menu  A2UI 0.9.1  4 entries, 348 characters at main; 4, 348 here: the same
+Remove what was copied     A2UI 0.9.1  11 entries, 10839 characters at main; 11, 10839 here: the same
+Remove from the list       A2UI 0.9.1  10 entries, 10998 characters at main; 10, 10998 here: the same
+Approve, the Checks tab    A2UI 1.0  11 entries, 3130 characters at main; 11, 3130 here: the same
+Approve, the bar           A2UI 1.0  11 entries, 3128 characters at main; 11, 3128 here: the same
+Approve a draft, the phone's sheet A2UI 1.0  9 entries, 14980 characters at main; 9, 14980 here: the same
+Discard draft…, the version menu A2UI 1.0  8 entries, 8390 characters at main; 8, 8390 here: the same
+Remove…, a project's menu  A2UI 1.0  5 entries, 1181 characters at main; 5, 1181 here: the same
+Remove what was copied     A2UI 1.0  12 entries, 11672 characters at main; 12, 11672 here: the same
+Remove from the list       A2UI 1.0  11 entries, 11831 characters at main; 11, 11831 here: the same

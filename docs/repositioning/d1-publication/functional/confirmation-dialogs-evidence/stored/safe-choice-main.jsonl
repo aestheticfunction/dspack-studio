@@ -1,0 +1,7 @@
+{"name":"Approve, the Checks tab","size":"390x844","how":"tap","reached":["approve-confirm Cancel"],"changed":false,"first":""}
+{"name":"Approve, the bar","size":"390x844","how":"tap","reached":["approve-confirm Cancel"],"changed":false,"first":""}
+{"name":"Approve a draft, the phone's sheet","size":"390x844","how":"tap","reached":["approve-confirm Cancel"],"changed":false,"first":""}
+{"name":"Discard draft…, the version menu","size":"390x844","how":"tap","reached":["discard-confirm Keep the draft"],"changed":false,"first":""}
+{"name":"Remove…, a project's menu","size":"390x844","how":"tap","reached":["project-remove-dialog Keep it","project-open-<id>"],"changed":false,"first":"2 presses, 0 ms apart"}
+{"name":"Remove what was copied","size":"390x844","how":"tap","reached":["restore-remove-dialog Keep it","restore-finish-<id>"],"changed":true,"first":"2 presses, 0 ms apart"}
+{"name":"Remove from the list","size":"390x844","how":"tap","reached":["restore-remove-dialog Keep it","project-open-<id>"],"changed":false,"first":"2 presses, 0 ms apart"}

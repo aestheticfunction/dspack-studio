@@ -1,0 +1,148 @@
+The final spec (114 tests) on main's experimental artifact, A2UI 0.9.1, from Playwright's JSON reports (one shard's text output was cut off as it ended).
+The two M2 failures that are TypeErrors are taps that approved: the control the test goes on to is gone, and its page shows "Approved on this device".
+total {'failed': 69, 'passed': 45}
+  M1: {'failed': 14, 'passed': 16}
+  M2: {'failed': 10}
+  M3: {'failed': 16}
+  M4: {'passed': 21, 'failed': 14}
+  M5: {'failed': 1}
+  M6: {'failed': 8, 'passed': 6}
+  M7: {'passed': 2, 'failed': 6}
+✘ M1 Approve, the Checks tab 320x568 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happ
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Approve, the Checks tab 360x320 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happ
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Approve, the Checks tab 844x390 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happ
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Discard draft…, the version menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, not
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove from the list 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove from the list 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove from the list 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove what was copied 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happe
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove what was copied 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happe
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove what was copied 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happe
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove…, a project's menu 1440x900 mouse (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove…, a project's menu 320x568 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing ha
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove…, a project's menu 390x844 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing ha
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M1 Remove…, a project's menu 844x390 tap (IS-RL-12; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing ha
+    Error: where a press acted, or the acting button was nearer than 36 px or not seen
+✘ M2 Approve a draft, the phone's sheet 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Approve, the Checks tab 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what
+    TypeError: Cannot read properties of null (reading 'left')
+✘ M2 Approve, the Checks tab 390x844 pinched to 3 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what
+    TypeError: Cannot read properties of null (reading 'left')
+✘ M2 Approve, the bar 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC12): tapped again and again wherever it is in what is see
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Discard draft…, the version menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it i
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Remove from the list 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what is
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Remove what was copied 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what 
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Remove what was copied 390x844 pinched to 3 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in what 
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Remove…, a project's menu 390x844 pinched to 1.5 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in 
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M2 Remove…, a project's menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC12): tapped again and again wherever it is in wh
+    Error: where a tap acted, or the acting button was nearer than 36 px or could not be found
+✘ M3 Approve a draft, the phone's sheet 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive techn
+    Error: the consequence is given
+✘ M3 Approve a draft, the phone's sheet 568x320 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive techn
+    Error: the consequence is given
+✘ M3 Approve a draft, the phone's sheet 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive techn
+    Error: the consequence is given
+✘ M3 Approve, the Checks tab 360x320 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is gi
+    Error: the consequence is given
+✘ M3 Approve, the Checks tab 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is gi
+    Error: the consequence is given
+✘ M3 Approve, the Checks tab 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is gi
+    Error: the consequence is given
+✘ M3 Approve, the bar 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given
+    Error: the consequence is given
+✘ M3 Approve, the bar 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given
+    Error: the consequence is given
+✘ M3 Discard draft…, the version menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technol
+    Error: expect(locator).toBeFocused() failed
+✘ M3 Discard draft…, the version menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technol
+    Error: expect(locator).toBeFocused() failed
+✘ M3 Remove from the list 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given
+    Error: Tab
+✘ M3 Remove from the list 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given
+    Error: tall enough for a finger
+✘ M3 Remove what was copied 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is giv
+    Error: Tab
+✘ M3 Remove what was copied 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is giv
+    Error: tall enough for a finger
+✘ M3 Remove…, a project's menu 390x844 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is 
+    Error: Tab
+✘ M3 Remove…, a project's menu 740x360 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is 
+    Error: tall enough for a finger
+✘ M4 Approve a draft, the phone's sheet 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and w
+    Error: the focus has a named place
+✘ M4 Approve a draft, the phone's sheet 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and wh
+    Error: the focus has a named place
+✘ M4 Approve, the Checks tab 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows
+    Error: the focus has a named place
+✘ M4 Approve, the Checks tab 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows 
+    Error: the focus has a named place
+✘ M4 Approve, the bar 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is 
+    Error: the focus has a named place
+✘ M4 Approve, the bar 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is n
+    Error: the focus has a named place
+✘ M4 Approve, the bar 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it
+    Error: it acts
+✘ M4 Remove from the list 1440x900 Space 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it
+    Error: the focus is not given back to what asked
+✘ M4 Remove from the list 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it
+    Error: the focus is not given back to what asked
+✘ M4 Remove from the list 390x844 Enter 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it 
+    Error: the focus is not given back to what asked
+✘ M4 Remove from the list 390x844 Enter held 1 times (CSA-AC6, AC9): the acting button acts at once, once, and what follow
+    Error: the focus is not given back to what asked
+✘ M4 Remove from the list 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is
+    Error: the focus is not given back to what asked
+✘ M4 Remove what was copied 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it 
+    Error: the controls that came to its place
+✘ M4 Remove…, a project's menu 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows 
+    Error: the controls that came to its place
+✘ M5 (CSA-AC8; S7): a question open in the inspector is cancelled when the version menu's Discard draft… asks, and an edit
+    Error: one question at a time
+✘ M6 Approve a draft, the phone's sheet 320x568, letters 1.2 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Approve, the Checks tab 320x568, letters 1.2 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Approve, the Checks tab 390x844, letters 0.6 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Discard draft…, the version menu 320x568, letters 1.2 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Remove from the list 390x844, letters 0.6 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Remove what was copied 390x844, letters 0.6 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Remove…, a project's menu 320x568, letters 1.2 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M6 Remove…, a project's menu 390x844, letters 0.6 px further apart: as M1
+    Error: expect(received).toEqual(expected) // deep equality
+✘ M7 Approve, the bar 390x844 pinched to 2 (IS-RL-11; CSA-AC2, AC6): once it has acted what is seen does not move, and tap
+    Error: what is seen is where it was
+✘ M7 Discard draft…, the version menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does n
+    Error: the controls that came to its place
+✘ M7 Remove from the list 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does not move, and
+    Error: what is seen is where it was
+✘ M7 Remove what was copied 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does not move, a
+    Error: what is seen is where it was
+✘ M7 Remove…, a project's menu 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does not move
+    Error: the controls that came to its place
+✘ M7 Remove…, a project's menu, of five 390x844 pinched to 2 (IS-RL-12; CSA-AC2, AC6): once it has acted what is seen does
+    Error: the controls that came to its place

@@ -300,7 +300,7 @@ export const CONTROLS: Record<string, Control> = {
 /** Record every press that arrives, by the control it reached ("-": none); and what the acting button does from the moment it is there. */
 export async function watched(page: Page) {
   await page.evaluate(() => {
-    const w = window as unknown as { hits: string[]; look: (acting: string, pressed: DOMRect | null) => void; saw: Array<Record<string, unknown>> };
+    const w = window as unknown as { hits: string[]; look: (acting: string, pressed: DOMRect | null, frames?: number) => void; saw: Array<Record<string, unknown>> };
     w.hits = [];
     w.saw = [];
     document.addEventListener(
@@ -312,7 +312,7 @@ export async function watched(page: Page) {
       true,
     );
     let stop = () => {};
-    w.look = (acting, p) => {
+    w.look = (acting, p, frames = 14) => {
       stop();
       w.saw = [];
       if (!p) return;
@@ -328,7 +328,7 @@ export async function watched(page: Page) {
       const seen = new MutationObserver(at);
       seen.observe(document.body, { childList: true, subtree: true, attributes: true });
       document.addEventListener("scroll", at, true);
-      let left = 14;
+      let left = frames;
       const frame = () => (at(), left-- > 0 ? requestAnimationFrame(frame) : stop());
       stop = () => {
         seen.disconnect();

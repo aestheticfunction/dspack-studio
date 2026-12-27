@@ -1,0 +1,11 @@
+== ex10-ci: passed 406  failed 1  skipped 3  
+  ✘   41 composer-interaction-readiness.spec.ts:1120:5 › RU-RL-1: a check for unfinished restores that rejects is said, never left busy › K6 shadcn (RL1-AC7, control): with no fault, Check again says "Che
+
+Drawn with CI's fonts. The specs: those of dialog-openers-a2ui-0.9.1.txt that the configuration runs at A2UI 1.0.
+K6 failed with the machine at a load of 19 on 4 cores: the app was not there within 5 seconds of a load. Again, 6 times each, side by side:
+here:   6 passed (1.6m)
+main:   6 passed (1.7m)
+Skipped, by the specs' own conditions at A2UI 1.0:
+  -   86 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:96:5 › C1: Create draft is reachable whenever a composition has no draft › without the 1.0 fixture's approvals › a withdrawn version without a draft: Create draft from the menu, and the version stays withdrawn
+  -   96 [composer-experimental-a2ui-1.0] › e2e/composer-d11a-remediation.spec.ts:366:3 › copy refinements › Agents view: a version approved on this device says so
+  -  111 [composer-experimental-a2ui-1.0] › e2e/composer-d11a.spec.ts:360:3 › D1.1a acceptance › AC17: a fresh device sees the sample's approvals as the sample's, and Hotel search v1's private-input refusal

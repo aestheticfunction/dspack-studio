@@ -1,0 +1,2 @@
+== sw-ci-fonts-a2ui-1.0: passed 113  failed 1  
+  ✘  13 composer-confirm-dialogs.spec.ts:71:7 › other fonts › M6 Remove what was copied 390x844, letters 0.6 px further apart: as M1 (27.0s)

@@ -1,6 +1,7 @@
 == m10-g: passed 52  failed 1  
   ✘   5 composer-confirm-dialogs.spec.ts:213:5 › M3 Approve, the Checks tab 360x320 (CSA-AC5, AC10): Enter, Space, Escape, the focus, and what assistive technology is given (8.7s)
 Its limit was wrong for A2UI 1.0's shorter words (8 px do not fit, not 20 or more); corrected, and again:
+== m10-g2: passed 1
 ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-confirm-dialogs.spec.ts:312:7 › mouse 6 › M4 Approve a draft, the phone's sheet 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.9s)
 ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-confirm-dialogs.spec.ts:54:7 › 568x320, by tap, 1 › M1 Approve a draft, the phone's sheet 568x320 tap (IS-RL-11; CSA-AC1, AC3, AC4): pressed again and again at one place, nothing happens (8.0s)
 ✓   2 [composer-experimental-a2ui-1.0] › e2e/composer-confirm-dialogs.spec.ts:312:7 › mouse 6 › M4 Discard draft…, the version menu 1440x900 mouse 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed (5.0s)

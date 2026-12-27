@@ -11,6 +11,6 @@ case $2 in
     CSA_CPU=4 CSA_SIZES='[["390x844","tap",[0.35,0.65]],["1440x900","mouse",[0.5]]]' run cpu-4 5850 "M1 " ;;
  e) CSA_PINCH='[1.5]' run pinch-1.5 5860 "M2 |M7 "; CSA_PINCH='[3]' run pinch-3 5870 "M2 |M7 " ;;
  f) export FONTCONFIG_FILE=$S/fc/ci.conf # drawn as CI draws it: DejaVu and Liberation only
-    run ci-fonts 5880 "M1 .*(320x568|390x844|844x390)|M3 |M7 " ;;
- g) FONTCONFIG_FILE=$S/fc/ci.conf PROJECT=composer-experimental-a2ui-1.0 run ci-fonts-a2ui-1.0 5890 "M1 .*(320x568|390x844)|M3 .*390x844|M7 " ;;
+    run ci-fonts 5880 "M[1-7] " ;; # the whole spec, as it ended
+ g) FONTCONFIG_FILE=$S/fc/ci.conf PROJECT=composer-experimental-a2ui-1.0 run ci-fonts-a2ui-1.0 5890 "M[1-7] " ;;
 esac
