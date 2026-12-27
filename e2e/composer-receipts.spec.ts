@@ -41,7 +41,7 @@ const note = (info: { project: { name: string } }, o: Record<string, unknown>) =
 };
 /** Which of section 6's counts, gaps and holds a sequence gets is turned by this, so that a sweep (CSA_TURN=1, 2, …) makes other combinations than the suite's. */
 const TURN = Number(process.env.CSA_TURN ?? 0);
-const SIZES = JSON.parse(process.env.CSA_SIZES ?? '[["320x568","tap",[0.15,0.8]],["390x844","tap",[0.3,0.7]],["844x390","tap",[0.4,0.7]],["768x1024","tap",[0.3,0.6]],["1440x900","mouse",[0.2,0.6]]]') as Array<[string, How, number[]]>;
+const SIZES = JSON.parse(process.env.CSA_SIZES ?? '[["320x568","tap",[0.15,0.8]],["390x844","tap",[0.3,0.7]],["360x640","tap",[0.2,0.8]],["844x390","tap",[0.4,0.7]],["768x1024","tap",[0.3,0.6]],["1440x900","mouse",[0.2,0.6]]]') as Array<[string, How, number[]]>;
 
 /* ================================================================== the two lists */
 
