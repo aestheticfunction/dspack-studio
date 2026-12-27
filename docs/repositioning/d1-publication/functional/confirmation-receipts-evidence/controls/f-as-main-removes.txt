@@ -1,0 +1,45 @@
+# Negative control f-as-main-removes
+# Taken out: Remove acts as main's does: by where the example was drawn, and its row stays until the edit is applied (editors.tsx: no receipt in the step of the press; the position, not the id).
+# Built from the candidate's source with only this changed; exit 0; 32 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx
+index c3a8bb49..3ad009f6 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx
+@@ -288,14 +288,13 @@ export function ExamplesEditor({
+     const mine = live.length > 1 ? take<Scenario>(shown, shown.findIndex((x) => !x.receipt && x.key === s.id), null) : null;
+     if (!mine) return;
+     const gone: GoneExample = { ...mine, name, pressed: pressedIn(control, control.closest("li")) };
+-    exampleReceipts.change(owner, (h) => [...h, gone]);
+     const at = live.findIndex((x) => x.id === s.id);
+     const next = selected?.id === s.id ? live[at === 0 ? 1 : at - 1]!.id : null;
+     const got: { kept: Scenario | null } = { kept: null };
+     const { err, stopped } = await tried((d) => {
+       // By its id, in the draft as it is now, never by where it was drawn: a press that arrives before the list is drawn again finds it gone.
+-      const i = d.scenarios.findIndex((x) => x.id === s.id);
+-      if (i < 0 || d.scenarios.length <= 1) throw new NotDone();
++      const i = at;
++      if (i >= d.scenarios.length || d.scenarios.length <= 1) throw new NotDone();
+       got.kept = structuredClone(d.scenarios[i]!);
+       d.scenarios.splice(i, 1);
+     });
+@@ -307,7 +306,7 @@ export function ExamplesEditor({
+       return;
+     }
+     // Removed: the whole example is kept, and can be put back.
+-    change(gone.n, (r) => ({ ...r, item: got.kept }));
++    exampleReceipts.change(owner, (h) => [...h, { ...gone, item: got.kept }]);
+     if (next) select(next);
+   };
+   const back = async (r: GoneExample, button: HTMLElement, byKey: boolean) => {
+# Run: the tests named by /R1 an example (1440x900|390x844|320x568) (mouse|tap)/, against this build
+Running 3 tests using 3 workers
+  ✓  2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.9s)
+  ✓  3 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.5s)
+  ✓  1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (8.4s)
+  3 passed (9.1s)
+exit 0
+# What each case observed (JSON lines):
+{"project":"composer-experimental","p":"R1","name":"an example","size":"320x568","how":"tap","tried":[[2,0,0],[3,0,0],[6,10,0],[2,20,0],[3,30,40],[6,40,40]],"missed":0,"clear":39,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"1440x900","how":"mouse","tried":[[6,10,0],[2,20,40],[3,30,40],[6,40,80],[2,60,80],[3,90,0]],"missed":0,"clear":58,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"390x844","how":"tap","tried":[[6,150,0],[2,250,0],[3,350,0],[6,0,0],[2,0,40]],"missed":1,"clear":193.9,"wrong":[]}

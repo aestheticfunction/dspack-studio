@@ -1,0 +1,28 @@
+# Negative control a-not-held
+# Taken out: The receipt is not held where its item was pressed while the list around it changes (receipt.tsx: `kept` starts false).
+# Built from the candidate's source with only this changed; exit 0; 42 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx
+index a6e8c41f..3fb30439 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx
+@@ -78,7 +78,7 @@ export function Receipt({ n, words, notes, refused, pressed, back, backName, bac
+   const button = useRef<HTMLButtonElement>(null);
+   const [stood, setStood] = useState<Stood | null>(null);
+   /** Just taken: it is kept where its item was pressed. Drawn again later (the outline shown again), it stands where the list puts it. */
+-  const [kept, setKept] = useState(() => !!pressed && !told.has(n));
++  const [kept, setKept] = useState(false);
+   const held = useRef<{ scroller: HTMLElement; top: number } | null>(null);
+   useSeenHeld(kept);
+   useLayoutEffect(() => {
+# Run: the tests named by /R1 an example (1440x900|390x844|320x568) (mouse|tap)/, against this build
+Running 3 tests using 3 workers
+  ✓  1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.8s)
+  ✓  2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (8.6s)
+  ✓  3 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (9.3s)
+  3 passed (10.4s)
+exit 0
+# What each case observed (JSON lines):
+{"project":"composer-experimental","p":"R1","name":"an example","size":"320x568","how":"tap","tried":[[2,0,0],[3,0,0],[6,10,0],[2,20,0],[3,30,40],[6,40,40]],"missed":0,"clear":39,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"1440x900","how":"mouse","tried":[[3,60,40],[6,90,40],[2,150,80],[3,250,80],[6,350,0],[2,0,0]],"missed":0,"clear":58,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"390x844","how":"tap","tried":[[6,150,0],[2,250,0],[3,350,0],[6,0,0],[2,0,40]],"missed":1,"clear":193.9,"wrong":[]}

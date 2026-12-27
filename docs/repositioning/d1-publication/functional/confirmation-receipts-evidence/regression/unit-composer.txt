@@ -1,0 +1,352 @@
+> composer@0.1.0 test /home/user/dspack-studio/apps/composer
+> node scripts/demo-assets.mjs && vitest run --passWithNoTests
+[composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+ ✓ experimental/portability/a6-2-isolation.test.ts (12 tests) 50ms
+ ✓ experimental/workspace/storage.test.ts (20 tests) 969ms
+   ✓ what is never stored > after a real Library session with a synthetic sensitive value typed, storage holds no value, id, event or commitment  308ms
+   ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  420ms
+ ✓ experimental/workspace/task-journeys.test.ts (29 tests) 10740ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-succeeds  606ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails-then-retries  364ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails  338ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-none-found  355ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-refused-by-rule  364ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-not-started  329ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-succeeds  640ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails-then-retries  553ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails  591ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-unknown  571ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-pending  554ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-wrong-entity  604ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-cancelled  543ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-not-approved  523ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-already-converted  499ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-invalid-project  523ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-lookup-unexpected  521ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-lookup-unacceptable  591ms
+ ✓ experimental/workspace/l2-in-flight.test.ts (84 tests) 17104ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads  385ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  629ms
+   ✓ L-2 · astryx at A2UI 1.0 > A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized  332ms
+   ✓ L-2 · astryx at A2UI 1.0 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  543ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads  333ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  539ms
+   ✓ L-2 · shadcn at A2UI 1.0 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  547ms
+ ✓ experimental/workspace/tasks.test.ts (21 tests) 9561ms
+   ✓ the planner interface > a planner that proposes an undeclared step or a version the catalog does not hold is refused in a real run  786ms
+   ✓ Convert an estimate to a project, through the governed host > a successful conversion: approved estimate reviewed, project configured, conversion confirmed and created; completed from evidence  605ms
+   ✓ Convert an estimate to a project, through the governed host > an estimate that is not approved, or already converted, cannot be converted: the precondition is recorded and the task does not proceed  571ms
+   ✓ Convert an estimate to a project, through the governed host > missing or invalid configuration: required fields refused by the host; a past date or an existing name refused by the tool  689ms
+   ✓ Convert an estimate to a project, through the governed host > unexpected and unacceptable lookup data: shown as the data decides, or refused by the composition's own rules  728ms
+   ✓ Convert an estimate to a project, through the governed host > cancellation before commitment: nothing is committed, the screen becomes a record, and the task reads cancelled  537ms
+   ✓ Convert an estimate to a project, through the governed host > failed, pending and unknown outcomes: failed allows a new confirmation; pending and unknown wait; each reads as such  1142ms
+   ✓ Convert an estimate to a project, through the governed host > withdrawal mid-session: nothing new runs; a completed outcome stays completed after a later withdrawal  1132ms
+   ✓ completeness: no false positives > every composition passes its design checks, yet a success for a different estimate does not complete the task  500ms
+   ✓ completeness: no false positives > a commitment recovered from an earlier run, settled in this one, is not this run's evidence  737ms
+   ✓ completeness: no false positives > a run started midway: its synthetic prerequisites are shown, never counted  590ms
+   ✓ completeness: no false positives > the hotel task completes only on its reservation's success, correlated to the chosen hotel  341ms
+   ✓ completeness: no false positives > the evaluator is read-only: evaluating changes nothing in the run or the trace  609ms
+   ✓ no eligible composition for a capability step > the run stops at that step; the screen before it becomes a record; nothing is used in its place  421ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts (98 tests) 26583ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  349ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  393ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  339ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  317ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  304ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  311ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  346ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  402ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  352ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  315ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  413ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  349ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  301ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  331ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  307ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  323ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  303ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  314ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  335ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  325ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  321ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  310ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  307ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  327ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  314ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  329ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  322ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  305ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  588ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  338ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  346ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  589ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  328ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  323ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  326ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  341ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  338ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  635ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  362ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  329ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  302ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  306ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  329ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  770ms
+   ✓ the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected  438ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again  336ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again  309ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved  313ms
+   ✓ N18+ · no partial mutation, and what a session without device storage keeps > a discard whose draft removal cannot be stored keeps the provenance: after a reload the draft is back, still blocked, and cannot be approved  335ms
+ ✓ experimental/workspace/session.test.ts (50 tests) 8804ms
+   ✓ declared-phrase matching (T1, decision J1) > returns what was not read, and the agent says it was not read  489ms
+   ✓ read-only preflight (T2) > before a run: whether it can start, which composition blocks it and why, and where to fix it; records nothing  427ms
+   ✓ the hotel journey, through one governed host > search, results and confirmation: discovery chooses each exact version; typed values are validated with their labels; the data chooses each state  314ms
+   ✓ the hotel journey, through one governed host > governed refusal and empty results: one hotel is refused by the rule in the agent's words; none shows the empty state  365ms
+   ✓ the hotel journey, through one governed host > unexpected next data: shown as the data chooses, never as the intent says, compared with the intent, and said  444ms
+   ✓ private values after accepted use (T6, decision J6) > a validation refusal before acceptance keeps the screen, so the person can correct it  373ms
+   ✓ consequential actions, synthetic outcomes only > a failed outcome: you can try again, on a new screen with a new key  363ms
+   ✓ consequential actions, synthetic outcomes only > an unknown outcome waits and is reconciled; a pending one survives a reload settle-only and refuses a second reservation  750ms
+   ✓ authorization throughout the session > withdrawal after discovery and initial resolution, while the screen is shown: nothing on it runs, and nothing replaces it  374ms
+   ✓ authorization throughout the session > a withdrawal while the canvas shows a screen applies as soon as the session is told, before anything is pressed  307ms
+   ✓ authorization throughout the session > a withdrawal while the tool runs or the next screen is prepared: that screen is never exposed  327ms
+   ✓ authorization throughout the session > stale authorization after a restoration elsewhere: this tab's approval predates it, so the session refuses  367ms
+   ✓ what the agent says (T12) > across every path, no agent message names a key, a surface, a generation, a tool function or a camel-case identifier  1661ms
+   ✓ sensitive data > the renderer's own action message, field by field (P2b review N6): a private value outside context is refused and kept nowhere; one in context reaches the step once  304ms
+stderr | experimental/workspace/simulation-lifecycle.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+stderr | experimental/workspace/conversion.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/a6-3a-corrections.test.ts (38 tests) 6940ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload  589ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload  521ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload  574ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload  637ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload  320ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored  341ms
+stderr | experimental/design-system/model.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/simulation-lifecycle.test.ts (21 tests) 7014ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 1. A's showing completes after B was chosen and drawn: it is set aside; B's surface, words and announcement stay  433ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 2. A's showing completes after B was authorized but before B was drawn: set aside, and B's pending showing is still pending  389ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 5. an older evaluation completing after a newer one changes nothing: the newer refusal and its reason stay (finding S1)  361ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 11. arrowing quickly to B and back to A: B's late answers change nothing, and A is shown once more for its new choosing  374ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 4. withdrawn and restored while a showing is pending: the earlier result is not revived, and the restoration still needs a re-check here  358ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > an authority change while a showing is pending sets that showing aside, says so, and lets it be shown again  332ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers  325ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing  377ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending  331ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing  302ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown  316ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside  369ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path  742ms
+stderr | experimental/workspace/a6-3a-r1.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/design-system/model.test.ts (18 tests) 4562ms
+   ✓ V6c: specimens > every specimen passes the emission gates and the rules for every screen, or says why it is not drawn  2515ms
+   ✓ V6c: specimens > a refused specimen says no specimen is shown, never that a component it can draw is not drawn  550ms
+ ✓ experimental/workspace/conversion.test.ts (37 tests) 7389ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 0.9.1  669ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 1.0  530ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 0.9.1  1054ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 1.0  1099ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > every control the emission draws is either declared or said: nothing a person can type into or switch is passed over  1105ms
+stderr | experimental/workspace/data-fields.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/a6-3a-r1.test.ts (35 tests) 4182ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written  330ms
+ ✓ experimental/workspace/a6-1-origin.test.ts (13 tests) 4136ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin as loaded (device): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  309ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1264ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  1091ms
+stderr | experimental/workspace/conversion-corrections.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/data-fields.test.ts (40 tests) 3781ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 0.9.1: declare, bind, and the example's value is what is drawn  396ms
+ ✓ experimental/workspace/project-agents.test.ts (23 tests) 3178ms
+   ✓ A5: what an agent finds, in words > says the agent-facing description and nothing more: kinds, required, states and actions; no example values  424ms
+   ✓ A5: an own project's discovery > Astryx: a draft is excluded for being a draft; once approved at the A2UI version in use, the exact version is eligible  543ms
+   ✓ A5: an own project's discovery > shadcn/ui: the same, with its own binding; an unused data field is not a reason  331ms
+   ✓ A5: an own project's discovery > an approval at A2UI 0.9.1 does not make it eligible at 1.0, and the other way round (wrong-protocol approval)  757ms
+   ✓ A5: an own project's discovery > several eligible compositions are all listed; another project's are not, even on the same device  375ms
+ ✓ experimental/portability/a6-3b-restore.test.ts (77 tests) 2860ms
+ ✓ experimental/workspace/conversion-corrections.test.ts (25 tests) 3422ms
+   ✓ S1: an action's line goes only when the draft's own declaration attaches > one button given an id and not declared: it is named as undeclared, and the checks line stays, as the check fails  435ms
+   ✓ S1: an action's line goes only when the draft's own declaration attaches > the checks line is there exactly when the governed check refuses the draft's actions  302ms
+   ✓ N5: a conversion record is its own project's > one screen and one composition id in two projects: each project reads only its own record, and a copied record is refused  328ms
+   ✓ N5: a conversion record is its own project's > after a reload the mismatched record is still not read; a later conversion here keeps it once and writes a valid record  370ms
+ ✓ experimental/shell/build-starters.test.ts (9 tests) 2139ms
+   ✓ Build's screen starters (V4) > are drawable except where a component cannot be drawn yet: shadcn/ui's members directory and article trail  1391ms
+   ✓ Build's journey starters (V4) > name only purposes the design system they were written for has, and are offered only there  711ms
+ ✓ experimental/workspace/withdrawal.test.ts (13 tests) 2120ms
+stderr | experimental/workspace/new-composition.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/discovery.test.ts (8 tests) 2117ms
+   ✓ discovery > returns exactly the eligible approved versions; drafts and Hotel search v1 (asks for a private value) are excluded with their reasons; nothing is published  375ms
+   ✓ discovery > a private field is described as private, never with a value  357ms
+   ✓ discovery > an unresolved promoted composition is excluded; once resolved and approved it is discoverable  432ms
+ ✓ experimental/workspace/safeguards-findings.test.ts (9 tests) 1556ms
+   ✓ 1. legacy authorization migration > a migrated legacy withdrawal applies to its composition and version whatever the hash: a change in serialization cannot bypass it  360ms
+ ✓ experimental/workspace/a6-1-f1.test.ts (11 tests) 1752ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > writes the kept version once, byte for byte, and the newly approved version as approved  324ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > repeating the sequence in a later session does not grow the record  378ms
+ ✓ experimental/workspace/new-composition.test.ts (19 tests) 1970ms
+   ✓ what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1) > is truthful: a purpose offered as possible passes once what it needs is inserted, and one marked unavailable cannot be  343ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts (44 tests) 1330ms
+ ✓ experimental/confirm/dialog-place.test.ts (25 tests) 1327ms
+ ✓ experimental/workspace/commitments.test.ts (5 tests) 1535ms
+   ✓ pending commitments > are kept before acceptance, with metadata only, bound to the exact version, definition and authorization generation  318ms
+   ✓ pending commitments > after a reload, a pending commitment is re-attached settle-only: a second Reserve is refused as a duplicate, nothing is dispatched again  415ms
+   ✓ pending commitments > after a withdrawal: no new consequential action; the earlier one can still be settled by its key; it is said to be accepted before the withdrawal; restoring re-dispatches nothing  399ms
+stderr | app/f2-build-pipeline.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/authoring.test.ts (11 tests) 1420ms
+   ✓ A3 and A4: checks and approval on this device > an edit invalidates the check; a stale pass never approves  400ms
+ ✓ experimental/workspace/eligibility.test.ts (6 tests) 1395ms
+   ✓ agent eligibility > Hotel results v1: approved, checked under the current rules, nothing withdrawn: eligible, and that is not publication  328ms
+   ✓ agent eligibility > a rule change, an unavailable authority, a draft, an unresolved promotion or an unreached intended state each make it ineligible  319ms
+ ✓ app/f2-build-pipeline.test.ts (28 tests) 1581ms
+ ✓ experimental/workspace/a6-1-unread.test.ts (6 tests) 1260ms
+   ✓ A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  552ms
+   ✓ A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  356ms
+ ✓ experimental/workspace/agent-interface.test.ts (1 test) 1061ms
+   ✓ local read-only agent interface > an independent agent obtains exact versions, capabilities, task contracts and completeness; refusals hold; nothing private or authoritative leaks  1060ms
+ ✓ lib/blocks-ratchet.test.mjs (22 tests) 1530ms
+ ✓ experimental/confirm/place.test.ts (28 tests) 840ms
+   ✓ clear of the pressed box > further than one tap, repeated, can reach (F-6)  709ms
+ ✓ experimental/portability/a6-2-planner.test.ts (29 tests) 957ms
+ ✓ experimental/portability/a6-3b-corrections.test.ts (23 tests) 1077ms
+ ✓ experimental/blocks-runtime.test.ts (60 tests) 1080ms
+ ✓ experimental/workspace/first-run.test.ts (4 tests) 819ms
+   ✓ the first run in the sample world > before anything is done: Reserve a hotel can start; Hotel search v1 is set aside for its private value  359ms
+ ✓ experimental/workspace/template-editing.test.ts (12 tests) 952ms
+   ✓ content > a change to an element with an id applies in every state that shows it, previews through the pipeline, and leaves v1 alone  307ms
+ ✓ experimental/workspace/protocol-cases.test.ts (2 tests) 822ms
+   ✓ protocol P0 cases > are what the governed pipeline emits now, and hold no private value  349ms
+   ✓ protocol P0 cases > in A2UI 1.0: the same cases, surfaces and components, written in 1.0, holding no private value  472ms
+ ✓ experimental/workspace/interaction.test.ts (9 tests) 779ms
+   ✓ typed input > private means masked: marking a field private masks it in every state; the approved version's unmasked field blocks approval of its draft until masked  330ms
+ ✓ experimental/workspace/p2b-review.test.ts (13 tests) 1086ms
+stderr | experimental/workspace/a6-1-drafts.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ app/validation.test.ts (4 tests) 626ms
+ ✓ experimental/workspace/a6-1-drafts.test.ts (27 tests) 675ms
+   ✓ A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)  319ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts (8 tests) 850ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written  352ms
+stderr | experimental/workspace/version-boundaries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/portability/interaction-readiness.test.ts (16 tests) 766ms
+ ✓ experimental/workspace/version-boundaries.test.ts (22 tests) 651ms
+ ✓ experimental/workspace/transitions.test.ts (3 tests) 743ms
+   ✓ transition intent on this device > approval waits until every intended next state is reached by an example, even when the checks pass  393ms
+ ✓ experimental/portability/recovery-ux.test.ts (15 tests) 612ms
+ ✓ experimental/workspace/project-binding.test.ts (6 tests) 632ms
+   ✓ bindings (D1.3a) > a shadcn composition is checked by shadcn's own rules and drawn from its own catalog  531ms
+ ✓ experimental/workspace/replay-v1_0.test.ts (2 tests) 600ms
+   ✓ A2UI 1.0 replay fixtures > v1_0-hotel-journey: what the 1.0 pipeline delivers now, every delivery 1.0, no private value  347ms
+ ✓ experimental/workspace/promotion.test.ts (7 tests) 431ms
+   ✓ approval waits until every block action is resolved > is refused while an action is unmapped or an element is computed, even with passing checks, and allowed once resolved  323ms
+ ✓ worker/propose.test.mjs (65 tests) 587ms
+ ✓ app/hosted-build.test.ts (47 tests) 588ms
+ ✓ experimental/portability/a6-2-saver.test.ts (43 tests) 463ms
+ ✓ lib/experimental-deploy.test.mjs (112 tests) 447ms
+ ✓ experimental/portability/a6-3b-save.test.ts (11 tests) 430ms
+stderr | experimental/workspace/gallery.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ app/catalog-export.test.ts (4 tests) 340ms
+ ✓ experimental/workspace/appearance.test.ts (8 tests) 279ms
+ ✓ experimental/workspace/gallery.test.ts (6 tests) 326ms
+   ✓ the Compositions gallery (V4) > says when the canvas draws part of a composition as a wireframe, read from the instance and the canvas's registry  322ms
+ ✓ experimental/confirm/receipts.test.ts (20 tests) 250ms
+ ✓ app/project-portability.test.ts (21 tests) 249ms
+ ✓ lib/experimental-guard.test.mjs (10 tests) 274ms
+ ✓ experimental/portability/a6-2-validate.test.ts (89 tests) 274ms
+ ✓ lib/hosted-ai-safety.test.mjs (28 tests) 176ms
+ ✓ experimental/workspace/sample-world.test.ts (10 tests) 183ms
+ ✓ lib/blocks-phase.test.mjs (5 tests) 153ms
+stderr | experimental/workspace/a6-3a-r1-await.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/build-blocks.test.ts (5 tests) 103ms
+ ✓ experimental/workspace/a6-3a-r1-await.test.ts (4 tests) 111ms
+ ✓ experimental/workspace/a6-1-records.test.ts (2 tests) 114ms
+ ✓ experimental/workspace/undo-history.test.ts (4 tests) 103ms
+ ✓ worker/operator-log.test.mjs (37 tests) 73ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests) 105ms
+stderr | experimental/workspace/honest-wireframe.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ lib/compositions-isolation.test.mjs (3 tests) 25ms
+ ✓ experimental/portability/a6-2-hash.test.ts (39 tests) 60ms
+ ✓ experimental/confirm/receipt-place.test.ts (7 tests) 40ms
+ ✓ experimental/workspace/honest-wireframe.test.tsx (16 tests) 35ms
+ ✓ experimental/workspace/runtime.test.ts (5 tests) 35ms
+stderr | app/required-prop-consumption.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+stderr | app/astryx-renderers-a11y.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ app/required-prop-consumption.test.ts (4 tests) 24ms
+ ✓ app/model-context.test.ts (5 tests) 30ms
+stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws the label as the card's visible name, and the checkbox keeps it as its accessible name
+Each child in a list should have a unique "key" prop.
+Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws no second name where a child already shows the same text
+Each child in a list should have a unique "key" prop.
+Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+ ✓ app/astryx-renderers-a11y.test.ts (21 tests) 28ms
+ ✓ worker/blocks-beta.test.mjs (46 tests) 15ms
+ ✓ experimental/workspace/completeness-owns.test.ts (7 tests) 11ms
+ ✓ app/f2-provenance.test.ts (7 tests) 27ms
+ ✓ experimental/workspace/context.test.ts (12 tests) 16ms
+ ✓ experimental/shell/journeys/model.test.ts (44 tests) 17ms
+ ✓ app/f2-source-vocabulary.test.ts (5 tests) 12ms
+ ✓ experimental/workspace/connected/agents.test.ts (31 tests) 12ms
+ ✓ experimental/workspace/connected/connection.test.ts (26 tests) 17ms
+ ✓ experimental/portability/a6-3b-words.test.ts (108 tests) 18ms
+ ✓ experimental/shell/journeys/place.test.ts (5 tests) 4ms
+ ✓ app/flows.test.ts (43 tests) 16ms
+stderr | experimental/workspace/protocol-canvas.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ lib/crypto-shim.test.mjs (10 tests) 5ms
+ ✓ experimental/shell/bar-model.test.ts (8 tests) 3ms
+ ✓ experimental/workspace/protocol-canvas.test.ts (2 tests) 14ms
+ ✓ experimental/design-system/look.test.ts (25 tests) 6ms
+ ✓ experimental/workspace/project-records.test.ts (4 tests) 8ms
+stderr | experimental/workspace/registries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/shell/journeys/suggest.test.ts (39 tests) 11ms
+stderr | app/registries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+ ✓ experimental/workspace/registries.test.ts (9 tests) 12ms
+ ✓ app/c5-isolation.test.ts (12 tests) 11ms
+ ✓ app/p2b-isolation.test.ts (8 tests) 10ms
+ ✓ experimental/workspace/connected/model.test.ts (40 tests) 12ms
+ ✓ app/registries.test.ts (10 tests) 8ms
+ ✓ experimental/shell/places.test.ts (5 tests) 3ms
+ ✓ lib/next-config.test.mjs (9 tests) 9ms
+ ✓ app/project-registry.test.ts (16 tests) 7ms
+ ✓ experimental/workspace/a6-1-standing.test.ts (19 tests) 4ms
+ ✓ app/save-outcome.test.ts (10 tests) 4ms
+ ✓ experimental/shell/journeys/outliner.test.ts (15 tests) 5ms
+ ✓ app/surface-identity.test.ts (15 tests) 5ms
+ ✓ experimental/workspace/example-receipts.test.ts (7 tests) 7ms
+ ✓ experimental/shell/journeys/names.test.ts (16 tests) 3ms
+ ✓ experimental/workspace/version-status.test.ts (17 tests) 4ms
+ ✓ app/block-provenance.test.ts (6 tests) 4ms
+ ✓ experimental/shell/focus-later.test.ts (10 tests) 6ms
+ ✓ app/contract-enums.test.ts (10 tests) 4ms
+ ✓ experimental/workspace/presentation.test.ts (4 tests) 4ms
+ ✓ experimental/workspace/tasks-moved.test.ts (2 tests) 3ms
+ ✓ experimental/workspace/a6-3b-context.test.ts (14 tests) 3ms
+ ✓ experimental/portability/a6-2-history.test.ts (9 tests) 3ms
+ ✓ experimental/workspace/icons.test.ts (2 tests) 4ms
+ ✓ app/scenario-entry.test.ts (5 tests) 3ms
+ ✓ experimental/shell/journeys/provenance.test.ts (7 tests) 3ms
+ ✓ experimental/shell/notice-hold.test.ts (7 tests) 3ms
+ ✓ lib/reference-sync.test.mjs (4 tests) 3ms
+ ✓ scripts/next-dev.test.mjs (5 tests) 2ms
+ Test Files  125 passed (125)
+      Tests  2502 passed (2502)
+   Start at  15:36:42
+   Duration  70.61s (transform 3.26s, setup 0ms, collect 25.18s, tests 166.63s, environment 15ms, prepare 5.85s)
+exit 0

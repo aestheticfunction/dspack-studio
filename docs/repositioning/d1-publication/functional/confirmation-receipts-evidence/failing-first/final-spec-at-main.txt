@@ -1,0 +1,2153 @@
+Running 65 tests using 3 workers
+  ✘   1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an outline's step 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.5s)
+  ✘   2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.0s)
+  ✘   3 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (8.5s)
+  ✘   4 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.1s)
+  ✘   5 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an example 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.3s)
+  ✘   6 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.5s)
+  ✘   7 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an example 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.0s)
+  ✘   8 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an outline's step 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.2s)
+  ✘   9 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an example 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.0s)
+  ✘  11 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.9s)
+  ✘  10 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.3s)
+  ✘  12 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (4.8s)
+  ✘  14 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 390x844, letters 0.6 px further apart: as R1 (5.0s)
+  ✘  13 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 320x568, letters 1.2 px further apart: as R1 (5.3s)
+  ✘  15 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 320x568, letters 1.2 px further apart: as R1 (4.3s)
+  ✘  16 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 390x844, letters 0.6 px further apart: as R1 (4.7s)
+  ✘  17 [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen (5.0s)
+  ✘  18 [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an outline's step 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen (4.6s)
+  ✘  20 [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing (3.7s)
+  ✘  19 [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an example 390x844, the processor four times slower: as R1 (5.2s)
+  ✘  21 [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844, the processor four times slower: as R1 (4.7s)
+  ✘  22 [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing (3.4s)
+  ✘  23 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.3s)
+  ✘  24 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.8s)
+  ✘  25 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.3s)
+  ✘  26 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.9s)
+  ✘  27 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an example 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.3s)
+  ✘  28 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an outline's step 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.6s)
+  ✘  29 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 844x390, by tap, Put back › R2 an example 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.1s)
+  ✘  30 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 844x390, by tap, Put back › R2 an outline's step 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.0s)
+  ✘  31 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 768x1024, by tap, Put back › R2 an example 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.2s)
+  ✘  32 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 768x1024, by tap, Put back › R2 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.9s)
+  ✘  33 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.2s)
+  ✘  34 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.7s)
+  ✘  35 [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an example 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus (2.2s)
+  ✘  36 [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an example 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus (2.8s)
+  ✘  37 [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an outline's step 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus (4.3s)
+  ✘  38 [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an outline's step 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus (4.4s)
+  ✘  39 [composer-experimental] › e2e/composer-receipts.spec.ts:426:3 › R4 an example (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order (7.4s)
+  ✘  40 [composer-experimental] › e2e/composer-receipts.spec.ts:426:3 › R4 an outline's step (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order (6.9s)
+  ✘  41 [composer-experimental] › e2e/composer-receipts.spec.ts:446:1 › R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the last one stays (7.5s)
+  ✘  42 [composer-experimental] › e2e/composer-receipts.spec.ts:495:1 › R4 an example (section 7: its state is gone): refused, naming the state; nothing changes and the receipt stays; with the state there again it returns whole (8.7s)
+  ✘  44 [composer-experimental] › e2e/composer-receipts.spec.ts:585:1 › R4 an outline's step (section 7: edited, reordered, added): the new order and the edit stand; the step follows its nearest earlier neighbour, whole (6.8s)
+  ✘  43 [composer-experimental] › e2e/composer-receipts.spec.ts:555:1 › R4 an example (section 7: a data field is gone): it returns unchanged, with its value; the receipt says which value has no field (7.8s)
+  ✘  45 [composer-experimental] › e2e/composer-receipts.spec.ts:637:1 › R4 an example (section 7: the draft was changed in another tab): the existing check for a stale draft refuses, and the receipt says so; nothing is written (8.2s)
+  ✘  46 [composer-experimental] › e2e/composer-receipts.spec.ts:680:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (7.2s)
+  ✘  47 [composer-experimental] › e2e/composer-receipts.spec.ts:736:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (7.4s)
+  ✘  48 [composer-experimental] › e2e/composer-receipts.spec.ts:763:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (7.5s)
+  ✘  49 [composer-experimental] › e2e/composer-receipts.spec.ts:785:1 › R5 an outline's step (section 7: how long): looked away from, its receipt stays; another project opened, and the first again: it is not there (6.9s)
+  ✘  50 [composer-experimental] › e2e/composer-receipts.spec.ts:804:1 › R5, R7 an outline's step (section 7: how long, identity; CSA-AC13): discarded or created, its receipts are gone; the created journey holds the steps and no key (6.8s)
+  ✘  51 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.2s)
+  ✘  52 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.2s)
+  ✘  53 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.3s)
+  ✘  54 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.4s)
+  ✘  55 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.2s)
+  ✘  56 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.2s)
+  ✘  57 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.1s)
+  ✘  58 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (6.9s)
+  ✘  59 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (6.9s)
+  ✘  60 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.2s)
+  ✘  61 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.3s)
+  ✘  62 [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page (7.1s)
+  ✘  63 [composer-experimental] › e2e/composer-receipts.spec.ts:869:1 › R6 an outline's step (section 7: the screen chosen for it is gone): the receipt says so, and the step returns whole, with that choice, waiting for a screen (7.9s)
+  ✘  64 [composer-experimental] › e2e/composer-receipts.spec.ts:917:1 › R7 an example (section 7: where; CSA-AC13): removed and put back, everything kept for the person is what it was but the draft's checks; no new key (7.7s)
+  ✘  65 [composer-experimental] › e2e/composer-receipts.spec.ts:938:1 › CF-N1 a data field (CONFIRMATION-FOUNDATION.md, CF-N1): added or removed, it says the checks need to run again until they run, and then no longer (8.2s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       22,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-three",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       22,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "left": Array [
+    +       "one",
+    +       "none",
+    +       "confirm",
+    +     ],
+    +     "n": 2,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       22,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 2,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-320x568--153a8--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  2) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an outline's step 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "n": 2,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-320x568--bd6d6--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  3) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "remove-three",
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "left": Array [
+    +       "confirm",
+    +     ],
+    +     "n": 6,
+    +     "removed": 4,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-390x844--60629--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  4) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "All set",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-390x844--35af4--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  5) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an example 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 20,
+    +     "hold": 80,
+    +     "key": "two",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +       "remove-confirm",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 20,
+    +     "hold": 80,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +     ],
+    +     "n": 6,
+    +     "removed": 4,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 20,
+    +     "hold": 80,
+    +     "key": "two",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-360x640--30231--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  6) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 49
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "All set",
+    +     ],
+    +     "n": 6,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       59,
+    +       22,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-360x640--7b65e--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  7) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an example 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       1,
+    +     ],
+    +     "down": 0.4,
+    +     "gap": 350,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       1,
+    +     ],
+    +     "down": 0.4,
+    +     "gap": 350,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +       "none",
+    +       "confirm",
+    +     ],
+    +     "n": 2,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       1,
+    +     ],
+    +     "down": 0.4,
+    +     "gap": 350,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 2,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-844x390--37f3c--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  8) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an outline's step 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "down": 0.4,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "down": 0.4,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "n": 2,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "down": 0.4,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-844x390--770d7--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  9) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an example 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 60,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 60,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +       "confirm",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 60,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-768x1024-32656--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  10) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       59,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       59,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "n": 3,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       59,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-768x1024-f82d6--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  11) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 48
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +       "remove-confirm",
+    +       "add-example",
+    +       "remove-new-example",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +     ],
+    +     "n": 6,
+    +     "removed": 4,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-1440x900-5db6f--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  12) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       31,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 40,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       31,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 40,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "n": 6,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       31,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 40,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-1440x900-49bb6--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  13) [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 320x568, letters 1.2 px further apart: as R1 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       39,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       39,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +       "confirm",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       39,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      251 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.5], 4);
+      252 |         note(info, { p: "R1 wider", name, size, spacing, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 253 |         expect(wrong).toEqual([]);
+          |                       ^
+      254 |         expect(tried.length).toBeGreaterThanOrEqual(2);
+      255 |       });
+      256 | });
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:253:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-the-text-a5a9e--1-2-px-further-apart-as-R1-composer-experimental/error-context.md
+  14) [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 390x844, letters 0.6 px further apart: as R1 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +       "confirm",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      251 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.5], 4);
+      252 |         note(info, { p: "R1 wider", name, size, spacing, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 253 |         expect(wrong).toEqual([]);
+          |                       ^
+      254 |         expect(tried.length).toBeGreaterThanOrEqual(2);
+      255 |       });
+      256 | });
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:253:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-the-text-2d195--0-6-px-further-apart-as-R1-composer-experimental/error-context.md
+  15) [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 320x568, letters 1.2 px further apart: as R1 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "All set",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      251 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.5], 4);
+      252 |         note(info, { p: "R1 wider", name, size, spacing, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 253 |         expect(wrong).toEqual([]);
+          |                       ^
+      254 |         expect(tried.length).toBeGreaterThanOrEqual(2);
+      255 |       });
+      256 | });
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:253:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-the-text-59e17--1-2-px-further-apart-as-R1-composer-experimental/error-context.md
+  16) [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 390x844, letters 0.6 px further apart: as R1 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "All set",
+    +     ],
+    +     "n": 3,
+    +     "removed": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      251 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.5], 4);
+      252 |         note(info, { p: "R1 wider", name, size, spacing, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 253 |         expect(wrong).toEqual([]);
+          |                       ^
+      254 |         expect(tried.length).toBeGreaterThanOrEqual(2);
+      255 |       });
+      256 | });
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:253:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-the-text-b497f--0-6-px-further-apart-as-R1-composer-experimental/error-context.md
+  17) [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +       "remove-none",
+    +       "remove-confirm",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +     ],
+    +     "n": 6,
+    +     "removed": 4,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      267 |       const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.3, 0.7], 2, 2);
+      268 |       note(info, { p: "R1 pinched", name, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 269 |       expect(wrong).toEqual([]);
+          |                     ^
+      270 |       expect(tried.length).toBeGreaterThanOrEqual(2);
+      271 |     });
+      272 | });
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:269:21
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-a-page-p-e1f31-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+  18) [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an outline's step 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 45
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-0",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [],
+    +     "n": 6,
+    +     "removed": 5,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      267 |       const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.3, 0.7], 2, 2);
+      268 |       note(info, { p: "R1 pinched", name, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 269 |       expect(wrong).toEqual([]);
+          |                     ^
+      270 |       expect(tried.length).toBeGreaterThanOrEqual(2);
+      271 |     });
+      272 | });
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:269:21
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-a-page-p-fc629-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+  19) [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an example 390x844, the processor four times slower: as R1 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       22,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "remove-two",
+    +       "remove-one",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       22,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "left": Array [
+    +       "three",
+    +       "none",
+    +       "confirm",
+    +     ],
+    +     "n": 2,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       22,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 2,
+    +     "receipt": "none",
+    +   },
+    + ]
+      282 |       const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.5], 0);
+      283 |       note(info, { p: "R1 slower", name, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 284 |       expect(wrong).toEqual([]);
+          |                     ^
+      285 |       expect(tried.length).toBeGreaterThanOrEqual(2);
+      286 |     });
+      287 |     test(`R1 ${name} 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing`, async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:284:21
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-a-slower-5938c-sor-four-times-slower-as-R1-composer-experimental/error-context.md
+  20) [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing 
+    Error: 1000 ms: one press reached Remove, the other nothing
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 0
+    + Received  + 1
+      Array [
+        "remove-two",
+    +   "remove-one",
+      ]
+      301 |         const reached = (await hits(page)).filter((h) => h !== "-");
+      302 |         note(info, { p: "R1 late", name, gap, reached });
+    > 303 |         expect(reached, `${gap} ms: one press reached Remove, the other nothing`).toEqual([named(sel)]);
+          |                                                                                   ^
+      304 |         expect(await itemsWhen(page, list, before.filter((i) => list.keyOf(i) !== key)), `${gap} ms: one item went`).toEqual(before.filter((i) => list.keyOf(i) !== key));
+      305 |         await putBack(page, list, key);
+      306 |         expect(await itemsWhen(page, list, before)).toEqual(before);
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:303:83
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-a-slower-12624-the-same-place-does-nothing-composer-experimental/error-context.md
+  21) [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844, the processor four times slower: as R1 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 46
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-remove-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "n": 2,
+    +     "removed": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "down": 0.5,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "receipt": "none",
+    +   },
+    + ]
+      282 |       const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, "tap", [0.5], 0);
+      283 |       note(info, { p: "R1 slower", name, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 284 |       expect(wrong).toEqual([]);
+          |                     ^
+      285 |       expect(tried.length).toBeGreaterThanOrEqual(2);
+      286 |     });
+      287 |     test(`R1 ${name} 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing`, async ({ page }, info) => {
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:284:21
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-a-slower-11227-sor-four-times-slower-as-R1-composer-experimental/error-context.md
+  22) [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing 
+    Error: 1000 ms: one press reached Remove, the other nothing
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 0
+    + Received  + 1
+      Array [
+        "flow-plan-remove-1",
+    +   "flow-plan-remove-1",
+      ]
+      301 |         const reached = (await hits(page)).filter((h) => h !== "-");
+      302 |         note(info, { p: "R1 late", name, gap, reached });
+    > 303 |         expect(reached, `${gap} ms: one press reached Remove, the other nothing`).toEqual([named(sel)]);
+          |                                                                                   ^
+      304 |         expect(await itemsWhen(page, list, before.filter((i) => list.keyOf(i) !== key)), `${gap} ms: one item went`).toEqual(before.filter((i) => list.keyOf(i) !== key));
+      305 |         await putBack(page, list, key);
+      306 |         expect(await itemsWhen(page, list, before)).toEqual(before);
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:303:83
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-a-slower-07a0a-the-same-place-does-nothing-composer-experimental/error-context.md
+  23) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-320x568--1c7f9-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  24) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-320x568--30dca-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  25) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-390x844--6dcf3-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  26) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-390x844--021c2-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  27) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an example 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-360x640--a8be9-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  28) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an outline's step 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-360x640--8f3a2-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  29) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 844x390, by tap, Put back › R2 an example 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-844x390--9d026-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  30) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 844x390, by tap, Put back › R2 an outline's step 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-844x390--04c8c-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  31) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 768x1024, by tap, Put back › R2 an example 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-768x1024-28351-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  32) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 768x1024, by tap, Put back › R2 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-768x1024-d4823-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  33) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-1440x900-df378-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  34) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-1440x900-bab57-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  35) [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an example 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    Error: Enter: a receipt
+    expect(received).not.toBeNull()
+    Received: null
+      407 |         expect(await itemsWhen(page, list, rest), `${how} on Remove: one item went, the one that had the focus`).toEqual(rest);
+      408 |         const receipt = (await list.receipt(page, key))!;
+    > 409 |         expect(receipt, `${how}: a receipt`).not.toBeNull();
+          |                                                  ^
+      410 |         expect(await focused(page), `${how}: the focus is on the receipt's words`).toBe(named(part(receipt, "words")));
+      411 |         await page.keyboard.press("Tab");
+      412 |         expect(await focused(page), `${how}: Put back is the next Tab stop`).toBe(named(part(receipt, "back")));
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:409:50
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R3-an-ex-cb99e-e-and-on-Put-back-the-focus-composer-experimental/error-context.md
+  36) [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an example 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    Error: Enter: a receipt
+    expect(received).not.toBeNull()
+    Received: null
+      407 |         expect(await itemsWhen(page, list, rest), `${how} on Remove: one item went, the one that had the focus`).toEqual(rest);
+      408 |         const receipt = (await list.receipt(page, key))!;
+    > 409 |         expect(receipt, `${how}: a receipt`).not.toBeNull();
+          |                                                  ^
+      410 |         expect(await focused(page), `${how}: the focus is on the receipt's words`).toBe(named(part(receipt, "words")));
+      411 |         await page.keyboard.press("Tab");
+      412 |         expect(await focused(page), `${how}: Put back is the next Tab stop`).toBe(named(part(receipt, "back")));
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:409:50
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R3-an-ex-987d0-e-and-on-Put-back-the-focus-composer-experimental/error-context.md
+  37) [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an outline's step 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    Error: Enter on Remove: one item went, the one that had the focus
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 6
+    + Received  + 0
+    @@ -4,16 +4,10 @@
+          "intent": "overlay-task",
+          "pick": "suggested: Invite teammates dialogSuggested example · shadcn/ui",
+          "title": "Invite a teammate",
+        },
+        Object {
+    -     "goal": "a project workspace with tabs for overview, activity, and access",
+    -     "intent": "panel-navigation",
+    -     "pick": "suggested: Project workspace panelsSuggested example · shadcn/ui",
+    -     "title": "The project",
+    -   },
+    -   Object {
+          "goal": "What “Billing” is for.",
+          "intent": "destructive-action",
+          "pick": "No example is close to “Billing”",
+          "title": "Billing",
+        },
+      405 |         await page.locator(await list.remove(page, key)).focus();
+      406 |         await stroke(how);
+    > 407 |         expect(await itemsWhen(page, list, rest), `${how} on Remove: one item went, the one that had the focus`).toEqual(rest);
+          |                                                                                                                  ^
+      408 |         const receipt = (await list.receipt(page, key))!;
+      409 |         expect(receipt, `${how}: a receipt`).not.toBeNull();
+      410 |         expect(await focused(page), `${how}: the focus is on the receipt's words`).toBe(named(part(receipt, "words")));
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:407:114
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R3-an-ou-95fdd-e-and-on-Put-back-the-focus-composer-experimental/error-context.md
+  38) [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an outline's step 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    Error: Enter on Remove: one item went, the one that had the focus
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 6
+    + Received  + 0
+    @@ -4,16 +4,10 @@
+          "intent": "overlay-task",
+          "pick": "suggested: Invite teammates dialogSuggested example · shadcn/ui",
+          "title": "Invite a teammate",
+        },
+        Object {
+    -     "goal": "a project workspace with tabs for overview, activity, and access",
+    -     "intent": "panel-navigation",
+    -     "pick": "suggested: Project workspace panelsSuggested example · shadcn/ui",
+    -     "title": "The project",
+    -   },
+    -   Object {
+          "goal": "What “Billing” is for.",
+          "intent": "destructive-action",
+          "pick": "No example is close to “Billing”",
+          "title": "Billing",
+        },
+      405 |         await page.locator(await list.remove(page, key)).focus();
+      406 |         await stroke(how);
+    > 407 |         expect(await itemsWhen(page, list, rest), `${how} on Remove: one item went, the one that had the focus`).toEqual(rest);
+          |                                                                                                                  ^
+      408 |         const receipt = (await list.receipt(page, key))!;
+      409 |         expect(receipt, `${how}: a receipt`).not.toBeNull();
+      410 |         expect(await focused(page), `${how}: the focus is on the receipt's words`).toBe(named(part(receipt, "words")));
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:407:114
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R3-an-ou-dd199-e-and-on-Put-back-the-focus-composer-experimental/error-context.md
+  39) [composer-experimental] › e2e/composer-receipts.spec.ts:426:3 › R4 an example (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:434:33
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ex-8a914-return-to-their-first-order-composer-experimental/error-context.md
+  40) [composer-experimental] › e2e/composer-receipts.spec.ts:426:3 › R4 an outline's step (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:434:33
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ou-efd48-return-to-their-first-order-composer-experimental/error-context.md
+  41) [composer-experimental] › e2e/composer-receipts.spec.ts:446:1 › R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the last one stays 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:451:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ex-8782a--held-id-the-last-one-stays-composer-experimental/error-context.md
+  42) [composer-experimental] › e2e/composer-receipts.spec.ts:495:1 › R4 an example (section 7: its state is gone): refused, naming the state; nothing changes and the receipt stays; with the state there again it returns whole 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:528:19
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ex-4935e-here-again-it-returns-whole-composer-experimental/error-context.md
+  43) [composer-experimental] › e2e/composer-receipts.spec.ts:555:1 › R4 an example (section 7: a data field is gone): it returns unchanged, with its value; the receipt says which value has no field 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:570:19
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ex-b473f-ys-which-value-has-no-field-composer-experimental/error-context.md
+  44) [composer-experimental] › e2e/composer-receipts.spec.ts:585:1 › R4 an outline's step (section 7: edited, reordered, added): the new order and the edit stand; the step follows its nearest earlier neighbour, whole 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:590:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ou-3f2f5-est-earlier-neighbour-whole-composer-experimental/error-context.md
+  45) [composer-experimental] › e2e/composer-receipts.spec.ts:637:1 › R4 an example (section 7: the draft was changed in another tab): the existing check for a stale draft refuses, and the receipt says so; nothing is written 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('[data-testid="receipt-new-example"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for locator('[data-testid="receipt-new-example"]')
+      654 |   await page.locator(id("remove-new-example")).click();
+      655 |   const receipt = id("receipt-new-example");
+    > 656 |   await expect(page.locator(receipt)).toBeVisible();
+          |                                       ^
+      657 |   await expect.poll(async () => (await draftNow())!.scenarios.some((s: Json) => s.id === "new-example")).toBe(false);
+      658 |   // Another tab discards the block-made draft, with its block information.
+      659 |   const other = await anotherTab(context);
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:656:39
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R4-an-ex-f231d--says-so-nothing-is-written-composer-experimental/error-context.md
+  46) [composer-experimental] › e2e/composer-receipts.spec.ts:680:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:685:19
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R5-an-ex-f1171-tion-a-discard-and-a-reload-composer-experimental/error-context.md
+  47) [composer-experimental] › e2e/composer-receipts.spec.ts:736:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:742:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R5-an-ex-0ae7f-pproved-the-receipt-is-gone-composer-experimental/error-context.md
+  48) [composer-experimental] › e2e/composer-receipts.spec.ts:763:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:767:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R5-an-ex-938fb--what-it-had-and-no-receipt-composer-experimental/error-context.md
+  49) [composer-experimental] › e2e/composer-receipts.spec.ts:785:1 › R5 an outline's step (section 7: how long): looked away from, its receipt stays; another project opened, and the first again: it is not there 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:790:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R5-an-ou-3fcc0-first-again-it-is-not-there-composer-experimental/error-context.md
+  50) [composer-experimental] › e2e/composer-receipts.spec.ts:804:1 › R5, R7 an outline's step (section 7: how long, identity; CSA-AC13): discarded or created, its receipts are gone; the created journey holds the steps and no key 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:808:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R5-R7-an-ea629--holds-the-steps-and-no-key-composer-experimental/error-context.md
+  51) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ex-29c4a-nothing-wider-than-the-page-composer-experimental/error-context.md
+  52) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ex-132f1-nothing-wider-than-the-page-composer-experimental/error-context.md
+  53) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ex-ce558-nothing-wider-than-the-page-composer-experimental/error-context.md
+  54) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ex-dbb2a-nothing-wider-than-the-page-composer-experimental/error-context.md
+  55) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ex-691b4-nothing-wider-than-the-page-composer-experimental/error-context.md
+  56) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ex-75333-nothing-wider-than-the-page-composer-experimental/error-context.md
+  57) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-8d3e9-nothing-wider-than-the-page-composer-experimental/error-context.md
+  58) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-98f2d-nothing-wider-than-the-page-composer-experimental/error-context.md
+  59) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-8cff3-nothing-wider-than-the-page-composer-experimental/error-context.md
+  60) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-22c7e-nothing-wider-than-the-page-composer-experimental/error-context.md
+  61) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-0054e-nothing-wider-than-the-page-composer-experimental/error-context.md
+  62) [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:846:23
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-15ecc-nothing-wider-than-the-page-composer-experimental/error-context.md
+  63) [composer-experimental] › e2e/composer-receipts.spec.ts:869:1 › R6 an outline's step (section 7: the screen chosen for it is gone): the receipt says so, and the step returns whole, with that choice, waiting for a screen 
+    Error: a receipt for “Notification settings”
+    a receipt for “Notification settings”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:880:17
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R6-an-ou-80504-choice-waiting-for-a-screen-composer-experimental/error-context.md
+  64) [composer-experimental] › e2e/composer-receipts.spec.ts:917:1 › R7 an example (section 7: where; CSA-AC13): removed and put back, everything kept for the person is what it was but the draft's checks; no new key 
+    Error: a receipt for “two”
+    a receipt for “two”
+    expect(received).not.toBeNull()
+    Received: null
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+      138 | async function removed(page: Page, list: List, key: string) {
+      139 |   await page.locator(await list.remove(page, key)).click();
+    > 140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+          |                                                                                               ^
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+      143 | /** Put one item back, once. */
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:140:95)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:922:3
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-R7-an-ex-d3baa-e-draft-s-checks-no-new-key-composer-experimental/error-context.md
+  65) [composer-experimental] › e2e/composer-receipts.spec.ts:938:1 › CF-N1 a data field (CONFIRMATION-FOUNDATION.md, CF-N1): added or removed, it says the checks need to run again until they run, and then no longer 
+    Error: the checks have run: it no longer says they need to
+    expect(locator).toHaveCount(expected) failed
+    Locator:  getByTestId('data-fields-said')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+    Call log:
+      - the checks have run: it no longer says they need to with timeout 5000ms
+      - waiting for getByTestId('data-fields-said')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+      955 |   await expect(status, "an edit: not checked").toHaveAttribute("data-checks", "unchecked");
+      956 |   expect(await checked(), "the checks decide what they decided").toBe(first);
+    > 957 |   await expect(said, "the checks have run: it no longer says they need to").toHaveCount(0);
+          |                                                                             ^
+      958 |   await page.getByTestId("data-field-roomNote-remove").click();
+      959 |   await page.getByTestId("data-field-roomNote-remove-confirm").click();
+      960 |   await expect(said).toContainText("“Room note” was removed");
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:957:77
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-main-final/composer-receipts-CF-N1-a--d1222-they-run-and-then-no-longer-composer-experimental/error-context.md
+  65 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an outline's step 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an example 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an example 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an outline's step 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an example 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 320x568, letters 1.2 px further apart: as R1 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 390x844, letters 0.6 px further apart: as R1 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 320x568, letters 1.2 px further apart: as R1 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an outline's step 390x844, letters 0.6 px further apart: as R1 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an outline's step 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an example 390x844, the processor four times slower: as R1 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844, the processor four times slower: as R1 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an outline's step 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an example 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 360x640, by tap, Put back › R2 an outline's step 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 844x390, by tap, Put back › R2 an example 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 844x390, by tap, Put back › R2 an outline's step 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 768x1024, by tap, Put back › R2 an example 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 768x1024, by tap, Put back › R2 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an example 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an example 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an outline's step 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:387:5 › R3 an outline's step 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:426:3 › R4 an example (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:426:3 › R4 an outline's step (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:446:1 › R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the last one stays 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:495:1 › R4 an example (section 7: its state is gone): refused, naming the state; nothing changes and the receipt stays; with the state there again it returns whole 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:555:1 › R4 an example (section 7: a data field is gone): it returns unchanged, with its value; the receipt says which value has no field 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:585:1 › R4 an outline's step (section 7: edited, reordered, added): the new order and the edit stand; the step follows its nearest earlier neighbour, whole 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:637:1 › R4 an example (section 7: the draft was changed in another tab): the existing check for a stale draft refuses, and the receipt says so; nothing is written 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:680:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:736:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:763:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:785:1 › R5 an outline's step (section 7: how long): looked away from, its receipt stays; another project opened, and the first again: it is not there 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:804:1 › R5, R7 an outline's step (section 7: how long, identity; CSA-AC13): discarded or created, its receipts are gone; the created journey holds the steps and no key 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an example 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:840:5 › R6 an outline's step 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:869:1 › R6 an outline's step (section 7: the screen chosen for it is gone): the receipt says so, and the step returns whole, with that choice, waiting for a screen 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:917:1 › R7 an example (section 7: where; CSA-AC13): removed and put back, everything kept for the person is what it was but the draft's checks; no new key 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:938:1 › CF-N1 a data field (CONFIRMATION-FOUNDATION.md, CF-N1): added or removed, it says the checks need to run again until they run, and then no longer 
+exit 1

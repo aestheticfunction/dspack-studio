@@ -1,0 +1,36 @@
+# Negative control d-id-not-held
+# Taken out: An id that a receipt holds does not count as taken (editors.tsx: `taken` without the receipts' ids).
+# Built from the candidate's source with only this changed; exit 0; 33 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx
+index c3a8bb49..85dbc535 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx
+@@ -246,7 +246,7 @@ export function ExamplesEditor({
+   const live = definition.scenarios.filter((s) => !going.has(s.id));
+   const shown = arrange(live.map((s) => s.id), held);
+   // An id a receipt holds counts as taken: a new example is not given it, so what is put back returns under its own.
+-  const taken = [...definition.scenarios.map((s) => s.id), ...heldKeys(held)];
++  const taken = [...definition.scenarios.map((s) => s.id)];
+   const list = useRef<HTMLUListElement>(null);
+   /** The example the focus goes to once it is drawn: the one put back, or one whose removal was not applied. */
+   const toFocus = useRef<{ id: string; byKey: boolean } | null>(null);
+# Run: the tests named by /R4 an example .section 7: edited, added, an id a receipt holds/, against this build
+Running 1 test using 1 worker
+  ✘  1 [composer-experimental] › e2e/composer-receipts.spec.ts:446:1 › R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the last one stays (3.0s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:446:1 › R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the last one stays 
+    Error: the new example is not given the id the receipt holds
+    expect(received).not.toBe(expected) // Object.is equality
+    Expected: not "new-example"
+      465 |   await expect.poll(async () => (await EXAMPLES.items(page)).length).toBe(6);
+      466 |   const second = (await EXAMPLES.items(page)).at(-1)!;
+    > 467 |   expect(second.id, "the new example is not given the id the receipt holds").not.toBe("new-example");
+          |                                                                                  ^
+      468 |   await putBack(page, EXAMPLES, "new-example");
+      469 |   expect(await itemsWhen(page, EXAMPLES, [...edited, first, second]), "both are there: the first under its own id, after its earlier neighbour; the added one stays").toEqual([...edited, first, second]);
+      470 |   await expect(page.locator(".cf-rc__refused")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:467:82
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-d/composer-receipts-R4-an-ex-8782a--held-id-the-last-one-stays-composer-experimental/error-context.md
+  1 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:446:1 › R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the last one stays 
+exit 1

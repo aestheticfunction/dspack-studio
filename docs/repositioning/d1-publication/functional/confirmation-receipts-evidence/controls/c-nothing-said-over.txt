@@ -1,0 +1,707 @@
+# Negative control c-nothing-said-over
+# Taken out: Nothing is said over Put back's place once it is pressed (receipt.tsx: `backSaid` says nothing over it).
+# Built from the candidate's source with only this changed; exit 0; 34 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx
+index c6bebde1..43c040e7 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt.tsx
+@@ -69,7 +69,6 @@ function holdAnchor(scroller: HTMLElement): () => void {
+ export function backSaid(button: Element, words: string): (words: string | null) => void {
+   const { top, left, width, height } = button.getBoundingClientRect();
+   let mine: Answer = { id: "receipt", at: { top, left, width, height }, words, focus: false };
+-  sayOver(mine);
+   return (next) => {
+     // Only while they still stand: the person may have gone on, and what is said then is not this.
+     if (!isSaid(mine)) return;
+# Run: the tests named by /R2 an (example|outline's step) (1440x900|390x844|320x568) (mouse|tap)/, against this build
+Running 6 tests using 3 workers
+  ✘  2 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (5.4s)
+  ✘  1 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (7.0s)
+  ✘  4 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (5.6s)
+  ✘  3 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (13.3s)
+  ✘  5 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.1s)
+  ✘  6 [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing (6.3s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: it is not back whole and once, another control was reached, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 96
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "down": 0.15,
+    +     "focus": "inspector",
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       73,
+    +       22,
+    +     ],
+    +     "down": 0.15,
+    +     "focus": "inspector",
+    +     "gap": 10,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       1,
+    +     ],
+    +     "down": 0.15,
+    +     "gap": 20,
+    +     "hold": 0,
+    +     "key": "confirm",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "receipt-confirm-back",
+    +       "example-confirm",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       43,
+    +     ],
+    +     "down": 0.8,
+    +     "focus": "inspector",
+    +     "gap": 30,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "down": 0.8,
+    +     "gap": 40,
+    +     "hold": 40,
+    +     "key": "three",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "receipt-three-back",
+    +       "example-two",
+    +       "example-two",
+    +       "example-two",
+    +       "example-two",
+    +       "example-two",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "down": 0.8,
+    +     "focus": "example-two",
+    +     "gap": 40,
+    +     "hold": 40,
+    +     "key": "three",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       80,
+    +       22,
+    +     ],
+    +     "down": 0.8,
+    +     "focus": "inspector",
+    +     "gap": 60,
+    +     "hold": 80,
+    +     "key": "confirm",
+    +     "n": 2,
+    +   },
+    + ]
+      375 |         const { tried, missed, wrong } = await backs(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 5 + i * 4 + 1);
+      376 |         note(info, { p: "R2", name, size, how, tried, missed, wrong });
+    > 377 |         expect(wrong, "it is not back whole and once, another control was reached, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                ^
+      378 |         expect(tried.length, "returns tried").toBeGreaterThanOrEqual(2);
+      379 |       }),
+      380 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:377:112
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-c/composer-receipts-320x568--1c7f9-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  2) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="flow-plan-remove-4"]')
+        - locator resolved to <button type="button" title="Remove" aria-label="Remove step 5" data-testid="flow-plan-remove-4" class="bw-tool bw-tool--icon bw-danger">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+      - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        4 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="bw-lazy">…</div> from <dialog open="" data-testid="bw-picker" aria-labelledby="«r2m»-t" class="sh-dialog sh-dialog--wide">…</dialog> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+      137 | /** Remove one item, once, and wait for its receipt. */
+      138 | async function removed(page: Page, list: List, key: string) {
+    > 139 |   await page.locator(await list.remove(page, key)).click();
+          |                                                    ^
+      140 |   await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+      141 |   return (await list.receipt(page, key))!;
+      142 | }
+        at removed (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:139:52)
+        at backs (/home/user/dspack-studio/e2e/composer-receipts.spec.ts:325:23)
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:375:42
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-c/composer-receipts-320x568--30dca-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  3) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: it is not back whole and once, another control was reached, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 146
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       -6,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 60,
+    +     "hold": 80,
+    +     "key": "two",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "receipt-two-back",
+    +       "example-two",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       -6,
+    +       22,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 60,
+    +     "hold": 80,
+    +     "key": "two",
+    +     "n": 2,
+    +     "under": "example-two",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "confirm",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "receipt-confirm-back",
+    +       "example-confirm",
+    +       "example-confirm",
+    +       "example-confirm",
+    +       "example-confirm",
+    +       "example-confirm",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "confirm",
+    +     "n": 6,
+    +     "under": "example-confirm",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       22,
+    +     ],
+    +     "down": 0.7,
+    +     "gap": 250,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "receipt-two-back",
+    +       "example-two",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       22,
+    +     ],
+    +     "down": 0.7,
+    +     "gap": 250,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 2,
+    +     "under": "example-two",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       -10,
+    +       54,
+    +     ],
+    +     "down": 0.7,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "receipt-three-back",
+    +       "example-two",
+    +       "example-two",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       -10,
+    +       54,
+    +     ],
+    +     "down": 0.7,
+    +     "focus": "example-two",
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       22,
+    +     ],
+    +     "down": 0.7,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "confirm",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "receipt-confirm-back",
+    +       "example-confirm",
+    +       "example-confirm",
+    +       "example-confirm",
+    +       "example-confirm",
+    +       "example-confirm",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       22,
+    +     ],
+    +     "down": 0.7,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "confirm",
+    +     "n": 6,
+    +     "under": "example-confirm",
+    +   },
+    + ]
+      375 |         const { tried, missed, wrong } = await backs(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 5 + i * 4 + 1);
+      376 |         note(info, { p: "R2", name, size, how, tried, missed, wrong });
+    > 377 |         expect(wrong, "it is not back whole and once, another control was reached, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                ^
+      378 |         expect(tried.length, "returns tried").toBeGreaterThanOrEqual(2);
+      379 |       }),
+      380 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:377:112
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-c/composer-receipts-390x844--6dcf3-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  4) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: it is not back whole and once, another control was reached, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 69
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       -15,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-gone-0-back",
+    +       "flow-plan-intent-1",
+    +       "flow-plan-intent-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       -15,
+    +     ],
+    +     "down": 0.3,
+    +     "focus": "flow-plan-intent-1",
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       -15,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "under": "flow-plan-intent-1",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       1,
+    +     ],
+    +     "down": 0.7,
+    +     "gap": 30,
+    +     "hold": 80,
+    +     "key": "All set",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "flow-plan-gone-0-back",
+    +       "flow-plan-intent-4",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       1,
+    +     ],
+    +     "down": 0.7,
+    +     "focus": "flow-plan-intent-4",
+    +     "gap": 30,
+    +     "hold": 80,
+    +     "key": "All set",
+    +     "n": 2,
+    +   },
+    + ]
+      375 |         const { tried, missed, wrong } = await backs(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 5 + i * 4 + 1);
+      376 |         note(info, { p: "R2", name, size, how, tried, missed, wrong });
+    > 377 |         expect(wrong, "it is not back whole and once, another control was reached, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                ^
+      378 |         expect(tried.length, "returns tried").toBeGreaterThanOrEqual(2);
+      379 |       }),
+      380 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:377:112
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-c/composer-receipts-390x844--021c2-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  5) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: it is not back whole and once, another control was reached, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 74
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       73,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "inspector",
+    +     "gap": 30,
+    +     "hold": 0,
+    +     "key": "two",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       1,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "inspector",
+    +     "gap": 40,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       31,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "inspector",
+    +     "gap": 60,
+    +     "hold": 40,
+    +     "key": "confirm",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "down": 0.6,
+    +     "focus": "inspector",
+    +     "gap": 90,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       37,
+    +       16,
+    +     ],
+    +     "down": 0.6,
+    +     "focus": "inspector",
+    +     "gap": 150,
+    +     "hold": 80,
+    +     "key": "three",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       16,
+    +     ],
+    +     "down": 0.6,
+    +     "focus": "inspector",
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "confirm",
+    +     "n": 3,
+    +   },
+    + ]
+      375 |         const { tried, missed, wrong } = await backs(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 5 + i * 4 + 1);
+      376 |         note(info, { p: "R2", name, size, how, tried, missed, wrong });
+    > 377 |         expect(wrong, "it is not back whole and once, another control was reached, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                ^
+      378 |         expect(tried.length, "returns tried").toBeGreaterThanOrEqual(2);
+      379 |       }),
+      380 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:377:112
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-c/composer-receipts-1440x900-df378-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  6) [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    Error: it is not back whole and once, another control was reached, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 123
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       20,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 150,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "flow-plan-gone-0-back",
+    +       "flow-plan-title-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       20,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "flow-plan-title-1",
+    +     "gap": 150,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       20,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 150,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "under": "flow-plan-title-1",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       85,
+    +       20,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "All set",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "flow-plan-gone-0-back",
+    +       "flow-plan-title-4",
+    +       "flow-plan-title-4",
+    +       "flow-plan-title-4",
+    +       "flow-plan-title-4",
+    +       "flow-plan-title-4",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       85,
+    +       20,
+    +     ],
+    +     "down": 0.2,
+    +     "focus": "flow-plan-title-4",
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "All set",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       85,
+    +       20,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "All set",
+    +     "n": 6,
+    +     "under": "flow-plan-title-4",
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       1,
+    +     ],
+    +     "down": 0.6,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "reached": Array [
+    +       "flow-plan-gone-0-back",
+    +       "flow-plan-title-1",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       1,
+    +     ],
+    +     "down": 0.6,
+    +     "focus": "flow-plan-title-1",
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       1,
+    +     ],
+    +     "down": 0.6,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 2,
+    +     "under": "flow-plan-title-1",
+    +   },
+    + ]
+      375 |         const { tried, missed, wrong } = await backs(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 5 + i * 4 + 1);
+      376 |         note(info, { p: "R2", name, size, how, tried, missed, wrong });
+    > 377 |         expect(wrong, "it is not back whole and once, another control was reached, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                ^
+      378 |         expect(tried.length, "returns tried").toBeGreaterThanOrEqual(2);
+      379 |       }),
+      380 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:377:112
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-c/composer-receipts-1440x900-bab57-ck-once-and-removes-nothing-composer-experimental/error-context.md
+  6 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:372:7 › 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, and removes nothing 
+exit 1
+# What each case observed (JSON lines):
+{"project":"composer-experimental","p":"R2","name":"an example","size":"320x568","how":"tap","tried":[[3,0,0],[6,10,0],[2,20,0],[3,30,40],[6,40,40],[2,60,80]],"missed":0,"wrong":[{"down":0.15,"key":"two","at":[1,22],"n":3,"gap":0,"hold":0,"focus":"inspector"},{"down":0.15,"key":"three","at":[73,22],"n":6,"gap":10,"hold":0,"focus":"inspector"},{"down":0.15,"key":"confirm","at":[37,1],"n":2,"gap":20,"hold":0,"reached":["receipt-confirm-back","example-confirm"]},{"down":0.8,"key":"two","at":[37,43],"n":3,"gap":30,"hold":40,"focus":"inspector"},{"down":0.8,"key":"three","at":[6,6],"n":6,"gap":40,"hold":40,"reached":["receipt-three-back","example-two","example-two","example-two","example-two","example-two"]},{"down":0.8,"key":"three","at":[6,6],"n":6,"gap":40,"hold":40,"focus":"example-two"},{"down":0.8,"key":"confirm","at":[80,22],"n":2,"gap":60,"hold":80,"focus":"inspector"}]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"390x844","how":"tap","tried":[[2,60,80],[6,150,0],[2,250,0],[3,350,0],[6,0,0]],"missed":1,"wrong":[{"down":0.3,"key":"two","at":[-6,22],"n":2,"gap":60,"hold":80,"reached":["receipt-two-back","example-two"]},{"down":0.3,"key":"two","at":[-6,22],"n":2,"gap":60,"hold":80,"under":"example-two"},{"down":0.3,"key":"confirm","at":[37,50],"n":6,"gap":150,"hold":0,"reached":["receipt-confirm-back","example-confirm","example-confirm","example-confirm","example-confirm","example-confirm"]},{"down":0.3,"key":"confirm","at":[37,50],"n":6,"gap":150,"hold":0,"under":"example-confirm"},{"down":0.7,"key":"two","at":[37,22],"n":2,"gap":250,"hold":0,"reached":["receipt-two-back","example-two"]},{"down":0.7,"key":"two","at":[37,22],"n":2,"gap":250,"hold":0,"under":"example-two"},{"down":0.7,"key":"three","at":[-10,54],"n":3,"gap":350,"hold":0,"reached":["receipt-three-back","example-two","example-two"]},{"down":0.7,"key":"three","at":[-10,54],"n":3,"gap":350,"hold":0,"focus":"example-two"},{"down":0.7,"key":"confirm","at":[37,22],"n":6,"gap":0,"hold":0,"reached":["receipt-confirm-back","example-confirm","example-confirm","example-confirm","example-confirm","example-confirm"]},{"down":0.7,"key":"confirm","at":[37,22],"n":6,"gap":0,"hold":0,"under":"example-confirm"}]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"390x844","how":"tap","tried":[[3,350,0],[6,0,0],[2,0,40],[3,10,40],[6,20,80],[2,30,80]],"missed":0,"wrong":[{"down":0.3,"key":"Notification settings","at":[43,-15],"n":3,"gap":350,"hold":0,"reached":["flow-plan-gone-0-back","flow-plan-intent-1","flow-plan-intent-1"]},{"down":0.3,"key":"Notification settings","at":[43,-15],"n":3,"gap":350,"hold":0,"focus":"flow-plan-intent-1"},{"down":0.3,"key":"Notification settings","at":[43,-15],"n":3,"gap":350,"hold":0,"under":"flow-plan-intent-1"},{"down":0.7,"key":"All set","at":[43,1],"n":2,"gap":30,"hold":80,"reached":["flow-plan-gone-0-back","flow-plan-intent-4"]},{"down":0.7,"key":"All set","at":[43,1],"n":2,"gap":30,"hold":80,"focus":"flow-plan-intent-4"}]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"1440x900","how":"mouse","tried":[[6,30,0],[2,40,0],[3,60,40],[6,90,40],[2,150,80],[3,250,80]],"missed":0,"wrong":[{"down":0.2,"key":"two","at":[73,16],"n":6,"gap":30,"hold":0,"focus":"inspector"},{"down":0.2,"key":"three","at":[37,1],"n":2,"gap":40,"hold":0,"focus":"inspector"},{"down":0.2,"key":"confirm","at":[37,31],"n":3,"gap":60,"hold":40,"focus":"inspector"},{"down":0.6,"key":"two","at":[6,6],"n":6,"gap":90,"hold":40,"focus":"inspector"},{"down":0.6,"key":"three","at":[37,16],"n":2,"gap":150,"hold":80,"focus":"inspector"},{"down":0.6,"key":"confirm","at":[1,16],"n":3,"gap":250,"hold":80,"focus":"inspector"}]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"1440x900","how":"mouse","tried":[[2,150,80],[3,250,80],[6,350,0],[2,0,0],[3,0,0],[6,10,0]],"missed":0,"wrong":[{"down":0.2,"key":"Notification settings","at":[43,20],"n":2,"gap":150,"hold":80,"reached":["flow-plan-gone-0-back","flow-plan-title-1"]},{"down":0.2,"key":"Notification settings","at":[43,20],"n":2,"gap":150,"hold":80,"focus":"flow-plan-title-1"},{"down":0.2,"key":"Notification settings","at":[43,20],"n":2,"gap":150,"hold":80,"under":"flow-plan-title-1"},{"down":0.2,"key":"All set","at":[85,20],"n":6,"gap":350,"hold":0,"reached":["flow-plan-gone-0-back","flow-plan-title-4","flow-plan-title-4","flow-plan-title-4","flow-plan-title-4","flow-plan-title-4"]},{"down":0.2,"key":"All set","at":[85,20],"n":6,"gap":350,"hold":0,"focus":"flow-plan-title-4"},{"down":0.2,"key":"All set","at":[85,20],"n":6,"gap":350,"hold":0,"under":"flow-plan-title-4"},{"down":0.6,"key":"Notification settings","at":[43,1],"n":2,"gap":0,"hold":0,"reached":["flow-plan-gone-0-back","flow-plan-title-1"]},{"down":0.6,"key":"Notification settings","at":[43,1],"n":2,"gap":0,"hold":0,"focus":"flow-plan-title-1"},{"down":0.6,"key":"Notification settings","at":[43,1],"n":2,"gap":0,"hold":0,"under":"flow-plan-title-1"}]}

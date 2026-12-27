@@ -1,0 +1,36 @@
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"320x568","how":"tap","tried":[[6,20,80],[2,30,0],[3,40,0],[6,60,0],[2,90,0],[3,150,40]],"missed":0,"clear":44,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"320x568","how":"tap","tried":[[6,0,40],[2,0,40],[3,10,80],[6,20,80],[2,30,0],[3,40,0]],"missed":0,"clear":39,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"390x844","how":"tap","tried":[[3,150,40],[6,250,40],[2,350,80],[3,0,80],[6,0,0]],"missed":1,"clear":193.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"390x844","how":"tap","tried":[[2,350,80],[3,0,80],[6,0,0],[2,10,0],[3,20,0],[6,30,0]],"missed":0,"clear":105.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"360x640","how":"tap","tried":[[3,20,0],[6,30,0],[2,40,40],[3,60,40],[6,90,80],[2,150,80]],"missed":0,"clear":79,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"360x640","how":"tap","tried":[[3,60,40],[6,90,80],[2,150,80],[3,250,0],[6,350,0],[2,0,0]],"missed":0,"clear":75.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"844x390","how":"tap","tried":[[6,350,0],[2,0,0],[3,0,0],[6,10,40],[2,20,40],[3,30,80]],"missed":0,"clear":647.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"844x390","how":"tap","tried":[[6,10,40],[2,20,40],[3,30,80],[6,40,80],[2,60,0],[3,90,0]],"missed":0,"clear":655.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"1440x900","how":"mouse","tried":[[3,10,80],[6,20,0],[2,30,0],[3,40,0],[6,60,0],[2,90,40]],"missed":0,"clear":58,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"768x1024","how":"tap","tried":[[2,250,0],[3,350,40],[6,0,40],[2,0,80],[3,10,80],[6,20,0]],"missed":0,"clear":579.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"768x1024","how":"tap","tried":[[2,60,0],[3,90,0],[6,150,0],[3,350,40],[6,0,40]],"missed":1,"clear":571.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1 wider","name":"an example","size":"320x568","spacing":1.2,"tried":[[2,30,0],[3,40,0],[6,60,0]],"missed":0,"clear":44,"wrong":[]}
+{"project":"composer-experimental","p":"R1 wider","name":"an example","size":"390x844","spacing":0.6,"tried":[[2,30,0],[3,40,0],[6,60,0]],"missed":0,"clear":185.5,"wrong":[]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"1440x900","how":"mouse","tried":[[3,40,0],[6,60,0],[2,90,40],[3,150,40],[6,250,80],[2,350,80]],"missed":0,"clear":643.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1 wider","name":"an outline's step","size":"320x568","spacing":1.2,"tried":[[2,30,0],[3,40,0],[6,60,0]],"missed":0,"clear":44,"wrong":[]}
+{"project":"composer-experimental","p":"R1 wider","name":"an outline's step","size":"390x844","spacing":0.6,"tried":[[2,30,0],[3,40,0],[6,60,0]],"missed":0,"clear":101.1,"wrong":[]}
+{"project":"composer-experimental","p":"R1 pinched","name":"an outline's step","tried":[[3,10,80],[6,20,80]],"missed":0,"clear":105.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1 slower","name":"an example","tried":[[6,0,40],[2,0,40],[3,10,80]],"missed":0,"clear":193.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1 late","name":"an example","gap":1000,"reached":["remove-two"]}
+{"project":"composer-experimental","p":"R1 pinched","name":"an example","tried":[[3,10,80],[6,20,80],[2,30,0],[3,40,0]],"missed":2,"clear":193.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1 late","name":"an example","gap":3000,"reached":["remove-two"]}
+{"project":"composer-experimental","p":"R1 slower","name":"an outline's step","tried":[[6,0,40],[2,0,40],[3,10,80]],"missed":0,"clear":105.9,"wrong":[]}
+{"project":"composer-experimental","p":"R1 late","name":"an outline's step","gap":1000,"reached":["flow-plan-remove-1"]}
+{"project":"composer-experimental","p":"R1 late","name":"an outline's step","gap":3000,"reached":["flow-plan-remove-1"]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"320x568","how":"tap","tried":[[2,0,40],[3,10,80],[6,20,80],[2,30,0],[3,40,0],[6,60,0]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"320x568","how":"tap","tried":[[3,40,0],[6,60,0],[2,90,0],[3,150,40],[6,250,40],[2,350,80]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"390x844","how":"tap","tried":[[2,350,80],[3,0,80],[6,0,0],[2,10,0],[3,20,0],[6,30,0]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"360x640","how":"tap","tried":[[3,0,80],[6,0,0],[2,10,0],[3,20,0],[6,30,0],[2,40,40]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"390x844","how":"tap","tried":[[6,60,0],[3,150,40],[6,250,40],[2,350,80],[3,0,80]],"missed":1,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"360x640","how":"tap","tried":[[6,30,0],[2,40,40],[3,60,40],[6,90,80],[2,150,80],[3,250,0]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"844x390","how":"tap","tried":[[3,250,0],[6,350,0],[2,0,0],[3,0,0],[6,10,40],[2,20,40]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"844x390","how":"tap","tried":[[2,40,40],[3,60,40],[2,150,80],[3,250,0],[6,350,0]],"missed":1,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"768x1024","how":"tap","tried":[[6,350,0],[2,0,0],[3,0,0],[6,10,40],[2,20,40],[3,30,80]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"768x1024","how":"tap","tried":[[2,20,40],[3,30,80],[6,40,80],[2,60,0],[3,90,0],[6,150,0]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an example","size":"1440x900","how":"mouse","tried":[[3,30,80],[6,40,80],[2,60,0],[3,90,0],[6,150,0],[2,250,0]],"missed":0,"wrong":[]}
+{"project":"composer-experimental","p":"R2","name":"an outline's step","size":"1440x900","how":"mouse","tried":[[6,150,0],[2,250,0],[3,350,40],[6,0,40],[2,0,80],[3,10,80]],"missed":0,"wrong":[]}

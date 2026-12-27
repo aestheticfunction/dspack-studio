@@ -1,0 +1,10 @@
+files 11; records 396; kinds {'R1': 132, 'R1 wider': 44, 'R1 pinched': 22, 'R1 slower': 22, 'R1 late': 44, 'R2': 132}
+Remove: 1012 sequences, 3724 presses; wrong 0; reached nothing 42
+Put back: 748 sequences, 2752 presses; wrong 0; reached nothing 20
+late presses: 44 records; {"project": "composer-experimental", "p": "R1 late", "name": "an example", "gap": 1000, "reached": ["remove-two"]}
+least clearance of Put back from the control pressed: 39 px, over 220 records' least values
+Remove by tap: 90 distinct combinations of count x gap x hold (of 90)
+Remove by mouse: 67 distinct combinations of count x gap x hold (of 90)
+Put back by tap: 89 distinct combinations of count x gap x hold (of 90)
+Put back by mouse: 67 distinct combinations of count x gap x hold (of 90)
+sizes: ['1024x768', '1440x900', '1920x1080', '280x653', '320x568', '360x640', '390x844', '640x320', '768x1024', '844x390']

@@ -1,0 +1,32 @@
+final-091.jsonl: 36 records
+  composer-experimental R1: 12 tests, 70 sequences, 258 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance 39 px; wrong 0
+  composer-experimental R1 late: 4 tests, 0 sequences, 0 presses; gaps [] ms; holds [] ms; reached nothing (outside the control's edge) 0; least clearance - px; wrong 0
+  composer-experimental R1 pinched: 2 tests, 6 sequences, 25 presses; gaps [10, 20, 30, 40] ms; holds [0, 40] ms; reached nothing (outside the control's edge) 2; least clearance 105.9 px; wrong 0
+  composer-experimental R1 slower: 2 tests, 6 sequences, 22 presses; gaps [0, 10] ms; holds [0] ms; reached nothing (outside the control's edge) 0; least clearance 105.9 px; wrong 0
+  composer-experimental R1 wider: 4 tests, 12 sequences, 44 presses; gaps [30, 40, 60] ms; holds [40, 80] ms; reached nothing (outside the control's edge) 0; least clearance 44 px; wrong 0
+  composer-experimental R2: 12 tests, 70 sequences, 259 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance - px; wrong 0
+  in all: 164 sequences, 608 presses, wrong 0
+final-10.jsonl: 36 records
+  composer-experimental-a2ui-1.0 R1: 12 tests, 70 sequences, 258 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance 39 px; wrong 0
+  composer-experimental-a2ui-1.0 R1 late: 4 tests, 0 sequences, 0 presses; gaps [] ms; holds [] ms; reached nothing (outside the control's edge) 0; least clearance - px; wrong 0
+  composer-experimental-a2ui-1.0 R1 pinched: 2 tests, 6 sequences, 25 presses; gaps [10, 20, 30, 40] ms; holds [0, 40] ms; reached nothing (outside the control's edge) 2; least clearance 105.9 px; wrong 0
+  composer-experimental-a2ui-1.0 R1 slower: 2 tests, 6 sequences, 22 presses; gaps [0, 10] ms; holds [0] ms; reached nothing (outside the control's edge) 0; least clearance 105.9 px; wrong 0
+  composer-experimental-a2ui-1.0 R1 wider: 4 tests, 12 sequences, 44 presses; gaps [30, 40, 60] ms; holds [40, 80] ms; reached nothing (outside the control's edge) 0; least clearance 44 px; wrong 0
+  composer-experimental-a2ui-1.0 R2: 12 tests, 70 sequences, 259 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance - px; wrong 0
+  in all: 164 sequences, 608 presses, wrong 0
+reduced-motion.jsonl: 36 records
+  composer-experimental R1: 12 tests, 70 sequences, 258 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance 39 px; wrong 0
+  composer-experimental R1 late: 4 tests, 0 sequences, 0 presses; gaps [] ms; holds [] ms; reached nothing (outside the control's edge) 0; least clearance - px; wrong 0
+  composer-experimental R1 pinched: 2 tests, 6 sequences, 25 presses; gaps [10, 20, 30, 40] ms; holds [0, 40] ms; reached nothing (outside the control's edge) 2; least clearance 105.9 px; wrong 0
+  composer-experimental R1 slower: 2 tests, 6 sequences, 22 presses; gaps [0, 10] ms; holds [0] ms; reached nothing (outside the control's edge) 0; least clearance 105.9 px; wrong 0
+  composer-experimental R1 wider: 4 tests, 12 sequences, 44 presses; gaps [30, 40, 60] ms; holds [40, 80] ms; reached nothing (outside the control's edge) 0; least clearance 44 px; wrong 0
+  composer-experimental R2: 12 tests, 70 sequences, 259 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance - px; wrong 0
+  in all: 164 sequences, 608 presses, wrong 0
+ci-like-fonts.jsonl: 36 records
+  composer-experimental R1: 12 tests, 70 sequences, 258 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance 44 px; wrong 0
+  composer-experimental R1 late: 4 tests, 0 sequences, 0 presses; gaps [] ms; holds [] ms; reached nothing (outside the control's edge) 0; least clearance - px; wrong 0
+  composer-experimental R1 pinched: 2 tests, 6 sequences, 25 presses; gaps [10, 20, 30, 40] ms; holds [0, 40] ms; reached nothing (outside the control's edge) 2; least clearance 104 px; wrong 0
+  composer-experimental R1 slower: 2 tests, 6 sequences, 22 presses; gaps [0, 10] ms; holds [0] ms; reached nothing (outside the control's edge) 0; least clearance 104 px; wrong 0
+  composer-experimental R1 wider: 4 tests, 12 sequences, 44 presses; gaps [30, 40, 60] ms; holds [40, 80] ms; reached nothing (outside the control's edge) 0; least clearance 44 px; wrong 0
+  composer-experimental R2: 12 tests, 70 sequences, 259 presses; gaps [0, 10, 20, 30, 40, 60, 90, 150, 250, 350] ms; holds [0, 40, 80] ms; reached nothing (outside the control's edge) 2; least clearance - px; wrong 0
+  in all: 164 sequences, 608 presses, wrong 0

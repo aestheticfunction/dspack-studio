@@ -1,0 +1,8 @@
+Running 1 test using 1 worker
+after a second Add example, the draft holds: [["three",null],["two",null],["one",null],["none",null],["confirm",null],["new-example","New example"]]
+Put back says: Not put back: another example now uses its id, “new-example”. Nothing was changed or overwritten. Remove that example, and this one can be put back.
+the draft is unchanged: true ; the receipt stays: true ; Put back can be pressed again: true
+with that example removed, Put back gives: [["three",null],["two",null],["one",null],["none",null],["confirm",null],["new-example","The first one"]]
+  ✓  1 [composer-experimental] › e2e/zz-rr-id-in-use.spec.ts:7:1 › the id is in use all the same (4.1s)
+  1 passed (4.7s)
+exit 0

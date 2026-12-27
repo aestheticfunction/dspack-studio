@@ -1,0 +1,8 @@
+a-not-held built 0 tests exit 1
+b-put-back-near built 0 tests exit 1
+c-nothing-said-over built 0 tests exit 1
+d-id-not-held built 0 tests exit 1
+e-no-lapse built 0 tests exit 1
+f-as-main-removes built 0 tests exit 0
+j-anchoring-left-on built 0 tests exit 1
+i-project-not-told built 0 tests exit 0

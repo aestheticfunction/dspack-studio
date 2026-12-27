@@ -1,0 +1,337 @@
+# Negative control b-put-back-near
+# Taken out: Put back is not kept 36 px from the control pressed (receipt-place.ts: always beside, on the side nearer that control).
+# Built from the candidate's source with only this changed; exit 0; 43 s
+# The change:
+diff --git a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt-place.ts (the candidate's) b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt-place.ts
+index 3e7acf3d..a2a9bea8 100644
+--- a/home/user/dspack-studio/apps/composer/experimental/confirm/receipt-place.ts (the candidate's)
++++ b/home/user/dspack-studio/apps/composer/experimental/confirm/receipt-place.ts
+@@ -29,7 +29,7 @@ export function standBack(width: number, pressed: Box, back: { width: number; he
+   const least = Math.max(0, pressed.bottom) + GAP;
+   const left = pressed.left - (side + back.width);
+   const right = width - side - back.width - pressed.right;
+-  if (Math.max(left, right) >= GAP) return { form: "beside", side: left >= right ? "left" : "right", drop, least: Math.max(least, pad + drop + back.height + pad), words: 0 };
++  if (width > 0) return { form: "beside", side: left >= right ? "right" : "left", drop, least: Math.max(least, pad + drop + back.height + pad), words: 0 };
+   return { form: "below", side: "left", drop, least: least + back.height + pad, words: least - pad - drop };
+ }
+# Run: the tests named by /R1 an (example|outline's step) (1440x900|390x844) (mouse|tap)/, against this build
+Running 4 tests using 3 workers
+  ✘  3 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (6.3s)
+  ✘  1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (8.7s)
+  ✘  2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (8.9s)
+  ✘  4 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.0s)
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 48
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 6,
+    +     "reached": Array [
+    +       "remove-three",
+    +       "receipt-three-back",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "left": Array [
+    +       "three",
+    +       "two",
+    +       "one",
+    +       "none",
+    +       "confirm",
+    +     ],
+    +     "n": 6,
+    +     "removed": 0,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       50,
+    +     ],
+    +     "down": 0.3,
+    +     "gap": 150,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 6,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-b/composer-receipts-390x844--60629--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  2) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 74
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       22,
+    +     ],
+    +     "clear": 9.9,
+    +     "down": 0.3,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       22,
+    +     ],
+    +     "clear": 9.9,
+    +     "down": 0.3,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "Invite a teammate",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       43,
+    +       22,
+    +     ],
+    +     "clear": 9.9,
+    +     "down": 0.3,
+    +     "gap": 0,
+    +     "hold": 40,
+    +     "key": "All set",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       1,
+    +     ],
+    +     "clear": 9.9,
+    +     "down": 0.7,
+    +     "gap": 10,
+    +     "hold": 40,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       22,
+    +       43,
+    +     ],
+    +     "clear": 9.9,
+    +     "down": 0.7,
+    +     "gap": 20,
+    +     "hold": 80,
+    +     "key": "Invite a teammate",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "clear": 9.9,
+    +     "down": 0.7,
+    +     "gap": 30,
+    +     "hold": 80,
+    +     "key": "All set",
+    +     "n": 2,
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-b/composer-receipts-390x844--35af4--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  3) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 74
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       31,
+    +     ],
+    +     "clear": 4.8,
+    +     "down": 0.2,
+    +     "gap": 60,
+    +     "hold": 40,
+    +     "key": "two",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       6,
+    +       6,
+    +     ],
+    +     "clear": 4.8,
+    +     "down": 0.2,
+    +     "gap": 90,
+    +     "hold": 40,
+    +     "key": "three",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       16,
+    +     ],
+    +     "clear": 4.8,
+    +     "down": 0.2,
+    +     "gap": 150,
+    +     "hold": 80,
+    +     "key": "confirm",
+    +     "n": 2,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       16,
+    +     ],
+    +     "clear": 4.8,
+    +     "down": 0.6,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "two",
+    +     "n": 3,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       69,
+    +       16,
+    +     ],
+    +     "clear": 4.8,
+    +     "down": 0.6,
+    +     "gap": 350,
+    +     "hold": 0,
+    +     "key": "three",
+    +     "n": 6,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       35,
+    +       1,
+    +     ],
+    +     "clear": 4.8,
+    +     "down": 0.6,
+    +     "gap": 0,
+    +     "hold": 0,
+    +     "key": "confirm",
+    +     "n": 2,
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-b/composer-receipts-1440x900-5db6f--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  4) [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -  1
+    + Received  + 48
+    - Array []
+    + Array [
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "reached": Array [
+    +       "flow-plan-remove-1",
+    +       "flow-plan-gone-0-back",
+    +     ],
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "n": 3,
+    +     "removed": 0,
+    +   },
+    +   Object {
+    +     "at": Array [
+    +       1,
+    +       16,
+    +     ],
+    +     "down": 0.2,
+    +     "gap": 250,
+    +     "hold": 80,
+    +     "key": "Notification settings",
+    +     "n": 3,
+    +     "receipt": "none",
+    +   },
+    + ]
+      234 |         const { tried, missed, clear, wrong } = await removes(page, LISTS[name]!, how, downs, SIZES.findIndex((s) => s[0] === size) * 7 + i * 3);
+      235 |         note(info, { p: "R1", name, size, how, tried, missed, clear: clear.length ? Math.min(...clear) : null, wrong });
+    > 236 |         expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus is elsewhere").toEqual([]);
+          |                                                                                                                                                                                               ^
+      237 |         expect(tried.length, "removals tried").toBeGreaterThanOrEqual(2);
+      238 |       }),
+      239 |     );
+        at /home/user/dspack-studio/e2e/composer-receipts.spec.ts:236:191
+    Error Context: <scratch>/pw/results-playwright-composer-experimental-config-ts-nc-b/composer-receipts-1440x900-49bb6--and-Put-back-gives-it-back-composer-experimental/error-context.md
+  4 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back 
+exit 1
+# What each case observed (JSON lines):
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"390x844","how":"tap","tried":[[3,350,0],[6,0,0],[2,0,40],[3,10,40],[6,20,80],[2,30,80]],"missed":0,"clear":9.9,"wrong":[{"down":0.3,"key":"Notification settings","at":[22,22],"n":3,"gap":350,"hold":0,"clear":9.9},{"down":0.3,"key":"Invite a teammate","at":[1,22],"n":6,"gap":0,"hold":0,"clear":9.9},{"down":0.3,"key":"All set","at":[43,22],"n":2,"gap":0,"hold":40,"clear":9.9},{"down":0.7,"key":"Notification settings","at":[22,1],"n":3,"gap":10,"hold":40,"clear":9.9},{"down":0.7,"key":"Invite a teammate","at":[22,43],"n":6,"gap":20,"hold":80,"clear":9.9},{"down":0.7,"key":"All set","at":[6,6],"n":2,"gap":30,"hold":80,"clear":9.9}]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"1440x900","how":"mouse","tried":[[3,60,40],[6,90,40],[2,150,80],[3,250,80],[6,350,0],[2,0,0]],"missed":0,"clear":4.8,"wrong":[{"down":0.2,"key":"two","at":[35,31],"n":3,"gap":60,"hold":40,"clear":4.8},{"down":0.2,"key":"three","at":[6,6],"n":6,"gap":90,"hold":40,"clear":4.8},{"down":0.2,"key":"confirm","at":[35,16],"n":2,"gap":150,"hold":80,"clear":4.8},{"down":0.6,"key":"two","at":[1,16],"n":3,"gap":250,"hold":80,"clear":4.8},{"down":0.6,"key":"three","at":[69,16],"n":6,"gap":350,"hold":0,"clear":4.8},{"down":0.6,"key":"confirm","at":[35,1],"n":2,"gap":0,"hold":0,"clear":4.8}]}
+{"project":"composer-experimental","p":"R1","name":"an example","size":"390x844","how":"tap","tried":[[6,150,0]],"missed":1,"clear":null,"wrong":[{"down":0.3,"key":"three","at":[35,50],"n":6,"gap":150,"hold":0,"reached":["remove-three","receipt-three-back"]},{"down":0.3,"key":"three","at":[35,50],"n":6,"gap":150,"hold":0,"removed":0,"left":["three","two","one","none","confirm"]},{"down":0.3,"key":"three","at":[35,50],"n":6,"gap":150,"hold":0,"receipt":"none"}]}
+{"project":"composer-experimental","p":"R1","name":"an outline's step","size":"1440x900","how":"mouse","tried":[[3,250,80]],"missed":0,"clear":null,"wrong":[{"down":0.2,"key":"Notification settings","at":[1,16],"n":3,"gap":250,"hold":80,"reached":["flow-plan-remove-1","flow-plan-gone-0-back"]},{"down":0.2,"key":"Notification settings","at":[1,16],"n":3,"gap":250,"hold":80,"removed":0,"left":["Invite a teammate","Notification settings","The project","Billing","All set"]},{"down":0.2,"key":"Notification settings","at":[1,16],"n":3,"gap":250,"hold":80,"receipt":"none"}]}

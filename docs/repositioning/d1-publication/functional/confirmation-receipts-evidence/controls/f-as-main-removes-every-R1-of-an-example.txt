@@ -1,0 +1,15 @@
+# Negative control f, again, against the tests that slow the processor four times and the whole R1 kind for an example (every size the suite has, the wider letters, the pinch): does any test tell a removal by place, with no receipt until the edit is applied, from the candidate's?
+Running 11 tests using 1 worker
+  ✓   1 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.4s)
+  ✓   2 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (8.5s)
+  ✓   3 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 360x640, by tap › R1 an example 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.9s)
+  ✓   4 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 844x390, by tap › R1 an example 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.6s)
+  ✓   5 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 768x1024, by tap › R1 an example 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (9.5s)
+  ✓   6 [composer-experimental] › e2e/composer-receipts.spec.ts:231:7 › 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives it back (5.2s)
+  ✓   7 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 320x568, letters 1.2 px further apart: as R1 (3.8s)
+  ✓   8 [composer-experimental] › e2e/composer-receipts.spec.ts:246:7 › the text drawn wider › R1 an example 390x844, letters 0.6 px further apart: as R1 (3.8s)
+  ✓   9 [composer-experimental] › e2e/composer-receipts.spec.ts:261:5 › a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen (11.3s)
+  ✓  10 [composer-experimental] › e2e/composer-receipts.spec.ts:277:5 › a slower machine, and a press repeated late › R1 an example 390x844, the processor four times slower: as R1 (3.9s)
+  ✓  11 [composer-experimental] › e2e/composer-receipts.spec.ts:287:5 › a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, does nothing (6.9s)
+  11 passed (1.2m)
+exit 0
