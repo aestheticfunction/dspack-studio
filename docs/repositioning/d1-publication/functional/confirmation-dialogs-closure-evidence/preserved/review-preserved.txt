@@ -1,0 +1,8 @@
+checked (UTC): 2026-12-27T12:24:05Z
+confirmation-dialogs-review: tree here 58c19f56e763a889bd9bc5ac35c1ca1894e8815f, on the review branch at a21c5813 58c19f56e763a889bd9bc5ac35c1ca1894e8815f
+  checksums 36 of 36
+The four pull request job logs in its ci/, downloaded again here from GitHub before this record was written: byte-identical, 4 of 4. They are kept there and not a second time here:
+8dd79c4316ebfb3fe11f4ef7bf7dd3688195ce7eedcfffb9c28c0cf2325cd8f0  failed-52037814039-protocol-p0.log
+fb5a31e0a8d64c99e72a82e7f050f4d37b9fb74aac6f0bf74c7a9596a7c71d47  failed-52037814039-test.log
+1974788f487f236fc01cc6986feca03cb9b7e2b4cf7a7907e8f3c8235d9a6b11  passing-52056601705-protocol-p0.log
+25b74cfb3e48573369ec5882f6f5b7b4ed6461b4eb5f04450bd6f379b4dfd43a  passing-52056601705-test.log

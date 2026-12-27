@@ -1,0 +1,9 @@
+58 files; 58 files; only in one: []
+  differs only in the per-build values: 404.html
+  differs only in the per-build values: _next/static/chunks/373.<h>.js
+  differs only in the per-build values: _next/static/chunks/822.<h>.js
+  differs only in the per-build values: index.html
+  differs only in the per-build values: index.txt
+byte-identical: 52 (0 of them under another hash)
+  _next/static/chunks/webpack-<h>.js: the same program with one-letter local names given out differently (c is i, i is c): True
+unexplained: 0

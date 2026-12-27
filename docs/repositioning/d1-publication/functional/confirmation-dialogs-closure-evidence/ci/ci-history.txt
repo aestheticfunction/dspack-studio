@@ -1,0 +1,42 @@
+== failed, run 52037814039
+Composer units: 2468 passed (2468)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 2 failed, 5 skipped, 2131 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 0.9893, overview 1.6927
+ERROR: ##[error]Process completed with exit code 1.
+all units: 4647 passed
+== pr, run 52056601705
+Composer units: 2468 passed (2468)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 2133 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 97 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0335, overview 1.6601
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+all units: 4647 passed
+Q2 Discard the outline, pinched to 2, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+Q2 Discard the outline, pinched to 3, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+Q2 Discard the outline, pinched to 2, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+== main, run 52089938765
+Composer units: 2468 passed (2468)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 2133 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 97 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0788, overview 1.6546
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+all units: 4647 passed
+Q2 Discard the outline, pinched to 2, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+Q2 Discard the outline, pinched to 3, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+Q2 Discard the outline, pinched to 2, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made

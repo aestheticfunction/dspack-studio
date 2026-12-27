@@ -1,0 +1,8 @@
+built from 115bfc45b29f9b605017acb481c4489ff25385f1; paths outside docs/ that differ from the merge efa45d91: 0
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+ ✓ Compiled successfully in 16.0s
+ ✓ Compiled successfully in 12.0s
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-experimental-deploy: configs and artifact pass
+The references (main d1a0f92d, default; the accepted head 35803639, all three) were built in the same folder as the merge's: webpack derives some module numbers from the folder.
