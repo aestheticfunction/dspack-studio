@@ -17,6 +17,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useComposer } from "../../app/state";
+import { exampleReceipts } from "../workspace/example-receipts";
 import type { RestoreRecord } from "../workspace/storage";
 import { restoreDate, restoreRecordOf, takeReport } from "../portability/report";
 import { ARRIVED } from "../portability/words";
@@ -53,6 +54,10 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
   const [record, setRecord] = useState<RestoreRecord | null>(null);
   const [said, setSaid] = useState<string | null>(null);
   const projectId = activeProject?.id ?? null;
+  // CSA-3: another project is opened: what was removed from a draft of the last one can no longer be put back (workspace/example-receipts.ts).
+  useEffect(() => {
+    if (projectId) exampleReceipts.within(`project:${projectId}`);
+  }, [projectId]);
   const saveable = exportable && !agent;
   const [renaming, setRenaming] = useState(false);
   const [draft, setDraft] = useState(name);

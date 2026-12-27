@@ -8,10 +8,14 @@
  *
  * Not here, by decision: templates and structure, inputs and actions. They stay read-only.
  */
-import { useId, useState, type ReactNode, type RefObject } from "react";
+import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import type { CompositionDefinition, Scenario } from "@dspack-studio/composer-core/compositions";
+import { focusAfter } from "../confirm/put";
+import { Receipt, backSaid, pressedIn } from "../confirm/receipt";
+import { arrange, heldKeys, putBack, take } from "../confirm/receipts";
 import { emptyData, exampleId, exampleIssues, refusalOptions } from "./authoring";
 import { DataForm, JsonData, useTyped } from "./data-form";
+import { cannotReturn, exampleReceipts, valuesWithoutField, type GoneExample } from "./example-receipts";
 
 type Json = Record<string, any>;
 export type Edit = (edit: (draft: CompositionDefinition) => void) => Promise<string | null>;
@@ -189,9 +193,20 @@ function NumberEdit({ label, value, min, apply, testid }: { label: string; value
   );
 }
 
+/** An edit that finds nothing to do, or may not be done: it stops before anything is validated, stored or drawn again. */
+class NotDone extends Error {
+  constructor(readonly why: string | null = null) {
+    super(why ?? "nothing to do");
+  }
+}
+const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
+
 /**
  * The examples: a list to choose from (the choice is also the canvas's), add, duplicate and remove, and an
  * editor for the chosen one: its name, what should happen, its state and its data.
+ *
+ * CSA-3: a removed example leaves a receipt where it stood, with Put back (confirm/receipt.tsx). `owner` is the draft the receipts are of
+ * (example-receipts.ts): they are in memory only, and gone once that draft is approved, discarded or left.
  */
 export function ExamplesEditor({
   definition,
@@ -203,6 +218,7 @@ export function ExamplesEditor({
   results,
   nameOf,
   refusingRule,
+  owner,
 }: {
   definition: CompositionDefinition;
   edit: Edit;
@@ -216,9 +232,41 @@ export function ExamplesEditor({
   refusingRule?: string;
   /** The latest check's result per example, when the check is of this exact draft. */
   results: Map<string, { matches: boolean }> | null;
+  /** The draft whose receipts these are. */
+  owner: string;
 }) {
   const [listError, setListError] = useState<string | null>(null);
-  const taken = definition.scenarios.map((s) => s.id);
+  const held = useSyncExternalStore(
+    exampleReceipts.subscribe,
+    () => exampleReceipts.of(owner),
+    () => exampleReceipts.of(owner),
+  );
+  // A removal that is being applied: its row is a receipt from the step of the press.
+  const going = new Set(held.filter((r) => r.item === null).map((r) => r.key));
+  const live = definition.scenarios.filter((s) => !going.has(s.id));
+  const shown = arrange(live.map((s) => s.id), held);
+  // An id a receipt holds counts as taken: a new example is not given it, so what is put back returns under its own.
+  const taken = [...definition.scenarios.map((s) => s.id), ...heldKeys(held)];
+  const list = useRef<HTMLUListElement>(null);
+  /** The example the focus goes to once it is drawn: the one put back, or one whose removal was not applied. */
+  const toFocus = useRef<{ id: string; byKey: boolean } | null>(null);
+  useLayoutEffect(() => {
+    const to = toFocus.current;
+    const el = to && list.current?.querySelector<HTMLElement>(`[data-testid="example-${CSS.escape(to.id)}"]`);
+    if (!to || !el) return;
+    toFocus.current = null;
+    focusAfter(el, to.byKey);
+  });
+  const change = (n: number, to: (r: GoneExample) => GoneExample | null) => exampleReceipts.change(owner, (h) => h.flatMap((r) => (r.n === n ? (to(r) ?? []) : r)));
+  /** The edit, or why it stopped before anything was done. */
+  const tried = async (f: (draft: CompositionDefinition) => void): Promise<{ err: string | null; stopped: NotDone | null }> => {
+    try {
+      return { err: await edit(f), stopped: null };
+    } catch (e) {
+      if (e instanceof NotDone) return { err: null, stopped: e };
+      throw e;
+    }
+  };
   const add = async () => {
     const id = exampleId("New example", taken);
     const err = await edit((d) => void d.scenarios.push({ id, title: "New example", data: emptyData(d.data as Json[]), expect: "ok" }));
@@ -235,18 +283,81 @@ export function ExamplesEditor({
     setListError(err);
     if (!err) select(id);
   };
-  const remove = async (s: Scenario) => {
-    const at = definition.scenarios.findIndex((x) => x.id === s.id);
-    const err = await edit((d) => void d.scenarios.splice(at, 1));
+  const remove = async (s: Scenario, name: string, control: HTMLElement) => {
+    // The last example stays; a receipt does not count as one.
+    const mine = live.length > 1 ? take<Scenario>(shown, shown.findIndex((x) => !x.receipt && x.key === s.id), null) : null;
+    if (!mine) return;
+    const gone: GoneExample = { ...mine, name, pressed: pressedIn(control, control.closest("li")) };
+    exampleReceipts.change(owner, (h) => [...h, gone]);
+    const at = live.findIndex((x) => x.id === s.id);
+    const next = selected?.id === s.id ? live[at === 0 ? 1 : at - 1]!.id : null;
+    const got: { kept: Scenario | null } = { kept: null };
+    const { err, stopped } = await tried((d) => {
+      // By its id, in the draft as it is now, never by where it was drawn: a press that arrives before the list is drawn again finds it gone.
+      const i = d.scenarios.findIndex((x) => x.id === s.id);
+      if (i < 0 || d.scenarios.length <= 1) throw new NotDone();
+      got.kept = structuredClone(d.scenarios[i]!);
+      d.scenarios.splice(i, 1);
+    });
     setListError(err);
-    if (!err && selected?.id === s.id) select(definition.scenarios[at === 0 ? 1 : at - 1]!.id);
+    if (err || stopped) {
+      // Not removed: the receipt goes, and the example is where it was, with the focus.
+      change(gone.n, () => null);
+      toFocus.current = { id: s.id, byKey: false };
+      return;
+    }
+    // Removed: the whole example is kept, and can be put back.
+    change(gone.n, (r) => ({ ...r, item: got.kept }));
+    if (next) select(next);
+  };
+  const back = async (r: GoneExample, button: HTMLElement, byKey: boolean) => {
+    if (!r.item || r.busy) return;
+    const say = backSaid(button, `Putting “${r.name}” back…`);
+    change(r.n, (x) => ({ ...x, busy: true }));
+    const { err, stopped } = await tried((d) => {
+      const why = cannotReturn(d, r.item!);
+      const next = why ? null : putBack(d.scenarios, (x) => x.id, r);
+      if (!next) throw new NotDone(why);
+      d.scenarios = next;
+    });
+    const why = stopped ? (stopped.why ?? "Not put back. Nothing was changed.") : err ? `Not put back: ${sentence(err)}` : null;
+    if (why) {
+      // Refused, whole: the receipt stays, and says why.
+      say(null);
+      change(r.n, (x) => ({ ...x, busy: false, refused: { why, n: (x.refused?.n ?? 0) + 1 } }));
+      return;
+    }
+    const lost = valuesWithoutField(definition, r.item);
+    say(`“${r.name}” is back.${lost.length ? ` Its ${lost.length === 1 ? `value for “${lost[0]}” has` : `values for ${lost.map((k) => `“${k}”`).join(", ")} have`} no data field now.` : ""}`);
+    toFocus.current = { id: r.key, byKey };
+    change(r.n, () => null);
   };
   return (
     <>
       <Group title="Examples">
         <p className="cl-dim">Each example is data an agent might send. The checks show each one and compare what happens with what you expect.</p>
-        <ul className="cl-examples" data-testid="examples-list">
-          {definition.scenarios.map((s) => {
+        <ul className="cl-examples" data-testid="examples-list" ref={list}>
+          {shown.map((it) => {
+            if (it.receipt) {
+              const r = it.receipt;
+              const lost = r.item ? valuesWithoutField(definition, r.item) : [];
+              return (
+                <li key={`receipt ${r.n}`} className="cl-examples__gone">
+                  <Receipt
+                    n={r.n}
+                    words={`Removed “${r.name}”.`}
+                    notes={lost.length ? [`Its ${lost.length === 1 ? `value for “${lost[0]}” has` : `values for ${lost.map((k) => `“${k}”`).join(", ")} have`} no data field now; it comes back as it was.`] : undefined}
+                    refused={r.refused}
+                    pressed={r.pressed}
+                    back={r.item && !r.busy ? (button, byKey) => void back(r, button, byKey) : undefined}
+                    backName={`Put back ${r.name}`}
+                    backClass="cl-tool"
+                    testId={`receipt-${r.key}`}
+                  />
+                </li>
+              );
+            }
+            const s = live.find((x) => x.id === it.key)!;
             const name = nameOf(s);
             const result = results?.get(s.id);
             return (
@@ -262,7 +373,7 @@ export function ExamplesEditor({
                   <button className="cl-tool" onClick={() => void duplicate(s, name)} aria-label={`Duplicate ${name}`} data-testid={`duplicate-${s.id}`}>
                     Duplicate
                   </button>
-                  <button className="cl-tool" onClick={() => void remove(s)} disabled={definition.scenarios.length <= 1} aria-label={`Remove ${name}`} data-testid={`remove-${s.id}`}>
+                  <button className="cl-tool" onClick={(e) => void remove(s, name, e.currentTarget)} disabled={live.length <= 1} aria-label={`Remove ${name}`} data-testid={`remove-${s.id}`}>
                     Remove
                   </button>
                 </span>
@@ -270,7 +381,7 @@ export function ExamplesEditor({
             );
           })}
         </ul>
-        {definition.scenarios.length <= 1 && <p className="cl-dim">A composition keeps at least one example, so the last one cannot be removed.</p>}
+        {live.length <= 1 && <p className="cl-dim">A composition keeps at least one example, so the last one cannot be removed.</p>}
         <button className="cl-tool" onClick={() => void add()} data-testid="add-example">
           Add example
         </button>
