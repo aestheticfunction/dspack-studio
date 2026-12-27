@@ -11,6 +11,7 @@ Evidence for [../CONFIRMATION-DIALOGS.md](../CONFIRMATION-DIALOGS.md), section 1
 | `isolation/` | The merge's three artifacts against `main`'s before it (the default) and the accepted head's (all three). `tools-checked.txt`: the same asked without what the automatic review doubts in the tools |
 | `production/` | Before the merge (`before-merge/`), after it, and after main CI (`*-final`) |
 | `post-merge/` | The automatic review's four comments |
+| `manifests-from-a-clean-extract.txt` | Every checksum manifest at the closure commit |
 | `tools/` | Adapted from the last closure's. `production-final.sh` is `production.sh` with one label changed |
 
 The Cloudflare account id is `<account>` wherever it would appear.
