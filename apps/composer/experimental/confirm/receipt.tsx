@@ -11,7 +11,7 @@
  * - The place that was pressed, and 36 px under it, hold its words. Put back is 36 px or more from that place (receipt-place.ts), so a press
  *   repeated there removes nothing more and puts nothing back. **It stays at that place while the list around it changes** (what a check said of
  *   each item goes with any edit, and the lines above can take less room), until the person scrolls or goes on: put.ts's `bring`, as for the
- *   words that follow a question.
+ *   words that follow a question. The browser's scroll anchoring is off for what scrolls it meanwhile (`holdAnchor`).
  * - A press on the receipt itself, anywhere but Put back, leaves the focus on its words: Put back stays the next Tab stop however often the place
  *   of Remove is pressed.
  * - Put back is answered once: its press takes it away in the same step (`back` is no longer given), and what is said of it stands over its place
@@ -19,7 +19,7 @@
  *
  * Nothing here waits, ignores a press or follows a pointer.
  */
-import { useId, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import type { Box } from "./place";
 import { bring, focusStill } from "./put";
 import { isSaid, sayOver, useSeenHeld, type Answer } from "./question";
@@ -38,6 +38,28 @@ export function pressedIn(control: Element, item: Element | null): Pressed | nul
   if (!item) return null;
   const [c, i] = [control.getBoundingClientRect(), item.getBoundingClientRect()];
   return { box: { left: c.left - i.left, top: c.top - i.top, right: c.right - i.left, bottom: c.bottom - i.top }, top: i.top };
+}
+
+/**
+ * While a receipt is held at its place, the browser's own scroll anchoring is off for the panel that scrolls it, as put.ts's `holdSeen` turns it off
+ * for the page. As the receipt takes its height, anchoring scrolls the list to keep what is under the receipt still: that takes the receipt from
+ * under the press, and reads as the person having scrolled. Returns what gives it back.
+ */
+const anchored = new WeakMap<HTMLElement, { held: number; was: string }>();
+function holdAnchor(scroller: HTMLElement): () => void {
+  // The page's is `useSeenHeld`'s.
+  if (scroller === document.scrollingElement) return () => {};
+  const a = anchored.get(scroller) ?? { held: 0, was: scroller.style.overflowAnchor };
+  anchored.set(scroller, a);
+  if (!a.held++) scroller.style.overflowAnchor = "none";
+  let given = false;
+  return () => {
+    if (given) return;
+    given = true;
+    if (--a.held) return;
+    scroller.style.overflowAnchor = a.was;
+    anchored.delete(scroller);
+  };
 }
 
 /**
@@ -80,7 +102,15 @@ export function Receipt({ n, words, notes, refused, pressed, back, backName, bac
   /** Just taken: it is kept where its item was pressed. Drawn again later (the outline shown again), it stands where the list puts it. */
   const [kept, setKept] = useState(() => !!pressed && !told.has(n));
   const held = useRef<{ scroller: HTMLElement; top: number } | null>(null);
+  const free = useRef<(() => void) | null>(null);
   useSeenHeld(kept);
+  useEffect(() => {
+    if (!kept) return;
+    return () => {
+      free.current?.();
+      free.current = null;
+    };
+  }, [kept]);
   useLayoutEffect(() => {
     const [el, b] = [root.current!, button.current!];
     if (pressed) {
@@ -109,6 +139,7 @@ export function Receipt({ n, words, notes, refused, pressed, back, backName, bac
       if (Math.abs(scroller.scrollTop - top) > 1 && !(top > end && scroller.scrollTop >= end - 1)) return setKept(false);
     }
     const scroller = bring(el, pressed.top);
+    free.current ??= holdAnchor(scroller);
     held.current = { scroller, top: scroller.scrollTop };
   });
   // Refused: the words say why, and have the focus again; the button is back for when the reason is gone.
