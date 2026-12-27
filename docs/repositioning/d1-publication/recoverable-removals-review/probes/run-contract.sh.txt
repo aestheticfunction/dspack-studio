@@ -1,0 +1,20 @@
+#!/bin/bash
+S=/tmp/claude-0/s/952493442990/scratchpad
+cd $S/cand
+# wait for the first run to end
+while ! grep -q "^exit" $S/out/all-1.0.log.txt 2>/dev/null; do sleep 5; done
+rm -f $S/out/contract-*.jsonl $S/out/contract-try.jsonl
+for v in 0.9.1 1.0; do
+  RV_SHOTS=$S/out/shots RV_SPECS=rv-contract.spec.ts RV_OUTPUT=$S/out/contract-$v.jsonl RV_WORKERS=3 pnpm exec playwright test --config e2e/rv.config.ts --project rv-$v > $S/out/contract-$v.log.txt 2>&1
+  echo "exit $?" >> $S/out/contract-$v.log.txt
+done
+# main's artifact: the tests that describe main
+RV_BASELINE=1 RV_ROOT=$S/main RV_PORT=3392 RV_SPECS=rv-contract.spec.ts RV_OUTPUT=$S/out/contract-main.jsonl RV_WORKERS=2 pnpm exec playwright test --config e2e/rv.config.ts --project rv-0.9.1 -g "G1a|G1b|G6" > $S/out/contract-main.log.txt 2>&1
+echo "exit $?" >> $S/out/contract-main.log.txt
+# the first set again, with the corrected reader: the run of record
+mkdir -p $S/out/superseded; mv $S/out/all-* $S/out/superseded/
+for v in 0.9.1 1.0; do
+  RV_OUTPUT=$S/out/receipts-$v.jsonl RV_WORKERS=3 pnpm exec playwright test --config e2e/rv.config.ts --project rv-$v > $S/out/receipts-$v.log.txt 2>&1
+  echo "exit $?" >> $S/out/receipts-$v.log.txt
+done
+echo done > $S/out/contract.done

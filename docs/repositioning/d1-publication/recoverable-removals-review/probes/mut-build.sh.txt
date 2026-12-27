@@ -1,0 +1,13 @@
+#!/bin/bash
+cd /tmp/claude-0/s/952493442990/scratchpad/mut
+pnpm install --frozen-lockfile --prefer-offline > /tmp/claude-0/s/952493442990/scratchpad/out/mut-install.log 2>&1 || { echo install-failed > /tmp/claude-0/s/952493442990/scratchpad/out/mut.done; exit 1; }
+# My own negative control (control i, as the candidate's table describes it): the examples' receipts are not told that another project is opened.
+python3 - <<'PY'
+p='apps/composer/experimental/shell/project-chip.tsx'
+s=open(p).read()
+old='    if (projectId) exampleReceipts.within(`project:${projectId}`);'
+assert old in s
+open(p,'w').write(s.replace(old,'    /* control i: not told */'))
+PY
+git diff > /tmp/claude-0/s/952493442990/scratchpad/out/mut-control-i.diff
+(cd apps/composer && pnpm run build:experimental) > /tmp/claude-0/s/952493442990/scratchpad/out/mut-build.log 2>&1; echo "build exit $?" > /tmp/claude-0/s/952493442990/scratchpad/out/mut.done

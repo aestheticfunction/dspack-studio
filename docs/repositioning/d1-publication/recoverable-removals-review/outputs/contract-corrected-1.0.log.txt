@@ -1,0 +1,34 @@
+
+Running 6 tests using 2 workers
+
+[1/6] [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again
+[2/6] [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, another project opened, and the first project again
+  1) [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+
+    Error: the Sample was opened: no receipt
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      221 |     note({ p: "G2", project: info.project.name, via, keptWithin, first, receiptsAfter: receipts, stillRemoved: !draft!.scenarios.some((s: Json) => s.id === "new-example") });
+      222 |     expect(keptWithin, "kept while only looked away from within the project").toBe(1);
+    > 223 |     expect(receipts, `${via} was opened: no receipt`).toBe(0);
+          |                                                       ^
+      224 |     expect(draft!.scenarios.some((s: Json) => s.id === "new-example"), "what was removed stays removed").toBe(false);
+      225 |   });
+      226 |
+        at <scratch>/cand/e2e/rv-contract.spec.ts:223:55
+
+    Error Context: test-results/rv-contract-G2-an-example--465d7-and-the-first-project-again-rv-1-0/error-context.md
+
+
+[3/6] [rv-1.0] › e2e/rv-contract.spec.ts:258:1 › G3 an example's state renamed in the states' editor, then removed: refused naming the state, nothing changed; renamed back, it returns whole
+[4/6] [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample, its workspace seen opened, and the first project again
+[5/6] [rv-1.0] › e2e/rv-contract.spec.ts:388:1 › G5 an example's receipt: gone with a reload, another version, a discard and a new draft of the same number, and an approval; not restored checks
+[6/6] [rv-1.0] › e2e/rv-contract.spec.ts:549:1 › G6b RR-N1 by the keyboard: the State field and the rule field of an example, a choice made with the arrow keys
+  1 failed
+    [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+  5 passed (24.3s)
+exit 1

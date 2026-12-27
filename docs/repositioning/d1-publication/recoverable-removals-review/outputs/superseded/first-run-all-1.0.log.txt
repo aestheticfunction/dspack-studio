@@ -1,0 +1,357 @@
+
+Running 50 tests using 3 workers
+
+[1/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 360x640 tap: Remove and Put back pressed again and again at one place
+[2/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 360x680 tap: Remove and Put back pressed again and again at one place
+[3/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 360x600 tap: Remove and Put back pressed again and again at one place
+[4/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 350x640 tap: Remove and Put back pressed again and again at one place
+[5/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 370x640 tap: Remove and Put back pressed again and again at one place
+[6/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 375x667 tap: Remove and Put back pressed again and again at one place
+[7/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 320x568 tap: Remove and Put back pressed again and again at one place
+[8/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 412x915 tap: Remove and Put back pressed again and again at one place
+[9/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 844x390 tap: Remove and Put back pressed again and again at one place
+[10/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 640x360 tap: Remove and Put back pressed again and again at one place
+[11/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 1024x768 mouse: Remove and Put back pressed again and again at one place
+[12/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 example 1440x900 mouse: Remove and Put back pressed again and again at one place
+[13/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 360x640 tap: Remove and Put back pressed again and again at one place
+[14/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 360x600 tap: Remove and Put back pressed again and again at one place
+[15/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 360x680 tap: Remove and Put back pressed again and again at one place
+[16/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 350x640 tap: Remove and Put back pressed again and again at one place
+[17/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 370x640 tap: Remove and Put back pressed again and again at one place
+[18/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 375x667 tap: Remove and Put back pressed again and again at one place
+[19/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 320x568 tap: Remove and Put back pressed again and again at one place
+[20/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 412x915 tap: Remove and Put back pressed again and again at one place
+[21/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 844x390 tap: Remove and Put back pressed again and again at one place
+[22/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 640x360 tap: Remove and Put back pressed again and again at one place
+[23/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 1024x768 mouse: Remove and Put back pressed again and again at one place
+  1) [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 320x568 tap: Remove and Put back pressed again and again at one place 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "back": Object {
+    +       "gap": 250,
+    +       "hold": 0,
+    +       "how": "tap",
+    +       "n": 6,
+    +     },
+    +     "down": 0.3,
+    +     "gap": 30,
+    +     "hold": 0,
+    +     "how": "tap",
+    +     "key": "Notification settings",
+    +     "list": "outline step",
+    +     "n": 3,
+    +     "notAsBefore": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +   },
+    +   Object {
+    +     "back": Object {
+    +       "gap": 250,
+    +       "hold": 0,
+    +       "how": "tap",
+    +       "n": 6,
+    +     },
+    +     "down": 0.3,
+    +     "gap": 30,
+    +     "hold": 0,
+    +     "how": "tap",
+    +     "key": "Notification settings",
+    +     "list": "outline step",
+    +     "n": 3,
+    +     "wholeDiffers": true,
+    +   },
+    + ]
+
+      48 |         }
+      49 |       note({ p: "P1", project: info.project.name, list: list.name, size, how, made, skipped, leastClear: clear.length ? Math.min(...clear) : null, wrong });
+    > 50 |       expect(wrong).toEqual([]);
+         |                     ^
+      51 |       expect(made, "sequences really made").toBeGreaterThanOrEqual(2);
+      52 |     });
+      53 |
+        at <scratch>/cand/e2e/rv-receipts.spec.ts:50:21
+
+    Error Context: test-results/rv-receipts-P1-outline-ste-b900f-gain-and-again-at-one-place-rv-1-0/error-context.md
+
+
+[24/50] [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 1440x900 mouse: Remove and Put back pressed again and again at one place
+[25/50] [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 example 360x640: Enter and Space twice and Enter held, on Remove and on Put back
+[26/50] [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 example 1440x900: Enter and Space twice and Enter held, on Remove and on Put back
+[27/50] [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 outline step 360x640: Enter and Space twice and Enter held, on Remove and on Put back
+[28/50] [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 outline step 1440x900: Enter and Space twice and Enter held, on Remove and on Put back
+  2) [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 outline step 1440x900: Enter and Space twice and Enter held, on Remove and on Put back 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 21
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "how": "Space twice",
+    +     "key": "Invite a teammate",
+    +     "notAsBefore": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +   },
+    +   Object {
+    +     "how": "Space twice",
+    +     "itemNotInView": Array [
+    +       -268,
+    +       -54,
+    +     ],
+    +     "key": "Invite a teammate",
+    +   },
+    + ]
+
+       95 |         const h = sizeOf(size).height;
+       96 |         // Judged for one deliberate press. A Space repeated after the item has the focus is the browser's own "scroll a page": recorded, not judged.
+    >  97 |         if (r.bottom < 0 || r.top > h) (how.endsWith("once") ? wrong : seen).push({ how, key, itemNotInView: [Math.round(r.top), Math.round(r.bottom)] });
+          |                     ^
+       98 |         await page.keyboard.press("Shift");
+       99 |       }
+      100 |       note({ p: "P2", project: info.project.name, list: list.name, size, wrong, seen });
+        at <scratch>/cand/e2e/rv-receipts.spec.ts:97:21
+
+    Error Context: test-results/rv-receipts-P2-outline-ste-8da5b-d-on-Remove-and-on-Put-back-rv-1-0/error-context.md
+
+
+[29/50] [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 example, seed 11: removals, returns, additions, copies, edits and moves in a random order
+[30/50] [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 example, seed 29: removals, returns, additions, copies, edits and moves in a random order
+  3) [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 outline step 360x640: Enter and Space twice and Enter held, on Remove and on Put back 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 46
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "how": "Enter twice",
+    +     "key": "Notification settings",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +     "lost": 1,
+    +   },
+    +   Object {
+    +     "how": "Enter twice",
+    +     "key": "Notification settings",
+    +     "notAsBefore": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +   },
+    +   Object {
+    +     "how": "Enter held",
+    +     "key": "All set",
+    +     "left": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +     ],
+    +     "lost": 1,
+    +   },
+    +   Object {
+    +     "how": "Enter held",
+    +     "key": "All set",
+    +     "notAsBefore": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +     ],
+    +   },
+    + ]
+
+       95 |         const h = sizeOf(size).height;
+       96 |         // Judged for one deliberate press. A Space repeated after the item has the focus is the browser's own "scroll a page": recorded, not judged.
+    >  97 |         if (r.bottom < 0 || r.top > h) (how.endsWith("once") ? wrong : seen).push({ how, key, itemNotInView: [Math.round(r.top), Math.round(r.bottom)] });
+          |                     ^
+       98 |         await page.keyboard.press("Shift");
+       99 |       }
+      100 |       note({ p: "P2", project: info.project.name, list: list.name, size, wrong, seen });
+        at <scratch>/cand/e2e/rv-receipts.spec.ts:97:21
+
+    Error Context: test-results/rv-receipts-P2-outline-ste-81689-d-on-Remove-and-on-Put-back-rv-1-0/error-context.md
+
+
+[31/50] [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 outline step, seed 11: removals, returns, additions, copies, edits and moves in a random order
+[32/50] [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 outline step, seed 29: removals, returns, additions, copies, edits and moves in a random order
+[33/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 example 390x844 pinched to 2: Remove and Put back tapped again and again
+  4) [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 outline step, seed 29: removals, returns, additions, copies, edits and moves in a random order 
+
+    Error: remove Invite a teammate | back Invite a teammate | remove Notification settings | back Notification settings | remove Invite a teammate | add | remove All set | edit Added 1 | back All set | remove Added 1 | edit All set | remove Billing | remove Notification settings | remove The project | add | remove All set
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 66
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "drawn": Array [
+    +       Object {
+    +         "key": "Added 2",
+    +         "receipt": false,
+    +       },
+    +       Object {
+    +         "key": "Invite a teammate",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "Notification settings",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "The project",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "Billing",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "All set",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "Added 1",
+    +         "receipt": true,
+    +       },
+    +     ],
+    +     "op": "remove All set",
+    +     "step": 15,
+    +     "was": Array [
+    +       Object {
+    +         "key": "Invite a teammate",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "Notification settings",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "The project",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "Billing",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "All set",
+    +         "receipt": false,
+    +       },
+    +       Object {
+    +         "key": "Added 1",
+    +         "receipt": true,
+    +       },
+    +       Object {
+    +         "key": "Added 2",
+    +         "receipt": false,
+    +       },
+    +     ],
+    +   },
+    + ]
+
+      229 |         await page.locator(part((await list.receiptSel(page, key))!, "back")).click();
+      230 |         await expect.poll(() => list.receiptSel(page, key)).toBeNull();
+    > 231 |         await page.keyboard.press("Shift");
+          |                                      ^
+      232 |         await expect.poll(async () => same((await list.items(page)).find((i) => list.keyOf(i) === key), k.item), { message: `${key} is back whole` }).toBe(true);
+      233 |       }
+      234 |       note({ p: "P3", project: info.project.name, list: list.name, seed, ops, wrong });
+        at <scratch>/cand/e2e/rv-receipts.spec.ts:231:38
+
+    Error Context: test-results/rv-receipts-P3-outline-ste-4bb6d-and-moves-in-a-random-order-rv-1-0/error-context.md
+
+
+[34/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 example 360x640 pinched to 2: Remove and Put back tapped again and again
+  5) [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 outline step, seed 11: removals, returns, additions, copies, edits and moves in a random order 
+
+    Error: add
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "got": Array [
+    +       "Invite a teammate",
+    +       "Notification settings",
+    +       "The project",
+    +       "Billing",
+    +       "All set",
+    +       "Added 1",
+    +     ],
+    +     "op": "add",
+    +     "step": 0,
+    +   },
+    + ]
+
+      229 |         await page.locator(part((await list.receiptSel(page, key))!, "back")).click();
+      230 |         await expect.poll(() => list.receiptSel(page, key)).toBeNull();
+    > 231 |         await page.keyboard.press("Shift");
+          |                                      ^
+      232 |         await expect.poll(async () => same((await list.items(page)).find((i) => list.keyOf(i) === key), k.item), { message: `${key} is back whole` }).toBe(true);
+      233 |       }
+      234 |       note({ p: "P3", project: info.project.name, list: list.name, seed, ops, wrong });
+        at <scratch>/cand/e2e/rv-receipts.spec.ts:231:38
+
+    Error Context: test-results/rv-receipts-P3-outline-ste-ac041-and-moves-in-a-random-order-rv-1-0/error-context.md
+
+
+[35/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 example 390x844 pinched to 3: Remove and Put back tapped again and again
+[36/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 example 360x640 pinched to 1.5: Remove and Put back tapped again and again
+[37/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 outline step 390x844 pinched to 2: Remove and Put back tapped again and again
+[38/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 outline step 360x640 pinched to 2: Remove and Put back tapped again and again
+[39/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 outline step 390x844 pinched to 3: Remove and Put back tapped again and again
+[40/50] [rv-1.0] › e2e/rv-receipts.spec.ts:238:7 › pinched › P4 outline step 360x640 pinched to 1.5: Remove and Put back tapped again and again
+[41/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 example 280x653: what assistive technology is given, axe, and nothing wider than the page
+[42/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 example 320x568: what assistive technology is given, axe, and nothing wider than the page
+[43/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 example 360x640: what assistive technology is given, axe, and nothing wider than the page
+[44/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 example 844x390: what assistive technology is given, axe, and nothing wider than the page
+[45/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 example 1440x900: what assistive technology is given, axe, and nothing wider than the page
+[46/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 outline step 280x653: what assistive technology is given, axe, and nothing wider than the page
+[47/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 outline step 320x568: what assistive technology is given, axe, and nothing wider than the page
+[48/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 outline step 360x640: what assistive technology is given, axe, and nothing wider than the page
+[49/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 outline step 844x390: what assistive technology is given, axe, and nothing wider than the page
+[50/50] [rv-1.0] › e2e/rv-receipts.spec.ts:276:5 › P5 outline step 1440x900: what assistive technology is given, axe, and nothing wider than the page
+  5 failed
+    [rv-1.0] › e2e/rv-receipts.spec.ts:27:5 › P1 outline step 320x568 tap: Remove and Put back pressed again and again at one place 
+    [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 outline step 360x640: Enter and Space twice and Enter held, on Remove and on Put back 
+    [rv-1.0] › e2e/rv-receipts.spec.ts:56:5 › P2 outline step 1440x900: Enter and Space twice and Enter held, on Remove and on Put back 
+    [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 outline step, seed 11: removals, returns, additions, copies, edits and moves in a random order 
+    [rv-1.0] › e2e/rv-receipts.spec.ts:112:5 › P3 outline step, seed 29: removals, returns, additions, copies, edits and moves in a random order 
+  45 passed (2.9m)
+exit 1

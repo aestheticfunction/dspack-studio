@@ -1,0 +1,102 @@
+
+Running 32 tests using 3 workers
+
+[1/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 3 times, 40 ms apart, at one place, before the removal is applied
+[2/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 0 ms apart, at one place, before the removal is applied
+[3/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 6 times, 100 ms apart, at one place, before the removal is applied
+[4/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 250 ms apart, at one place, before the removal is applied
+[5/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:92:1 › G1b an edit applied late: two different Removes pressed in one step take those two examples, by their ids
+[6/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:122:1 › G1c an edit applied late: the last two examples' Removes pressed in one step leave one example
+[7/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, another project opened, and the first project again
+[8/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again
+[9/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:227:3 › G2 an outline's receipt: another project opened, and the first project again
+[10/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:227:3 › G2 an outline's receipt: the Sample opened, and the first project again
+  1) [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+
+    Error: the Sample was opened: no receipt
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      220 |     note({ p: "G2", project: info.project.name, via, keptWithin, first, receiptsAfter: receipts, stillRemoved: !draft!.scenarios.some((s: Json) => s.id === "new-example") });
+      221 |     expect(keptWithin, "kept while only looked away from within the project").toBe(1);
+    > 222 |     expect(receipts, `${via} was opened: no receipt`).toBe(0);
+          |                                                       ^
+      223 |     expect(draft!.scenarios.some((s: Json) => s.id === "new-example"), "what was removed stays removed").toBe(false);
+      224 |   });
+      225 |
+        at <scratch>/cand/e2e/rv-contract.spec.ts:222:55
+
+    Error Context: test-results/rv-contract-G2-an-example--465d7-and-the-first-project-again-rv-0-9-1/error-context.md
+
+
+[11/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:257:1 › G3 an example's state renamed in the states' editor, then removed: refused naming the state, nothing changed; renamed back, it returns whole
+[12/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:347:1 › G4 the Sample's draft changed in another tab (no block information held): what Put back does, recorded
+[13/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:378:1 › G5 an example's receipt: gone with a reload, another version, a discard and a new draft of the same number, and an approval; not restored checks
+[14/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:446:1 › G5 an outline's receipt: gone with a reload, a discard and the same outline begun again, and its creation; the journey holds no key
+  2) [rv-0.9.1] › e2e/rv-contract.spec.ts:257:1 › G3 an example's state renamed in the states' editor, then removed: refused naming the state, nothing changed; renamed back, it returns whole 
+
+    Error: renamed back, it returns whole
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      330 |   expect(got.focus1).toBe("receipt-two-words");
+      331 |   expect(got.unchanged1 && got.unchanged2, "nothing changed by a refusal").toBe(true);
+    > 332 |   expect(got.returnedWhole, "renamed back, it returns whole").toBe(true);
+          |                                                               ^
+      333 |   expect(got.refusedRemoved).toContain("“quiet”");
+      334 |   expect(got.unchangedRemoved).toBe(true);
+      335 | });
+        at <scratch>/cand/e2e/rv-contract.spec.ts:332:63
+
+    Error Context: test-results/rv-contract-G3-an-example--6a3df-named-back-it-returns-whole-rv-0-9-1/error-context.md
+
+
+[15/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:512:1 › G6 RR-N1: an example's State field, and the fields beside it, in the Examples editor
+[16/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x640: every step's Remove tapped six times, at five heights
+[17/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x600: every step's Remove tapped six times, at five heights
+  3) [rv-0.9.1] › e2e/rv-contract.spec.ts:378:1 › G5 an example's receipt: gone with a reload, another version, a discard and a new draft of the same number, and an approval; not restored checks 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('draft-run-checks')
+
+
+      406 |   // The checks: passed; removed and put back; not passed again, Approve not offered.
+      407 |   const status = page.getByTestId("version-status");
+    > 408 |   await page.getByTestId("draft-run-checks").click();
+          |                                              ^
+      409 |   await expect(status).toHaveAttribute("data-checks", "pass");
+      410 |   await remove("none");
+      411 |   got.checksAfterRemove = await status.getAttribute("data-checks");
+        at <scratch>/cand/e2e/rv-contract.spec.ts:408:46
+
+    Error Context: test-results/rv-contract-G5-an-example--79b80-pproval-not-restored-checks-rv-0-9-1/error-context.md
+
+
+[18/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x620: every step's Remove tapped six times, at five heights
+[19/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x660: every step's Remove tapped six times, at five heights
+[20/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x680: every step's Remove tapped six times, at five heights
+[21/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x720: every step's Remove tapped six times, at five heights
+[22/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 350x640: every step's Remove tapped six times, at five heights
+[23/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 370x640: every step's Remove tapped six times, at five heights
+[24/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 384x640: every step's Remove tapped six times, at five heights
+[25/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 375x667: every step's Remove tapped six times, at five heights
+[26/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 393x851: every step's Remove tapped six times, at five heights
+[27/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 344x882: every step's Remove tapped six times, at five heights
+[28/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x640, the browser's scroll anchoring forced back on from outside (a control): every step's Remove tapped six times, at five heights
+[29/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 360x680, the browser's scroll anchoring forced back on from outside (a control): every step's Remove tapped six times, at five heights
+[30/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:543:5 › G7 the outline at 375x667, the browser's scroll anchoring forced back on from outside (a control): every step's Remove tapped six times, at five heights
+[31/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:575:3 › G8 example: every earlier item removed, one added, the last earlier one removed: where its receipt is drawn and where it returns
+[32/32] [rv-0.9.1] › e2e/rv-contract.spec.ts:575:3 › G8 outline step: every earlier item removed, one added, the last earlier one removed: where its receipt is drawn and where it returns
+  3 failed
+    [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+    [rv-0.9.1] › e2e/rv-contract.spec.ts:257:1 › G3 an example's state renamed in the states' editor, then removed: refused naming the state, nothing changed; renamed back, it returns whole 
+    [rv-0.9.1] › e2e/rv-contract.spec.ts:378:1 › G5 an example's receipt: gone with a reload, another version, a discard and a new draft of the same number, and an approval; not restored checks 
+  29 passed (3.9m)
+exit 1

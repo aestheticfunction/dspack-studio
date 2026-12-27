@@ -1,0 +1,23 @@
+
+Running 18 tests using 3 workers
+
+[1/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 360x640 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 0 ms apart
+[2/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 360x640 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 6 times 150 ms apart
+[3/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 360x640 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 80 ms apart
+[4/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 390x844 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 0 ms apart
+[5/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 390x844 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 80 ms apart
+[6/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 390x844 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 6 times 150 ms apart
+[7/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 1440x900 mouse: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 0 ms apart
+[8/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 1440x900 mouse: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 80 ms apart
+[9/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 example 1440x900 mouse: every earlier item removed and two added, then the last earlier one's Remove pressed 6 times 150 ms apart
+[10/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 360x640 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 0 ms apart
+[11/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 360x640 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 80 ms apart
+[12/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 360x640 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 6 times 150 ms apart
+[13/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 390x844 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 0 ms apart
+[14/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 390x844 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 80 ms apart
+[15/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 390x844 tap: every earlier item removed and two added, then the last earlier one's Remove pressed 6 times 150 ms apart
+[16/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 1440x900 mouse: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 0 ms apart
+[17/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 1440x900 mouse: every earlier item removed and two added, then the last earlier one's Remove pressed 3 times 80 ms apart
+[18/18] [rv-1.0] › e2e/rv-contract.spec.ts:659:7 › G9 outline step 1440x900 mouse: every earlier item removed and two added, then the last earlier one's Remove pressed 6 times 150 ms apart
+  18 passed (28.2s)
+exit 0

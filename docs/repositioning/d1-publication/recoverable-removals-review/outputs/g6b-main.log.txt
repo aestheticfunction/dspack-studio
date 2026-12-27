@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+[1/1] [rv-0.9.1] › e2e/rv-contract.spec.ts:549:1 › G6b RR-N1 by the keyboard: the State field and the rule field of an example, a choice made with the arrow keys
+  1 passed (6.0s)
+exit 0

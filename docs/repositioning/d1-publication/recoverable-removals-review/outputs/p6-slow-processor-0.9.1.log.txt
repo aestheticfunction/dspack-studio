@@ -1,0 +1,11 @@
+
+Running 6 tests using 3 workers
+
+[1/6] [rv-0.9.1] › e2e/rv-receipts.spec.ts:315:5 › P6 example 1440x900 mouse, the processor four times slower: Remove and Put back pressed again and again at one place
+[2/6] [rv-0.9.1] › e2e/rv-receipts.spec.ts:315:5 › P6 example 390x844 tap, the processor four times slower: Remove and Put back pressed again and again at one place
+[3/6] [rv-0.9.1] › e2e/rv-receipts.spec.ts:315:5 › P6 example 360x640 tap, the processor four times slower: Remove and Put back pressed again and again at one place
+[4/6] [rv-0.9.1] › e2e/rv-receipts.spec.ts:315:5 › P6 outline step 390x844 tap, the processor four times slower: Remove and Put back pressed again and again at one place
+[5/6] [rv-0.9.1] › e2e/rv-receipts.spec.ts:315:5 › P6 outline step 360x640 tap, the processor four times slower: Remove and Put back pressed again and again at one place
+[6/6] [rv-0.9.1] › e2e/rv-receipts.spec.ts:315:5 › P6 outline step 1440x900 mouse, the processor four times slower: Remove and Put back pressed again and again at one place
+  6 passed (32.2s)
+exit 0

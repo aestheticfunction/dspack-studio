@@ -1,0 +1,22 @@
+Production, read only (GET), by the reviewer. 2026-12-27T19:51:48Z Account id not printed. Nothing deployed or changed.
+deployments listed: 10
+ deployment e26020f2-1cf1-485b-a453-d2d74a6b136a created 2026-12-27T09:46:30.668479Z source wrangler versions [('a09b9a5d-a709-46c8-a3b5-9b34831e8fc5', 100)]
+ deployment 1d5a2ee2-31ff-4488-935b-5dd843ca4671 created 2026-12-26T18:51:31.687873Z source wrangler versions [('867f251b-e28c-49d9-995a-43ec9debf01a', 100)]
+ deployment c4537a62-b78e-410a-881b-e0a72a1dde1a created 2026-12-25T13:36:34.220164Z source wrangler versions [('7b69fae6-7d5b-4998-aa1c-dc5fc7151b61', 100)]
+ deployment 579347bf-8625-473c-aed7-59ab7fe04eff created 2026-12-24T22:44:32.702459Z source wrangler versions [('caa33ea7-ece6-4d9c-9f87-f879d6f1c000', 100)]
+ version 9216af7c-1d3b-490d-b129-a28a80fe8aea number 808 created 2026-12-27T15:45:50.586466Z {"workers/alias": "claude-peaceful-heisenberg-31bnnv", "workers/triggered_by": "version_upload"}
+ version 7db3a7e2-d4b2-4b1c-86a4-563fb6043a51 number 807 created 2026-12-27T15:10:06.977725Z {"workers/alias": "claude-peaceful-heisenberg-31bnnv", "workers/triggered_by": "version_upload"}
+ version 928d865c-c0bf-42b1-9d0a-c3a290b11582 number 806 created 2026-12-27T15:07:54.864618Z {"workers/alias": "claude-peaceful-heisenberg-31bnnv", "workers/triggered_by": "version_upload"}
+ version fec9505a-d0fc-490b-aa68-c0096fdd0d3d number 805 created 2026-12-27T12:27:10.474725Z {"workers/alias": "claude-focused-cori-vf099u", "workers/triggered_by": "version_upload"}
+ version 117eba3c-5913-4258-a846-25c7b4fe6669 number 804 created 2026-12-27T09:51:30.571412Z {"workers/alias": "claude-focused-cori-vf099u", "workers/triggered_by": "version_upload"}
+ version a09b9a5d-a709-46c8-a3b5-9b34831e8fc5 number 803 created 2026-12-27T09:46:29.812208Z {"workers/triggered_by": "version_upload"}
+ version ab1a5e75-773e-412b-867f-80151d0a1419 number 802 created 2026-12-27T08:31:17.924201Z {"workers/alias": "claude-beautiful-clarke-jn42c9", "workers/triggered_by": "version_upload"}
+ version c3ae18ea-0395-4449-b9df-f353cd5b1d67 number 801 created 2026-12-27T08:29:27.178189Z {"workers/alias": "claude-beautiful-clarke-jn42c9", "workers/triggered_by": "version_upload"}
+ version d6a7f4f4-0fb3-4979-b456-935896d91465 number 800 created 2026-12-27T04:28:05.57861Z {"workers/alias": "claude-focused-cori-vf099u", "workers/triggered_by": "version_upload"}
+ version 7092cef0-4fc6-458c-b963-62b666f8c99e number 799 created 2026-12-27T01:26:55.665455Z {"workers/alias": "claude-focused-cori-vf099u", "workers/triggered_by": "version_upload"}
+ version c063c090-b34a-41a8-8ed1-ba1c16dd581f number 798 created 2026-12-26T21:05:37.949431Z {"workers/alias": "claude-beautiful-cray-yd4ikn", "workers/triggered_by": "version_upload"}
+ version e80433d3-159c-49ae-932e-f32c718230f3 number 797 created 2026-12-26T18:55:42.356511Z {"workers/alias": "claude-beautiful-cray-yd4ikn", "workers/triggered_by": "version_upload"}
+ serving version a09b9a5d-a709-46c8-a3b5-9b34831e8fc5 bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')] compat 2026-08-08
+ GET / 200 7891 bytes sha256 b6b3fb37c482b442  receipt markers in body: []
+ GET /404 200 10065 bytes sha256 4d4f3082b2637ae2  receipt markers in body: []
+ GET /api/models 200 24 bytes sha256 1296c57cecea447e b'{"models":["scripted"]}\n' receipt markers in body: []
