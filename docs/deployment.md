@@ -120,16 +120,25 @@ The next ordinary deploy resets the switch to off in any case.
 
 **Cloudflare Access.** **Current state (checked 2026-11-25): Access does not cover this hostname.** An anonymous request is served ([repositioning/HOSTED-AI-AVAILABILITY.md](repositioning/HOSTED-AI-AVAILABILITY.md)); whether it was removed after the beta's rollback or never applied is not recorded. What follows is the intended state. Under the owner's single-host amendment, Access is to protect this hostname with email one-time PIN, admitting the owner's exact email and the testers the owner adds. The owner applies it in the dashboard; nothing in this repository applies it, and the experimental workflow refuses to deploy until anonymous requests go to its login. Applying it removes anonymous access: the existing public Composer becomes the invite-only beta, and this repository's anonymous checks of production (the build id, `/api/models`, the live-artifact scan, the production smoke) meet the Access login. The order of the cutover, the experimental deploy and the rollback to the block-free release candidate is in [blocks/BETA-DEPLOY-PLAN.md](blocks/BETA-DEPLOY-PLAN.md).
 
-**Cost protection (measured 2026-08-09).** The **enforced** cap is the
-`ds-ai-gateway` zone rate limit — a concurrent burst to `/api/propose` is
-rate-limited to `503 busy` (verified), which bounds total Haiku spend zone-wide
-— plus the kill switch, the per-call `max_tokens`, and the request body-size
-cap. The Worker also declares a native per-client rate-limit binding
-(`PROPOSE_RATE_LIMIT`) for fairness, but that binding **does not currently
-enforce on this account** (`.limit()` reports success for every call; 20+ rapid
-requests all passed). It is kept as forward-compatible defense-in-depth; the
-gateway ceiling is the real gate. A per-client KV/DO counter is the follow-up if
-per-IP fairness becomes necessary.
+**What limits spending on the public Worker (corrected 2026-12-28).** An
+earlier text here called the gateway the "enforced cap" and its daily limit
+"hard". The evidence supports less
+([the A7 assessment](repositioning/d1-publication/a7-model-access-assessment/A7-MODEL-ACCESS-ASSESSMENT.md),
+section 5.2):
+
+| Control | What is known |
+|---|---|
+| `HOSTED_AI` | **Seen to act.** Off, no request reaches a model. This is the only control that bounds spending to nothing |
+| `ds-ai-gateway`'s rate limit, 5 requests in 60 s, fixed window | **Seen to act**: a burst is refused with 429, which the Worker answers `503 busy`. It bounds the pace, not a sum of money, and the af-site theme generator shares it |
+| `max_tokens` and the request's size limit | In the Worker's code. They bound one call |
+| `ds-ai-gateway`'s spend rule, 10 USD in a rolling 24 hours | **Configured, never seen to act.** Since it was last changed no day has come near it. Cloudflare has deprecated the feature, describes it as approximate, and the rule is for the whole gateway, not for Composer. Treat it as a second line, never as the limit |
+| `PROPOSE_RATE_LIMIT`, 10 in 60 s for one address | **Not a limit.** Measured on 2026-08-09: `.limit()` reported success for every one of 20 and more rapid requests. The binding stays in case the account comes to enforce it |
+| The credit balance, with automatic top-up off | A real end, for everything on the account at once |
+
+So nothing on the public Worker enforces a budget. That is acceptable only
+because hosted AI is off there. **Hosted generation for people needs the pilot
+Worker's ledger**, which reserves each call's whole worst case before the call
+is made ("Pilot A", below).
 
 **Busy refusals.** The Worker answers `503 busy`, a refusal that cost nothing,
 only when the gateway turned away the request's only call before any model ran:
@@ -414,8 +423,9 @@ sets it ([blocks/BETA-DEPLOY-PLAN.md](blocks/BETA-DEPLOY-PLAN.md), steps A to F)
    token. If step 2's `composer-beta` environment or its token was ever
    created, delete the environment and revoke the token.
 5. **The gateway.** The composer shares `ds-ai-gateway` with the af-site theme
-   generator. Keep the Cloudflare daily spend limit at $10 with auto top-up
-   off, and keep the gateway settings above (Retry Requests off).
+   generator. Keep its spend rule at $10 in 24 hours with auto top-up off, as
+   a second line that has never been seen to act ("What limits spending",
+   above), and keep the gateway settings above (Retry Requests off).
 6. **The anchor.** After the cutover change merges, Workers Builds deploys the
    block-free default artifact with the hardened config. Record that
    version's id: it is the rollback anchor, the release candidate's
@@ -448,8 +458,9 @@ sets it ([blocks/BETA-DEPLOY-PLAN.md](blocks/BETA-DEPLOY-PLAN.md), steps A to F)
 - Pause the beta on two consecutive non-busy provider errors.
 - Pause the beta when busy or refusal responses reach 10% over at least 20 beta
   requests.
-- Pause the beta when the shared gateway's daily spend reaches $8, which leaves
-  headroom below the $10 hard limit.
+- Pause the beta when the shared gateway's daily spend reaches $8. The pause is
+  the operator's act, from the gateway's totals: nothing is known to stop
+  spending at the gateway's $10 rule.
 
 A pause turns blocks off and sets `HOSTED_AI` to `off` until the owner decides
 to resume; on the single host it pauses hosted generation for every user of
@@ -479,6 +490,36 @@ after its deploy has landed), and the harness baseline. Until a machine
 credential exists, verify in a signed-in browser
 ([blocks/BETA-DEPLOY-PLAN.md](blocks/BETA-DEPLOY-PLAN.md), step G;
 [blocks/POST-BETA-BACKLOG.md](blocks/POST-BETA-BACKLOG.md), O3 and O4).
+
+## Pilot A (a third Worker: prepared, not deployed)
+
+`wrangler.composer-pilot.jsonc` describes `dspack-studio-composer-pilot` on
+`pilot.aesthetic-function.com`: the same experimental artifact, behind
+Cloudflare Access, with hosted AI for the operator and up to five invited
+people. **Nothing of it exists at Cloudflare, and creating it needs the owner's
+separate authorization.** The operator's steps are in
+[repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md](repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md);
+what was built and how it was tested, in
+[repositioning/d1-publication/functional/A7-HOSTED-READINESS.md](repositioning/d1-publication/functional/A7-HOSTED-READINESS.md).
+
+What matters for the other deployments:
+
+- It is a separate Worker with its own entry file, configuration, dispatched
+  workflow (`deploy-composer-pilot`) and token (`CLOUDFLARE_API_TOKEN_PILOT`, in
+  the protected `composer-pilot` environment). Never connect it to Workers
+  Builds. A merge does not deploy it, and a deploy of it does not touch the
+  public Composer, its checks or its rollbacks.
+- Every deploy sets hosted AI off. Turning it on also needs an end time at most
+  three hours ahead, and a session the operator opened in the ledger, which no
+  deploy or rollback carries.
+- Its spending limits are enforced by that ledger, a Durable Object, before each
+  call. Cloudflare refuses a rollback across a change to a Durable Object's
+  class, so a change to the ledger's class goes forward only.
+
+```bash
+node apps/composer/scripts/check-pilot-deploy.mjs          # the reviewed configuration and artifact
+node apps/composer/scripts/check-pilot-deploy.mjs --off    # after a deploy: hosted AI off on the pilot's Worker
+```
 
 ## Recommended topology
 

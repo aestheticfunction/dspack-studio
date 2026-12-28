@@ -2,6 +2,12 @@
 
 **Status:** M0 investigation, 2026-11-25. Read-only. Nothing was changed in Cloudflare, the Worker, the AI Gateway, Access or any deployment setting.
 
+> **Corrected on 28 December 2026 (A7, D-11).** Recommendations 1 and 2 below call the gateway's daily limit "the real cap" and "the only
+> bound". It is a configured 10 USD rule that has never been seen to act, on a feature Cloudflare has deprecated; the per-client limiter is
+> no limit at all. Do not turn hosted AI on for people on the strength of either. What is known to act is in
+> [../deployment.md](../deployment.md), "What limits spending on the public Worker"; hosted generation for people is prepared on a separate
+> Worker with its own ledger ([A7-HOSTED-READINESS.md](d1-publication/functional/A7-HOSTED-READINESS.md)). The rest is as it was written.
+
 ## Finding
 
 **Verified cause: the `HOSTED_AI` kill switch is set to `off` in the Worker's dashboard variables.** Nothing is broken: the code, the `AI` binding and the configuration files are as intended. The switch was set deliberately on the night of the single-host cutover, and the release plan describes setting it.

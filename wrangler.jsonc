@@ -64,15 +64,14 @@
   // Reuses the SAME account-level ds-ai-gateway the af-site theme generator uses
   // (composer.aesthetic-function.com and aesthetic-function.com share the zone,
   // hence the account). The gateway id + collectLog:false live in worker/propose.mjs.
-  // Cost has TWO ceilings: the gateway's own zone-wide rate limit (the hard cap,
-  // shared with the theme generator) and the per-client limiter below.
+  // Neither the gateway nor the limiter below is a budget: the gateway's rate limit
+  // bounds the pace, and its daily spend rule has never been seen to act.
   "ai": { "binding": "AI" },
   // Per-client rate limit for /api/propose (defense-in-depth). NOTE (measured
   // 2026-08-09): this native binding does NOT enforce on this account yet —
   // .limit() reports success for every call — so it is currently a no-op kept
-  // for when the account enables it. The ENFORCED cost cap is the ds-ai-gateway
-  // zone rate limit (verified) + the HOSTED_AI kill switch + per-call/body caps.
-  // See worker/propose.mjs rateLimited() and docs/deployment.md.
+  // for when the account enables it. What bounds spending here is HOSTED_AI "off".
+  // See docs/deployment.md, "What limits spending on the public Worker".
   "ratelimits": [
     { "name": "PROPOSE_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
   ]

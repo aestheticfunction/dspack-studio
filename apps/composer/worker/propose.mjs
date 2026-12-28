@@ -73,9 +73,10 @@ export function handleModels(env) {
 }
 
 /* The generation schema goes to the model as PROMPT GUIDANCE, not as a
-   structured-output constraint. The A2UI surface schema is large and RECURSIVE
-   (~230 KB, `$defs`/`$ref`), which the providers' constrained-decoding formats
-   reject (Anthropic: 7003 User Input Error). This matches dspack-gen's own
+   structured-output constraint. The A2UI surface schema is large (32 KB for
+   Astryx, 195 KB for shadcn/ui; `$defs`/`$ref`, not recursive), which the
+   providers' constrained-decoding formats reject (Anthropic: 7003 User Input
+   Error). This matches dspack-gen's own
    honesty note — "constrained decoding cannot be assumed; conformance is judged
    by the surface gates S1/S2/S3 over the artifact." So the Worker asks for a
    bare JSON object and the BROWSER's gates are the authoritative validator;
@@ -354,11 +355,12 @@ async function readBounded(request, limit) {
    and callable on production but does NOT currently enforce on this account —
    .limit() returns success for every call (verified: 20+ rapid requests all
    passed). That is an account-side limitation, not a bug here; the binding is
-   kept so it starts working if the account enables it. The ENFORCED cost cap is
-   the ds-ai-gateway's own zone rate limit (verified: a concurrent burst is
-   rate-limited to 503 'busy' below), plus the HOSTED_AI kill switch and the
-   per-call token + body-size caps. A limiter ERROR still denies (fail closed);
-   a limiter that reports success is trusted (the gateway is the real gate). */
+   kept so it starts working if the account enables it. What has been seen to act
+   is the HOSTED_AI switch and the ds-ai-gateway's rate limit (a concurrent burst
+   is refused, 503 'busy' below), which bounds the pace and not a sum of money.
+   Nothing here enforces a budget: the gateway's daily spend rule has never been
+   seen to act (docs/deployment.md, "What limits spending on the public Worker").
+   A limiter ERROR still denies (fail closed). */
 async function rateLimited(env, request) {
   if (!env.PROPOSE_RATE_LIMIT) return null;
   const key = request.headers.get("cf-connecting-ip") ?? "anonymous";
