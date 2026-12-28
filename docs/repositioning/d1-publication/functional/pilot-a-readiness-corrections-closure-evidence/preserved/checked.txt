@@ -1,0 +1,53 @@
+checked (UTC): 2026-12-28T14:45:50Z
+a5ecbf5c4afe0babfbb7e34035094ac3da1d4bbe77ac430c19b0286f9ec6598c  ci-52216685161-attempt-2.tar.gz
+d1042c91648ba96a7579deae04652cac2573aacbac2a8855744d3c787e75160b  ci-52216685161-complete.tar.gz
+75f1f70ec4336482cc443e86123aaae053bbadc609c573fee3f2b5268dfa477e  DECISIONS-AFTER-CI.md
+## ci-52216685161-attempt-2
+  ci-52216685161-attempt-2/README.txt
+  ci-52216685161-attempt-2/SHA256SUMS
+  ci-52216685161-attempt-2/annotations-161542784430.json
+  ci-52216685161-attempt-2/artifacts.json
+  ci-52216685161-attempt-2/job-161542784430.log
+  ci-52216685161-attempt-2/jobs.json
+  ci-52216685161-attempt-2/production-after-attempt-2.txt
+  ci-52216685161-attempt-2/rerun-request.txt
+  ci-52216685161-attempt-2/run-logs.zip
+  ci-52216685161-attempt-2/run.json
+  README.txt: OK
+  annotations-161542784430.json: OK
+  artifacts.json: OK
+  job-161542784430.log: OK
+  jobs.json: OK
+  production-after-attempt-2.txt: OK
+  rerun-request.txt: OK
+  run-logs.zip: OK
+  run.json: OK
+## ci-52216685161-complete
+  ci-52216685161/README.txt
+  ci-52216685161/SHA256SUMS
+  ci-52216685161/annotations-161472825033.json
+  ci-52216685161/annotations-161472825270.json
+  ci-52216685161/annotations-161472827117.json
+  ci-52216685161/artifact-18024538892.zip
+  ci-52216685161/artifacts.json
+  ci-52216685161/job-161472825033.log
+  ci-52216685161/job-161472825270.log
+  ci-52216685161/job-161472827117.log
+  ci-52216685161/jobs.json
+  ci-52216685161/production-after-ci.txt
+  ci-52216685161/run-logs.zip
+  ci-52216685161/run.json
+  README.txt: OK
+  annotations-161472825033.json: OK
+  annotations-161472825270.json: OK
+  annotations-161472827117.json: OK
+  artifact-18024538892.zip: OK
+  artifacts.json: OK
+  job-161472825033.log: OK
+  job-161472825270.log: OK
+  job-161472827117.log: OK
+  jobs.json: OK
+  production-after-ci.txt: OK
+  run-logs.zip: OK
+  run.json: OK
+account id in either archive, by text and inside their zips: 0 files

@@ -1,0 +1,32 @@
+Cost for each build that passes the gates (USD), if the repair rate equals the baseline's (ASSUMED)
+model                                                 Astryx         shadcn/ui
+anthropic/claude-haiku-4.5 (baseline)                 0.0210            0.0900
+anthropic/claude-haiku-5.5                     0.0035-0.0050     0.0128-0.0150
+anthropic/claude-sonnet-5.6                    0.0696-0.0996     0.2559-0.2996
+openai/gpt-6-luna                              0.0018-0.0033     0.0077-0.0098
+openai/gpt-6.2-sol                             0.0357-0.0651     0.1530-0.1959
+
+Haiku 5.5 price step: a typical shadcn/ui call is about 86,905 prompt tokens on its tokenizer; the largest logged call would be about 113,941, above the 100,000 step.
+Haiku 5.5 on shadcn/ui if every call were above the step: 0.0640-0.0749
+
+One moderated session (ASSUMED 35 passing builds), and a cohort of 5 designers with 2 sessions each (10 sessions)
+model                                       session Astryx  session shadcn  10 sessions, half each
+anthropic/claude-haiku-4.5 (baseline)                 0.74            3.15                   19.43
+anthropic/claude-haiku-5.5                            0.17            0.52                    3.49
+anthropic/claude-sonnet-5.6                           3.49           10.49                   69.86
+openai/gpt-6-luna                                     0.11            0.34                    2.28
+openai/gpt-6.2-sol                                    2.28            6.86                   45.68
+
+Worst case on the baseline: one call 0.191; one request (2 calls) 0.382; one minute at the gateway's 5 calls 0.95; minutes to reach 10.00 at that rate 10
+
+Benchmark (upper figures; 13 builds a repetition)
+  Stage A, Astryx, 5 repetitions     anthropic/claude-haiku-4.5 (baseline)      1.37
+  Stage A, Astryx, 5 repetitions     anthropic/claude-haiku-5.5                 0.32
+  Stage A, Astryx, 5 repetitions     anthropic/claude-sonnet-5.6                6.47
+  Stage A total 8.16
+  Stage B, shadcn/ui, 5 repetitions  anthropic/claude-haiku-4.5 (baseline)      5.85
+  Stage B, shadcn/ui, 5 repetitions  anthropic/claude-haiku-5.5                 0.97
+  Stage B total 6.83
+  Stage C (optional), Sonnet 5.6 on shadcn/ui, 3 repetitions  11.69
+  Optional arm, openai/gpt-6-luna on both systems, 5 repetitions   0.85
+  A + B 14.99; A + B + C + optional arm 27.52

@@ -1,0 +1,14 @@
+The default (production) artifact, main and the candidate, each built here in the same folder (probes/build-three.sh.txt).
+files: main 30, candidate 30
+names only in one (the build id's folder):
+   > ./_next/static/-XVDYi4jkA3WF_FtMObk3/_buildManifest.js
+   > ./_next/static/-XVDYi4jkA3WF_FtMObk3/_ssgManifest.js
+   < ./_next/static/ofKKVhxUyPLhUowaWzA_b/_buildManifest.js
+   < ./_next/static/ofKKVhxUyPLhUowaWzA_b/_ssgManifest.js
+byte-identical under the same name: 25 of 28 common names (every hashed chunk, stylesheet and font)
+the two manifests in the build id's folder: identical
+404.html, index.html, index.txt: once the build id is set aside, each differs in ONE generated 21-character key and nothing else:
+   404.html: < iWTpCzukYr_yoxmivxziA > 0CF190gTstBzCtz1e4pZ_ 
+   index.html: < dSw-AJYZQhLP9WC-stjvo > Yt9CdmtEzcn7CF8qZ98wJ 
+   index.txt: < dSw-AJYZQhLP9WC-stjvo > Yt9CdmtEzcn7CF8qZ98wJ 
+other artifacts, for the record: out-experimental 58 and 58 files, out-local 58 and 58 files (these two are the ones the candidate changes)

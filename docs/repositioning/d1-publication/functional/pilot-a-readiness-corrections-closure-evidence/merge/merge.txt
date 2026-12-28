@@ -1,0 +1,12 @@
+merge 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+parents e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd 50241c054f9b3752d9bcbfc434ee2ade2aa553f3
+tree 1eb2e78e3f0032b0d55a209dac51b60045bdc150
+committed 2026-12-28T07:03:43-05:00
+
+Merge pull request #206: Pilot A readiness corrections: example State and rule fields (RR-N1), the shadcn/ui text field's words (PA-3), CI failure evidence
+
+Accepted by the independent review 12c5ca9e (ACCEPT) and by the product owner. Merged at the exact accepted head 50241c054f9b3752d9bcbfc434ee2ade2aa553f3.
+
+SW-1 stays deferred for the controlled, supervised Pilot A: one authoring tab per project, and Composer reloaded before authoring resumes after a return through browser history. Coherent stale-write protection is required before unsupervised use. RO-2 stays unresolved. This does not authorize connected execution.
+accepted head's tree 1eb2e78e3f0032b0d55a209dac51b60045bdc150; tested merge's 1eb2e78e3f0032b0d55a209dac51b60045bdc150
+paths differing from the accepted head: 0

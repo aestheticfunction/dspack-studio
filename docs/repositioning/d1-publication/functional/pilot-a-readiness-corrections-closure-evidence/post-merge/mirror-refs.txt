@@ -1,0 +1,11 @@
+# production before the merge (deployment 24bcf385), whose 29 files are CSA-3's closure list
+files mirrored: 29 ; static paths named in them: 16
+named but not mirrored: 0
+# production after main CI (deployment 3d098044)
+files mirrored: 29 ; static paths named in them: 16
+named but not mirrored: 0
+chunks webpack fetches by a computed name (its .u map), and whether the mirror holds each:
+  yes c76334c5.bc46fd541d8533cf.js
+  yes 414.330f200b38a75f60.js
+  yes 690246ab.f7be032e2720f66b.js
+  yes 923.fcda34a89fe1c446.js

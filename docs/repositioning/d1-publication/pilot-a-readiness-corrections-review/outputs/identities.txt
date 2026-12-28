@@ -1,0 +1,22 @@
+repository                 aestheticfunction/dspack-studio, pull request 206 (draft, open, not merged; auto-merge off) as read 2026-12-28T11:39:58Z
+candidate                  50241c054f9b3752d9bcbfc434ee2ade2aa553f3  (refs/pull/206/head; branch claude/dazzling-babbage-43gylp)
+its tree                   1eb2e78e3f0032b0d55a209dac51b60045bdc150
+baseline main              e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+merge base                 e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+tested merge               3cf6cfd83c70765bba91bce23322494dc40b567b  (refs/pull/206/merge; parents e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd 50241c054f9b3752d9bcbfc434ee2ade2aa553f3)
+its tree                   1eb2e78e3f0032b0d55a209dac51b60045bdc150  (the candidate's tree: yes)
+the candidate as built by the implementation   8ccb4eb5 (tree 5fe0f5f83a8fdc55956bfa53508bd1181e2f2729); files outside docs/ that differ from the candidate: 0
+commits, main..candidate   10
+   50241c05 docs(pilot-a): the readiness corrections' record and evidence; SW-1's deferral, its conditions and the one-tab disclosure
+   8ccb4eb5 ci: a failing page test's own output is what is uploaded
+   79da8501 test(composer): the two CSA-3 review probes, in the receipts suite; the new specs at both A2UI versions
+   207f6f15 fix(composer): the shadcn/ui text field is described the same way everywhere (PA-3)
+   dce40e7b fix(composer): an example's State and rule fields keep what is chosen in them (RR-N1)
+   015425a9 Merge the CSA-3 closure and the Pilot A readiness assessment (claude/zen-hypatia-oop8l9 at c5d08d8e) onto main's merge e6f30935, before th
+   c5d08d8e docs(pilot-a): reliability and catalog readiness assessment, with its evidence
+   0e343c52 docs(csa-3): every checksum manifest, verified from a clean extract at the closure
+   1ace5bec docs(csa-3): CSA-3 accepted, integrated and formally closed; the pre-Pilot confirmation-safety scope complete
+   d0a454e6 docs(csa-3): preserve the independent review bd09dd84, unedited
+CI                         run 52216685161: attempt 1 failure, attempt 2 success; both checked out 3cf6cfd8 (ci/runs.txt)
+production                 deployment 24bcf385-d5ef-4224-adc1-7875529fdb13, version 1a5a2e0c-b608-47d5-82b2-95fca180199a at 100% (outputs/production/)
+this review's builds       main e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd, candidate 50241c054f9b3752d9bcbfc434ee2ade2aa553f3, one folder, tracked changes at build: 0

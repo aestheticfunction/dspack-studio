@@ -88,7 +88,7 @@ The step uploaded `playwright-report/`, which no configuration writes. It now up
 
 | Limit | |
 |---|---|
-| The upload itself was not run | It needs GitHub. What was run is the action's own choice of files |
+| The upload itself was not run when this was written | It needs GitHub. What was run is the action's own choice of files. **Corrected 28 December 2026: it has since run on GitHub, in a real failure** (CI attempt 1), and kept the failed test's file: section 12.3 |
 | Unit tests, builds, a browser that does not start | They write nothing there; their output is the step's log, as before |
 | Two deploy workflows upload the same dead path | `deploy-composer.yml`, `deploy-exhibit.yml`. They deploy and are not CI, so they were outside this authorization. **Recorded, not changed** |
 
@@ -109,6 +109,8 @@ The three older tests nearest to these pass under both controls `[run]`; the rev
 
 **The CI correction explains no earlier failure.** Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15 and Q2 stay **unresolved observations**: not reproduced, not explained, not closed. What changes is that the next page test to fail in CI will leave its evidence.
 
+**Added 28 December 2026.** That next failure was RO-2, in this increment's own CI. **It now stands at six documented occurrences, the third in CI and the first at A2UI 1.0. Its cause is unresolved**, and it is investigated first in A8, without weakening the test: section 12.4.
+
 ## 6. SW-1: deferred by the owner
 
 **Not implemented.** The limitation is accepted temporarily, for the controlled, supervised Pilot A, on four conditions: one authoring tab for each project; disclosure in the protocol and in onboarding; no representation that concurrent edits are protected; and an assessment of coherent stale-write protection before unsupervised use.
@@ -125,7 +127,9 @@ The conditions, the demonstrated effect on compositions and journeys, and the wo
 | Another page, **Composer opened again** and an edit, then Back to the **first** Composer page and an edit | **The later edit, silently** |
 | The same, the first page reloaded before the edit | None |
 
-**This was judged not to meet the stop condition**: no step of the Pilot leads there, Composer never opens a second page of itself, a facilitator is present, and reloading avoids it. But "one tab" alone does not cover it, so the disclosure says to reload after coming back. **The owner may judge otherwise.** Chromium only.
+**This was judged not to meet the stop condition**: no step of the Pilot leads there, Composer never opens a second page of itself, a facilitator is present, and reloading avoids it. But "one tab" alone does not cover it, so the disclosure says to reload after coming back. Chromium only.
+
+**Corrected 28 December 2026.** This said that the owner might judge otherwise. **The owner has decided: the exception is accepted as a temporary Pilot A limitation, provided Composer is reloaded before authoring resumes after a return through browser history** (A6-DECISIONS.md, section 49).
 
 ## 7. Verification
 
@@ -167,13 +171,13 @@ Every earlier acceptance criterion and accepted limitation stands: I1, RA-1, RA-
 - The rule list in a shadcn/ui project was not operated by a real pointer (section 3). A real pointer was not tried in an own Astryx project, nor at A2UI 1.0: the page tests cover those.
 - The browser was Chromium on Linux throughout.
 - PA-3 is about the shadcn/ui text field as Composer describes it. It makes no claim about other design systems a repository might bring.
-- The upload was not run on GitHub (section 5.1). The first failing run will show it.
+- The upload had not run on GitHub when this was written. **Corrected 28 December 2026: it has** (section 12.3), with one failed test and one file. A run with several failures has not been seen.
 
 ## 10. Deferred, and where each goes
 
 | Goes to | What |
 |---|---|
-| **The owner, now** | The one-tab exception (section 6). The dead upload path in the two deploy workflows (section 5.1) |
+| **Decided since** (corrected 28 December 2026) | The one-tab exception: **accepted, with the reload requirement** (section 6). The dead upload path in the two deploy workflows: **deferred infrastructure maintenance** (section 12.6) |
 | **Before unsupervised use** | Coherent stale-write protection, for compositions, journeys and screens, with the exception |
 | **A9's protocol and onboarding** | The words in [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
 | **A8, unchanged** | Items 2 and 4; RO-1, RO-2, RO-4; IS-RL-15; Q2; conversion outcomes; wireframe and undrawn components' wording; RR-N2; SD-N3, SD-N4; RA-6. And, as the assessment asked if SW-1 was not authorized: that the disclosure is where a participant meets it |
@@ -185,3 +189,98 @@ Every earlier acceptance criterion and accepted limitation stands: I1, RA-1, RA-
 A7, A8, A9, CSA-4, C1 to C6 and connected-execution readiness were not begun. Nothing was merged or deployed. Hosted AI and the authority were not touched. No storage change was made and the scratch stale-write patch was not used. No retry, timeout, threshold, exclusion or assertion was relaxed.
 
 The increment stops at its one CI run and, if that passes, at independent acceptance. What CI found is for that acceptance's record: nothing is pushed after the run starts.
+
+## 12. Accepted, integrated and closed
+
+Sections 1 to 11 stand, but for the three statements the independent review found outdated, each corrected where it stands and dated 28 December 2026: that the one-tab exception was the owner's to judge (sections 6 and 10, and ONE-TAB.md), that the upload had not run on GitHub (sections 5.1 and 9), and RO-2's count (section 5.3). Evidence: [pilot-a-readiness-corrections-closure-evidence/](pilot-a-readiness-corrections-closure-evidence/).
+
+### 12.1 Acceptance
+
+The owner accepted pull request 206 at `50241c054f9b3752d9bcbfc434ee2ade2aa553f3` on the independent review ([../pilot-a-readiness-corrections-review/REVIEW.md](../pilot-a-readiness-corrections-review/REVIEW.md), `12c5ca9e`, **ACCEPT**, no confirmed defect), and authorized the merge, its verification and this closure. The review is preserved unedited at `a56ca134`: its tree is the review branch's, 44 of 44 checksums.
+
+| Formally accepted | |
+|---|---|
+| **RR-N1** | An example's State and rule fields keep what is chosen. **The gap in section 3 is closed by the review**: a real pointer on the rule list in a shadcn/ui project, in an own Astryx project and at A2UI 1.0; 38 of 38 choices shown and stored |
+| **PA-3** | The shadcn/ui text field, described one way in seven places |
+| **Both CSA-3 regression tests** | Identity at the press; the project guard. The review reproduced both negative controls |
+
+**The review's disclosure.** The reviewer did not have `DECISIONS-AFTER-CI.md`. They received the substance of the owner's decisions through the review instructions, treated it as authoritative, and did not review anything the file says beyond it. The original is now preserved in [preserved/](pilot-a-readiness-corrections-closure-evidence/preserved/), unedited. It says of itself that it is not in the repository; that was true when it was written.
+
+### 12.2 CI
+
+The owner authorized **one rerun of the failed `test` job**, on the unchanged head, after attempt 1. Nothing else was rerun.
+
+| | Pull request, attempt 1 | Pull request, attempt 2 (the authorized rerun) | Main |
+|---|---|---|---|
+| Run | 52216685161 | 52216685161 | **52290969524**, `push`, attempt 1 |
+| Tested | Merge `3cf6cfd8`, tree `1eb2e78e` | The same | `92c73fa2`, the same tree |
+| Result | **Failed: RO-2** | **Passed, every step** | **Passed, every job**, to 14:44:43Z. Nothing was rerun |
+| Composer units; all units | 2,508; 4,691 | The same | The same |
+| Web; smoke; agent | 109, 4 skipped; 294; 91 | The same | The same |
+| Experimental, both A2UI versions | **1 failed**, 2,298 passed, 5 skipped | 2,299 passed, 5 skipped | 2,299 passed, 5 skipped |
+| Local-only build and isolation check | Not reached | Passed | Passed |
+| Local-only; real agent | Not reached | 97; 10 | 97; 10 |
+| Performance (limits 1.35 and 2.1; nothing recalibrated) | Strip 1.0537, Overview 1.6470 | 1.0951, 1.6187 | 1.0307, 1.6297 |
+| `protocol-p0` | Passed | Not run again | Passed |
+| `production-hosted-ai-off` | Skipped: a push to `main` only | Skipped | Passed |
+
+Both attempts' complete evidence is preserved as it was collected, in two archives. Their checksums, and those of every file in them, verify ([checked.txt](pilot-a-readiness-corrections-closure-evidence/preserved/checked.txt)).
+
+| File | SHA-256 |
+|---|---|
+| `ci-52216685161-complete.tar.gz`, attempt 1, with the Playwright artifact | `d1042c91648ba96a7579deae04652cac2573aacbac2a8855744d3c787e75160b` |
+| `ci-52216685161-attempt-2.tar.gz` | `a5ecbf5c4afe0babfbb7e34035094ac3da1d4bbe77ac430c19b0286f9ec6598c` |
+| `DECISIONS-AFTER-CI.md` | `75f1f70ec4336482cc443e86123aaae053bbadc609c573fee3f2b5268dfa477e` |
+
+### 12.3 GitHub kept what the failing test wrote
+
+**The CI correction worked in its first real failure.** Attempt 1 uploaded `playwright-test-results`, artifact 18024538892, 7,638 bytes. Its digest is the same in the job's log, in GitHub's record and of the downloaded file (`3f1aa5d0…9998`). It holds the failed test's `error-context.md`: the error, the page and the test's source. It holds no timing (the review's O-1). GitHub deletes its own copy on 4 January 2027; the archive keeps it. Main's run had no failure, so it uploaded nothing.
+
+### 12.4 RO-2: unresolved
+
+**The sixth documented occurrence, the third in CI, the first at A2UI 1.0**: `e2e/composer-v6d.spec.ts:102`, attempt 1. The test expected to sample "Checking… (unavailable)" and sampled only "Ask again"; the focus assertion before it passed.
+
+**Its cause remains unresolved.** The same tree has failed once and passed twice since, on the rerun and on `main`; neither pass explains or resolves it. Its investigation is **prioritized during A8, without weakening the test**.
+
+### 12.5 The merge, the artifacts and production
+
+Before merging, the head, `main`, the tested merge, both CI attempts, the review and production were as accepted.
+
+| | |
+|---|---|
+| **Merge commit** | **`92c73fa24ad71c8b0edda37e137b8698c1d3bcd3`**, 2026-12-28T12:03:43Z, the call pinned to the accepted head |
+| Parents | `e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd` and `50241c054f9b3752d9bcbfc434ee2ade2aa553f3` |
+| **Tree** | `1eb2e78e3f0032b0d55a209dac51b60045bdc150`, **the accepted head's** and the tested merge's |
+| Default artifact, built at the merge | Against `main`'s before it and the accepted head's: 30 files, none differing once the build's own identifiers, times and hashes are set aside |
+| Experimental and local-only | Against the accepted head's: as above, but for webpack's loader, whose one-letter local names were given out differently, one for one ([webpack-names.txt](pilot-a-readiness-corrections-closure-evidence/isolation/webpack-names.txt)). Every guard passes |
+| **Deployment** | The existing integration deployed the merge: deployment **`3d098044`**, version **`4c56ce41`**, 100% since 12:06:23Z. Its settings are `1a5a2e0c`'s. Nothing was deployed by hand |
+| **Served** | 29 files: the 24 scripts, style sheets and fonts are byte-identical to before; the pages differ in the build id and render key. Clean of the 138 markers; no word of this increment. The same 29, byte for byte, after main CI (14:45Z) |
+| Hosted AI; authority | **Off**; **absent**, `/api/authority` 404 |
+
+**Production's behavior does not change, and no connected execution is activated or authorized.**
+
+### 12.6 What is carried
+
+| | |
+|---|---|
+| **SW-1** | **Temporarily deferred, for the controlled, supervised Pilot A only.** One authoring tab for each project. **After a return through browser history, Composer must be reloaded before authoring resumes.** The words for the protocol and onboarding: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
+| **Before unsupervised use** | **Coherent stale-write protection is required**, for compositions, journeys and screens, with the history exception |
+| **To A8, first** | **RO-2** |
+| To A8, as nonblocking observations | **The preview's redraw (O-3)**: what is typed into the drawn shadcn/ui text field is gone at the next edit that redraws the canvas. **The queued edit's display (O-2)**: while an edit waits to be applied, a field shows its previous value, then the chosen one. Not perceptible without delay; every queued edit in the workspace does it, and this increment did not introduce it |
+| Also from the review | O-1, no timing in the failure artifact: A8, with RO-2. G-1, real devices and browsers: A8. O-4, PA-3's words are chosen by component name: before a repository's own design system is in scope. O-5 and O-6, preview uploads and Cloudflare's analytics tag: for the record |
+| **Deferred infrastructure maintenance** | The upload path in `deploy-composer.yml` and `deploy-exhibit.yml`, which nothing writes to |
+| Unchanged | Everything else in section 10; I1, RA-1, RA-2, RR-N3; the inherited exception `a6-2-evidence/main-ci-failure`, 27 of 28 |
+
+**Two different things, kept apart.** *Typing into the visual preview* is possible with the shadcn/ui text field, and what is typed there lasts only until the canvas is redrawn. *Collecting or sending typed values through an authored composition* is not possible with it: nothing typed is declared, stored or sent (I1). O-3 is about the first. It is not a loss of collected data, and correcting it would not provide the second.
+
+### 12.7 The automatic review, not corrected
+
+GitHub's automatic Copilot reviewer posted one comment at 12:13Z, after the merge ([post-merge/](pilot-a-readiness-corrections-closure-evidence/post-merge/)). No reply was posted.
+
+| | |
+|---|---|
+| On an evidence tool of CSA-3's closure, `mirror.py` | That files named only by production's own pages are fetched last and what they name is not followed, so the mirror could be incomplete. **True of the code; without effect on the result of either closure**; this one's tool is the same. Every static path that any of the 29 mirrored files names is mirrored, as are the four chunks webpack names by computation ([mirror-refs.txt](pilot-a-readiness-corrections-closure-evidence/post-merge/mirror-refs.txt)). The same holds for production as CSA-3's closure recorded it. The tool stays as it is |
+
+### 12.8 Closed
+
+**The targeted Pilot A readiness corrections are merged and formally closed.** A7, A8, A9, CSA-4, catalog expansion (C1 to C6) and connected-execution readiness have not begun, and each needs its own authorization. The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `a56ca134` the review, then the closure. **Next: the product owner's checkpoint for A7.**

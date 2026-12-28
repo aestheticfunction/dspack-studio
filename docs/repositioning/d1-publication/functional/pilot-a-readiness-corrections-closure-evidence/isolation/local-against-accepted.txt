@@ -1,0 +1,2 @@
+out-local: cand and the merge, built in one folder: 58 and 58 files; differing: ['_next/static/chunks/webpack-<h>.js']
+   _next/static/chunks/webpack-<h>.js same length in words; pairs that differ: [('c', 'd'), ('d', 'i'), ('i', 'c')]

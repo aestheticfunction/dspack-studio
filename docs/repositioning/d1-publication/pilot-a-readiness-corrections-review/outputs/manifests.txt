@@ -1,0 +1,5 @@
+Every checksum manifest the candidate adds or changes against main, verified in a checkout of the candidate:
+  72 of 72 OK; files in the folder besides the manifest: 72 : docs/repositioning/d1-publication/functional/confirmation-receipts-closure-evidence
+  50 of 50 OK; files in the folder besides the manifest: 50 : docs/repositioning/d1-publication/functional/pilot-a-readiness-corrections-evidence
+  59 of 59 OK; files in the folder besides the manifest: 59 : docs/repositioning/d1-publication/pilot-a-readiness-assessment
+  72 of 72 OK; files in the folder besides the manifest: 72 : docs/repositioning/d1-publication/recoverable-removals-review

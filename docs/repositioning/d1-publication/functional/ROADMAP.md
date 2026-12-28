@@ -1445,3 +1445,23 @@ Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20; [A6-DE
 | Next | Independent acceptance, once CI has passed. **A7 and A8 have not begun**, and each needs its own authorization |
 
 Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md); evidence [pilot-a-readiness-corrections-evidence/](pilot-a-readiness-corrections-evidence/).
+
+### 7.71 The targeted readiness corrections accepted, integrated and closed
+
+7.70 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 206 at `50241c05` (`12c5ca9e`): **ACCEPT**. Preserved unedited (`a56ca134`) |
+| The merge | #206 merged as `92c73fa2`; parents `e6f30935` and `50241c05`; tree `1eb2e78e`, the accepted head's |
+| CI | The pull request's run, 52216685161: **attempt 1 failed on RO-2; attempt 2, the one rerun the owner authorized, passed.** Main's, 52290969524: every job passed on the first attempt |
+| Production | Version `4c56ce41` (deployment `3d098044`) serves 100%. **Its content is unchanged.** Hosted AI off; no authority; no experimental or local-only code served |
+| Accepted | RR-N1, PA-3, both CSA-3 regression tests. CI's failure evidence worked in a real failure on GitHub |
+| **SW-1** | **Deferred, for the supervised Pilot A only**: one authoring tab for each project, and **Composer reloaded before authoring resumes after a return through browser history** (7.70's exception, now accepted) |
+| **Before unsupervised use** | **Coherent stale-write protection is required** |
+| **To A8, first** | **RO-2**: six documented occurrences, three in CI, one at A2UI 1.0; cause unresolved; the test is not weakened |
+| To A8, nonblocking | The preview's redraw and the queued edit's display (O-3, O-2); all assigned before |
+| Deferred infrastructure maintenance | The artifact paths of the two deployment workflows |
+| Next | **The product owner's checkpoint for A7.** A7, A8, A9, CSA-4, catalog expansion and connected-execution readiness have not begun, and each needs its own authorization |
+
+Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md), section 12; [A6-DECISIONS.md](A6-DECISIONS.md), section 49; [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md); evidence [pilot-a-readiness-corrections-closure-evidence/](pilot-a-readiness-corrections-closure-evidence/).

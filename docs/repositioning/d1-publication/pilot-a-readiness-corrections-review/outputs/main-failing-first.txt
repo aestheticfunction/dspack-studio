@@ -1,0 +1,609 @@
+
+Running 24 tests using 2 workers
+
+  ✘   1 [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.6s)
+  ✘   2 [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (8.0s)
+  ✘   4 [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.4s)
+  ✘   3 [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.8s)
+  ✘   5 [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.7s)
+  ✘   6 [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.8s)
+  ✘   8 [composer-experimental] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes (7.4s)
+  ✘   7 [composer-experimental] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule (8.0s)
+  ✘   9 [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (7.9s)
+  ✘  10 [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (8.0s)
+  ✘  11 [composer-experimental] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not (2.8s)
+  ✓  12 [composer-experimental] › e2e/composer-text-field-words.spec.ts:126:1 › TF2 Astryx (PA-3, unchanged): its text field takes typed input, says so in the words it had, and what is typed is sent (4.0s)
+  ✘  13 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.7s)
+  ✘  14 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.7s)
+  ✘  15 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.5s)
+  ✘  16 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.1s)
+  ✘  17 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.1s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.1s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule (7.5s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes (7.2s)
+  ✘  21 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (7.7s)
+  ✘  22 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (7.6s)
+  ✘  23 [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not (2.9s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:126:1 › TF2 Astryx (PA-3, unchanged): its text field takes typed input, says so in the words it had, and what is typed is sent (3.9s)
+
+
+  1) [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "confirm"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:142:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-d7b51-d-kept-nothing-else-changes-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "calm"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:142:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-437c3-d-kept-nothing-else-changes-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "calm"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:142:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-6b552-d-kept-nothing-else-changes-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:188:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-a95d4-d-kept-nothing-else-changes-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:188:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-495d6-d-kept-nothing-else-changes-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.alertdialog-requires-cancel"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:188:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-aed93-d-kept-nothing-else-changes-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule 
+
+    Error: the rule the check names: stored
+
+    the rule the check names: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.review-offers-alternatives"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:226:9
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-f0c29-oved-version-holds-the-rule-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes 
+
+    Error: a state its data does not reach: stored
+
+    a state its data does not reach: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "empty"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:239:9
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-579c0-check-s-words-say-it-passes-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+
+    Error: held to the second state: stored
+
+    held to the second state: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "start"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:260:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-ae45c-the-version-holds-the-state-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+
+    Error: held to the second state: stored
+
+    held to the second state: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "start"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:260:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-6bf5f-the-version-holds-the-state-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "A one-line field, labelled. A person can type into it in the preview. What is typed is not sent."
+    Received: "A one-line field, labelled."
+
+      78 |   const project = await blank(page, "shadcn");
+      79 |   // The insert list, in the form the other uncollected controls have.
+    > 80 |   expect(await insert(page, "shadcn-text-field", "Email")).toBe("A one-line field, labelled. A person can type into it in the preview. What is typed is not sent.");
+         |                                                            ^
+      81 |   // Its heading in the inspector: true of what the canvas does.
+      82 |   await expect(page.getByTestId("element-kind")).toHaveText(`A person can type into it in the preview. What is typed is not collected or sent: a ${CANNOT}.`);
+      83 |   await expect(page.getByTestId("element-inspector")).not.toContainText("can’t type into it");
+        at <scratch>/same/e2e/composer-text-field-words.spec.ts:80:60
+
+    Error Context: ../pw/results-main-new-specs/composer-text-field-words--5f6a5-d-is-not-sent-and-it-is-not-composer-experimental/error-context.md
+
+  12) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "confirm"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:142:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-d7b51-d-kept-nothing-else-changes-composer-experimental-a2ui-1-0/error-context.md
+
+  13) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "calm"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:142:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-437c3-d-kept-nothing-else-changes-composer-experimental-a2ui-1-0/error-context.md
+
+  14) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "calm"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:142:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-6b552-d-kept-nothing-else-changes-composer-experimental-a2ui-1-0/error-context.md
+
+  15) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:188:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-a95d4-d-kept-nothing-else-changes-composer-experimental-a2ui-1-0/error-context.md
+
+  16) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:188:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-495d6-d-kept-nothing-else-changes-composer-experimental-a2ui-1-0/error-context.md
+
+  17) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+
+    Error: chosen in its list: stored
+
+    chosen in its list: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.alertdialog-requires-cancel"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:188:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-aed93-d-kept-nothing-else-changes-composer-experimental-a2ui-1-0/error-context.md
+
+  18) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule 
+
+    Error: the rule the check names: stored
+
+    the rule the check names: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rule.review-offers-alternatives"
+    Received: "rule.destructive-requires-alertdialog"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:226:9
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-f0c29-oved-version-holds-the-rule-composer-experimental-a2ui-1-0/error-context.md
+
+  19) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes 
+
+    Error: a state its data does not reach: stored
+
+    a state its data does not reach: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "empty"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:239:9
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-579c0-check-s-words-say-it-passes-composer-experimental-a2ui-1-0/error-context.md
+
+  20) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+
+    Error: held to the second state: stored
+
+    held to the second state: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "start"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:260:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-ae45c-the-version-holds-the-state-composer-experimental-a2ui-1-0/error-context.md
+
+  21) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+
+    Error: held to the second state: stored
+
+    held to the second state: stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "start"
+    Received: null
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       97 | /** After a choice: the draft holds it (or, cleared, does not have the field at all), the field shows it, and nothing says it was not applied. */
+       98 | async function holds(page: Page, o: Opened, example: string, field: "state" | "refusedBy", value: string | undefined, why: string) {
+    >  99 |   await expect.poll(async () => (await exampleOf(page, o, example))[field] ?? null, { message: `${why}: stored` }).toBe(value ?? null);
+          |                                                                                                                    ^
+      100 |   expect(field in (await exampleOf(page, o, example)), `${why}: the field is stored only where there is a choice`).toBe(value !== undefined);
+      101 |   const control = page.getByTestId(field === "state" ? "example-state" : "expect-rule");
+      102 |   if (field === "state" || value !== undefined) await expect(control, `${why}: shown`).toHaveValue(value ?? "");
+        at holds (<scratch>/same/e2e/composer-example-fields.spec.ts:99:116)
+        at <scratch>/same/e2e/composer-example-fields.spec.ts:260:11
+
+    Error Context: ../pw/results-main-new-specs/composer-example-fields-EF-6bf5f-the-version-holds-the-state-composer-experimental-a2ui-1-0/error-context.md
+
+  22) [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "A one-line field, labelled. A person can type into it in the preview. What is typed is not sent."
+    Received: "A one-line field, labelled."
+
+      78 |   const project = await blank(page, "shadcn");
+      79 |   // The insert list, in the form the other uncollected controls have.
+    > 80 |   expect(await insert(page, "shadcn-text-field", "Email")).toBe("A one-line field, labelled. A person can type into it in the preview. What is typed is not sent.");
+         |                                                            ^
+      81 |   // Its heading in the inspector: true of what the canvas does.
+      82 |   await expect(page.getByTestId("element-kind")).toHaveText(`A person can type into it in the preview. What is typed is not collected or sent: a ${CANNOT}.`);
+      83 |   await expect(page.getByTestId("element-inspector")).not.toContainText("can’t type into it");
+        at <scratch>/same/e2e/composer-text-field-words.spec.ts:80:60
+
+    Error Context: ../pw/results-main-new-specs/composer-text-field-words--5f6a5-d-is-not-sent-and-it-is-not-composer-experimental-a2ui-1-0/error-context.md
+
+  22 failed
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    [composer-experimental] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not 
+  2 passed (1.8m)

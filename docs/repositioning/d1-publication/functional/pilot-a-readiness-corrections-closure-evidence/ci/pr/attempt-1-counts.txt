@@ -1,0 +1,9 @@
+run 52216685161, attempt-1, job test, from the preserved archive
+Composer units: 2508 passed (2508)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 1 failed, 5 skipped, 2298 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0537, overview 1.6470
+ERROR: ##[error]Process completed with exit code 1.
