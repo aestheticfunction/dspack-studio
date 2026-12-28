@@ -4,12 +4,12 @@
  *
  * 401 and 403 are final for this person now; 429 passes by itself; 503 needs the operator or time.
  */
-const ELSE = "Scripted mode and local models still work.";
+const ELSE = "Examples and local models still work.";
 
 export const REFUSALS = Object.freeze({
-  "sign-in-required": { status: 401, message: `Your sign-in is missing or has expired. Reload this page to sign in again; your work stays in this browser. ${ELSE}` },
+  "sign-in-required": { status: 401, message: `Your sign-in is missing or has expired. Keep any draft you want, then reload this page to sign in again.` },
   unavailable: { status: 503, message: `Hosted AI is off. ${ELSE}` },
-  "no-session": { status: 403, message: `No hosted AI session is open for you. Ask your facilitator to open one. ${ELSE}` },
+  "no-session": { status: 403, message: `No hosted AI session is open for you. Ask your facilitator to open one, then reload this page. ${ELSE}` },
   "session-closed": { status: 403, message: `Your hosted AI session has been closed. ${ELSE}` },
   "session-expired": { status: 403, message: `Your hosted AI session has reached its end time. ${ELSE}` },
   revoked: { status: 403, message: `Your access to hosted AI has been withdrawn. ${ELSE}` },

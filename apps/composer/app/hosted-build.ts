@@ -22,6 +22,7 @@
 // node:crypto (audit provenance hash), which next.config.mjs shims.
 import { runPipeline, ScriptedAdapter } from "@aestheticfunction/dspack-gen/browser";
 import { AdapterOutputError } from "@aestheticfunction/dspack-gen/adapter-types";
+import { fetchHere, noteRefusal, noteSignedOut } from "./hosted-access";
 import { loadProfile } from "@aestheticfunction/dspack-emit";
 import { createPipelineEventMapper } from "@dspack-studio/agui-bridge";
 import {
@@ -223,7 +224,8 @@ async function propose(
   const failed = (error: unknown) => (error instanceof Error ? error.message : String(error));
   let res: Response;
   try {
-    res = await fetch("/api/propose", {
+    // Experimental builds see an ended sign-in as one, not as a network failure (A7, H-5).
+    res = await (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? fetchHere : fetch)("/api/propose", {
       method: "POST",
       // Experimental builds name the request's operation for the beta's
       // operator log, in a header so the body stays byte-identical.
@@ -236,6 +238,10 @@ async function propose(
   } catch (error) {
     const { calls } = settle(undefined, "provider-error");
     throw new GatewayError(`hosted AI request failed: ${failed(error)}`, "provider", calls);
+  }
+  if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && res.type === "opaqueredirect") {
+    const { calls } = settle({ calls: [] }, "refused");
+    throw new GatewayError(noteSignedOut(), "policy", calls);
   }
   let text: string;
   try {
@@ -255,6 +261,7 @@ async function propose(
   }
 
   if (!res.ok) {
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") noteRefusal(body);
     const kind = errorKind(res.status, body);
     const { calls } = settle(body, FAILURE_OUTCOME[kind]);
     const message = typeof body?.message === "string" && body.message ? body.message : `hosted AI endpoint returned ${res.status}`;

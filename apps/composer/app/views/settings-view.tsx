@@ -12,7 +12,8 @@
  * how a proposal is generated; the governance and rendering are identical.
  */
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { hostedLabel, useHostedAccess } from "../hosted-access";
 import { useComposer } from "../state";
 import { Eyebrow } from "../ui";
 import { agentTestProvider } from "../agent-client";
@@ -32,6 +33,25 @@ const WorkspaceAppearance =
     : null;
 
 const IDLE: TestState = { status: "idle", models: [] };
+
+/** Hosted AI's description, after why it is not there for this person, or until when it is (A7, H-5). */
+function DescriptionWithAccess(props: { className: string; children: ReactNode }) {
+  const access = useHostedAccess();
+  return (
+    <>
+      {access && (
+        <p className="af-hint" data-testid="hosted-access" style={{ marginBottom: 6 }}>
+          {access.available
+            ? `${access.label}.${access.until ? ` Your session is open until ${new Date(access.until).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.` : ""}`
+            : access.message}
+        </p>
+      )}
+      <p {...props} />
+    </>
+  );
+}
+/** A default build has the paragraph alone, as before. */
+const HostedDescription = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? DescriptionWithAccess : "p";
 
 export function SettingsView() {
   const {
@@ -76,7 +96,7 @@ export function SettingsView() {
   };
 
   const activeLabel = (() => {
-    if (activeModel === "hosted-ai") return "Hosted · Claude Haiku";
+    if (activeModel === "hosted-ai") return process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? `Hosted · ${hostedLabel()}` : "Hosted · Claude Haiku";
     if (activeModel === "scripted") return "Scripted · replays a surface";
     if (activeKind) return `Local · ${modelOf(activeModel)} (${activeKind})`;
     return activeModel || "—";
@@ -123,10 +143,10 @@ export function SettingsView() {
                 {activeModel === "hosted-ai" ? "In use" : "Use hosted"}
               </button>
             </div>
-            <p className="af-hint">
+            <HostedDescription className="af-hint">
               Managed Claude through the governed AI Gateway. No API key ever enters your browser, and the deterministic
               checks run entirely in this browser. Immediate — nothing to set up.
-            </p>
+            </HostedDescription>
           </article>
 
           {/* Local */}

@@ -100,7 +100,7 @@ async function propose(request, env, who) {
     // callModel recorded a call for the one that was never sent: what was really called is what came before it.
     const calls = error.calls.slice(0, -1);
     if (cause.code === "declined") {
-      return json(502, { error: "declined", cause: "unusable-output", message: "The model declined this request. Reword it, or use scripted mode.", usage: usageOf(calls), calls });
+      return json(502, { error: "declined", cause: "unusable-output", message: "The model declined this request. Ask for the screen in other words.", usage: usageOf(calls), calls });
     }
     return calls.length === 0 ? refused(cause.code) : json(REFUSALS[cause.code].status, { ...refusal(cause.code), usage: usageOf(calls), calls });
   } finally {

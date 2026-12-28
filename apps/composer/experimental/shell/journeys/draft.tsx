@@ -19,6 +19,7 @@
  */
 import { buildFailure, intentLabel, type BuildFailure } from "@dspack-studio/composer-core";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { refusalIn } from "../../../app/hosted-access";
 import { useComposer, type BuildTurn } from "../../../app/state";
 import { Artboard } from "./artboard";
 import { drawScreen } from "./canvas";
@@ -43,12 +44,20 @@ export function draftMeta(turn: BuildTurn): string {
   return state === "drafting" ? "Drafting…" : state === "passed" ? "Draft · not kept" : state === "refused" ? "Draft · did not pass" : "Request kept";
 }
 
+/** What the hosted endpoint said when it refused this draft's request, where it did. */
+const refused = (failure: BuildFailure | null): string | undefined => (failure?.kind === "adapter" ? refusalIn(failure.reasons[0]?.message) : undefined);
+
+/** Why trying again made nothing. */
+export const notMade = (turn: BuildTurn): string => refused(buildFailure(turn.progress, { calls: turn.calls ?? [] })) ?? "the model could not make a screen this time.";
+
 /** Why a draft can't be kept, in a designer's words: never a gate's code. */
 export function whyNotKept(turn: BuildTurn, failure: BuildFailure | null, system: string): string {
   if (turn.kind === "vocab-gap") return `What you asked for needs a component ${system} does not have, so nothing was drafted.`;
   if (!failure) return turn.progress.surface ? "" : "Nothing was drafted.";
   switch (failure.kind) {
     case "adapter":
+      // The endpoint's own refusal says which it is: a spent budget is not an outage, and trying again does not help (H-5).
+      if (refused(failure)) return `${refused(failure)} Your request is kept.`;
       return `The model could not make a screen this time, so nothing was drafted. Your request is kept: try again.`;
     case "emit-refusal":
     case "emit-gate":
@@ -136,7 +145,7 @@ export function explainRefusal(turn: BuildTurn, failure: BuildFailure | null, sy
       todo: `Ask for the screen without ${gap.length === 1 ? "it" : "them"}, or see Design system for what ${system} draws.`,
       rationale: [],
     };
-  return { kind: "other", what: whyNotKept(turn, failure, system), names: [], after: "", todo: failure?.kind === "invariant" ? "" : "Try again for another draft.", rationale: loose.map((r) => ["", r] as [string, string]) };
+  return { kind: "other", what: whyNotKept(turn, failure, system), names: [], after: "", todo: failure?.kind === "invariant" || refused(failure) ? "" : "Try again for another draft.", rationale: loose.map((r) => ["", r] as [string, string]) };
 }
 
 export interface DraftStageProps {

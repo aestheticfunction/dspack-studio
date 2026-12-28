@@ -47,7 +47,7 @@ import { AnsweredOver } from "../../confirm/question";
 import { SHELL_CSS } from "../shell-ui";
 import { Home } from "./home";
 import { NewDialog, type NewKind } from "./new-dialog";
-import { DraftInspector, DraftStage, draftMeta, draftState } from "./draft";
+import { DraftInspector, DraftStage, draftMeta, draftState, notMade } from "./draft";
 import { ExampleStage } from "./example";
 import { forgetPlace, keepPlace, keptPlace } from "./place";
 import { OutlineStage } from "./outline";
@@ -443,7 +443,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
               ? "Trying again made nothing: what you asked for needs a component the design system does not have."
               : freshState === "refused"
                 ? "Trying again made a draft that did not pass the checks, so it was not added."
-                : "Trying again made nothing: the model could not make a screen this time.";
+                : `Trying again made nothing: ${notMade(fresh)}`;
           setTryFailed((m) => new Map(m).set(oldId, `${what} This draft is unchanged.`));
           if (!shown) announce(`${what} “${name}” is unchanged.`);
         }
@@ -463,7 +463,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         const what =
           fresh.kind === "vocab-gap"
             ? "Trying again made nothing: what you asked for needs a component the design system does not have."
-            : "Trying again made nothing: the model could not make a screen this time.";
+            : `Trying again made nothing: ${notMade(fresh)}`;
         const kept = oldState === "unavailable" ? "Your request is kept." : "This draft is unchanged.";
         setTryFailed((m) => new Map(m).set(oldId, `${what} ${kept}`));
         if (!shown) announce(`${what} “${name}” is unchanged.`);
