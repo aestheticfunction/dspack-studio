@@ -1,0 +1,71 @@
+{
+ "build": "candidate",
+ "where": "shadcn",
+ "a2ui": "0.9.1",
+ "states": [
+  "",
+  "start"
+ ],
+ "state": [
+  {
+   "chosenByPointer": "start",
+   "shownAfter": "start",
+   "storedAfter": "start",
+   "kept": true,
+   "tries": 1
+  },
+  {
+   "chosenByPointer": "",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": true,
+   "tries": 1
+  }
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "chosenByPointer": "state",
+   "notReached": true,
+   "tries": 10
+  },
+  {
+   "chosenByPointer": "data",
+   "notReached": true,
+   "tries": 10
+  }
+ ],
+ "ruleCleared": null
+}
+{
+ "build": "main",
+ "where": "shadcn",
+ "a2ui": "0.9.1",
+ "states": [
+  "",
+  "start"
+ ],
+ "state": [
+  {
+   "chosenByPointer": "start",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": false,
+   "tries": 1
+  }
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "chosenByPointer": "state",
+   "notReached": true,
+   "tries": 10
+  },
+  {
+   "chosenByPointer": "data",
+   "notReached": true,
+   "tries": 10
+  }
+ ],
+ "ruleCleared": null
+}

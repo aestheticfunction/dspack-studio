@@ -1,0 +1,38 @@
+import { chromium, expect, test } from "@playwright/test";
+import { settled } from "./confirmations";
+import { draftFrom, openSample, showInspector } from "./workspace";
+// One tab only. After a return from the browser's back/forward cache Playwright's own page no longer answers, so everything after it goes through a CDP session, and a choice is a DOM change event.
+for (const row of ["same address typed again", "reloaded", "another page, then Back", "another page, Composer opened again, Back twice", "another page, Composer opened again, Back twice, reloaded first"]) test(`one tab: ${row}`, async ({ baseURL }) => {
+  const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", ignoreDefaultArgs: ["--disable-back-forward-cache"] });
+  const c = await b.newContext({ baseURL: baseURL!, viewport: { width: 1440, height: 900 } });
+  await c.addInitScript(() => { localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } })); (window as any).__doc = Math.random().toString(36).slice(2, 6); (window as any).__shown = []; addEventListener("pageshow", (e) => (window as any).__shown.push(e.persisted)); });
+  console.log(`== ${row}`); const p = await c.newPage(); const cdp = await c.newCDPSession(p);
+  const ev = async (x: string) => { const r = await cdp.send("Runtime.evaluate", { expression: `(async () => (${x}))()`, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? `ERROR ${r.exceptionDetails.exception?.description?.slice(0, 200)}` : r.result.value; };
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const states = () => ev(`JSON.stringify(Object.fromEntries(JSON.parse(localStorage.getItem("composer.experimental.workspace.drafts")).data.drafts.find((d) => d.id === "hotel-results").scenarios.map((x) => [x.id, x.state ?? ""])))`);
+  const who = () => ev(`"document " + __doc + ", from the cache: " + JSON.stringify(__shown.at(-1)) + ", why not: " + JSON.stringify(performance.getEntriesByType("navigation")[0].notRestoredReasons ?? null)`);
+  const q = (id: string) => `document.querySelector('[data-testid="${id}"]')`;
+  const pick = async (ex: string, st: string) => {
+    await ev(`(${q("composition-library")}.dataset.inspector === "open" || ${q("toggle-inspector")}.click(), 1)`); await wait(500);
+    await ev(`(${q("tab-examples")}.click(), 1)`); await wait(400); await ev(`(${q(`example-${ex}`)}.click(), 1)`); await wait(400);
+    const r = await ev(`(() => { const s = ${q("example-state")}; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, "${st}"); s.dispatchEvent(new Event("change", { bubbles: true })); return s.value; })()`); await wait(700); return r;
+  };
+  const log = async (what: string) => console.log(`${what}: ${await states()} | ${await who()}`);
+  const inWorkspace = async () => { if (!(await ev(`!!${q("composition-library")}`))) { await ev(`((${q("nav-library")} ?? ${q("nav-projects")}).click(), 1)`); await wait(2500); } };
+  const entries = async () => { const h = await cdp.send("Page.getNavigationHistory"); return `history ${h.currentIndex + 1} of ${h.entries.length}`; };
+  const typed = async (url: string) => { await cdp.send("Page.navigate", { url, transitionType: "typed" }); await wait(5000); };
+  const go = async (n: number) => { await ev(`(setTimeout(() => history.go(${n}), 20), 1)`); await wait(4000); };
+  const home = `${baseURL}/`, elsewhere = "data:text/html,<title>elsewhere</title><p>another page";
+  await p.goto("/"); await openSample(p); await settled(p); await draftFrom(p, 1); await settled(p); await showInspector(p);
+  await pick("one", "confirm"); await log("first document, one=confirm"); console.log("  ", await entries());
+  if (row === "same address typed again") { await typed(home); await inWorkspace(); console.log("  ", await entries()); await pick("two", "empty"); await log("two=empty there"); console.log("   Back from here leaves Composer for what was open before it"); }
+  if (row === "reloaded") { await ev(`(setTimeout(() => location.reload(), 20), 1)`); await wait(5000); await inWorkspace(); console.log("  ", await entries()); await pick("two", "empty"); await log("two=empty there"); }
+  if (row === "another page, then Back") { await typed(elsewhere); await go(-1); await log("back in Composer"); await pick("two", "empty"); await log("two=empty there"); }
+  if (row.startsWith("another page, Composer opened again")) {
+    await typed(elsewhere); await typed(home); await inWorkspace(); console.log("  ", await entries()); await pick("two", "empty"); await log("Composer opened again after another page, two=empty there");
+    await go(-2); await log("Back twice, before an edit");
+    if (row.endsWith("reloaded first")) { await ev(`(setTimeout(() => location.reload(), 20), 1)`); await wait(5000); }
+    await inWorkspace(); await pick("none", "ready"); await log("none=ready there");
+  }
+  await b.close(); expect(true).toBe(true);
+});

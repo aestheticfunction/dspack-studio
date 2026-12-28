@@ -1429,3 +1429,19 @@ Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md); evidence [confirma
 | Next | **A bounded reliability and catalog readiness assessment, which requires its own authorization.** It, A7 and A8 have not begun |
 
 Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20; [A6-DECISIONS.md](A6-DECISIONS.md), section 47; [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md), section 17; evidence [confirmation-receipts-closure-evidence/](confirmation-receipts-closure-evidence/).
+
+### 7.70 The readiness assessment accepted; targeted corrections implemented; CI, then independent acceptance
+
+7.69 stands as written. The owner accepted the readiness assessment (`c5d08d8e`) and authorized one final bounded correction increment before A7 and A8 (A6-DECISIONS.md, section 48).
+
+| | |
+|---|---|
+| Done | **RR-N1**: an example's State and rule fields keep what is chosen. **PA-3**: the shadcn/ui text field is described one way, in seven places. **CI** keeps what a failing page test wrote. **Two CSA-3 review probes** are in the suite. One draft pull request. **The default artifact does not change** |
+| **SW-1** | **Deferred by the owner, for the controlled, supervised Pilot A**, on four conditions. The disclosure that Pilot A's protocol and onboarding must carry: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
+| New, for the owner | In one tab, returning by the browser's Back button to an *earlier* Composer page and editing there puts back later work. Outside the Pilot's workflow; closed by "reload first" in the disclosure; judged not to meet the stop condition |
+| Not accepted | It waits for its one CI run, then for independent acceptance. Not merged, deployed or activated |
+| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2; conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
+| After the Pilot, unchanged | Items 3, 5 and 6, RO-3, CF-N3, O-4, PA-4, PA-6, the mutation script, RR-N3 as accepted. **Before unsupervised use: stale-write protection** |
+| Next | Independent acceptance, once CI has passed. **A7 and A8 have not begun**, and each needs its own authorization |
+
+Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md); evidence [pilot-a-readiness-corrections-evidence/](pilot-a-readiness-corrections-evidence/).

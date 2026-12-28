@@ -1,0 +1,106 @@
+== control f, composer-experimental
+  ✓  4 [composer-experimental] › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (3.3s)
+  ✓  3 [composer-experimental] › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (3.4s)
+  ✓  1 [composer-experimental] › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (5.0s)
+  ✘  2 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (7.1s)
+  ✘  5 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (8.1s)
+  ✘  7 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (6.7s)
+  ✘  8 [composer-experimental] › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.2s)
+  ✘  6 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (9.4s)
+  ✓  9 [composer-experimental] › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (4.0s)
+  5 failed
+  4 passed (16.9s)
+    Error: one example went, the one pressed
+    - Expected  - 1
+    + Received  + 0
+    -   "one",
+    Error: one example went, the one pressed
+    - Expected  - 2
+    + Received  + 0
+    -   "one",
+    -   "none",
+    Error: one example went, the one pressed
+    - Expected  - 3
+    + Received  + 0
+    -   "one",
+    -   "none",
+    -   "confirm",
+    Error: one example went, the one pressed
+    - Expected  - 1
+    + Received  + 0
+    -   "one",
+    Error: the two pressed went
+    - Expected  - 1
+    + Received  + 1
+    -   "none",
+    +   "one",
+
+== control f, composer-experimental-a2ui-1.0
+  ✓  4 [composer-experimental-a2ui-1.0] › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (3.4s)
+  ✓  2 [composer-experimental-a2ui-1.0] › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (3.9s)
+  ✓  1 [composer-experimental-a2ui-1.0] › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (5.0s)
+  ✘  3 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (7.2s)
+  ✘  7 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (6.6s)
+  ✘  5 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (8.2s)
+  ✘  6 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (9.5s)
+  ✘  8 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.3s)
+  ✓  9 [composer-experimental-a2ui-1.0] › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (4.1s)
+  5 failed
+  4 passed (22.8s)
+    Error: one example went, the one pressed
+    - Expected  - 1
+    + Received  + 0
+    -   "one",
+    Error: one example went, the one pressed
+    - Expected  - 2
+    + Received  + 0
+    -   "one",
+    -   "none",
+    Error: one example went, the one pressed
+    - Expected  - 3
+    + Received  + 0
+    -   "one",
+    -   "none",
+    -   "confirm",
+    Error: one example went, the one pressed
+    - Expected  - 1
+    + Received  + 0
+    -   "one",
+    Error: the two pressed went
+    - Expected  - 1
+    + Received  + 1
+    -   "none",
+    +   "one",
+
+== control i, composer-experimental
+  ✓  3 [composer-experimental] › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (3.6s)
+  ✓  2 [composer-experimental] › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (3.7s)
+  ✓  1 [composer-experimental] › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (5.0s)
+  ✓  4 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (5.7s)
+  ✓  5 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (5.0s)
+  ✓  6 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (5.1s)
+  ✓  7 [composer-experimental] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (4.9s)
+  ✓  8 [composer-experimental] › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.3s)
+  ✘  9 [composer-experimental] › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (8.9s)
+  1 failed
+  8 passed (18.5s)
+    Error: another project was opened: no receipt
+    Expected: 0
+    Received: 1
+
+== control i, composer-experimental-a2ui-1.0
+  ✓  3 [composer-experimental-a2ui-1.0] › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (3.7s)
+  ✓  1 [composer-experimental-a2ui-1.0] › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (3.8s)
+  ✓  2 [composer-experimental-a2ui-1.0] › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (5.2s)
+  ✓  4 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (5.6s)
+  ✓  6 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (5.1s)
+  ✓  5 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (5.7s)
+  ✓  8 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.7s)
+  ✓  7 [composer-experimental-a2ui-1.0] › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (5.3s)
+  ✘  9 [composer-experimental-a2ui-1.0] › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (9.2s)
+  1 failed
+  8 passed (22.7s)
+    Error: another project was opened: no receipt
+    Expected: 0
+    Received: 1
+

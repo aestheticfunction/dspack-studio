@@ -1,0 +1,13 @@
+diff -r /home/user/dspack-studio/apps/composer/experimental/workspace/editors.tsx apps/composer/experimental/workspace/editors.tsx
+291d290
+<     exampleReceipts.change(owner, (h) => [...h, gone]);
+297,298c296,297
+<       const i = d.scenarios.findIndex((x) => x.id === s.id);
+<       if (i < 0 || d.scenarios.length <= 1) throw new NotDone();
+---
+>       const i = at;
+>       if (i >= d.scenarios.length || d.scenarios.length <= 1) throw new NotDone();
+310c309
+<     change(gone.n, (r) => ({ ...r, item: got.kept }));
+---
+>     exampleReceipts.change(owner, (h) => [...h, { ...gone, item: got.kept }]);

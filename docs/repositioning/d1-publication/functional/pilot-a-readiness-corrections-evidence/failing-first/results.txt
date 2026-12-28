@@ -1,0 +1,122 @@
+== main's artifact (e6f30935), composer-experimental
+  ✘   2 [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.5s)
+  ✘   1 [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.9s)
+  ✘   3 [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (8.0s)
+  ✘   4 [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.5s)
+  ✘   5 [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.3s)
+  ✘   6 [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.5s)
+  ✘   8 [composer-experimental] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes (7.2s)
+  ✘   7 [composer-experimental] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule (8.0s)
+  ✘   9 [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (7.5s)
+  ✘  11 [composer-experimental] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not (3.3s)
+  ✓  12 [composer-experimental] › e2e/composer-text-field-words.spec.ts:126:1 › TF2 Astryx (PA-3, unchanged): its text field takes typed input, says so in the words it had, and what is typed is sent (4.2s)
+  ✘  10 [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (8.2s)
+  11 failed
+  1 passed (32.8s)
+-- the first difference in each:
+  1) [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "confirm"
+    Received: null
+  2) [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "calm"
+    Received: null
+  3) [composer-experimental] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "calm"
+    Received: null
+  4) [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+  5) [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+  6) [composer-experimental] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "rule.alertdialog-requires-cancel"
+    Received: "rule.destructive-requires-alertdialog"
+  7) [composer-experimental] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule 
+    Error: the rule the check names: stored
+    Expected: "rule.review-offers-alternatives"
+    Received: "rule.destructive-requires-alertdialog"
+  8) [composer-experimental] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes 
+    Error: a state its data does not reach: stored
+    Expected: "empty"
+    Received: null
+  9) [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    Error: held to the second state: stored
+    Expected: "start"
+    Received: null
+  10) [composer-experimental] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    Error: held to the second state: stored
+    Expected: "start"
+    Received: null
+  11) [composer-experimental] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "A one-line field, labelled. A person can type into it in the preview. What is typed is not sent."
+    Received: "A one-line field, labelled."
+
+== main's artifact (e6f30935), composer-experimental-a2ui-1.0
+  ✘   2 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.7s)
+  ✘   1 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (8.0s)
+  ✘   3 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.8s)
+  ✘   4 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.2s)
+  ✘   5 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.6s)
+  ✘   6 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes (7.5s)
+  ✘   7 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule (7.9s)
+  ✘   8 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes (7.0s)
+  ✘   9 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (7.8s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not (2.9s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:126:1 › TF2 Astryx (PA-3, unchanged): its text field takes typed input, says so in the words it had, and what is typed is sent (3.8s)
+  ✘  10 [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state (7.8s)
+  11 failed
+  1 passed (43.7s)
+-- the first difference in each:
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "confirm"
+    Received: null
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "calm"
+    Received: null
+  3) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:127:3 › EF1 State, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "calm"
+    Received: null
+  4) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in the Sample (Astryx) (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+  5) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in an Astryx project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "rule.alertdialog-carries-content"
+    Received: "rule.destructive-requires-alertdialog"
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:172:3 › EF2 The rule that refuses it, in a shadcn/ui project (RR-N1): chosen, changed and cleared, with the pointer and with the keys, it is shown and kept; nothing else changes 
+    Error: chosen in its list: stored
+    Expected: "rule.alertdialog-requires-cancel"
+    Received: "rule.destructive-requires-alertdialog"
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:212:1 › EF3 The rule a check names (RR-N1): chosen as the check's words say, the check passes, the approval is offered, and the approved version holds the rule 
+    Error: the rule the check names: stored
+    Expected: "rule.review-offers-alternatives"
+    Received: "rule.destructive-requires-alertdialog"
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:234:1 › EF3 A state its data does not reach (RR-N1): an example held to it is refused by the check, as it was; cleared, as the check's words say, it passes 
+    Error: a state its data does not reach: stored
+    Expected: "empty"
+    Received: null
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in an Astryx project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    Error: held to the second state: stored
+    Expected: "start"
+    Received: null
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-example-fields.spec.ts:251:3 › EF3 A state only a request reaches, in a shadcn/ui project (RR-N1): an example held to it draws it; checked and approved, the version holds the state 
+    Error: held to the second state: stored
+    Expected: "start"
+    Received: null
+  11) [composer-experimental-a2ui-1.0] › e2e/composer-text-field-words.spec.ts:77:1 › TF1 shadcn/ui (PA-3): every place that describes its text field says it can be typed into in the preview and that what is typed is not sent; and it is not 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "A one-line field, labelled. A person can type into it in the preview. What is typed is not sent."
+    Received: "A one-line field, labelled."
+
