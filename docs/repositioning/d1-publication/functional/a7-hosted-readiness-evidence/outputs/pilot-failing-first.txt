@@ -1,0 +1,1417 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ❯ worker/pilot/test/pilot.test.mjs (46 tests | 46 failed) 15352ms
+   × H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called 370ms
+     → expected 404 to be 200 // Object.is equality
+   × H-1: only a person Access vouches for > authorization: a verified person with no session is refused 193ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'no-session', 403, [] ]
+   × H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted 153ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'unavailable', 503, [] ]
+   × H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing 191ms
+     → expected 200 to be 404 // Object.is equality
+   × H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act 310ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'no-session', 403, [] ]
+   × H-2: on only until a time > expiry: the switch without an exact, near, future end time is off 292ms
+     → expected [ 'no end time', undefined ] to deeply equal [ 'no end time', 'unavailable' ]
+   × H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner 200ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-expired', 403, [] ]
+   × revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it 172ms
+     → expected { error: 'not-found', …(1) } to deeply equal { closed: [ 'P1' ] }
+   × revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again 199ms
+     → expected 404 to be 200 // Object.is equality
+   × revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back 541ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+   × revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself 3051ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+   × revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself 305ms
+     → expected 200 to be greater than or equal to 500
+   × revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback 246ms
+     → Cannot read properties of undefined (reading '0')
+   × revocation and rollback: what ended stays ended > revocation: ending the pilot is final 215ms
+     → expected 404 to be 409 // Object.is equality
+   × revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session 437ms
+     → expected { error: 'not-found', …(1) } to deeply equal { refused: 'pilot-ended' }
+   × H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not 253ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-budget', 403, [] ]
+   × H-4: every limit, before the call > session budget: also bounds one person's day, across sessions 211ms
+     → Cannot read properties of undefined (reading 'call')
+   × H-4: every limit, before the call > participant budget: over all their sessions 230ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'participant-budget', 403, [] ]
+   × H-4: every limit, before the call > day budget: everyone's, and it starts again the next day 207ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'day-budget', 403, [] ]
+   × H-4: every limit, before the call > total budget: everyone's, for the whole pilot 191ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'pilot-budget', 403, [] ]
+   × H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit 1248ms
+     → Matcher did not succeed in time.
+   × H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing 428ms
+     → expected [ { status: 200, …(2) }, …(21) ] to have a length of 18 but got 22
+   × H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent 196ms
+     → expected [ Array(4) ] to deeply equal [ 403, 'session-budget', 1, …(1) ]
+   × H-4: every limit, before the call > a request that is not text alone has no bound, and is refused 162ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
+   × H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit 171ms
+     → {"purpose":"other"}: expected { error: 'not-found', …(1) } to deeply equal { refused: 'invalid-request' }
+   × provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart 214ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart 259ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart 157ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart 191ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart 127ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart 282ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart 358ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart 208ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart 192ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart 221ms
+     → Cannot read properties of undefined (reading '0')
+   × provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing 1073ms
+     → expected [ 200, undefined ] to deeply equal [ 502, 'provider-unavailable' ]
+   × provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed 381ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'paused', 503, [] ]
+   × provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again 149ms
+     → expected [ 502, 'provider-unavailable', …(2) ] to deeply equal [ 502, 'declined', …(2) ]
+   × reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens 130ms
+     → expected { error: 'not-found', …(1) } to deeply equal { refused: 'unreconciled' }
+   × reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named 133ms
+     → Cannot read properties of undefined (reading 'pilot')
+   × reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none 148ms
+     → Cannot read properties of undefined (reading '0')
+   × reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost 189ms
+     → Cannot read properties of undefined (reading 'call')
+   × reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding 220ms
+     → expected { error: 'not-found', …(1) } to deeply equal { matched: +0, resolved: +0, …(3) }
+   × what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged 250ms
+     → expected { gateway: { …(2) } } to deeply equal { gateway: { …(5) } }
+   × what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log 143ms
+     → Cannot read properties of undefined (reading 'call')
+   × what is sent, and what is kept > H-5: the page is told what this person can use, and why not 152ms
+     → expected { models: [ 'scripted', 'hosted-ai' ] } to match object { models: [ 'scripted' ], …(1) }
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 46 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ worker/pilot/test/pilot.test.mjs:24:37
+     22|   it("authorization: no token, a wrong signature, audience, issuer, ki…
+     23|     await start();
+     24|     expect((await p.open()).status).toBe(200);
+       |                                     ^
+     25|     const cases = {
+     26|       none: {},
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: a verified person with no session is refused
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'no-session', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "no-session",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 15,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:51:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'unavailable', 503, [] ]
+
+- Expected
++ Received
+
+  [
+-   "unavailable",
+-   503,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 2,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:58:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ worker/pilot/test/pilot.test.mjs:69:64
+     67|     await p.open();
+     68|     for (const base of ["https://dspack-studio-composer-pilot.example.…
+     69|       expect((await p.propose(ONE, REQUEST, { base })).status).toBe(40…
+       |                                                                ^
+     70|     }
+     71|     expect(p.provider.calls).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'no-session', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "no-session",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 2,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:79:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-2: on only until a time > expiry: the switch without an exact, near, future end time is off
+AssertionError: expected [ 'no end time', undefined ] to deeply equal [ 'no end time', 'unavailable' ]
+
+- Expected
++ Received
+
+  [
+    "no end time",
+-   "unavailable",
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:91:54
+     89|     for (const [name, vars] of Object.entries(off)) {
+     90|       await p.restart(vars);
+     91|       expect([name, (await p.propose()).json.error]).toEqual([name, "u…
+       |                                                      ^
+     92|       expect((await p.open(TWO)).json, name).toEqual({ refused: "unava…
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-expired', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "session-expired",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 5,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it
+AssertionError: expected { error: 'not-found', …(1) } to deeply equal { closed: [ 'P1' ] }
+
+- Expected
++ Received
+
+  {
+-   "closed": [
+-     "P1",
+-   ],
++   "error": "not-found",
++   "message": "No such endpoint.",
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:118:57
+    116|     await p.open();
+    117|     expect((await p.propose()).status).toBe(200);
+    118|     expect((await p.act("close", { code: "P1" })).json).toEqual({ clos…
+       |                                                         ^
+    119|     refusedWith(await p.propose(), "session-closed", 403);
+    120|     await p.restart(ON); // the same version again
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ worker/pilot/test/pilot.test.mjs:134:60
+    132|     const token = await p.token(ONE);
+    133|     expect((await p.request("/api/propose", { token, method: "POST", b…
+    134|     expect((await p.act("revoke", { code: "P1" })).status).toBe(200);
+       |                                                            ^
+    135|     refusedWith(await p.request("/api/propose", { token, method: "POST…
+    136|     await p.restart(ON);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "session-closed",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 2,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:152:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "session-closed",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 8,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:165:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself
+AssertionError: expected 200 to be greater than or equal to 500
+ ❯ worker/pilot/test/pilot.test.mjs:174:42
+    172|     for (const change of ["UPDATE sessions SET state = 'open'", "DELET…
+    173|       await p.restart(ON, [["ledger.mjs", "  tend(now, workerOn = true…
+    174|       expect((await p.propose()).status).toBeGreaterThanOrEqual(500);
+       |                                          ^
+    175|     }
+    176|     await p.restart(ON);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ worker/pilot/test/pilot.test.mjs:185:46
+    183|     await p.open(ONE, { limitUsd: 0.05 });
+    184|     expect((await p.propose()).status).toBe(200);
+    185|     const spent = (await p.status()).sessions[0].usd;
+       |                                              ^
+    186|     expect(spent).toBeCloseTo(ANSWER_USD, 9);
+    187|     expect((await p.propose()).status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > revocation: ending the pilot is final
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ worker/pilot/test/pilot.test.mjs:197:45
+    195|     await start();
+    196|     await p.open();
+    197|     expect((await p.act("end", {})).status).toBe(409);
+       |                                             ^
+    198|     expect((await p.act("end", { confirm: "end the pilot" })).status).…
+    199|     await p.restart(ON);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session
+AssertionError: expected { error: 'not-found', …(1) } to deeply equal { refused: 'pilot-ended' }
+
+- Expected
++ Received
+
+  {
+-   "refused": "pilot-ended",
++   "error": "not-found",
++   "message": "No such endpoint.",
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:210:38
+    208|     await p.advance(21 * 24 * HOUR + 1000);
+    209|     await p.restart({ HOSTED_AI_UNTIL: p.until(HOUR) });
+    210|     expect((await p.open(TWO)).json).toEqual({ refused: "pilot-ended" …
+       |                                      ^
+    211|     expect((await p.open(OPERATOR, { purpose: "benchmark-a" })).status…
+    212|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-budget', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "session-budget",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 1,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:220:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > session budget: also bounds one person's day, across sessions
+TypeError: Cannot read properties of undefined (reading 'call')
+ ❯ worker/pilot/test/harness.mjs:149:115
+
+ ❯ Object.log worker/pilot/test/harness.mjs:149:54
+ ❯ worker/pilot/test/pilot.test.mjs:229:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > participant budget: over all their sessions
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'participant-budget', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "participant-budget",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 5,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:239:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > day budget: everyone's, and it starts again the next day
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'day-budget', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "day-budget",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 3,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:250:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > total budget: everyone's, for the whole pilot
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'pilot-budget', 403, [] ]
+
+- Expected
++ Received
+
+  [
+-   "pilot-budget",
+-   403,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 1,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:265:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit
+Error: Matcher did not succeed in time.
+ ❯ worker/pilot/test/pilot.test.mjs:278:76
+    276|     const sent = Array.from({ length: 14 }, (_, i) => p.propose(i % 2 …
+    277|     // Each reserves about 0.044 USD: at most four fit a person's 0.20…
+    278|     await expect.poll(async () => (await p.status()).spent.pilot.total…
+       |                                                                            ^
+    279|     await new Promise((r) => setTimeout(r, 300));
+    280|     const { spent, sessions } = await p.status();
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'pilot')
+ ❯ Proxy.<anonymous> worker/pilot/test/pilot.test.mjs:278:60
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing
+AssertionError: expected [ { status: 200, …(2) }, …(21) ] to have a length of 18 but got 22
+
+- Expected
++ Received
+
+- 18
++ 22
+
+ ❯ worker/pilot/test/pilot.test.mjs:294:53
+    292|     await p.open();
+    293|     const results = await Promise.all(Array.from({ length: 22 }, () =>…
+    294|     expect(results.filter((r) => r.status === 200)).toHaveLength(18);
+       |                                                     ^
+    295|     for (const r of results.filter((x) => x.status !== 200)) refusedWi…
+    296|     expect(p.provider.calls).toHaveLength(18);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent
+AssertionError: expected [ Array(4) ] to deeply equal [ 403, 'session-budget', 1, …(1) ]
+
+- Expected
++ Received
+
+  [
+-   403,
+-   "session-budget",
+-   1,
++   502,
++   "provider-unavailable",
++   2,
+    "unusable-output",
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:306:92
+    304|     await p.open(ONE, { limitUsd: 0.0455 });
+    305|     const res = await p.propose();
+    306|     expect([res.status, res.json.error, res.json.calls.length, res.jso…
+       |                                                                                            ^
+    307|     expect(res.json.usage).toEqual({ inputTokens: 1000, outputTokens: …
+    308|     expect(p.provider.calls).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > a request that is not text alone has no bound, and is refused
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
+
+- Expected
++ Received
+
+  [
+-   "invalid-request",
+-   400,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 2,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:315:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit
+AssertionError: {"purpose":"other"}: expected { error: 'not-found', …(1) } to deeply equal { refused: 'invalid-request' }
+
+- Expected
++ Received
+
+  {
+-   "refused": "invalid-request",
++   "error": "not-found",
++   "message": "No such endpoint.",
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:321:210
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ RESERVED worker/pilot/test/pilot.test.mjs:19:56
+     17| const small = [["config.mjs", "participant: usd(8)", "participant: usd…
+     18| /** What one of these requests reserves: about 0.044 USD. */
+     19| const RESERVED = async () => (await p.status()).unclear[0]?.usd;
+       |                                                        ^
+     20| 
+     21| describe("H-1: only a person Access vouches for", () => {
+ ❯ worker/pilot/test/pilot.test.mjs:352:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing
+AssertionError: expected [ 200, undefined ] to deeply equal [ 502, 'provider-unavailable' ]
+
+- Expected
++ Received
+
+  [
+-   502,
+-   "provider-unavailable",
++   200,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:367:42
+    365|     p.provider.reply = () => new Promise((r) => setTimeout(() => r({ r…
+    366|     const res = await p.propose();
+    367|     expect([res.status, res.json.error]).toEqual([502, "provider-unava…
+       |                                          ^
+    368|     expect((await p.status()).unclear).toMatchObject([{ why: "timeout"…
+    369|     await new Promise((r) => setTimeout(r, 1000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'paused', 503, [] ]
+
+- Expected
++ Received
+
+  [
+-   "paused",
+-   503,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 2,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:384:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again
+AssertionError: expected [ 502, 'provider-unavailable', …(2) ] to deeply equal [ 502, 'declined', …(2) ]
+
+- Expected
++ Received
+
+  [
+    502,
+-   "declined",
++   "provider-unavailable",
+    "unusable-output",
+-   1,
++   2,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:392:81
+    390|     p.provider.reply = () => ({ result: answer({ stop_reason: "refusal…
+    391|     const res = await p.propose();
+    392|     expect([res.status, res.json.error, res.json.cause, res.json.calls…
+       |                                                                                 ^
+    393|     expect(p.provider.calls).toHaveLength(1);
+    394|     expect((await p.status()).spent.pilot.totalUsd).toBeCloseTo(ANSWER…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens
+AssertionError: expected { error: 'not-found', …(1) } to deeply equal { refused: 'unreconciled' }
+
+- Expected
++ Received
+
+  {
+-   "refused": "unreconciled",
++   "error": "not-found",
++   "message": "No such endpoint.",
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:405:35
+    403|     await p.propose();
+    404|     await p.act("close");
+    405|     expect((await p.open()).json).toEqual({ refused: "unreconciled" });
+       |                                   ^
+    406|     expect((await p.act("reconcile", { entries: p.log() })).json).toEq…
+    407|     expect((await p.open()).status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named
+TypeError: Cannot read properties of undefined (reading 'pilot')
+ ❯ worker/pilot/test/pilot.test.mjs:423:47
+    421|       await p.open();
+    422|       await p.propose();
+    423|       const before = (await p.status()).spent.pilot.totalUsd;
+       |                                               ^
+    424|       await p.advance(LATER);
+    425|       const found = (await p.act("reconcile", { entries: entries() }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none
+TypeError: Cannot read properties of undefined (reading '0')
+ ❯ RESERVED worker/pilot/test/pilot.test.mjs:19:56
+     17| const small = [["config.mjs", "participant: usd(8)", "participant: usd…
+     18| /** What one of these requests reserves: about 0.044 USD. */
+     19| const RESERVED = async () => (await p.status()).unclear[0]?.usd;
+       |                                                        ^
+     20| 
+     21| describe("H-1: only a person Access vouches for", () => {
+ ❯ worker/pilot/test/pilot.test.mjs:447:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost
+TypeError: Cannot read properties of undefined (reading 'call')
+ ❯ worker/pilot/test/harness.mjs:149:115
+
+ ❯ Object.log worker/pilot/test/harness.mjs:149:54
+ ❯ worker/pilot/test/pilot.test.mjs:462:65
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding
+AssertionError: expected { error: 'not-found', …(1) } to deeply equal { matched: +0, resolved: +0, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "findings": [],
+-   "matched": 0,
+-   "paused": false,
+-   "resolved": 0,
+-   "waiting": 1,
++   "error": "not-found",
++   "message": "No such endpoint.",
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:472:62
+    470|     await p.open();
+    471|     await p.propose();
+    472|     expect((await p.act("reconcile", { entries: [] })).json).toEqual({…
+       |                                                              ^
+    473|     expect((await p.propose()).status).toBe(200);
+    474|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged
+AssertionError: expected { gateway: { …(2) } } to deeply equal { gateway: { …(5) } }
+
+- Expected
++ Received
+
+  {
+    "gateway": {
+      "collectLog": false,
+-     "id": "composer-pilot-a",
+-     "metadata": {
+-       "call": StringMatching /^[0-9a-f-]{36}$/,
+-     },
+-     "retries": {
+-       "maxAttempts": 1,
+-     },
+-     "skipCache": true,
++     "id": "ds-ai-gateway",
+    },
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:487:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log
+TypeError: Cannot read properties of undefined (reading 'call')
+ ❯ worker/pilot/test/harness.mjs:149:115
+
+ ❯ Object.log worker/pilot/test/harness.mjs:149:54
+ ❯ worker/pilot/test/pilot.test.mjs:495:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/46]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > H-5: the page is told what this person can use, and why not
+AssertionError: expected { models: [ 'scripted', 'hosted-ai' ] } to match object { models: [ 'scripted' ], …(1) }
+
+- Expected
++ Received
+
+  {
+-   "hosted": {
+-     "available": false,
+-     "error": "no-session",
+-   },
+    "models": [
+      "scripted",
++     "hosted-ai",
+    ],
+  }
+
+ ❯ worker/pilot/test/pilot.test.mjs:505:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/46]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 14 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50548, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 3460, bytesRead: 418 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50564, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50574, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50576, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50592, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50602, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50616, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50628, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50644, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50650, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50652, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50658, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50666, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: fetch failed
+ ❯ Object.processResponse ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node:internal/process/task_queues:149:7
+ ❯ AsyncResource.runInAsyncScope node:async_hooks:214:14
+ ❯ AsyncResource.runMicrotask node:internal/process/task_queues:146:8
+ ❯ ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:56819:20
+ ❯ _Miniflare.dispatchFetch ../../node_modules/.pnpm/miniflare@5.20261113.0-beta_@types+node@22.20.1/node_modules/miniflare/dist/src/index.js:160987:22
+ ❯ request worker/pilot/test/harness.mjs:116:17
+    114|   const request = async (path, { as, token: given, method = "GET", bod…
+    115|     const jwt = given ?? (as === undefined ? undefined : await token(a…
+    116|     const res = await mf.dispatchFetch(`${base}${path}`, {
+       |                 ^
+    117|       method,
+    118|       headers: { ...(jwt === undefined ? {} : { "cf-access-jwt-asserti…
+
+This error originated in "worker/pilot/test/pilot.test.mjs" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "concurrency: requests sent together never reserve past a limit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+Caused by: SocketError: other side closed
+ ❯ Socket.onHttpSocketEnd ../../node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/dispatcher/client-h1.js:964:22
+ ❯ Socket.emit node:events:531:35
+ ❯ endReadableNT node:internal/streams/readable:1698:12
+ ❯ processTicksAndRejections node:internal/process/task_queues:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UND_ERR_SOCKET', socket: { localAddress: '127.0.0.1', localPort: 50680, remoteAddress: '127.0.0.1', remotePort: 37363, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 1136, bytesRead: +0 } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  46 failed (46)
+     Errors  14 errors
+   Start at  20:14:39
+   Duration  17.03s (transform 174ms, setup 0ms, collect 1.06s, tests 15.35s, environment 0ms, prepare 192ms)
+
