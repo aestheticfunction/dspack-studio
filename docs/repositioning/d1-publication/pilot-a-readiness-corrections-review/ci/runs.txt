@@ -1,0 +1,142 @@
+# CI run 52216685161, read from GitHub's API by GET on 2026-12-28T11:39:22Z
+
+## attempt 1
+event pull_request | status completed | conclusion failure | head_sha 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 | head_branch claude/dazzling-babbage-43gylp | started 2026-12-28T03:25:01Z | updated 2026-12-28T05:54:31Z | workflow .github/workflows/ci.yml | pull request 206: head 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 base e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+job protocol-p0 (161472825033), first run in attempt 1: success, 2026-12-28T03:25:16Z to 2026-12-28T03:29:25Z
+   1 success Set up job
+   2 success Run actions/checkout@v4
+   3 success Run pnpm/action-setup@v4
+   4 success Run actions/setup-node@v4
+   5 success Run actions/setup-python@v5
+   6 success Frozen-lockfile install
+   7 success Pinned upstream A2UI and validators (outside the workspace)
+   8 success Conformance against the recorded baseline (reports, never fails the build)
+   9 success S3 transcripts through the official validators (fails on a failed result or control)
+   15 success Post Run actions/setup-python@v5
+   16 success Post Run actions/setup-node@v4
+   17 success Post Run pnpm/action-setup@v4
+   18 success Post Run actions/checkout@v4
+   19 success Complete job
+job test (161472825270), first run in attempt 1: failure, 2026-12-28T03:25:10Z to 2026-12-28T05:54:30Z
+   1 success Set up job
+   2 success Run actions/checkout@v4
+   3 success Run pnpm/action-setup@v4
+   4 success Run actions/setup-node@v4
+   5 success Frozen-lockfile install
+   6 success Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces
+   7 success Contract copies match the authoritative dspack main (sync check)
+   8 success Astryx vocabulary drift check (report-only, local CLI)
+   9 success Unit tests
+   10 success Type checks
+   11 success Static export (the deploy artifact)
+   12 success Cache Playwright browsers
+   13 success Install Playwright chromium
+   14 success S3 interop (the independent agent against the local authority)
+   15 success Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)
+   16 success Composer static export (the agent-mode suite's artifact)
+   17 success Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)
+   18 success Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)
+   19 success Composer experimental export (interface blocks; the beta's artifact, never production's)
+   20 failure Playwright (composer experimental — interface blocks behind the build flag)
+   21 skipped Composer local-only export (the local demonstration's artifact, never deployed)
+   22 skipped Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+   23 skipped Playwright (the local demonstration — the connected workspace against the local runner)
+   24 skipped Playwright (composer experimental and local-only builds against the real local agent)
+   25 success Upload what the failing page tests wrote
+   47 skipped Post Cache Playwright browsers
+   48 skipped Post Run actions/setup-node@v4
+   49 success Post Run pnpm/action-setup@v4
+   50 success Post Run actions/checkout@v4
+   51 success Complete job
+job production-hosted-ai-off (161472827117), first run in attempt 1: skipped, 2026-12-28T03:25:02Z to 2026-12-28T03:25:01Z
+
+
+## attempt 2
+event pull_request | status completed | conclusion success | head_sha 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 | head_branch claude/dazzling-babbage-43gylp | started 2026-12-28T06:21:01Z | updated 2026-12-28T09:03:00Z | workflow .github/workflows/ci.yml | pull request 206: head 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 base e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+job test (161542784430), first run in attempt 2: success, 2026-12-28T06:21:11Z to 2026-12-28T09:02:59Z
+   1 success Set up job
+   2 success Run actions/checkout@v4
+   3 success Run pnpm/action-setup@v4
+   4 success Run actions/setup-node@v4
+   5 success Frozen-lockfile install
+   6 success Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces
+   7 success Contract copies match the authoritative dspack main (sync check)
+   8 success Astryx vocabulary drift check (report-only, local CLI)
+   9 success Unit tests
+   10 success Type checks
+   11 success Static export (the deploy artifact)
+   12 success Cache Playwright browsers
+   13 success Install Playwright chromium
+   14 success S3 interop (the independent agent against the local authority)
+   15 success Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)
+   16 success Composer static export (the agent-mode suite's artifact)
+   17 success Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)
+   18 success Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)
+   19 success Composer experimental export (interface blocks; the beta's artifact, never production's)
+   20 success Playwright (composer experimental — interface blocks behind the build flag)
+   21 success Composer local-only export (the local demonstration's artifact, never deployed)
+   22 success Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+   23 success Playwright (the local demonstration — the connected workspace against the local runner)
+   24 success Playwright (composer experimental and local-only builds against the real local agent)
+   25 skipped Upload what the failing page tests wrote
+   47 success Post Cache Playwright browsers
+   48 success Post Run actions/setup-node@v4
+   49 success Post Run pnpm/action-setup@v4
+   50 success Post Run actions/checkout@v4
+   51 success Complete job
+job production-hosted-ai-off (161542786830), first run in attempt 2: skipped, 2026-12-28T06:21:04Z to 2026-12-28T03:25:01Z
+
+job protocol-p0 (161542787760), first run in attempt 2: success, 2026-12-28T03:25:16Z to 2026-12-28T03:29:25Z
+   1 success Set up job
+   2 success Run actions/checkout@v4
+   3 success Run pnpm/action-setup@v4
+   4 success Run actions/setup-node@v4
+   5 success Run actions/setup-python@v5
+   6 success Frozen-lockfile install
+   7 success Pinned upstream A2UI and validators (outside the workspace)
+   8 success Conformance against the recorded baseline (reports, never fails the build)
+   9 success S3 transcripts through the official validators (fails on a failed result or control)
+   15 success Post Run actions/setup-python@v5
+   16 success Post Run actions/setup-node@v4
+   17 success Post Run pnpm/action-setup@v4
+   18 success Post Run actions/checkout@v4
+   19 success Complete job
+
+## artifacts
+playwright-test-results | id 18024538892 | 7638 bytes | created 2026-12-28T05:54:27Z | expires 2027-01-04T05:54:26Z | sha256:3f1aa5d01c4cd0219d8895ba2eb9542b6bc1a1ac11d4372703ba1b911a4d9998 | head_sha 50241c054f9b3752d9bcbfc434ee2ade2aa553f3
+downloaded zip sha256: 3f1aa5d01c4cd0219d8895ba2eb9542b6bc1a1ac11d4372703ba1b911a4d9998 (7638 bytes); files in it: 1
+
+## what each attempt checked out and counted (from the job logs kept beside this file)
+attempt 1: HEAD is now at 3cf6cfd Merge 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 into e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+   Running 113 tests using 1 worker
+     4 skipped
+     109 passed (1.6m)
+   check-default-artifact: 30 files clean of 138 markers
+   Running 294 tests using 2 workers
+     294 passed (12.9m)
+   Running 91 tests using 1 worker
+     91 passed (3.2m)
+   Running 2304 tests using 2 workers
+     1 failed
+     5 skipped
+     2298 passed (2.0h)
+attempt 2: HEAD is now at 3cf6cfd Merge 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 into e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+   Running 113 tests using 1 worker
+     4 skipped
+     109 passed (1.7m)
+   check-default-artifact: 30 files clean of 138 markers
+   Running 294 tests using 2 workers
+     294 passed (13.0m)
+   Running 91 tests using 1 worker
+     91 passed (3.2m)
+   Running 2304 tests using 2 workers
+     5 skipped
+     2299 passed (2.0h)
+   check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+   Running 97 tests using 1 worker
+     97 passed (8.4m)
+   Running 10 tests using 1 worker
+     10 passed (1.0m)
+
+## main's CI, the baseline
+run 52168374643 attempt 1: success, push on main at e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd

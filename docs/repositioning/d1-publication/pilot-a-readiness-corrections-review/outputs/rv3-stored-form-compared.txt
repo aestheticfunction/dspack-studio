@@ -1,0 +1,22 @@
+composer-experimental
+   envelope same on main and candidate: true
+   draftShape same on main and candidate: true
+   draftKeys same on main and candidate: true
+   exampleTwoBefore same on main and candidate: true
+   checks same on main and candidate: true
+   rows same on main and candidate: true
+   checks of the untouched draft: pass | rows: 5
+   main, after a choice: "the choice was not stored"
+   candidate, after a choice: {"exampleTwo":["id","state","data","expect"],"state":"ready","restSame":true}
+   candidate, after clearing: {"exampleTwo":["id","data","expect"],"sameAsBefore":true}
+composer-experimental-a2ui-1.0
+   envelope same on main and candidate: true
+   draftShape same on main and candidate: true
+   draftKeys same on main and candidate: true
+   exampleTwoBefore same on main and candidate: true
+   checks same on main and candidate: true
+   rows same on main and candidate: true
+   checks of the untouched draft: pass | rows: 5
+   main, after a choice: "the choice was not stored"
+   candidate, after a choice: {"exampleTwo":["id","state","data","expect"],"state":"ready","restSame":true}
+   candidate, after clearing: {"exampleTwo":["id","data","expect"],"sameAsBefore":true}

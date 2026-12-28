@@ -1,0 +1,30 @@
+diff --git a/apps/composer/experimental/workspace/editors.tsx b/apps/composer/experimental/workspace/editors.tsx
+index a6bc98d3..fbad2e60 100644
+--- a/apps/composer/experimental/workspace/editors.tsx
++++ b/apps/composer/experimental/workspace/editors.tsx
+@@ -288,14 +288,13 @@ export function ExamplesEditor({
+     const mine = live.length > 1 ? take<Scenario>(shown, shown.findIndex((x) => !x.receipt && x.key === s.id), null) : null;
+     if (!mine) return;
+     const gone: GoneExample = { ...mine, name, pressed: pressedIn(control, control.closest("li")) };
+-    exampleReceipts.change(owner, (h) => [...h, gone]);
+     const at = live.findIndex((x) => x.id === s.id);
+     const next = selected?.id === s.id ? live[at === 0 ? 1 : at - 1]!.id : null;
+     const got: { kept: Scenario | null } = { kept: null };
+     const { err, stopped } = await tried((d) => {
+       // By its id, in the draft as it is now, never by where it was drawn: a press that arrives before the list is drawn again finds it gone.
+-      const i = d.scenarios.findIndex((x) => x.id === s.id);
+-      if (i < 0 || d.scenarios.length <= 1) throw new NotDone();
++      const i = at;
++      if (i >= d.scenarios.length || d.scenarios.length <= 1) throw new NotDone();
+       got.kept = structuredClone(d.scenarios[i]!);
+       d.scenarios.splice(i, 1);
+     });
+@@ -307,7 +306,7 @@ export function ExamplesEditor({
+       return;
+     }
+     // Removed: the whole example is kept, and can be put back.
+-    change(gone.n, (r) => ({ ...r, item: got.kept }));
++    exampleReceipts.change(owner, (h) => [...h, { ...gone, item: got.kept }]);
+     if (next) select(next);
+   };
+   const back = async (r: GoneExample, button: HTMLElement, byKey: boolean) => {
