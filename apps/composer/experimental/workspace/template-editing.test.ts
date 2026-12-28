@@ -151,6 +151,8 @@ describe("approval after editing", () => {
 describe("insert entries say what is not sent (C5.md, rule 4; V4 review, K1)", () => {
   // A control whose value nothing collects yet: a boolean, a choice, long text. Its entry says so, in one form.
   const uncollected: Record<string, string> = {
+    // PA-3: it can be typed into in the preview, which the others cannot; its entry says that too.
+    "shadcn-text-field": "A one-line field, labelled. A person can type into it in the preview. What is typed is not sent.",
     "shadcn-checkbox": "An option to tick. Whether it is ticked is not sent.",
     "shadcn-switch": "A setting to turn on or off. Whether it is on is not sent.",
     "shadcn-select": "One value from a list of options. Which one is chosen is not sent.",
@@ -160,7 +162,7 @@ describe("insert entries say what is not sent (C5.md, rule 4; V4 review, K1)", (
   const astryxUncollected: Record<string, string> = {
     "selectable-card": "One option in a list. Which one is selected comes from the data, and is not sent.",
   };
-  it("the Select's, Long text field's, Checkbox's, Switch's and selectable card's entries end by saying their value is not sent", () => {
+  it("the Text field's, Select's, Long text field's, Checkbox's, Switch's and selectable card's entries end by saying their value is not sent", () => {
     const hints = (id: "shadcn" | "astryx", names: string[]) => Object.fromEntries(names.map((c) => [c, paletteFor(id).find((e) => e.component === c)?.hint]));
     expect({ shadcn: hints("shadcn", Object.keys(uncollected)), astryx: hints("astryx", Object.keys(astryxUncollected)) }).toEqual({ shadcn: uncollected, astryx: astryxUncollected });
   });

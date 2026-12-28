@@ -94,6 +94,7 @@ import { MoreTools, VersionMenu, type VersionAction } from "./version-menu";
 import { emptyHistory, plan, record, restoreTracked, settle, type History } from "./undo-history";
 import { applyContent, applyInsert, assignId as assignElementId, contentProblem, moveNode, optionalNote, paletteFor, plainTemplateIssue, removeNode, renameId as renameElementId, SHADCN_OPTION, statesShowing, type Insertable } from "./template-editing";
 import { blankComposition, createComposition, drawnBy } from "./new-composition";
+import { takesTypedInput } from "./uncollected-field";
 import { FromBlockEmpty, NewCompositionDialog } from "./new-composition-form";
 import { RestoreLine, RESTORE_LINE_CSS } from "./restore-line";
 import { CompositionGallery } from "./gallery-view";
@@ -3354,12 +3355,12 @@ export function LibraryWorkspace({
               </Section>
             )}
             {definition.status === "draft" && (
-              <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, or what a person types into it or what pressing it sends, select it on the canvas (Select) or in Structure.</p>
+              <p className="cl-dim cl-structure-note" data-testid="structure-note">To change, add, move or remove an element, {takesTypedInput(contract) ? "or what a person types into it or what pressing it sends" : "or what pressing it sends"}, select it on the canvas (Select) or in Structure.</p>
             )}
             {definition.status === "draft" ? (
               <div id="cl-data-fields-section">
                 <Section title="Data fields">
-                  <DataFieldsEditor key={`${key}-data`} definition={definition} edit={runData} select={(k) => selectElement(k)} onUnfinished={setUnfinishedField} />
+                  <DataFieldsEditor key={`${key}-data`} definition={definition} edit={runData} select={(k) => selectElement(k)} onUnfinished={setUnfinishedField} typed={takesTypedInput(contract)} />
                 </Section>
               </div>
             ) : (

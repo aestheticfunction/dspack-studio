@@ -240,7 +240,7 @@ export function ComponentInspector({
   const { contract } = useComposer();
   const rules = useMemo(() => rulesFor(contract, entry.id), [contract, entry.id]);
   const shown = registryId === "shadcn" && entry.a2ui && SHOWN.has(entry.a2ui) ? shownValueWords(entry.a2ui as ValueEntry) : undefined;
-  const behaviour = entry.state === "drawn" ? behaviourOf(catalog, entry.a2ui, shown) : null;
+  const behaviour = entry.state === "drawn" ? behaviourOf(catalog, entry.a2ui, shown, entry.id) : null;
   return (
     <>
       {entry.whenToUse && (

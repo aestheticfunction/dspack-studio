@@ -19,6 +19,7 @@
  *
  * Pure: no React, no storage; the destination and its unit tests call it.
  */
+import { UNCOLLECTED, UNCOLLECTED_FIELD } from "../workspace/uncollected-field";
 
 export type ComponentState = "drawn" | "contents" | "wireframe" | "gap" | "unverified";
 
@@ -371,15 +372,16 @@ export const everyScreenRules = (contract: unknown): RuleView[] => rulesIn(contr
 
 /* ------------------------------------------------ behaviour ------------------------------------------------ */
 
-export type Behaviour = { kind: "collects" | "sends" | "shown" | "presents"; words: string };
+export type Behaviour = { kind: "collects" | "typed" | "sends" | "shown" | "presents"; words: string };
 
 /**
  * What a drawn component does, read from the catalog the project emits and the renderer's own words for a control it
- * shows but does not operate (C5's presentation mode). A component whose catalog entry binds a value collects it; one
+ * shows but does not operate (C5's presentation mode). A component whose catalog entry binds a value collects it, unless
+ * it is the text field a composition cannot take typed input from (PA-3): that one can be typed into, and no more; one
  * with an action sends it, and does nothing here but say what it would send; a control drawn for what it shows is not
  * operable; everything else presents.
  */
-export function behaviourOf(catalog: unknown, a2ui: string | null, shownWords: string | undefined): Behaviour | null {
+export function behaviourOf(catalog: unknown, a2ui: string | null, shownWords: string | undefined, component?: string): Behaviour | null {
   if (!a2ui) return null;
   const entry = asObject(asObject(asObject(catalog).components)[a2ui]);
   // The entry's own properties, and those of each schema it is made of (`allOf`).
@@ -387,7 +389,8 @@ export function behaviourOf(catalog: unknown, a2ui: string | null, shownWords: s
   const props: Json = Object.assign({}, ...parts.map((p) => asObject(p.properties)));
   const flat = JSON.stringify(asObject(asObject(catalog).components)[a2ui] ?? {});
   if (shownWords) return { kind: "shown", words: `Shown, not operable: it shows ${shownWords}, and a person cannot change it here.` };
-  if (/"value"\s*:\s*\{[^{}]*"\$ref"\s*:\s*"[^"]*Dynamic/.test(flat) || "value" in props) return { kind: "collects", words: "Collects a value: what is entered is bound to the screen’s data." };
+  if (/"value"\s*:\s*\{[^{}]*"\$ref"\s*:\s*"[^"]*Dynamic/.test(flat) || "value" in props)
+    return component === UNCOLLECTED_FIELD ? { kind: "typed", words: UNCOLLECTED.component } : { kind: "collects", words: "Collects a value: what is entered is bound to the screen’s data." };
   if (/"action"\s*:/.test(flat)) return { kind: "sends", words: "Sends an action when pressed. In Composer it only says what it would send." };
   // A selection state the catalog carries as a plain boolean (no binding, no action) is delivered, not chosen: the
   // component looks choosable, and nothing is collected from it.

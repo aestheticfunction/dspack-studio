@@ -35,6 +35,7 @@ import {
   type StructureNode,
 } from "@dspack-studio/composer-core/compositions";
 import { applyActionChange, applyInputChange, inputNameFor, plainInteractionIssue } from "./interaction";
+import { UNCOLLECTED } from "./uncollected-field";
 
 type Json = Record<string, any>;
 
@@ -293,7 +294,7 @@ export const INSERTABLE: Array<{ component: Insertable; label: string; hint: str
  */
 const SHADCN_INSERTABLE: PaletteEntry[] = [
   { component: "card-description", label: "Description", hint: "A line under the card’s title.", requires: ["card-description"] },
-  { component: "shadcn-text-field", label: "Text field", hint: "A one-line field, labelled.", requires: ["input"] },
+  { component: "shadcn-text-field", label: "Text field", hint: UNCOLLECTED.insert, requires: ["input"] },
   { component: "shadcn-textarea", label: "Long text field", hint: "A field for a few lines of text, labelled. Its text is not sent.", requires: ["field", "field-label", "textarea"] },
   { component: "shadcn-checkbox", label: "Checkbox", hint: "An option to tick. Whether it is ticked is not sent.", requires: ["field", "field-label", "checkbox"] },
   { component: "shadcn-switch", label: "Switch", hint: "A setting to turn on or off. Whether it is on is not sent.", requires: ["field", "field-label", "switch"] },
