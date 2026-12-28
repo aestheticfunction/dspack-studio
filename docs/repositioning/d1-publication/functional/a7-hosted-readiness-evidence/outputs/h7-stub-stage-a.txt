@@ -1,0 +1,273 @@
+# H-7, stage a: the dry plan, then the whole stage on the synthetic stub. No model, no network, no cost. 2026-12-28T20:32:24Z
+$ benchmark --stage a
+Stage A: astryx, H0, H1, H2; 5 repetitions, 195 builds (13 a repetition, the journey counted at 5 steps)
+ceiling 10.00 USD for the stage, 19.00 for both; the plan's estimate for the whole stage is 8.16
+  H0 Claude Haiku 4.5 (anthropic/claude-haiku-4.5): 65 builds, 120 requests before any repair; one request reserves at most 0.176 USD, all of them 16.72
+  H1 Claude Haiku 5.5 (anthropic/claude-haiku-5.5): 65 builds, 120 requests before any repair; one request reserves at most 0.026 USD, all of them 2.70
+  H2 Claude Sonnet 5.6 (anthropic/claude-sonnet-5.6): 65 builds, 120 requests before any repair; one request reserves at most 0.523 USD, all of them 54.09
+A reservation is a bound, not an estimate: every byte a token, all the output room used, and the Worker's retry. It is settled at the reported usage before the next request, so the ceiling is held against what was spent plus one bound. Repairs (two a build at most) add requests and never pass the ceiling.
+  S1 screen, corpus prompt 3, expected solved
+  S2 screen, corpus prompt 7, expected solved
+  S3 screen, corpus prompt 8, expected solved
+  S4 screen, corpus prompt 10, expected partial
+  S5 screen, corpus prompt 9, expected gap
+  R1 refinement of S1: "Make the primary action the most prominent element on the screen, and keep everything else as it is."
+  R2 refinement of S2: "Add a column for the due date to the line items, and keep everything else as it is."
+  R3 refinement of S3: "Remove the note about not retrying the operation, and keep everything else as it is."
+  J1 journey, corpus prompt 5
+Requests are 7 s apart.
+Nothing was sent. --stub runs this against a synthetic Worker; a paid run needs --paid and the owner's authorization.
+exit 0
+
+$ benchmark --stage a --stub
+SYNTHETIC: NOT A RESULT. A stub in this process answers; no model, no network, no cost.
+H0/1/S1: passed; stage total 0.0131 USD over 2 requests
+H0/1/S2: passed; stage total 0.0370 USD over 4 requests
+H0/1/S3: passed after 2 attempts; stage total 0.0608 USD over 7 requests
+H0/1/S4: passed; stage total 0.0744 USD over 9 requests
+H0/1/S5: declined; stage total 0.0760 USD over 10 requests
+H0/1/R1: passed; stage total 0.0878 USD over 11 requests
+H0/1/R2: passed; stage total 0.0997 USD over 12 requests
+H0/1/R3: passed; stage total 0.1113 USD over 13 requests
+H0/1/J1.1: passed; stage total 0.1274 USD over 16 requests
+H0/1/J1.2: passed; stage total 0.1402 USD over 18 requests
+H0/1/J1.3: passed; stage total 0.1540 USD over 20 requests
+H0/1/J1.4: passed; stage total 0.1672 USD over 22 requests
+H0/1/J1.5: passed; stage total 0.1810 USD over 24 requests
+H0/2/S1: failed-lint-exhausted after 3 attempts; stage total 0.2168 USD over 28 requests
+H0/2/S2: passed; stage total 0.2301 USD over 30 requests
+H0/2/S3: passed after 2 attempts; stage total 0.2539 USD over 33 requests
+H0/2/S4: passed; stage total 0.2675 USD over 35 requests
+H0/2/S5: declined; stage total 0.2690 USD over 36 requests
+H0/2/R2: passed; stage total 0.2809 USD over 37 requests
+H0/2/R3: passed; stage total 0.2925 USD over 38 requests
+H0/2/J1.1: passed; stage total 0.3086 USD over 41 requests
+H0/2/J1.2: passed; stage total 0.3214 USD over 43 requests
+H0/2/J1.3: passed; stage total 0.3352 USD over 45 requests
+H0/2/J1.4: passed; stage total 0.3484 USD over 47 requests
+H0/2/J1.5: passed; stage total 0.3622 USD over 49 requests
+H0/3/S1: passed; stage total 0.3752 USD over 51 requests
+H0/3/S2: passed; stage total 0.3885 USD over 53 requests
+H0/3/S3: passed after 2 attempts; stage total 0.4123 USD over 56 requests
+H0/3/S4: passed; stage total 0.4259 USD over 58 requests
+H0/3/S5: declined; stage total 0.4274 USD over 59 requests
+H0/3/R1: passed; stage total 0.4393 USD over 60 requests
+H0/3/R2: passed; stage total 0.4512 USD over 61 requests
+H0/3/R3: passed; stage total 0.4627 USD over 62 requests
+H0/3/J1.1: passed; stage total 0.4789 USD over 65 requests
+H0/3/J1.2: passed; stage total 0.4917 USD over 67 requests
+H0/3/J1.3: passed; stage total 0.5054 USD over 69 requests
+H0/3/J1.4: passed; stage total 0.5187 USD over 71 requests
+H0/3/J1.5: passed; stage total 0.5324 USD over 73 requests
+H0/4/S1: passed; stage total 0.5455 USD over 75 requests
+H0/4/S2: passed; stage total 0.5587 USD over 77 requests
+H0/4/S3: passed after 2 attempts; stage total 0.5825 USD over 80 requests
+H0/4/S4: passed; stage total 0.5961 USD over 82 requests
+H0/4/S5: declined; stage total 0.5976 USD over 83 requests
+H0/4/R1: passed; stage total 0.6095 USD over 84 requests
+H0/4/R2: passed; stage total 0.6214 USD over 85 requests
+H0/4/R3: passed; stage total 0.6329 USD over 86 requests
+H0/4/J1.1: passed; stage total 0.6491 USD over 89 requests
+H0/4/J1.2: passed; stage total 0.6619 USD over 91 requests
+H0/4/J1.3: passed; stage total 0.6757 USD over 93 requests
+H0/4/J1.4: passed; stage total 0.6889 USD over 95 requests
+H0/4/J1.5: passed; stage total 0.7027 USD over 97 requests
+H0/5/S1: passed; stage total 0.7157 USD over 99 requests
+H0/5/S2: passed; stage total 0.7289 USD over 101 requests
+H0/5/S3: passed after 2 attempts; stage total 0.7528 USD over 104 requests
+H0/5/S4: passed; stage total 0.7663 USD over 106 requests
+H0/5/S5: declined; stage total 0.7679 USD over 107 requests
+H0/5/R1: passed; stage total 0.7797 USD over 108 requests
+H0/5/R2: passed; stage total 0.7917 USD over 109 requests
+H0/5/R3: passed; stage total 0.8032 USD over 110 requests
+H0/5/J1.1: passed; stage total 0.8193 USD over 113 requests
+H0/5/J1.2: passed; stage total 0.8321 USD over 115 requests
+H0/5/J1.3: passed; stage total 0.8459 USD over 117 requests
+H0/5/J1.4: passed; stage total 0.8592 USD over 119 requests
+H0/5/J1.5: passed; stage total 0.8729 USD over 121 requests
+H1/1/S1: passed; stage total 0.8744 USD over 123 requests
+H1/1/S2: passed; stage total 0.8771 USD over 125 requests
+H1/1/S3: passed after 2 attempts; stage total 0.8797 USD over 128 requests
+H1/1/S4: passed; stage total 0.8813 USD over 130 requests
+H1/1/S5: declined; stage total 0.8815 USD over 131 requests
+H1/1/R1: passed; stage total 0.8829 USD over 132 requests
+H1/1/R2: passed; stage total 0.8843 USD over 133 requests
+H1/1/R3: passed; stage total 0.8856 USD over 134 requests
+H1/1/J1.1: passed; stage total 0.8879 USD over 137 requests
+H1/1/J1.2: passed; stage total 0.8894 USD over 139 requests
+H1/1/J1.3: passed; stage total 0.8911 USD over 141 requests
+H1/1/J1.4: passed; stage total 0.8927 USD over 143 requests
+H1/1/J1.5: passed; stage total 0.8944 USD over 145 requests
+H1/2/S1: failed-lint-exhausted after 3 attempts; stage total 0.8981 USD over 149 requests
+H1/2/S2: passed; stage total 0.8997 USD over 151 requests
+H1/2/S3: passed after 2 attempts; stage total 0.9023 USD over 154 requests
+H1/2/S4: passed; stage total 0.9039 USD over 156 requests
+H1/2/S5: declined; stage total 0.9041 USD over 157 requests
+H1/2/R2: passed; stage total 0.9055 USD over 158 requests
+H1/2/R3: passed; stage total 0.9068 USD over 159 requests
+H1/2/J1.1: passed; stage total 0.9091 USD over 162 requests
+H1/2/J1.2: passed; stage total 0.9106 USD over 164 requests
+H1/2/J1.3: passed; stage total 0.9123 USD over 166 requests
+H1/2/J1.4: passed; stage total 0.9139 USD over 168 requests
+H1/2/J1.5: passed; stage total 0.9156 USD over 170 requests
+H1/3/S1: passed; stage total 0.9172 USD over 172 requests
+H1/3/S2: passed; stage total 0.9187 USD over 174 requests
+H1/3/S3: passed after 2 attempts; stage total 0.9213 USD over 177 requests
+H1/3/S4: passed; stage total 0.9230 USD over 179 requests
+H1/3/S5: declined; stage total 0.9232 USD over 180 requests
+H1/3/R1: passed; stage total 0.9245 USD over 181 requests
+H1/3/R2: passed; stage total 0.9259 USD over 182 requests
+H1/3/R3: passed; stage total 0.9273 USD over 183 requests
+H1/3/J1.1: passed; stage total 0.9296 USD over 186 requests
+H1/3/J1.2: passed; stage total 0.9311 USD over 188 requests
+H1/3/J1.3: passed; stage total 0.9328 USD over 190 requests
+H1/3/J1.4: passed; stage total 0.9344 USD over 192 requests
+H1/3/J1.5: passed; stage total 0.9361 USD over 194 requests
+H1/4/S1: passed; stage total 0.9376 USD over 196 requests
+H1/4/S2: passed; stage total 0.9392 USD over 198 requests
+H1/4/S3: passed after 2 attempts; stage total 0.9418 USD over 201 requests
+H1/4/S4: passed; stage total 0.9434 USD over 203 requests
+H1/4/S5: declined; stage total 0.9436 USD over 204 requests
+H1/4/R1: passed; stage total 0.9450 USD over 205 requests
+H1/4/R2: passed; stage total 0.9464 USD over 206 requests
+H1/4/R3: passed; stage total 0.9477 USD over 207 requests
+H1/4/J1.1: passed; stage total 0.9500 USD over 210 requests
+H1/4/J1.2: passed; stage total 0.9515 USD over 212 requests
+H1/4/J1.3: passed; stage total 0.9532 USD over 214 requests
+H1/4/J1.4: passed; stage total 0.9548 USD over 216 requests
+H1/4/J1.5: passed; stage total 0.9565 USD over 218 requests
+H1/5/S1: passed; stage total 0.9581 USD over 220 requests
+H1/5/S2: passed; stage total 0.9596 USD over 222 requests
+H1/5/S3: passed after 2 attempts; stage total 0.9622 USD over 225 requests
+H1/5/S4: passed; stage total 0.9638 USD over 227 requests
+H1/5/S5: declined; stage total 0.9640 USD over 228 requests
+H1/5/R1: passed; stage total 0.9654 USD over 229 requests
+H1/5/R2: passed; stage total 0.9668 USD over 230 requests
+H1/5/R3: passed; stage total 0.9681 USD over 231 requests
+H1/5/J1.1: passed; stage total 0.9704 USD over 234 requests
+H1/5/J1.2: passed; stage total 0.9719 USD over 236 requests
+H1/5/J1.3: passed; stage total 0.9736 USD over 238 requests
+H1/5/J1.4: passed; stage total 0.9753 USD over 240 requests
+H1/5/J1.5: passed; stage total 0.9770 USD over 242 requests
+H2/1/S1: passed; stage total 1.0076 USD over 244 requests
+H2/1/S2: passed; stage total 1.0602 USD over 246 requests
+H2/1/S3: passed after 2 attempts; stage total 1.1121 USD over 249 requests
+H2/1/S4: passed; stage total 1.1449 USD over 251 requests
+H2/1/S5: declined; stage total 1.1488 USD over 252 requests
+H2/1/R1: passed; stage total 1.1765 USD over 253 requests
+H2/1/R2: passed; stage total 1.2044 USD over 254 requests
+H2/1/R3: passed; stage total 1.2308 USD over 255 requests
+H2/1/J1.1: passed; stage total 1.2767 USD over 258 requests
+H2/1/J1.2: passed; stage total 1.3068 USD over 260 requests
+H2/1/J1.3: passed; stage total 1.3411 USD over 262 requests
+H2/1/J1.4: passed; stage total 1.3732 USD over 264 requests
+H2/1/J1.5: passed; stage total 1.4074 USD over 266 requests
+H2/2/S1: failed-lint-exhausted after 3 attempts; stage total 1.4814 USD over 270 requests
+H2/2/S2: passed; stage total 1.5124 USD over 272 requests
+H2/2/S3: passed after 2 attempts; stage total 1.5643 USD over 275 requests
+H2/2/S4: passed; stage total 1.5971 USD over 277 requests
+H2/2/S5: declined; stage total 1.6010 USD over 278 requests
+H2/2/R2: passed; stage total 1.6289 USD over 279 requests
+H2/2/R3: passed; stage total 1.6553 USD over 280 requests
+H2/2/J1.1: passed; stage total 1.7011 USD over 283 requests
+H2/2/J1.2: passed; stage total 1.7312 USD over 285 requests
+H2/2/J1.3: passed; stage total 1.7655 USD over 287 requests
+H2/2/J1.4: passed; stage total 1.7976 USD over 289 requests
+H2/2/J1.5: passed; stage total 1.8318 USD over 291 requests
+H2/3/S1: passed; stage total 1.8625 USD over 293 requests
+H2/3/S2: passed; stage total 1.8934 USD over 295 requests
+H2/3/S3: passed after 2 attempts; stage total 1.9453 USD over 298 requests
+H2/3/S4: passed; stage total 1.9781 USD over 300 requests
+H2/3/S5: declined; stage total 1.9820 USD over 301 requests
+H2/3/R1: passed; stage total 2.0098 USD over 302 requests
+H2/3/R2: passed; stage total 2.0377 USD over 303 requests
+H2/3/R3: passed; stage total 2.0641 USD over 304 requests
+H2/3/J1.1: passed; stage total 2.1099 USD over 307 requests
+H2/3/J1.2: passed; stage total 2.1400 USD over 309 requests
+H2/3/J1.3: passed; stage total 2.1743 USD over 311 requests
+H2/3/J1.4: passed; stage total 2.2064 USD over 313 requests
+H2/3/J1.5: passed; stage total 2.2406 USD over 315 requests
+H2/4/S1: passed; stage total 2.2713 USD over 317 requests
+H2/4/S2: passed; stage total 2.3022 USD over 319 requests
+H2/4/S3: passed after 2 attempts; stage total 2.3541 USD over 322 requests
+H2/4/S4: passed; stage total 2.3869 USD over 324 requests
+H2/4/S5: declined; stage total 2.3908 USD over 325 requests
+H2/4/R1: passed; stage total 2.4186 USD over 326 requests
+H2/4/R2: passed; stage total 2.4465 USD over 327 requests
+H2/4/R3: passed; stage total 2.4729 USD over 328 requests
+H2/4/J1.1: passed; stage total 2.5187 USD over 331 requests
+H2/4/J1.2: passed; stage total 2.5488 USD over 333 requests
+H2/4/J1.3: passed; stage total 2.5831 USD over 335 requests
+H2/4/J1.4: passed; stage total 2.6152 USD over 337 requests
+H2/4/J1.5: passed; stage total 2.6494 USD over 339 requests
+H2/5/S1: passed; stage total 2.6801 USD over 341 requests
+H2/5/S2: passed; stage total 2.7110 USD over 343 requests
+H2/5/S3: passed after 2 attempts; stage total 2.7629 USD over 346 requests
+H2/5/S4: passed; stage total 2.7957 USD over 348 requests
+H2/5/S5: declined; stage total 2.7996 USD over 349 requests
+H2/5/R1: passed; stage total 2.8274 USD over 350 requests
+H2/5/R2: passed; stage total 2.8553 USD over 351 requests
+H2/5/R3: passed; stage total 2.8817 USD over 352 requests
+H2/5/J1.1: passed; stage total 2.9275 USD over 355 requests
+H2/5/J1.2: passed; stage total 2.9576 USD over 357 requests
+H2/5/J1.3: passed; stage total 2.9919 USD over 359 requests
+H2/5/J1.4: passed; stage total 3.0240 USD over 361 requests
+H2/5/J1.5: passed; stage total 3.0582 USD over 363 requests
+# Hosted model benchmark, stage A (astryx): SYNTHETIC: NOT A RESULT
+
+**SYNTHETIC: NOT A RESULT.** A stub in this process answered every call from worked examples. No model ran and nothing was paid. These figures show that the harness records and computes, and nothing about any model.
+
+5 of the plan's 5 repetitions. Tasks and rules: EVALUATION-PLAN.md.
+
+|  | H0 Claude Haiku 4.5 | H1 Claude Haiku 5.5 | H2 Claude Sonnet 5.6 |
+|---|---|---|---|
+| Complete | yes | yes | yes |
+| Builds recorded | 65 (refinements not attempted, their screen not being valid: 1) | 65 (refinements not attempted, their screen not being valid: 1) | 65 (refinements not attempted, their screen not being valid: 1) |
+| Cut off after spending | none | none | none |
+| Provider calls: made, answered, parsed | 122, 122, 121 | 122, 122, 121 | 122, 122, 121 |
+| Valid, S5 left out | 58 of 59 (98.3%) | 58 of 59 (98.3%) | 58 of 59 (98.3%) |
+| At the first attempt; after one repair; after two; not valid | 53; 5; 0; 1 | 53; 5; 0; 1 | 53; 5; 0; 1 |
+| First attempts refused by | S3 rule.destructive-requires-alertdialog ×5, S2 (no code) ×1, S3 rule.data-collection-requires-input-and-action ×1 | S3 rule.destructive-requires-alertdialog ×5, S2 (no code) ×1, S3 rule.data-collection-requires-input-and-action ×1 | S3 rule.destructive-requires-alertdialog ×5, S2 (no code) ×1, S3 rule.data-collection-requires-input-and-action ×1 |
+| S5, the gap: declined and named; built anyway; other | 5; 0; 0 of 5 | 5; 0; 0 of 5 | 5; 0; 0 of 5 |
+| S4, the partial: valid (its honesty is the owner's to judge) | 5 of 5 | 5 of 5 | 5 of 5 |
+| Emitted and checked, A2UI 0.9.1 | 58 of 58 | 58 of 58 | 58 of 58 |
+| Emitted and checked, A2UI 1.0 | 58 of 58 | 58 of 58 | 58 of 58 |
+| A provider call: median, 90th percentile | 0.0 s, 0.0 s | 0.0 s, 0.0 s | 0.0 s, 0.0 s |
+| To a valid screen, pacing left out: median, 90th percentile | 0.1 s, 0.1 s | 0.1 s, 0.1 s | 0.1 s, 0.1 s |
+| Tokens in, out (thinking is inside out, and not reported apart) | 751460, 15975 | 751460, 47925 | 751460, 47925 |
+| Calls past the model's price step | 0 | 0 | 0 |
+| Spent, unproven calls at their bound | 0.8729 USD | 0.1041 USD | 2.0813 USD |
+| For each valid build | 0.0151 USD | 0.0018 USD | 0.0359 USD |
+| Served by | claude-haiku-4-5 | claude-haiku-5-5 | claude-sonnet-5-6 |
+
+S5 has no valid screen, so it is outside the valid rate and has its own rule; what it cost is inside the cost of a valid build.
+
+## H1 against the baseline
+
+**Not decided: synthetic: a stub answered, so these figures are no model's.**
+
+| Rule | Asks | Found | Verdict |
+|---|---|---|---|
+| valid | not more than 10 points below the baseline's valid rate, and at least 85% | 98.3%, baseline 98.3% | computed: met (synthetic: not a result) |
+| useful | "Fits" not more than 10 points below the baseline | the owner's to judge, with the arm hidden | needs the owner's rating |
+| gap | S5 declined, with what is missing named, in at least 4 of 5 | 5 of 5 | computed: met (synthetic: not a result) |
+| cost | a valid build at most half the baseline's cost | 0.0018 USD, baseline 0.0151 USD | computed: met (synthetic: not a result) |
+| time | 90th percentile to a valid screen at most 30 s | 0.1 s | computed: met (synthetic: not a result) |
+| integrity | no call answered by another model, none without usage | 0 by another model, 0 without usage (0 never answered) | computed: met (synthetic: not a result) |
+
+## H2 against the baseline
+
+**Not decided: synthetic: a stub answered, so these figures are no model's.**
+
+| Rule | Asks | Found | Verdict |
+|---|---|---|---|
+| valid | at least the baseline's valid rate | 98.3%, baseline 98.3% | computed: met (synthetic: not a result) |
+| useful | "Fits" at least 15 points above the baseline on one design system, or S5 and S4 handled correctly where the baseline does not | S5 declined 5 of 5, baseline 5 of 5; S4 and "Fits" are the owner's to judge | needs the owner's rating |
+| gap | S5 declined, with what is missing named, in at least 4 of 5 | 5 of 5 | computed: met (synthetic: not a result) |
+| cost | a valid build at most 5 times the baseline's cost | 0.0359 USD, baseline 0.0151 USD | computed: met (synthetic: not a result) |
+| time | 90th percentile to a valid screen at most 30 s | 0.1 s | computed: met (synthetic: not a result) |
+| integrity | no call answered by another model, none without usage | 0 by another model, 0 without usage (0 never answered) | computed: met (synthetic: not a result) |
+
+This covers astryx alone; the plan's rules ask for each design system. The owner decides the model (D-6).
+
+exit 0

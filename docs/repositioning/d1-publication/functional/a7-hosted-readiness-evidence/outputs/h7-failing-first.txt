@@ -1,0 +1,219 @@
+# H-7, failing first: the new tests against empty modules (every function throws "not built").
+# 2026-12-28T20:17:31Z  packages/block-bench: vitest run live/gated.test.ts live/benchmark
+ ❯ live/benchmark/pricing.test.ts (31 tests | 31 failed) 21ms
+   × the default prices are today's > is Claude Haiku 4.5 as every recorded run priced it 4ms
+     → Cannot read properties of undefined (reading 'model')
+   × the pilot's prices are the pilot Worker's > anthropic/claude-haiku-4.5: a request is priced at both its calls' bounds, and admitted on that 0ms
+     → not built
+   × the pilot's prices are the pilot Worker's > anthropic/claude-haiku-5.5: a request is priced at both its calls' bounds, and admitted on that 0ms
+   × the pilot's prices are the pilot Worker's > anthropic/claude-sonnet-5.6: a request is priced at both its calls' bounds, and admitted on that 0ms
+   × the pilot's prices are the pilot Worker's > takes no model that is not on the Worker's list 3ms
+     → expected [Function] to throw error matching /not on the pilot Worker's list/ but got 'not built'
+   × the pilot's prices are the pilot Worker's > prices Haiku 5.5 on each side of its step, call by call 0ms
+   × the pilot's prices are the pilot Worker's > counts thinking inside the output: up to the max_tokens sent is priced as output, and one token more is past the bound 0ms
+   × the pilot's prices are the pilot Worker's > proves nothing from another model, a missing figure, a zero, or an input past the bound 0ms
+   × the pilot's prices are the pilot Worker's > gives no price to a request nothing bounds 1ms
+     → expected error to be instance of UnboundedReply
+   × knows every refusal the pilot Worker adds, with its status 2ms
+     → expected {} to deeply equal { 'sign-in-required': 401, …(13) }
+   × a reply of the pilot Worker > from the model asked for, inside its bound, costs what it reported 1ms
+   × a reply of the pilot Worker > sign-in-required, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > unavailable, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > no-session, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > session-closed, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > session-expired, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > revoked, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > session-budget, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > participant-budget, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > day-budget, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > pilot-budget, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > pilot-ended, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > paused, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > invalid-request, before any call: nothing is charged, nothing is tried again, and the run stops 0ms
+   × a reply of the pilot Worker > a refusal of the parse retry keeps the first call's cost, and stops the run 0ms
+   × a reply of the pilot Worker > the Worker's own rate limit is waited out, and stops the run when it lasts 0ms
+   × a reply of the pilot Worker > a busy gateway is not taken to be free: its call is held at the bound and the run stops 0ms
+   × a reply of the pilot Worker > the model's own refusal is an ordinary failed answer with its one call 0ms
+   × a reply of the pilot Worker > another model stops the run, charged at the request's bound 0ms
+   × a reply of the pilot Worker > no usage stops the run, charged at the request's bound 0ms
+   × a reply of the pilot Worker > without the pilot's prices and refusals, the provider is today's: another model stops it and a pilot refusal is unverified 4ms
+     → promise resolved "{ json: undefined, …(3) }" instead of rejecting
+ ❯ live/benchmark/benchmark.test.ts (34 tests | 33 failed) 79ms
+   ✓ the closed scope > is the plan's arms, stages, tasks and repetitions, on the Worker's own models and ceilings 2ms
+   × the closed scope > the command line takes no other stage, arm, model, prompt or repetition count 4ms
+   × the closed scope > with no flag, prints its counts and bounds and sends nothing 0ms
+   × a paid run > is refused with no authorization, and nothing is sent 0ms
+   × a paid run > is refused with an authorization of another stage, and nothing is sent 0ms
+   × a paid run > is refused with an authorization above the ceiling, and nothing is sent 0ms
+   × a paid run > is refused with an authorization that names no record, and nothing is sent 0ms
+   × a paid run > is refused with no token, and nothing is sent 0ms
+   × a paid run > is refused with another host, and nothing is sent 0ms
+   × a paid run > is refused with plain http, and nothing is sent 0ms
+   × a paid run > needs one arm: a Worker session has one model 3ms
+     → expected [Function] to throw error matching /--arm/ but got 'not built'
+   × a paid run > sends no request that can spend when the open session is for another model 0ms
+   × a paid run > with everything, runs on the pilot's host alone, and its token is in no file and no line 0ms
+   × one arm on the stub > records every build with its attempts, repairs, emission, calls, model and cost, and its ledger holds the same total 0ms
+   × one arm on the stub > a finished arm sends nothing more 0ms
+   × one arm on the stub > a run cannot change its repetitions, or turn from synthetic to paid 0ms
+   × what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again 0ms
+   × what stops a run > missing usage: the build is counted as cut off, at its bound, and is not run again 0ms
+   × what stops a run > paused in the middle of a build: what it had spent is kept, and the build is not paid for twice 0ms
+   × what stops a run > session-budget in the middle of a build: what it had spent is kept, and the build is not paid for twice 0ms
+   × what stops a run > pilot-budget in the middle of a build: what it had spent is kept, and the build is not paid for twice 0ms
+   × what stops a run > session-expired in the middle of a build: what it had spent is kept, and the build is not paid for twice 0ms
+   × what stops a run > revoked in the middle of a build: what it had spent is kept, and the build is not paid for twice 0ms
+   × what stops a run > a refusal before a build has spent anything leaves it to be run 0ms
+   × what stops a run > its ceiling: nothing is sent that could pass it 0ms
+   × what stops a run > three provider failures in a row 0ms
+   × what stops a run > a STOP file, before the next request 0ms
+   × a resume after a kill > counts a request that was never answered at its bound, and its build as cut off 0ms
+   × a resume after a kill > keeps the journey it had planned, and runs only the steps that are missing 0ms
+   × the summary > holds each candidate to its own column, and leaves usefulness to the owner 1ms
+   × the summary > a candidate more than ten points below, or under 85%, does not meet the valid rule 0ms
+   × the summary > counts first failures by rule, failed builds in the rate, and all the arm spent in the cost of a valid build 0ms
+   × the summary > decides nothing for a stage that is incomplete or shorter than the plan 0ms
+   × the summary > marks a synthetic run everywhere it could be read, and decides nothing from it 4ms
+ ❯ live/gated.test.ts (7 tests | 6 failed) 529ms
+   × the evidence of each gated attempt > names each failed gate, its rule or error and where, and the exact message the next attempt was given 105ms
+     → Cannot read properties of undefined (reading 'attempts')
+   × the evidence of each gated attempt > keeps every attempt of a build that never passed: the last one was given no message 2ms
+   × the evidence of each gated attempt > gives each A2UI version's result on its own, and says whose messages were gated 75ms
+     → Cannot read properties of undefined (reading 'emission')
+   × the evidence of each gated attempt > stays beside the record: the Phase 1B log keeps no repair text 63ms
+   × what the benchmark asks of a cell, and nothing else does > a plan that names a missing capability ends the build before generation, as the app ends it 64ms
+     → expected { reference: 'astryx', …(19) } to match object { outcome: 'declined', …(3) }
+   ✓ what the benchmark asks of a cell, and nothing else does > without it, a cell generates whatever the plan says, as every recorded run did 62ms
+   × what the benchmark asks of a cell, and nothing else does > a refinement can carry its own fixed message in place of the corpus's 109ms
+     → expected 'Make the title clearer.' to be 'Make the primary action larger.' // Object.is equality
+ FAIL  live/gated.test.ts > the evidence of each gated attempt > names each failed gate, its rule or error and where, and the exact message the next attempt was given
+TypeError: Cannot read properties of undefined (reading 'attempts')
+ ❯ live/gated.test.ts:53:19
+ FAIL  live/gated.test.ts > the evidence of each gated attempt > keeps every attempt of a build that never passed: the last one was given no message
+ ❯ live/gated.test.ts:67:19
+ FAIL  live/gated.test.ts > the evidence of each gated attempt > gives each A2UI version's result on its own, and says whose messages were gated
+TypeError: Cannot read properties of undefined (reading 'emission')
+ ❯ live/gated.test.ts:75:19
+ FAIL  live/gated.test.ts > the evidence of each gated attempt > stays beside the record: the Phase 1B log keeps no repair text
+ ❯ live/gated.test.ts:80:19
+ FAIL  live/gated.test.ts > what the benchmark asks of a cell, and nothing else does > a plan that names a missing capability ends the build before generation, as the app ends it
+ ❯ live/gated.test.ts:91:20
+ FAIL  live/gated.test.ts > what the benchmark asks of a cell, and nothing else does > a refinement can carry its own fixed message in place of the corpus's
+ ❯ live/gated.test.ts:107:51
+ FAIL  live/benchmark/benchmark.test.ts > the closed scope > the command line takes no other stage, arm, model, prompt or repetition count
+Error: not built
+ ❯ parseArgs live/benchmark/cli.ts:1:69
+ ❯ live/benchmark/benchmark.test.ts:57:12
+ FAIL  live/benchmark/benchmark.test.ts > the closed scope > with no flag, prints its counts and bounds and sends nothing
+ ❯ main live/benchmark/cli.ts:2:95
+ ❯ live/benchmark/benchmark.test.ts:69:18
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with no authorization, and nothing is sent
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with an authorization of another stage, and nothing is sent
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with an authorization above the ceiling, and nothing is sent
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with an authorization that names no record, and nothing is sent
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with no token, and nothing is sent
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with another host, and nothing is sent
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > is refused with plain http, and nothing is sent
+ ❯ stubWorker live/benchmark/stub.ts:1:59
+ ❯ pilot live/benchmark/benchmark.test.ts:93:19
+ ❯ live/benchmark/benchmark.test.ts:115:33
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > needs one arm: a Worker session has one model
+ ❯ live/benchmark/benchmark.test.ts:123:57
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > sends no request that can spend when the open session is for another model
+ ❯ live/benchmark/benchmark.test.ts:127:33
+ FAIL  live/benchmark/benchmark.test.ts > a paid run > with everything, runs on the pilot's host alone, and its token is in no file and no line
+ ❯ live/benchmark/benchmark.test.ts:136:41
+ FAIL  live/benchmark/benchmark.test.ts > one arm on the stub > records every build with its attempts, repairs, emission, calls, model and cost, and its ledger holds the same total
+ ❯ stub live/benchmark/benchmark.test.ts:36:17
+ ❯ live/benchmark/benchmark.test.ts:150:36
+ FAIL  live/benchmark/benchmark.test.ts > one arm on the stub > a finished arm sends nothing more
+ ❯ live/benchmark/benchmark.test.ts:169:21
+ FAIL  live/benchmark/benchmark.test.ts > one arm on the stub > a run cannot change its repetitions, or turn from synthetic to paid
+ ❯ live/benchmark/benchmark.test.ts:178:21
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > missing usage: the build is counted as cut off, at its bound, and is not run again
+ ❯ live/benchmark/benchmark.test.ts:192:19
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > paused in the middle of a build: what it had spent is kept, and the build is not paid for twice
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > session-budget in the middle of a build: what it had spent is kept, and the build is not paid for twice
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > pilot-budget in the middle of a build: what it had spent is kept, and the build is not paid for twice
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > session-expired in the middle of a build: what it had spent is kept, and the build is not paid for twice
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > revoked in the middle of a build: what it had spent is kept, and the build is not paid for twice
+ ❯ live/benchmark/benchmark.test.ts:209:19
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > a refusal before a build has spent anything leaves it to be run
+ ❯ live/benchmark/benchmark.test.ts:218:21
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > its ceiling: nothing is sent that could pass it
+ ❯ live/benchmark/benchmark.test.ts:227:36
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > three provider failures in a row
+ ❯ live/benchmark/benchmark.test.ts:236:15
+ FAIL  live/benchmark/benchmark.test.ts > what stops a run > a STOP file, before the next request
+ ❯ live/benchmark/benchmark.test.ts:245:15
+ FAIL  live/benchmark/benchmark.test.ts > a resume after a kill > counts a request that was never answered at its bound, and its build as cut off
+ ❯ live/benchmark/benchmark.test.ts:257:21
+ FAIL  live/benchmark/benchmark.test.ts > a resume after a kill > keeps the journey it had planned, and runs only the steps that are missing
+ ❯ live/benchmark/benchmark.test.ts:270:19
+ FAIL  live/benchmark/benchmark.test.ts > the summary > holds each candidate to its own column, and leaves usefulness to the owner
+ ❯ summarize live/benchmark/summary.ts:1:60
+ ❯ verdicts live/benchmark/benchmark.test.ts:309:15
+ ❯ live/benchmark/benchmark.test.ts:315:12
+ FAIL  live/benchmark/benchmark.test.ts > the summary > a candidate more than ten points below, or under 85%, does not meet the valid rule
+ ❯ live/benchmark/benchmark.test.ts:321:12
+ FAIL  live/benchmark/benchmark.test.ts > the summary > counts first failures by rule, failed builds in the rate, and all the arm spent in the cost of a valid build
+ ❯ live/benchmark/benchmark.test.ts:327:15
+ FAIL  live/benchmark/benchmark.test.ts > the summary > decides nothing for a stage that is incomplete or shorter than the plan
+ ❯ live/benchmark/benchmark.test.ts:339:15
+ FAIL  live/benchmark/benchmark.test.ts > the summary > marks a synthetic run everywhere it could be read, and decides nothing from it
+ ❯ live/benchmark/benchmark.test.ts:348:18
+ FAIL  live/benchmark/pricing.test.ts > the default prices are today's > is Claude Haiku 4.5 as every recorded run priced it
+TypeError: Cannot read properties of undefined (reading 'model')
+ ❯ live/benchmark/pricing.test.ts:32:21
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > anthropic/claude-haiku-4.5: a request is priced at both its calls' bounds, and admitted on that
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > anthropic/claude-haiku-5.5: a request is priced at both its calls' bounds, and admitted on that
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > anthropic/claude-sonnet-5.6: a request is priced at both its calls' bounds, and admitted on that
+ ❯ pilotPricing live/benchmark/pricing.ts:4:62
+ ❯ live/benchmark/pricing.test.ts:43:21
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > takes no model that is not on the Worker's list
+ ❯ live/benchmark/pricing.test.ts:50:61
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > prices Haiku 5.5 on each side of its step, call by call
+ ❯ live/benchmark/pricing.test.ts:54:21
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > counts thinking inside the output: up to the max_tokens sent is priced as output, and one token more is past the bound
+ ❯ live/benchmark/pricing.test.ts:66:21
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > proves nothing from another model, a missing figure, a zero, or an input past the bound
+ ❯ live/benchmark/pricing.test.ts:77:21
+ FAIL  live/benchmark/pricing.test.ts > the pilot's prices are the pilot Worker's > gives no price to a request nothing bounds
+Error {
+ ❯ live/benchmark/pricing.test.ts:88:60
+ FAIL  live/benchmark/pricing.test.ts > knows every refusal the pilot Worker adds, with its status
+ ❯ live/benchmark/pricing.test.ts:93:26
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > from the model asked for, inside its bound, costs what it reported
+ ❯ pilotProvider live/benchmark/pricing.ts:5:62
+ ❯ send live/benchmark/pricing.test.ts:109:22
+ ❯ live/benchmark/pricing.test.ts:117:36
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > sign-in-required, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > unavailable, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > no-session, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > session-closed, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > session-expired, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > revoked, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > session-budget, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > participant-budget, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > day-budget, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > pilot-budget, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > pilot-ended, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > paused, before any call: nothing is charged, nothing is tried again, and the run stops
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > invalid-request, before any call: nothing is charged, nothing is tried again, and the run stops
+ ❯ live/benchmark/pricing.test.ts:123:44
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > a refusal of the parse retry keeps the first call's cost, and stops the run
+ ❯ live/benchmark/pricing.test.ts:130:43
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > the Worker's own rate limit is waited out, and stops the run when it lasts
+ ❯ live/benchmark/pricing.test.ts:137:18
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > a busy gateway is not taken to be free: its call is held at the bound and the run stops
+ ❯ live/benchmark/pricing.test.ts:145:44
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > the model's own refusal is an ordinary failed answer with its one call
+ ❯ live/benchmark/pricing.test.ts:153:36
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > another model stops the run, charged at the request's bound
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > no usage stops the run, charged at the request's bound
+ ❯ live/benchmark/pricing.test.ts:164:36
+ FAIL  live/benchmark/pricing.test.ts > a reply of the pilot Worker > without the pilot's prices and refusals, the provider is today's: another model stops it and a pilot refusal is unverified
+ ❯ live/benchmark/pricing.test.ts:176:138
+ Test Files  3 failed (3)
+      Tests  70 failed | 2 passed (72)

@@ -10,7 +10,7 @@
  */
 import { normalizeUsage, proposeBody, type CallOperation, type CallRecorder, type ModelCallRecord, type Usage } from "@dspack-studio/composer-core";
 import type { ErrorKind, GenerateContext, GenerateRequest, StructuralAdapter } from "@dspack-studio/composer-core/blocks";
-import { CELL_REQUESTS, CELL_USD_BOUND, PRICED_FAMILY, PRICED_MODEL, REQUEST_USD_BOUND, absoluteUsd, boundedUsd, pastModelLimits, reportedUsd, totalPastModelLimits, withinReservation, worstCaseUsd } from "../cost";
+import { CELL_REQUESTS, HAIKU_45, type Pricing } from "../cost";
 import { holdCalls } from "../integrity";
 import { UnboundedReply, UnpricedModel, type Pacer } from "../pacing";
 import type { FailureKind } from "../types";
@@ -25,6 +25,15 @@ export interface HostedOptions {
   pacer?: Pacer;
   fetchImpl?: typeof fetch;
   now?: () => number;
+  /** The prices and bounds of the model the Worker is configured for. Default: Claude Haiku 4.5's (cost.ts). */
+  pricing?: Pricing;
+  /** The adapter id in reports, for another model than the app's. */
+  id?: string;
+  /**
+   * The pilot Worker's own refusals, each made before the provider call it refuses, with its status. Its rate limit
+   * passes by itself and is waited out; any other ends the run as `stop` says. Nothing else is taken to be unspent.
+   */
+  pilot?: { refusals: Readonly<Record<string, number>>; stop(code: string, message: string): Error };
 }
 
 const WORKER_OUTCOMES = new Set<ModelCallRecord["outcome"]>(["ok", "unusable-output", "provider-error"]);
@@ -137,8 +146,8 @@ const UNSPENT_CALL_KEYS = [...USAGE_SPELLINGS.inputTokens, ...USAGE_SPELLINGS.ou
 /** A refusal in the Worker's own shape: no usage and no model, which a refusal that reached no model cannot report. */
 const unspent = (body: Record<string, unknown> | undefined): boolean => body?.usage == null && body?.model == null;
 
-const refusedBeforeAnyCall = (status: number, body: Record<string, unknown> | undefined): boolean =>
-  Array.isArray(body?.calls) && body.calls.length === 0 && typeof body?.error === "string" && Object.hasOwn(PRE_CALL_REFUSALS, body.error) && PRE_CALL_REFUSALS[body.error] === status && unspent(body);
+const refusedBeforeAnyCall = (status: number, body: Record<string, unknown> | undefined, refusals = PRE_CALL_REFUSALS): boolean =>
+  Array.isArray(body?.calls) && body.calls.length === 0 && typeof body?.error === "string" && Object.hasOwn(refusals, body.error) && refusals[body.error] === status && unspent(body);
 
 /**
  * Whether a refused reply reached no model, so a retry after a backoff costs nothing: the zone limiter's 429 or the
@@ -180,6 +189,14 @@ export function createHostedProvider(options: HostedOptions): Provider {
   const fetchImpl = options.fetchImpl ?? fetch;
   const now = options.now ?? (() => performance.now());
   const base = options.baseUrl.replace(/\/+$/, "");
+  const pricing = options.pricing ?? HAIKU_45;
+  const id = options.id ?? HOSTED_AI_ID;
+  const pilot = options.pilot;
+  const known = pilot ? { ...PRE_CALL_REFUSALS, ...pilot.refusals } : PRE_CALL_REFUSALS;
+  // Whether a refusal cost nothing, and whether to try again. The pilot Worker holds a busy gateway's call until the
+  // operator has compared it with the gateway's log, so there only its own refusals are free.
+  const free = (status: number, body: Record<string, unknown> | undefined) => (pilot ? refusedBeforeAnyCall(status, body, known) : modelFree(status, body));
+  const retryable = (status: number, body: Record<string, unknown> | undefined) => (pilot ? body?.error === "rate-limited" && free(status, body) : retryableRefusal(status, body));
 
   async function propose(
     request: GenerateRequest,
@@ -192,8 +209,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
     // the two-call bound even for a one-call request, since a reply that does not itemize its calls is raised to it.
     // The Worker makes at most two calls when maxCalls is absent.
     const calls = at.maxCalls ?? 2;
-    const priced = worstCaseUsd(request, calls);
-    const absolute = absoluteUsd(calls);
+    const priced = pricing.worstCaseUsd(request, calls);
     // Metered once: a refused retry re-sends the same bytes, and an arm's request size is what it asks for, not how
     // often the gateway turned it away. The pacer counts every send against the cap.
     at.meter.bytes += requestBytes(body);
@@ -201,7 +217,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
     const failed = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
     for (let refusal = 0; ; refusal++) {
-      if (options.pacer) await options.pacer.before(priced, REQUEST_USD_BOUND);
+      if (options.pacer) await options.pacer.before(priced, pricing.headroomUsd(priced));
       const started = now();
       // How the reservation ends: a refusal that reached no model releases it, a reply proving that it stayed inside
       // the price (its calls itemized, at least one provider call and no more than priced, each within its bounds and
@@ -219,7 +235,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
         const durationMs = now() - started;
         const records = callRecords(reply, where, { outcome, durationMs });
         for (const call of records) at.recorder.record(call);
-        reported = reportedUsd(records);
+        reported = pricing.reportedUsd(records);
         // The app reads each figure from the first spelling it can: a call that states one otherwise under another
         // spelling proves nothing, and shows the most any spelling does (each record by the raw call it came from).
         const stated = (Array.isArray(reply?.calls) && reply.calls.length > 0 ? reply.calls : [reply?.usage]).map(spelled);
@@ -237,28 +253,28 @@ export function createHostedProvider(options: HostedOptions): Provider {
         itemized = Array.isArray(reply?.calls);
         // Held to the calls its request was priced for: each one the reply does not list counts as unseen, figure by
         // figure. A reply that does not itemize its calls may come from a Worker that ignores maxCalls, so it is held to two.
-        bounded = boundedUsd(largest, total, itemized ? calls : 2);
+        bounded = pricing.boundedUsd(largest, total, itemized ? calls : 2, request);
         const charged = records.filter((call) => call.source !== "none").length;
         // Any model the reply names counts, at its top or on any call it lists: a reply naming another model is never
         // verified, and what it cost may exceed any bound at Haiku 4.5's prices, so raised on the way out, it stops the
         // run, which sends nothing more.
         const listed = Array.isArray(reply?.calls) ? reply.calls.map((raw) => ((raw ?? {}) as Record<string, unknown>).model) : [];
-        const foreign = [...records.map((call) => call.model), reply?.model, ...listed].find((model): model is string => typeof model === "string" && !PRICED_FAMILY.test(model));
+        const foreign = [...records.map((call) => call.model), reply?.model, ...listed].find((model): model is string => typeof model === "string" && !pricing.family.test(model));
         // A model the reply names at its top that is no id at all (a number, an object, null) names nothing these prices cover.
         const named = reply?.model === undefined || typeof reply.model === "string";
-        verified = named && foreign === undefined && totalOnce && stated.every((s) => s.once) && agrees && itemized && charged >= 1 && charged <= calls && records.every((call) => withinReservation(request, call));
+        verified = named && foreign === undefined && totalOnce && stated.every((s) => s.once) && agrees && itemized && charged >= 1 && charged <= calls && records.every((call) => pricing.withinReservation(request, call));
         // Then held to the run's integrity conditions (live/integrity.ts), on every path but a release: a call that
         // reached the provider must report its usage, stated once, and name on its own entry the model the run
         // measures, or the run stops (RunHalted) with this request settled on the way out like any other.
         const served = options.pacer?.served;
         const replyModel = reply?.model !== undefined ? { model: reply.model } : {};
-        const first = served && !released ? holdCalls(records, served, PRICED_MODEL, { itemized, statedOnce: totalOnce && stated.every((s) => s.once) && agrees, ...replyModel }) : undefined;
-        if (options.pacer && !released && foreign !== undefined) throw new UnpricedModel(foreign);
+        const first = served && !released ? holdCalls(records, served, pricing.model, { itemized, statedOnce: totalOnce && stated.every((s) => s.once) && agrees, ...replyModel }, pricing) : undefined;
+        if (options.pacer && !released && foreign !== undefined) throw new UnpricedModel(foreign, pricing.label);
         // So does a reply past every bound the prices rest on: more calls than the request allows, or usage past the
         // model's documented limits.
         if (options.pacer && !released && charged > calls) throw new UnboundedReply(`${charged} provider calls, more than the ${calls} its request allows`);
         const pastEveryCount = totalInfinite || stated.some((s, i) => s.infinite && records[i]!.source !== "none");
-        if (options.pacer && !released && (pastEveryCount || largest.some(pastModelLimits) || totalPastModelLimits(total, charged))) throw new UnboundedReply("usage past Claude Haiku 4.5's documented limits");
+        if (options.pacer && !released && (pastEveryCount || largest.some(pricing.pastModelLimits) || pricing.totalPastModelLimits(total, charged))) throw new UnboundedReply(`usage past ${pricing.label}'s documented limits`);
         // The run's first model is recorded only from a reply that passed every check above: integrity, price and bounds.
         if (served && first !== undefined) served.record(first);
         return { calls: records, durationMs };
@@ -269,7 +285,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
           res = await fetchImpl(`${base}/api/propose`, { method: "POST", headers: { "content-type": "application/json" }, body });
         } catch (error) {
           settle(undefined, "provider-error");
-          throw new HarnessError(HOSTED_AI_ID, `hosted AI request failed: ${failed(error)}`, "provider");
+          throw new HarnessError(id, `hosted AI request failed: ${failed(error)}`, "provider");
         }
         let text: string;
         try {
@@ -277,7 +293,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
         } catch (error) {
           const kind: FailureKind = res.ok ? "provider" : errorKind(res.status, undefined);
           settle(undefined, FAILURE_OUTCOME[kind]);
-          throw new HarnessError(HOSTED_AI_ID, `hosted AI response could not be read: ${failed(error)}`, kind, res.status);
+          throw new HarnessError(id, `hosted AI response could not be read: ${failed(error)}`, kind, res.status);
         }
         let reply: Record<string, unknown> | undefined;
         try {
@@ -288,14 +304,14 @@ export function createHostedProvider(options: HostedOptions): Provider {
         }
         if (!res.ok) {
           // A refusal the Worker made before any provider call (`calls: []`), or the busy gateway's, cost nothing.
-          if (options.pacer && modelFree(res.status, reply)) {
+          if (options.pacer && free(res.status, reply)) {
             options.pacer.adjust(-priced, "refused before any provider call");
             released = true;
           }
           // A refusal that reached no model (the zone limiter, the busy gateway) is retried after a backoff: nothing
           // was spent, the arm sees one request, and the refused attempt is recorded as model-free. Once the schedule
           // is spent, the refusal is recorded and thrown as the app's adapter would.
-          if (options.pacer && retryableRefusal(res.status, reply)) {
+          if (options.pacer && retryable(res.status, reply)) {
             const durationMs = now() - started;
             if (await options.pacer.backoff(refusal, `${res.status} ${String(reply?.error ?? "")}`.trim())) {
               at.recorder.record({ ...where, source: "none", outcome: "refused", durationMs });
@@ -305,11 +321,14 @@ export function createHostedProvider(options: HostedOptions): Provider {
           const kind = errorKind(res.status, reply);
           settle(reply, FAILURE_OUTCOME[kind]);
           const message = typeof reply?.message === "string" && reply.message ? reply.message : `hosted AI endpoint returned ${res.status}`;
-          throw new HarnessError(HOSTED_AI_ID, message, kind, res.status, typeof reply?.cause === "string" ? reply.cause : undefined, normalizeUsage(reply?.usage));
+          const code = String(reply?.error ?? "");
+          // Settled above like any other reply: a refusal of the parse retry still reports the call before it.
+          if (pilot && Object.hasOwn(pilot.refusals, code) && pilot.refusals[code] === res.status) throw pilot.stop(code, message);
+          throw new HarnessError(id, message, kind, res.status, typeof reply?.cause === "string" ? reply.cause : undefined, normalizeUsage(reply?.usage));
         }
         if (!reply) {
           settle(undefined, "provider-error");
-          throw new HarnessError(HOSTED_AI_ID, "hosted AI endpoint returned an unreadable response", "provider", res.status);
+          throw new HarnessError(id, "hosted AI endpoint returned an unreadable response", "provider", res.status);
         }
         const { calls: records, durationMs } = settle(reply, "ok");
         const usage = normalizeUsage(reply.usage);
@@ -327,7 +346,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
         // dollar stop: the record comes first, and the next resume raises the request to the most a request can cost.
         if (options.pacer && !released) {
           if (verified) options.pacer.adjust(reported - priced, "settled at the reported usage");
-          else options.pacer.adjust(Math.max(itemized ? absolute : REQUEST_USD_BOUND, bounded) - priced, "usage not verified");
+          else options.pacer.adjust(Math.max(pricing.unverifiedUsd(priced, calls, itemized), bounded) - priced, "usage not verified");
         }
       }
     }
@@ -339,7 +358,7 @@ export function createHostedProvider(options: HostedOptions): Provider {
     let blockAttempts = 0;
     let last = 0;
     return {
-      id: HOSTED_AI_ID,
+      id,
       async generate(request: GenerateRequest, context?: GenerateContext) {
         const blockOp = context?.operation;
         const attempt = context?.attempt ?? (context?.reissue ? last : blockOp ? blockAttempts++ : attempts++);
@@ -365,12 +384,12 @@ export function createHostedProvider(options: HostedOptions): Provider {
   }
 
   return {
-    id: HOSTED_AI_ID,
-    descriptor: `${HOSTED_AI_ID}@${base}`,
+    id,
+    descriptor: `${id}@${base}`,
     kind: "hosted",
     plansWithModel: true,
     ...(options.pacer ? { pacer: options.pacer } : {}),
-    beforeCell: () => options.pacer?.reserve(cellRequestBound(options.pacer.config.backoffMs.length), CELL_USD_BOUND),
+    beforeCell: () => options.pacer?.reserve(cellRequestBound(options.pacer.config.backoffMs.length), pricing.cellUsd),
     telemetry: () => (options.pacer ? { pacing: { ...options.pacer.config, backoffMs: [...options.pacer.config.backoffMs], sent: options.pacer.sent, waits: [...options.pacer.waits] } } : undefined),
     surfaceAdapter: adapter,
     blockAdapter: (opts: BlockAdapterOptions) => adapter({ ...opts, maxCalls: 1 }),
@@ -379,6 +398,6 @@ export function createHostedProvider(options: HostedOptions): Provider {
       return result.json;
     },
     classify: classifyHarnessError as (error: unknown) => ErrorKind,
-    makeError: makeHarnessError(HOSTED_AI_ID),
+    makeError: makeHarnessError(id),
   };
 }

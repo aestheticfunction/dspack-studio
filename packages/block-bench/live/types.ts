@@ -102,12 +102,12 @@ export interface RunRecord extends RunKey {
    * `failure` marks a failed planning call. On an unusable output the cell routed deterministically, as the app does;
    * on a provider or policy failure the cell ended there, so it has no intent.
    */
-  plan?: { intent?: string; source?: string; block?: BlockChoice; calls: ModelCallRecord[]; bytes: number; durationMs: number; failure?: { kind: FailureKind; message: string } };
+  plan?: { intent?: string; source?: string; block?: BlockChoice; calls: ModelCallRecord[]; bytes: number; durationMs: number; failure?: { kind: FailureKind; message: string }; /** The build ended here, declined (arms.ts `declines`). */ missingCapability?: string };
   /** Selection accuracy (block arm, fresh): the planner's answer against the corpus label. `planningFailed`: the planner gave no answer. */
   selection?: { chosen: string | null; source: "model" | "deterministic" | "omitted"; rejected?: string; planningFailed?: true; correct: boolean };
   status: "completed" | "skipped";
   skipReason?: string;
-  /** The audit outcome (passed, failed-lint-exhausted, failed-gate, failed-adapter), the Composer-side invariant-failure, or the harness's planning-failure. */
+  /** The audit outcome (passed, failed-lint-exhausted, failed-gate, failed-adapter), the Composer-side invariant-failure, or the harness's planning-failure and declined. */
   outcome?: string;
   passed: boolean;
   attempts: number;

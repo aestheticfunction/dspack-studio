@@ -63,8 +63,11 @@ export class RecordUnwritable extends RunStop {
  * is all the record can say.
  */
 export class UnpricedModel extends RunStop {
-  constructor(readonly model: string) {
-    super(`a reply was served by ${JSON.stringify(model.slice(0, 200))}, which the run does not price (it prices Claude Haiku 4.5 alone), so nothing more is sent; its request is raised to the most it could cost at those prices, which may understate it. Find out why the gateway served that model before resuming`);
+  constructor(
+    readonly model: string,
+    label = "Claude Haiku 4.5",
+  ) {
+    super(`a reply was served by ${JSON.stringify(model.slice(0, 200))}, which the run does not price (it prices ${label} alone), so nothing more is sent; its request is raised to the most it could cost at those prices, which may understate it. Find out why the gateway served that model before resuming`);
     this.name = "UnpricedModel";
   }
 }
