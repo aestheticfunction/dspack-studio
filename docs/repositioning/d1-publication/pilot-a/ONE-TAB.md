@@ -1,6 +1,6 @@
 # Pilot A: one tab for each project
 
-**A condition of the controlled, supervised Pilot A, and the words that disclose it.** The product owner deferred the correction of concurrent edits (SW-1) on 28 December 2026 and accepted the limitation temporarily, on the conditions in section 1 ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 48). Pilot A's protocol and onboarding are not written; they belong to A9, which has not begun. **When they are, sections 4 and 5 go into them as they stand.**
+**A condition of the controlled, supervised Pilot A, and the words that disclose it.** The product owner deferred the correction of concurrent edits (SW-1) on 28 December 2026 and accepted the limitation temporarily, on the conditions in section 1 ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 48), and then the exception in section 3, with a fifth condition (section 49). Pilot A's protocol and onboarding are not written; they belong to A9, which has not begun. **When they are, sections 4 and 5 go into them as they stand.**
 
 ## 1. The conditions
 
@@ -8,6 +8,7 @@
 2. The limitation is disclosed in the protocol (section 4) and in each participant's onboarding (section 5).
 3. **Nobody says or implies that Composer protects a project that is edited in two places at once.** It does not.
 4. Coherent protection against stale writes is **assessed before any unsupervised use**. This acceptance does not carry over to it.
+5. **After a return to Composer through browser history, Composer is reloaded before authoring resumes.** Mandatory; added with the acceptance of section 3's exception.
 
 ## 2. What happens without it
 
@@ -35,6 +36,8 @@ At both A2UI versions, on disposable projects. Records: [../pilot-a-readiness-as
 
 The exception takes a sequence no step of the Pilot asks for, and a facilitator is present. It was found while checking the condition, in Chromium only; how long a browser keeps such a page differs between browsers and was not measured. Evidence: [../functional/pilot-a-readiness-corrections-evidence/one-tab/](../functional/pilot-a-readiness-corrections-evidence/one-tab/).
 
+**Accepted by the owner, 28 December 2026, as a temporary Pilot A limitation**, on condition 5. (Until then this record left it for the owner to confirm.)
+
 **If Pilot A's form changes so that a project is open twice** (a facilitator editing beside a participant in the same browser, two windows side by side, unsupervised use), this acceptance does not cover it.
 
 ## 4. For the protocol
@@ -57,4 +60,4 @@ The exception takes a sequence no step of the Pilot asks for, and a facilitator 
 
 ## 6. Before unsupervised use
 
-An assessment of coherent stale-write protection, with its own authorization. It should cover compositions, journeys and screens together, and section 3's exception as well as two tabs. The scratch patch of the readiness assessment covers compositions only, and is not implemented.
+**Coherent stale-write protection is a requirement before unsupervised use.** It begins with an assessment, which needs its own authorization. It should cover compositions, journeys and screens together, and section 3's exception as well as two tabs. The scratch patch of the readiness assessment covers compositions only, and is not implemented.

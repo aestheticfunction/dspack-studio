@@ -1224,3 +1224,21 @@ The product owner accepted the bounded reliability and catalog readiness assessm
 | Not authorized | A7, A8, A9, CSA-4, C1 to C6, connected-execution readiness; a merge, a deployment, hosted AI, an authority |
 
 The conditions of SW-1, the demonstrated effect on compositions and journeys, and the words of the disclosure: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md). Record of the increment: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md).
+
+## 49. The readiness corrections accepted and closed; the one-tab exception accepted; RO-2 first in A8 (28 December 2026)
+
+Section 48 stands as written. The decisions below were taken in two steps: the first four rows after the first CI attempt of pull request 206, kept outside the repository until now ([the original](pilot-a-readiness-corrections-closure-evidence/preserved/DECISIONS-AFTER-CI.md)); the rest at acceptance.
+
+| | Decision |
+|---|---|
+| **CI** | One rerun of the failed `test` job of run 52216685161 authorized, on the unchanged head. It passed |
+| **RO-2** | Recorded as its **sixth documented occurrence, third in CI, first at A2UI 1.0. Its cause remains unresolved.** Its investigation is **prioritized during A8, without weakening the test** |
+| **The one-tab exception (browser history)** | **Accepted as a temporary Pilot A limitation. Composer must be reloaded before authoring resumes after a return through browser history** |
+| **SW-1** | **Stays deferred**, on section 48's conditions. **Coherent stale-write protection is required before unsupervised use** |
+| **Acceptance** | Pull request 206 accepted at `50241c054f9b3752d9bcbfc434ee2ade2aa553f3` on the independent review (`12c5ca9e`, ACCEPT); its merge, verification and closure authorized. **RR-N1, PA-3 and both CSA-3 regression tests formally accepted** |
+| The preview's redraw; the queued edit's display | **Nonblocking observations** (the review's O-3 and O-2). Typing into the visual preview stays told apart from collecting typed values through a composition |
+| The two deployment workflows' artifact paths | **Deferred infrastructure maintenance** |
+| Automatic review comments | Recorded, not corrected unless separately authorized. There was one, on an evidence tool |
+| Not authorized | A7, A8, A9, CSA-4, catalog expansion, connected-execution readiness |
+
+It merged as `92c73fa2`, its tree the accepted head's. Main CI passed every job on its first attempt (run 52290969524). Production serves the merge (`4c56ce41`), its content unchanged. **The increment is closed** ([PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md), section 12). The work stops at the owner's checkpoint for A7.

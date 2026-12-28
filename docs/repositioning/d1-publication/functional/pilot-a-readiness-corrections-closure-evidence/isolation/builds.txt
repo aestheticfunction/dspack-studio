@@ -1,0 +1,15 @@
+built from 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3; paths outside docs/ that differ from the merge 92c73fa2: 0
+> pnpm --filter @dspack-studio/shadcn-renderers build:css && node scripts/demo-assets.mjs && next build && node scripts/check-default-artifact.mjs
+check-default-artifact: 30 files clean of 138 markers
+ ✓ Compiled successfully in 20.0s
+ ✓ Compiled successfully in 17.0s
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-experimental-deploy: configs and artifact pass
+
+# built again in the folder main's and the candidate's artifacts were built in (tools/build-three.sh), which is what isolation/*-against-*.txt compares: a build in another folder numbers webpack's modules differently
+92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+install 0
+build 0
+build:experimental 0
+build:local 0
+done
