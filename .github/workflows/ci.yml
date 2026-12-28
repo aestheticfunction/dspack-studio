@@ -97,12 +97,17 @@ jobs:
       # without its source record. Both artifacts served as static files beside the real local agent; no model is called.
       - name: Playwright (composer experimental and local-only builds against the real local agent)
         run: pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts
-      - name: Upload Playwright report on failure
+      # What a failing page test wrote: for each, test-results/<test>/error-context.md (the error, the page as it was, the
+      # test's source). No configuration here writes playwright-report/, which this step uploaded before and never found.
+      # Each Playwright run empties test-results/ first and the job stops at the first that fails, so what is here is that
+      # run's. A failure with no page to describe (a unit test, a build, a browser that does not start) writes nothing
+      # here: its output is the step's own log, and this step then only warns that it found no files.
+      - name: Upload what the failing page tests wrote
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-test-results
+          path: test-results/
           retention-days: 7
 
   # Every merge to main is deployed to production by Cloudflare Workers Builds, outside this repository's
