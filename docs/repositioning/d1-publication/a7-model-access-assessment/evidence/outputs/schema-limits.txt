@@ -1,0 +1,26 @@
+== astryx (intent destructive-action)
+   {"rootType":"object","rootIsAnyOf":false,"objects":145,"objectsWithoutAdditionalPropertiesFalse":12,"additionalProperties":{"false":133,"true":0,"schema":0,"absent":12},"properties":575,"optionalProperties":445,"objectsWithOptionalProperties":132,"unionTyped":6,"typeArrays":0,"enumValues":522,"constValues":69,"nameAndValueCodePoints":7168,"keywords":{"anyOf":6},"minItemsAboveOne":0,"propertiesPerScope":{"node_0":97,"node_1":97,"node_2":97,"node_3":97,"node_4":97,"node_5":86,"(root)":4},"structuralNesting":16,"maxPropertiesInOneScope":97}
+   within  OpenAI: root is an object, not anyOf
+   within  OpenAI: at most 5,000 object properties in the root and in each definition
+   OUTSIDE  OpenAI: at most 10 levels of nesting
+   within  OpenAI: names plus enum/const strings at most 120,000 code points
+   within  OpenAI: at most 1,000 enum values
+   OUTSIDE  OpenAI and Anthropic: every object sets additionalProperties false
+   OUTSIDE  OpenAI (strict): every property is required
+   within  Anthropic: no oneOf / not / numeric or string-length constraints
+   within  Anthropic: minItems only 0 or 1, no maxItems
+   OUTSIDE  Anthropic (models numbered 5.5 or lower): at most 24 optional parameters
+   within  Anthropic (models numbered 5.5 or lower): at most 16 union-typed parameters
+== shadcn (intent destructive-action)
+   {"rootType":"object","rootIsAnyOf":false,"objects":859,"objectsWithoutAdditionalPropertiesFalse":0,"additionalProperties":{"false":859,"true":0,"schema":0,"absent":0},"properties":3614,"optionalProperties":2860,"objectsWithOptionalProperties":858,"unionTyped":6,"typeArrays":0,"enumValues":438,"constValues":699,"nameAndValueCodePoints":34237,"keywords":{"anyOf":6},"minItemsAboveOne":0,"propertiesPerScope":{"node_0":621,"node_1":621,"node_2":621,"node_3":621,"node_4":621,"node_5":505,"(root)":4},"structuralNesting":13,"maxPropertiesInOneScope":621}
+   within  OpenAI: root is an object, not anyOf
+   within  OpenAI: at most 5,000 object properties in the root and in each definition
+   OUTSIDE  OpenAI: at most 10 levels of nesting
+   within  OpenAI: names plus enum/const strings at most 120,000 code points
+   within  OpenAI: at most 1,000 enum values
+   within  OpenAI and Anthropic: every object sets additionalProperties false
+   OUTSIDE  OpenAI (strict): every property is required
+   within  Anthropic: no oneOf / not / numeric or string-length constraints
+   within  Anthropic: minItems only 0 or 1, no maxItems
+   OUTSIDE  Anthropic (models numbered 5.5 or lower): at most 24 optional parameters
+   within  Anthropic (models numbered 5.5 or lower): at most 16 union-typed parameters

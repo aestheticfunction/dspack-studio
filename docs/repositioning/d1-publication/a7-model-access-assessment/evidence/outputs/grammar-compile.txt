@@ -1,0 +1,21 @@
+xgrammar 0.2.9 (pinned by install) | strict_mode True
+tokenizer info: 199998 tokens, built in 0.1s
+== astryx: schema 32195 bytes
+   schema -> grammar: ok in 0.02s; grammar text 152043 bytes, 1028 rules
+   compile against the vocabulary: ok in 0.2s; compiled size 9303836 bytes
+   peak memory so far: 838 MiB
+== shadcn: schema 194990 bytes
+   schema -> grammar: ok in 0.08s; grammar text 915335 bytes, 6338 rules
+   compile against the vocabulary: ok in 2.5s; compiled size 54862376 bytes
+   peak memory so far: 983 MiB
+
+xgrammar 0.2.9 (pinned by install) | strict_mode False
+tokenizer info: 199998 tokens, built in 0.1s
+== astryx: schema 32195 bytes
+   schema -> grammar: ok in 0.01s; grammar text 181547 bytes, 1178 rules
+   compile against the vocabulary: ok in 1.6s; compiled size 13299544 bytes
+   peak memory so far: 849 MiB
+== shadcn: schema 194990 bytes
+   schema -> grammar: ok in 0.10s; grammar text 915335 bytes, 6338 rules
+   compile against the vocabulary: ok in 2.7s; compiled size 54862376 bytes
+   peak memory so far: 988 MiB

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ lib/hosted-ai-safety.test.mjs (28 tests) 168ms
+ ✓ lib/experimental-deploy.test.mjs (112 tests) 460ms
+ ✓ worker/propose.test.mjs (65 tests) 599ms
+
+ Test Files  3 passed (3)
+      Tests  205 passed (205)
+   Start at  17:34:41
+   Duration  922ms (transform 161ms, setup 0ms, collect 355ms, tests 1.23s, environment 0ms, prepare 199ms)
+
