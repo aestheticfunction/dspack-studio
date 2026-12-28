@@ -1269,4 +1269,4 @@ Delivery: the plan and these decisions recorded before application changes; six 
 
 Not authorized: provisioning, activation, paid inference, a merge, a deployment, recruiting, A8, A9, P4, R9, CSA-4, catalog expansion.
 
-Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md).
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), which also holds the result, the limits the owner should know before deciding (section 11) and what is left (section 12).

@@ -1478,4 +1478,14 @@ The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECI
 | **The end state** | **Both environments serve the present experimental UI**, as two deployments of one product. Supersedes the assessment's recommendation to keep the older UI public |
 | **Before that UI is public** | A8's verification; **stale-write protection (SW-1), because the public site is unsupervised**; hosted AI off there; a separate authorization |
 
-Plan, and later the result: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md). Section 8's boundaries stand.
+**The result, the same day.** H-1 to H-7 and D-11 are built and verified locally, and offered as one draft pull request. Nothing exists at Cloudflare, no model was called and nothing was paid. Production is unchanged.
+
+| | |
+|---|---|
+| Built | The pilot's own Worker, its spending ledger, its deployment (prepared, off), the operator's commands, the page's reasons, the benchmark harness |
+| Access's revocation | Not enough alone. The ledger's own revocation is the correction, already within what was authorized |
+| Independent review | No unauthorized or unreserved call, no limit passed, no session reopened. Seven smaller defects, all corrected |
+| Not accepted | It waits for its one CI run, then for independent acceptance |
+| Next, each by the owner | Acceptance; merge; provisioning; the first deploy, off; the rehearsals; the benchmark; the model; the final limits; activation. **A8 has not begun** |
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.
