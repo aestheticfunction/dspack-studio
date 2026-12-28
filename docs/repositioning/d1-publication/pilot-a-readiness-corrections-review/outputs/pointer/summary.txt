@@ -1,0 +1,113 @@
+candidate | astryx | A2UI 0.9.1 (default)
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "start", stored "start", a second later "start" and "start" => kept: true
+    "" (row 1 of 2; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: true
+  The rule that refuses it (16 rows)
+    "rule.data-collection-requires-input-and-action" (row 9 of 16; list above the field; press and change trusted: true) shown "rule.data-collection-requires-input-and-action", stored "rule.data-collection-requires-input-and-action", a second later "rule.data-collection-requires-input-and-action" and "rule.data-collection-requires-input-and-action" => kept: true
+    "rule.button-carries-label" (row 4 of 16; list above the field; press and change trusted: true) shown "rule.button-carries-label", stored "rule.button-carries-label", a second later "rule.button-carries-label" and "rule.button-carries-label" => kept: true
+    "state" (row 16 of 16; list above the field; press and change trusted: true) shown "state", stored "state", a second later "state" and "state" => kept: true
+    "rule.destructive-requires-alertdialog" (row 1 of 16; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: true
+  It is shown, pressed: stored null, the field gone: true
+
+candidate | astryx | A2UI 1.0
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "start", stored "start", a second later "start" and "start" => kept: true
+    "" (row 1 of 2; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: true
+  The rule that refuses it (16 rows)
+    "rule.data-collection-requires-input-and-action" (row 9 of 16; list above the field; press and change trusted: true) shown "rule.data-collection-requires-input-and-action", stored "rule.data-collection-requires-input-and-action", a second later "rule.data-collection-requires-input-and-action" and "rule.data-collection-requires-input-and-action" => kept: true
+    "rule.button-carries-label" (row 4 of 16; list above the field; press and change trusted: true) shown "rule.button-carries-label", stored "rule.button-carries-label", a second later "rule.button-carries-label" and "rule.button-carries-label" => kept: true
+    "state" (row 16 of 16; list above the field; press and change trusted: true) shown "state", stored "state", a second later "state" and "state" => kept: true
+    "rule.destructive-requires-alertdialog" (row 1 of 16; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: true
+  It is shown, pressed: stored null, the field gone: true
+
+candidate | sample | A2UI 0.9.1 (default)
+  State
+    "ready" (row 4 of 4; list above the field; press and change trusted: true) shown "ready", stored "ready", a second later "ready" and "ready" => kept: true
+    "confirm" (row 2 of 4; list below the field; press and change trusted: true) shown "confirm", stored "confirm", a second later "confirm" and "confirm" => kept: true
+    "" (row 1 of 4; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: true
+  The rule that refuses it (16 rows)
+    "rule.table-carries-data" (row 8 of 16; list above the field; press and change trusted: true) shown "rule.table-carries-data", stored "rule.table-carries-data", a second later "rule.table-carries-data" and "rule.table-carries-data" => kept: true
+    "rule.button-carries-label" (row 4 of 16; list below the field; press and change trusted: true) shown "rule.button-carries-label", stored "rule.button-carries-label", a second later "rule.button-carries-label" and "rule.button-carries-label" => kept: true
+    "state" (row 16 of 16; list below the field; press and change trusted: true) shown "state", stored "state", a second later "state" and "state" => kept: true
+    "rule.destructive-requires-alertdialog" (row 1 of 16; list below the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: true
+  It is shown, pressed: stored null, the field gone: true
+
+candidate | sample | A2UI 1.0
+  State
+    "ready" (row 4 of 4; list above the field; press and change trusted: true) shown "ready", stored "ready", a second later "ready" and "ready" => kept: true
+    "confirm" (row 2 of 4; list below the field; press and change trusted: true) shown "confirm", stored "confirm", a second later "confirm" and "confirm" => kept: true
+    "" (row 1 of 4; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: true
+  The rule that refuses it (16 rows)
+    "rule.table-carries-data" (row 8 of 16; list above the field; press and change trusted: true) shown "rule.table-carries-data", stored "rule.table-carries-data", a second later "rule.table-carries-data" and "rule.table-carries-data" => kept: true
+    "rule.button-carries-label" (row 4 of 16; list below the field; press and change trusted: true) shown "rule.button-carries-label", stored "rule.button-carries-label", a second later "rule.button-carries-label" and "rule.button-carries-label" => kept: true
+    "state" (row 16 of 16; list below the field; press and change trusted: true) shown "state", stored "state", a second later "state" and "state" => kept: true
+    "rule.destructive-requires-alertdialog" (row 1 of 16; list below the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: true
+  It is shown, pressed: stored null, the field gone: true
+
+candidate | shadcn | A2UI 0.9.1 (default)
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "start", stored "start", a second later "start" and "start" => kept: true
+    "" (row 1 of 2; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: true
+  The rule that refuses it (51 rows)
+    "rule.badge-carries-text" (row 11 of 51; list above the field; press and change trusted: true) shown "rule.badge-carries-text", stored "rule.badge-carries-text", a second later "rule.badge-carries-text" and "rule.badge-carries-text" => kept: true
+    "rule.trigger-carries-label" (row 4 of 51; list above the field; press and change trusted: true) shown "rule.trigger-carries-label", stored "rule.trigger-carries-label", a second later "rule.trigger-carries-label" and "rule.trigger-carries-label" => kept: true
+    "state" (row 51 of 51; list above the field; press and change trusted: true) shown "state", stored "state", a second later "state" and "state" => kept: true
+    "rule.destructive-requires-alertdialog" (row 1 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: true
+  It is shown, pressed: stored null, the field gone: true
+
+candidate | shadcn | A2UI 1.0
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "start", stored "start", a second later "start" and "start" => kept: true
+    "" (row 1 of 2; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: true
+  The rule that refuses it (51 rows)
+    "rule.badge-carries-text" (row 11 of 51; list above the field; press and change trusted: true) shown "rule.badge-carries-text", stored "rule.badge-carries-text", a second later "rule.badge-carries-text" and "rule.badge-carries-text" => kept: true
+    "rule.trigger-carries-label" (row 4 of 51; list above the field; press and change trusted: true) shown "rule.trigger-carries-label", stored "rule.trigger-carries-label", a second later "rule.trigger-carries-label" and "rule.trigger-carries-label" => kept: true
+    "state" (row 51 of 51; list above the field; press and change trusted: true) shown "state", stored "state", a second later "state" and "state" => kept: true
+    "rule.destructive-requires-alertdialog" (row 1 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: true
+  It is shown, pressed: stored null, the field gone: true
+
+main | astryx | A2UI 1.0
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: false
+    no other row chosen (the press fell on the row already shown)
+  The rule that refuses it (16 rows)
+    "rule.data-collection-requires-input-and-action" (row 9 of 16; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "rule.button-carries-label" (row 4 of 16; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "state" (row 16 of 16; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    no other row chosen (the press fell on the row already shown)
+  It is shown, pressed: stored null, the field gone: true
+
+main | sample | A2UI 0.9.1 (default)
+  State
+    "ready" (row 4 of 4; list above the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: false
+    "confirm" (row 2 of 4; list below the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: false
+    no other row chosen (the press fell on the row already shown)
+  The rule that refuses it (16 rows)
+    "rule.table-carries-data" (row 8 of 16; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "rule.button-carries-label" (row 4 of 16; list below the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "state" (row 16 of 16; list below the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    no other row chosen (the press fell on the row already shown)
+  It is shown, pressed: stored null, the field gone: true
+
+main | shadcn | A2UI 0.9.1 (default)
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: false
+    no other row chosen (the press fell on the row already shown)
+  The rule that refuses it (51 rows)
+    "rule.badge-carries-text" (row 11 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "rule.trigger-carries-label" (row 4 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "state" (row 51 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    no other row chosen (the press fell on the row already shown)
+  It is shown, pressed: stored null, the field gone: true
+
+main | shadcn | A2UI 1.0
+  State
+    "start" (row 2 of 2; list above the field; press and change trusted: true) shown "", stored null, a second later "" and null => kept: false
+    no other row chosen (the press fell on the row already shown)
+  The rule that refuses it (51 rows)
+    "rule.badge-carries-text" (row 11 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "rule.trigger-carries-label" (row 4 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    "state" (row 51 of 51; list above the field; press and change trusted: true) shown "rule.destructive-requires-alertdialog", stored "rule.destructive-requires-alertdialog", a second later "rule.destructive-requires-alertdialog" and "rule.destructive-requires-alertdialog" => kept: false
+    no other row chosen (the press fell on the row already shown)
+  It is shown, pressed: stored null, the field gone: true
+

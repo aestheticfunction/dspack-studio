@@ -1,0 +1,305 @@
+{
+ "build": "candidate",
+ "where": "sample",
+ "a2ui": "1.0",
+ "example": "three",
+ "stateOptions": [
+  "",
+  "confirm",
+  "empty",
+  "ready"
+ ],
+ "state": [
+  {
+   "field": "state",
+   "was": {
+    "shown": "",
+    "stored": null
+   },
+   "list": {
+    "x": 1112,
+    "y": 546,
+    "w": 296,
+    "h": 152,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1260,
+    "y": 686,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "ready"
+    }
+   ],
+   "chosenByPointer": "ready",
+   "row": "4 of 4",
+   "shownAfter": "ready",
+   "storedAfter": "ready",
+   "shownLater": "ready",
+   "storedLater": "ready",
+   "kept": true
+  },
+  {
+   "field": "state",
+   "was": {
+    "shown": "ready",
+    "stored": "ready"
+   },
+   "list": {
+    "x": 1116,
+    "y": 596,
+    "w": 292,
+    "h": 102,
+    "opens": "below"
+   },
+   "pressedAt": {
+    "x": 1262,
+    "y": 642,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "confirm"
+    }
+   ],
+   "chosenByPointer": "confirm",
+   "row": "2 of 4",
+   "shownAfter": "confirm",
+   "storedAfter": "confirm",
+   "shownLater": "confirm",
+   "storedLater": "confirm",
+   "kept": true
+  },
+  {
+   "field": "state",
+   "was": {
+    "shown": "confirm",
+    "stored": "confirm"
+   },
+   "list": {
+    "x": 1116,
+    "y": 596,
+    "w": 292,
+    "h": 102,
+    "opens": "below"
+   },
+   "pressedAt": {
+    "x": 1262,
+    "y": 606,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": ""
+    }
+   ],
+   "chosenByPointer": "",
+   "row": "1 of 4",
+   "shownAfter": "",
+   "storedAfter": null,
+   "shownLater": "",
+   "storedLater": null,
+   "kept": true
+  }
+ ],
+ "ruleOptions": [
+  "rule.destructive-requires-alertdialog",
+  "rule.alertdialog-carries-content",
+  "rule.alertdialog-action-label-specific",
+  "rule.button-carries-label",
+  "rule.input-carries-label",
+  "rule.dialog-no-nested-overlays",
+  "rule.record-collection-requires-table",
+  "rule.table-carries-data",
+  "rule.data-collection-requires-input-and-action",
+  "rule.review-presents-options",
+  "rule.review-offers-alternatives",
+  "rule.option-states-attributes",
+  "rule.metadata-carries-items",
+  "rule.option-carries-label",
+  "data",
+  "state"
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.destructive-requires-alertdialog",
+    "stored": "rule.destructive-requires-alertdialog"
+   },
+   "list": {
+    "x": 863,
+    "y": 536,
+    "w": 545,
+    "h": 464,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 768,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "rule.table-carries-data"
+    }
+   ],
+   "chosenByPointer": "rule.table-carries-data",
+   "row": "8 of 16",
+   "shownAfter": "rule.table-carries-data",
+   "storedAfter": "rule.table-carries-data",
+   "shownLater": "rule.table-carries-data",
+   "storedLater": "rule.table-carries-data",
+   "kept": true
+  },
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.table-carries-data",
+    "stored": "rule.table-carries-data"
+   },
+   "list": {
+    "x": 863,
+    "y": 582,
+    "w": 545,
+    "h": 418,
+    "opens": "below"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 666,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "rule.button-carries-label"
+    }
+   ],
+   "chosenByPointer": "rule.button-carries-label",
+   "row": "4 of 16",
+   "shownAfter": "rule.button-carries-label",
+   "storedAfter": "rule.button-carries-label",
+   "shownLater": "rule.button-carries-label",
+   "storedLater": "rule.button-carries-label",
+   "kept": true
+  },
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.button-carries-label",
+    "stored": "rule.button-carries-label"
+   },
+   "list": {
+    "x": 863,
+    "y": 582,
+    "w": 545,
+    "h": 418,
+    "opens": "below"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 987,
+    "wheel": 40
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "state"
+    }
+   ],
+   "chosenByPointer": "state",
+   "row": "16 of 16",
+   "shownAfter": "state",
+   "storedAfter": "state",
+   "shownLater": "state",
+   "storedLater": "state",
+   "kept": true
+  },
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "state",
+    "stored": "state"
+   },
+   "list": {
+    "x": 863,
+    "y": 582,
+    "w": 545,
+    "h": 418,
+    "opens": "below"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 595,
+    "wheel": -40
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "rule.destructive-requires-alertdialog"
+    }
+   ],
+   "chosenByPointer": "rule.destructive-requires-alertdialog",
+   "row": "1 of 16",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog",
+   "shownLater": "rule.destructive-requires-alertdialog",
+   "storedLater": "rule.destructive-requires-alertdialog",
+   "kept": true
+  }
+ ],
+ "ruleCleared": {
+  "stored": null,
+  "fieldGone": true
+ }
+}

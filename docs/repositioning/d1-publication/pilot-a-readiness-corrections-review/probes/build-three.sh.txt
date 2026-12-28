@@ -1,0 +1,16 @@
+#!/bin/bash
+# Review's own build: the three artifacts of one commit, built in one folder. $1: label, $2: commit.
+S=/tmp/claude-0/s/052008256623/scratchpad; L=$1; C=$2; W=$S/same
+cd $W || exit 1
+git checkout -q --detach $C || exit 1
+: > $S/out/$L.progress
+git rev-parse HEAD > $S/out/$L.head; git status --porcelain | grep -v '^??' > $S/out/$L.status
+pnpm install --frozen-lockfile > $S/out/$L-install.log 2>&1; echo "install $?" >> $S/out/$L.progress
+pnpm build:contracts > $S/out/$L-contracts.log 2>&1; echo "contracts $?" >> $S/out/$L.progress
+pnpm build > $S/out/$L-packages.log 2>&1; echo "packages $?" >> $S/out/$L.progress
+for k in ":out" ":experimental:out-experimental" ":local:out-local"; do
+  t=build${k%:*}; o=${k##*:}; [ "$k" = ":out" ] && t=build
+  (cd apps/composer && rm -rf .next $o && pnpm run $t) > $S/out/$L-$o.log 2>&1; echo "$t $?" >> $S/out/$L.progress
+  rm -rf $S/art/$L/$o; mkdir -p $S/art/$L; cp -r apps/composer/$o $S/art/$L/$o
+done
+echo done >> $S/out/$L.progress

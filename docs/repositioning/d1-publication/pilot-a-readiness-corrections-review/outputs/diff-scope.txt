@@ -1,0 +1,45 @@
+candidate against main (e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd..50241c054f9b3752d9bcbfc434ee2ade2aa553f3)
+files changed in all: 280; outside docs/: 17
+   +8 -3 .github/workflows/ci.yml
+   +1 -1 apps/composer/experimental/design-system/component-page.tsx
+   +14 -2 apps/composer/experimental/design-system/model.test.ts
+   +7 -4 apps/composer/experimental/design-system/model.ts
+   +8 -0 apps/composer/experimental/workspace/agent-simulation.tsx
+   +4 -2 apps/composer/experimental/workspace/data-fields-panel.tsx
+   +10 -2 apps/composer/experimental/workspace/editors.tsx
+   +7 -3 apps/composer/experimental/workspace/element-inspector.tsx
+   +3 -2 apps/composer/experimental/workspace/library.tsx
+   +3 -1 apps/composer/experimental/workspace/template-editing.test.ts
+   +2 -1 apps/composer/experimental/workspace/template-editing.ts
+   +42 -0 apps/composer/experimental/workspace/uncollected-field.test.ts
+   +35 -0 apps/composer/experimental/workspace/uncollected-field.ts
+   +263 -0 e2e/composer-example-fields.spec.ts
+   +116 -1 e2e/composer-receipts.spec.ts
+   +152 -0 e2e/composer-text-field-words.spec.ts
+   +2 -2 playwright.composer-experimental.config.ts
+packages/: 0
+apps/ other than apps/composer/experimental: 0
+lockfile, any package.json, wrangler configs, tsconfig, workspace file: 0
+workflows other than ci.yml: 0
+Playwright configs other than the experimental one: 0
+lines removed under e2e/:
+   -  // The example is given its state where the draft is kept: the editor's State field does not keep a choice (RR-N1; main's does not either).
+added under e2e/, the configs and .github: skip, only, fixme, test.fail, retries, slow, continue-on-error, testIgnore, grepInvert: 0
+added timeouts (all inside the new tests' own waits):
+   +    await expect(entry.or(page.getByTestId("version-status")).first()).toBeVisible({ timeout: 30_000 });
+   +  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", result, { timeout: 30_000 });
+   +      if (w.digestDelay) await new Promise((done) => setTimeout(done, w.digestDelay));
+   +  await expect(page.getByTestId("version-status").or(page.getByTestId("composition-gallery")).first()).toBeVisible({ timeout: 30_000 });
+   +  await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", "pass", { timeout: 30_000 });
+suppressions added in application code (eslint-disable, ts-ignore, ts-expect-error): 0
+the records merged in (015425a9: parents e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd c5d08d8e): outside docs/ against main 0 files; under docs/ against c5d08d8e 0 files
+earlier records changed by the increment's own commits:
+   M	docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+   M	docs/repositioning/d1-publication/functional/ROADMAP.md
+handlers that read their event inside a later closure, experimental sources at the candidate:
+   f9b3752d9bcbfc434ee2ade2aa553f3:apps/composer/experimental/shell/journeys/outline.tsx:228:        <input className="bw-input" value={plan.name} onChange={(e) => setPlan((p) => ({ ...p, name: 
+   f9b3752d9bcbfc434ee2ade2aa553f3:apps/composer/experimental/workspace/state-editor.tsx:120:              <select className="af-select cl-input" aria-label={`Field ${i + 1}`} value={p.path} onC
+the two deploy workflows, unchanged, still name the path nothing writes:
+   .github/workflows/ci.yml:101:      # test's source). No configuration here writes playwright-report/, which this step uploaded before and never found.
+   .github/workflows/deploy-composer.yml:88:          path: playwright-report/
+   .github/workflows/deploy-exhibit.yml:81:          path: playwright-report/

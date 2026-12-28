@@ -1,0 +1,17 @@
+// Review's own config for its own probe specs (SPECS, comma-separated, copied into the scratch build folder's e2e/): the experimental config's two
+// projects (A2UI 0.9.1 and 1.0) with only those specs, against an artifact already served on WPORT.
+const root = "/tmp/claude-0/s/052008256623/scratchpad/same";
+const S = "/tmp/claude-0/s/052008256623/scratchpad";
+const loaded = await import(`${root}/playwright.composer-experimental.config.ts`);
+const base = loaded.default?.default ?? loaded.default;
+const tag = process.env.TAG ?? "probe";
+export default {
+  ...base,
+  testDir: root + "/e2e",
+  workers: process.env.WORKERS ? Number(process.env.WORKERS) : 2,
+  outputDir: S + "/pw/results-" + tag,
+  reporter: [["list"], ["json", { outputFile: S + "/pw/" + tag + ".json" }]],
+  use: { ...base.use, baseURL: `http://localhost:${process.env.WPORT}`, trace: "off", launchOptions: { executablePath: "/opt/pw-browsers/chromium" } },
+  projects: base.projects.map((p: any) => ({ ...p, testMatch: process.env.SPECS!.split(",") })).filter((p: any) => !process.env.PROJECT || p.name === process.env.PROJECT),
+  webServer: [],
+};
