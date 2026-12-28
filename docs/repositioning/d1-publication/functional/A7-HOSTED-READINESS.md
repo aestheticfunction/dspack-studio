@@ -123,3 +123,93 @@ Then: every workspace test, type check, the three builds, the artifact and isola
 Work stops and returns to the owner if: a control cannot be shown by a test that failed first; an existing assertion would have to be
 weakened; the public artifact changes beyond its per-build values; Access or the ledger turns out not to enforce what section 4 says; or the
 six hours run out. **An incomplete control is reported as incomplete.**
+
+## 7. What was built
+
+Nothing of it exists at Cloudflare. All of it was tested against a synthetic provider; no model was called and nothing was paid.
+
+| Item | Where | In short |
+|---|---|---|
+| H-1 | `apps/composer/worker/pilot/access.mjs`, `worker.mjs` | Every request, assets included, is answered only to a person whose Access token the Worker has verified itself, on the one hostname. Everyone else gets 401 or 404 |
+| H-2 | `pilot/config.mjs` | `on` counts only with an exact UTC end time ahead, by at most three hours |
+| H-3 | `pilot/config.mjs`, `cost.mjs` | Three models and one gateway, in code. Each model has its price tiers, context window, output room and time limit. A provider's refusal is reported as one and not retried |
+| H-4 | `pilot/ledger.mjs`, `operator.mjs` | One Durable Object: sessions, revocations, reservations, five limits, holds, reconciliation. The database itself refuses to reopen an ended session, to lengthen one, to restore a revoked person or to delete a call |
+| H-5 | `apps/composer/app/hosted-access.ts` and the experimental journeys | The page says why generation is unavailable in the Worker's own words, and until when a session runs. An expired sign-in says to keep drafts and reload |
+| H-6 | `wrangler.composer-pilot.jsonc`, `.github/workflows/deploy-composer-pilot.yml`, `scripts/check-pilot-deploy.mjs`, `scripts/pilot-operator.mjs` | The configuration is held to exact values. The workflow is dispatched, from `main`, in its own protected environment, and refuses without Access in front. [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md) has the steps |
+| H-7 | `packages/block-bench/live/benchmark/`, `live/gated.ts` | The plan's stages, arms, tasks and ceilings, closed. Prices and bounds are read from the pilot Worker, so there is one table. Each gated attempt's failed gate, rule, path and exact repair message is kept, with both A2UI versions' results, the served model, tokens and cost |
+| D-11 | `docs/deployment.md` and four other places | What has been seen to act, and what has not |
+
+**The one shared file that changed** is `worker/propose.mjs`: its request reading, model call and reply were made callable by the pilot. The
+public Worker's behaviour is the same, by its own unmodified tests, and it contains none of the pilot's modules.
+
+## 8. Access's revocation, and the correction it needed
+
+The brief asks to stop if Access's revocation is not enough. **It is not**, for the reasons in section 4: it acts in 20 to 60 seconds, and a
+token already issued stays valid as a signature. The smallest correction is the ledger's own revocation, which the brief had already required
+as persistent session state, so the work went on and it is built: `revoke` refuses the person's next request, holds for the whole pilot, and
+survives a deploy, a restart and a rollback. Access's own revocation is still done, second.
+
+## 9. Evidence
+
+Outputs are in [a7-hosted-readiness-evidence/outputs/](a7-hosted-readiness-evidence/outputs/).
+
+| Claim | Evidence |
+|---|---|
+| The controls were missing before | The pilot's tests run against the public Worker placed on the pilot's hostname: every one fails (`pilot-failing-first.txt`). The page's tests against `main`'s build: 12 of 12 fail (`h5-failing-first.txt`). The harness: 70 of 72 fail (`h7-failing-first.txt`); the other two state fixed scope and existing behaviour |
+| Each control is what makes its test pass | 65 changes, each removing the line that enforces one rule, over authorization, expiry, revocation, rollback, concurrency, each budget, the cost bound, provider failure, reconciliation and what is kept: **65 caught** (`pilot-controls.txt`). 19 for the harness, all caught (`h7-controls.txt`) |
+| The public artifact did not change | `main`'s build and this one: 30 files, no difference beyond per-build names (`default-artifact-same.txt`, made by `tools/compare-default-artifact.py`) |
+| The benchmark can run whole | Both stages on the synthetic stub, 195 and 130 builds, marked synthetic and deciding nothing (`h7-stub-stage-a.txt`, `h7-stub-stage-b.txt`). A one-repetition arm against the real pilot Worker ends with the harness's total equal to the ledger's |
+
+The tests run the shipped Worker in Cloudflare's own runtime (workerd), with its Durable Object on disk, real signed tokens and a restart for
+each deploy or rollback. The provider and the clock are synthetic.
+
+**One order to state plainly.** The pilot Worker's first draft was written before its tests. Failing-first is therefore shown by running the
+tests against the Worker without the controls, and by removing each control, not by commit order.
+
+## 10. The independent review, and what it changed
+
+A second reader, given the requirements and the code but not my conclusions, tried to break each requirement with probes in the same runtime.
+**It found no unauthorized call, no unreserved call, no spending past a limit and no reopened session.** It compared the public Worker before
+and after in 786 cases, with no difference. It did find defects, each proved, and all are corrected. Eight tests were written for them first and
+all failed (`review-failing-first.txt`).
+
+| Found | Corrected |
+|---|---|
+| A finding on a settled call disappeared, unnamed, if a later log left its row out | A finding stands until it is named. Only what was missing from the log can be answered by the log |
+| An accepted finding could count less than the call can have cost: two calls behind one reservation, more used than reserved, another model | Each logged call without a cost counts its reservation, or what the provider reported past it, or the dearest listed call |
+| One reason hid another, and accepting it cleared both | Every reason is listed, and all must be named |
+| The operator's script dropped a log row whose time it could not read | It stops, and nothing is reconciled |
+| A call could start after its own request had timed out, if the ledger was slow | It is not sent, and it is held |
+| A request that the provider is certain to refuse for its form could pause everyone | It is refused before the call |
+| The database refused to update or delete an ended session, but not to replace it | It refuses that too, for people and calls as well |
+
+Before the review, checking that reconciling twice is harmless had found one more: a call the gateway logged twice was raised again after it had
+been explained. Corrected, with its test and control.
+
+## 11. What the owner should know before deciding
+
+1. **Generation will pause in ordinary use.** Any call whose cost is not proven, a timeout or a busy gateway included, stops everyone until the
+   operator runs one command. The brief asks for this. In a moderated session the facilitator is there to run it.
+2. **The last part of each limit cannot be used.** With shadcn/ui a call reserves up to 0.26 USD and costs a few cents. The final limits (D-8)
+   should be set with that in mind, once a model is chosen.
+3. **One gap in rollback remains, for a session nobody closed.** If the switch is turned off without closing the session, and a version still
+   `on` is restored within about a minute before any request is made, the session is still open, inside its limits. A session that was closed,
+   revoked or expired never comes back. Closing first, as the steps say, removes the gap.
+4. **The join to the gateway's log is not tested.** That the gateway lists such calls with their cost was read from the account today. Whether
+   it also returns the call's id can only be seen with a paid call. If it does not, the first reconciliation stops the pilot.
+5. **Some of Cloudflare's behaviour is from documentation**, read through search extracts because the site could not be reached from here: Access's
+   delay, the token header its command-line tool uses, and what happens to a call when a browser leaves. A call cut off that way pauses the pilot.
+6. **A sign-in lasts 4 hours, and renewing it reloads the page**, which loses a draft that was not kept. The page says so before.
+7. **The harness is not the whole evaluation.** The blinded usefulness sheet, the comparison's intervals on cost, the local arms and Stage C
+   are not built. OpenAI's arm is left out. Before a benchmark run the owner should confirm four readings of the plan
+   ([EVALUATION-PLAN.md](../a7-model-access-assessment/EVALUATION-PLAN.md)): that a request for something missing, and a refinement whose first
+   screen failed, stay out of the valid rate; that a build cut off after spending counts as not valid; that any call without usage stops the
+   arm; and the wording of the three refinement messages (`live/benchmark/plan.ts`).
+8. **At the bound, a stage may not complete.** Each request is reserved at its bound and settled before the next, so the 10 and 9 USD ceilings
+   hold, and a stage that reaches one is reported incomplete.
+
+## 12. What is left, in order
+
+Independent acceptance of this increment. Then, each by the owner's own decision: merging; provisioning (D-3); the first deploy, off; the
+rehearsals; the benchmark's expenditure (D-5) and the choice of a model (D-6); the final limits (D-8); activation (D-10). A8 comes before
+participants, to the extent the owner requires. The conditions for a public experimental UI are in section 3.

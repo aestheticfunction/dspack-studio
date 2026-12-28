@@ -42,6 +42,10 @@ caught  rollback: the ledger never looks by itself
         by "rollback: with nobody asking": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
 caught  rollback: stored state can be reopened
         by "rollback: a version whose code": AssertionError: expected 200 to be greater than or equal to 500
+caught  rollback: a stored session can be replaced
+        by "rollback: a version whose code": AssertionError: expected 200 to be greater than or equal to 500
+caught  rollback: a stored person can be replaced
+        by "rollback: a version whose code": AssertionError: expected 403 to be greater than or equal to 500
 caught  rollback: spending is kept in memory
         by "rollback: what was spent survives": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-budget', 403, [] ]
 caught  concurrency: checked first, reserved later
@@ -86,6 +90,10 @@ caught  provider failure: any model may answer
         by "provider failure: another model": AssertionError: expected [] to have a length of 1 but got +0
 caught  provider failure: a late answer settles a held call
         by "provider failure: a call that ran out": AssertionError: expected [] to match object [ { why: 'timeout' } ]
+caught  provider failure: a call is made after its request ended
+        by "provider failure: a call whose turn comes after": AssertionError: expected [ { …(3) } ] to have a length of +0 but got 1
+caught  provider failure: a request of no use is sent
+        by "a conversation the provider would refuse": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
 caught  provider failure: a declined request is asked again
         by "a request the model declines": AssertionError: expected [ 502, 'provider-unavailable', …(2) ] to deeply equal [ 502, 'declined', …(2) ]
 caught  reconciliation: any cost agrees
@@ -102,12 +110,22 @@ caught  reconciliation: a failure without a logged cost is free
         by "reconciliation: a held call": AssertionError: expected +0 to be close to 0.0442554, received difference is 0.0442554, but expected 5e-10
 caught  reconciliation: another model is cleared by its cost
         by "reconciliation: another model having served": AssertionError: expected [] to have a length of 1 but got +0
+caught  reconciliation: a better row clears a finding
+        by "reconciliation: a finding stands": AssertionError: expected [ 'cost-differs', [], false, 1 ] to deeply equal [ 'cost-differs', …(3) ]
+caught  reconciliation: naming one reason clears them all
+        by "reconciliation: every reason is listed": AssertionError: expected [ [], false ] to deeply equal [ …(2) ]
+caught  reconciliation: a row without a cost is free
+        by "reconciliation: what is accepted": AssertionError: expected 0.0442554 to be close to 0.0885108, received difference is 0.0442554, but expected 5e-10
+caught  reconciliation: another model costs what this one would
+        by "reconciliation: what is accepted": AssertionError: expected 0.0442554 to be close to 2.3740416, received difference is 2.3297862, but expected 5e-10
+caught  reconciliation: a call past its bound counts at its bound
+        by "reconciliation: what is accepted": AssertionError: expected 0.0442554 to be close to 0.137508, received difference is 0.09325259999999999, but expected 5e-10
 caught  reconciliation: a session opens over unchecked ones
         by "reconciliation: calls that agree": AssertionError: expected { opened: 'P1', …(2) } to deeply equal { refused: 'unreconciled' }
 caught  privacy: the address is stored
         by "no address, request or answer": AssertionError: one@example.test: expected 'SQLite format 3\u0000\u0010\u0000\u00…' not to contain 'one@example.test'
 caught  privacy: a request is logged
-        by "no address, request or answer": AssertionError: expected [ { timestamp: 1798489977435, …(2) } ] to deeply equal []
+        by "no address, request or answer": AssertionError: expected [ { timestamp: 1798490865641, …(2) } ] to deeply equal []
 caught  isolation: the shared gateway is allowed
         by "never the shared gateway": AssertionError: expected { …(2) } to be undefined
-56 controls, 56 caught, 0 missed
+65 controls, 65 caught, 0 missed

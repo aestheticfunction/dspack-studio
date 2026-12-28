@@ -66,7 +66,9 @@ node apps/composer/scripts/pilot-operator.mjs reconcile              # earlier c
 ```
 
 **Open.** In the dashboard, in one save: `HOSTED_AI` = `on`, and `HOSTED_AI_UNTIL` = the session's end in UTC, as `2027-01-20T15:30:00Z`, at
-most 3 hours ahead. Then `open`. Then `status`: `on` is true, one session is open, `paused` is false. The person reloads Composer.
+most 3 hours ahead. **Wait a minute**, until `status` says `on` is true twice in a row. Then `open`. Then `status`: one session is open and
+`paused` is false. The person reloads Composer. (While the new version spreads, a request may still reach the old one, which is off, and that
+closes every open session for good. It costs nothing, but the session must then be opened again.)
 
 **During.** `status` shows each session's spending and whether generation is paused. No deploy during a session.
 
@@ -99,8 +101,10 @@ says that generation is paused and that nothing the person did caused it.
 | `other-model`, `over-bound`, `other-billing` | Another model served, more was used than the bound allows, or something was billed at another rate |
 | `unrecorded` | A call that nobody reserved: something else is using this gateway |
 
-A finding is cleared only by its full name, after its cause is written down: `reconcile --accept not-logged:<call id>`. It is then counted at
-the most it can have cost. There is no way to clear all of them at once.
+A finding is cleared only by its full name, after its cause is written down: `reconcile --accept not-logged:<call id>`. A call with two
+findings needs both named in one command. It is then counted at the most it can have cost; where another model or another rate was billed and
+the log shows no cost, that is the dearest call any listed model can make, about 2.37 USD. There is no way to clear all of them at once, and a
+later log does not clear one, except that a row or a cost that was missing may arrive.
 
 **The first paid call is a check in itself.** Whether the AI binding passes the call's id to the gateway's log could not be tested without
 paying. If it does not, the first `reconcile` reports `not-logged` and `unrecorded`, and generation stays stopped. That is the safe result,

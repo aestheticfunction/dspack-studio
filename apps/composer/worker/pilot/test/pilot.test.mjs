@@ -174,12 +174,18 @@ describe("revocation and rollback: what ended stays ended", () => {
     await start();
     await p.open();
     await p.act("close");
-    for (const change of ["UPDATE sessions SET state = 'open'", "DELETE FROM sessions"]) {
+    const again = "INSERT OR REPLACE INTO sessions SELECT id, person, purpose, model, limit_nanos, opened_at, expires_at, 'open', NULL, NULL FROM sessions";
+    for (const change of ["UPDATE sessions SET state = 'open'", "DELETE FROM sessions", again]) {
       await p.restart(ON, [["ledger.mjs", "  tend(now, workerOn = true) {", `  tend(now, workerOn = true) {\n    this.sql.exec("${change}");`]]);
       expect((await p.propose()).status).toBeGreaterThanOrEqual(500);
     }
     await p.restart(ON);
     refusedWith(await p.propose(), "session-closed", 403);
+    await p.act("revoke", { code: "P1" });
+    await p.restart(ON, [["ledger.mjs", "  tend(now, workerOn = true) {", `  tend(now, workerOn = true) {\n    this.sql.exec("INSERT OR REPLACE INTO people SELECT person, code, operator, NULL FROM people");`]]);
+    expect((await p.propose()).status).toBeGreaterThanOrEqual(500);
+    await p.restart(ON);
+    refusedWith(await p.propose(), "revoked", 403);
     expect(p.provider.calls).toHaveLength(0);
   });
 
@@ -322,6 +328,17 @@ describe("H-4: every limit, before the call", () => {
     expect(p.provider.calls).toHaveLength(0);
   });
 
+  it("a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone", async () => {
+    await start();
+    await p.open();
+    const user = { role: "user", content: "a form" };
+    const assistant = { role: "assistant", content: "{}" };
+    for (const messages of [[], [{ role: "user", content: "" }], [user, { role: "user", content: " \n" }], [assistant, user], [user, assistant]]) refusedWith(await p.propose(ONE, { ...REQUEST, messages }), "invalid-request", 400);
+    expect(p.provider.calls).toHaveLength(0);
+    // The shape of a refinement, and of a repair.
+    expect((await p.propose(ONE, { ...REQUEST, messages: [user, assistant, user] })).status).toBe(200);
+  });
+
   it("a session is bounded when it is opened: purpose, people, time, model and limit", async () => {
     await start();
     for (const over of [{ purpose: "other" }, { minutes: 181 }, { minutes: 0 }, { limitUsd: 4.01 }, { limitUsd: 0 }, { code: "one@example.test" }]) expect((await p.open(ONE, over)).json, JSON.stringify(over)).toEqual({ refused: "invalid-request" });
@@ -375,6 +392,17 @@ describe("provider failure: nothing is assumed to be free", () => {
     await new Promise((r) => setTimeout(r, 1200));
     expect((await p.status()).unclear).toMatchObject([{ why: "timeout" }]);
     refusedWith(await p.propose(), "paused", 503);
+  });
+
+  it("provider failure: a call whose turn comes after its request has ended is not made, and is held", async () => {
+    const late = ["worker.mjs", "      const { id, refused: code } = await ledger.reserve({", "      await new Promise((r) => setTimeout(r, 700));\n      const { id, refused: code } = await ledger.reserve({"];
+    await start({ edits: [["config.mjs", "timeoutMs: 45_000", "timeoutMs: 300"], late] });
+    await p.open();
+    const res = await p.propose(ONE, REQUEST, { headers: { "x-test-linger": "2000" } });
+    expect([res.status, res.json.error]).toEqual([502, "provider-unavailable"]);
+    await new Promise((r) => setTimeout(r, 1000));
+    expect(p.provider.calls).toHaveLength(0);
+    expect((await p.status()).unclear).toMatchObject([{ why: "timeout" }]);
   });
 
   it("provider failure: a call whose Worker died with it pauses the pilot once its time has passed", async () => {
@@ -481,6 +509,88 @@ describe("reconciliation: the ledger against the gateway's own accounting", () =
     await p.propose();
     expect((await p.act("reconcile", { entries: [] })).json).toEqual({ matched: 0, resolved: 0, waiting: 1, findings: [], paused: false });
     expect((await p.propose()).status).toBe(200);
+  });
+});
+
+describe("reconciliation: a finding is cleared by its name alone", () => {
+  const LATER = 6 * 60_000;
+  const kinds = (found) => found.findings.map((k) => k.split(":")[0]).sort();
+  const run = async (entries, accept) => (await p.act("reconcile", { entries, ...(accept ? { accept } : {}) })).json;
+  const called = async (reply) => {
+    await start();
+    await p.open();
+    if (reply) p.provider.reply = () => reply;
+    await p.propose();
+    p.provider.reply = () => ({ result: answer() });
+  };
+
+  it("reconciliation: a finding stands when a later log leaves the row out, or shows a better one", async () => {
+    const wrong = {
+      "cost-differs": () => p.log(undefined, () => ({ cost: 0.004 })),
+      "other-model": () => p.log(undefined, () => ({ model: "claude-sonnet-5.6" })),
+      "logged-twice": () => [...p.log(), ...p.log(undefined, () => ({ id: "again" }))],
+    };
+    for (const [finding, entries] of Object.entries(wrong)) {
+      await called();
+      expect(kinds(await run(entries())), finding).toEqual([finding]);
+      for (const next of [[], p.log()]) {
+        const found = await run(next);
+        expect([finding, kinds(found), found.paused, found.matched]).toEqual([finding, [finding], true, 0]);
+        refusedWith(await p.propose(), "paused", 503);
+      }
+      await p.stop();
+    }
+    p = undefined;
+  });
+
+  it("reconciliation: only what was missing from the log is answered by the log, once it is there and agrees", async () => {
+    await called();
+    await p.advance(LATER);
+    expect(kinds(await run([]))).toEqual(["not-logged"]);
+    expect(kinds(await run(p.log(undefined, () => ({ cost: undefined }))))).toEqual(["cost-not-logged"]);
+    expect(kinds(await run([]))).toContain("cost-not-logged");
+    expect(await run(p.log())).toEqual({ matched: 1, resolved: 0, waiting: 0, findings: [], paused: false });
+  });
+
+  it("reconciliation: every reason is listed, and one accepted does not clear another", async () => {
+    await called({ result: answer({ model: "claude-sonnet-5-6" }) });
+    await p.advance(LATER);
+    const found = await run([]);
+    expect(kinds(found)).toEqual(["not-logged", "other-model"]);
+    for (const one of found.findings) {
+      const still = await run([], [one]);
+      expect([kinds(still), still.paused]).toEqual([["not-logged", "other-model"], true]);
+    }
+    expect(await run([], found.findings)).toEqual({ matched: 0, resolved: 1, waiting: 0, findings: [], paused: false });
+  });
+
+  it("reconciliation: what is accepted counts at the most it can have cost, row by row", async () => {
+    const spent = async () => (await p.status()).spent.pilot.totalUsd;
+    const accepted = async (rows) => {
+      await p.advance(LATER);
+      const { findings } = await run(rows());
+      expect((await run(rows(), findings)).paused).toBe(false);
+      return spent();
+    };
+    const free = () => ({ cost: undefined });
+    // Two calls behind one reservation, neither with a cost: two reservations.
+    await called({ reject: { message: "socket closed" } });
+    const reserved = await reservedStill();
+    expect(await accepted(() => [...p.log(undefined, free), ...p.log(undefined, () => ({ id: "again", cost: undefined }))])).toBeCloseTo(2 * reserved, 9);
+    await p.stop();
+    // More than was reserved, by the provider's own report: that report's price, from the moment it is known.
+    await called({ result: answer({ usage: { input_tokens: 90_000, output_tokens: 8192 } }) });
+    const reported = (90_000 * 1050 + 8192 * 5250) / 1e9;
+    expect(await spent()).toBeCloseTo(reported, 9);
+    expect(await accepted(() => p.log(undefined, free))).toBeCloseTo(reported, 9);
+    await p.stop();
+    // Another model, or another rate, without a cost: the dearest call there is.
+    for (const over of [{ model: "claude-sonnet-5-6" }, { usage: { input_tokens: 10, output_tokens: 5, cache_creation_input_tokens: 900 } }]) {
+      await called({ result: answer(over) });
+      expect(await accepted(() => p.log(undefined, free))).toBeCloseTo((1_048_576 * 2100 + 16_384 * 10_500) / 1e9, 9);
+      await p.stop();
+    }
+    p = undefined;
   });
 });
 

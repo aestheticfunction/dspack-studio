@@ -227,6 +227,10 @@ describe("the operator's commands, against the pilot's Worker itself", () => {
     expect(await gatewayLog({ fetchImpl: ok, token: "t", accountId: "a", since })).toHaveLength(120);
     await expect(gatewayLog({ fetchImpl: async (url) => (page(url) === 2 ? new Response("{}", { status: 500 }) : ok(url)), token: "t", accountId: "a", since })).rejects.toThrow(/nothing was reconciled/);
     await expect(gatewayLog({ fetchImpl: ok, since })).rejects.toThrow(/CLOUDFLARE_API_TOKEN/);
+    for (const created_at of [undefined, "yesterday"]) {
+      const odd = async () => new Response(JSON.stringify({ success: true, result: [rows[0], { ...rows[1], created_at }] }));
+      await expect(gatewayLog({ fetchImpl: odd, token: "t", accountId: "a", since })).rejects.toThrow(/nothing was reconciled/);
+    }
   });
 
   it("a row's call is read from its metadata, given as text or as an object, and never guessed", () => {

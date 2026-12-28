@@ -30,9 +30,12 @@ CREATE TABLE IF NOT EXISTS findings (key TEXT PRIMARY KEY, nanos INTEGER, log TE
 CREATE TABLE IF NOT EXISTS acts (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, act TEXT NOT NULL, detail TEXT NOT NULL);
 CREATE TRIGGER IF NOT EXISTS session_ended_is_final BEFORE UPDATE ON sessions WHEN OLD.state <> 'open' BEGIN SELECT RAISE(ABORT, 'an ended session stays ended'); END;
 CREATE TRIGGER IF NOT EXISTS session_is_kept BEFORE DELETE ON sessions BEGIN SELECT RAISE(ABORT, 'sessions are kept'); END;
+CREATE TRIGGER IF NOT EXISTS session_is_not_replaced BEFORE INSERT ON sessions WHEN EXISTS (SELECT 1 FROM sessions WHERE id = NEW.id) BEGIN SELECT RAISE(ABORT, 'an ended session stays ended'); END;
 CREATE TRIGGER IF NOT EXISTS session_never_grows BEFORE UPDATE ON sessions WHEN NEW.expires_at > OLD.expires_at OR NEW.limit_nanos > OLD.limit_nanos BEGIN SELECT RAISE(ABORT, 'a session never grows'); END;
 CREATE TRIGGER IF NOT EXISTS revoked_is_final BEFORE UPDATE ON people WHEN OLD.revoked_at IS NOT NULL AND NEW.revoked_at IS NULL BEGIN SELECT RAISE(ABORT, 'a revoked person stays revoked'); END;
+CREATE TRIGGER IF NOT EXISTS person_is_not_replaced BEFORE INSERT ON people WHEN EXISTS (SELECT 1 FROM people WHERE person = NEW.person OR code = NEW.code) BEGIN SELECT RAISE(ABORT, 'a revoked person stays revoked'); END;
 CREATE TRIGGER IF NOT EXISTS person_is_kept BEFORE DELETE ON people BEGIN SELECT RAISE(ABORT, 'people are kept'); END;
+CREATE TRIGGER IF NOT EXISTS call_is_not_replaced BEFORE INSERT ON calls WHEN EXISTS (SELECT 1 FROM calls WHERE id = NEW.id) BEGIN SELECT RAISE(ABORT, 'calls are kept'); END;
 CREATE TRIGGER IF NOT EXISTS call_is_kept BEFORE DELETE ON calls BEGIN SELECT RAISE(ABORT, 'calls are kept'); END;
 `;
 
@@ -172,7 +175,9 @@ export class PilotLedger extends DurableObject {
       if (!call) return { settled: false };
       const { hold, served, inputTokens, outputTokens } = billed(call.model, call.input_bound, report);
       if (hold) {
-        this.sql.exec("UPDATE calls SET state = 'held', why = ?, served = ?, done_at = ? WHERE id = ?", hold, typeof served === "string" ? served.slice(0, 100) : null, now, id);
+        // Past its bound, the provider's own report is the least it cost.
+        const nanos = hold === "over-bound" ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(call.nanos, priceNanos(call.model, inputTokens, outputTokens))) : call.nanos;
+        this.sql.exec("UPDATE calls SET state = 'held', why = ?, nanos = ?, served = ?, done_at = ? WHERE id = ?", hold, nanos, typeof served === "string" ? served.slice(0, 100) : null, now, id);
         return { settled: false };
       }
       this.sql.exec(
@@ -261,8 +266,8 @@ export class PilotLedger extends DurableObject {
    *
    * A held or lost call takes the cost the gateway logged for a successful call, and keeps its whole reservation when
    * the log gives none: no failure is taken to be free. What cannot be explained is a finding, and while one stands
-   * nothing is generated. The operator clears a finding by naming it, and it is then counted at the most it can have
-   * cost. `entries` is every row of the pilot gateway's log since `status().logsSince`.
+   * nothing is generated. Every reason is its own finding. The operator clears a call by naming all of its findings, and
+   * it is then counted at the most it can have cost. `entries` is every row of the pilot gateway's log since `status().logsSince`.
    */
   async reconcile({ entries, accept = [] }) {
     return this.atomically((now) => {
@@ -280,35 +285,43 @@ export class PilotLedger extends DurableObject {
       }
 
       const check = (call, state, nanos, log) => this.sql.exec("UPDATE calls SET state = ?, nanos = ?, checked_at = ?, log = ? WHERE id = ?", state, nanos, now, log, call.id);
-      this.sql.exec("DELETE FROM findings WHERE key NOT LIKE 'unrecorded:%'");
       for (const call of this.all("SELECT * FROM calls WHERE checked_at IS NULL")) {
         if (call.state === "reserved" && call.lapses_at > now) continue;
         const rows = byCall.get(call.id) ?? [];
+        if (rows.length === 0 && now - (call.done_at ?? call.lapses_at) < LOG_DELAY_MS) {
+          tally.waiting += 1;
+          continue;
+        }
         const log = rows.map((e) => e.id).join(" ") || null;
         const cost = rows.length === 1 ? logged(rows[0]) : undefined;
         const settled = call.state === "settled";
-        let finding;
-        if (rows.length === 0) {
-          if (now - (call.done_at ?? call.lapses_at) < LOG_DELAY_MS) {
-            tally.waiting += 1;
-            continue;
-          }
-          finding = "not-logged";
-        } else if (rows.length > 1) finding = "logged-twice";
-        else if (BREACHES.includes(call.why)) finding = call.why;
-        else if (rows[0].model && !modelFor(call.model).family.test(rows[0].model)) finding = "other-model";
-        else if (cost !== undefined && cost > call.reserved_nanos + TOLERANCE_NANOS) finding = "over-bound";
-        else if (settled && cost === undefined) finding = "cost-not-logged";
-        else if (settled && Math.abs(cost - call.nanos) > TOLERANCE_NANOS) finding = "cost-differs";
 
-        if (!finding) {
+        // A finding stands until it is named, whatever a later log shows. Only what was missing from the log is answered by the log.
+        const key = (finding) => `${finding}:${call.id}`;
+        const found = new Set(this.all("SELECT key FROM findings WHERE key LIKE ?", `%:${call.id}`).map((f) => f.key.split(":")[0]));
+        if (rows.length > 0) found.delete("not-logged");
+        if (cost !== undefined) found.delete("cost-not-logged");
+        if (rows.length === 0) found.add("not-logged");
+        if (rows.length > 1) found.add("logged-twice");
+        if (BREACHES.includes(call.why)) found.add(call.why);
+        if (rows.some((e) => e.model && !modelFor(call.model).family.test(e.model))) found.add("other-model");
+        if (rows.some((e) => logged(e) > call.reserved_nanos + TOLERANCE_NANOS)) found.add("over-bound");
+        if (settled && rows.length === 1 && cost === undefined) found.add("cost-not-logged");
+        if (settled && cost !== undefined && Math.abs(cost - call.nanos) > TOLERANCE_NANOS) found.add("cost-differs");
+
+        this.sql.exec("DELETE FROM findings WHERE key LIKE ?", `%:${call.id}`);
+        if (found.size === 0) {
           check(call, settled ? "settled" : "resolved", settled ? call.nanos : (cost ?? call.reserved_nanos), log);
           tally[settled ? "matched" : "resolved"] += 1;
-        } else if (accept.includes(`${finding}:${call.id}`)) {
-          check(call, "resolved", Math.max(call.reserved_nanos, rows.reduce((sum, e) => sum + (logged(e) ?? 0), 0)), log);
-          this.note(now, "accept", { finding, call: call.id });
+        } else if ([...found].every((finding) => accept.includes(key(finding)))) {
+          // The most it can have cost: each provider call at its logged cost, or without one at the reservation, or what
+          // the provider reported past it; where another model or another rate was billed, at the dearest call there is.
+          const most = Math.max(call.reserved_nanos, call.nanos);
+          const unknown = found.has("other-model") || found.has("other-billing") ? Math.max(most, DEAREST_NANOS) : most;
+          check(call, "resolved", Math.max(most, (rows.length > 0 ? rows : [{}]).reduce((sum, e) => sum + (logged(e) ?? unknown), 0)), log);
+          for (const finding of found) this.note(now, "accept", { finding, call: call.id });
           tally.resolved += 1;
-        } else this.sql.exec("INSERT INTO findings (key, at) VALUES (?, ?)", `${finding}:${call.id}`, now);
+        } else for (const finding of found) this.sql.exec("INSERT INTO findings (key, at) VALUES (?, ?)", key(finding), now);
       }
       for (const f of this.all("SELECT * FROM findings WHERE key LIKE 'unrecorded:%'")) {
         if (!accept.includes(f.key)) continue;

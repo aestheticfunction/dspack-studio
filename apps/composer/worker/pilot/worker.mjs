@@ -31,6 +31,12 @@ class NotSent extends Error {
 }
 
 /**
+ * Whether a conversation has the form every listed model accepts; Composer sends no other. A provider's refusal of one
+ * proves no cost, so sending it would pause the pilot for everyone.
+ */
+const wellFormed = (messages) => messages.length > 0 && messages[0].role === "user" && messages.at(-1).role === "user" && messages.every((m) => m.content.trim() !== "");
+
+/**
  * The AI binding as callModel uses it, with each call reserved before it is sent and settled before its answer is
  * used. callModel's one retry on unusable output is a second call, so a second reservation. `finish` holds whatever
  * was never answered, a call that ran out of time included.
@@ -40,6 +46,8 @@ function meteredAi(env, { who, model, gateway }) {
   const spec = modelFor(model);
   const open = new Set();
   let declined = false;
+  // Why the request ended, once it has: the ledger may answer after its time is up, and then nothing may be sent.
+  let ended;
   return {
     get lastRequestHttpStatusCode() {
       return env.AI.lastRequestHttpStatusCode;
@@ -50,9 +58,13 @@ function meteredAi(env, { who, model, gateway }) {
     async run(_model, input) {
       if (declined) throw new NotSent("declined");
       const bound = inputBound(model, input);
-      if (bound === undefined) throw new NotSent("invalid-request");
+      if (bound === undefined || !wellFormed(input.messages)) throw new NotSent("invalid-request");
       const { id, refused: code } = await ledger.reserve({ who, on: hostedWindow(env, Date.now()).open, model, bound });
       if (!id) throw new NotSent(code ?? "unavailable");
+      if (ended) {
+        await ledger.hold({ id, why: ended });
+        throw new NotSent("unavailable");
+      }
       open.add(id);
       const raw = await env.AI.run(
         model,
@@ -66,6 +78,7 @@ function meteredAi(env, { who, model, gateway }) {
       return raw;
     },
     async finish(why) {
+      ended = why;
       for (const id of open) await ledger.hold({ id, why });
     },
   };
@@ -130,7 +143,8 @@ export async function pilotFetch(request, env, ctx) {
 
   if (!api) return env.ASSETS.fetch(request);
   if (url.pathname === "/api/propose") {
-    // Kept alive if the browser leaves, so that a call already paid for is still settled.
+    // Kept alive for a while if the browser leaves, so that a call already paid for is still settled. One that is cut
+    // off all the same stays reserved, and pauses the pilot when its time has passed.
     const work = propose(request, env, who);
     ctx.waitUntil(work.catch(() => {}));
     return work;

@@ -21,3 +21,18 @@ c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48  pstack/skills/
 42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d  pstack/skills/principle-test-behavior-not-implementation/SKILL.md
 47845d55b7fadc34205e7f58ed79188b14bd2110bf057cd48c65fd458d0cdb04  tstack/skills/full-stop/SKILL.md
 ```
+
+## What was applied, and where it shows
+
+| Text | Applied | Where |
+|---|---|---|
+| pstack `tdd` | **In part.** The harness, the page and the later ledger correction were written test first. The pilot Worker's first draft was not; its tests were then run against a Worker without the controls, and all failed | `outputs/h5-failing-first.txt`, `h7-failing-first.txt`, `pilot-failing-first.txt` |
+| gstack `gate-integrity` | No assertion, threshold, exclusion or gate was weakened, and no existing test file was edited except to add the new page test to a list. A control that made a test fail for another reason than its assertion was counted as missed until the test was corrected | `outputs/pilot-controls.txt`; the pull request's diff |
+| pstack `principle-separate-before-serializing-shared-state` | One owner of the shared state: every limit, session and hold is decided in one Durable Object's transactions, not coordinated between requests | `worker/pilot/ledger.mjs` |
+| pstack `principle-make-operations-idempotent` | Settling, holding, revoking and reconciling twice change nothing the second time. **Checking this found a defect:** a call the gateway logged twice was raised again at the next reconciliation after it had been explained. Corrected, with a test and a control | `ledger.mjs`, `reconcile` |
+| pstack `principle-boundary-discipline` | Tokens, configuration, request bodies, the provider's reports and the gateway's log rows are checked where they enter; inside, they are trusted | `access.mjs`, `config.mjs`, `operator.mjs`, `cost.mjs` |
+| pstack `principle-subtract-before-you-add` | One generation path and one price table, not two. No account system, dashboard or model manager | `worker.mjs`; `live/benchmark/pricing.ts` |
+| pstack `blast-radius` | The public Worker, its configuration, its artifact, its checks and its rollbacks were each listed and shown to be unchanged | `lib/pilot-deploy.test.mjs`; `outputs/default-artifact-same.txt` |
+| pstack `principle-prove-it-works` | The shipped Worker runs in Cloudflare's own runtime with signed tokens and storage on disk, not as mocked functions | `worker/pilot/test/harness.mjs` |
+| pstack `principle-test-behavior-not-implementation` | The pilot's tests speak HTTP to the Worker and count what reached the provider | `worker/pilot/test/pilot.test.mjs` |
+| tstack `full-stop` | Work ends at one draft pull request and one CI run | The brief, section 5 |

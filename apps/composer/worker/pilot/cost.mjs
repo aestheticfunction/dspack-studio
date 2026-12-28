@@ -68,7 +68,7 @@ export function billed(model, bound, raw) {
   const outputTokens = usage?.output_tokens;
   // An answer read at least one token and wrote at least one: a zero is a figure nobody counted.
   if (!count(inputTokens) || !count(outputTokens) || inputTokens === 0 || outputTokens === 0) return { hold: "usage-missing", served };
-  if (inputTokens > bound || outputTokens > spec.maxOutputTokens) return { hold: "over-bound", served };
+  if (inputTokens > bound || outputTokens > spec.maxOutputTokens) return { hold: "over-bound", served, inputTokens, outputTokens };
   // Billed at other rates, or on top, and never asked for by this Worker: cache reads and writes, server tools, a
   // priority tier, fast mode, a regional surcharge.
   const extra =

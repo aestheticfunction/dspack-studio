@@ -46,6 +46,7 @@ export async function gatewayLog({ fetchImpl = fetch, token, accountId, since })
     const res = await fetchImpl(`${API}/accounts/${accountId}/ai-gateway/gateways/${GATEWAYS[0]}/logs?per_page=${PER_PAGE}&page=${page}&order_by=created_at&order_by_direction=desc`, { headers: { authorization: `Bearer ${token}` } });
     const body = await res.json().catch(() => null);
     if (!res.ok || !body?.success || !Array.isArray(body.result)) throw new Error(`the gateway's log could not be read (${res.status}); nothing was reconciled`);
+    if (body.result.some((row) => !Number.isFinite(Date.parse(row.created_at)))) throw new Error("the gateway's log holds a row whose time cannot be read; nothing was reconciled");
     for (const row of body.result) if (Date.parse(row.created_at) >= since) rows.set(row.id, rowOf(row));
     if (body.result.length < PER_PAGE || body.result.some((row) => Date.parse(row.created_at) < since)) return [...rows.values()];
   }
