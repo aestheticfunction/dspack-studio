@@ -1,0 +1,24 @@
+block-bench live/dry-run.test.ts, at 0e343c52 (code tree of main e6f30935). vitest default test timeout 5000 ms unless the test sets its own. 4 cores.
+exit 0
+alone run 1 | tests 14 | failed 0 | slowest (ms): [(10085, 'passed', 'runs every cell prompt-major, logs each record, writes the summary and'), (9847, 'passed', 'records v2 in its manifest, scores the add and remove check as binding'), (5464, 'passed', 'sets the two encodings side by side per condition, and the ADR-B3 deci')]
+exit 0
+alone run 2 | tests 14 | failed 0 | slowest (ms): [(10156, 'passed', 'records v2 in its manifest, scores the add and remove check as binding'), (10151, 'passed', 'runs every cell prompt-major, logs each record, writes the summary and'), (5397, 'passed', 'sets the two encodings side by side per condition, and the ADR-B3 deci')]
+exit 0
+alone run 3 | tests 14 | failed 0 | slowest (ms): [(10419, 'passed', 'records v2 in its manifest, scores the add and remove check as binding'), (10202, 'passed', 'runs every cell prompt-major, logs each record, writes the summary and'), (5590, 'passed', 'sets the two encodings side by side per condition, and the ADR-B3 deci')]
+load average with 8 busy loops: 1.13 1.31 1.67
+exit 0
+load8 run 1 | tests 14 | failed 0 | slowest (ms): [(26508, 'passed', 'records v2 in its manifest, scores the add and remove check as binding'), (25731, 'passed', 'runs every cell prompt-major, logs each record, writes the summary and'), (12803, 'passed', 'sets the two encodings side by side per condition, and the ADR-B3 deci')]
+exit 0
+load8 run 2 | tests 14 | failed 0 | slowest (ms): [(26494, 'passed', 'records v2 in its manifest, scores the add and remove check as binding'), (25830, 'passed', 'runs every cell prompt-major, logs each record, writes the summary and'), (17134, 'passed', 'sets the two encodings side by side per condition, and the ADR-B3 deci')]
+exit 0
+load8 run 3 | tests 14 | failed 0 | slowest (ms): [(28412, 'passed', 'runs every cell prompt-major, logs each record, writes the summary and'), (24472, 'passed', 'records v2 in its manifest, scores the add and remove check as binding'), (13672, 'passed', 'sets the two encodings side by side per condition, and the ADR-B3 deci')]
+load loops stopped
+
+The test that ran out of time in CI run 49863271135 (dry-run.test.ts:41, the only test in the file with no budget of its own, so 5000 ms):
+  bb-alone-1.json 785 ms passed
+  bb-alone-2.json 776 ms passed
+  bb-alone-3.json 751 ms passed
+  bb-load8-1.json 2049 ms passed
+  bb-load8-2.json 2276 ms passed
+  bb-load8-3.json 1604 ms passed
+Not reproduced: 6 of 6 runs passed. Nothing was changed.

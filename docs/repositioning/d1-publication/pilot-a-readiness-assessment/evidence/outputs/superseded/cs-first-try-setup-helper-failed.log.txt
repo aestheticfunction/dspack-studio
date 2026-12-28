@@ -1,0 +1,93 @@
+
+Running 5 tests using 3 workers
+
+[1/5] [ra-0.9.1] › e2e/ra-cs.spec.ts:59:3 › CS5 one tab (control) on one project: a different composition's draft edited in each
+[2/5] [ra-0.9.1] › e2e/ra-cs.spec.ts:106:1 › CS2 two tabs on the same draft: an edit in each, an approval in one, a late edit in the other, a reload
+[3/5] [ra-0.9.1] › e2e/ra-cs.spec.ts:59:3 › CS1 two tabs on one project: a different composition's draft edited in each
+[ra-0.9.1] › e2e/ra-cs.spec.ts:106:1 › CS2 two tabs on the same draft: an edit in each, an approval in one, a late edit in the other, a reload
+{"build":"experimental, unmodified, at 0e343c52 (code tree of main e6f30935)","p":"CS2","project":"ra-0.9.1","steps":[{"step":"tab A names the example","draft":[{"version":1,"name":"Named in tab A","data":"Alpha","expect":"ok"}],"approved":[]},{"step":"tab B changes its data","draft":[{"version":1,"name":"Example","data":"Data from tab B","expect":"ok"}],"approved":[],"noticeB":null,"shownB":{"name":"Example","data":"Data from tab B"}},{"step":"tab A approves what it shows","draft":[],"approved":[{"version":1,"status":"approved","name":"Named in tab A","data":"Alpha"}]},{"step":"tab B, out of date, names the example","draft":[{"version":1,"name":"Named late in tab B","data":"Data from tab B","expect":"ok"}],"approved":[{"version":1,"status":"approved","name":"Named in tab A","data":"Alpha"}],"noticeB":null,"statusB":"Draft · not checked","refusalB":[]},{"step":"after tab B reloads","draft":[{"version":1,"name":"Named late in tab B","data":"Data from tab B","expect":"ok"}],"approved":[{"version":1,"status":"approved","name":"Named in tab A","data":"Alpha"}]}],"checksA":"Draft · checks pass","afterApproveA":{"status":"Approved on this device for A2UI 0.9.1","notice":"Approved on this device for A2UI 0.9.1: v1 can’t change now. Nothing is published."},"afterReloadB":{"status":"Approved on this device for A2UI 0.9.1","version":"1","notice":null}}
+
+[4/5] [ra-0.9.1] › e2e/ra-cs.spec.ts:152:1 › CS3 two tabs on one project's journeys: a different journey renamed in each
+[ra-0.9.1] › e2e/ra-cs.spec.ts:152:1 › CS3 two tabs on one project's journeys: a different journey renamed in each
+{"build":"experimental, unmodified, at 0e343c52 (code tree of main e6f30935)","p":"CS3","project":"ra-0.9.1","steps":[{"step":"as seeded","names":["flow.onboard: Bring a new customer on board","flow.states: Every state","flow.teammate-1: Bring a teammate on board","flow.teammate-2: Bring a teammate on board"]},{"step":"tab A renames the first journey","names":["flow.onboard: Onboard, renamed in tab A","flow.states: Every state","flow.teammate-1: Bring a teammate on board","flow.teammate-2: Bring a teammate on board"]},{"step":"tab B renames another journey","names":["flow.onboard: Bring a new customer on board","flow.states: States, renamed in tab B","flow.teammate-1: Bring a teammate on board","flow.teammate-2: Bring a teammate on board"]}],"shownA":"Onboard, renamed in tab A 3 steps"}
+
+[5/5] [ra-0.9.1] › e2e/ra-cs.spec.ts:176:1 › CS4 one tab: edits made faster than they are applied
+  1) [ra-0.9.1] › e2e/ra-cs.spec.ts:59:3 › CS5 one tab (control) on one project: a different composition's draft edited in each 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('new-composition-open')
+        - locator resolved to <button class="cl-tool" aria-haspopup="dialog" data-testid="new-composition-open">New composition…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+
+
+       at a6-3b.ts:27
+
+      25 |   await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+      26 |   if (!(await gallery.isVisible())) await page.getByTestId("empty-open-list").or(page.getByTestId("toggle-library")).click();
+    > 27 |   await page.getByTestId("new-composition-open").click();
+         |                                                  ^
+      28 |   await page.getByTestId("new-composition-name").fill(name);
+      29 |   // The first purpose this design system's contract offers (each system names its own intents).
+      30 |   const purpose = await page.getByTestId("new-composition-purpose").evaluate((el) => [...(el as HTMLSelectElement).options].find((o) => o.value && !o.disabled)?.value ?? "");
+        at newComposition (/home/user/dspack-studio/e2e/a6-3b.ts:27:50)
+        at /home/user/dspack-studio/e2e/ra-cs.spec.ts:63:5
+
+    Error Context: test-results/ra-cs-CS5-one-tab-control--5e193-tion-s-draft-edited-in-each-ra-0-9-1/error-context.md
+
+
+  2) [ra-0.9.1] › e2e/ra-cs.spec.ts:59:3 › CS1 two tabs on one project: a different composition's draft edited in each 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('new-composition-open')
+        - locator resolved to <button class="cl-tool" aria-haspopup="dialog" data-testid="new-composition-open">New composition…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+
+
+       at a6-3b.ts:27
+
+      25 |   await expect(gallery.or(page.getByTestId("empty-open-list")).or(page.getByTestId("toggle-library")).first()).toBeVisible({ timeout: 30_000 });
+      26 |   if (!(await gallery.isVisible())) await page.getByTestId("empty-open-list").or(page.getByTestId("toggle-library")).click();
+    > 27 |   await page.getByTestId("new-composition-open").click();
+         |                                                  ^
+      28 |   await page.getByTestId("new-composition-name").fill(name);
+      29 |   // The first purpose this design system's contract offers (each system names its own intents).
+      30 |   const purpose = await page.getByTestId("new-composition-purpose").evaluate((el) => [...(el as HTMLSelectElement).options].find((o) => o.value && !o.disabled)?.value ?? "");
+        at newComposition (/home/user/dspack-studio/e2e/a6-3b.ts:27:50)
+        at /home/user/dspack-studio/e2e/ra-cs.spec.ts:63:5
+
+    Error Context: test-results/ra-cs-CS1-two-tabs-on-one--202b8-tion-s-draft-edited-in-each-ra-0-9-1/error-context.md
+
+
+[ra-0.9.1] › e2e/ra-cs.spec.ts:176:1 › CS4 one tab: edits made faster than they are applied
+{"build":"experimental, unmodified, at 0e343c52 (code tree of main e6f30935)","p":"CS4","project":"ra-0.9.1","pressedInMs":124,"storedImmediately":{"name":"Example","data":"Alpha","expect":"ok"},"storedWhenQuiet":{"name":"Fast name","data":"Fast data","expect":"refused"},"examples":["example","new-example"]}
+
+  2 failed
+    [ra-0.9.1] › e2e/ra-cs.spec.ts:59:3 › CS1 two tabs on one project: a different composition's draft edited in each 
+    [ra-0.9.1] › e2e/ra-cs.spec.ts:59:3 › CS5 one tab (control) on one project: a different composition's draft edited in each 
+  3 passed (25.8s)

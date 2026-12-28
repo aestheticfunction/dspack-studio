@@ -1,0 +1,38 @@
+# Item 1, read on 2026-12-28T00:25:16Z at 0e343c52
+## reporter / trace / screenshot / video / outputDir in every Playwright config
+playwright.composer-agent-experimental.config.ts:14: * One worker, no retries, as in the agent-mode suite: every test writes real files through a single-session agent.
+playwright.composer-agent-experimental.config.ts:23:  retries: 0,
+playwright.composer-agent.config.ts:16: * One worker, no retries: every spec mutates real files through a
+playwright.composer-agent.config.ts:30:  retries: 0,
+playwright.composer-experimental.config.ts:21:  retries: 0,
+playwright.composer-local.config.ts:22:  retries: 0,
+playwright.composer-local.config.ts:27:    trace: "off",
+playwright.composer-production.config.ts:16:  retries: 1,
+playwright.composer-smoke.config.ts:27:  retries: process.env.CI ? 1 : 0,
+playwright.config.ts:17:  retries: 0,
+playwright.production.config.ts:16:  retries: 1,
+## upload steps in the workflows
+.github/workflows/ci.yml:102:        uses: actions/upload-artifact@v4
+.github/workflows/ci.yml-103-        with:
+.github/workflows/ci.yml-104-          name: playwright-report
+.github/workflows/ci.yml-105-          path: playwright-report/
+.github/workflows/ci.yml-106-          retention-days: 7
+.github/workflows/ci.yml-107-
+.github/workflows/ci.yml-108-  # Every merge to main is deployed to production by Cloudflare Workers Builds, outside this repository's
+--
+.github/workflows/deploy-composer.yml:85:        uses: actions/upload-artifact@v4
+.github/workflows/deploy-composer.yml-86-        with:
+.github/workflows/deploy-composer.yml-87-          name: deploy-composer-playwright-report
+.github/workflows/deploy-composer.yml-88-          path: playwright-report/
+.github/workflows/deploy-composer.yml-89-          retention-days: 7
+--
+.github/workflows/deploy-exhibit.yml:78:        uses: actions/upload-artifact@v4
+.github/workflows/deploy-exhibit.yml-79-        with:
+.github/workflows/deploy-exhibit.yml-80-          name: deploy-exhibit-playwright-report
+.github/workflows/deploy-exhibit.yml-81-          path: playwright-report/
+.github/workflows/deploy-exhibit.yml-82-          retention-days: 7
+## after this assessment's own failing probe runs (default reporter, as in CI's configs: none set)
+ls: cannot access 'playwright-report': No such file or directory
+test-results holds:
+test-results
+test-results/.last-run.json

@@ -1,0 +1,7 @@
+# RO-2: where the animation frames fall around the busy words (the review's instrumented probe's own rows)
+alone: 40 runs; frames of the probe's second loop falling inside the busy words: [1, 2] (runs with none: 0)
+   from the busy words to the next frame, ms: min 0.2, median 5.3, max 15.0
+   from the last frame inside to the end of the busy words, ms: min 4.4, median 5.2, max 6.8
+under load: 60 runs; frames of the probe's second loop falling inside the busy words: [1, 2] (runs with none: 0)
+   from the busy words to the next frame, ms: min 0.1, median 4.9, max 14.9
+   from the last frame inside to the end of the busy words, ms: min 1.2, median 6.5, max 16.6
