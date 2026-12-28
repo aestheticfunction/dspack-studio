@@ -436,7 +436,11 @@ describe("reconciliation: the ledger against the gateway's own accounting", () =
       // An unrelated or a blanket acceptance clears nothing.
       expect((await p.act("reconcile", { entries: entries(), accept: ["all", `${finding}:other`] })).json.paused).toBe(true);
       expect((await p.act("reconcile", { entries: entries(), accept: found.findings })).json).toMatchObject({ findings: [], paused: false });
-      expect((await p.status()).spent.pilot.totalUsd, finding).toBeGreaterThan(before);
+      const counted = (await p.status()).spent.pilot.totalUsd;
+      expect(counted, finding).toBeGreaterThan(before);
+      // The gateway still lists the same rows the next time. What was explained once is not asked again, or counted twice.
+      expect((await p.act("reconcile", { entries: entries() })).json, finding).toEqual({ matched: 0, resolved: 0, waiting: 0, findings: [], paused: false });
+      expect((await p.status()).spent.pilot.totalUsd, finding).toBe(counted);
       expect((await p.propose()).status, finding).toBe(200);
       expect(p.provider.calls).toHaveLength(2);
       await p.stop();

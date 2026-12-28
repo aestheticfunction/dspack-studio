@@ -146,7 +146,7 @@ export async function pilot({ vars = {}, edits = [], entry = process.env.PILOT_E
       await boot(nextVars, nextEdits);
     },
     /** Rows of the gateway's log for these calls, as the operator's script sends them. */
-    log: (which = calls, over = () => ({})) => which.map((call, i) => ({ id: `log-${call.options.gateway.metadata.call}`, at: new Date(now()).toISOString(), model: "claude-haiku-4.5", status: 200, cost: (1000 * 1 + 500 * 5) / 1e6, call: call.options.gateway.metadata.call, ...over(call, i) })),
+    log: (which = calls, over = () => ({})) => which.map((call, i) => ({ id: `log-${call.options.gateway.metadata.call}`, at: new Date(now()).toISOString(), model: "anthropic/claude-haiku-4.5", status: 200, cost: (1000 * 1 + 500 * 5) / 1e6, call: call.options.gateway.metadata.call, ...over(call, i) })),
     /** Every byte the runtime stored. */
     stored() {
       const files = [];

@@ -266,7 +266,8 @@ export class PilotLedger extends DurableObject {
    */
   async reconcile({ entries, accept = [] }) {
     return this.atomically((now) => {
-      const known = (log) => this.one("SELECT 1 AS yes FROM calls WHERE log = ?", log) !== undefined;
+      // A call keeps every row that was compared with it, separated by spaces: a gateway may log one twice.
+      const known = (log) => this.one("SELECT 1 AS yes FROM calls WHERE instr(' ' || log || ' ', ' ' || ? || ' ') > 0", log) !== undefined;
       const logged = (e) => (e.status >= 200 && e.status < 300 && typeof e.cost === "number" && Number.isFinite(e.cost) && e.cost > 0 ? loggedNanos(e.cost) : undefined);
       const tally = { matched: 0, resolved: 0, waiting: 0 };
       const byCall = new Map();

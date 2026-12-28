@@ -71,6 +71,7 @@ const CONTROLS = [
   // Reconciliation
   ["reconciliation: any cost agrees", R, "reconciliation: a cost that differs", ["ledger.mjs", 'finding = "cost-differs";', "finding = undefined;"]],
   ["reconciliation: a call nobody reserved is ignored", R, "reconciliation: a cost that differs", ["ledger.mjs", "else this.sql.exec(\"INSERT INTO findings (key, nanos, log, day, at)", "else if (false) this.sql.exec(\"INSERT INTO findings (key, nanos, log, day, at)"]],
+  ["reconciliation: only a call logged once is remembered", R, "reconciliation: a cost that differs", ["ledger.mjs", "instr(' ' || log || ' ', ' ' || ? || ' ') > 0", "log = ?"]],
   ["reconciliation: an unlisted call is forgotten", R, "reconciliation: a cost that differs", ["ledger.mjs", 'finding = "not-logged";', "continue;"]],
   ["reconciliation: a finding stops nothing", R, "reconciliation: a cost that differs", ["ledger.mjs", 'this.one("SELECT 1 AS yes FROM findings LIMIT 1") !== undefined || ', ""]],
   ["reconciliation: a failure without a logged cost is free", R, "reconciliation: a held call", ["ledger.mjs", "(cost ?? call.reserved_nanos)", "(cost ?? 0)"]],

@@ -13,7 +13,7 @@ const email = (value) => (text(value, 254)?.includes("@") ? value.trim().toLower
 
 /** One row of the gateway's log, less everything that is not needed; undefined when it cannot be read. */
 function entryOf(row) {
-  const id = text(row?.id, 100);
+  const id = typeof row?.id === "string" && /^\S{1,100}$/.test(row.id) ? row.id : undefined;
   const at = Date.parse(row?.at);
   if (!id || !Number.isFinite(at)) return undefined;
   return { id, at, model: text(row.model, 100), status: number(row.status) ?? 0, cost: number(row.cost), call: text(row.call, 100) };
