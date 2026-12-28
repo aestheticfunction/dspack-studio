@@ -1,0 +1,8 @@
+Running 1 test using 1 worker
+1 first document, one=confirm: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document i0ko, from the cache: false, why not: null
+2 the address opened again in the same tab, before an edit: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document 21qi, from the cache: false, why not: null
+3 two=empty there: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document 21qi, from the cache: false, why not: null
+4 Back, before an edit: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document i0ko, from the cache: true, why not: null
+5 none=ready there: {"three":"","two":"","one":"confirm","none":"ready","confirm":""} | document i0ko, from the cache: true, why not: null
+  ✓  1 [composer-experimental] › e2e/zz-scratch-one-tab.spec.ts:5:1 › one tab (18.6s)
+  1 passed (19.1s)

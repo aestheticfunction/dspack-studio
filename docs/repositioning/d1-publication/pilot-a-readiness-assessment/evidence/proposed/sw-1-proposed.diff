@@ -1,0 +1,35 @@
+diff --git a/apps/composer/experimental/workspace/authoring.ts b/apps/composer/experimental/workspace/authoring.ts
+index 69eb18d8..8218ac9f 100644
+--- a/apps/composer/experimental/workspace/authoring.ts
++++ b/apps/composer/experimental/workspace/authoring.ts
+@@ -93,6 +93,19 @@ function storedDefinitionOf(id: string, store: KeyValueStore | null): boolean {
+   return drafts.value.drafts.some((d) => d.id === id) || versions.value.approved.some((c) => c.id === id);
+ }
+ 
++/**
++ * SW-1 (proposed): every drafts writer stores every draft this page holds. When the stored drafts are no longer the ones
++ * this page read or last wrote, another tab or window wrote them since, and storing this page's copy would put that
++ * tab's saved work back as it was. The write is refused instead, with reload guidance, and nothing is written. A record
++ * that cannot be read is left to the gate, as below.
++ */
++const changedElsewhere = (loaded: LoadedLibrary) => `${whose(loaded)} compositions changed in another tab or window after this page loaded. Reload the page to see what is saved`;
++function draftsChangedElsewhere(loaded: LoadedLibrary, store: KeyValueStore): boolean {
++  const now = readRecord("drafts", store);
++  if (now.status !== "ok" && now.status !== "missing") return false;
++  return JSON.stringify(now.status === "ok" ? now.value.drafts : []) !== JSON.stringify(draftsToStore(loaded, loaded.stored.drafts));
++}
++
+ /**
+  * A6.3a corrections (L-4): an ordinary write (an edit, a new draft, an approval) stores every draft this page holds.
+  * If one of them was made from a block and the stored record no longer holds that same entry (another tab discarded it,
+@@ -104,7 +117,9 @@ function storedDefinitionOf(id: string, store: KeyValueStore | null): boolean {
+  */
+ export function staleDrafts(loaded: LoadedLibrary, drafts: readonly CompositionDefinition[], store: KeyValueStore | null): string | null {
+   const held = loaded.stored.promotions ?? [];
+-  if (!store || held.length === 0) return null;
++  if (!store) return null;
++  if (draftsChangedElsewhere(loaded, store)) return changedElsewhere(loaded);
++  if (held.length === 0) return null;
+   const now = readRecord("promotions", store);
+   if (now.status !== "ok" && now.status !== "missing") return null;
+   const stored = now.status === "ok" ? now.value.promoted : [];

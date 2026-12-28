@@ -1,0 +1,8 @@
+gap 0 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+gap 20 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+gap 40 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+gap 60 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+gap 100 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+gap 150 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+gap 250 ms, two ArrowDowns (shown/stored): empty/empty empty/empty empty/empty empty/empty empty/empty empty/empty
+  1 passed (55.2s)

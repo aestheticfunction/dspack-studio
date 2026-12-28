@@ -1,0 +1,5 @@
+diff -r /home/user/dspack-studio/apps/composer/experimental/shell/project-chip.tsx apps/composer/experimental/shell/project-chip.tsx
+59c59
+<     if (projectId) exampleReceipts.within(`project:${projectId}`);
+---
+>     void exampleReceipts;

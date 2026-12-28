@@ -1,0 +1,24 @@
+== pr, run 52132138020
+Composer units: 2502 passed (2502)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 2263 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 97 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0417, overview 1.6713
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+all units: 4681 passed
+== main, run 52168374643
+Composer units: 2502 passed (2502)
+pnpm exec playwright test: 4 skipped, 109 passed
+pnpm exec playwright test --config playwright.composer-smoke.config.ts: 294 passed
+pnpm exec playwright test --config playwright.composer-agent.config.ts: 91 passed
+pnpm exec playwright test --config playwright.composer-experimental.config.ts: 5 skipped, 2263 passed
+pnpm exec playwright test --config playwright.composer-local.config.ts: 97 passed
+pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts: 10 passed
+check-default-artifact: 30 files clean of 138 markers
+V5 budget ratio: strip 1.0377, overview 1.6661
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+all units: 4681 passed

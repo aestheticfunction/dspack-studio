@@ -1,0 +1,168 @@
+{
+ "build": "candidate",
+ "where": "sample",
+ "a2ui": "0.9.1",
+ "states": [
+  "",
+  "confirm",
+  "empty",
+  "ready"
+ ],
+ "state": [
+  {
+   "chosenByPointer": "confirm",
+   "shownAfter": "confirm",
+   "storedAfter": "confirm",
+   "kept": true,
+   "tries": 1
+  },
+  {
+   "chosenByPointer": "empty",
+   "shownAfter": "empty",
+   "storedAfter": "empty",
+   "kept": true,
+   "tries": 4
+  },
+  {
+   "chosenByPointer": "",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": true,
+   "tries": 1
+  }
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "chosenByPointer": "rule.alertdialog-action-label-specific",
+   "shownAfter": "rule.alertdialog-action-label-specific",
+   "storedAfter": "rule.alertdialog-action-label-specific",
+   "kept": true,
+   "tries": 4
+  },
+  {
+   "chosenByPointer": "rule.alertdialog-carries-content",
+   "shownAfter": "rule.alertdialog-carries-content",
+   "storedAfter": "rule.alertdialog-carries-content",
+   "kept": true,
+   "tries": 1
+  }
+ ],
+ "ruleCleared": null
+}
+{
+ "build": "main",
+ "where": "sample",
+ "a2ui": "0.9.1",
+ "states": [
+  "",
+  "confirm",
+  "empty",
+  "ready"
+ ],
+ "state": [
+  {
+   "chosenByPointer": "confirm",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": false,
+   "tries": 1
+  },
+  {
+   "chosenByPointer": "empty",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": false,
+   "tries": 4
+  }
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "chosenByPointer": "rule.alertdialog-action-label-specific",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog",
+   "kept": false,
+   "tries": 4
+  },
+  {
+   "chosenByPointer": "rule.alertdialog-carries-content",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog",
+   "kept": false,
+   "tries": 1
+  }
+ ],
+ "ruleCleared": null
+}
+{
+ "build": "candidate",
+ "where": "shadcn",
+ "a2ui": "0.9.1",
+ "states": [
+  "",
+  "start"
+ ],
+ "state": [
+  {
+   "chosenByPointer": "start",
+   "shownAfter": "start",
+   "storedAfter": "start",
+   "kept": true,
+   "tries": 1
+  },
+  {
+   "chosenByPointer": "",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": true,
+   "tries": 1
+  }
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "chosenByPointer": "rule.button-no-interactive-descendants",
+   "notReached": true,
+   "tries": 11
+  },
+  {
+   "chosenByPointer": "rule.alertdialog-requires-cancel",
+   "notReached": true,
+   "tries": 10
+  }
+ ],
+ "ruleCleared": null
+}
+{
+ "build": "main",
+ "where": "shadcn",
+ "a2ui": "0.9.1",
+ "states": [
+  "",
+  "start"
+ ],
+ "state": [
+  {
+   "chosenByPointer": "start",
+   "shownAfter": "",
+   "storedAfter": null,
+   "kept": false,
+   "tries": 1
+  }
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "chosenByPointer": "rule.button-no-interactive-descendants",
+   "notReached": true,
+   "tries": 11
+  },
+  {
+   "chosenByPointer": "rule.alertdialog-requires-cancel",
+   "notReached": true,
+   "tries": 10
+  }
+ ],
+ "ruleCleared": null
+}

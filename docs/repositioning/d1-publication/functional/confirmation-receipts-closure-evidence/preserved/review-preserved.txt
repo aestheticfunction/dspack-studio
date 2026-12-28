@@ -1,0 +1,6 @@
+checked (UTC): 2026-12-27T22:42:57Z
+recoverable-removals-review: tree here 1112c3ac082a3ed32575b4a3e554702617d78495, on the review branch at bd09dd84 1112c3ac082a3ed32575b4a3e554702617d78495
+  checksums 72 of 72
+The two pull request job logs in its ci/, downloaded again from GitHub before this record was written:
+019115102e1ed658e67944194f723e119c4a1892c964610e559f51b309884ec8  passing-52132138020-protocol-p0.log  byte-identical
+7754f26dfae9d10e50bbebd0085e4895de2a374d90070e1efb3262a14ea92eb0  passing-52132138020-test.log  byte-identical

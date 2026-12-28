@@ -1,0 +1,37 @@
+Running 5 tests using 1 worker
+== same address typed again
+first document, one=confirm: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document h9jk, from the cache: false, why not: null
+   history 2 of 2
+   history 2 of 2
+two=empty there: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document cf7f, from the cache: false, why not: null
+   Back from here leaves Composer for what was open before it
+  ✓  1 [composer-experimental] › e2e/zz-scratch-one-tab.spec.ts:5:206 › one tab: same address typed again (11.2s)
+== reloaded
+first document, one=confirm: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document rs2m, from the cache: false, why not: null
+   history 2 of 2
+   history 2 of 2
+two=empty there: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document 89i3, from the cache: false, why not: null
+  ✓  2 [composer-experimental] › e2e/zz-scratch-one-tab.spec.ts:5:206 › one tab: reloaded (11.3s)
+== another page, then Back
+first document, one=confirm: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document nshc, from the cache: false, why not: null
+   history 2 of 2
+back in Composer: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document nshc, from the cache: true, why not: null
+two=empty there: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document nshc, from the cache: true, why not: null
+  ✓  3 [composer-experimental] › e2e/zz-scratch-one-tab.spec.ts:5:206 › one tab: another page, then Back (15.5s)
+== another page, Composer opened again, Back twice
+first document, one=confirm: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document wf0g, from the cache: false, why not: null
+   history 2 of 2
+   history 4 of 4
+Composer opened again after another page, two=empty there: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document xry7, from the cache: false, why not: null
+Back twice, before an edit: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document wf0g, from the cache: true, why not: null
+none=ready there: {"three":"","two":"","one":"confirm","none":"ready","confirm":""} | document wf0g, from the cache: true, why not: null
+  ✓  4 [composer-experimental] › e2e/zz-scratch-one-tab.spec.ts:5:206 › one tab: another page, Composer opened again, Back twice (22.6s)
+== another page, Composer opened again, Back twice, reloaded first
+first document, one=confirm: {"three":"","two":"","one":"confirm","none":"","confirm":""} | document xgv4, from the cache: false, why not: null
+   history 2 of 2
+   history 4 of 4
+Composer opened again after another page, two=empty there: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document zaim, from the cache: false, why not: null
+Back twice, before an edit: {"three":"","two":"empty","one":"confirm","none":"","confirm":""} | document xgv4, from the cache: true, why not: null
+none=ready there: {"three":"","two":"empty","one":"confirm","none":"ready","confirm":""} | document h8um, from the cache: false, why not: null
+  ✓  5 [composer-experimental] › e2e/zz-scratch-one-tab.spec.ts:5:206 › one tab: another page, Composer opened again, Back twice, reloaded first (27.2s)
+  5 passed (1.5m)

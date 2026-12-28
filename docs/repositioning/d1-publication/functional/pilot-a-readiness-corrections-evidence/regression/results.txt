@@ -1,0 +1,93 @@
+The runners' own counts. The artifacts are the candidate's (8ccb4eb5). Trace off, no retries, this container's browser.
+
+== new-cand-composer-experimental: the new specs and the receipts' spec, A2UI 0.9.1
+Running 83 tests using 2 workers
+  83 passed (4.5m)
+== new-cand-composer-experimental-a2ui-1.0: the same, A2UI 1.0
+Running 83 tests using 2 workers
+  83 passed (4.5m)
+== experimental-all: the whole experimental suite, A2UI 0.9.1 (1,409 tests listed)
+Running 2304 tests using 3 workers
+  passed at 0.9.1: 1404; failed: 0; one of 1.0's had begun and passed; stopped on purpose, so the runner printed no total
+== last-five: the five of those still running when it was stopped before 1.0's half
+Running 5 tests using 1 worker
+  5 passed (27.6s)
+== around-10: the specs around the change, A2UI 1.0: a3-corrections, a4-data-fields, a5-agents, a5-lifecycle, inspector-safety, interaction-readiness, interaction, v6e
+Running 295 tests using 3 workers
+  295 passed (15.5m)
+== local: the local-only suite
+Running 97 tests using 1 worker
+  97 passed (9.1m)
+== agent-experimental: the real-agent suite
+Running 10 tests using 1 worker
+  10 passed (1.1m)
+== agent: the agent-mode suite
+Running 91 tests using 1 worker
+  91 passed (3.6m)
+== smoke: the smoke suite (the default artifact)
+Running 294 tests using 2 workers
+  294 passed (12.7m)
+
+== under load: the new tests and two older ones, twice over, 4 workers, eight busy loops on four cores
+  40 passed (1.1m)
+
+== unit tests
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:  Test Files  20 passed (20)
+packages/block-bench test:       Tests  305 passed (305)
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:  Test Files  126 passed (126)
+apps/composer test:       Tests  2508 passed (2508)
+
+== type checks
+packages/a2ui-versions typecheck: Done
+packages/contracts typecheck: Done
+packages/agui-bridge typecheck: Done
+packages/a2ui-ingest typecheck: Done
+packages/composer-core typecheck: Done
+packages/replay typecheck: Done
+packages/astryx-renderers typecheck: Done
+packages/wireframe-renderers typecheck: Done
+packages/shadcn-renderers typecheck: Done
+packages/block-bench typecheck: Done
+apps/authority typecheck: Done
+packages/worker-runtime typecheck: Done
+packages/scenarios typecheck: Done
+packages/shadcn-form-renderers typecheck: Done
+apps/composer-runner typecheck: Done
+apps/agent typecheck: Done
+apps/web typecheck: Done
+apps/composer typecheck: Done
+
+== build guards
+check-default-artifact: 30 files clean of 138 markers
+check-experimental-deploy: configs and artifact pass
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none

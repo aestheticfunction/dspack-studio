@@ -1,0 +1,30 @@
+diff --git a/apps/composer/experimental/workspace/editors.tsx b/apps/composer/experimental/workspace/editors.tsx
+index c3a8bb49..ea44a53a 100644
+--- a/apps/composer/experimental/workspace/editors.tsx
++++ b/apps/composer/experimental/workspace/editors.tsx
+@@ -426,7 +426,11 @@ function ExampleEditor({ definition, scenario, edit, contract, ruleLabel, name,
+             <label className="cl-field__label" htmlFor={ruleId}>
+               The rule that refuses it
+             </label>
+-            <select id={ruleId} className="af-select cl-input" value={scenario.refusedBy ?? ""} onChange={(e) => void run((s) => void (s.refusedBy = e.target.value))} data-testid="expect-rule">
++            <select id={ruleId} className="af-select cl-input" value={scenario.refusedBy ?? ""} onChange={(e) => {
++                // RR-N1: the choice is read at the event. The edit is queued, and by the time it runs the page has put the field's old value back.
++                const rule = e.target.value;
++                void run((s) => void (s.refusedBy = rule));
++              }} data-testid="expect-rule">
+               {refusalOptions(contract).map((o) => (
+                 <option key={o.value} value={o.value}>
+                   {ruleLabel(o.value)}
+@@ -440,7 +444,11 @@ function ExampleEditor({ definition, scenario, edit, contract, ruleLabel, name,
+         <label className="cl-field__label" htmlFor={stateId}>
+           State
+         </label>
+-        <select id={stateId} className="af-select cl-input" value={scenario.state ?? ""} onChange={(e) => void run((s) => void (e.target.value ? (s.state = e.target.value) : delete s.state))} data-testid="example-state">
++        <select id={stateId} className="af-select cl-input" value={scenario.state ?? ""} onChange={(e) => {
++            // RR-N1: read at the event, as above.
++            const state = e.target.value;
++            void run((s) => void (state ? (s.state = state) : delete s.state));
++          }} data-testid="example-state">
+           <option value="">Chosen by the data</option>
+           {definition.states.map((st) => (
+             <option key={st.id} value={st.id}>

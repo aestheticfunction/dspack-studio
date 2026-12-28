@@ -1,0 +1,11 @@
+
+Running 6 tests using 2 workers
+
+[1/6] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 0 ms apart, at one place, before the removal is applied
+[2/6] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 3 times, 40 ms apart, at one place, before the removal is applied
+[3/6] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 6 times, 100 ms apart, at one place, before the removal is applied
+[4/6] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 250 ms apart, at one place, before the removal is applied
+[5/6] [rv-0.9.1] › e2e/rv-contract.spec.ts:92:1 › G1b an edit applied late: two different Removes pressed in one step take those two examples, by their ids
+[6/6] [rv-0.9.1] › e2e/rv-contract.spec.ts:523:1 › G6 RR-N1: an example's State field, and the fields beside it, in the Examples editor
+  6 passed (21.9s)
+exit 0

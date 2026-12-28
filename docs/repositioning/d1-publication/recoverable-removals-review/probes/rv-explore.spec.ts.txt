@@ -1,0 +1,17 @@
+import { expect, test } from "./a2ui-version";
+import { sample, sampleDraft, settled } from "./confirmations";
+import { draftFrom, showInspector, chooseVersion } from "./workspace";
+test("explore", async ({ page }) => {
+  await sample(page, "1440x900");
+  for (const from of [1, 3, 4]) {
+    await chooseVersion(page, from).catch(() => {});
+  }
+  await draftFrom(page, 1);
+  await settled(page);
+  const d = await sampleDraft(page);
+  console.log(JSON.stringify({ v: d.version, states: d.states.map((s: any) => s.id), data: d.data.map((f: any) => f.name), scenarios: d.scenarios.map((s: any) => ({ id: s.id, title: s.title, state: s.state, expect: s.expect, refusedBy: s.refusedBy, keys: Object.keys(s.data) })) }));
+  await showInspector(page);
+  await page.getByTestId("tab-examples").click();
+  console.log(await page.getByTestId("examples-list").innerText());
+  console.log(await page.evaluate(() => Object.keys(localStorage)));
+});

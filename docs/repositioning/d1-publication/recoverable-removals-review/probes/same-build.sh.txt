@@ -1,0 +1,13 @@
+#!/bin/bash
+# The default artifact of the candidate and of main, both built in one folder, so that nothing derived from the folder's path differs.
+cd /tmp/claude-0/s/952493442990/scratchpad/mut
+cp -r apps/composer/out-experimental /tmp/claude-0/s/952493442990/scratchpad/out/mut-out-experimental-kept 2>/dev/null
+git checkout -- . && git status --porcelain | grep -v '^??' > /tmp/claude-0/s/952493442990/scratchpad/out/same-status-cand.txt
+git rev-parse HEAD > /tmp/claude-0/s/952493442990/scratchpad/out/same-cand.head
+(cd apps/composer && rm -rf out .next && pnpm run build) > /tmp/claude-0/s/952493442990/scratchpad/out/same-build-cand.log 2>&1; echo "cand build exit $?" > /tmp/claude-0/s/952493442990/scratchpad/out/same.progress
+rm -rf /tmp/claude-0/s/952493442990/scratchpad/same-cand-out && cp -r apps/composer/out /tmp/claude-0/s/952493442990/scratchpad/same-cand-out
+git checkout --detach efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e > /dev/null 2>&1
+git rev-parse HEAD > /tmp/claude-0/s/952493442990/scratchpad/out/same-main.head
+(cd apps/composer && rm -rf out .next && pnpm run build) > /tmp/claude-0/s/952493442990/scratchpad/out/same-build-main.log 2>&1; echo "main build exit $?" >> /tmp/claude-0/s/952493442990/scratchpad/out/same.progress
+rm -rf /tmp/claude-0/s/952493442990/scratchpad/same-main-out && cp -r apps/composer/out /tmp/claude-0/s/952493442990/scratchpad/same-main-out
+echo done >> /tmp/claude-0/s/952493442990/scratchpad/out/same.progress

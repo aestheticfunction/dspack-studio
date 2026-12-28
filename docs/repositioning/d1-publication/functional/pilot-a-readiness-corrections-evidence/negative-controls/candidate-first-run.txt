@@ -1,0 +1,11 @@
+
+Running 6 tests using 3 workers
+
+  ✓  1 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (5.4s)
+  ✓  2 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (5.4s)
+  ✓  3 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (5.5s)
+  ✓  5 [composer-experimental] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.7s)
+  ✓  6 [composer-experimental] › e2e/composer-receipts.spec.ts:1009:1 › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (4.8s)
+  ✓  4 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (5.4s)
+
+  6 passed (11.9s)

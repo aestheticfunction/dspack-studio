@@ -216,9 +216,21 @@ describe("V6c: rules and behaviour", () => {
     expect(everyScreenRules(contract).map((r) => r.id)).toContain("rule.no-toaster-in-surface");
   });
 
-  it("behaviour: a field collects, a button sends, a native form control is shown not operable, a badge presents", () => {
+  it("behaviour: a field collects where a composition can take typed input from it, and otherwise can be typed into and no more (PA-3)", () => {
+    // Astryx's text-input is the one component typed input can be declared on (composer-core, compositions/load.ts); shadcn/ui's is `input`.
+    const [astryx, shadcn] = [project("astryx"), project("shadcn")];
+    expect(behaviourOf(astryx.emit.catalog, "TextField", undefined, "text-input")).toEqual({ kind: "collects", words: "Collects a value: what is entered is bound to the screen’s data." });
+    expect(behaviourOf(shadcn.emit.catalog, "TextField", shownFor("TextField"), "input")).toEqual({
+      kind: "typed",
+      words: "Can be typed into where it is drawn. What is typed is not collected or sent: a text field from this design system cannot take typed input in a composition yet.",
+    });
+    // No other drawn component of shadcn/ui is said to collect.
+    const collects = shadcn.entries.filter((e) => e.state === "drawn" && behaviourOf(shadcn.emit.catalog, e.a2ui, shownFor(e.a2ui ?? ""), e.id)?.kind === "collects");
+    expect(collects.map((e) => e.id)).toEqual([]);
+  });
+
+  it("behaviour: a button sends, a native form control is shown not operable, a badge presents", () => {
     const { emit } = project("shadcn");
-    expect(behaviourOf(emit.catalog, "TextField", shownFor("TextField"))?.kind).toBe("collects");
     expect(behaviourOf(emit.catalog, "Button", shownFor("Button"))?.kind).toBe("sends");
     expect(behaviourOf(emit.catalog, "Checkbox", shownFor("Checkbox"))?.kind).toBe("shown");
     expect(behaviourOf(emit.catalog, "Badge", shownFor("Badge"))?.kind).toBe("presents");

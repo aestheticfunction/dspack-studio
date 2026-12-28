@@ -1,0 +1,8 @@
+#!/bin/bash
+S=/tmp/claude-0/s/952493442990/scratchpad
+cd $S/cand
+rm -f $S/out/all-*.jsonl
+for v in 0.9.1 1.0; do
+  RV_OUTPUT=$S/out/all-$v.jsonl RV_WORKERS=3 pnpm exec playwright test --config e2e/rv.config.ts --project rv-$v > $S/out/all-$v.log.txt 2>&1
+  echo "exit $?" >> $S/out/all-$v.log.txt
+done

@@ -1,0 +1,91 @@
+# The scratch copy of the configuration differs from the repository's only by naming this container's browser:  1 file changed, 1 insertion(+), 1 deletion(-)
+# 1. A step that passes (a file left by an earlier run is put there first)
+
+$ CI=1 pnpm exec playwright test --config playwright.composer-experimental.config.ts --project=composer-experimental composer-receipts -g "R8 .*2 times, 0 ms"
+Running 1 test using 1 worker
+  1 passed (5.7s)
+exit 0
+files under test-results/: test-results/.last-run.json 
+playwright-report/ exists: no
+
+# 2. The step that fails; the job would stop here
+
+$ CI=1 pnpm exec playwright test --config playwright.composer-experimental.config.ts --project=composer-experimental composer-receipts -g "R8 .*how long"
+Running 1 test using 1 worker
+    expect(locator).toHaveCount(expected) failed
+    Error Context: test-results/composer-receipts-R8-an-ex-0dd0f-o-receipt-and-stays-removed-composer-experimental/error-context.md
+  1 failed
+exit 1
+files under test-results/: test-results/.last-run.json test-results/composer-receipts-R8-an-ex-0dd0f-o-receipt-and-stays-removed-composer-experimental/error-context.md 
+playwright-report/ exists: no
+
+# 3. What the upload step finds: actions/upload-artifact@v4's own search (ea165f8d65b6e75b540449e92b4886f43607fa02), in the job's directory
+before this change:
+path playwright-report/: 0 file(s) (the action then only warns: No files were found with the provided path)
+with this change:
+path test-results/: 1 file(s), root ./test-results
+  test-results/composer-receipts-R8-an-ex-0dd0f-o-receipt-and-stays-removed-composer-experimental/error-context.md (31048 bytes)
+
+# 4. What the artifact would hold: the beginning of the file
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: composer-receipts.spec.ts >> R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed
+- Location: e2e/composer-receipts.spec.ts:1009:1
+
+# Error details
+
+```
+Error: another project was opened: no receipt
+
+expect(locator).toHaveCount(expected) failed
+
+Locator:  getByTestId('examples-list').locator('[data-receipt]')
+Expected: 0
+Received: 1
+Timeout:  5000ms
+
+Call log:
+  - another project was opened: no receipt with timeout 5000ms
+  - waiting for getByTestId('examples-list').locator('[data-receipt]')
+    14 × locator resolved to 1 element
+       - unexpected value "1"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - button "Aesthetic Function Composer — projects home" [ref=e6] [cursor=pointer]:
+          - img [ref=e7]
+          - generic [ref=e10]: Composer
+        - button "Projects" [ref=e11] [cursor=pointer]
+        - generic [ref=e12]: /
+        - 'button "First, This device only · Astryx: project details and Save a copy" [ref=e13] [cursor=pointer]':
+          - generic [ref=e14]:
+            - generic [ref=e15]: First
+            - generic [ref=e16]:
+              - text: This device only
+              - generic [ref=e17]: · Astryx
+          - img [ref=e18]
+      - navigation "Primary" [ref=e20]:
+        - button "Build" [ref=e21] [cursor=pointer]
+        - button "Compositions" [ref=e22] [cursor=pointer]
+        - button "Design system" [ref=e23] [cursor=pointer]
+      - button "Settings" [ref=e27] [cursor=pointer]:
+        - generic [ref=e28]: Settings
+    - main [ref=e29]:
+      - generic [ref=e31]:
+...
+headings: # Instructions;# Test info;# Error details;# Page snapshot;# Test source;

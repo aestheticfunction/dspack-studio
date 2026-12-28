@@ -1,0 +1,47 @@
+checked (UTC): 2026-12-27T20:39:48Z
+== PR ==
+#205 state open draft true merged false head d4f62f6386a759093b003a84886cc2fd8b77cc40 (claude/peaceful-heisenberg-31bnnv) base main efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e mergeable true mergeable_state clean commits 12; test merge 4894dbd6c157eaa4edba99e0da68e522ac80748e
+reviews: 0; review comments: 0; issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches, by the API ==
+main: efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e
+claude/peaceful-heisenberg-31bnnv: d4f62f6386a759093b003a84886cc2fd8b77cc40
+claude/gifted-tesla-5i90s4: bd09dd841911f935d5a589defc1b80b6ffa813a8
+efa45d91 is an ancestor of the accepted head
+d59c6c42 is an ancestor of the accepted head
+6c474312 is an ancestor of the accepted head
+merge base: efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e; commits not on main: 12
+accepted head's tree: e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7; a merge into main would give: e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7
+tested merge 4894dbd6c157eaa4edba99e0da68e522ac80748e tree e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7 parents efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e d4f62f6386a759093b003a84886cc2fd8b77cc40
+== the independent review ==
+bd09dd841911f935d5a589defc1b80b6ffa813a8 parents: efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e; subject: Independent acceptance review of CSA-3, Recoverable Removals (PR #205): ACCEPT; author date 2026-12-27T20:16:24+00:00
+verdict line: ## Verdict: ACCEPT; names head d4f62f6386a759093b003a84886cc2fd8b77cc40, base efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e, tested merge 4894dbd6, tree e1b4a940
+paths its branch changes from main outside its directory: 0
+tracked files: 73; tree 1112c3ac082a3ed32575b4a3e554702617d78495
+checksums 72/72 OK from a clean extract; files not listed: []
+present at the accepted head: 0 entries
+== what changed ==
+after the last application change 6c474312, paths outside docs/: e2e/composer-receipts.spec.ts 
+main..accepted head, paths outside docs/:
+   apps/composer/experimental/confirm/confirm-css.ts  |  13 +
+   .../experimental/confirm/receipt-place.test.ts     |  76 ++
+   .../composer/experimental/confirm/receipt-place.ts |  41 +
+   apps/composer/experimental/confirm/receipt.tsx     | 188 ++++
+   .../composer/experimental/confirm/receipts.test.ts | 214 +++++
+   apps/composer/experimental/confirm/receipts.ts     | 110 +++
+   .../experimental/shell/journeys/outline.tsx        | 127 ++-
+   apps/composer/experimental/shell/project-chip.tsx  |   5 +
+   .../experimental/workspace/data-fields-panel.tsx   |  11 +-
+   apps/composer/experimental/workspace/editors.tsx   | 131 ++-
+   .../workspace/example-receipts.test.ts             | 124 +++
+   .../experimental/workspace/example-receipts.ts     |  38 +
+   apps/composer/experimental/workspace/library.tsx   |   8 +
+   e2e/composer-receipts.spec.ts                      | 965 +++++++++++++++++++++
+   playwright.composer-experimental.config.ts         |   4 +-
+   15 files changed, 2031 insertions(+), 24 deletions(-)
+review directories: 55, changed: 0
+== CI on the pull request ==
+52132138020 ci d4f62f63 attempt 1 completed success pull_request 2026-12-27T15:43:34Z
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  protocol-p0: completed success
+  test: completed success

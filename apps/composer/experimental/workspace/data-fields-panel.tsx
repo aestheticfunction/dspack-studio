@@ -20,6 +20,7 @@ import { DATA_FIELD_DEFAULTS, dataFieldKind, dataFieldSpec, dataFieldStanding, d
 import { plainDataIssue } from "./authoring";
 import { CheckRun } from "./content-editor";
 import { declarationProblem, fieldLabel, fieldNameFrom, fieldSummary, KIND_LABEL, removalRefusal, usePlaces } from "./data-fields";
+import { UNCOLLECTED } from "./uncollected-field";
 
 type Json = Record<string, any>;
 /** One data edit: tried on a copy, then applied through the draft's edit path. Returns why it was refused, or null. */
@@ -87,7 +88,8 @@ function read(form: Form): { declaration: DataFieldDeclaration; example: unknown
   return { declaration: { name, kind: "list", maxItems, items }, example: [item] };
 }
 
-export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { definition: CompositionDefinition; edit: DataEdit; select: (key: string) => void; onUnfinished?: (unfinished: boolean) => void }) {
+/** `typed`: whether this design system has a text field that a composition can take typed input from (PA-3); words only. */
+export function DataFieldsEditor({ definition, edit, select, onUnfinished, typed = true }: { definition: CompositionDefinition; edit: DataEdit; select: (key: string) => void; onUnfinished?: (unfinished: boolean) => void; typed?: boolean }) {
   const standing = dataFieldStanding(definition);
   const [adding, setAdding] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
@@ -131,7 +133,7 @@ export function DataFieldsEditor({ definition, edit, select, onUnfinished }: { d
   return (
     <div className="cl-df" data-testid="data-fields">
       <p className="cl-dim">
-        What an agent supplies each time this composition is used. Text that shows a data field changes with it; all other text is fixed. What a person types is separate: it is set on a text field, under “What a person types”.
+        What an agent supplies each time this composition is used. Text that shows a data field changes with it; all other text is fixed. {typed ? "What a person types is separate: it is set on a text field, under “What a person types”." : UNCOLLECTED.data}
       </p>
       {definition.data.length === 0 ? (
         <p className="cl-text" data-testid="no-data-fields">

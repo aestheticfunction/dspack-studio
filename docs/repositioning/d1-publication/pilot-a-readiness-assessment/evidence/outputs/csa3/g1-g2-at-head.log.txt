@@ -1,0 +1,67 @@
+
+Running 18 tests using 3 workers
+
+[1/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 0 ms apart, at one place, before the removal is applied
+[2/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 3 times, 40 ms apart, at one place, before the removal is applied
+[3/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 6 times, 100 ms apart, at one place, before the removal is applied
+[4/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 250 ms apart, at one place, before the removal is applied
+[5/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:92:1 › G1b an edit applied late: two different Removes pressed in one step take those two examples, by their ids
+[6/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, another project opened, and the first project again
+[7/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again
+[8/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:230:3 › G2 an outline's receipt: another project opened, and the first project again
+[9/18] [rv-0.9.1] › e2e/rv-contract.spec.ts:230:3 › G2 an outline's receipt: the Sample opened, and the first project again
+[10/18] [rv-1.0] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 0 ms apart, at one place, before the removal is applied
+  1) [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+
+    Error: the Sample was opened: no receipt
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      223 |     note({ p: "G2", project: info.project.name, via, keptWithin, first, receiptsAfter: receipts, stillRemoved: !draft!.scenarios.some((s: Json) => s.id === "new-example") });
+      224 |     expect(keptWithin, "kept while only looked away from within the project").toBe(1);
+    > 225 |     expect(receipts, `${via} was opened: no receipt`).toBe(0);
+          |                                                       ^
+      226 |     expect(draft!.scenarios.some((s: Json) => s.id === "new-example"), "what was removed stays removed").toBe(false);
+      227 |   });
+      228 |
+        at /home/user/dspack-studio/e2e/rv-contract.spec.ts:225:55
+
+    Error Context: test-results/rv-contract-G2-an-example--465d7-and-the-first-project-again-rv-0-9-1/error-context.md
+
+
+[11/18] [rv-1.0] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 3 times, 40 ms apart, at one place, before the removal is applied
+[12/18] [rv-1.0] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 6 times, 100 ms apart, at one place, before the removal is applied
+[13/18] [rv-1.0] › e2e/rv-contract.spec.ts:61:3 › G1a an edit applied late: Remove pressed 2 times, 250 ms apart, at one place, before the removal is applied
+[14/18] [rv-1.0] › e2e/rv-contract.spec.ts:92:1 › G1b an edit applied late: two different Removes pressed in one step take those two examples, by their ids
+[15/18] [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, another project opened, and the first project again
+[16/18] [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again
+[17/18] [rv-1.0] › e2e/rv-contract.spec.ts:230:3 › G2 an outline's receipt: another project opened, and the first project again
+[18/18] [rv-1.0] › e2e/rv-contract.spec.ts:230:3 › G2 an outline's receipt: the Sample opened, and the first project again
+  2) [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+
+    Error: the Sample was opened: no receipt
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      223 |     note({ p: "G2", project: info.project.name, via, keptWithin, first, receiptsAfter: receipts, stillRemoved: !draft!.scenarios.some((s: Json) => s.id === "new-example") });
+      224 |     expect(keptWithin, "kept while only looked away from within the project").toBe(1);
+    > 225 |     expect(receipts, `${via} was opened: no receipt`).toBe(0);
+          |                                                       ^
+      226 |     expect(draft!.scenarios.some((s: Json) => s.id === "new-example"), "what was removed stays removed").toBe(false);
+      227 |   });
+      228 |
+        at /home/user/dspack-studio/e2e/rv-contract.spec.ts:225:55
+
+    Error Context: test-results/rv-contract-G2-an-example--465d7-and-the-first-project-again-rv-1-0/error-context.md
+
+
+  2 failed
+    [rv-0.9.1] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+    [rv-1.0] › e2e/rv-contract.spec.ts:187:3 › G2 an example's receipt in a project: the workspace left, the Sample opened, and the first project again 
+  16 passed (38.0s)

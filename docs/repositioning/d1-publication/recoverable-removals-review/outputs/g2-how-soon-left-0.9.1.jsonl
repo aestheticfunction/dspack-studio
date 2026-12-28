@@ -1,0 +1,6 @@
+{"p":"G2","project":"rv-0.9.1","via":"the Sample","keptWithin":1,"first":{"status":1,"version":"1"},"receiptsAfter":1,"stillRemoved":true}
+{"p":"G2","project":"rv-0.9.1","via":"another project","keptWithin":1,"first":{"status":1,"version":"1"},"receiptsAfter":0,"stillRemoved":true}
+{"p":"G2","project":"rv-0.9.1","via":"the Sample, its workspace seen","keptWithin":1,"first":{"status":1,"version":"1"},"receiptsAfter":0,"stillRemoved":true}
+{"p":"G2","project":"rv-0.9.1","via":"the Sample, left after 300 ms","keptWithin":1,"first":{"status":1,"version":"1"},"receiptsAfter":0,"stillRemoved":true}
+{"p":"G2","project":"rv-0.9.1","via":"the Sample, left after 1000 ms","keptWithin":1,"first":{"status":1,"version":"1"},"receiptsAfter":0,"stillRemoved":true}
+{"p":"G2","project":"rv-0.9.1","via":"the Sample, left after 3000 ms","keptWithin":1,"first":{"status":1,"version":"1"},"receiptsAfter":0,"stillRemoved":true}

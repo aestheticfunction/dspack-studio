@@ -28,6 +28,7 @@ import {
 import { describeTemplateValue, elementName, elementSummary } from "./structure-panel";
 import { ContentEditor, EditResult, IdentityEditor, type ContentApi } from "./content-editor";
 import { stopRepeatingIn } from "./data-fields";
+import { UNCOLLECTED, UNCOLLECTED_FIELD, takesTypedInput } from "./uncollected-field";
 
 type Json = Record<string, any>;
 
@@ -142,7 +143,7 @@ export function ElementInspector({
         </h3>
         {role.kind === "content" && node.kind === "element" && (
           <p className="cl-element__kind" data-testid="element-kind">
-            Content only: a person can’t type into it or press it
+            {node.component === UNCOLLECTED_FIELD ? UNCOLLECTED.element : "Content only: a person can’t type into it or press it"}
           </p>
         )}
       </hgroup>
@@ -227,7 +228,7 @@ export function ElementInspector({
           {role.blocked ? (
             <p className="cl-text">{role.blocked}</p>
           ) : role.action ? (
-            <ActionForm definition={definition} node={node} action={role.action} confirmation={role.confirmation} editable={editable} change={actionChange} item={item} stateLabel={stateLabel} />
+            <ActionForm definition={definition} node={node} action={role.action} confirmation={role.confirmation} editable={editable} change={actionChange} item={item} stateLabel={stateLabel} typed={takesTypedInput(contract)} />
           ) : (
             <>
               <p className="cl-text">Pressing this sends nothing yet.</p>
@@ -469,7 +470,10 @@ function ActionForm({
   change,
   item,
   stateLabel,
+  typed,
 }: {
+  /** Whether this design system has a text field that takes typed input (PA-3): without one, there is never one to send. */
+  typed: boolean;
   definition: CompositionDefinition;
   node: StructureNode;
   action: NonNullable<Extract<ReturnType<typeof roleOf>, { kind: "action" }>["action"]>;
@@ -542,7 +546,7 @@ function ActionForm({
         <>
           <h5 className="cl-form__title">Also sends what was typed in</h5>
           {carriable.length === 0 ? (
-            <p className="cl-dim">No typed field is shown everywhere this is sent from.</p>
+            <p className="cl-dim">{typed ? "No typed field is shown everywhere this is sent from." : UNCOLLECTED.action}</p>
           ) : (
             carriable.map((i) => (
               <Check

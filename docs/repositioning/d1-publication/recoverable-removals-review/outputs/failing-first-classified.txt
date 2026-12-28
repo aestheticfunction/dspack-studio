@@ -1,0 +1,204 @@
+ 1 [A] 320x568, by tap › R1 an example 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives 
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 2 [A] 320x568, by tap › R1 an outline's step 320x568 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 3 [A] 390x844, by tap › R1 an example 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives 
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 4 [A] 390x844, by tap › R1 an outline's step 390x844 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 5 [A] 360x640, by tap › R1 an example 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives 
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 6 [A] 360x640, by tap › R1 an outline's step 360x640 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 7 [A] 844x390, by tap › R1 an example 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back gives 
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 8 [A] 844x390, by tap › R1 an outline's step 844x390 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+ 9 [A] 768x1024, by tap › R1 an example 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back give
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+10 [A] 768x1024, by tap › R1 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put ba
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+11 [A] 1440x900, by mouse › R1 an example 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Put back 
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+12 [A] 1440x900, by mouse › R1 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC7, AC9): Remove pressed again and again at one place takes one item, and Pu
+      Error: more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focus i
+      at 236: expect(wrong, "more or other than the one item went, another control was reached, the receipt is not where the item stood, Put back is nearer than 36 px, or the focu
+13 [A*] the text drawn wider › R1 an example 320x568, letters 1.2 px further apart: as R1
+      Error: expect(received).toEqual(expected) // deep equality
+      at 253: expect(wrong).toEqual([]);
+14 [A*] the text drawn wider › R1 an example 390x844, letters 0.6 px further apart: as R1
+      Error: expect(received).toEqual(expected) // deep equality
+      at 253: expect(wrong).toEqual([]);
+15 [A*] the text drawn wider › R1 an outline's step 320x568, letters 1.2 px further apart: as R1
+      Error: expect(received).toEqual(expected) // deep equality
+      at 253: expect(wrong).toEqual([]);
+16 [A*] the text drawn wider › R1 an outline's step 390x844, letters 0.6 px further apart: as R1
+      Error: expect(received).toEqual(expected) // deep equality
+      at 253: expect(wrong).toEqual([]);
+17 [A*] a page pinched larger › R1 an example 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen
+      Error: expect(received).toEqual(expected) // deep equality
+      at 269: expect(wrong).toEqual([]);
+18 [A*] a page pinched larger › R1 an outline's step 390x844 pinched to 2 (CSA-AC7): tapped again and again wherever it is in what is seen
+      Error: expect(received).toEqual(expected) // deep equality
+      at 269: expect(wrong).toEqual([]);
+19 [A*] a slower machine, and a press repeated late › R1 an example 390x844, the processor four times slower: as R1
+      Error: expect(received).toEqual(expected) // deep equality
+      at 284: expect(wrong).toEqual([]);
+20 [A] a slower machine, and a press repeated late › R1 an example 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same place, 
+      Error: 1000 ms: one press reached Remove, the other nothing
+      at 303: expect(reached, `${gap} ms: one press reached Remove, the other nothing`).toEqual([named(sel)]);
+21 [A*] a slower machine, and a press repeated late › R1 an outline's step 390x844, the processor four times slower: as R1
+      Error: expect(received).toEqual(expected) // deep equality
+      at 284: expect(wrong).toEqual([]);
+22 [A] a slower machine, and a press repeated late › R1 an outline's step 390x844 (CSA-AC7): a second tap one and three seconds after the first, at the same 
+      Error: 1000 ms: one press reached Remove, the other nothing
+      at 303: expect(reached, `${gap} ms: one press reached Remove, the other nothing`).toEqual([named(sel)]);
+23 [B] 320x568, by tap, Put back › R2 an example 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, an
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+24 [B] 320x568, by tap, Put back › R2 an outline's step 320x568 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back o
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+25 [B] 390x844, by tap, Put back › R2 an example 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, an
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+26 [B] 390x844, by tap, Put back › R2 an outline's step 390x844 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back o
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+27 [B] 360x640, by tap, Put back › R2 an example 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, an
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+28 [B] 360x640, by tap, Put back › R2 an outline's step 360x640 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back o
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+29 [B] 844x390, by tap, Put back › R2 an example 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, an
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+30 [B] 844x390, by tap, Put back › R2 an outline's step 844x390 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back o
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+31 [B] 768x1024, by tap, Put back › R2 an example 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back once, 
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+32 [B] 768x1024, by tap, Put back › R2 an outline's step 768x1024 tap (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+33 [B] 1440x900, by mouse, Put back › R2 an example 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item back on
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+34 [B] 1440x900, by mouse, Put back › R2 an outline's step 1440x900 mouse (CS-2; CSA-AC6, AC9): Put back pressed again and again at one place gives the item 
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+35 [B] R3 an example 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus
+      Error: Enter: a receipt
+      at 409: expect(receipt, `${how}: a receipt`).not.toBeNull();
+36 [B] R3 an example 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus
+      Error: Enter: a receipt
+      at 409: expect(receipt, `${how}: a receipt`).not.toBeNull();
+37 [A] R3 an outline's step 390x844 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus
+      Error: Enter on Remove: one item went, the one that had the focus
+      at 407: expect(await itemsWhen(page, list, rest), `${how} on Remove: one item went, the one that had the focus`).toEqual(rest);
+38 [A] R3 an outline's step 1440x900 (CS-4; CSA-AC10): Enter and Space twice and Enter held, on Remove and on Put back; the focus
+      Error: Enter on Remove: one item went, the one that had the focus
+      at 407: expect(await itemsWhen(page, list, rest), `${how} on Remove: one item went, the one that had the focus`).toEqual(rest);
+39 [B] R4 an example (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first order
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+40 [B] R4 an outline's step (section 7: how many, position, another removed): three neighbours and both ends, put back in every order, return to their first 
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+41 [B] R4 an example (section 7: edited, added, an id a receipt holds): an edit in between is untouched; a new example or a copy is not given a held id; the 
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+42 [B] R4 an example (section 7: its state is gone): refused, naming the state; nothing changes and the receipt stays; with the state there again it returns 
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+43 [B] R4 an example (section 7: a data field is gone): it returns unchanged, with its value; the receipt says which value has no field
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+44 [B] R4 an outline's step (section 7: edited, reordered, added): the new order and the edit stand; the step follows its nearest earlier neighbour, whole
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+45 [B] R4 an example (section 7: the draft was changed in another tab): the existing check for a stale draft refuses, and the receipt says so; nothing is wri
+      Error: expect(locator).toBeVisible() failed
+      at 656: await expect(page.locator(receipt)).toBeVisible();
+46 [B] R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+47 [B] R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+48 [B] R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+49 [B] R5 an outline's step (section 7: how long): looked away from, its receipt stays; another project opened, and the first again: it is not there
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+50 [B] R5, R7 an outline's step (section 7: how long, identity; CSA-AC13): discarded or created, its receipts are gone; the created journey holds the steps a
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+51 [B] R6 an example 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+52 [B] R6 an example 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+53 [B] R6 an example 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+54 [B] R6 an example 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+55 [B] R6 an example 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+56 [B] R6 an example 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+57 [B] R6 an outline's step 280x653 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+58 [B] R6 an outline's step 320x568 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+59 [B] R6 an outline's step 390x844 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+60 [B] R6 an outline's step 844x390 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+61 [B] R6 an outline's step 768x1024 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+62 [B] R6 an outline's step 1440x900 (CSA-AC10, AC11): role, name, description, target size, axe, and nothing wider than the page
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+63 [B] R6 an outline's step (section 7: the screen chosen for it is gone): the receipt says so, and the step returns whole, with that choice, waiting for a s
+      Error: a receipt for “Notification settings”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+64 [B] R7 an example (section 7: where; CSA-AC13): removed and put back, everything kept for the person is what it was but the draft's checks; no new key
+      Error: a receipt for “two”
+      at 140: await expect.poll(() => list.receipt(page, key), { message: `a receipt for “${key}”` }).not.toBeNull();
+65 [C] CF-N1 a data field (CONFIRMATION-FOUNDATION.md, CF-N1): added or removed, it says the checks need to run again until they run, and then no longer
+      Error: the checks have run: it no longer says they need to
+      at 957: await expect(said, "the checks have run: it no longer says they need to").toHaveCount(0);
+
+16 A the missing protection itself: more than one item went, or a later press reached a control
+40 B no receipt where the contract requires one (the missing recovery)
+1 C CF-N1: the old sentence still shown
+8 D other
+
+[A*]: the eight rows first sorted as "other" fail at `expect(wrong).toEqual([])`, R1's own list of what went wrong; the run's
+JSONL rows (final-spec-at-main.jsonl) say what: more than one item removed by presses at one place, another control reached.
+They are of kind A. So: 24 of kind A, 40 of kind B, 1 of kind C; none fails in setting up.

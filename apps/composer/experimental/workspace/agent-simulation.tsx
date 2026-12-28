@@ -24,6 +24,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { A2uiClientAction } from "@dspack-studio/a2ui-ingest";
 import type { ShownPress } from "@dspack-studio/shadcn-form-renderers";
 import type { CompositionReference, DiscoveryContext } from "./discovery";
+import { compositionUses } from "../design-system/model";
 import { SHELL_CSS } from "../shell/shell-ui";
 import { DataForm } from "./data-form";
 import { DISCOVERY_CSS } from "./discovery-panel";
@@ -31,6 +32,7 @@ import { GALLERY_CSS } from "./gallery-view";
 import { ProtocolCanvas } from "./protocol-canvas";
 import { canvasScopeFor, registryFor } from "./registries";
 import { shownSentence, useShownPress } from "./shown-note";
+import { UNCOLLECTED, UNCOLLECTED_FIELD } from "./uncollected-field";
 import {
   purposeBeyond,
   CONSEQUENTIAL,
@@ -418,6 +420,12 @@ export function AgentSimulation({
               {s.setAside && usable && !s.showing && (
                 <p className="cl-note" data-testid="sim-set-aside">
                   {SET_ASIDE}
+                </p>
+              )}
+              {/* PA-3: a field on the surface can be typed into, and no agent is given what is typed. */}
+              {visible?.resolution.ok && compositionUses(visible.definition, UNCOLLECTED_FIELD) && (
+                <p className="cl-dim" data-testid="sim-typed">
+                  {UNCOLLECTED.surface}
                 </p>
               )}
               {/* Drawn only while it is the chosen reference's and the latest evaluation allows it (B1, B2). */}

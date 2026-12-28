@@ -1,0 +1,16 @@
+02:14:58 new-cand-composer-experimental exit 0
+02:19:29 new-cand-composer-experimental-a2ui-1.0 exit 0
+02:22:41 unit exit 0
+02:23:06 typecheck exit 0
+02:23:07 check-default exit 0
+02:23:07 check-experimental-deploy exit 0
+02:23:07 check-experimental-deploy-local exit 0
+02:25:39 the browser suites begin, the experimental one with 3 workers (it was stopped after about 50 tests at 2)
+03:04:24 local exit 0
+03:05:32 agent-experimental exit 0
+03:08:21 the experimental suite stopped where A2UI 1.0's half begins
+03:09:09 agent exit 0
+03:21:52 smoke exit 0
+03:21:52 done: the other suites
+03:23:52 around-10 exit 0
+03:23:52 done: experimental

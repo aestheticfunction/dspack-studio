@@ -1,0 +1,37 @@
+/** After the merge: does the space made round a receipt (put.ts, bring) close once the person scrolls or goes on, as RR-L2 says? Measured, not judged. */
+import { test } from "./a2ui-version";
+import { LISTS, note, place, rect } from "./rv-lib";
+const read = (page: any, sel: string) => page.evaluate((s: string) => {
+  const e = document.querySelector(s) as HTMLElement | null; if (!e) return null;
+  const c = getComputedStyle(e); let p = e.parentElement;
+  while (p && !(p.scrollHeight > p.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
+  const q = p ?? document.scrollingElement!;
+  return { above: c.marginTop, below: c.marginBottom, inline: e.getAttribute("style"), top: Math.round(e.getBoundingClientRect().top), scroll: Math.round(q.scrollTop), most: q.scrollHeight - q.clientHeight };
+}, sel);
+for (const list of LISTS) for (const size of ["1440x900", "390x844", "360x640"]) for (const which of ["first", "last"]) for (const down of [0.3, 0.7])
+  test(`${list.name} ${size} ${which} ${down}`, async ({ page }, info) => {
+    await list.ready(page, size);
+    const drawn = await list.drawn(page);
+    const key = (which === "first" ? drawn[0] : drawn.at(-1))!.key;
+    const sel = await list.removeSel(page, key);
+    await place(page, sel, down);
+    const p = (await rect(page, sel))!;
+    if (!p.hit) { note({ list: list.name, size, which, down, project: info.project.name, notPressed: true }); return; }
+    await page.mouse.click(p.cx, p.cy);
+    await page.waitForTimeout(700);
+    const r = (await list.receiptSel(page, key))!;
+    const held = await read(page, r);
+    await page.mouse.move(p.cx, p.cy);
+    await page.mouse.wheel(0, which === "first" ? 60 : -60);
+    await page.waitForTimeout(500);
+    const scrolled = await read(page, r);
+    // Goes on: another item's own field or row gets the focus, by the keyboard.
+    await page.keyboard.press("Tab"); await page.keyboard.press("Tab"); await page.waitForTimeout(500);
+    const wentOn = await read(page, r);
+    // Another item removed: the list is drawn again.
+    const rest = (await list.drawn(page)).filter((d) => !d.receipt);
+    const other = await list.removeSel(page, rest[Math.floor(rest.length / 2)]!.key);
+    await page.locator(other).click(); await page.waitForTimeout(700);
+    const anotherRemoved = await read(page, r);
+    note({ list: list.name, size, which, down, project: info.project.name, held, scrolled, wentOn, anotherRemoved });
+  });
