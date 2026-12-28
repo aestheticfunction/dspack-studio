@@ -1465,3 +1465,17 @@ Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md); ev
 | Next | **The product owner's checkpoint for A7.** A7, A8, A9, CSA-4, catalog expansion and connected-execution readiness have not begun, and each needs its own authorization |
 
 Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md), section 12; [A6-DECISIONS.md](A6-DECISIONS.md), section 49; [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md); evidence [pilot-a-readiness-corrections-closure-evidence/](pilot-a-readiness-corrections-closure-evidence/).
+
+### 7.72 A7 accepted; hosted readiness for Pilot A authorized
+
+The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECISIONS.md](A6-DECISIONS.md), section 50). **One bounded increment, H-1 to H-7, is authorized. Provisioning, activation and paid inference are not.**
+
+| | |
+|---|---|
+| The pilot | A separate, restricted deployment with its own gateway and enforced limits. Reverses 17 October's single host for the pilot only |
+| Public Composer | Unchanged. Hosted AI off |
+| The model | Haiku 4.5 is the baseline. Chosen after a benchmark that is prepared and not authorized to run |
+| **The end state** | **Both environments serve the present experimental UI**, as two deployments of one product. Supersedes the assessment's recommendation to keep the older UI public |
+| **Before that UI is public** | A8's verification; **stale-write protection (SW-1), because the public site is unsupervised**; hosted AI off there; a separate authorization |
+
+Plan, and later the result: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md). Section 8's boundaries stand.

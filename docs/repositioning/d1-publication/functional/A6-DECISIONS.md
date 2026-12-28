@@ -1242,3 +1242,31 @@ Section 48 stands as written. The decisions below were taken in two steps: the f
 | Not authorized | A7, A8, A9, CSA-4, catalog expansion, connected-execution readiness |
 
 It merged as `92c73fa2`, its tree the accepted head's. Main CI passed every job on its first attempt (run 52290969524). Production serves the merge (`4c56ce41`), its content unchanged. **The increment is closed** ([PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md), section 12). The work stops at the owner's checkpoint for A7.
+
+## 50. A7 accepted; hosted readiness authorized, nothing activated; the two environments (28 December 2026)
+
+The product owner accepted the A7 model access assessment at `92913889` ([../a7-model-access-assessment/](../a7-model-access-assessment/)) with the decisions and qualifications below. Section 49 stands as written.
+
+| | Decision |
+|---|---|
+| **D-1** | **A separate, restricted Pilot A deployment. This reverses the single-host decision of 17 October 2026 for the pilot.** Public Composer is unchanged, hosted AI off |
+| **D-2** | H-1, H-2, H-3, H-5 and H-6 authorized |
+| **D-3** | The dedicated pilot AI Gateway approved as architecture. **Provisioning on Cloudflare needs a later authorization** |
+| **D-4** | H-4 authorized, **with enforced spending limits. Advisory monitoring alone is not enough** |
+| **D-5** | H-7 authorized: the benchmark harness and its evidence. Stages A and B approved in principle, 19 USD at most. **No expenditure yet** |
+| **D-6** | The hosted model is chosen after the benchmark. Haiku 4.5 stays the baseline |
+| **D-7** | No local provider change unless the owner's checks on the Mac or the Spark show the need and it is separately authorized |
+| **D-8** | Provisionally: five invited designers, moderated sessions, 21 days, the proposed budgets. The final limits are reassessed after the model is chosen |
+| **D-9** | No credit top-up yet. Automatic top-up stays off |
+| **D-10** | **No activation** |
+| **D-11** | The deployment documentation's unsupported statements about a hard gateway limit and per-client limiting are corrected |
+
+**Qualifications.** An unverified, unauthorized or expired identity is refused before any provider call. A session explicitly closed or revoked is not reopened by an ordinary deployment, a preview upload or a rollback, even before its original expiry; the persistent session state is reconciled with the spending ledger, so versioned configuration alone cannot bring permission back. If Access's revocation does not enforce this, the work stops and presents the smallest correction. Session, participant, daily and total limits are enforced atomically before the call, under concurrency, with conservative reservations for each model. An ambiguous outcome keeps its reservation and fails closed until reconciliation; no failure is assumed free; a call with no defensible bound is refused. The ledger survives deployments and rollbacks, and a discrepancy with the gateway's accounting has a stated stop. The pilot defaults to off, with no public preview and no second inference endpoint, and does not weaken production's checks or its rollbacks.
+
+**The end state.** Both environments eventually serve the present experimental UI: the public one with hosted AI disabled and local models kept, the pilot one behind restricted access with hosted AI. They are two deployments, not two products or two interfaces. **This supersedes the assessment's longer-term recommendation to keep the older default UI in public production. It does not authorize the promotion**, which follows A8's verification and a separate authorization, and is subject to SW-1: no unsupervised authoring before coherent stale-write protection.
+
+Delivery: the plan and these decisions recorded before application changes; six hours at first; one draft pull request when the scope is coherent and verified locally; one CI run. If it fails, its evidence is preserved and the work stops. If it passes, it stops at independent acceptance.
+
+Not authorized: provisioning, activation, paid inference, a merge, a deployment, recruiting, A8, A9, P4, R9, CSA-4, catalog expansion.
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md).
