@@ -1,0 +1,104 @@
+== experimental, unmodified, at 0e343c52 (code tree of main e6f30935)  (10 rows)
+CS1 ra-0.9.1 (2 tabs)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab B names Beta's example: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}}
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+   then: {"shownB": {"name": "Beta named in tab B", "data": "Beta"}, "afterReloadBeta": {"name": "Example", "data": "Beta"}}
+CS1 ra-1.0 (2 tabs)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab B names Beta's example: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}}
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+   then: {"shownB": {"name": "Beta named in tab B", "data": "Beta"}, "afterReloadBeta": {"name": "Example", "data": "Beta"}}
+CS2 ra-0.9.1
+   tab A names the example: stored {"draft": [{"version": 1, "name": "Named in tab A", "data": "Alpha", "expect": "ok"}], "approved": []}
+   tab B changes its data: stored {"draft": [{"version": 1, "name": "Example", "data": "Data from tab B", "expect": "ok"}], "approved": []} | shownB: {"name": "Example", "data": "Data from tab B"}
+   tab A approves what it shows: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   tab B, out of date, names the example: stored {"draft": [{"version": 1, "name": "Named late in tab B", "data": "Data from tab B", "expect": "ok"}], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]} | statusB: "Draft · not checked"
+   after tab B reloads: stored {"draft": [{"version": 1, "name": "Named late in tab B", "data": "Data from tab B", "expect": "ok"}], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   then: {"checksA": "Draft · checks pass", "afterApproveA": {"status": "Approved on this device for A2UI 0.9.1", "notice": "Approved on this device for A2UI 0.9.1: v1 can’t change now. Nothing is published."}, "afterReloadB": {"status": "Approved on this device for A2UI 0.9.1", "version": "1", "notice": null}}
+CS2 ra-1.0
+   tab A names the example: stored {"draft": [{"version": 1, "name": "Named in tab A", "data": "Alpha", "expect": "ok"}], "approved": []}
+   tab B changes its data: stored {"draft": [{"version": 1, "name": "Example", "data": "Data from tab B", "expect": "ok"}], "approved": []} | shownB: {"name": "Example", "data": "Data from tab B"}
+   tab A approves what it shows: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   tab B, out of date, names the example: stored {"draft": [{"version": 1, "name": "Named late in tab B", "data": "Data from tab B", "expect": "ok"}], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]} | statusB: "Draft · not checked"
+   after tab B reloads: stored {"draft": [{"version": 1, "name": "Named late in tab B", "data": "Data from tab B", "expect": "ok"}], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   then: {"checksA": "Draft · checks pass", "afterApproveA": {"status": "Approved on this device for A2UI 1.0", "notice": "Approved on this device for A2UI 1.0: v1 can’t change now. Nothing is published."}, "afterReloadB": {"status": "Approved on this device for A2UI 1.0 · not for A2UI 0.9.1", "version": "1", "notice": null}}
+CS3 ra-0.9.1
+   as seeded: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab A renames the first journey: stored {"names": ["flow.onboard: Onboard, renamed in tab A", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab B renames another journey: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: States, renamed in tab B", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   then: {"shownA": "Onboard, renamed in tab A 3 steps"}
+CS3 ra-1.0
+   as seeded: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab A renames the first journey: stored {"names": ["flow.onboard: Onboard, renamed in tab A", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab B renames another journey: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: States, renamed in tab B", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   then: {"shownA": "Onboard, renamed in tab A 3 steps"}
+CS4 ra-0.9.1
+   then: {"msToStoreOneEditUnslowed": [35, 25, 26, 33, 42], "slowedDigestMs": 400, "pressedInMs": 160, "storedImmediately": {"name": "Five", "data": "Alpha", "expect": "ok"}, "storedWhenQuiet": {"name": "Fast name", "data": "Fast data", "expect": "refused"}, "examples": ["example", "new-example"]}
+CS4 ra-1.0
+   then: {"msToStoreOneEditUnslowed": [33, 29, 28, 28, 32], "slowedDigestMs": 400, "pressedInMs": 161, "storedImmediately": {"name": "Five", "data": "Alpha", "expect": "ok"}, "storedWhenQuiet": {"name": "Fast name", "data": "Fast data", "expect": "refused"}, "examples": ["example", "new-example"]}
+CS5 ra-0.9.1 (1 tab)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Beta's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}}
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+CS5 ra-1.0 (1 tab)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Beta's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}}
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+
+== experimental, 0e343c52 plus rr-n1-proposed.diff and sw-1-proposed.diff (scratch, not committed)  (10 rows)
+CS1 ra-0.9.1 (2 tabs)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab B names Beta's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}} | refusalB: ["Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"]
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+   then: {"shownB": {"name": "Beta named in tab B", "data": "Beta"}, "afterReloadBeta": {"name": "Example", "data": "Beta"}}
+CS1 ra-1.0 (2 tabs)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab B names Beta's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}} | refusalB: ["Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"]
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+   then: {"shownB": {"name": "Beta named in tab B", "data": "Beta"}, "afterReloadBeta": {"name": "Example", "data": "Beta"}}
+CS2 ra-0.9.1
+   tab A names the example: stored {"draft": [{"version": 1, "name": "Named in tab A", "data": "Alpha", "expect": "ok"}], "approved": []}
+   tab B changes its data: stored {"draft": [{"version": 1, "name": "Named in tab A", "data": "Alpha", "expect": "ok"}], "approved": []} | refusalB: ["Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"]; shownB: {"name": "Example", "data": "Alpha"}
+   tab A approves what it shows: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   tab B, out of date, names the example: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]} | refusalB: ["Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved", "Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"]; statusB: "Draft · checks pass"
+   after tab B reloads: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   then: {"checksA": "Draft · checks pass", "afterApproveA": {"status": "Approved on this device for A2UI 0.9.1", "notice": "Approved on this device for A2UI 0.9.1: v1 can’t change now. Nothing is published."}, "afterReloadB": {"status": "Approved on this device for A2UI 0.9.1", "version": "1", "notice": null}}
+CS2 ra-1.0
+   tab A names the example: stored {"draft": [{"version": 1, "name": "Named in tab A", "data": "Alpha", "expect": "ok"}], "approved": []}
+   tab B changes its data: stored {"draft": [{"version": 1, "name": "Named in tab A", "data": "Alpha", "expect": "ok"}], "approved": []} | refusalB: ["Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"]; shownB: {"name": "Example", "data": "Alpha"}
+   tab A approves what it shows: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   tab B, out of date, names the example: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]} | refusalB: ["Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved", "Not applied: This project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved"]; statusB: "Draft · checks pass"
+   after tab B reloads: stored {"draft": [], "approved": [{"version": 1, "status": "approved", "name": "Named in tab A", "data": "Alpha"}]}
+   then: {"checksA": "Draft · checks pass", "afterApproveA": {"status": "Approved on this device for A2UI 1.0", "notice": "Approved on this device for A2UI 1.0: v1 can’t change now. Nothing is published."}, "afterReloadB": {"status": "Approved on this device for A2UI 1.0 · not for A2UI 0.9.1", "version": "1", "notice": null}}
+CS3 ra-0.9.1
+   as seeded: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab A renames the first journey: stored {"names": ["flow.onboard: Onboard, renamed in tab A", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab B renames another journey: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: States, renamed in tab B", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   then: {"shownA": "Onboard, renamed in tab A 3 steps"}
+CS3 ra-1.0
+   as seeded: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab A renames the first journey: stored {"names": ["flow.onboard: Onboard, renamed in tab A", "flow.states: Every state", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   tab B renames another journey: stored {"names": ["flow.onboard: Bring a new customer on board", "flow.states: States, renamed in tab B", "flow.teammate-1: Bring a teammate on board", "flow.teammate-2: Bring a teammate on board"]}
+   then: {"shownA": "Onboard, renamed in tab A 3 steps"}
+CS4 ra-0.9.1
+   then: {"msToStoreOneEditUnslowed": [28, 25, 26, 26, 26], "slowedDigestMs": 400, "pressedInMs": 164, "storedImmediately": {"name": "Five", "data": "Alpha", "expect": "ok"}, "storedWhenQuiet": {"name": "Fast name", "data": "Fast data", "expect": "refused"}, "examples": ["example", "new-example"]}
+CS4 ra-1.0
+   then: {"msToStoreOneEditUnslowed": [29, 25, 25, 25, 25], "slowedDigestMs": 400, "pressedInMs": 121, "storedImmediately": {"name": "Five", "data": "Alpha", "expect": "ok"}, "storedWhenQuiet": {"name": "Fast name", "data": "Fast data", "expect": "refused"}, "examples": ["example", "new-example"]}
+CS5 ra-0.9.1 (1 tab)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Beta's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}}
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+CS5 ra-1.0 (1 tab)
+   both drafts made in tab A: stored {"alpha": {"name": "Example", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Alpha's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Example", "data": "Beta", "expect": "ok"}}
+   tab A names Beta's example: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}}
+   tab A changes Alpha's data: stored {"alpha": {"name": "Alpha named in tab A", "data": "Alpha data from tab A", "expect": "ok"}, "beta": {"name": "Beta named in tab B", "data": "Beta", "expect": "ok"}} | shownA: {"name": "Alpha named in tab A", "data": "Alpha data from tab A"}
+

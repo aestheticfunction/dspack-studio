@@ -1,0 +1,15 @@
+checked (UTC): 2026-12-27T20:39:48Z
+## Deployments (newest first)
+e26020f2-1cf1-485b-a453-d2d74a6b136a 2026-12-27T09:46:30.668479Z wrangler {"workers/triggered_by": "deployment"} [('a09b9a5d-a709-46c8-a3b5-9b34831e8fc5', 100)]
+1d5a2ee2-31ff-4488-935b-5dd843ca4671 2026-12-26T18:51:31.687873Z wrangler {"workers/triggered_by": "deployment"} [('867f251b-e28c-49d9-995a-43ec9debf01a', 100)]
+c4537a62-b78e-410a-881b-e0a72a1dde1a 2026-12-25T13:36:34.220164Z wrangler {"workers/triggered_by": "deployment"} [('7b69fae6-7d5b-4998-aa1c-dc5fc7151b61', 100)]
+579347bf-8625-473c-aed7-59ab7fe04eff 2026-12-24T22:44:32.702459Z wrangler {"workers/triggered_by": "deployment"} [('caa33ea7-ece6-4d9c-9f87-f879d6f1c000', 100)]
+## Recent versions (uploads)
+0facb517 2026-12-27T20:18:28.06681Z {"workers/alias": "claude-gifted-tesla-5i90s4", "workers/triggered_by": "version_upload"}
+9216af7c 2026-12-27T15:45:50.586466Z {"workers/alias": "claude-peaceful-heisenberg-31bnnv", "workers/triggered_by": "version_upload"}
+7db3a7e2 2026-12-27T15:10:06.977725Z {"workers/alias": "claude-peaceful-heisenberg-31bnnv", "workers/triggered_by": "version_upload"}
+928d865c 2026-12-27T15:07:54.864618Z {"workers/alias": "claude-peaceful-heisenberg-31bnnv", "workers/triggered_by": "version_upload"}
+fec9505a 2026-12-27T12:27:10.474725Z {"workers/alias": "claude-focused-cori-vf099u", "workers/triggered_by": "version_upload"}
+117eba3c 2026-12-27T09:51:30.571412Z {"workers/alias": "claude-focused-cori-vf099u", "workers/triggered_by": "version_upload"}
+a09b9a5d 2026-12-27T09:46:29.812208Z {"workers/triggered_by": "version_upload"}
+ab1a5e75 2026-12-27T08:31:17.924201Z {"workers/alias": "claude-beautiful-clarke-jn42c9", "workers/triggered_by": "version_upload"}

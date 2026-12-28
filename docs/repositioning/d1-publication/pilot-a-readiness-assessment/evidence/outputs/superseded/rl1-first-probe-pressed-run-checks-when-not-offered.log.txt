@@ -1,0 +1,46 @@
+
+Running 2 tests using 2 workers
+
+[1/2] [ra-1.0] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads
+[2/2] [ra-0.9.1] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads
+  1) [ra-0.9.1] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('draft-run-checks')
+
+
+      21 |   test.setTimeout(900_000);
+      22 |   const o = await openDraft(page, "project-shadcn", "Kept approval");
+    > 23 |   await page.getByTestId("draft-run-checks").click();
+         |                                              ^
+      24 |   await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", /^(pass|fail)$/, { timeout: 60_000 });
+      25 |   await page.getByTestId("draft-approve").click();
+      26 |   await page.getByTestId("approve-confirm-button").click();
+        at /home/user/dspack-studio/e2e/ra-rl.spec.ts:23:46
+
+    Error Context: test-results/ra-rl-RL1-an-approval-on-t-b8c33-ad-after-each-of-40-reloads-ra-0-9-1/error-context.md
+
+
+  2) [ra-1.0] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('draft-run-checks')
+
+
+      21 |   test.setTimeout(900_000);
+      22 |   const o = await openDraft(page, "project-shadcn", "Kept approval");
+    > 23 |   await page.getByTestId("draft-run-checks").click();
+         |                                              ^
+      24 |   await expect(page.getByTestId("version-status")).toHaveAttribute("data-checks", /^(pass|fail)$/, { timeout: 60_000 });
+      25 |   await page.getByTestId("draft-approve").click();
+      26 |   await page.getByTestId("approve-confirm-button").click();
+        at /home/user/dspack-studio/e2e/ra-rl.spec.ts:23:46
+
+    Error Context: test-results/ra-rl-RL1-an-approval-on-t-b8c33-ad-after-each-of-40-reloads-ra-1-0/error-context.md
+
+
+  2 failed
+    [ra-0.9.1] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads 
+    [ra-1.0] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads 

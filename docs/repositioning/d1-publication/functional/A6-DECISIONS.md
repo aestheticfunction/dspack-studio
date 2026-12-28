@@ -1184,3 +1184,22 @@ The product owner accepted CSA-2's closure and authorized **CSA-3, Recoverable R
 | Not authorized | A stored-format migration, a new authority mechanism, a general Undo, a runtime contract change, a publication or execution capability; a merge, a deployment, activation; the reliability checkpoint; any later increment. **CSA-4 stays deferred until after Pilot A** |
 
 Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md).
+
+## 47. CSA-3 accepted and closed; the confirmation-safety scope frozen (27 December 2026)
+
+The product owner accepted CSA-3 at `d4f62f6386a759093b003a84886cc2fd8b77cc40` on the independent review (`bd09dd84`, ACCEPT) and authorized the merge of pull request 205, its verification and the closure. Section 46 stands as written.
+
+It merged as `e6f30935`, its tree the accepted head's. Main CI passed every job on its first attempt (run 52168374643). Production serves the merge (`1a5a2e0c`), its content unchanged. The increment is closed ([CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20).
+
+| | Decision |
+|---|---|
+| **RA-1, RA-2** | **Accepted within their documented conditions** |
+| **RA-4** | The reliability checkpoint, with the existing concurrent-save and stale-write concerns |
+| **Two page tests** (removal by identity with the edit delayed; the project guard) | The reliability checkpoint |
+| **RR-N1** | **A bounded readiness assessment before Pilot A**, of how State and the rule fields behave in authoring |
+| RR-N2; SD-N3, SD-N4 | A8; the last two stay unconfirmed |
+| **The scope** | **The mandatory pre-Pilot confirmation-safety implementation scope is complete.** CSA-0, PJS-1, CSA-1, CSA-2 and CSA-3 are closed. **CSA-4 stays deferred until after Pilot A** |
+| **New observations** | **Recorded and prioritized, not automatically made into new confirmation-safety increments** |
+| Next | A bounded reliability and catalog readiness assessment, **which needs its own authorization**, as do A7, A8 and any later assignment |
+| **After the merge** | GitHub's automatic reviewer posted two comments: RR-N3, confirmed here, and one on an evidence tool. **The owner has not decided on them.** Not corrected |
+| Not authorized | Connected execution; activation; any correction of RR-N1 to RR-N3 |

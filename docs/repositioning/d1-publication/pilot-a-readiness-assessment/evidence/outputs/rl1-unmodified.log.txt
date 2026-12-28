@@ -1,0 +1,12 @@
+
+Running 2 tests using 2 workers
+
+[1/2] [ra-1.0] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads
+[2/2] [ra-0.9.1] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads
+[ra-0.9.1] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads
+{"build":"experimental, unmodified, at 0e343c52 (code tree of main e6f30935)","p":"RL1","project":"ra-0.9.1","reloads":40,"approvedAs":"Approved on this device for A2UI 0.9.1","standingSeen":{"Approved on this device for A2UI 0.9.1":40},"agentsPageSaid":{}}
+
+[ra-1.0] › e2e/ra-rl.spec.ts:20:1 › RL1 an approval on this device, read after each of 40 reloads
+{"build":"experimental, unmodified, at 0e343c52 (code tree of main e6f30935)","p":"RL1","project":"ra-1.0","reloads":40,"approvedAs":"Approved on this device for A2UI 1.0","standingSeen":{"Approved on this device for A2UI 1.0":40},"agentsPageSaid":{}}
+
+  2 passed (1.2m)

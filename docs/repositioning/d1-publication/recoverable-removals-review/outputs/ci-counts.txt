@@ -1,0 +1,23 @@
+# CI run 52132138020, attempt 1: the lines of the test job's log that say what was checked out and what each suite counted
+96: [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4894dbd6c157eaa4edba99e0da68e522ac80748e:refs/remotes/pull/205/merge
+105: [command]/usr/bin/git checkout --progress --force refs/remotes/pull/205/merge
+172: Note: switching to 'refs/remotes/pull/205/merge'.
+189: HEAD is now at 4894dbd Merge d4f62f6386a759093b003a84886cc2fd8b77cc40 into efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e
+2249: Running 113 tests using 1 worker
+2252:   4 skipped
+2253:   109 passed (1.4m)
+2306: check-default-artifact: 30 files clean of 138 markers
+2314: Running 294 tests using 2 workers
+2319:   294 passed (12.0m)
+2327: Running 91 tests using 1 worker
+2330:   91 passed (2.5m)
+2386: Running 2268 tests using 2 workers
+2427:   5 skipped
+2428:   2263 passed (1.7h)
+2477: ##[group]Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+2478: node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+2483: check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+2496: Running 97 tests using 1 worker
+2656:   97 passed (7.1m)
+2664: Running 10 tests using 1 worker
+2666:   10 passed (54.7s)

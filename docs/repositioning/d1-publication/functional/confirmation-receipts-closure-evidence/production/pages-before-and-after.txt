@@ -1,0 +1,3 @@
+production index.html, before (build HJJh0kJ5aGCbz6M39gyfF) and after (build Zu8JxAP6HY7aZ2lPWM4tE): equal but for the build id and render key: True
+production 404.html, before (build HJJh0kJ5aGCbz6M39gyfF) and after (build Zu8JxAP6HY7aZ2lPWM4tE): equal but for the build id and render key: True
+production index.txt, before (build HJJh0kJ5aGCbz6M39gyfF) and after (build Zu8JxAP6HY7aZ2lPWM4tE): equal but for the build id and render key: True

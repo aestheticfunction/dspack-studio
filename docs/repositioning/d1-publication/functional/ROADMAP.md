@@ -1409,3 +1409,23 @@ Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18; [A6-DECI
 | Next | Independent acceptance, once CI has passed. **CSA-4 stays deferred until after Pilot A** |
 
 Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md); evidence [confirmation-receipts-evidence/](confirmation-receipts-evidence/).
+
+### 7.69 CSA-3 accepted, integrated and closed; confirmation safety complete before Pilot A
+
+7.68 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 205 at `d4f62f63` (`bd09dd84`): **ACCEPT**. Preserved unedited (`d0a454e6`) |
+| The merge | #205 merged as `e6f30935`; parents `efa45d91` and `d4f62f63`; tree `e1b4a940`, the accepted head's |
+| CI | The pull request's one run, 52132138020, and main's, 52168374643: **every job passed on the first attempt** |
+| Production | Version `1a5a2e0c` (deployment `24bcf385`) serves 100%. **Its content is unchanged.** Hosted AI off; no authority; no experimental or local-only code served |
+| Accepted limitations | RA-1, RA-2, within their documented conditions |
+| To the reliability checkpoint | RA-4, with O-4 and the stale-write concerns; two page tests; all assigned before |
+| Before Pilot A | RR-N1: a bounded readiness assessment of State and rule-field authoring |
+| To A8 | RR-N2, SD-N3, SD-N4, RA-6, and all assigned before |
+| Post-merge | RR-N3 (the space round a receipt does not close, presentation only) is for the owner to place; not corrected |
+| **Confirmation safety** | **The mandatory pre-Pilot implementation scope is complete**: CSA-0, PJS-1, CSA-1, CSA-2 and CSA-3 are closed. New observations are recorded and prioritized, not automatically made into increments. CSA-4 stays deferred until after Pilot A |
+| Next | **A bounded reliability and catalog readiness assessment, which requires its own authorization.** It, A7 and A8 have not begun |
+
+Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20; [A6-DECISIONS.md](A6-DECISIONS.md), section 47; [CONFIRMATION-SAFETY.md](CONFIRMATION-SAFETY.md), section 17; evidence [confirmation-receipts-closure-evidence/](confirmation-receipts-closure-evidence/).

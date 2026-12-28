@@ -1,6 +1,6 @@
 # Confirmation Safety
 
-**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. CSA-1 and CSA-2 are implemented, merged and closed too (sections 15 and 16). No other implementation is authorized.**
+**CSA-0: the assessment accepted, its decisions, the amended standard and the plan. Of it, PJS-1 alone is implemented, in production and closed; what the owner decided then is in section 14. CSA-1, CSA-2 and CSA-3 are implemented, merged and closed too (sections 15 to 17): the mandatory pre-Pilot implementation scope is complete. No other implementation is authorized.**
 
 | | |
 |---|---|
@@ -331,3 +331,17 @@ CSA-1 is accepted, merged and closed ([CONFIRMATION-FOUNDATION.md](CONFIRMATION-
 ## 16. After CSA-2: 27 December 2026
 
 CSA-2 is accepted, merged and closed ([CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18). The approval, removal and discard dialogs, and the connected ones, ask through one shared dialog in the experimental and local-only builds. Of section 3's Class 3B, the taps after the safe choice are accepted by the owner within their documented conditions (SD-RL-3). Sections 1 to 15 stand as written, and the standard is not changed. **CSA-3 is not implemented**; CSA-4 stays deferred until after Pilot A.
+
+## 17. After CSA-3: 27 December 2026. The pre-Pilot implementation scope is complete
+
+CSA-3 is accepted, merged and closed ([CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20). Removing an example in a draft and removing a step in an outline each leave a receipt with Put back, under section 7, in the experimental and local-only builds. Sections 1 to 16 stand as written, and the standard is not changed. One row of section 7 is to be read with a qualification: "changed in another tab" is refused where the existing block-information check applies, and not elsewhere (RA-4, to the reliability checkpoint).
+
+| | |
+|---|---|
+| **Closed** | **CSA-0, PJS-1, CSA-1, CSA-2, CSA-3: the mandatory pre-Pilot confirmation-safety implementation scope is complete** |
+| **Frozen** | New observations are recorded and prioritized. **They do not automatically become new confirmation-safety implementation increments** |
+| Deferred | **CSA-4, until after Pilot A** |
+| Open, and placed | CONFIRMATION-RECEIPTS.md, section 20.6: the reliability checkpoint, the bounded assessment of RR-N1 before Pilot A, A8, connected-execution readiness |
+| Next | A bounded reliability and catalog readiness assessment. **It has not begun and needs its own authorization**, as do A7, A8 and any later assignment |
+
+**Complete means implemented, accepted and merged in the experimental and local-only builds** (PJS-1 in production). It does not mean verified on real devices, other browsers or screen readers: that is A8's.

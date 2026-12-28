@@ -1,0 +1,226 @@
+## receipts-0.9.1.jsonl: 50 rows
+P1 example: 12 tests, 72 sequences of Remove and Put back, wrong 0, least clearance of Put back 39 px [1024x768, 1440x900, 320x568, 350x640, 360x600, 360x640, 360x680, 370x640, 375x667, 412x915, 640x360, 844x390]
+P1 outline step: 12 tests, 76 sequences of Remove and Put back, wrong 0, least clearance of Put back 44 px [1024x768, 1440x900, 320x568, 350x640, 360x600, 360x640, 360x680, 370x640, 375x667, 412x915, 640x360, 844x390]
+P4 example: 4 tests, 16 sequences of Remove and Put back, wrong 0 [360x640@1.5, 360x640@2, 390x844@2, 390x844@3]
+P4 outline step: 4 tests, 16 sequences of Remove and Put back, wrong 0 [360x640@1.5, 360x640@2, 390x844@2, 390x844@3]
+P2 example 360x640: wrong 0; recorded, not judged: []
+P2 example 1440x900: wrong 0; recorded, not judged: []
+P2 outline step 360x640: wrong 0; recorded, not judged: []
+P2 outline step 1440x900: wrong 0; recorded, not judged: [{"how": "Space twice", "key": "Invite a teammate", "itemNotInView": [-268, -54]}]
+P3 example seed 11: 36 steps, wrong 0
+P3 outline step seed 11: 36 steps, wrong 0
+P3 example seed 29: 36 steps, wrong 0
+P3 outline step seed 29: 16 steps, wrong 1 at step 15 (remove All set): drawn, was
+P5 example 280x653: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 320x568: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 360x640: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 844x390: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 1440x900: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x32 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 280x653: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 320x568: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 360x640: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 844x390: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt ['target-size: select[aria-label="Step 1 purpose"]'], with ['target-size: select[aria-label="Step 1 purpose"]'], new with the receipt []
+P5 outline step 1440x900: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x40 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+## receipts-1.0.jsonl: 50 rows
+P1 example: 12 tests, 72 sequences of Remove and Put back, wrong 0, least clearance of Put back 39 px [1024x768, 1440x900, 320x568, 350x640, 360x600, 360x640, 360x680, 370x640, 375x667, 412x915, 640x360, 844x390]
+P1 outline step: 12 tests, 76 sequences of Remove and Put back, wrong 0, least clearance of Put back 44 px [1024x768, 1440x900, 320x568, 350x640, 360x600, 360x640, 360x680, 370x640, 375x667, 412x915, 640x360, 844x390]
+P4 example: 4 tests, 16 sequences of Remove and Put back, wrong 0 [360x640@1.5, 360x640@2, 390x844@2, 390x844@3]
+P4 outline step: 4 tests, 16 sequences of Remove and Put back, wrong 0 [360x640@1.5, 360x640@2, 390x844@2, 390x844@3]
+P2 example 360x640: wrong 0; recorded, not judged: []
+P2 example 1440x900: wrong 0; recorded, not judged: []
+P2 outline step 360x640: wrong 0; recorded, not judged: []
+P2 outline step 1440x900: wrong 0; recorded, not judged: [{"how": "Space twice", "key": "Invite a teammate", "itemNotInView": [-268, -54]}]
+P3 example seed 11: 36 steps, wrong 0
+P3 outline step seed 11: 36 steps, wrong 0
+P3 example seed 29: 36 steps, wrong 0
+P3 outline step seed 29: 16 steps, wrong 1 at step 15 (remove All set): drawn, was
+P5 example 280x653: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 320x568: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 360x640: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 844x390: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 example 1440x900: role status, focus on the words True, name “Put back Two hotels”, described by “Removed “Two hotels”.”, Put back 74x32 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 280x653: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 320x568: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 360x640: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+P5 outline step 844x390: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x44 px, wider than the page by 0, axe without a receipt ['target-size: select[aria-label="Step 1 purpose"]'], with ['target-size: select[aria-label="Step 1 purpose"]'], new with the receipt []
+P5 outline step 1440x900: role status, focus on the words True, name “Put back Notification settings”, described by “Removed “Notification settings”.”, Put back 86x40 px, wider than the page by 0, axe without a receipt [], with [], new with the receipt []
+## p3-five-seeds-0.9.1.jsonl: 10 rows
+P3 example seed 11: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 29: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 5: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 4; removals at which another receipt moved: 3
+P3 outline step seed 11: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 47: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 83: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 outline step seed 29: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 1; removals at which another receipt moved: 1
+P3 outline step seed 5: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 1; removals at which another receipt moved: 2
+P3 outline step seed 47: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 2; removals at which another receipt moved: 1
+P3 outline step seed 83: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 2; removals at which another receipt moved: 0
+## p3-five-seeds-1.0.jsonl: 10 rows
+P3 example seed 11: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 29: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 5: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 4; removals at which another receipt moved: 3
+P3 outline step seed 11: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 47: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 example seed 83: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 0; removals at which another receipt moved: 0
+P3 outline step seed 29: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 1; removals at which another receipt moved: 1
+P3 outline step seed 5: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 1; removals at which another receipt moved: 2
+P3 outline step seed 47: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 2; removals at which another receipt moved: 1
+P3 outline step seed 83: 36 steps, wrong (what is kept, ids, whole items, where each returned) 0; steps at which some receipt was not drawn where its item would return: 2; removals at which another receipt moved: 0
+## p6-slow-processor-0.9.1.jsonl: 6 rows
+P6 example 1440x900 mouse, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 example 360x640 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 example 390x844 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 outline step 1440x900 mouse, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 outline step 390x844 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 outline step 360x640 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+## p6-slow-processor-1.0.jsonl: 6 rows
+P6 example 1440x900 mouse, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 example 390x844 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 example 360x640 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 outline step 1440x900 mouse, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 outline step 390x844 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+P6 outline step 360x640 tap, the processor four times slower: 6 sequences, 0 not made, wrong 0
+## contract-0.9.1.jsonl: 31 rows
+G1a 2 presses 0 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G1a 6 presses 100 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G1a 3 presses 40 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G1c: ['none', 'confirm'] -> ['confirm']; receipts 4; the last one's Remove [['remove-confirm', True]]
+G1b: ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'none', 'confirm']
+G1a 2 presses 250 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G2 example, via another project: kept while within the project 1; receipts after coming back 0; still removed True
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 outline, via another project: outline still open 0; receipts after 0
+G2 outline, via the Sample: outline still open 0; receipts after 0
+G4: {"otherTabStored": ["three", "two", "one", "none", "confirm", "new-example"], "refused": null, "storedAfterPutBack": ["three", "two", "one", "none", "confirm", "new-example"], "drawnBefore": 5}
+G3: {"refused1": "Not put back: it is shown in the state “quiet”, and this dra…", "role1": "alert", "focus1": "receipt-two-words", "unchanged1": true, "refused2": "Not put back: it is shown in the state “quiet”, and this dra…", "role2": "alert", "focus2": "receipt-two-words", "unchanged2": true, "returnedWhole": false, "refusedRemoved": "Not put back: it is shown in the state “quiet”, and this dra…", "unchangedRemoved": true}
+G5 outline: {"first": ["Invite a teammate", "Notification settings", "The project", "Billing", "All set"], "keptWithin": 1, "afterReloadEditor": 0, "afterReload": 0, "afterReloadSteps": ["Invite a teammate", "Notification settings", "The project"], "afterDiscard": 0, "afterDiscardSteps": ["Invite a teammate", "Notification settings", "The project"], "madeTitles": ["Invite a teammate", "Notification settings"], "madeStepKeys": ["description", "id", "surfaceId", "title"], "madeKeys": ["description", "id", "name", "steps"], "afterCreate": 0, "everyStorageKeyWithReceiptWords": []}
+G6: {"baseline": false, "options": ["", "confirm", "empty", "ready"], "stateStored": null, "stateShown": "", "expectStored": "refused", "ruleChosen": "state", "ruleStored": "rule.destructive-requires-alertdialog"}
+G7 360x640: 21 sequences, 4 not made, wrong 0
+G7 360x600: 21 sequences, 4 not made, wrong 0
+G7 360x620: 21 sequences, 4 not made, wrong 0
+G7 360x660: 21 sequences, 4 not made, wrong 0
+G7 360x680: 21 sequences, 4 not made, wrong 0
+G7 360x720: 21 sequences, 4 not made, wrong 0
+G7 350x640: 21 sequences, 4 not made, wrong 0
+G7 370x640: 21 sequences, 4 not made, wrong 0
+G7 384x640: 21 sequences, 4 not made, wrong 0
+G7 375x667: 21 sequences, 4 not made, wrong 0
+G7 393x851: 25 sequences, 0 not made, wrong 0
+G7 344x882: 25 sequences, 0 not made, wrong 0
+G7 360x640 anchoring forced on (control): 21 sequences, 4 not made, wrong 17
+G8 example: drawn after the last removal ['new-example', '(three)', '(two)', '(one)', '(none)', '(confirm)']; after Put back ['(three)', '(two)', '(one)', '(none)', 'confirm', 'new-example']; drawn where it returned: False
+G8 outline step: drawn after the last removal ['Added later', '(Invite a teammate)', '(Notification settings)', '(The project)', '(Billing)', '(All set)']; after Put back ['(Invite a teammate)', '(Notification settings)', '(The project)', '(Billing)', 'All set', 'Added later']; drawn where it returned: False
+G7 360x680 anchoring forced on (control): 21 sequences, 4 not made, wrong 17
+G7 375x667 anchoring forced on (control): 21 sequences, 4 not made, wrong 16
+## contract-1.0.jsonl: 31 rows
+G1a 2 presses 0 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G1a 3 presses 40 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G1a 6 presses 100 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G1c: ['none', 'confirm'] -> ['confirm']; receipts 4; the last one's Remove [['remove-confirm', True]]
+G1b: ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'none', 'confirm']
+G1a 2 presses 250 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'none', 'confirm']; while waiting: receipts [1], Put back enabled [0]
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via another project: kept while within the project 1; receipts after coming back 0; still removed True
+G2 outline, via another project: outline still open 0; receipts after 0
+G2 outline, via the Sample: outline still open 0; receipts after 0
+G4: {"otherTabStored": ["three", "two", "one", "none", "confirm", "new-example"], "refused": null, "storedAfterPutBack": ["three", "two", "one", "none", "confirm", "new-example"], "drawnBefore": 5}
+G3: {"refused1": "Not put back: it is shown in the state “quiet”, and this dra…", "role1": "alert", "focus1": "receipt-two-words", "unchanged1": true, "refused2": "Not put back: it is shown in the state “quiet”, and this dra…", "role2": "alert", "focus2": "receipt-two-words", "unchanged2": true, "returnedWhole": false, "refusedRemoved": "Not put back: it is shown in the state “quiet”, and this dra…", "unchangedRemoved": true}
+G5 outline: {"first": ["Invite a teammate", "Notification settings", "The project", "Billing", "All set"], "keptWithin": 1, "afterReloadEditor": 0, "afterReload": 0, "afterReloadSteps": ["Invite a teammate", "Notification settings", "The project"], "afterDiscard": 0, "afterDiscardSteps": ["Invite a teammate", "Notification settings", "The project"], "madeTitles": ["Invite a teammate", "Notification settings"], "madeStepKeys": ["description", "id", "surfaceId", "title"], "madeKeys": ["description", "id", "name", "steps"], "afterCreate": 0, "everyStorageKeyWithReceiptWords": []}
+G6: {"baseline": false, "options": ["", "confirm", "empty", "ready"], "stateStored": null, "stateShown": "", "expectStored": "refused", "ruleChosen": "state", "ruleStored": "rule.destructive-requires-alertdialog"}
+G7 360x640: 21 sequences, 4 not made, wrong 0
+G7 360x600: 21 sequences, 4 not made, wrong 0
+G7 360x620: 21 sequences, 4 not made, wrong 0
+G7 360x660: 21 sequences, 4 not made, wrong 0
+G7 360x680: 21 sequences, 4 not made, wrong 0
+G7 360x720: 21 sequences, 4 not made, wrong 0
+G7 350x640: 21 sequences, 4 not made, wrong 0
+G7 370x640: 21 sequences, 4 not made, wrong 0
+G7 384x640: 21 sequences, 4 not made, wrong 0
+G7 375x667: 21 sequences, 4 not made, wrong 0
+G7 393x851: 25 sequences, 0 not made, wrong 0
+G7 344x882: 25 sequences, 0 not made, wrong 0
+G7 360x640 anchoring forced on (control): 21 sequences, 4 not made, wrong 17
+G8 example: drawn after the last removal ['new-example', '(three)', '(two)', '(one)', '(none)', '(confirm)']; after Put back ['(three)', '(two)', '(one)', '(none)', 'confirm', 'new-example']; drawn where it returned: False
+G8 outline step: drawn after the last removal ['Added later', '(Invite a teammate)', '(Notification settings)', '(The project)', '(Billing)', '(All set)']; after Put back ['(Invite a teammate)', '(Notification settings)', '(The project)', '(Billing)', 'All set', 'Added later']; drawn where it returned: False
+G7 360x680 anchoring forced on (control): 21 sequences, 4 not made, wrong 17
+G7 375x667 anchoring forced on (control): 21 sequences, 4 not made, wrong 16
+## contract-corrected-0.9.1.jsonl: 6 rows
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via another project: kept while within the project 1; receipts after coming back 0; still removed True
+G2 example, via the Sample, its workspace seen: kept while within the project 1; receipts after coming back 0; still removed True
+G3: {"refused1": "Not put back: it is shown in the state “quiet”, and this dra…", "role1": "alert", "focus1": "receipt-two-words", "unchanged1": true, "refused2": "Not put back: it is shown in the state “quiet”, and this dra…", "role2": "alert", "focus2": "receipt-two-words", "unchanged2": true, "returnedWhole": true, "refusedRemoved": "Not put back: it is shown in the state “quiet”, and this dra…", "unchangedRemoved": true}
+G5 example: {"keptAcrossTabs": 1, "afterVersion": 0, "afterReload": 0, "storedAfterReload": ["three", "none", "confirm"], "checksShownAfterReload": "pass", "checksAfterRemove": "unchecked", "checksAfterBack": "unchecked", "approveOffered": 0, "newDraftNumber": 5, "afterDiscard": 0, "newDraftIds": ["three", "two", "one", "none", "confirm"], "afterApproval": 0, "nextDraft": 6, "nextDraftReceipts": 0, "nextDraftHasOne": 0}
+G6b: {"baseline": false, "state": {"shown": "", "stored": null}, "ruleBefore": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}, "ruleAfter": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}}
+## contract-corrected-1.0.jsonl: 6 rows
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via another project: kept while within the project 1; receipts after coming back 0; still removed True
+G3: {"refused1": "Not put back: it is shown in the state “quiet”, and this dra…", "role1": "alert", "focus1": "receipt-two-words", "unchanged1": true, "refused2": "Not put back: it is shown in the state “quiet”, and this dra…", "role2": "alert", "focus2": "receipt-two-words", "unchanged2": true, "returnedWhole": true, "refusedRemoved": "Not put back: it is shown in the state “quiet”, and this dra…", "unchangedRemoved": true}
+G2 example, via the Sample, its workspace seen: kept while within the project 1; receipts after coming back 0; still removed True
+G5 example: {"keptAcrossTabs": 1, "afterVersion": 0, "afterReload": 0, "storedAfterReload": ["three", "none", "confirm"], "checksShownAfterReload": "pass", "checksAfterRemove": "unchecked", "checksAfterBack": "unchecked", "approveOffered": 0, "newDraftNumber": 5, "afterDiscard": 0, "newDraftIds": ["three", "two", "one", "none", "confirm"], "afterApproval": 0, "nextDraft": 6, "nextDraftReceipts": 0, "nextDraftHasOne": 0}
+G6b: {"baseline": false, "state": {"shown": "", "stored": null}, "ruleBefore": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}, "ruleAfter": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}}
+## contract-main.jsonl: 6 rows
+G1a 2 presses 0 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'none', 'confirm']; while waiting: receipts [0], Put back enabled [0]
+G1a 3 presses 40 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'confirm']; while waiting: receipts [0], Put back enabled [0]
+G1a 2 presses 250 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'none', 'confirm']; while waiting: receipts [0], Put back enabled [0]
+G1a 6 presses 100 ms apart, the edit applied late (all presses before it: True): ['three', 'two', 'one', 'none', 'confirm'] -> ['three']; while waiting: receipts [0], Put back enabled [0]
+G1b: ['three', 'two', 'one', 'none', 'confirm'] -> ['three', 'one', 'confirm']
+G6: {"baseline": true, "options": ["", "confirm", "empty", "ready"], "stateStored": null, "stateShown": "", "expectStored": "refused", "ruleChosen": "state", "ruleStored": "rule.destructive-requires-alertdialog"}
+## g6b-candidate.jsonl: 1 rows
+G6b: {"baseline": false, "state": {"shown": "", "stored": null}, "ruleBefore": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}, "ruleAfter": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}}
+## g6b-main.jsonl: 1 rows
+G6b: {"baseline": true, "state": {"shown": "", "stored": null}, "ruleBefore": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}, "ruleAfter": {"shown": "rule.destructive-requires-alertdialog", "stored": "rule.destructive-requires-alertdialog"}}
+## control-i-guard-out.jsonl: 3 rows
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via another project: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via the Sample, its workspace seen: kept while within the project 1; receipts after coming back 0; still removed True
+## local-only-artifact.jsonl: 5 rows
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via another project: kept while within the project 1; receipts after coming back 0; still removed True
+G5 outline: {"first": ["Invite a teammate", "Notification settings", "The project", "Billing", "All set"], "keptWithin": 1, "afterReloadEditor": 0, "afterReload": 0, "afterReloadSteps": ["Invite a teammate", "Notification settings", "The project"], "afterDiscard": 0, "afterDiscardSteps": ["Invite a teammate", "Notification settings", "The project"], "madeTitles": ["Invite a teammate", "Notification settings"], "madeStepKeys": ["description", "id", "surfaceId", "title"], "madeKeys": ["description", "id", "name", "steps"], "afterCreate": 0, "everyStorageKeyWithReceiptWords": []}
+G2 example, via the Sample, its workspace seen: kept while within the project 1; receipts after coming back 0; still removed True
+G8 outline step: drawn after the last removal ['Added later', '(Invite a teammate)', '(Notification settings)', '(The project)', '(Billing)', '(All set)']; after Put back ['(Invite a teammate)', '(Notification settings)', '(The project)', '(Billing)', 'All set', 'Added later']; drawn where it returned: False
+## g9-0.9.1.jsonl: 18 rows
+G9 example 360x640 tap, 3 presses 80 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 360x640 tap, 3 presses 0 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 360x640 tap, 6 presses 150 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 390x844 tap, 3 presses 0 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 390x844 tap, 3 presses 80 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 390x844 tap, 6 presses 150 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 1440x900 mouse, 3 presses 0 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 1440x900 mouse, 3 presses 80 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 1440x900 mouse, 6 presses 150 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 360x640 tap, 3 presses 0 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 360x640 tap, 3 presses 80 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 360x640 tap, 6 presses 150 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 390x844 tap, 3 presses 0 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 390x844 tap, 3 presses 80 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 1440x900 mouse, 3 presses 0 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 390x844 tap, 6 presses 150 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 1440x900 mouse, 3 presses 80 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 1440x900 mouse, 6 presses 150 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+## g9-1.0.jsonl: 18 rows
+G9 example 360x640 tap, 3 presses 80 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 360x640 tap, 3 presses 0 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 360x640 tap, 6 presses 150 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 390x844 tap, 3 presses 0 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 390x844 tap, 3 presses 80 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 390x844 tap, 6 presses 150 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 1440x900 mouse, 3 presses 0 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 1440x900 mouse, 3 presses 80 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 example 1440x900 mouse, 6 presses 150 ms apart: ['confirm', 'new-example', 'new-example-2'] -> after Remove and Put back ['confirm', 'new-example', 'new-example-2']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 360x640 tap, 3 presses 0 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 360x640 tap, 3 presses 80 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 360x640 tap, 6 presses 150 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 390x844 tap, 3 presses 0 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 390x844 tap, 3 presses 80 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 1440x900 mouse, 3 presses 0 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 390x844 tap, 6 presses 150 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 1440x900 mouse, 3 presses 80 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+G9 outline step 1440x900 mouse, 6 presses 150 ms apart: ['All set', 'Added A', 'Added B'] -> after Remove and Put back ['All set', 'Added A', 'Added B']; not made: None; kinds of wrong: ['drawn', 'was']
+## g2-how-soon-left-0.9.1.jsonl: 6 rows
+G2 example, via the Sample: kept while within the project 1; receipts after coming back 1; still removed True
+G2 example, via another project: kept while within the project 1; receipts after coming back 0; still removed True
+G2 example, via the Sample, its workspace seen: kept while within the project 1; receipts after coming back 0; still removed True
+G2 example, via the Sample, left after 300 ms: kept while within the project 1; receipts after coming back 0; still removed True
+G2 example, via the Sample, left after 1000 ms: kept while within the project 1; receipts after coming back 0; still removed True
+G2 example, via the Sample, left after 3000 ms: kept while within the project 1; receipts after coming back 0; still removed True

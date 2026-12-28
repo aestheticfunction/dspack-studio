@@ -1,0 +1,30 @@
+# How the probes were run (a record, not a script to run as it stands). S is a scratch directory outside the repository.
+# The probes ran from untracked copies in e2e/, which were removed afterwards.
+
+# Builds
+pnpm install --frozen-lockfile
+pnpm --filter composer build:experimental                      # at 0e343c52: "experimental, unmodified, at 0e343c52 (code tree of main e6f30935)"
+git worktree add --detach $S/patched 0e343c52                  # scratch worktree; patches applied there only, never committed
+(cd $S/patched && git apply rr-n1-proposed.diff && pnpm --filter composer build:experimental)
+(cd $S/patched && git apply sw-1-proposed.diff  && pnpm --filter composer build:experimental)
+
+# Page probes. RA_BUILD labels every row. Unmodified build on port 3393; a patched build with RA_ROOT=$S/patched RA_PORT=3394.
+RA_SPECS=ra-n1.spec.ts RA_BUILD="<label>" RA_OUTPUT=$S/out/n1-<build>.jsonl RA_WORKERS=3 pnpm exec playwright test --config e2e/ra.config.ts
+RA_SPECS=ra-cs.spec.ts RA_BUILD="<label>" RA_OUTPUT=$S/out/cs-<build>.jsonl RA_WORKERS=3 pnpm exec playwright test --config e2e/ra.config.ts
+RA_SPECS=ra-rl.spec.ts RA_BUILD="<label>" RA_OUTPUT=$S/out/ct-unmodified.jsonl  RA_WORKERS=2 pnpm exec playwright test --config e2e/ra.config.ts -g "CT1"
+RA_RELOADS=40 RA_SPECS=ra-rl.spec.ts RA_BUILD="<label>" RA_OUTPUT=$S/out/rl1-unmodified.jsonl RA_WORKERS=2 pnpm exec playwright test --config e2e/ra.config.ts -g "RL1"
+python3 summarize-n1.py n1-unmodified.jsonl n1-patched.jsonl n1-patched-sw1.jsonl > n1-summary.txt
+python3 summarize-cs.py cs-unmodified.jsonl cs-patched-sw1.jsonl > cs-summary.txt
+
+# RO-2: the earlier review's probe, copied unmodified into e2e/ (cmp: identical), 20 repeats for each A2UI version alone,
+# then 30 for each with eight busy loops on four cores and four workers. Its rows: outputs/ro2/. frame-phase.txt was made from those rows.
+
+# The CSA-3 review's probes, copied unmodified from recoverable-removals-review/probes/ into e2e/, run, removed:
+RV_PORT=3393 RV_SPECS=rv-contract.spec.ts RV_OUTPUT=$S/out/csa3/g1-g2-at-head.jsonl pnpm exec playwright test --config e2e/rv.config.ts --workers 3 \
+  -g "G1a|G1b|G2 an example's receipt in a project: the workspace left, another project|G2 an example's receipt in a project: the workspace left, the Sample opened|G2 an outline's receipt"
+
+# Item 6: three runs alone, three with eight busy loops (started and stopped here, by pid). No timeout was changed.
+(cd packages/block-bench && pnpm exec vitest run live/dry-run.test.ts --reporter=json --outputFile=<file>)
+
+# SW-1 against the unit tests, in the scratch worktree:
+(cd $S/patched/apps/composer && pnpm exec vitest run experimental/workspace --reporter=json --outputFile=<file>)

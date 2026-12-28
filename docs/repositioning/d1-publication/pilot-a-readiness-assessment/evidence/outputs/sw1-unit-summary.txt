@@ -1,0 +1,12 @@
+The composer's experimental/workspace unit tests (vitest run experimental/workspace), in the scratch worktree: 0e343c52 plus rr-n1-proposed.diff and sw-1-proposed.diff (not committed).
+test files 60, tests 994, passed 989, failed 5
+- experimental/workspace/a6-3a-corrections.test.ts | L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) astryx · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as 
+     Error: an edit after another tab only added: this project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved
+- experimental/workspace/a6-3a-corrections.test.ts | L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) shadcn · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as 
+     Error: an edit after another tab only added: this project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. This change was not saved
+- experimental/workspace/a6-3a-r1.test.ts | controls · New composition and Convert a screen, as before astryx · a workspace that only missed another tab's new entry: New composition and a conversion are made as before
+     Error: New composition after another tab only added: this project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. No composition was made
+- experimental/workspace/a6-3a-r1.test.ts | controls · New composition and Convert a screen, as before shadcn · a workspace that only missed another tab's new entry: New composition and a conversion are made as before
+     Error: New composition after another tab only added: this project’s compositions changed in another tab or window after this page loaded. Reload the page to see what is saved. No composition was made
+- experimental/workspace/interaction.test.ts | typed input private means masked: marking a field private masks it in every state; the approved version's unmasked field blocks approval of its draft until masked
+     AssertionError: expected { ok: false, …(1) } to match object { ok: true }

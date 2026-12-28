@@ -347,3 +347,114 @@ Neither was made by this work, and neither was corrected: both are outside what 
 | Time | Began 12:50 UTC; the local work ended about 15:50 UTC: **about three hours of the four**, CI apart |
 | Skill packs | gstack `61a22f75`, pstack `3f7f415a`, tstack `b4260d88`, read as text; what was applied is in [skills/revisions.md](confirmation-receipts-evidence/skills/revisions.md) |
 | Next | One draft pull request and one CI run. **If CI fails, the result is kept and the work stops for a decision; it is not run again. If it passes, the work stops at independent acceptance** |
+
+## 20. Accepted, integrated and closed
+
+Sections 1 to 19 stand as written; where this section corrects them, it says so. Evidence: [confirmation-receipts-closure-evidence/](confirmation-receipts-closure-evidence/).
+
+### 20.1 Acceptance
+
+The owner accepted CSA-3 at `d4f62f6386a759093b003a84886cc2fd8b77cc40` on the independent review ([../recoverable-removals-review/REVIEW.md](../recoverable-removals-review/REVIEW.md), `bd09dd84`, **ACCEPT**), and authorized the merge of pull request 205, its verification and this closure. The review is preserved unedited at `d0a454e6`: its tree is the review branch's, 72 of 72 checksums.
+
+| Finding | Now |
+|---|---|
+| **RA-1**: a receipt is not always drawn where its item returns | **Accepted within its documented conditions**: after removals mixed with additions, copies or moves. Presentation only; what is stored always followed section 7 |
+| **RA-2**: a project's receipt survives the Sample opened and left at once | **Accepted within its documented conditions**: left before its workspace has loaded, under about 300 ms. It can only return into its own draft |
+| **RA-3**: section 14 has lost its table | **Corrected here**: section 20.5 |
+| **RA-4**: "changed in another tab" holds only where the existing check exists | **The reliability checkpoint**, with O-4: sections 20.4 and 20.6 |
+| **RA-5**: a third preview upload | `9216af7c`, 15:45:50Z, made by the pull request's own build after section 16 was written. Not deployed |
+| **RA-6**: a doubled Space on Put back scrolls the panel | A8, with the keyboard findings there |
+
+### 20.2 CI
+
+| | The pull request's | Main's |
+|---|---|---|
+| Run | **52132138020**, attempt 1, the only run at this head | **52168374643**, `push`, attempt 1 |
+| Tested | Merge `4894dbd6`, tree `e1b4a940` | `e6f30935`, the same tree |
+| Result | **Passed**, every job that runs on a pull request | **Passed, every job**, to 23:17:20Z. Nothing was rerun |
+| Composer units; all units | 2,502; 4,681 | 2,502; 4,681 |
+| Web; smoke; agent | 109, 4 skipped; 294; 91 | The same |
+| Experimental, both A2UI versions | 2,263, 5 skipped | 2,263, 5 skipped |
+| Local-only; local agent | 97; 10 | 97; 10 |
+| Performance (limits 1.35 and 2.1; nothing recalibrated) | Strip 1.0417, Overview 1.6713 | Strip 1.0377, Overview 1.6661 |
+| `production-hosted-ai-off` | Skipped: it runs on a push to `main` only | Passed |
+
+The logs do not name the skipped tests, as CSA-2's closure records; their number is the same in both runs.
+
+### 20.3 The merge, the artifacts and production
+
+Before merging, the candidate, `main`, the tested tree and the required CI were as accepted, and no review comment stood.
+
+| | |
+|---|---|
+| **Merge commit** | **`e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd`**, 2026-12-27T20:40:13Z, the call pinned to the accepted head |
+| Parents | `efa45d91c8317f1caf9c13e8b0f6db7d4d33ed7e` and `d4f62f6386a759093b003a84886cc2fd8b77cc40` |
+| **Tree** | `e1b4a940cc846e0c5ed9679e6e5cb4c2598096e7`, **the accepted head's** and the tested merge's |
+| Default artifact, built at the merge | Against `main`'s before it: the build's own identifiers only. **It carries nothing of CSA-3** |
+| Experimental and local-only | Against the accepted head's: the build's own identifiers only. Every guard passes |
+| **Deployment** | The existing integration deployed the merge: deployment **`24bcf385`**, version **`1a5a2e0c`**, 100% since 20:42:21Z. Its settings are `a09b9a5d`'s. Nothing was deployed by hand |
+| **Served** | 29 files: the 24 scripts, style sheets and fonts are byte-identical to before; the pages differ in the build id and render key. Clean of the 138 markers; no word of the receipts. The same 29, byte for byte, after main CI (23:18Z) |
+| Hosted AI; authority | **Off**; **absent**, `/api/authority` 404 |
+
+**Production's behavior does not change with CSA-3, and no connected execution is activated or authorized.**
+
+### 20.4 The recovery contract, and what shows each row
+
+Every row of section 7 is implemented. **The independent review did not repeat every one**, and did not run the candidate's own spec.
+
+| Row | Shown by the review, in the page | Resting on the candidate's own tests |
+|---|---|---|
+| The whole item kept; in memory only; identity; how long; how many; no check, approval or publication restored | Yes | Also page tests |
+| Position; nothing since; edited, removed, reordered or added since | Yes, at each of 720 random steps | Also page and unit tests |
+| Its state renamed or removed | Yes, through the states' own editor | Also a page test |
+| **A data field removed; a chosen screen gone** | **No** | **Page tests, passed in CI at both versions** |
+| **Changed in another tab** | **Not the refusal.** Where no check exists, that this tab's copy is written (RA-4) | **A page test of the refusal, passed in CI** |
+| **Its id in use** | **No**: it found no way to it through the page | **Unit tests**, which the review ran, and reading |
+| Whole or not at all | Yes, in every probe it made | Also page tests |
+
+**Qualification to the row "changed in another tab":** the refusal holds where the draft holds the block information that the existing check compares. Elsewhere, as for every edit before CSA-3, this tab's copy is written; an example added in a second tab under an id a receipt held here was replaced.
+
+**Two protections that section 14 says no page test shows, the review showed in the page:** that Remove goes by the example's identity at the press (with the edit delayed by 1.5 s, one example went here and up to four at `main`), and that `within` makes a receipt lapse when another project is opened from the Projects page. The candidate's suite still has no test of either: section 20.6.
+
+The review also showed an example's receipt in the local-only artifact, in a project's draft; repeated presses on an example were not done there.
+
+### 20.5 Section 14's table
+
+It was lost when the record was filled in. From [controls/table.md](confirmation-receipts-evidence/controls/table.md):
+
+| | Taken out | Result |
+|---|---|---|
+| a | The receipt is not held where its item was pressed | 2 of 2 fail |
+| b | Put back is not kept 36 px from the control pressed | 4 of 4 fail |
+| c | Nothing is said over Put back's place once pressed | 6 of 6 fail |
+| d | An id that a receipt holds does not count as taken | 1 of 1 fail |
+| e | Receipts do not lapse | 3 of 3 fail |
+| **f** | Remove acts as `main`'s does, by where the example was drawn | **None fails: 3 of 3 pass** |
+| **i** | The examples' receipts are not told that another project is opened | **None fails: 1 of 1 pass** |
+| j | The browser's scroll anchoring stays on | 1 of 1 fail |
+
+### 20.6 What is carried
+
+| | |
+|---|---|
+| **To the reliability checkpoint** | **RA-4**, with O-4 (concurrent saves) and the existing stale-write concerns. **Two page tests to add**: removal by identity at the press, with the edit delayed (the review's G1a and G1b), and the project guard `within`, by way of the Projects page (G2); both are in its [probes/rv-contract.spec.ts](../recoverable-removals-review/probes/rv-contract.spec.ts). All assigned before: the unexplained Q2 failure, CF-N3, that a failed CI run keeps no Playwright report, the six items, RO-1 to RO-4 |
+| **Before Pilot A: a bounded readiness assessment** | **RR-N1**, inherited, and wider than section 18 has it: **neither an example's State field nor its "by the rule" field keeps a choice**. The assessment is of how State and the rule fields behave in authoring. It is not begun, and no correction is authorized |
+| **To A8** | **RR-N2**; **SD-N3 and SD-N4, both still unconfirmed**; RA-6; RV-3 to RV-5, CF-N5, CFR-4, CFR-5, CF-RL-1, and everything assigned before: real devices, browsers, screen readers, browser zoom |
+| To connected-execution readiness | The connected dialogs' unverified cases (CONFIRMATION-DIALOGS.md, section 18.5) |
+| Limitations that stay | RA-1, RA-2; RR-L1 to RR-L8, RR-L2 as corrected in section 20.7; SD-RL-3 as Class 3B; all accepted for CSA-1 and CSA-2 |
+| The inherited exception | `a6-2-evidence/main-ci-failure`, 27 of 28. Every other manifest verifies in full |
+
+The review's evidence, like this record's, is emulated Chromium on Linux.
+
+### 20.7 Found after the merge, not corrected
+
+GitHub's automatic Copilot reviewer posted two comments at 20:52Z, after the acceptance, which did not consider them ([post-merge/](confirmation-receipts-closure-evidence/post-merge/)). No reply was posted.
+
+| | |
+|---|---|
+| **RR-N3**, for the owner to place | **Confirmed, and it corrects RR-L2.** The space made above or below a receipt near the list's start or end **does not close when the person scrolls or goes on**. It stayed in every one of the 16 cases, of 48 tried, in which it was made: 72 px above, or 137 to 314 px below ([receipt-space.txt](confirmation-receipts-closure-evidence/post-merge/receipt-space.txt)). It is the receipt's own space, so it goes with the receipt. Presentation only: nothing stored or pressed is affected. Whether CSA-1's words after a question do the same was not measured. **Suggested priority: low, with RA-1** |
+| On an evidence tool | That `what-changed.py` can take a changed number in the application for one of webpack's. **It affects no result of this closure**: asked again with nothing masked but the build's own identifiers, the four comparisons show no difference ([tools-checked.txt](confirmation-receipts-closure-evidence/isolation/tools-checked.txt)). Section 16's comparison of the experimental and local-only artifacts with `main`'s, whose content does differ, was not repeated that way; what changed there is the source's own difference, which the review read. The tool stays as it is |
+
+### 20.8 Closed
+
+**CSA-3 is merged and formally closed.** With it, CSA-0, PJS-1, CSA-1, CSA-2 and CSA-3 are closed, and **the mandatory pre-Pilot confirmation-safety implementation scope is complete** (CONFIRMATION-SAFETY.md, section 17). CSA-4 stays deferred until after Pilot A. The reliability and catalog readiness checkpoint, A7 and A8 have not begun, and each needs its own authorization. The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `d0a454e6` the review, then the closure.
