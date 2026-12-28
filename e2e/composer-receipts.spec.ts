@@ -15,6 +15,9 @@
  *                              outline's with its creation and its discard. Kept while the same draft or outline is only looked away from.
  *   - R6 (CSA-AC10, AC11)      Role, name, description, target size, axe, no overflow, at five sizes and from 280 px; the text drawn wider.
  *   - R7 (CSA-AC13)            Nothing new is stored: the draft after a put back is the draft before; a created journey holds no key.
+ *   - R8 (section 7)           Ported from the independent review of CSA-3 (recoverable-removals-review/probes/rv-contract.spec.ts, G1a, G1b and G2), for the
+ *                              two protections no test above fails without (its negative controls f and i): what is pressed is what goes, decided
+ *                              at the press, though the edit is applied later; and another project opened while the workspace is not on screen.
  *   - CF-N1                    A data field added or removed: "The checks need to run again." is said until the checks run, and then no longer.
  *
  * The suites ask for reduced motion; the presses are made with motion as most people have it (CSA_MOTION=reduce for the other). Agent-free and
@@ -510,7 +513,8 @@ test("R4 an example (section 7: its state is gone): refused, naming the state; n
     await expect(page.getByTestId("examples-list")).toBeVisible();
   };
   await addState();
-  // The example is given its state where the draft is kept: the editor's State field does not keep a choice (RR-N1; main's does not either).
+  // The example is given its state where the draft is kept: this test was written while the editor's State field kept no choice (RR-N1). That field has
+  // tests of its own now (composer-example-fields.spec.ts); what is tested here is the receipt, however the example came by its state.
   await page.evaluate(() => {
     const k = "composer.experimental.workspace.drafts";
     const r = JSON.parse(localStorage.getItem(k)!);
@@ -934,6 +938,117 @@ test("R7 an example (section 7: where; CSA-AC13): removed and put back, everythi
 });
 
 /* ================================================================== CF-N1: the words after a data field is changed */
+
+/* ================================================================== R8: at the press, and another project */
+
+/** Slow the browser's own digest, which the loader awaits while an edit is checked, so that an edit is applied late: the application is not changed. */
+const slowEdits = (page: Page) =>
+  page.addInitScript(() => {
+    const real = crypto.subtle.digest.bind(crypto.subtle);
+    const w = window as unknown as { digestDelay: number };
+    w.digestDelay = 0;
+    crypto.subtle.digest = (async (...a: Parameters<typeof real>) => {
+      if (w.digestDelay) await new Promise((done) => setTimeout(done, w.digestDelay));
+      return real(...a);
+    }) as typeof crypto.subtle.digest;
+  });
+const applyAfter = (page: Page, ms: number) => page.evaluate((d) => void ((window as unknown as { digestDelay: number }).digestDelay = d), ms);
+/** The examples' ids once they have not changed for a second and a half: every edit that was waiting has been applied. */
+async function idsAtRest(page: Page) {
+  const ids = async () => (await EXAMPLES.items(page)).map(EXAMPLES.keyOf);
+  let now = await ids();
+  for (let since = Date.now(); Date.now() - since < 1500; ) {
+    await page.waitForTimeout(100);
+    const next = await ids();
+    if (!same(next, now)) [now, since] = [next, Date.now()];
+  }
+  return now;
+}
+
+for (const [n, gap] of [[2, 0], [3, 40], [6, 100], [2, 250]] as const)
+  test(`R8 an example (section 7: an edit applied late): Remove pressed ${n} times, ${gap} ms apart, before the first is applied: the one pressed goes, and no other`, async ({ page }) => {
+    await slowEdits(page);
+    await EXAMPLES.ready(page, "1440x900");
+    const before = (await EXAMPLES.items(page)).map(EXAMPLES.keyOf);
+    const at = (await page.getByTestId("remove-two").boundingBox())!;
+    await applyAfter(page, 1500);
+    const seen: Array<{ stored: number; receipt: number; canPutBack: number }> = [];
+    for (let i = 0; i < n; i++) {
+      if (i && gap) await page.waitForTimeout(gap);
+      await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2);
+      seen.push({ stored: (await EXAMPLES.items(page)).length, receipt: await page.getByTestId("receipt-two").count(), canPutBack: await page.locator(`${id("receipt-two-back")}:not([disabled])`).count() });
+    }
+    const after = await idsAtRest(page);
+    await applyAfter(page, 0);
+    expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+    expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+    expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+    await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+  });
+
+test("R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole", async ({ page }) => {
+  await slowEdits(page);
+  await EXAMPLES.ready(page, "1440x900");
+  const before = await EXAMPLES.items(page);
+  await applyAfter(page, 400);
+  // Both are pressed as drawn before either removal is applied.
+  await page.evaluate(() => {
+    const [a, b] = ["remove-two", "remove-one"].map((x) => document.querySelector<HTMLElement>(`[data-testid="${x}"]`)!);
+    a!.click();
+    b!.click();
+  });
+  const after = await idsAtRest(page);
+  await applyAfter(page, 0);
+  expect(after, "the two pressed went").toEqual(before.map(EXAMPLES.keyOf).filter((x) => x !== "two" && x !== "one"));
+  await putBack(page, EXAMPLES, "one");
+  await putBack(page, EXAMPLES, "two");
+  expect(await itemsWhen(page, EXAMPLES, before), "as before, each where it was and whole").toEqual(before);
+});
+
+test("R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await start(page, { blocks: true });
+  const project = await newProject(page, "First", "astryx");
+  const { ids, records } = FIXTURE.astryx;
+  await page.evaluate((entries) => entries.forEach(([k, v]) => localStorage.setItem(k, v)), Object.entries(records).map(([kind, v]) => [`${PREFIX}project.${project}.${kind}`, JSON.stringify(v)] as const));
+  await page.reload();
+  await appSettled(page);
+  const toExamples = async () => {
+    await showInspector(page);
+    await page.getByTestId("tab-examples").click();
+    await expect(page.getByTestId("examples-list")).toBeVisible();
+  };
+  const examples = async () => {
+    const drafts = JSON.parse((await page.evaluate((k) => localStorage.getItem(k), `${PREFIX}project.${project}.drafts`))!).data.drafts as Json[];
+    return (drafts.find((d) => d.id === ids.promoted)!.scenarios as Json[]).map((s) => s.id as string);
+  };
+  await openComposition(page, ids.promoted);
+  await toExamples();
+  await page.getByTestId("add-example").click();
+  await expect(page.getByTestId("example-new-example")).toBeVisible();
+  const receipt = await removed(page, EXAMPLES, "new-example");
+  await expect(page.locator(part(receipt, "back"))).toBeEnabled();
+  // Looked away from within the project, it stays: so what is gone below is gone because of the other project, not of leaving.
+  await page.getByTestId("nav-build").click();
+  await page.getByTestId("nav-compositions").click();
+  if (!(await page.getByTestId("version-status").isVisible())) await openComposition(page, ids.promoted);
+  await toExamples();
+  await expect(page.locator(receipt), "kept while only looked away from").toBeVisible();
+  // Projects first: the workspace is not on screen when the other project opens, so it cannot be what sees it.
+  await page.getByTestId("nav-projects").click();
+  await expect(page.getByTestId("composition-library")).toHaveCount(0);
+  await newProject(page, "Second");
+  await page.getByTestId("nav-projects").click();
+  await page.getByTestId(`project-open-${project}`).click();
+  await appSettled(page);
+  await page.getByTestId("nav-compositions").click();
+  await expect(page.getByTestId("version-status").or(page.getByTestId("composition-gallery")).first()).toBeVisible({ timeout: 30_000 });
+  if (!(await page.getByTestId("version-status").isVisible())) await openComposition(page, ids.promoted);
+  await toExamples();
+  await expect(page.getByTestId("examples-list").locator("[data-receipt]"), "another project was opened: no receipt").toHaveCount(0);
+  expect(await examples(), "what was removed stays removed").not.toContain("new-example");
+});
 
 test("CF-N1 a data field (CONFIRMATION-FOUNDATION.md, CF-N1): added or removed, it says the checks need to run again until they run, and then no longer", async ({ page }) => {
   test.setTimeout(120_000);
