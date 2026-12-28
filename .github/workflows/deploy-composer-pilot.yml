@@ -1,0 +1,104 @@
+name: deploy-composer-pilot
+
+# Pilot A (A7, H-6): the experimental artifact on a Worker and hostname of its own, pilot.aesthetic-function.com, behind
+# Cloudflare Access, with hosted AI off. PREPARED, NOT AUTHORIZED: nothing it needs exists yet, and dispatching it is a
+# separate decision of the product owner (docs/repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md).
+#
+# It cannot touch the public Composer: it names only wrangler.composer-pilot.jsonc, and its token,
+# CLOUDFLARE_API_TOKEN_PILOT, is a secret of the protected composer-pilot environment, for this one Worker. The name is
+# the pilot's own, so that a dispatch before the environment exists finds no secret and refuses.
+#
+# A deploy always leaves hosted AI off. It opens no session and closes none: those are in the ledger, which a deploy does
+# not touch. Turning hosted AI on is the operator's act afterwards, for one session, and never this workflow's.
+#
+# The token reaches only the steps that call Cloudflare, never an install or the build, which run third-party code.
+#
+# Rollback: npx --yes wrangler@4.146.0 rollback <version id> --config wrangler.composer-pilot.jsonc
+# A version that was once "on" is off again after its end time, and no rollback reopens a session or gives back spending.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "deploy-composer-pilot" to confirm a deployment to the Pilot A Worker'
+        required: true
+      first:
+        description: 'Type "first deploy" only when the Worker does not exist yet, so there is no version to go back to'
+        required: false
+        default: ''
+
+concurrency:
+  group: deploy-composer-pilot
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ inputs.confirm == 'deploy-composer-pilot' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: composer-pilot
+    permissions:
+      contents: read
+    steps:
+      - name: The pilot deploy uses only its own credential
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_PILOT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "CLOUDFLARE_API_TOKEN_PILOT is not set in the composer-pilot environment; refusing to deploy"; exit 1; }
+          test -n "${CLOUDFLARE_ACCOUNT_ID:-}" || { echo "CLOUDFLARE_ACCOUNT_ID is not set in the composer-pilot environment; refusing to deploy"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Frozen-lockfile install
+        run: pnpm install --frozen-lockfile
+      - name: The pilot Worker's own tests, at this commit
+        run: pnpm --filter composer exec vitest run worker lib/pilot-deploy.test.mjs lib/hosted-ai-safety.test.mjs
+      - name: Build the experimental artifact (apps/composer/out-experimental)
+        run: pnpm --filter composer build:experimental
+      - name: Guards (the reviewed configuration, off; an experimental artifact)
+        run: node apps/composer/scripts/check-pilot-deploy.mjs
+      - name: Cloudflare Access already sends anonymous requests to its login (so its application comes first)
+        run: node apps/composer/scripts/check-pilot-deploy.mjs --access=before
+      - name: Install the pinned wrangler, with no credentials
+        run: npx --yes wrangler@4.146.0 --version
+      - name: Record the version to go back to
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_PILOT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          FIRST: ${{ inputs.first }}
+        run: |
+          echo "## Pilot A deployment of $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          if status=$(npx --yes wrangler@4.146.0 deployments status --json --config wrangler.composer-pilot.jsonc); then
+            if [ "$FIRST" = "first deploy" ]; then echo "The Worker already exists, so this is not a first deploy; nothing is deployed."; exit 1; fi
+            anchor=$(printf '%s' "$status" | node apps/composer/scripts/check-experimental-deploy.mjs --active-version)
+            echo "before: $anchor" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$FIRST" = "first deploy" ]; then
+            echo "before: nothing; this is the first deploy" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The active version could not be read, so there is nothing to go back to, and nothing is deployed."
+            exit 1
+          fi
+      - name: Deploy (hosted AI off)
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_PILOT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.146.0 deploy --config wrangler.composer-pilot.jsonc
+      - name: Hosted AI is off on the pilot's Worker
+        if: ${{ !cancelled() && steps.deploy.outcome != 'skipped' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_PILOT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: node apps/composer/scripts/check-pilot-deploy.mjs --off
+      - name: Cloudflare Access sends anonymous requests to its login
+        if: ${{ !cancelled() && steps.deploy.outcome != 'skipped' }}
+        run: node apps/composer/scripts/check-pilot-deploy.mjs --access=after
+      # The public Composer is another Worker. This shows, without a credential, that it is as it was.
+      - name: The public Composer still has hosted AI off
+        if: ${{ !cancelled() && steps.deploy.outcome != 'skipped' }}
+        run: node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only

@@ -1,0 +1,236 @@
+/**
+ * Pilot A's deployment, prepared and not deployed (A7, H-6): its configuration, its guards, its workflow and the
+ * operator's commands; and that none of it reaches the public Composer. The public Worker's own checks are in
+ * hosted-ai-safety.test.mjs and experimental-deploy.test.mjs, which this increment does not change.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+import { afterEach, describe, expect, it } from "vitest";
+import { checkConfigs, readConfig } from "../scripts/check-experimental-deploy.mjs";
+import { FILE, SCRIPT, checkPilotAccess, checkPilotConfig } from "../scripts/check-pilot-deploy.mjs";
+import { gatewayLog, rowOf, run } from "../scripts/pilot-operator.mjs";
+import * as verify from "../scripts/verify-hosted-ai-off.mjs";
+import { ANSWER_USD, HOST, ONE, OPERATOR, pilot as startPilot } from "../worker/pilot/test/harness.mjs";
+
+const repo = (rel) => fileURLToPath(new URL(`../../../${rel}`, import.meta.url));
+const text = (rel) => readFileSync(repo(rel), "utf8");
+const pilot = () => readConfig(repo(FILE));
+const publics = () => ({ "wrangler.jsonc": readConfig(repo("wrangler.jsonc")), "wrangler.composer-experimental.jsonc": readConfig(repo("wrangler.composer-experimental.jsonc")) });
+const found = (change = (c) => c, others = publics()) => checkPilotConfig({ pilot: change(pilot()), publics: others });
+
+describe("the pilot's configuration", () => {
+  it("as committed: off, with no end time, on its one hostname", () => {
+    expect(found()).toEqual([]);
+    expect(pilot().vars).toMatchObject({ HOSTED_AI: "off", HOSTED_AI_UNTIL: "" });
+  });
+
+  it.each([
+    ["turns hosted AI on", (c) => ({ ...c, vars: { ...c.vars, HOSTED_AI: "on" } }), "vars"],
+    ["declares an end time", (c) => ({ ...c, vars: { ...c.vars, HOSTED_AI_UNTIL: "2027-01-10T12:00:00Z" } }), "vars"],
+    ["leaves the switch to what the last upload had", ({ vars: _v, ...c }) => c, "vars"],
+    ["names another model", (c) => ({ ...c, vars: { ...c.vars, HOSTED_MODEL: "anthropic/claude-sonnet-5.6" } }), "vars"],
+    ["names the shared gateway", (c) => ({ ...c, vars: { ...c.vars, HOSTED_GATEWAY: "ds-ai-gateway" } }), "vars"],
+    ["carries a person's address", (c) => ({ ...c, vars: { ...c.vars, PILOT_OPERATOR: "someone@example.test" } }), "vars"],
+    ["has a workers.dev address", (c) => ({ ...c, workers_dev: true }), "workers_dev"],
+    ["leaves workers.dev to the default", ({ workers_dev: _w, ...c }) => c, "workers_dev"],
+    ["has preview addresses", (c) => ({ ...c, preview_urls: true }), "preview_urls"],
+    ["has previews on its domain", (c) => ({ ...c, routes: [{ ...c.routes[0], previews_enabled: true }] }), "routes"],
+    ["answers the public hostname too", (c) => ({ ...c, routes: [...c.routes, { pattern: "composer.aesthetic-function.com", custom_domain: true, previews_enabled: false }] }), "routes"],
+    ["is the public Worker", (c) => ({ ...c, name: "dspack-studio-composer" }), "name"],
+    ["runs the public Worker's code, which has no ledger", (c) => ({ ...c, main: "apps/composer/worker/index.mjs" }), "main"],
+    ["serves assets before the Worker has seen who asks", (c) => ({ ...c, assets: { ...c.assets, run_worker_first: ["/api/*"] } }), "assets"],
+    ["keeps a request log, which holds addresses", (c) => ({ ...c, observability: { enabled: true } }), "observability"],
+    ["forgets the dashboard's variables", (c) => ({ ...c, keep_vars: false }), "keep_vars"],
+    ["drops the ledger", ({ durable_objects: _d, ...c }) => c, "durable_objects"],
+    ["deletes the ledger", (c) => ({ ...c, migrations: [...c.migrations, { tag: "v2", deleted_classes: ["PilotLedger"] }] }), "migrations"],
+    ["adds an environment", (c) => ({ ...c, env: { preview: {} } }), "env"],
+    ["adds a queue, or any other binding", (c) => ({ ...c, queues: {} }), "queues"],
+  ])("a configuration that %s is refused", (_name, change, key) => {
+    expect(found(change).some((p) => p.startsWith(`${FILE}: ${key} is `)), found(change).join("\n")).toBe(true);
+  });
+
+  it("a public configuration that names any part of the pilot is refused", () => {
+    const base = publics();
+    for (const change of [{ main: "apps/composer/worker/pilot/index.mjs" }, { name: SCRIPT }, { durable_objects: { bindings: [{ name: "X", class_name: "PilotLedger" }] } }]) {
+      expect(found(undefined, { ...base, "wrangler.jsonc": { ...base["wrangler.jsonc"], ...change } }).join("\n")).toMatch(/^wrangler\.jsonc: names /m);
+    }
+  });
+});
+
+describe("isolation from the public Composer", () => {
+  const inputs = async (entry) => {
+    const { metafile } = await build({ entryPoints: [repo(entry)], bundle: true, write: false, metafile: true, format: "esm", platform: "neutral", mainFields: ["module", "main"], conditions: ["workerd", "worker", "browser", "import"], external: ["node:*", "cloudflare:*"], absWorkingDir: repo("."), logLevel: "silent" });
+    return Object.keys(metafile.inputs);
+  };
+
+  it("the public Worker contains nothing of the pilot's: no ledger, no sign-in, no operator's endpoint", async () => {
+    expect(await inputs("apps/composer/worker/index.mjs")).toEqual(expect.not.arrayContaining([expect.stringMatching(/pilot|jose/)]));
+  });
+
+  it("the pilot's Worker is the public Worker's modules, its own, and jose: no authority, publication, runner or agent", async () => {
+    const all = await inputs("apps/composer/worker/pilot/index.mjs");
+    expect(all.filter((f) => !/^apps\/composer\/worker\/(pilot\/)?[a-z-]+\.mjs$/.test(f) && !/\/jose\/dist\//.test(f))).toEqual([]);
+    expect(all).toContain("apps/composer/worker/propose.mjs");
+  });
+
+  it("no page's code imports the Worker's, so no build can carry it", () => {
+    const pages = ["apps/composer/app", "apps/composer/experimental"].flatMap((dir) => readdirSync(repo(dir), { recursive: true }).filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\./.test(f)).map((f) => `${dir}/${f}`));
+    expect(pages.length).toBeGreaterThan(100);
+    expect(pages.filter((f) => /from\s+["'][^"']*worker\/pilot/.test(text(f)))).toEqual([]);
+  });
+
+  it("the public checks are as they were: the same Worker, the same address, and both public configurations pass", () => {
+    expect([verify.SCRIPT, verify.BASE]).toEqual(["dspack-studio-composer", "https://composer.aesthetic-function.com"]);
+    const p = publics();
+    expect(checkConfigs({ production: p["wrangler.jsonc"], experimental: p["wrangler.composer-experimental.jsonc"] })).toEqual([]);
+  });
+
+  it("the check that hosted AI is off reads the pilot's own Worker, its active version and its latest upload", async () => {
+    const check = (active, latest) => {
+      const asked = [];
+      const fetchImpl = async (url) => {
+        const path = String(url).split("/client/v4")[1];
+        asked.push(path);
+        const result = path.endsWith("/deployments") ? { deployments: [{ versions: [{ version_id: "active", percentage: 100 }] }] } : path.includes("/versions?") ? { items: [{ id: "latest" }] } : { bindings: [{ name: "HOSTED_AI", type: "plain_text", text: path.endsWith("/active") ? active : latest }] };
+        return new Response(JSON.stringify({ success: true, result }));
+      };
+      return verify.checkEffectiveConfig({ fetchImpl, token: "t", accountId: "a", script: SCRIPT }).then((r) => ({ ...r, asked }));
+    };
+    const off = await check("off", "off");
+    expect(off.problems).toEqual([]);
+    expect(off.asked.every((path) => path.includes(`/${SCRIPT}/`))).toBe(true);
+    expect((await check("on", "off")).problems).toHaveLength(1);
+    expect((await check("off", "on")).problems).toHaveLength(1);
+  });
+});
+
+describe("Access in front of the pilot", () => {
+  const login = () => new Response(null, { status: 302, headers: { location: "https://synthetic-team.cloudflareaccess.com/cdn-cgi/access/login/x" } });
+  const failing = (code) => () => Promise.reject(Object.assign(new TypeError("fetch failed"), { cause: { code } }));
+  const access = (phase, answer) => checkPilotAccess(phase, { fetchImpl: async (url, init) => answer(url, init), wait: async () => {}, attempts: 2 });
+
+  it.each(["before", "after"])("%s a deploy only the login passes, on the pilot's own hostname", async (phase) => {
+    const asked = [];
+    expect(await access(phase, (url) => (asked.push(new URL(url).hostname), login()))).toEqual([]);
+    expect(new Set(asked)).toEqual(new Set(["pilot.aesthetic-function.com"]));
+    // What the hostname answers today, with nothing there: the zone's wildcard record, and no origin.
+    expect(await access(phase, () => new Response(null, { status: 522 }))).not.toEqual([]);
+    expect(await access(phase, failing("ENOTFOUND"))).not.toEqual([]);
+    expect(await access(phase, () => new Response("page"))).not.toEqual([]);
+    // The Worker's own refusal is not Access: without the application, whoever asks meets the Worker.
+    expect(await access(phase, () => new Response("{}", { status: 401 }))).not.toEqual([]);
+  });
+});
+
+describe("the deploy workflow", () => {
+  const workflow = text(".github/workflows/deploy-composer-pilot.yml");
+  const code = workflow.split("\n").filter((line) => !/^\s*#/.test(line)).join("\n");
+  const at = (what) => {
+    expect(code.split(what).length - 1, what).toBeGreaterThan(0);
+    return code.indexOf(what);
+  };
+
+  it("runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own", () => {
+    expect(code.slice(code.indexOf("on:"), code.indexOf("concurrency:"))).not.toMatch(/push|schedule|pull_request|workflow_run|workflow_call/);
+    expect(code).toContain("if: ${{ inputs.confirm == 'deploy-composer-pilot' && github.ref == 'refs/heads/main' }}");
+    expect(code).toMatch(/environment: composer-pilot\n/);
+    expect([...new Set(code.match(/secrets\.\w+/g))]).toEqual(["secrets.CLOUDFLARE_API_TOKEN_PILOT"]);
+    expect(code).toMatch(/permissions:\n\s+contents: read\n/);
+  });
+
+  it("deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off", () => {
+    expect([...new Set(code.match(/wrangler[\w.-]*\.jsonc/g))]).toEqual([FILE]);
+    const order = ["vitest run worker lib/pilot-deploy.test.mjs", "build:experimental", "check-pilot-deploy.mjs\n", "--access=before", "deployments status", "wrangler@4.146.0 deploy --config", "check-pilot-deploy.mjs --off", "--access=after", "verify-hosted-ai-off.mjs --public-only"].map(at);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    // It never turns hosted AI on, and no check's failure is hidden behind a pipe.
+    expect(code).not.toMatch(/HOSTED_AI|--var|continue-on-error|\|\| true/);
+    expect(code).not.toMatch(/check-pilot-deploy\.mjs[^\n]*\|/);
+  });
+
+  it("the credential reaches only the steps that call Cloudflare", () => {
+    for (const step of code.split(/\n {6}- /).slice(1)) if (/pnpm install|build:experimental|vitest|--version|actions\//.test(step)) expect(step).not.toMatch(/secrets\./);
+  });
+
+  it("nothing else deploys the pilot, or names its configuration: not CI, and not another deploy", () => {
+    for (const file of readdirSync(repo(".github/workflows")).filter((f) => f !== "deploy-composer-pilot.yml")) expect([file, /pilot\.jsonc|TOKEN_PILOT|composer-pilot/.test(text(`.github/workflows/${file}`))]).toEqual([file, false]);
+    expect(text("package.json") + text("apps/composer/package.json")).not.toMatch(/composer-pilot/);
+  });
+});
+
+describe("the operator's commands, against the pilot's Worker itself", () => {
+  let p;
+  afterEach(() => p?.stop().then(() => (p = undefined)));
+
+  /** The pilot's hostname is the Worker in this runtime; Access turns the operator's token into its assertion. */
+  const desk = (rows, { as = OPERATOR } = {}) => {
+    const out = [];
+    const asked = [];
+    const fetchImpl = async (url, init) => {
+      const u = new URL(url);
+      if (u.origin === HOST) {
+        asked.push(init.body);
+        const { "cf-access-token": token, ...headers } = init.headers;
+        const res = await p.request(u.pathname, { method: init.method, headers, body: init.body, token });
+        return new Response(res.text, { status: res.status });
+      }
+      expect(u.pathname).toMatch(/^\/client\/v4\/accounts\/acct\/ai-gateway\/gateways\/composer-pilot-a\/logs$/);
+      expect(init.method ?? "GET").toBe("GET");
+      const page = Number(u.searchParams.get("page"));
+      return new Response(JSON.stringify({ success: true, result: rows().slice((page - 1) * 50, page * 50) }));
+    };
+    return { out, asked, run: async (...argv) => {
+      const token = await p.token(as);
+      return run(argv, { env: { CLOUDFLARE_API_TOKEN: "t", CLOUDFLARE_ACCOUNT_ID: "acct" }, fetchImpl, accessToken: () => token, log: (line) => out.push(line) });
+    } };
+  };
+  /** A row as the gateway's API returns it, with fields that must go no further. */
+  const raw = (call, over = {}) => ({ id: `log-${call.options.gateway.metadata.call}`, created_at: new Date(p.now()).toISOString(), model: "anthropic/claude-haiku-4.5", provider: "anthropic", status_code: 200, cost: 0.0035, tokens_in: 1000, tokens_out: 500, metadata: JSON.stringify(call.options.gateway.metadata), request: "MARK-REQUEST", response: "MARK-RESPONSE", location: { city: "MARK-CITY" }, ...over });
+
+  it("open, a call, a reconciliation from the gateway's own rows, and close", async () => {
+    p = await startPilot();
+    const at = desk(() => p.provider.calls.map((call) => raw(call)));
+    expect(await at.run("open", "--email", ONE, "--code", "P1", "--minutes", "60")).toBe(0);
+    expect((await p.propose()).status).toBe(200);
+    expect(await at.run("reconcile")).toBe(0);
+    expect(JSON.parse(at.out.at(-1))).toEqual({ matched: 1, resolved: 0, waiting: 0, findings: [], paused: false });
+    expect(await at.run("close")).toBe(0);
+    expect((await p.propose()).json.error).toBe("session-closed");
+    expect((await p.status()).spent.pilot.totalUsd).toBeCloseTo(ANSWER_USD, 9);
+    expect(at.out.join("")).not.toMatch(/@|MARK/);
+    expect(at.asked.join("")).not.toContain("MARK");
+  });
+
+  it("an unexplained row pauses the pilot, exits 1, and is cleared only by name", async () => {
+    p = await startPilot();
+    const at = desk(() => [raw({ options: { gateway: { metadata: { call: "nobody" } } } }), ...p.provider.calls.map((call) => raw(call))]);
+    await at.run("open", "--email", ONE, "--code", "P1", "--minutes", "60");
+    expect(await at.run("reconcile")).toBe(1);
+    expect(at.out.join("\n")).toContain("unrecorded:log-nobody");
+    expect((await p.propose()).json.error).toBe("paused");
+    expect(await at.run("reconcile", "--accept", "unrecorded:log-nobody")).toBe(0);
+    expect((await p.propose()).status).toBe(200);
+  });
+
+  it("someone else's sign-in, and a refusal, are errors", async () => {
+    p = await startPilot();
+    await expect(desk(() => [], { as: ONE }).run("status")).rejects.toThrow(/status was refused: not-found/);
+    await expect(desk(() => []).run("end")).rejects.toThrow(/end was refused: invalid-request/);
+    await expect(run(["deploy"])).rejects.toThrow(/one of/);
+  });
+
+  it("the whole log is read, or none: every page back to the time asked for, and an unreadable page is an error", async () => {
+    const since = Date.parse("2027-01-10T10:00:00Z");
+    const rows = Array.from({ length: 130 }, (_, i) => ({ id: `r${i}`, created_at: new Date(since + (119 - i) * 1000).toISOString(), status_code: 200, metadata: null }));
+    const page = (url) => Number(new URL(url).searchParams.get("page"));
+    const ok = async (url) => new Response(JSON.stringify({ success: true, result: rows.slice((page(url) - 1) * 50, page(url) * 50) }));
+    expect(await gatewayLog({ fetchImpl: ok, token: "t", accountId: "a", since })).toHaveLength(120);
+    await expect(gatewayLog({ fetchImpl: async (url) => (page(url) === 2 ? new Response("{}", { status: 500 }) : ok(url)), token: "t", accountId: "a", since })).rejects.toThrow(/nothing was reconciled/);
+    await expect(gatewayLog({ fetchImpl: ok, since })).rejects.toThrow(/CLOUDFLARE_API_TOKEN/);
+  });
+
+  it("a row's call is read from its metadata, given as text or as an object, and never guessed", () => {
+    for (const metadata of ['{"call":"c"}', { call: "c" }]) expect(rowOf({ id: "i", metadata }).call).toBe("c");
+    for (const metadata of [null, undefined, "not json", "{}", { call: 5 }]) expect(rowOf({ id: "i", metadata })).not.toHaveProperty("call");
+  });
+});

@@ -1,0 +1,50 @@
+// Cloudflare Workers: Pilot A (A7, decision D-1), a Worker of its own on a hostname of its own, for the operator and up
+// to five invited people behind Cloudflare Access. PREPARED, NOT DEPLOYED: nothing here exists at Cloudflare until the
+// owner authorizes it (docs/repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md).
+//
+// Deployed ONLY by the dispatched deploy-composer-pilot workflow, from main, through the protected composer-pilot
+// environment. Never connected to Workers Builds, which reads ./wrangler.jsonc: a merge changes nothing here, and
+// nothing here changes the public Composer, its Worker, its configuration or its rollbacks.
+//
+// apps/composer/scripts/check-pilot-deploy.mjs holds this file to exactly these values:
+// - Every deploy sets hosted AI off, with no end time. The operator turns it on for one session, in the dashboard, and
+//   the end time turns it off by itself. Even on, nobody can generate without a session in the ledger, which no
+//   version, deploy or rollback carries.
+// - One hostname. No workers.dev address, no preview address, on either the Worker or the custom domain; the Worker
+//   also refuses every other hostname itself.
+// - The Worker answers first for everything, assets included, so nothing is served to a person it has not verified.
+// - HOSTED_MODEL and HOSTED_GATEWAY choose from closed lists in worker/pilot/config.mjs.
+// - No log. The Worker writes none, and Workers' own request log would hold each person's address.
+//
+// ACCESS_ISSUER, ACCESS_AUD and PILOT_OPERATOR are set in the dashboard once, and kept by keep_vars. They are not here
+// because this repository is public and one of them is a person's address. Until all three are set, the Worker answers
+// nobody (the first two) and nobody can open a session (the third).
+{
+  "name": "dspack-studio-composer-pilot",
+  "compatibility_date": "2026-08-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "apps/composer/worker/pilot/index.mjs",
+  "observability": { "enabled": false },
+  "routes": [
+    { "pattern": "pilot.aesthetic-function.com", "custom_domain": true, "previews_enabled": false }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true,
+  "vars": {
+    "HOSTED_AI": "off",
+    "HOSTED_AI_UNTIL": "",
+    "HOSTED_MODEL": "anthropic/claude-haiku-4.5",
+    "HOSTED_GATEWAY": "composer-pilot-a"
+  },
+  "assets": {
+    "directory": "./apps/composer/out-experimental",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "ai": { "binding": "AI" },
+  // The spending ledger: one Durable Object with its own SQLite storage, outside every version.
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "PilotLedger" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PilotLedger"] }]
+}
