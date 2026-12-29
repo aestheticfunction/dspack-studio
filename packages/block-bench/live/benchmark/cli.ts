@@ -4,12 +4,16 @@
  *   benchmark --stage a|b [--arm H0]          prints what would run, with counts and cost bounds; sends nothing
  *   benchmark --stage a|b --stub [--arm H0]   the whole stage against a synthetic Worker in this process; free
  *   benchmark --stage a|b --summary           the summary again, from the evidence
+ *   benchmark --stage a|b --sheet             the blinded usefulness sheet of a finished stage, made once (usefulness.ts)
+ *   benchmark --stage a|b --ratings FILE      keeps the sheet's finished ratings, once, and then makes the summary
  *   benchmark --stage a|b --arm H0 --paid --authorization FILE
  *
  * A paid run needs all of: --paid; the owner's authorization, a JSON file { "stage", "ceilingUsd", "record" } that names
  * the stage, a ceiling no higher than the stage's, and where the owner gave it; the pilot's own host; and the operator's
  * Access token in PILOT_ACCESS_TOKEN, which is sent as cf-access-token and never written or printed. One arm at a time:
  * a session on the pilot Worker has one model, and the operator opens one for each.
+ *
+ * --sheet and --ratings read live/runs/benchmark, or --out DIR.
  *
  * Also: --repetitions 1 to 5 (default 5, the plan's), --out DIR (default live/runs/benchmark, live/runs/benchmark-stub),
  * and a file named STOP in the stage's directory, which stops the run before its next request. A stopped run is resumed
@@ -29,19 +33,21 @@ import { ARMS, BUILDS_PER_REPETITION, EXPECTED_STEPS, goalOf, isArm, isStage, RE
 import { pilotPricing } from "./pricing";
 import { readEvidence, readManifest, runArm, stageDir } from "./run";
 import { stubWorker } from "./stub";
-import { renderSummary, summarize, SYNTHETIC } from "./summary";
+import { forRecord, INCOMPLETE, renderSummary, summarize, SYNTHETIC } from "./summary";
+import { acceptRatings, ratedBuilds, writeSheet } from "./usefulness";
 
 export const PILOT_BASE = `https://${PILOT_HOST}`;
 const RUNS = fileURLToPath(new URL("../runs/", import.meta.url));
 
 export interface ParsedArgs {
   stage: StageId;
-  mode: "plan" | "stub" | "summary" | "paid";
+  mode: "plan" | "stub" | "summary" | "sheet" | "ratings" | "paid";
   arm?: ArmId;
   repetitions: number;
   out?: string;
   base: string;
   authorization?: string;
+  ratings?: string;
 }
 
 export function parseArgs(argv: readonly string[]): ParsedArgs {
@@ -50,14 +56,15 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
   const modes: ParsedArgs["mode"][] = [];
   for (let i = 0; i < args.length; i++) {
     const flag = args[i]!;
-    if (flag === "--stub" || flag === "--paid" || flag === "--summary") modes.push(flag.slice(2) as ParsedArgs["mode"]);
-    else if (["--stage", "--arm", "--repetitions", "--out", "--base", "--authorization"].includes(flag)) {
+    if (["--stub", "--paid", "--summary", "--sheet"].includes(flag)) modes.push(flag.slice(2) as ParsedArgs["mode"]);
+    else if (["--stage", "--arm", "--repetitions", "--out", "--base", "--authorization", "--ratings"].includes(flag)) {
       const value = args[++i];
       if (value === undefined || value.startsWith("--")) throw new Error(`${flag} needs a value`);
       values.set(flag, value);
+      if (flag === "--ratings") modes.push("ratings");
     } else throw new Error(`unknown option ${flag}: the benchmark's tasks, models, references and ceilings are fixed`);
   }
-  if (modes.length > 1) throw new Error("give one of --stub, --summary and --paid");
+  if (modes.length > 1) throw new Error("give one of --stub, --summary, --sheet, --ratings and --paid");
   const stage = values.get("--stage");
   if (!isStage(stage)) throw new Error("--stage is a or b");
   const arm = values.get("--arm");
@@ -66,8 +73,8 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
   if (!Number.isInteger(repetitions) || repetitions < 1 || repetitions > REPETITIONS) throw new Error(`--repetitions is 1 to ${REPETITIONS}`);
   const mode = modes[0] ?? "plan";
   if (mode === "paid" && arm === undefined) throw new Error("--paid needs --arm: a session on the pilot Worker has one model");
-  const [out, authorization] = [values.get("--out"), values.get("--authorization")];
-  return { stage, mode, repetitions, base: values.get("--base") ?? PILOT_BASE, ...(arm !== undefined ? { arm: arm as ArmId } : {}), ...(out ? { out } : {}), ...(authorization ? { authorization } : {}) };
+  const [out, authorization, ratings] = [values.get("--out"), values.get("--authorization"), values.get("--ratings")];
+  return { stage, mode, repetitions, base: values.get("--base") ?? PILOT_BASE, ...(arm !== undefined ? { arm: arm as ArmId } : {}), ...(out ? { out } : {}), ...(authorization ? { authorization } : {}), ...(ratings ? { ratings } : {}) };
 }
 
 /** Everything a paid run needs, or every reason it is refused. Reads nothing from the network. */
@@ -192,13 +199,37 @@ export async function main(argv: readonly string[], deps: Deps = {}): Promise<nu
   const summary = () => {
     const manifest = readManifest(dir);
     if (!manifest) throw new Error(`${dir} holds no run`);
-    const made = summarize(args.stage, manifest, readEvidence(dir));
-    writeFileSync(join(dir, "summary.json"), `${JSON.stringify(made, null, 2)}\n`);
+    const made = summarize(args.stage, manifest, readEvidence(dir), ratedBuilds(dir));
+    writeFileSync(join(dir, "summary.json"), `${JSON.stringify(forRecord(made), null, 2)}\n`);
     const text = renderSummary(made);
     writeFileSync(join(dir, "SUMMARY.md"), text);
     return text;
   };
   if (args.mode === "summary") {
+    log(summary());
+    return 0;
+  }
+
+  if (args.mode === "sheet") {
+    const manifest = readManifest(dir);
+    if (!manifest) throw new Error(`${dir} holds no run`);
+    const lines = readEvidence(dir);
+    if (!summarize(args.stage, manifest, lines).complete) {
+      log(`${INCOMPLETE}. The sheet is made once, when every arm of the stage is finished.`);
+      return 2;
+    }
+    const { index, cases } = await writeSheet(dir, await loadReference(STAGES[args.stage].reference), lines, manifest.synthetic);
+    log(`${cases} screens to rate: open ${index} in a browser. Until the ratings are kept, open nothing else in ${dir}: the rest names the arms.`);
+    return 0;
+  }
+  if (args.mode === "ratings") {
+    const kept = acceptRatings(dir, readFileSync(args.ratings!, "utf8"), new Date().toISOString());
+    if ("refused" in kept) {
+      for (const reason of kept.refused) log(`refused: ${reason}`);
+      log("No rating was kept, and no code was matched to an arm.");
+      return 2;
+    }
+    log(`${kept.accepted} ratings are kept.`);
     log(summary());
     return 0;
   }

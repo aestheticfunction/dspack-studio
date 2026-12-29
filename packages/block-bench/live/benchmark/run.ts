@@ -253,7 +253,7 @@ export async function runArm(options: ArmOptions): Promise<ArmResult> {
     const ran: string[] = [];
     const result = (stopped?: ArmResult["stopped"]): ArmResult => ({ ran, ...(stopped ? { stopped } : {}), usd: nanos() / 1e9, requests: ledger.sent });
     if (finished()) {
-      log(`${arm} on stage ${stage} is complete: nothing is sent.`);
+      log(`${arm} on stage ${stage} has every build on record: nothing is sent.`);
       return result();
     }
     write({ kind: "invocation", at: now(), arm, model: ARMS[arm].model, synthetic, ceilingUsd: ledger.capUsd!, ...(o.authorization ? { authorization: o.authorization } : {}), code: codeIdentity() });
@@ -331,7 +331,8 @@ export async function runArm(options: ArmOptions): Promise<ArmResult> {
       try {
         const answer = await watched(provider, monitor, {}, stopFile).plan(buildFlowPlanRequest(goal, reference.contract) as GenerateRequest, { recorder, meter: createMeter() });
         const flow = reconcileFlowPlan(answer, reference.contract, goal);
-        return journey(unit, { source: "model", name: flow.name, steps: flow.steps, answer }, (nanos() - before) / 1e9, [...recorder.calls]);
+        // An answer with fewer than two usable steps comes back as the same outline, and says so.
+        return journey(unit, { source: flow.source === "model" ? "model" : "deterministic-fallback", name: flow.name, steps: flow.steps, answer }, (nanos() - before) / 1e9, [...recorder.calls]);
       } catch (error) {
         const why = error instanceof Error ? error.message : String(error);
         const settled = !(error instanceof RunStop) || nanos() > before ? journey(unit, outline(why), (nanos() - before) / 1e9, [...recorder.calls]) : undefined;

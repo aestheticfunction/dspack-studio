@@ -1,0 +1,7 @@
+95% valid, 80% at the first attempt: holds the arm's true cost in 93.6%, about ±19%; the ratio to a baseline in 94.8%
+85% valid, 60% at the first attempt: holds the arm's true cost in 95.2%, about ±23%; the ratio to a baseline in 95.3%
+95% valid, costs spread twice as wide: holds the arm's true cost in 93.5%, about ±25%; the ratio to a baseline in 94.6%
+95% valid, one build in 65 with a call never answered, at 4 times a valid build: holds the arm's true cost in 91.3% (with one or more in the stage 97.7%, with none 81.6%), about ±23%; the ratio to a baseline in 94.5%
+95% valid, one build in 65 with a call never answered, at 8 times a valid build: holds the arm's true cost in 86.6% (with one or more in the stage 98.7%, with none 69.2%), about ±29%; the ratio to a baseline in 92.2%
+95% valid, one build in 65 with a call never answered, at 12 times a valid build: holds the arm's true cost in 78.3% (with one or more in the stage 98.9%, with none 47.6%), about ±36%; the ratio to a baseline in 87.2%
+95% valid, one build in 65 with a call never answered, at 22 times a valid build: holds the arm's true cost in 65.5% (with one or more in the stage 98.4%, with none 13.4%), about ±51%; the ratio to a baseline in 73.5%

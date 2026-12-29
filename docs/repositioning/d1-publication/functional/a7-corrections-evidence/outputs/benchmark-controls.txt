@@ -1,0 +1,52 @@
+CAUGHT B-1: an unanswered call disqualifies: 1 failed (a call never answered is one failed build): AssertionError: expected { …(4) } to match object { neverAnswered: 1, withoutUsage: +0 }
+CAUGHT B-1: an error that names its model is taken for silence: 2 failed (without its usage disqualifies): AssertionError: expected { …(4) } to match object { neverAnswered: +0, withoutUsage: 1 }
+CAUGHT B-1: an answer without usage is let pass: 4 failed (without its usage disqualifies): AssertionError: expected 'met' to be 'not met' // Object.is equality
+CAUGHT B-1: measured is what was reserved: 1 failed (what the calls reported is given apart): AssertionError: expected 0.050079999999999895 to be close to 0.01008, received difference is 0.0399999999999999, but expected 5e-10
+CAUGHT B-1: another model's call is priced as this one's: 1 failed (another model's answer is no measured cost): AssertionError: expected 0.0102375 to be close to 0.01008, received difference is 0.00015749999999999965, but expected 5e-10
+CAUGHT B-1: the reservation is not in the cost: 1 failed (a call never answered is one failed build): AssertionError: expected 0.010079999999999988 to be close to 0.05008, received difference is 0.04000000000000001, but expected 5e-10
+CAUGHT B-1: the cost rule holds on the conservative figure alone: 1 failed (the cost rule holds on both figures): AssertionError: expected 'met' to be 'not met' // Object.is equality
+CAUGHT B-1: a journey's plan never answered is no failed build: 1 failed (one never answered is a failed build in both rates): AssertionError: expected { of: 60, first: 60, …(5) } to match object { of: 61, not: 1, …(2) }
+CAUGHT B-1: the same, in a run: 1 failed (a journey's plan that nobody answers): AssertionError: expected 12 to be 13 // Object.is equality
+CAUGHT B-1: a journey's plan never answered is not named: 1 failed (one never answered is a failed build in both rates): AssertionError: expected [] to deeply equal [ { build: 'H1/2/J1', …(1) } ]
+CAUGHT B-1: a plan cut off by a killed run is no failed build: 1 failed (a run killed while it was planned): AssertionError: expected [] to deeply equal [ Array(1) ]
+CAUGHT B-1: a plan turned away by a page from the edge is no failed build: 1 failed (a page from the edge turns away): AssertionError: expected { arm: 'H1', …(19) } to match object { complete: true, …(3) }
+CAUGHT B-1: a killed run's calls are not said to be missing: 1 failed (a run killed while it was planned): AssertionError: expected '# Hosted model benchmark, stage A (as…' to contain '0.0400 USD; 0, and 1 cut off by a kil…'
+CAUGHT B-1: a plan reserved and not sent is said to be killed: 1 failed (a run killed while it was planned): AssertionError: expected { arm: 'H1', …(19) } to match object { interrupted: [ { …(2) } ], …(1) }
+CAUGHT B-1: a plan that was answered and not usable is a failed build: 1 failed (one that was answered and could not be used): AssertionError: expected { arm: 'H1', …(19) } to match object { valid: { of: 60, not: +0 }, …(2) }
+CAUGHT B-1: a journey built from the outline is said to be the model's: 1 failed (an answer with too few steps): AssertionError: expected { arm: 'H1', …(19) } to match object { …(3) }
+CAUGHT B-2: blocked refinements are in no rate: 1 failed (counts a refinement that a failed screen blocked): AssertionError: expected { of: 57, first: 54, …(5) } to match object { of: 57, not: 3, …(2) }
+CAUGHT B-2: one rate is enough: 1 failed (both must meet the rule): AssertionError: expected 'met' to be 'not met' // Object.is equality
+CAUGHT B-3: the gap is in the valid rate: 1 failed (S5 is in neither rate): AssertionError: expected { of: 65, first: 60, …(5) } to match object { of: 60, not: +0, …(1) }
+CAUGHT B-3: the gap's cost is left out: 1 failed (S5 is in neither rate): AssertionError: expected 0.00944999999999999 to be greater than 5
+CAUGHT B-3: the gap built all the same is a valid build in the interval: 1 failed (S5 is in neither rate): AssertionError: expected 0.07706846153846156 to be close to 0.08349083333333335, received difference is 0.0064223717948717896, but expected 5e-13
+CAUGHT B-3: the gap built all the same is rated: 1 failed (leaves out an S5 that was built): AssertionError: expected [ { code: '98XA', …(3) }, …(38) ] to have a length of 36 but got 39
+CAUGHT B-4: only the candidate's own arm must be complete: 1 failed (one missing build in any arm): AssertionError: expected [ [ 'H1', true ], [ 'H2', false ] ] to deeply equal [ [ 'H1', false ], [ 'H2', false ] ]
+CAUGHT B-4: an incomplete stage shows what it would say: 1 failed (one missing build in any arm): AssertionError: expected '# Hosted model benchmark, stage A (as…' not to match /\| (met|not met) \||so far|computed:|…/
+CAUGHT B-4: an incomplete stub's shows what was computed: 1 failed (what is written beside the report): AssertionError: expected [ 'met', 'needs the owner\'s rating' ] to deeply equal [ 'not decided' ]
+CAUGHT B-4: summary.json holds the verdicts of an incomplete stage: 1 failed (what was written before the stage was whole): AssertionError: expected [ 'not met', …(2) ] to deeply equal [ 'not decided' ]
+CAUGHT B-4: an unfinished arm has an interval: 1 failed (an unfinished arm has no interval): AssertionError: expected { value: 0.00017062500000000001, …(3) } to be undefined
+CAUGHT B-4: a stage cut off by its ceiling in its last build is complete: 1 failed (one that stopped at its ceiling inside its last build): AssertionError: expected true to be false // Object.is equality
+CAUGHT B-4: going on under the same ceiling makes it complete: 5 failed (leaves its arm incomplete unless a higher ceiling): AssertionError: expected { stage: 'a', …(6) } to match object { complete: false }
+CAUGHT B-4: going on under a higher ceiling does not: 5 failed (leaves its arm incomplete unless a higher ceiling): AssertionError: expected { stage: 'a', …(6) } to match object { complete: true }
+CAUGHT B-4: the Worker's own budgets are no ceiling: 4 failed (leaves its arm incomplete unless a higher ceiling): AssertionError: expected { stage: 'a', …(6) } to match object { complete: false }
+CAUGHT B-4: an incomplete stage is not headed so: 1 failed (one missing build in any arm): AssertionError: expected '# Hosted model benchmark, stage A (as…' to contain 'INCOMPLETE: NOT A COMPARISON'
+CAUGHT B-4: a stop is not listed: 1 failed (is never sent again): AssertionError: expected [] to deeply equal [ 'usage-missing', 'paused' ]
+CAUGHT B-5: an R3 with no note is rated as failing: 1 failed (an R3 whose screen had no note): AssertionError: expected { of: 60, fits: 58, partly: +0, …(4) } to match object { of: 58, fits: 58, …(2) }
+CAUGHT B-5: an R3 with no note is not disclosed: 1 failed (an R3 whose screen had no note): AssertionError: expected { of: 58, fits: 58, partly: +0, …(4) } to match object { of: 58, fits: 58, …(2) }
+CAUGHT B-5: whether R3 applies need not be said: 1 failed (keeps ratings only when): AssertionError: R3 without whether it applies: Target cannot be null or undefined.
+CAUGHT useful: the cost candidate may be any distance below: 1 failed (the cost candidate may be at most ten points): AssertionError: expected 'met' to be 'not met' // Object.is equality
+CAUGHT useful: the quality candidate needs no more than the baseline: 1 failed (the quality candidate needs fifteen): AssertionError: expected 'met' to be 'needs the owner\'s rating' // Object.is equality
+CAUGHT cost: not said where the interval reaches past the limit: 1 failed (says that the cost is not settled): AssertionError: expected { rule: 'cost', …(3) } to match object { verdict: 'met', …(1) }
+CAUGHT cost: said wherever there is an interval: 1 failed (says that the cost is not settled): AssertionError: expected { rule: 'cost', …(3) } to match object { verdict: 'met', …(1) }
+CAUGHT interval: every build is its own draw: 1 failed (takes a screen with its refinement): AssertionError: expected 0.3535533905932738 to be close to +0, received difference is 0.3535533905932738, but expected 5e-13
+CAUGHT interval: the ratio takes one arm's error: 1 failed (two arms' errors add): AssertionError: expected 0.03 to be close to 0.05, received difference is 0.020000000000000004, but expected 5e-13
+CAUGHT interval: one repetition has one: 1 failed (has none for one repetition): AssertionError: expected { value: 1, low: NaN, high: NaN, …(1) } to be undefined
+CAUGHT interval: divides by five and not by four: 1 failed (is worked out by hand): AssertionError: expected 0.11785113019775793 to be close to 0.16666666666666666, received difference is 0.048815536468908724, but expected 5e-13
+CAUGHT sheet: made for an unfinished stage: its setup failed (has every valid screen once): AssertionError: expected +0 to be 2 // Object.is equality
+CAUGHT sheet: made again: 1 failed (is made once): promise resolved "+0" instead of rejecting
+CAUGHT sheet: says which arm: 1 failed (holds nothing that says which model): AssertionError: expected [ 'from' ] to deeply equal []
+CAUGHT sheet: in the order they were made: 1 failed (has every valid screen once): AssertionError: expected [ 'H0/1/S1', 'H0/1/S2', …(34) ] to not deeply equal [ 'H0/1/S1', 'H0/1/S2', …(34) ]
+CAUGHT ratings: an unfinished set is kept: 1 failed (keeps ratings only when): AssertionError: one is not rated: Target cannot be null or undefined.
+CAUGHT ratings: an answer to what was not asked is kept: 1 failed (keeps ratings only when): AssertionError: R3's answer on another task: Target cannot be null or undefined.
+CAUGHT ratings: changed once the arms are known: 1 failed (keeps ratings only when): AssertionError: expected +0 to be 2 // Object.is equality
+controls: 51 not caught: 0

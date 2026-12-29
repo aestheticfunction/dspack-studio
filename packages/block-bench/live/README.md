@@ -21,6 +21,10 @@ Output goes to `live/runs/<time>-<provider>/`: `runs.jsonl` (one record per cell
 pnpm --filter @dspack-studio/block-bench benchmark -- --stage a           # what would run, with counts and cost bounds; sends nothing
 pnpm --filter @dspack-studio/block-bench benchmark -- --stage a --stub    # the whole stage against a synthetic Worker in this process; free
 pnpm --filter @dspack-studio/block-bench benchmark -- --stage a --summary # the summary again, from the evidence
+pnpm --filter @dspack-studio/block-bench benchmark -- --stage a --sheet   # the blinded usefulness sheet, once every arm is finished
+pnpm --filter @dspack-studio/block-bench benchmark -- --stage a --ratings FILE # what the sheet saved; kept once, and in the summary from then on
 ```
 
 A paid run (`--paid`, one `--arm` at a time) is refused without the owner's authorization file, the pilot's own host and an Access token in `PILOT_ACCESS_TOKEN`; `cli.ts` says what each must hold. Models, prices, bounds and ceilings are the pilot Worker's own (`apps/composer/worker/pilot`). Output goes to `live/runs/benchmark/stage-a/` (`benchmark-stub` for the stub): `builds.jsonl` (every build with each gated attempt, what it failed on, the repair message it was given, both A2UI versions, calls, served model, tokens and cost), `requests.jsonl` (the harness's own ledger), `manifest.json`, `summary.json` and `SUMMARY.md`. Stub output says it is synthetic, and decides nothing.
+
+How the plan is read where it can be read two ways, what the summary counts, the interval on the cost, and how to rate without knowing the model: [A7-BENCHMARK-ADDENDUM.md](../../../docs/repositioning/d1-publication/functional/A7-BENCHMARK-ADDENDUM.md). Rate before opening `SUMMARY.md` or `builds.jsonl`: both name the arms. A stage in which any arm lacks a build is marked INCOMPLETE and gives no verdict.
