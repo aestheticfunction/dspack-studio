@@ -1440,7 +1440,7 @@ Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20; [A6-DE
 | **SW-1** | **Deferred by the owner, for the controlled, supervised Pilot A**, on four conditions. The disclosure that Pilot A's protocol and onboarding must carry: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
 | New, for the owner | In one tab, returning by the browser's Back button to an *earlier* Composer page and editing there puts back later work. Outside the Pilot's workflow; closed by "reload first" in the disclosure; judged not to meet the stop condition |
 | Not accepted | It waits for its one CI run, then for independent acceptance. Not merged, deployed or activated |
-| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2 (cause established since: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8); conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
+| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2 (RO-2's and Q2's causes established since: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), sections 9 and 8); conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
 | After the Pilot, unchanged | Items 3, 5 and 6, RO-3, CF-N3, O-4, PA-4, PA-6, the mutation script, RR-N3 as accepted. **Before unsupervised use: stale-write protection** |
 | Next | Independent acceptance, once CI has passed. **A7 and A8 have not begun**, and each needs its own authorization |
 
@@ -1459,7 +1459,7 @@ Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md); ev
 | Accepted | RR-N1, PA-3, both CSA-3 regression tests. CI's failure evidence worked in a real failure on GitHub |
 | **SW-1** | **Deferred, for the supervised Pilot A only**: one authoring tab for each project, and **Composer reloaded before authoring resumes after a return through browser history** (7.70's exception, now accepted) |
 | **Before unsupervised use** | **Coherent stale-write protection is required** |
-| **To A8, first** | **RO-2**: six documented occurrences, three in CI, one at A2UI 1.0; cause unresolved; the test is not weakened |
+| **To A8, first** | **RO-2**: six documented occurrences, three in CI, one at A2UI 1.0; cause unresolved; the test is not weakened (cause established on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9) |
 | To A8, nonblocking | The preview's redraw and the queued edit's display (O-3, O-2); all assigned before |
 | Deferred infrastructure maintenance | The artifact paths of the two deployment workflows |
 | Next | **The product owner's checkpoint for A7.** A7, A8, A9, CSA-4, catalog expansion and connected-execution readiness have not begun, and each needs its own authorization |
@@ -1490,6 +1490,8 @@ The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECI
 
 **29 December.** The first CI run failed on one page test, and the owner authorized three corrections: the opening of a restored project, a shutdown that no rollback undoes, and the reading of the benchmark's plan. [A7-CORRECTIONS.md](A7-CORRECTIONS.md); decisions, [A6-DECISIONS.md](A6-DECISIONS.md), sections 51 and 52.
 
-**29 December, later.** The corrections were pushed, and the second CI run, 52505885283, failed twice: its first attempt on RO-2, and the one authorized rerun on Q2. **Q2's cause is established: a race in the test's set-up, inherited from `main`.** Two waits correct it, in a local commit that is not pushed: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 53. **To A8:** the outline's late focus move and scrolling by assistive technology.
+**29 December, later.** The corrections were pushed, and the second CI run, 52505885283, failed twice: its first attempt on RO-2, and the one authorized rerun on Q2. **Q2's cause is established: a race in the test's set-up, inherited from `main`.** Two waits correct it: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 53. **To A8:** the outline's late focus move and scrolling by assistive technology.
+
+**RO-2's cause is established too, on the same day: its test did not wait for its own watcher, and looked for a state of 5 to 22 ms. Inherited from `main`.** The test is corrected; the application is not changed: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 54. **To A8, on real devices and with screen readers:** "Checking…" may be too short to notice, and nothing says that asking has finished when the results are the same. **Q2 and RO-2 close when their corrections are independently accepted, merged and verified.** One push of both, and one CI run, are authorized.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.

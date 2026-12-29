@@ -9,6 +9,7 @@
 | 2 | `close` is a durable shutdown that no rollback undoes | 3 |
 | 3 | The benchmark's plan is read as decided; the usefulness sheet and the cost interval exist | 4, and [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md) |
 | 4 | Added the same day: Q2's cause, and two waits in a test's set-up | 8 |
+| 5 | Added the same day: RO-2's cause, and the correction of its test | 9 |
 
 **Nothing is merged, deployed, provisioned, activated or paid for. The public Composer's artifact is the same as `main`'s, but for names that change
 with every build** ([compared](a7-corrections-evidence/outputs/default-artifact-same.txt)).
@@ -305,7 +306,106 @@ The investigation's own figures, on the same two lines, were 21 of 32 before and
 press or wheel event is:** the person is put back at the top of the outline, with its heading focused. Nothing they wrote is lost or changed. It was made only by script; no assistive
 technology was tried. It would have to fall within about 0.03 seconds of opening the outline, or up to 1.3 seconds at twenty times slower. **A8 looks at it with real assistive technology.**
 
-**RO-2 is not part of this section.** Its cause was not established when this was written, and it can still fail a run.
+**RO-2 is not part of this section.** Its cause was not established when this was written, and it can still fail a run. *(Later the same day: section 9.)*
 
 Evidence, in [a7-corrections-evidence/q2/](a7-corrections-evidence/q2/): the investigation's report, the correction, its verification, CI's lines and kept page for attempt 2,
-and an archive of every run's log with the traces and the probes. **This is a local commit. No push and no CI run is authorized with it.**
+and an archive of every run's log with the traces and the probes. **This is a local commit. No push and no CI run is authorized with it.** *(Later the same day the owner authorized its push together with section 9's correction, and one CI run.)*
+
+## 9. RO-2: its cause, and the correction of its test (added 29 December 2026)
+
+**RO-2** is `e2e/composer-v6d.spec.ts:102`, "13 and 26: Ask again keeps keyboard focus while it asks, and says so". It failed attempt 1 of run 52505885283. The owner had it investigated ahead of A8, on
+the unchanged candidate `eeebc8e1` and `main` `92c73fa2`, accepted the finding, and authorized a correction of the test only: [A6-DECISIONS.md](A6-DECISIONS.md), section 54.
+
+### 9.1 The cause
+
+**The test did not wait for its own watcher, and looked for a state that is real but very short. Inherited from `main`: the test, its helpers, the panel and the discovery code are the same on both. The
+application did what it should in every traced press.**
+
+With nothing arranged, the button says "Checking…" for about 5 to 22 ms. The test started a watcher that looks once a frame, and pressed Enter without waiting for it to begin. Usually it began 2 to 7 ms *after* the press and its
+first look fell inside those milliseconds. Two things break that:
+
+| | What happens | Traced |
+|---|---|---|
+| **A. The watcher begins too late** | The answer is back before its first look | 9 of 24, only the test runner slowed; every miss was this |
+| **B. The watcher begins first, and no frame is drawn in time** | After an input Chromium puts other work off until it has drawn, for about 50 ms at most. Then the evaluation goes on and ends, and the next frame finds "Ask again" | 33 of 88, only drawing slowed; every miss was this |
+
+With the order made certain, the words were missed 80 of 80 times or seen 80 of 80 times, as the order says, on both builds and at both versions. The key was received, discovery ran and the state was set in
+every traced press.
+
+### 9.2 Natural and arranged
+
+The unchanged test on the unchanged builds. **It never failed naturally or under even load. Every failure here was arranged.**
+
+| | How | Candidate | `main` |
+|---|---|---|---|
+| **Natural** | Nothing arranged | 0 of 16 failed | 0 of 16 failed |
+| Natural, traced | Nothing arranged but the trace | 0 of 12 | 0 of 12 |
+| Loaded evenly, traced | 12 busy threads on 4 processors, two workers as in CI | 0 of 18 | 0 of 18 |
+| **Arranged** | Only the test runner slowed, by processor scheduling | 7 of 12 failed | 7 of 12 failed |
+| **Arranged** | Only the browser's drawing slowed or paused, from outside | 2 of 56 failed | 1 of 56 failed |
+
+The 17 arranged failures give CI's result exactly: line 131, only "Ask again" seen, the focus kept. That CI's shared machines are sometimes late in this way is plausible and was not measured.
+
+### 9.3 The seven occurrences
+
+| # | Where | A2UI | What is kept |
+|---|---|---|---|
+| 1 | A4's first complete local run | 0.9.1 | The test's name. Not the failing line |
+| 2 | A6.3b's corrections, local | 0.9.1 | The log and the page |
+| 3 | L-2's revision, local | 0.9.1 | The log and the page |
+| 4 | CI run 50604274911, attempt 1, `main` | 0.9.1 | The log |
+| 5 | CI run 51509795151, attempt 1 | 0.9.1 | The log |
+| 6 | CI run 52216685161, attempt 1 | 1.0 | The log and the page |
+| **7** | **CI run 52505885283, attempt 1** | 1.0 | The log and the page ([kept here](a7-corrections-evidence/ro2/)) |
+
+**The mechanism is established. That it caused each of these is not proven.** Occurrences 2 to 7 failed at the same line, with the same words and the focus kept, and it is what the mechanism gives. None of them holds any
+timing, so none can say whether it was A or B. Of the first, not even the line is known.
+
+### 9.4 The correction
+
+**One test, and no application change.** The watcher is in place, and has looked once, before Enter is pressed: this closes A. It reads the button's words and its unavailable state together, whenever either changes, and not once a
+frame: this closes B. **Every assertion is as it was, and so are the 1.5 seconds watched, the focus read at each frame, and what must hold at the end.** No retry, no longer timeout, and nothing holds the state open.
+
+Waiting for the watcher alone would not have been enough: B is what happens when the watcher is first.
+
+**What the test establishes has changed, and the owner accepted it.** It shows that the button said "Checking…" and was unavailable at the same moment. **It no longer suggests that a frame drew it.**
+The old test seemed to show that, by chance of timing. To show it, a test would have to hold the state open.
+
+**Verified on the change as committed** ([ro2/verification.txt](a7-corrections-evidence/ro2/verification.txt)):
+
+| Check | Result |
+|---|---|
+| The whole spec, A2UI 0.9.1 and 1.0 | **44 of 44 on this branch's build and 44 of 44 on `main`'s** |
+| Only the test runner slowed | Without the correction 11 of 20 failed; **with it 0 of 32**, half on each build |
+| Only drawing slowed | Without it 1 of 20 failed; **with it 0 of 32**, half on each build |
+| The watcher before the key | **32 of 32 traced runs**, half of them with the test runner slowed: in place 2 to 20 ms before the key, its first look read "Ask again", and it saw the words and the unavailable state together |
+
+| Six builds, each with one fault in the button, at both versions | |
+|---|---|
+| It never says or marks that it is checking | Fails, 2 of 2 |
+| It says "Checking…" and is not marked unavailable | Fails, 2 of 2 |
+| It is marked unavailable and does not say so | Fails, 2 of 2 |
+| It is really disabled, so the focus is lost | Fails, 2 of 2, on the focus |
+| The press does nothing | Fails, 2 of 2 |
+| It never comes back | Fails, 2 of 2 |
+
+### 9.5 A separate observation, for A8
+
+**This is genuine, it is the same on `main`, and it did not cause RO-2. The correction of the test does not address it. No application change is made now.**
+
+- **"Checking…" may not be perceived.** At its usual length it is drawn for one to three frames. If asking takes long, it stays as long.
+- **Nothing says that asking has finished.** If the results are the same, nothing visible changes, and no live region announced anything in 136 traced presses. While the state stands, the browser's accessibility tree gives
+  "Checking…", unavailable and focused, and it is probably too short to be spoken. No screen reader was tried.
+- **Pressing again does no harm.** While it is checking, further presses start nothing. After that they only read again; what is stored was the same before and after, and the focus stayed.
+
+**A8 verifies this on real devices and with real screen readers.** Pilot A gets no new condition from it.
+
+### 9.6 Where it stands
+
+**Q2 and RO-2 are corrected here and not closed.** Each closes when its correction is independently accepted, merged and verified.
+
+The owner authorized one push of both corrections and exactly one new CI run. If it fails, its evidence is preserved and the work stops: no rerun, no further correction. If it passes, the work stops at independent
+acceptance. Nothing is merged, deployed, provisioned, activated or paid for.
+
+Evidence, in [a7-corrections-evidence/ro2/](a7-corrections-evidence/ro2/): the investigation's report, the correction, its verification, CI's lines and kept page for attempt 1, and an archive of every run's log with the traces,
+the probes and the scripts.

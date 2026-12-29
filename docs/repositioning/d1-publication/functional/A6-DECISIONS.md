@@ -1344,3 +1344,21 @@ the repository, accepted the finding, and authorized this:
 | Delivery | One separate **local** commit. **Neither a push nor a CI run is authorized with it** |
 
 Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.
+
+## 54. RO-2: the investigation accepted, its test corrected, and one push (29 December 2026)
+
+After run 52505885283's first attempt the owner recorded RO-2's **seventh documented occurrence, the fourth in CI**, and authorized exactly one rerun, which failed on Q2 (section 53). The owner then brought RO-2's
+investigation forward, ahead of A8, on unchanged builds, accepted its findings, and authorized this:
+
+| | Decision |
+|---|---|
+| **RO-2** | **Its cause is accepted as established: a synchronization race in the test, inherited from `main`.** The causes of the seven occurrences, one by one, are not recorded as proven |
+| The correction | **The one test only.** The watcher is ready before Enter is pressed, and reads the button's real changes, its words and its unavailable state together. The assertions, the focus checks, the time watched and the final state stay. No application change, no prolonged state, no retry, no longer timeout |
+| **What the test establishes** | **Accepted: what the button says and is, and not that a rendered frame displayed it** |
+| **The feedback observation** | "Checking…" may be too short to perceive, and nothing announces completion when the results are unchanged. **Genuine and separate. To A8, on real devices and with screen readers. No application correction now** |
+| **Q2 and RO-2** | **Pending formal closure** until their corrections are independently accepted, merged and verified |
+| Delivery | A commit of its own beside Q2's. **One consolidated push and exactly one new CI run.** If it passes, stop at independent acceptance. If it fails, preserve everything and stop: no rerun, no further correction |
+
+Not authorized: a merge, a deployment, provisioning, activation, a paid model call, a public promotion of the experimental UI, or more of A8.
+
+Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9.

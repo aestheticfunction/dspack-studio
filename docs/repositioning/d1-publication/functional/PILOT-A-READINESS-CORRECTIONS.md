@@ -111,7 +111,7 @@ The three older tests nearest to these pass under both controls `[run]`; the rev
 
 **Added 28 December 2026.** That next failure was RO-2, in this increment's own CI. **It now stands at six documented occurrences, the third in CI and the first at A2UI 1.0. Its cause is unresolved**, and it is investigated first in A8, without weakening the test: section 12.4.
 
-**Added 29 December 2026.** Q2 came back in CI, and its page and log were kept. **Its cause is established: a race in the test's set-up.** It leaves this list: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.
+**Added 29 December 2026.** Q2 came back in CI, and its page and log were kept. **Its cause is established: a race in the test's set-up.** It leaves this list: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8. **RO-2 came back too, its seventh occurrence, and its cause is established: its test did not wait for its own watcher.** [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9.
 
 ## 6. SW-1: deferred by the owner
 
@@ -182,7 +182,7 @@ Every earlier acceptance criterion and accepted limitation stands: I1, RA-1, RA-
 | **Decided since** (corrected 28 December 2026) | The one-tab exception: **accepted, with the reload requirement** (section 6). The dead upload path in the two deploy workflows: **deferred infrastructure maintenance** (section 12.6) |
 | **Before unsupervised use** | Coherent stale-write protection, for compositions, journeys and screens, with the exception |
 | **A9's protocol and onboarding** | The words in [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
-| **A8, unchanged** | Items 2 and 4; RO-1, RO-2, RO-4; IS-RL-15; Q2 (cause established since, on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; one observation of it stays for A8); conversion outcomes; wireframe and undrawn components' wording; RR-N2; SD-N3, SD-N4; RA-6. And, as the assessment asked if SW-1 was not authorized: that the disclosure is where a participant meets it |
+| **A8, unchanged** | Items 2 and 4; RO-1, RO-2 (cause established since, on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9; one observation of it stays for A8), RO-4; IS-RL-15; Q2 (cause established since, on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; one observation of it stays for A8); conversion outcomes; wireframe and undrawn components' wording; RR-N2; SD-N3, SD-N4; RA-6. And, as the assessment asked if SW-1 was not authorized: that the disclosure is where a participant meets it |
 | **With A7's documents, unchanged** | PA-5, the catalog counts |
 | **After the Pilot, unchanged** | Items 3, 5 and 6; RO-3; CF-N3; O-4; PA-4; PA-6; the mutation script |
 
@@ -244,6 +244,8 @@ Both attempts' complete evidence is preserved as it was collected, in two archiv
 
 **Its cause remains unresolved.** The same tree has failed once and passed twice since, on the rerun and on `main`; neither pass explains or resolves it. Its investigation is **prioritized during A8, without weakening the test**.
 
+**Added 29 December 2026.** It came back once more, the seventh occurrence, and the owner brought the investigation forward. **Its cause is established: the test did not wait for its own watcher, and the state it looks for is very short.** That this is what failed here is not proven, because nothing of the timing was kept. [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9.
+
 ### 12.5 The merge, the artifacts and production
 
 Before merging, the head, `main`, the tested merge, both CI attempts, the review and production were as accepted.
@@ -267,7 +269,7 @@ Before merging, the head, `main`, the tested merge, both CI attempts, the review
 |---|---|
 | **SW-1** | **Temporarily deferred, for the controlled, supervised Pilot A only.** One authoring tab for each project. **After a return through browser history, Composer must be reloaded before authoring resumes.** The words for the protocol and onboarding: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
 | **Before unsupervised use** | **Coherent stale-write protection is required**, for compositions, journeys and screens, with the history exception |
-| **To A8, first** | **RO-2** |
+| **To A8, first** | **RO-2** (investigated since, on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9. What stays for A8 is an observation, not a cause) |
 | To A8, as nonblocking observations | **The preview's redraw (O-3)**: what is typed into the drawn shadcn/ui text field is gone at the next edit that redraws the canvas. **The queued edit's display (O-2)**: while an edit waits to be applied, a field shows its previous value, then the chosen one. Not perceptible without delay; every queued edit in the workspace does it, and this increment did not introduce it |
 | Also from the review | O-1, no timing in the failure artifact: A8, with RO-2. G-1, real devices and browsers: A8. O-4, PA-3's words are chosen by component name: before a repository's own design system is in scope. O-5 and O-6, preview uploads and Cloudflare's analytics tag: for the record |
 | **Deferred infrastructure maintenance** | The upload path in `deploy-composer.yml` and `deploy-exhibit.yml`, which nothing writes to |
