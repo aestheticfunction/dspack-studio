@@ -1,0 +1,32 @@
+  1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('what-arrived')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('what-arrived')
+
+
+       at a6-3b.ts:77
+
+      75 | export async function closeArrived(page: Page) {
+      76 |   const dialog = page.getByTestId("what-arrived");
+    > 77 |   await expect(dialog).toBeVisible();
+         |                        ^
+      78 |   await page.getByTestId("what-arrived-close").click();
+      79 |   await expect(dialog).toHaveCount(0);
+      80 | }
+        at closeArrived (/home/runner/work/dspack-studio/dspack-studio/e2e/a6-3b.ts:77:24)
+        at /home/runner/work/dspack-studio/dspack-studio/e2e/composer-a6-3b-tabs.spec.ts:133:46
+
+    Error Context: test-results/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-composer-experimental/error-context.md
+
+  1 failed
+    [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope 
+  5 skipped
+  2310 passed (2.0h)

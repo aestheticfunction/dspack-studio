@@ -1,0 +1,174 @@
+--- candidate passive run 3 round 0: A arrived, B did-not-finish row, newly listed 1
+     0.0 A  list.read   2 projects, new ones: none
+     0.0 A  list.read   2 projects, new ones: none
+    19.3 A  journal  staging of A
+    49.7 A  journal  staged of A
+    50.6 A  list lock asked   
+    52.2 B  list.read   2 projects, new ones: none
+    52.2 B  list.read   2 projects, new ones: none
+    56.6 A  list lock held   
+    56.8 A  list.read   2 projects, new ones: none
+    57.0 A  list.write add  3 projects, new ones: A
+    57.0 A  list.read   3 projects, new ones: A
+    57.1 A  list lock freed   
+    57.1 A  list.read   3 projects, new ones: A
+    68.6 B  journal  staging of B
+   102.4 B  journal  staged of B
+   102.8 B  list lock asked   
+   103.2 B  list.seen from the other tab   3 projects, new ones: A
+   109.4 B  list lock held   
+   109.6 B  list.read   3 projects, new ones: A
+   109.7 B  list.write add  4 projects, new ones: AB
+   109.7 B  list.read   4 projects, new ones: AB
+   109.7 B  list lock freed   
+   109.8 B  list.read   4 projects, new ones: AB
+   111.5 A  list.read   3 projects, new ones: A
+   111.7 A  journal  (removed) of A
+   112.1 A  list.read   3 projects, new ones: A
+   112.1 A  last-opened   
+   112.1 A  list.read   3 projects, new ones: A
+   112.2 A  list.write rewrite (opened)  3 projects, new ones: A
+   112.2 A  list.read   3 projects, new ones: A
+   112.2 B  list.seen from the other tab   3 projects, new ones: A
+   160.1 B  list.read   3 projects, new ones: A
+   164.8 B  list.read   3 projects, new ones: A
+   164.9 B  list.read   3 projects, new ones: A
+   165.2 B  list.read   3 projects, new ones: A
+   165.2 B  list.read   3 projects, new ones: A
+   215.3 A  list.seen from the other tab   4 projects, new ones: AB
+{
+ "stage": "staged",
+ "keys": 7,
+ "everyKeyPresent": true,
+ "journalHashesMatch": true,
+ "journalKeys": 7,
+ "equalsTheOtherCopy": true,
+ "offeredAfterReload": true,
+ "listedAfterFinish": true,
+ "siblingStillListed": true,
+ "journalGone": true,
+ "byteForByte": true,
+ "siblingUnchanged": true,
+ "savedCopyDiffersFromFile": [
+  "/exportedAt"
+ ],
+ "siblingCopyDiffersFromFile": [
+  "/exportedAt"
+ ]
+}
+--- candidate passive run 23 round 0: A arrived, B did-not-finish row, newly listed 1
+     0.0 A  list.read   2 projects, new ones: none
+     0.0 A  list.read   2 projects, new ones: none
+    18.0 A  journal  staging of A
+    26.8 B  list.read   2 projects, new ones: none
+    26.8 B  list.read   2 projects, new ones: none
+    32.1 A  journal  staged of A
+    32.6 A  list lock asked   
+    33.4 A  list lock held   
+    33.6 A  list.read   2 projects, new ones: none
+    33.7 A  list.write add  3 projects, new ones: A
+    33.7 A  list.read   3 projects, new ones: A
+    33.7 A  list lock freed   
+    33.8 A  list.read   3 projects, new ones: A
+    37.7 B  journal  staging of B
+    75.5 B  journal  staged of B
+    75.8 B  list lock asked   
+    76.2 B  list.seen from the other tab   3 projects, new ones: A
+    84.0 B  list lock held   
+    84.2 B  list.read   3 projects, new ones: A
+    84.3 B  list.write add  4 projects, new ones: AB
+    84.3 B  list.read   4 projects, new ones: AB
+    84.3 B  list lock freed   
+    84.4 B  list.read   4 projects, new ones: AB
+    84.8 A  list.read   3 projects, new ones: A
+    85.0 A  journal  (removed) of A
+    85.4 A  list.read   3 projects, new ones: A
+    85.5 A  last-opened   
+    85.5 A  list.read   3 projects, new ones: A
+    85.5 A  list.write rewrite (opened)  3 projects, new ones: A
+    85.5 A  list.read   3 projects, new ones: A
+    85.6 B  list.seen from the other tab   3 projects, new ones: A
+   137.2 B  list.read   3 projects, new ones: A
+   139.5 B  list.read   3 projects, new ones: A
+   139.5 B  list.read   3 projects, new ones: A
+   139.8 B  list.read   3 projects, new ones: A
+   139.8 B  list.read   3 projects, new ones: A
+   212.3 A  list.seen from the other tab   4 projects, new ones: AB
+{
+ "stage": "staged",
+ "keys": 7,
+ "everyKeyPresent": true,
+ "journalHashesMatch": true,
+ "journalKeys": 7,
+ "equalsTheOtherCopy": true,
+ "offeredAfterReload": true,
+ "listedAfterFinish": true,
+ "siblingStillListed": true,
+ "journalGone": true,
+ "byteForByte": true,
+ "siblingUnchanged": true,
+ "savedCopyDiffersFromFile": [
+  "/exportedAt"
+ ],
+ "siblingCopyDiffersFromFile": [
+  "/exportedAt"
+ ]
+}
+--- main passive run 11 round 0: A arrived, B did-not-finish row, newly listed 1
+     0.0 A  list.read   2 projects, new ones: none
+     0.0 A  list.read   2 projects, new ones: none
+     8.4 A  journal  staging of A
+    28.9 A  journal  staged of A
+    29.4 A  list lock asked   
+    34.9 A  list lock held   
+    35.1 A  list.read   2 projects, new ones: none
+    35.1 A  list.write add  3 projects, new ones: A
+    35.1 A  list.read   3 projects, new ones: A
+    35.1 A  list lock freed   
+    35.2 A  list.read   3 projects, new ones: A
+    36.8 B  list.read   2 projects, new ones: none
+    36.8 B  list.read   2 projects, new ones: none
+    47.7 B  list.seen from the other tab   3 projects, new ones: A
+    54.2 B  journal  staging of B
+    78.7 B  journal  staged of B
+    79.2 B  list lock asked   
+    88.4 B  list lock held   
+    88.5 B  list.read   3 projects, new ones: A
+    88.6 B  list.write add  4 projects, new ones: AB
+    88.6 B  list.read   4 projects, new ones: AB
+    88.7 A  list.read   3 projects, new ones: A
+    88.7 B  list lock freed   
+    88.7 B  list.read   4 projects, new ones: AB
+    89.0 A  journal  (removed) of A
+    89.4 A  list.read   3 projects, new ones: A
+    89.4 A  last-opened   
+    89.4 A  list.read   3 projects, new ones: A
+    89.4 A  list.write rewrite (opened)  3 projects, new ones: A
+    89.4 A  list.read   3 projects, new ones: A
+    89.6 B  list.seen from the other tab   3 projects, new ones: A
+   146.1 B  list.read   3 projects, new ones: A
+   147.5 B  list.read   3 projects, new ones: A
+   147.6 B  list.read   3 projects, new ones: A
+   147.9 B  list.read   3 projects, new ones: A
+   147.9 B  list.read   3 projects, new ones: A
+   191.0 A  list.seen from the other tab   4 projects, new ones: AB
+{
+ "stage": "staged",
+ "keys": 7,
+ "everyKeyPresent": true,
+ "journalHashesMatch": true,
+ "journalKeys": 7,
+ "equalsTheOtherCopy": true,
+ "offeredAfterReload": true,
+ "listedAfterFinish": true,
+ "siblingStillListed": true,
+ "journalGone": true,
+ "byteForByte": true,
+ "siblingUnchanged": true,
+ "savedCopyDiffersFromFile": [
+  "/exportedAt"
+ ],
+ "siblingCopyDiffersFromFile": [
+  "/exportedAt"
+ ]
+}

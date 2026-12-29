@@ -1,0 +1,416 @@
+
+Running 15 tests using 2 workers
+FFFFFFFFFFFFFFF
+
+  1) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:173:32
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-2e585-m-the-list-as-read-under-it-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:173:32
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-5bed0-m-the-list-as-read-under-it-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:200:30
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-d6426-what-it-listed-the-same-way-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('restore-status')
+    Expected: "Restored “Pilot copy”."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('restore-status')
+        3 × locator resolved to <p role="status" aria-busy="true" class="ph__status" data-testid="restore-status">Restoring “Pilot copy”…</p>
+          - unexpected value "Restoring “Pilot copy”…"
+
+
+      235 |         await restoreThroughChooser(page, asUpload("one", pilot.text));
+      236 |       }
+    > 237 |       await expect(page.getByTestId("restore-status")).toHaveText(how === "Finish restoring" ? `“${NAME}” was added to your projects.` : `Restored “${NAME}”.`);
+          |                                                        ^
+      238 |       await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      239 |       await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      240 |       const [id] = (await listedIds(page)).filter((x) => !was.includes(x));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:237:56
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-a4fd3--opens-it-with-What-arrived-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('restore-status')
+    Expected: "“Pilot copy” was added to your projects."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('restore-status')
+        3 × locator resolved to <p role="status" aria-busy="true" class="ph__status" data-testid="restore-status">Restoring “Pilot copy”…</p>
+          - unexpected value "Restoring “Pilot copy”…"
+
+
+      235 |         await restoreThroughChooser(page, asUpload("one", pilot.text));
+      236 |       }
+    > 237 |       await expect(page.getByTestId("restore-status")).toHaveText(how === "Finish restoring" ? `“${NAME}” was added to your projects.` : `Restored “${NAME}”.`);
+          |                                                        ^
+      238 |       await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      239 |       await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      240 |       const [id] = (await listedIds(page)).filter((x) => !was.includes(x));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:237:56
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-fdb09--opens-it-with-What-arrived-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:173:32
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-2e585-m-the-list-as-read-under-it-composer-experimental-repeat1/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:173:32
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-5bed0-m-the-list-as-read-under-it-composer-experimental-repeat1/error-context.md
+
+  8) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:200:30
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-d6426-what-it-listed-the-same-way-composer-experimental-repeat1/error-context.md
+
+  9) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('restore-status')
+    Expected: "Restored “Pilot copy”."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('restore-status')
+        3 × locator resolved to <p role="status" aria-busy="true" class="ph__status" data-testid="restore-status">Restoring “Pilot copy”…</p>
+          - unexpected value "Restoring “Pilot copy”…"
+
+
+      235 |         await restoreThroughChooser(page, asUpload("one", pilot.text));
+      236 |       }
+    > 237 |       await expect(page.getByTestId("restore-status")).toHaveText(how === "Finish restoring" ? `“${NAME}” was added to your projects.` : `Restored “${NAME}”.`);
+          |                                                        ^
+      238 |       await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      239 |       await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      240 |       const [id] = (await listedIds(page)).filter((x) => !was.includes(x));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:237:56
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-a4fd3--opens-it-with-What-arrived-composer-experimental-repeat1/error-context.md
+
+  10) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('restore-status')
+    Expected: "“Pilot copy” was added to your projects."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('restore-status')
+        3 × locator resolved to <p role="status" aria-busy="true" class="ph__status" data-testid="restore-status">Restoring “Pilot copy”…</p>
+          - unexpected value "Restoring “Pilot copy”…"
+
+
+      235 |         await restoreThroughChooser(page, asUpload("one", pilot.text));
+      236 |       }
+    > 237 |       await expect(page.getByTestId("restore-status")).toHaveText(how === "Finish restoring" ? `“${NAME}” was added to your projects.` : `Restored “${NAME}”.`);
+          |                                                        ^
+      238 |       await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      239 |       await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      240 |       const [id] = (await listedIds(page)).filter((x) => !was.includes(x));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:237:56
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-fdb09--opens-it-with-What-arrived-composer-experimental-repeat1/error-context.md
+
+  11) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:173:32
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-2e585-m-the-list-as-read-under-it-composer-experimental-repeat2/error-context.md
+
+  12) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:173:32
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-5bed0-m-the-list-as-read-under-it-composer-experimental-repeat2/error-context.md
+
+  13) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way 
+
+    Error: the restore's own opening waits for the project list's lock
+
+    the restore's own opening waits for the project list's lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      100 |   await free(third, "first"); // a adds its project; then the third tab holds the lock
+      101 |   await isHeld(third, "again");
+    > 102 |   await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+          |                                                                                                          ^
+      103 |   const [then_, now] = await third.evaluate((k) => [(window as unknown as Record<string, { list: string | null }>).again!.list, localStorage.getItem(k)], PROJECTS_KEY);
+      104 |   expect(now, "nothing writes the list while another tab holds its lock").toBe(then_);
+      105 |   const [mine] = (await listedIds(third)).filter((id) => !was.includes(id));
+        at interleaved (/home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:102:106)
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:200:30
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-d6426-what-it-listed-the-same-way-composer-experimental-repeat2/error-context.md
+
+  14) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('restore-status')
+    Expected: "Restored “Pilot copy”."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('restore-status')
+        3 × locator resolved to <p role="status" aria-busy="true" class="ph__status" data-testid="restore-status">Restoring “Pilot copy”…</p>
+          - unexpected value "Restoring “Pilot copy”…"
+
+
+      235 |         await restoreThroughChooser(page, asUpload("one", pilot.text));
+      236 |       }
+    > 237 |       await expect(page.getByTestId("restore-status")).toHaveText(how === "Finish restoring" ? `“${NAME}” was added to your projects.` : `Restored “${NAME}”.`);
+          |                                                        ^
+      238 |       await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      239 |       await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      240 |       const [id] = (await listedIds(page)).filter((x) => !was.includes(x));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:237:56
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-a4fd3--opens-it-with-What-arrived-composer-experimental-repeat2/error-context.md
+
+  15) [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('restore-status')
+    Expected: "“Pilot copy” was added to your projects."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('restore-status')
+        3 × locator resolved to <p role="status" aria-busy="true" class="ph__status" data-testid="restore-status">Restoring “Pilot copy”…</p>
+          - unexpected value "Restoring “Pilot copy”…"
+
+
+      235 |         await restoreThroughChooser(page, asUpload("one", pilot.text));
+      236 |       }
+    > 237 |       await expect(page.getByTestId("restore-status")).toHaveText(how === "Finish restoring" ? `“${NAME}” was added to your projects.` : `Restored “${NAME}”.`);
+          |                                                        ^
+      238 |       await expect(page.getByTestId("restore-rows")).toHaveCount(0);
+      239 |       await expect(page.getByTestId("what-arrived")).toHaveCount(0);
+      240 |       const [id] = (await listedIds(page)).filter((x) => !was.includes(x));
+        at /home/user/dspack-studio/e2e/composer-a6-3b-opening.spec.ts:237:56
+
+    Error Context: ../../../tmp/claude-0/s/476556512240/scratchpad/fix/results-before/composer-a6-3b-opening-A-r-fdb09--opens-it-with-What-arrived-composer-experimental-repeat2/error-context.md
+
+  15 failed
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 
+    [composer-experimental] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived 

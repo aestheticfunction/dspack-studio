@@ -33,7 +33,7 @@ import { flushSync } from "react-dom";
 import { useComposer } from "../../app/state";
 import { relativeTime } from "../../app/ui";
 import { listProjects, type StoredProject } from "../../app/projects";
-import { browserDeps, finishRestoring, removeCopied, restoreCopy, sweepRestores, type RecoveryRow, type RestoreDeps } from "../portability/restore";
+import { browserDeps, finishRestoring, REGISTRY_LOCK, removeCopied, restoreCopy, sweepRestores, type RecoveryRow, type RestoreDeps } from "../portability/restore";
 import { confirmCss } from "../confirm/confirm-css";
 import { AskDialog } from "../confirm/dialog";
 import type { Box } from "../confirm/place";
@@ -126,11 +126,25 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     sweep().catch(() => setFailure(RESTORE.checkStopped));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const opened = (id: string, sentence: string) => {
-    setStatus({ text: sentence, busy: false });
+  /**
+   * Opens the project a restore, or Finish restoring, has just listed. Opening writes the project list (when the project
+   * was last opened), so it is done holding the list's lock, as the adding was: it reads the list as it is then, and
+   * cannot put back one that lacks what another tab's restore added meanwhile. The restore has let go of its locks by
+   * now. If the browser refuses the lock, nothing is written: false, and the caller says the outcome over the list, where
+   * the project's card opens it, with What arrived.
+   */
+  const opened = async (id: string, sentence: string): Promise<boolean> => {
     reportOnOpen(id);
-    openProject(id);
-    onOpen();
+    try {
+      await depsNow()!.locks!.exclusive(REGISTRY_LOCK, async () => {
+        setStatus({ text: sentence, busy: false });
+        openProject(id);
+        onOpen();
+      });
+      return true;
+    } catch {
+      return false;
+    }
   };
   /**
    * After an outcome that does not open a project: the rows again, and the list as stored now. When a row says the same
@@ -197,7 +211,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         await sweep(true).catch(() => []);
         return;
       }
-      if (outcome.kind === "restored") return opened(outcome.id, RESTORE.restored(outcome.name));
+      if (outcome.kind === "restored" && (await opened(outcome.id, RESTORE.restored(outcome.name)))) return;
       const said = restoreSentence(outcome);
       if (outcome.kind === "refused-file" || outcome.kind === "not-restored") {
         setStatus(null);
@@ -258,7 +272,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
         await unexpected(RESTORE.unexpectedFinish(a.name), `restore-finish-${a.id}`);
         return;
       }
-      if (o.kind === "restored") return opened(a.id, finishSentence(o, a.name));
+      if (o.kind === "restored" && (await opened(a.id, finishSentence(o, a.name)))) return;
       await settle(finishSentence(o, a.name));
       settleFocus(() => byTestId(`restore-finish-${a.id}`) ?? restoreRef.current);
     } finally {

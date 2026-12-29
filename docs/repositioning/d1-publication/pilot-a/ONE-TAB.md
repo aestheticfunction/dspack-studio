@@ -23,7 +23,15 @@ A page of Composer reads a project's drafts when it opens, and at each edit stor
 
 At both A2UI versions, on disposable projects. Records: [../pilot-a-readiness-assessment/PILOT-A-READINESS-ASSESSMENT.md](../pilot-a-readiness-assessment/PILOT-A-READINESS-ASSESSMENT.md), section 5.2.
 
-**Not lost:** approved versions (an approval keeps those another tab made) and the list of projects. A second tab that is only looked at loses nothing, and shows what it read when it opened.
+**Not lost:** approved versions (an approval keeps those another tab made). A second tab that is only looked at changes no draft, and shows what it read when it opened.
+
+**The list of projects can be lost from, too.** *(Corrected 29 December 2026: this section said that it could not.)* Creating, opening, renaming,
+duplicating or removing a project writes the whole list, and takes no turn with another tab. So does loading or reloading Composer, which reopens
+the last project. When two tabs do it within the same few
+milliseconds, a project one of them created or restored can be missing from the list, and one it removed can come back. **The content stays in
+the browser.** For a restored project, Composer usually says that the restore did not finish, and "Finish restoring" lists it. For a project
+that was *created*, nothing is said and nothing offers it again. Two restores at once no longer do this to each other
+([../functional/A7-CORRECTIONS.md](../functional/A7-CORRECTIONS.md), section 2).
 
 ## 3. Is one tab enough?
 
@@ -42,13 +50,14 @@ The exception takes a sequence no step of the Pilot asks for, and a facilitator 
 
 ## 4. For the protocol
 
-> **One tab for each project.** Composer does not protect a project that is open for editing in two tabs or windows. An edit in one silently puts back what the other saved, in compositions, journeys and screens. Approved versions are not affected.
+> **One tab for each project.** Composer does not protect a project that is open for editing in two tabs or windows. An edit in one silently puts back what the other saved, in compositions, journeys and screens. Approved versions are not affected. A project can also go missing from the list when two tabs change the list at the same moment.
 >
 > - Before a session: one Composer tab, and no other window with Composer open. Reload it once.
 > - During it: work in that tab. If a second tab or window with Composer appears, close it and reload the first before anything else is changed.
 > - If the participant returned to Composer with the browser's Back button, or is unsure which page is current: reload before editing.
 > - Before a reload that follows such a mix-up, note what is on screen. What another tab put back is not recoverable from Composer.
 > - Use "Save a copy…" at the end of each session.
+> - If Composer says that a restore did not finish, choose "Finish restoring". Do not choose "Remove what was copied": it deletes that copy from the browser.
 > - If work goes missing, write down which tabs were open and what was done in each. Do not record it as a defect of the step the participant was on.
 > - Some messages mention another tab ("changed in another tab or window after this page loaded"). They are about approvals, block information, and saving or restoring a copy. **They do not mean that edits are protected.** Do not tell a participant that Composer will warn them.
 

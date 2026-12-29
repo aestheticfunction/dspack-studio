@@ -29,6 +29,9 @@ import { receivingEnv } from "./env";
 import { browserLocks, REGISTRY_LOCK, restoreLock, type Locks } from "./locks";
 import { planRestore, type PlanEnv, type RestorePlan } from "./plan";
 
+/** For the shell, which opens the project a restore has listed, and so writes the project list, under the same lock. */
+export { REGISTRY_LOCK };
+
 /** The browser storage a restore works in: localStorage, or a double in tests. */
 export type Base = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key"> & { readonly length: number };
 
