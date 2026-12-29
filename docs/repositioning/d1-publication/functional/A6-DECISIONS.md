@@ -1270,3 +1270,61 @@ Delivery: the plan and these decisions recorded before application changes; six 
 Not authorized: provisioning, activation, paid inference, a merge, a deployment, recruiting, A8, A9, P4, R9, CSA-4, catalog expansion.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), which also holds the result, the limits the owner should know before deciding (section 11) and what is left (section 12).
+
+## 51. After the first CI run of pull request 207: dispositions on A7, and one bounded investigation (29 December 2026)
+
+Pull request 207 was delivered as a draft at `920f611d`. Its one CI run, 52419476652, failed on one page test that was already on `main`. The work
+stopped, and the owner decided:
+
+| | Decision |
+|---|---|
+| **The failed test** | One bounded, read-only investigation: no correction, push, CI rerun, merge, deployment, provisioning, activation or expenditure |
+| **Ledger-based revocation** | **Accepted, subject to independent verification.** How it was reached is recorded, at the owner's instruction: section 50's brief said that if Access's revocation did not provide the enforcement, the work stops and presents the smallest correction. It does not provide it. **The implementer did not stop.** They judged that the ledger's session state, which the brief already required, was that correction, built it, and reported it afterwards. The decision point was the owner's |
+| **The rollback gap** | **Not accepted.** An intentional shutdown of hosted AI stays effective across a rollback, also inside the original permitted window. The smallest correction is proposed first |
+| **The accounting pause; the reserved headroom** | Acceptable for the controlled pilot |
+| **The benchmark plan** | Its remaining discrepancies are reconciled before any paid run is authorized |
+
+## 52. Pull request 207: targeted corrections, and how the benchmark's plan is read (29 December 2026)
+
+The owner accepted the investigation and authorized three corrections on pull request 207, as separate commits, then one push and one CI run.
+
+**1. Two restores at once.** The restore's own opening of a project is made under the project list's existing lock, for "Finish restoring" too. The
+original CI test and its timeout stay as they are, and it is repeated at least 120 times on the corrected build. **Recorded as decided: the
+inherited defect was confirmed naturally on both the baseline and the candidate. That it is what happened in CI remains strongly supported, and
+is not proven by an event trace.** Other writers of the list that take no lock stay outside scope. SW-1 stays deferred on section 48's conditions.
+
+**2. The durable shutdown.** The authoritative shutdown is a persistent closure in the ledger, not a change of the dashboard's variable alone. The
+residual exception, a shutdown by the dashboard alone, is accepted on these conditions:
+
+| | Condition |
+|---|---|
+| 1 | It is documented as an **unsupported** shutdown procedure |
+| 2 | The operator closes the ledger and **verifies the shutdown before relying on the dashboard's switch** |
+| 3 | Emergency containment at Access or the gateway stays available independently |
+| 4 | Before anything is resumed or restored after an emergency containment, **the ledger's durable shutdown state is reconciled** |
+| 5 | **Neither a rollback nor versioned configuration reopens a durably closed session** |
+| 6 | **No Cloudflare management credential enters the Worker** |
+
+A shutdown refuses new reservations without losing the accounting of calls already authorized. **A rehearsal of the version metadata on
+Cloudflare itself is a mandatory, no-cost acceptance check before any paid inference. If the mechanism does not hold there, the work stops for a
+decision.**
+
+**3. The benchmark.**
+
+| | Decision |
+|---|---|
+| **B-1** | An unanswered call is a failed build, at its full reservation in the conservative cost. Measured expenditure is reported separately. An answered call without usage disqualifies the candidate. The live ledger's reconciliation and fail-closed rules stay |
+| **B-2** | Both success rates are reported: of the builds attempted, and with refinements blocked by an earlier failure counted as unsuccessful. **Both must meet the rule** |
+| **B-3** | S5's expected refusal is evaluated apart from the valid-build rates. Its cost is kept |
+| **B-4** | No retries beyond the product's. Cut-offs are reported. **An incomplete stage is not presented as a completed comparison** |
+| **B-5** | R1, R2 and R3 approved. Whether R3 applies is recorded before the models are revealed; where the element is absent, the case is left out of the usefulness score, and that is disclosed |
+| The sheet, the interval | The blinded usefulness sheet and the smallest harness changes authorized, on unpaid stubs. The cost interval's method is documented before paid evaluation |
+| The plan | The checksummed original stays as it is. The readings are in a dated addendum: [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md) |
+| **Not authorized** | Stage C, the optional OpenAI arm, local-provider changes |
+
+**4. Delivery.** The first failed CI run and the investigation's evidence are preserved. If the new CI run fails, its evidence is preserved and the
+work stops, with no rerun and no automatic correction. If it passes, the work stops at independent acceptance.
+
+Not authorized: a merge, a deployment, provisioning, activation, paid inference, A8, A9.
+
+Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md). The operator's steps: [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), sections 4, 6, 7 and 9.

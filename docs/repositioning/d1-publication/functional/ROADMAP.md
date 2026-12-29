@@ -1483,9 +1483,11 @@ The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECI
 | | |
 |---|---|
 | Built | The pilot's own Worker, its spending ledger, its deployment (prepared, off), the operator's commands, the page's reasons, the benchmark harness |
-| Access's revocation | Not enough alone. The ledger's own revocation is the correction, already within what was authorized |
+| Access's revocation | Not enough alone. The ledger's own revocation is the correction, already within what was authorized. *(Corrected 29 December: the brief asked for a stop here, and the implementer did not stop. The owner accepted the ledger's revocation afterwards, subject to independent verification: A6-DECISIONS.md, section 51.)* |
 | Independent review | No unauthorized or unreserved call, no limit passed, no session reopened. Seven smaller defects, all corrected |
 | Not accepted | It waits for its one CI run, then for independent acceptance |
 | Next, each by the owner | Acceptance; merge; provisioning; the first deploy, off; the rehearsals; the benchmark; the model; the final limits; activation. **A8 has not begun** |
+
+**29 December.** The first CI run failed on one page test, and the owner authorized three corrections: the opening of a restored project, a shutdown that no rollback undoes, and the reading of the benchmark's plan. [A7-CORRECTIONS.md](A7-CORRECTIONS.md); decisions, [A6-DECISIONS.md](A6-DECISIONS.md), sections 51 and 52.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.
