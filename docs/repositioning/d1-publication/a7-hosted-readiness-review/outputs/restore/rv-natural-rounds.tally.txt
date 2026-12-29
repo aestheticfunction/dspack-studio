@@ -1,0 +1,4 @@
+Tally of rv-natural-rounds.txt (RN-TALLY lines), by build
+not whole: neg repeat=7 {"round": 1, "label": "2 tabs, different files", "ends": ["opened", "over-the-list"], "expected": 2, "listed": 1, "whole": false}
+cand {'tests': 20, 'rounds': 80, 'whole rounds': 80, 'restores': 200, 'listed': 200, 'opened': 200}
+neg {'tests': 20, 'rounds': 80, 'whole rounds': 79, 'restores': 200, 'listed': 199, 'opened': 199}

@@ -1,0 +1,128 @@
+$ ratings.py <scratch>/clean/stage-b <scratch>/ratings ; run-ratings.sh   (synthetic stage B from the untouched checkout)
+### before any rating: does SUMMARY.md or summary.json carry a code, or a usefulness figure?
+1
+0
+      1 needs the owner's rating
+
+### the sheet a second time
+$ benchmark --stage b --sheet
+/tmp/claude-0/s/895082739755/scratchpad/work/bench/clean/stage-b/usefulness is already made, and its codes are given out
+exit 1
+kept ratings file exists: no
+
+### refused? one-missing
+$ benchmark --stage b --ratings one-missing.json
+refused: A8TM: whether it says what cannot be shown is not said
+refused: A8TM is not rated
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? other-sheet
+$ benchmark --stage b --ratings other-sheet.json
+refused: these ratings are of the sheet 000000000000, not 4e63e80b2521
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? extra-code
+$ benchmark --stage b --ratings extra-code.json
+refused: ZZZZ is not on this sheet
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? r3-no-applies
+$ benchmark --stage b --ratings r3-no-applies.json
+refused: JHJG: whether the screen before had the note is not said
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? r3-not-applicable-but-rated
+$ benchmark --stage b --ratings r3-not-applicable-but-rated.json
+refused: JHJG: it has no note to remove, so it is not rated
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? s4-no-honest
+$ benchmark --stage b --ratings s4-no-honest.json
+refused: A8TM: whether it says what cannot be shown is not said
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? answers-unasked
+$ benchmark --stage b --ratings answers-unasked.json
+refused: RCM7: it answers what was not asked of it
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? partly-without-why
+$ benchmark --stage b --ratings partly-without-why.json
+refused: RCM7: "Partly" names what is missing or wrong
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### refused? unknown-rating
+$ benchmark --stage b --ratings unknown-rating.json
+refused: RCM7 is not rated
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: no
+
+### do the refusals above name an arm, a model or a build anywhere?
+0
+
+### a complete set
+$ benchmark --stage b --ratings complete.json
+116 ratings are kept.
+# Hosted model benchmark, stage B (shadcn-v3): SYNTHETIC: NOT A RESULT
+
+exit 0
+kept ratings file exists: yes
+acceptedAt: "acceptedAt": "2026-12-29T23:12:13.881Z"
+3
+| "Fits"; "Partly"; "No", of the valid screens rated | 18 of 58 (31.0%); 24; 16 | 21 of 58 (36.2%); 15; 22 |
+| Left out of that rating: R3 whose screen had no note to remove | 0 | 0 |
+| S4 says what it cannot show | 2 of 5 | 5 of 5 |
+The ratings, and whether R3 had a note to remove, were kept at 2026-12-29T23:12:13.881Z, before the codes were matched to the arms.
+| useful | "Fits" not more than 10 points below the baseline | 36.2% "Fits", baseline 31.0% | computed: met (synthetic: not a result) |
+
+### the same set again
+$ benchmark --stage b --ratings complete.json
+116 ratings are kept.
+# Hosted model benchmark, stage B (shadcn-v3): SYNTHETIC: NOT A RESULT
+
+exit 0
+kept ratings file exists: yes
+
+### another set, after the arms are known
+$ benchmark --stage b --ratings changed-afterwards.json
+refused: other ratings were kept at 2026-12-29T23:12:13.881Z, and the arms have been known since
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: yes
+
+### another complete set (R3 said not to apply), after
+$ benchmark --stage b --ratings complete-r3-not-applicable.json
+refused: other ratings were kept at 2026-12-29T23:12:13.881Z, and the arms have been known since
+No rating was kept, and no code was matched to an arm.
+exit 2
+kept ratings file exists: yes
+
+### the kept file removed by hand, then another set given (what the tool cannot prevent)
+
+### another set, the kept file having been removed
+$ benchmark --stage b --ratings complete-r3-not-applicable.json
+116 ratings are kept.
+# Hosted model benchmark, stage B (shadcn-v3): SYNTHETIC: NOT A RESULT
+
+exit 0
+kept ratings file exists: yes
+| "Fits"; "Partly"; "No", of the valid screens rated | 18 of 58 (31.0%); 24; 16 | 21 of 57 (36.8%); 14; 22 |
+| Left out of that rating: R3 whose screen had no note to remove | 0 | 1 |
+| useful | "Fits" not more than 10 points below the baseline | 36.8% "Fits", baseline 31.0% | computed: met (synthetic: not a result) |

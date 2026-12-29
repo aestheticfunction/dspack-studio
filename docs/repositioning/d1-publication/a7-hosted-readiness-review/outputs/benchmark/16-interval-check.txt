@@ -1,0 +1,14 @@
+$ python3 -I probes/benchmark/interval-check.py
+hand example: R = 3.0, q = 0.166667 (1/6 = 0.166667); interval 1.9953 to 4.5107 = 3 x exp(-/+ 2.447/6) = 1.9953 to 4.5107
+t for 6 degrees of freedom: table 2.447, P(T < t) = 0.97500 (0.975 asked)
+t for 12 degrees of freedom: table 2.179, P(T < t) = 0.97501 (0.975 asked)
+t for 18 degrees of freedom: table 2.101, P(T < t) = 0.97500 (0.975 asked)
+t for 24 degrees of freedom: table 2.064, P(T < t) = 0.97501 (0.975 asked)
+
+this review's made-up arm: 12 judged builds and S5 a repetition, 5 repetitions, 4,000 stages a row; the unit cost of a valid build is about 1
+  95% valid, costs spread 0.3: true cost 1.2650; the 95% interval held it in 91.3% of stages; half-width about +/-18%
+  85% valid, costs spread 0.3: true cost 1.6540; the 95% interval held it in 93.6% of stages; half-width about +/-27%
+  95% valid, costs spread 0.6: true cost 1.4481; the 95% interval held it in 93.5% of stages; half-width about +/-24%
+  one build in 65 unanswered at 4 times: true cost 1.3311; the 95% interval held it in 90.6% of stages; half-width about +/-20%
+  at 12 times: true cost 1.4631; the 95% interval held it in 81.7% of stages; half-width about +/-31%
+  at 22 times: true cost 1.6281; the 95% interval held it in 70.0% of stages; half-width about +/-43%

@@ -1,0 +1,15 @@
+# 2026-12-29T23:09:51Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-fixed RV_PORT=3415 RV_WORKERS=1 RV_SPECS=rv-ro2-probe.spec.ts RV_HOLD=focusin:discovery-refresh RV_HOLD_MS=400
+# command: pnpm exec playwright test --config rv.config.ts --trace off --project composer-experimental
+
+Running 1 test using 1 worker
+
+RV RO-2 probe composer-experimental press 1: [[3.3,"Checking… (unavailable)"],[17.7,"Ask again"]] checking lasted 14.4 ms; animation frames inside it: 0
+RV RO-2 probe composer-experimental press 2: [[2.2,"Checking… (unavailable)"],[16.3,"Ask again"]] checking lasted 14.1 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 3: [[3.1,"Checking… (unavailable)"],[30.7,"Ask again"]] checking lasted 27.6 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 4: [[2,"Checking… (unavailable)"],[19,"Ask again"]] checking lasted 17 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 5: [[1.5,"Checking… (unavailable)"],[19.3,"Ask again"]] checking lasted 17.8 ms; animation frames inside it: 1
+  ✓  1 [composer-experimental] › e2e-fixed/rv-ro2-probe.spec.ts:17:1 › RV RO-2 probe: the checking state, timed (6.5s)
+
+  1 passed (7.9s)
+# exit 0

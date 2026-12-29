@@ -1,0 +1,29 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/behaviour.mts <worktree> <scratch> baseline-fault
+Integrity in the BASELINE: one call of H0 answered without usage, one answered by another model; H1 clean
+  runArm H0: ran 14 builds, requests so far 30, committed 1.5924 USD, STOPPED (usage-missing): usage-missing: a generate call (ok) reached the provider without reporting its input tokens as a whole count, so the run cannot meter it; fetches this invocation 30
+    log: STOPPED in H0/2/S2 (usage-missing): usage-missing: a generate call (ok) reached the provider without reporting its input tokens as a whole count, so the run cannot meter it
+  runArm H0: ran 15 builds, requests so far 60, committed 3.1346 USD, STOPPED (model-family): model-family: a refine call (ok) was served by claude-sonnet-5-6, not Claude Haiku 4.5 (anthropic/claude-haiku-4.5); fetches this invocation 30
+    log: STOPPED in H0/3/R2 (model-family): model-family: a refine call (ok) was served by claude-sonnet-5-6, not Claude Haiku 4.5 (anthropic/claude-haiku-4.5)
+  runArm H0: ran 31 builds, requests so far 121, committed 5.3031 USD; fetches this invocation 0
+  runArm H1: ran 64 builds, requests so far 242, committed 5.7682 USD; fetches this invocation 0
+
+--- whole stage: the summary of the evidence as written (synthetic) ---
+complete true
+  H0: complete true, builds 65, missing 0, notReached 3, interrupted [{"build":"H0/2/S2","stop":"usage-missing"},{"build":"H0/3/R2","stop":"model-family"}], stops [{"build":"H0/2/S2","reason":"usage-missing"},{"build":"H0/3/R2","reason":"model-family"}]
+      calls made 124 answered 124 parsed 121; valid 53 of 57 (0.9298245614035088), with blocked of 60 (0.8833333333333333)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 5.303115 measured 4.270923 unproven 1.032192; served {"models":["claude-haiku-4-5","claude-sonnet-5-6"],"notConfigured":1,"withoutUsage":1,"neverAnswered":0}; interval yes
+  H1: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 0.465123 measured 0.465123 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+--- whole stage: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3)
+  H1: decided true; valid=met, useful=needs the owner's rating, gap=met, cost=met, time=met, integrity=met
+      valid found: 98.3%, baseline 93.0%; with the blocked ones 96.7%, baseline 88.3%
+      gap found: 5 of 5
+      cost found: 0.0080 USD, baseline 0.1001 USD: 0.08 times (0.06 to 0.11); measured 0.0080 USD, baseline 0.0806 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+  | Cut off after spending, each a failed build (an S5, by its own rule) | H0/2/S2 (usage-missing), H0/3/R2 (model-family) | none |
+  | Stopped | in H0/2/S2 (usage-missing), in H0/3/R2 (model-family) | never |
+  | Reserved and never proven; calls never answered | 1.0322 USD; 0 | 0.0000 USD; 0 |
+  | Served by | claude-haiku-4-5, claude-sonnet-5-6 | claude-haiku-5-5 |
+exit 0

@@ -1,0 +1,439 @@
+$ python3 -I probes/benchmark/recompute.py <stage dir> <stage>   for the two whole synthetic stages and seven faulted ones
+
+=== run1/stage-a
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.87290175  harness 0.8729017499999999
+    same  measured, USD (list prices + 5%): mine 0.87290175  harness 0.87290175
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.015050030172413794  harness 0.015050030172413792
+    same  interval low: mine 0.013613161580485724  harness 0.013613161580485722
+    same  interval high: mine 0.016638560179529128  harness 0.016638560179529128
+    same  relative error q: mine 0.04861574998661643  harness 0.048615749986616434
+  H1: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.104063925  harness 0.10406392499999996
+    same  measured, USD (list prices + 5%): mine 0.104063925  harness 0.104063925
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.0017942056034482758  harness 0.0017942056034482752
+    same  interval low: mine 0.001640931281235152  harness 0.0016409312812351513
+    same  interval high: mine 0.0019617968066414546  harness 0.0019617968066414537
+    same  relative error q: mine 0.04326474232015524  harness 0.043264742320155244
+  H2: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 2.0812785  harness 2.0812785
+    same  measured, USD (list prices + 5%): mine 2.0812785000000003  harness 2.0812785
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.03588411206896552  harness 0.03588411206896552
+    same  interval low: mine 0.032818625624703036  harness 0.032818625624703036
+    same  interval high: mine 0.039235936132829094  harness 0.039235936132829094
+    same  relative error q: mine 0.04326474232015525  harness 0.04326474232015525
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.1192 (0.1042 to 0.1364); harness says: 0.0018 USD, baseline 0.0151 USD: 0.12 times (0.10 to 0.14); measured 0.0018 USD, baseline 
+    same  H2 valid: mine met  harness met
+    same  H2 gap: mine met  harness met
+    same  H2 cost: mine met  harness met
+    same  H2 integrity: mine met  harness met
+    H2 cost ratio, mine: 2.3843 (2.0846 to 2.7271); harness says: 0.0359 USD, baseline 0.0151 USD: 2.38 times (2.08 to 2.73); measured 0.0359 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== run1/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.4651227  harness 0.46512270000000017
+    same  measured, USD (list prices + 5%): mine 0.46512270000000006  harness 0.4651227
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.008019356896551724  harness 0.008019356896551727
+    same  interval low: mine 0.0073055422955523195  harness 0.007305542295552323
+    same  interval high: mine 0.008802917351313434  harness 0.008802917351313437
+    same  relative error q: mine 0.04516712816779451  harness 0.045167128167794515
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.1085 (0.0946 to 0.1245); harness says: 0.0080 USD, baseline 0.0739 USD: 0.11 times (0.09 to 0.12); measured 0.0080 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-unanswered/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 123
+    same  valid builds: mine 54  harness 54
+    same  of the builds attempted (S5 and blocked refinements out): mine 57  harness 57
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 49  harness 49
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 1  harness 1
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.7845438299999999  harness 0.7845438299999997
+    same  measured, USD (list prices + 5%): mine 0.46160898000000006  harness 0.46160898
+    same  reserved and never proven, USD: mine 0.3229348499999999  harness 0.3229348499999997
+    same  cost of a valid build: mine 0.014528589444444443  harness 0.01452858944444444
+    same  interval low: mine 0.005970670441425858  harness 0.005970670441425854
+    same  interval high: mine 0.03535279887174855  harness 0.035352798871748546
+    same  relative error q: mine 0.43084262169743537  harness 0.4308426216974355
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.1966 (0.0803 to 0.4810); harness says: 0.0145 USD, baseline 0.0739 USD: 0.20 times (0.08 to 0.48); measured 0.0085 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-no-usage/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 123
+    same  valid builds: mine 54  harness 54
+    same  of the builds attempted (S5 and blocked refinements out): mine 57  harness 57
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 49  harness 49
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 123  harness 123
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 1  harness 1
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.7845438299999999  harness 0.7845438299999997
+    same  measured, USD (list prices + 5%): mine 0.46160898000000006  harness 0.46160898
+    same  reserved and never proven, USD: mine 0.3229348499999999  harness 0.3229348499999997
+    same  cost of a valid build: mine 0.014528589444444443  harness 0.01452858944444444
+    same  interval low: mine 0.005970670441425858  harness 0.005970670441425854
+    same  interval high: mine 0.03535279887174855  harness 0.035352798871748546
+    same  relative error q: mine 0.43084262169743537  harness 0.4308426216974355
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine not met  harness not met
+    H1 cost ratio, mine: 0.1966 (0.0803 to 0.4810); harness says: 0.0145 USD, baseline 0.0739 USD: 0.20 times (0.08 to 0.48); measured 0.0085 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-other-model/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 123
+    same  valid builds: mine 54  harness 54
+    same  of the builds attempted (S5 and blocked refinements out): mine 57  harness 57
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 49  harness 49
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 123  harness 123
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 1  harness 1
+    same  spent, USD (unproven at the reservation): mine 0.7845438299999999  harness 0.7845438299999997
+    same  measured, USD (list prices + 5%): mine 0.46160898000000006  harness 0.46160898
+    same  reserved and never proven, USD: mine 0.3229348499999999  harness 0.3229348499999997
+    same  cost of a valid build: mine 0.014528589444444443  harness 0.01452858944444444
+    same  interval low: mine 0.005970670441425858  harness 0.005970670441425854
+    same  interval high: mine 0.03535279887174855  harness 0.035352798871748546
+    same  relative error q: mine 0.43084262169743537  harness 0.4308426216974355
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine not met  harness not met
+    H1 cost ratio, mine: 0.1966 (0.0803 to 0.4810); harness says: 0.0145 USD, baseline 0.0739 USD: 0.20 times (0.08 to 0.48); measured 0.0085 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-s5-built/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 127
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 0  harness 0
+    same  S5 built anyway: mine 5  harness 5
+    same  calls answered: mine 127  harness 127
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.4991637  harness 0.4991637000000002
+    same  measured, USD (list prices + 5%): mine 0.49916370000000004  harness 0.4991637
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.008606270689655172  harness 0.008606270689655176
+    same  interval low: mine 0.007853470498707226  harness 0.00785347049870723
+    same  interval high: mine 0.00943123109659738  harness 0.009431231096597383
+    same  relative error q: mine 0.044348619998258516  harness 0.04434861999825851
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine not met  harness not met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.1164 (0.1016 to 0.1334); harness says: 0.0086 USD, baseline 0.0739 USD: 0.12 times (0.10 to 0.13); measured 0.0086 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-killed/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 121
+    same  valid builds: mine 54  harness 54
+    same  of the builds attempted (S5 and blocked refinements out): mine 57  harness 57
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 49  harness 49
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 121  harness 121
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.7845438299999999  harness 0.7845438299999997
+    same  measured, USD (list prices + 5%): mine 0.4613051100000001  harness 0.46130511
+    same  reserved and never proven, USD: mine 0.32323871999999987  harness 0.3232387199999997
+    same  cost of a valid build: mine 0.014528589444444443  harness 0.01452858944444444
+    same  interval low: mine 0.005970670441425858  harness 0.005970670441425854
+    same  interval high: mine 0.03535279887174855  harness 0.035352798871748546
+    same  relative error q: mine 0.43084262169743537  harness 0.4308426216974355
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.1966 (0.0803 to 0.4810); harness says: 0.0145 USD, baseline 0.0739 USD: 0.20 times (0.08 to 0.48); measured 0.0085 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-ceiling-mid/stage-b
+  H0: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 4.2867405000000005  harness 4.286740500000001
+    same  measured, USD (list prices + 5%): mine 4.2867405000000005  harness 4.2867405
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.07390931896551725  harness 0.07390931896551726
+    same  interval low: mine 0.0668341648684331  harness 0.06683416486843312
+    same  interval high: mine 0.08173345833975759  harness 0.08173345833975762
+    same  relative error q: mine 0.04875219111248922  harness 0.04875219111248922
+  H1: builds 65, journeys 5, provider calls 101
+    same  valid builds: mine 39  harness 39
+    same  of the builds attempted (S5 and blocked refinements out): mine 53  harness 53
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 36  harness 36
+    same  after one repair: mine 3  harness 3
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 101  harness 101
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.323946945  harness 0.3239469450000001
+    same  measured, USD (list prices + 5%): mine 0.32394694500000004  harness 0.323946945
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.008306331923076922  harness 0.008306331923076926
+    same  interval low: mine 0.007209140711192419  harness 0.007209140711192422
+    same  interval high: mine 0.009570509548968799  harness 0.009570509548968802
+    same  relative error q: mine 0.06863776269360225  harness 0.06863776269360224
+    same  H1 valid: mine not met  harness not met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.1124 (0.0945 to 0.1337); harness says: 0.0083 USD, baseline 0.0739 USD: 0.11 times (0.09 to 0.13); measured 0.0083 USD, baseline 
+complete (harness): True; differences found: 0
+
+=== scenario-baseline-fault/stage-b
+  H0: builds 65, journeys 5, provider calls 124
+    same  valid builds: mine 53  harness 53
+    same  of the builds attempted (S5 and blocked refinements out): mine 57  harness 57
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 48  harness 48
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 124  harness 124
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 1  harness 1
+    same  calls by another model: mine 1  harness 1
+    same  spent, USD (unproven at the reservation): mine 5.3031153  harness 5.303115300000002
+    same  measured, USD (list prices + 5%): mine 4.270923300000001  harness 4.2709233
+    same  reserved and never proven, USD: mine 1.0321919999999993  harness 1.032192000000002
+    same  cost of a valid build: mine 0.10005877924528302  harness 0.10005877924528306
+    same  interval low: mine 0.07449228155743093  harness 0.07449228155743096
+    same  interval high: mine 0.13439995519988962  harness 0.13439995519988965
+    same  relative error q: mine 0.14295653536639386  harness 0.1429565353663938
+  H1: builds 65, journeys 5, provider calls 122
+    same  valid builds: mine 58  harness 58
+    same  of the builds attempted (S5 and blocked refinements out): mine 59  harness 59
+    same  with the blocked refinements as failed: mine 60  harness 60
+    same  first attempt: mine 53  harness 53
+    same  after one repair: mine 5  harness 5
+    same  S5 declined with the capability named: mine 5  harness 5
+    same  S5 built anyway: mine 0  harness 0
+    same  calls answered: mine 122  harness 122
+    same  calls never answered: mine 0  harness 0
+    same  calls answered without usage: mine 0  harness 0
+    same  calls by another model: mine 0  harness 0
+    same  spent, USD (unproven at the reservation): mine 0.4651227  harness 0.46512270000000017
+    same  measured, USD (list prices + 5%): mine 0.46512270000000006  harness 0.4651227
+    same  reserved and never proven, USD: mine 0  harness 0
+    same  cost of a valid build: mine 0.008019356896551724  harness 0.008019356896551727
+    same  interval low: mine 0.0073055422955523195  harness 0.007305542295552323
+    same  interval high: mine 0.008802917351313434  harness 0.008802917351313437
+    same  relative error q: mine 0.04516712816779451  harness 0.045167128167794515
+    same  H1 valid: mine met  harness met
+    same  H1 gap: mine met  harness met
+    same  H1 cost: mine met  harness met
+    same  H1 integrity: mine met  harness met
+    H1 cost ratio, mine: 0.0801 (0.0588 to 0.1092); harness says: 0.0080 USD, baseline 0.1001 USD: 0.08 times (0.06 to 0.11); measured 0.0080 USD, baseline 
+complete (harness): True; differences found: 0

@@ -1,0 +1,4 @@
+$ benchmark --stage b --sheet --out <scratch>/run1   (fresh worktree of fd2e5dc7; no shadcn css built before)
+shadcn.css
+116 screens to rate: open /tmp/claude-0/s/895082739755/scratchpad/work/bench/run1/stage-b/usefulness/index.html in a browser. Until the ratings are kept, open nothing else in /tmp/claude-0/s/895082739755/scratchpad/work/bench/run1/stage-b: the rest names the arms.
+exit 0

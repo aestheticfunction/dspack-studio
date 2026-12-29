@@ -1,0 +1,61 @@
+$ python3 -I compare-artifacts.py <main 92c73fa2>/apps/composer/out <candidate fd2e5dc7>/apps/composer/out   (each built here in a clean worktree: pnpm install --frozen-lockfile; pnpm build:contracts; pnpm --filter composer build)
+main: 30 files, build id dz_SBSI2q_UqpZQcaNFHx, 3825158 bytes
+candidate: 30 files, build id -Xtu2wx8beoSl2cRWf0b7, 3825158 bytes
+names only in main: ['_next/static/chunks/414.330f200b38a75f60.js', '_next/static/chunks/app/layout-be1658ce092bb234.js', '_next/static/chunks/app/page-30aa1290faeb426a.js', '_next/static/chunks/main-app-b7a5ebc9c1e73c58.js', '_next/static/chunks/webpack-fb3b91d138d727ba.js']
+names only in candidate: ['_next/static/chunks/558.6261322919690236.js', '_next/static/chunks/app/layout-ae18848d18e051ec.js', '_next/static/chunks/app/page-514134be14f03b21.js', '_next/static/chunks/main-app-b277db3e6ea314c0.js', '_next/static/chunks/webpack-c829d99b1564f593.js']
+  differs: 404.html (10065 / 10065 bytes); identical once the build id is replaced: False
+     first difference at byte 1271 | main b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-fb3b91d138d727ba.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n' | candidate b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-c829d99b1564f593.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n'
+  differs: index.html (7891 / 7891 bytes); identical once the build id is replaced: False
+     first difference at byte 1271 | main b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-fb3b91d138d727ba.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n' | candidate b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-c829d99b1564f593.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n'
+  differs: index.txt (4507 / 4507 bytes); identical once the build id is replaced: False
+     first difference at byte 127 | main b',[],""]\n4:I[35142,[],"ClientPageRoot"]\n5:I[46145,["974","static/chunks/app/page-30aa1290faeb426a.js"],"default"]\n8:I[40809,[],"MetadataBoundary"]\na:I[40809,[],"OutletBoundary"]\nd:I[80599,[],"AsyncMeta' | candidate b',[],""]\n4:I[35142,[],"ClientPageRoot"]\n5:I[46145,["974","static/chunks/app/page-514134be14f03b21.js"],"default"]\n8:I[40809,[],"MetadataBoundary"]\na:I[40809,[],"OutletBoundary"]\nd:I[80599,[],"AsyncMeta'
+same name and byte-identical: 22; same name and different: 3
+# Second comparison: both built in ONE folder. main (92c73fa2) was built in the worktree <scratch>/wt-integrity-main and its out/ kept; that worktree was then switched to the candidate (fd2e5dc7), cleaned (git clean -fdx but node_modules), installed from the lockfile and built again (probes/integrity/build-candidate-at-mains-folder.sh)
+$ git -C <that worktree> rev-parse HEAD: fd2e5dc798987322b10d8248927ae68ad9889940
+$ python3 -I compare-artifacts.py <main's kept out> <candidate's out, same folder>
+main: 30 files, build id dz_SBSI2q_UqpZQcaNFHx, 3825158 bytes
+candidate-in-mains-folder: 30 files, build id fiDqFFY9vqLovLCrDuZ51, 3825158 bytes
+names only in main: ['_next/static/chunks/414.330f200b38a75f60.js', '_next/static/chunks/app/page-30aa1290faeb426a.js', '_next/static/chunks/webpack-fb3b91d138d727ba.js']
+names only in candidate-in-mains-folder: ['_next/static/chunks/558.6261322919690236.js', '_next/static/chunks/app/page-633abc8c5d00dc72.js', '_next/static/chunks/webpack-c829d99b1564f593.js']
+  differs: 404.html (10065 / 10065 bytes); identical once the build id is replaced: False
+     first difference at byte 1271 | main b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-fb3b91d138d727ba.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n' | candidate-in-mains-folder b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-c829d99b1564f593.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n'
+  differs: index.html (7891 / 7891 bytes); identical once the build id is replaced: False
+     first difference at byte 1271 | main b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-fb3b91d138d727ba.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n' | candidate-in-mains-folder b'el="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-c829d99b1564f593.js"/><script src="/_next/static/chunks/fa638812-86c14648ca955a2a.js" async=""></script><script src="/_n'
+  differs: index.txt (4507 / 4507 bytes); identical once the build id is replaced: False
+     first difference at byte 127 | main b',[],""]\n4:I[35142,[],"ClientPageRoot"]\n5:I[46145,["974","static/chunks/app/page-30aa1290faeb426a.js"],"default"]\n8:I[40809,[],"MetadataBoundary"]\na:I[40809,[],"OutletBoundary"]\nd:I[80599,[],"AsyncMeta' | candidate-in-mains-folder b',[],""]\n4:I[35142,[],"ClientPageRoot"]\n5:I[46145,["974","static/chunks/app/page-633abc8c5d00dc72.js"],"default"]\n8:I[40809,[],"MetadataBoundary"]\na:I[40809,[],"OutletBoundary"]\nd:I[80599,[],"AsyncMeta'
+same name and byte-identical: 24; same name and different: 3
+
+# and the candidate built in two folders, against itself (shows what the folder alone changes)
+candidate-in-its-own-folder: 30 files, build id -Xtu2wx8beoSl2cRWf0b7, 3825158 bytes
+candidate-in-mains-folder: 30 files, build id fiDqFFY9vqLovLCrDuZ51, 3825158 bytes
+names only in candidate-in-its-own-folder: ['_next/static/chunks/app/layout-ae18848d18e051ec.js', '_next/static/chunks/app/page-514134be14f03b21.js', '_next/static/chunks/main-app-b277db3e6ea314c0.js']
+names only in candidate-in-mains-folder: ['_next/static/chunks/app/layout-be1658ce092bb234.js', '_next/static/chunks/app/page-633abc8c5d00dc72.js', '_next/static/chunks/main-app-b7a5ebc9c1e73c58.js']
+  differs: 404.html (10065 / 10065 bytes); identical once the build id is replaced: False
+     first difference at byte 1496 | candidate-in-its-own-folder b'e5b9dbc23e6f8.js" async=""></script><script src="/_next/static/chunks/main-app-b277db3e6ea314c0.js" async=""></script><meta name="robots" content="noindex"/><title>404: This page could not be found.</' | candidate-in-mains-folder b'e5b9dbc23e6f8.js" async=""></sc
+  differs: index.html (7891 / 7891 bytes); identical once the build id is replaced: False
+     first difference at byte 1496 | candidate-in-its-own-folder b'e5b9dbc23e6f8.js" async=""></script><script src="/_next/static/chunks/main-app-b277db3e6ea314c0.js" async=""></script><script src="/_next/static/chunks/app/page-514134be14f03b21.js" async=""></script>' | candidate-in-mains-folder b'e5b9dbc23e6f8.js" async=""></sc
+  differs: index.txt (4507 / 4507 bytes); identical once the build id is replaced: False
+     first difference at byte 127 | candidate-in-its-own-folder b',[],""]\n4:I[35142,[],"ClientPageRoot"]\n5:I[46145,["974","static/chunks/app/page-514134be14f03b21.js"],"default"]\n8:I[40809,[],"MetadataBoundary"]\na:I[40809,[],"OutletBoundary"]\nd:I[80599,[],"AsyncMeta' | candidate-in-mains-folder b',[],""]\n4:I[35142,[],"Clie
+same name and byte-identical: 24; same name and different: 3
+
+# Third comparison (same folder): the candidate's build with eight literal substitutions made (its build id, the three renamed files, the chunk id 558 -> 414, the module number 98432 -> 72851), against main's, byte for byte
+substitutions: [('fiDqFFY9vqLovLCrDuZ51', 'dz_SBSI2q_UqpZQcaNFHx'), ('558.6261322919690236.js', '414.330f200b38a75f60.js'), ('page-633abc8c5d00dc72.js', 'page-30aa1290faeb426a.js'), ('webpack-c829d99b1564f593.js', 'webpack-fb3b91d138d727ba.js'), ('558:"6261322919690236"', '414:"330f200b38a75f60"'), ('[[558],', '[[414],'), ('n.e(558)', 'n.e(414)'), ('98432', '72851')]
+files: 30 and 30; byte-identical after the substitutions: 26; still different: ['404.html', '_next/static/chunks/webpack-fb3b91d138d727ba.js', 'index.html', 'index.txt']
+   404.html: 21 bytes differ
+   _next/static/chunks/webpack-fb3b91d138d727ba.js: 3587 / 3587 bytes, 13 bytes differ (the webpack runtime: the minifier gave two local variables the letters s and f the other way round; shown above in the first comparison's terms)
+   index.html: 20 bytes differ
+   index.txt: 20 bytes differ
+
+# The candidate's own tool on the same two builds (it reads module numbers and one- or two-letter names as placeholders)
+$ python3 -I <candidate>/docs/…/a7-hosted-readiness-evidence/tools/compare-default-artifact.py <main out> <candidate out, same folder>
+30 files in the first, 30 in the second, 0 names that differ
+exit code: 0
+
+# What is left after the substitutions, read:
+# - index.html, index.txt, 404.html: one 21-character key each, which Next.js makes afresh at every prerender (it also differs between two builds of one commit).
+# - the webpack runtime: two local variables named s and f the other way round by the minifier, nothing else.
+# So main's default artifact and the candidate's hold the same code and the same strings, 3,825,158 bytes each. What the candidate changes, and
+# changes at every build of it in either folder, is numbering: the lazy chunk's id (414 -> 558) and the Composer module's number (72851 -> 98432),
+# and with them the hashed names of three files (that chunk, the page's script, the webpack runtime). main's chunk 414.330f200b38a75f60.js built here
+# has the SHA-256 that production serves (d65b1f04…, the closure's prod-mirror-sha256-final.txt). The candidate's record says "the same as main's, but for names that
+# change with every build": the first part is confirmed; these three names do not change with every build, they change with this increment.

@@ -1,0 +1,113 @@
+# git diff --name-status --no-renames 92c73fa2 fd2e5dc7: 281 paths
+
+## source: 41 paths (+3286 -107); added 22, modified 19, deleted 0
+  M +    3 -   1  apps/composer/app/agent-client.ts
+  A +   66 -   0  apps/composer/app/hosted-access.ts
+  M +    8 -   1  apps/composer/app/hosted-build.ts
+  M +   24 -   4  apps/composer/app/views/settings-view.tsx
+  M +    3 -   1  apps/composer/experimental/portability/locks.ts
+  M +    3 -   0  apps/composer/experimental/portability/restore.ts
+  M +   10 -   1  apps/composer/experimental/shell/journeys/draft.tsx
+  M +    3 -   0  apps/composer/experimental/shell/journeys/home.tsx
+  M +    6 -   3  apps/composer/experimental/shell/journeys/new-dialog.tsx
+  M +    3 -   3  apps/composer/experimental/shell/journeys/workspace.tsx
+  M +   21 -   7  apps/composer/experimental/shell/projects-home.tsx
+  A +   96 -   0  apps/composer/scripts/check-pilot-deploy.mjs
+  A +  117 -   0  apps/composer/scripts/pilot-operator.mjs
+  A +   24 -   0  apps/composer/scripts/usefulness-sheet.css
+  A +  168 -   0  apps/composer/scripts/usefulness-sheet.tsx
+  A +   52 -   0  apps/composer/worker/pilot/access.mjs
+  A +  117 -   0  apps/composer/worker/pilot/config.mjs
+  A +   84 -   0  apps/composer/worker/pilot/cost.mjs
+  A +    5 -   0  apps/composer/worker/pilot/index.mjs
+  A +  405 -   0  apps/composer/worker/pilot/ledger.mjs
+  A +   63 -   0  apps/composer/worker/pilot/operator.mjs
+  A +   27 -   0  apps/composer/worker/pilot/refusals.mjs
+  A +  161 -   0  apps/composer/worker/pilot/worker.mjs
+  M +   43 -  32  apps/composer/worker/propose.mjs
+  M +   29 -   3  packages/block-bench/live/arms.ts
+  A +  288 -   0  packages/block-bench/live/benchmark/cli.ts
+  A +   51 -   0  packages/block-bench/live/benchmark/interval.ts
+  A +   79 -   0  packages/block-bench/live/benchmark/plan.ts
+  A +   98 -   0  packages/block-bench/live/benchmark/pricing.ts
+  A +  380 -   0  packages/block-bench/live/benchmark/run.ts
+  A +   89 -   0  packages/block-bench/live/benchmark/stub.ts
+  A +  352 -   0  packages/block-bench/live/benchmark/summary.ts
+  A +  200 -   0  packages/block-bench/live/benchmark/usefulness.ts
+  M +   40 -   1  packages/block-bench/live/cost.ts
+  A +   79 -   0  packages/block-bench/live/gated.ts
+  M +   11 -   4  packages/block-bench/live/integrity.ts
+  M +    5 -   2  packages/block-bench/live/pacing.ts
+  M +   13 -   5  packages/block-bench/live/pilot/ledger.ts
+  M +   14 -  12  packages/block-bench/live/pilot/pilot.ts
+  M +   44 -  25  packages/block-bench/live/providers/hosted.ts
+  M +    2 -   2  packages/block-bench/live/types.ts
+
+## test: 19 paths (+3527 -19); added 17, modified 2, deleted 0
+  A +   67 -   0  apps/composer/app/hosted-access.test.ts
+  A +  281 -   0  apps/composer/lib/pilot-deploy.test.mjs
+  A +  149 -   0  apps/composer/worker/pilot/test/controls.mjs
+  A +  103 -   0  apps/composer/worker/pilot/test/cost.test.mjs
+  A +   39 -   0  apps/composer/worker/pilot/test/entry.mjs
+  A +  182 -   0  apps/composer/worker/pilot/test/harness.mjs
+  A +  890 -   0  apps/composer/worker/pilot/test/pilot.test.mjs
+  A +    3 -   0  apps/composer/worker/pilot/test/pure.mjs
+  A +   20 -   0  apps/composer/worker/pilot/test/unguarded.mjs
+  A +  248 -   0  e2e/composer-a6-3b-opening.spec.ts
+  A +  106 -   0  e2e/composer-a7-hosted.spec.ts
+  M +   21 -  19  e2e/composer-v6d.spec.ts
+  M +    4 -   0  e2e/confirmations.ts
+  A +  109 -   0  e2e/usefulness-sheet.spec.ts
+  A +  371 -   0  packages/block-bench/live/benchmark/benchmark.test.ts
+  A +  179 -   0  packages/block-bench/live/benchmark/pricing.test.ts
+  A +  551 -   0  packages/block-bench/live/benchmark/usefulness.test.ts
+  A +   94 -   0  packages/block-bench/live/benchmark/worker.test.ts
+  A +  110 -   0  packages/block-bench/live/gated.test.ts
+
+## workflow: 1 paths (+106 -0); added 1, modified 0, deleted 0
+  A +  106 -   0  .github/workflows/deploy-composer-pilot.yml
+
+## configuration: 6 paths (+71 -7); added 1, modified 5, deleted 0
+  M +    3 -   0  apps/composer/package.json
+  M +    2 -   1  packages/block-bench/package.json
+  M +    1 -   1  playwright.composer-experimental.config.ts
+  M +    9 -   0  pnpm-lock.yaml
+  A +   52 -   0  wrangler.composer-pilot.jsonc
+  M +    4 -   5  wrangler.jsonc
+
+## documentation (beside source): 1 paths (+16 -0); added 0, modified 1, deleted 0
+  M +   16 -   0  packages/block-bench/live/README.md
+
+## documentation and evidence: 213 paths (+25877 -27); added 203, modified 10, deleted 0
+  M    1  docs/blocks/PHASE-2-DECISION-RECORD.md
+  M    1  docs/deployment.md
+  M    1  docs/repositioning/HOSTED-AI-AVAILABILITY.md
+  M    1  docs/repositioning/LIVE-PILOT-RUNBOOK.md
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/A7-MODEL-ACCESS-ASSESSMENT.md
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/EVALUATION-PLAN.md
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/LOCAL-SETUP.md
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/README.md
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/RUNBOOK.md
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/SHA256SUMS
+  A   14  docs/repositioning/d1-publication/a7-model-access-assessment/evidence
+  A    1  docs/repositioning/d1-publication/a7-model-access-assessment/skills.md
+  M    1  docs/repositioning/d1-publication/functional/A6-DECISIONS.md
+  M    1  docs/repositioning/d1-publication/functional/A6.3-ARCHITECTURE.md
+  A    1  docs/repositioning/d1-publication/functional/A7-BENCHMARK-ADDENDUM.md
+  A    1  docs/repositioning/d1-publication/functional/A7-CORRECTIONS.md
+  A    1  docs/repositioning/d1-publication/functional/A7-HOSTED-READINESS.md
+  M    1  docs/repositioning/d1-publication/functional/CONFIRMATION-DIALOGS.md
+  A    1  docs/repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md
+  M    1  docs/repositioning/d1-publication/functional/PILOT-A-READINESS-CORRECTIONS.md
+  M    1  docs/repositioning/d1-publication/functional/ROADMAP.md
+  A   43  docs/repositioning/d1-publication/functional/a7-corrections-evidence
+  A   18  docs/repositioning/d1-publication/functional/a7-hosted-readiness-evidence
+  A   72  docs/repositioning/d1-publication/functional/pilot-a-readiness-corrections-closure-evidence
+  A    1  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/README.md
+  A    1  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/REVIEW.md
+  A    1  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/SHA256SUMS
+  A    5  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/ci
+  A   28  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/outputs
+  A    8  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/probes
+  A    1  docs/repositioning/d1-publication/pilot-a-readiness-corrections-review/skills.md
+  M    1  docs/repositioning/d1-publication/pilot-a/ONE-TAB.md

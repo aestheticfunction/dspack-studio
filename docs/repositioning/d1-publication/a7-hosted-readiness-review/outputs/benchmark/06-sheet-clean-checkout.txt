@@ -1,0 +1,21 @@
+$ a second fresh worktree of fd2e5dc7 (wt-bench-clean); pnpm install --frozen-lockfile --prefer-offline; then ONLY: benchmark --stage b --stub; benchmark --stage b --sheet  (nothing built beforehand)
+untracked or changed before: 0
+built css before: 0 files
+stub exit 0
+SYNTHETIC: NOT A RESULT. A stub in this process answers; no model, no network, no cost.
+129
+sheet exit 0
+116 screens to rate: open /tmp/claude-0/s/895082739755/scratchpad/work/bench/clean/stage-b/usefulness/index.html in a br
+total 2296
+drwxr-xr-x 2 root root    4096 Dec 29 23:10 .
+drwxr-xr-x 3 root root    4096 Dec 29 23:10 ..
+-rw-r--r-- 1 root root  463605 Dec 29 23:10 cases.js
+-rw-r--r-- 1 root root     311 Dec 29 23:10 index.html
+-rw-r--r-- 1 root root  212721 Dec 29 23:10 sheet.css
+-rw-r--r-- 1 root root 1656573 Dec 29 23:10 sheet.js
+982a97425efd273a6a247a301e9c666c14c93505a3e3367ec59387f40c7fe760  clean/stage-b/usefulness/sheet.js
+0b8e9e4b1952a92621351445ca4a4759cb4c66ac2e6ed44117100bba566ca0c6  clean/stage-b/usefulness/sheet.css
+982a97425efd273a6a247a301e9c666c14c93505a3e3367ec59387f40c7fe760  run1/stage-b/usefulness/sheet.js
+0b8e9e4b1952a92621351445ca4a4759cb4c66ac2e6ed44117100bba566ca0c6  run1/stage-b/usefulness/sheet.css
+tracked files changed after: 0
+untracked after:

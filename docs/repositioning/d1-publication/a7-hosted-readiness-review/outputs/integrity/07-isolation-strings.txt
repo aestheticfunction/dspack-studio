@@ -1,0 +1,31 @@
+# Item 7: strings of the pilot in the three artifacts built from the candidate (grep -rlF over each folder; count of files that hold the string)
+# built in a clean worktree of fd2e5dc7: out (default, what the public Worker serves), out-experimental (what the pilot Worker would serve), out-local (never deployed)
+string                                                              out out-experimental  out-local
+# -- the client's own words and codes for the pilot (app/hosted-access.ts): expected in the experimental and local-only builds only
+"participant-budget"                                                  0                1          1
+"pilot-budget"                                                        0                1          1
+"pilot-ended"                                                         0                1          1
+"session-budget"                                                      0                1          1
+"sign-in-required"                                                    0                1          1
+"Your sign-in has expired. Keep any draft"                            0                1          1
+# -- the pilot Worker's server side (worker/pilot/): expected in no artifact
+"pilot.aesthetic-function.com"                                        0                0          0
+"dspack-studio-composer-pilot"                                        0                0          0
+"composer-pilot-a"                                                    0                0          0
+"PilotLedger"                                                         0                0          0
+"CF_VERSION_METADATA"                                                 0                0          0
+"/api/pilot/"                                                         0                0          0
+"PILOT_OPERATOR"                                                      0                0          0
+"ACCESS_AUD"                                                          0                0          0
+"HOSTED_AI_UNTIL"                                                     0                0          0
+"Your access to hosted AI has been withdrawn"                         0                0          0
+"Hosted AI is paused while the cost"                                  0                0          0
+"Ask your facilitator to open one"                                    0                0          0
+# -- the benchmark's rating sheet (scripts/usefulness-sheet.tsx): expected in no artifact
+"usefulness-sheet"                                                    0                0          0
+# -- markers of the local-only connected workspace (the guard's own are checked by check-experimental-deploy.mjs)
+"NEXT_PUBLIC_COMPOSER_LOCAL_RUNNER"                                   0                0          0
+
+# file counts: out 30, out-experimental 58, out-local 58
+# where the client's pilot words are in out-experimental:
+   out-experimental/_next/static/chunks/176.70d60ecfd7c3500f.js

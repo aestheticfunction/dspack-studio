@@ -1,0 +1,9 @@
+$ a file named STOP in the stage's directory, then: benchmark --stage b --stub --arm H0 --repetitions 1 --out <scratch>/stopfile ; then STOP removed and the same command
+SYNTHETIC: NOT A RESULT. A stub in this process answers; no model, no network, no cost.
+STOPPED in H0/1/S1 (operator): /tmp/claude-0/s/895082739755/scratchpad/work/bench/stopfile/stage-b/STOP exists, so nothing more is sent; delete it to resume
+# Hosted model benchmark, stage B (shadcn-v3): SYNTHETIC: NOT A RESULT: INCOMPLETE: NOT A COMPARISON
+
+**SYNTHETIC: NOT A RESULT.** A stub in this process answered every call from worked examples. No model ran and nothing was paid. These figures show that the harness records and computes, and nothing about any model.
+exit 3
+requests in the ledger: 0
+after removing STOP: exit 0; builds recorded: 13

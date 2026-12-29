@@ -1,0 +1,106 @@
+# What differs between the candidate's e2e/ and the review's three scratch copies of it (diff -rq; rv-*.spec.ts are the review's own probes)
+== e2e-fixed
+Files e2e/a2ui-version.ts and e2e-fixed/a2ui-version.ts differ
+Only in e2e-fixed: rv-ro2-probe.spec.ts
+== e2e-q2orig
+Files e2e/a2ui-version.ts and e2e-q2orig/a2ui-version.ts differ
+Files e2e/confirmations.ts and e2e-q2orig/confirmations.ts differ
+== e2e-ro2orig
+Files e2e/a2ui-version.ts and e2e-ro2orig/a2ui-version.ts differ
+Files e2e/composer-v6d.spec.ts and e2e-ro2orig/composer-v6d.spec.ts differ
+
+== e2e-q2orig/confirmations.ts is 70b9ed31^ (git blob ids of 70b9ed31^ and of main 92c73fa2: the same file):
+59feaa13b18789dec30154359835e15d797899c4cbf63d376b7a973fb82a850a  e2e-q2orig/confirmations.ts
+8f26fc59aa8e3191a070617242e8bc42193dcdd8
+8f26fc59aa8e3191a070617242e8bc42193dcdd8
+== e2e-ro2orig/composer-v6d.spec.ts is fd2e5dc7^ (blob ids of fd2e5dc7^ and of main: the same file):
+811a63001784b8f2053b7ad0750c3a9333f8f6a338ecdd7616c318c0caaebbdf  e2e-ro2orig/composer-v6d.spec.ts
+91ea19c294f769dfaba91cd060bbca708983f828
+91ea19c294f769dfaba91cd060bbca708983f828
+== the harness added to a2ui-version.ts, the same in all three (its last form; RV_LATE_EVAL and RV_HOLD_T0 were added after runs 01 to 22b, and do nothing unless set):
+6e5a4e46bb87ed35d4743cc484bab637a6f0f119ae9422e134043a19b3ec1524  e2e-fixed/a2ui-version.ts
+6e5a4e46bb87ed35d4743cc484bab637a6f0f119ae9422e134043a19b3ec1524  e2e-q2orig/a2ui-version.ts
+6e5a4e46bb87ed35d4743cc484bab637a6f0f119ae9422e134043a19b3ec1524  e2e-ro2orig/a2ui-version.ts
+63c63,131
+< export const test = base.extend<{ a2uiVersion: string; packagedApproval: boolean }, { approvedState: string | undefined }>({
+---
+> export const test = base.extend<{ a2uiVersion: string; packagedApproval: boolean; rvHarness: void }, { approvedState: string | undefined }>({
+>   // ---- review harness (scratch only; A7 independent review, Q2 and RO-2). Nothing here touches a spec, a helper under test or the application.
+>   // RV_HOLD="click:<testid>" or "keydown:<testid>", RV_HOLD_MS=<n>: from that event on <testid>, every animation frame callback asked for is kept back
+>   //   until <n> ms have passed (the browser "draws late" while the test runner and the page's other work go on). After that, frames are as usual.
+>   //   With RV_HOLD_T0=1 a timer asked for with no delay (setTimeout(f, 0)) in that time is kept back as well.
+>   // RV_CPU=<rate>: the page's main thread is slowed by Chrome's own CPU throttling (CDP Emulation.setCPUThrottlingRate); nothing is put in the page.
+>   // RV_COVER=<testid>: an element of the review's own is kept over that control, so that a press there cannot reach it.
+>   // RV_LATE_EVAL=<n>: every page.evaluate() the test makes reaches the page <n> ms late (the test runner is late; the page is not slowed).
+>   rvHarness: [
+>     async ({ page }, use) => {
+>       const [hold, ms, cpu, cover] = [process.env.RV_HOLD ?? "", Number(process.env.RV_HOLD_MS ?? 0), Number(process.env.RV_CPU ?? 0), process.env.RV_COVER ?? ""];
+>       if (hold && ms)
+>         await page.addInitScript(([spec, wait, t0]) => {
+>           const [type, testid] = (spec as string).split(":");
+>           const raf = window.requestAnimationFrame.bind(window);
+>           const caf = window.cancelAnimationFrame.bind(window);
+>           const setTimeout = window.setTimeout.bind(window);
+>           if (t0) window.setTimeout = ((f: TimerHandler, d?: number, ...a: unknown[]) => setTimeout(f, !d && until > performance.now() ? until - performance.now() : d, ...a)) as typeof window.setTimeout;
+>           let until = 0;
+>           let n = 1e9;
+>           const kept = new Map<number, number | ReturnType<typeof setTimeout>>();
+>           document.addEventListener(type!, (e) => { if ((e.target as Element | null)?.closest?.(`[data-testid="${testid}"]`)) until = performance.now() + (wait as number); }, true);
+>           window.requestAnimationFrame = (cb) => {
+>             const left = until - performance.now();
+>             if (left <= 0) return raf(cb);
+>             const id = ++n;
+>             kept.set(id, setTimeout(() => kept.set(id, raf((t) => { kept.delete(id); cb(t); })), left));
+>             return id;
+>           };
+>           window.cancelAnimationFrame = (id) => {
+>             if (!kept.has(id)) return caf(id);
+>             const k = kept.get(id)!;
+>             clearTimeout(k as ReturnType<typeof setTimeout>);
+>             caf(k as number);
+>             kept.delete(id);
+>           };
+>         }, [hold, ms, process.env.RV_HOLD_T0 === "1"] as const);
+>       if (cover)
+>         await page.addInitScript((testid) => {
+>           const lid = document.createElement("i");
+>           lid.setAttribute("data-rv-cover", "");
+>           lid.style.cssText = "position:fixed;z-index:2147483647;pointer-events:auto;background:rgba(255,0,0,.2)";
+>           const place = () => {
+>             const e = document.querySelector(`[data-testid="${testid}"]`);
+>             if (e && document.body) {
+>               if (!lid.isConnected) document.body.append(lid);
+>               const r = e.getBoundingClientRect();
+>               lid.style.left = `${r.left - 4}px`; lid.style.top = `${r.top - 4}px`; lid.style.width = `${r.width + 8}px`; lid.style.height = `${r.height + 8}px`;
+>             } else lid.remove();
+>             setTimeout(place, 8);
+>           };
+>           place();
+>         }, cover);
+>       if (cpu) {
+>         const cdp = await page.context().newCDPSession(page);
+>         await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpu });
+>       }
+>       const late = Number(process.env.RV_LATE_EVAL ?? 0);
+>       if (late) {
+>         const evaluate = page.evaluate.bind(page) as (...a: unknown[]) => Promise<unknown>;
+>         (page as unknown as { evaluate: unknown }).evaluate = async (...a: unknown[]) => {
+>           await new Promise((r) => setTimeout(r, late));
+>           return evaluate(...a);
+>         };
+>       }
+>       await use(undefined);
+>     },
+>     { auto: true },
+>   ],
+== candidate checkout: git status --short (untracked only: the review's copies, configuration and faulty artifacts)
+?? apps/composer/out-nca/
+?? apps/composer/out-ncb/
+?? apps/composer/out-ncc/
+?? apps/composer/out-ncd/
+?? e2e-fixed/
+?? e2e-q2orig/
+?? e2e-ro2orig/
+?? rv.config.ts
+?? test-results-rv-3415/
+fd2e5dc798987322b10d8248927ae68ad9889940

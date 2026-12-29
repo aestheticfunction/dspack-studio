@@ -1,0 +1,26 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/behaviour.mts <worktree> <scratch> no-usage
+B-1: one call of H1 that is answered, with its model named, and no usage at all
+  runArm H0: ran 64 builds, requests so far 121, committed 4.2867 USD; fetches this invocation 0
+  runArm H1: ran 14 builds, requests so far 151, committed 4.7250 USD, STOPPED (usage-missing): usage-missing: a generate call (ok) reached the provider without reporting its input tokens as a whole count, so the run cannot meter it; fetches this invocation 30
+    log: STOPPED in H1/2/S2 (usage-missing): usage-missing: a generate call (ok) reached the provider without reporting its input tokens as a whole count, so the run cannot meter it
+  stop line: {"kind":"stop","at":"2026-12-29T23:09:06.867Z","arm":"H1","build":"H1/2/S2","reason":"usage-missing","message":"usage-missing: a generate call (ok) reached the provider without reporting its input tokens as a whole count, so the run cannot meter it"}
+  the build it was in: [{"kind":"started","nanos":4401735870},{"kind":"build","outcome":"interrupted","valid":false,"stop":"usage-missing","usd":0.32323872,"calls":[{"op":"plan","source":"provider","outcome":"ok","model":"claude-haiku-5-5","in":2564,"out":66},{"op":"generate","source":"provider","outcome":"ok","model":"claude-haiku-5-5"}]},{"kind":"stop"}]
+  runArm H1: ran 47 builds, requests so far 242, committed 5.0713 USD; fetches this invocation 0
+
+--- after going on: the summary of the evidence as written (synthetic) ---
+complete true
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete true, builds 65, missing 0, notReached 3, interrupted [{"build":"H1/2/S2","stop":"usage-missing"}], stops [{"build":"H1/2/S2","reason":"usage-missing"}]
+      calls made 123 answered 123 parsed 121; valid 54 of 57 (0.9473684210526315), with blocked of 60 (0.9)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 0.784544 measured 0.461609 unproven 0.322935; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":1,"neverAnswered":0}; interval yes
+--- after going on: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3)
+  H1: decided true; valid=met, useful=needs the owner's rating, gap=met, cost=met, time=met, integrity=not met
+      valid found: 94.7%, baseline 98.3%; with the blocked ones 90.0%, baseline 96.7%
+      gap found: 5 of 5
+      cost found: 0.0145 USD, baseline 0.0739 USD: 0.20 times (0.08 to 0.48); measured 0.0085 USD, baseline 0.0739 USD
+      integrity found: 0 by another model, 1 without usage; 0 never answered
+  times H1/2/S2 was started in all: 1
+exit 0

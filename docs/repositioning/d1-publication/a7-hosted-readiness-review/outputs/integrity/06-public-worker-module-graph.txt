@@ -1,0 +1,34 @@
+# The public Worker's module graph (wrangler.jsonc main: apps/composer/worker/index.mjs) and the pilot's
+$ grep -n "import" apps/composer/worker/index.mjs apps/composer/worker/propose.mjs
+apps/composer/worker/index.mjs:18:import { handlePropose, handleModels } from "./propose.mjs";
+apps/composer/worker/propose.mjs:20:import { blocksBetaFor } from "./blocks-beta.mjs";
+apps/composer/worker/propose.mjs:21:import { operatorLogOn, operatorRecord } from "./operator-log.mjs";
+$ git diff --stat 92c73fa2 fd2e5dc7 -- apps/composer/worker/index.mjs
+(empty: the public Worker's entry is unchanged)
+$ grep -rn "pilot" apps/composer/worker/index.mjs | wc -l
+0
+$ grep -n "^import" apps/composer/worker/pilot/*.mjs
+apps/composer/worker/pilot/access.mjs:10:import { createRemoteJWKSet, jwtVerify } from "jose";
+apps/composer/worker/pilot/cost.mjs:11:import { modelFor } from "./config.mjs";
+apps/composer/worker/pilot/index.mjs:2:import { pilotFetch } from "./worker.mjs";
+apps/composer/worker/pilot/ledger.mjs:17:import { DurableObject } from "cloudflare:workers";
+apps/composer/worker/pilot/ledger.mjs:18:import { CALLS_PER_MINUTE, DAY_MS, MAX_WINDOW_MS, MODELS, PURPOSES, hostedTarget, hostedWindow, modelFor, purposeFor, uploadedAt } from "./config.mjs";
+apps/composer/worker/pilot/ledger.mjs:19:import { billed, boundNanos, loggedNanos, priceNanos } from "./cost.mjs";
+apps/composer/worker/pilot/operator.mjs:6:import { isOperator } from "./access.mjs";
+apps/composer/worker/pilot/operator.mjs:7:import { json } from "../propose.mjs";
+apps/composer/worker/pilot/worker.mjs:13:import { blocksBetaFor } from "../blocks-beta.mjs";
+apps/composer/worker/pilot/worker.mjs:14:import { callModel, failed, json, readProposal, refuse, written } from "../propose.mjs";
+apps/composer/worker/pilot/worker.mjs:15:import { accessConfigured, isOperator, personOf } from "./access.mjs";
+apps/composer/worker/pilot/worker.mjs:16:import { PILOT_HOST, hostedTarget, hostedWindow, modelFor, uploadedAt } from "./config.mjs";
+apps/composer/worker/pilot/worker.mjs:17:import { inputBound } from "./cost.mjs";
+apps/composer/worker/pilot/worker.mjs:18:import { operatorAct } from "./operator.mjs";
+apps/composer/worker/pilot/worker.mjs:19:import { REFUSALS, refusal } from "./refusals.mjs";
+$ ls apps/composer/worker
+blocks-beta.mjs
+blocks-beta.test.mjs
+index.mjs
+operator-log.mjs
+operator-log.test.mjs
+pilot
+propose.mjs
+propose.test.mjs

@@ -1,0 +1,4 @@
+$ node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+# in a clean worktree of fd2e5dc798987322b10d8248927ae68ad9889940, 2026-12-29T23:07:02Z
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit code: 0
