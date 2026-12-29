@@ -1,0 +1,106 @@
+Local verification of 260c11ce5eacbefd29919aa3a06a4ec26843faeb (code f8f13c60), 28 and 29 December 2026 UTC.
+Totals as each tool printed them; exit codes are the tools' own where one is given.
+
+== unit tests: pnpm test
+  packages/a2ui-versions test: Tests 2 passed (2)
+  packages/contracts test: Tests 2 passed (2)
+  packages/agui-bridge test: Tests 10 passed (10)
+  packages/a2ui-ingest test: Tests 24 passed (24)
+  packages/composer-core test: Tests 1104 passed (1104)
+  packages/replay test: Tests 25 passed (25)
+  packages/wireframe-renderers test: Tests 11 passed (11)
+  packages/shadcn-renderers test: Tests 107 passed (107)
+  packages/worker-runtime test: Tests 19 passed (19)
+  packages/block-bench test: Tests 381 passed (381)
+  apps/authority test: Tests 421 passed | 3 skipped (424)
+  packages/scenarios test: Tests 5 passed (5)
+  packages/shadcn-form-renderers test: Tests 37 passed (37)
+  apps/composer-runner test: Tests 35 passed (35)
+  apps/web test: Tests 6 passed (6)
+  apps/agent test: Tests 66 passed (66)
+  apps/composer test: Tests 2627 passed (2627)
+  the pilot's own files among them:
+    worker/pilot/test/cost.test.mjs (24 tests) 17ms
+    worker/pilot/test/pilot.test.mjs (52 tests) 23771ms
+    lib/pilot-deploy.test.mjs (38 tests) 925ms
+    app/hosted-access.test.ts (5 tests) 330ms
+
+== type checks: pnpm -r typecheck
+  packages/a2ui-versions typecheck: Done
+  packages/contracts typecheck: Done
+  packages/agui-bridge typecheck: Done
+  packages/a2ui-ingest typecheck: Done
+  packages/composer-core typecheck: Done
+  packages/replay typecheck: Done
+  packages/astryx-renderers typecheck: Done
+  packages/wireframe-renderers typecheck: Done
+  packages/shadcn-renderers typecheck: Done
+  packages/block-bench typecheck: Done
+  apps/authority typecheck: Done
+  packages/worker-runtime typecheck: Done
+  packages/scenarios typecheck: Done
+  packages/shadcn-form-renderers typecheck: Done
+  apps/composer-runner typecheck: Done
+  apps/web typecheck: Done
+  apps/agent typecheck: Done
+  apps/composer typecheck: Done
+
+== contract gates, copy check, drift check (report only), type checks, unit tests, artifact and isolation checks: exit codes
+  00:41:18Z contracts-catalogs exit 0 (1 s)
+  00:41:20Z contracts-sync exit 0 (2 s)
+  00:41:24Z contracts-drift exit 0 (4 s)
+  00:41:46Z typecheck exit 0 (22 s)
+  00:44:48Z unit exit 0 (182 s)
+  00:44:48Z check-experimental exit 0 (0 s)
+  00:44:48Z check-pilot exit 0 (0 s)
+  00:44:48Z isolation-local exit 0 (0 s)
+
+== the independent agent against the local authority (AGENT_CHROMIUM names the installed browser)
+  Tests  4 passed (4)   exit 0
+
+== page tests, main site: playwright.config.ts
+  4 skipped
+  109 passed (1.4m)
+  exit 0
+
+== page tests, public Composer: playwright.composer-smoke.config.ts
+  294 passed (12.3m)
+  exit 0
+
+== page tests, agent: playwright.composer-agent.config.ts
+  91 passed (2.6m)
+  exit 0
+
+== page tests, local-only: playwright.composer-local.config.ts
+  97 passed (7.1m)
+
+== page tests, agent on the experimental and local-only builds: playwright.composer-agent-experimental.config.ts
+  10 passed (53.9s)
+
+== page tests, experimental, A2UI 0.9.1: --project composer-experimental
+  1421 passed (56.6m)
+
+== page tests, experimental, A2UI 1.0: --project composer-experimental-a2ui-1.0
+  5 skipped
+  890 passed (44.9m)
+
+== the last four suites, as the script logged them (CI=1, so each starts its own server and refuses one already listening)
+  22:57:47Z pw-local exit 0 (427 s)
+  22:58:42Z pw-agent-experimental exit 0 (55 s)
+  22:59:07Z port 3315 serves e2ea7381d4fb762f; this branch's index is e2ea7381d4fb762f
+  23:55:18Z pw-experimental-0.9.1 exit 0 (3396 s)
+  23:55:47Z port 3315 serves e2ea7381d4fb762f; this branch's index is e2ea7381d4fb762f
+  00:40:19Z pw-experimental-1.0 exit 0 (2697 s)
+
+== artifact and isolation checks
+  check-default-artifact: 30 files clean of 138 markers
+  check-experimental-deploy: configs and artifact pass
+  check-pilot-deploy: config and artifact pass
+  check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+
+== the run that does not count
+  The first full experimental run (2,299 passed, 12 failed, 5 skipped) was served main's build by a server left over from
+  the failing-first check: port 3315 answered with index 041ba46781a43b00, which is main's; this branch's is
+  e2ea7381d4fb762f. The 12 failures are this increment's page tests, which main's build cannot pass. The script around it also
+  logged every step as exit 0, because it read $? after another command. Both were found by reading the outputs, and
+  every step it covered was repeated with its own exit code.

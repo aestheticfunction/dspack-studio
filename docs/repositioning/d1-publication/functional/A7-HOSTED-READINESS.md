@@ -155,7 +155,7 @@ Outputs are in [a7-hosted-readiness-evidence/outputs/](a7-hosted-readiness-evide
 
 | Claim | Evidence |
 |---|---|
-| The controls were missing before | The pilot's tests run against the public Worker placed on the pilot's hostname: every one fails (`pilot-failing-first.txt`). The page's tests against `main`'s build: 12 of 12 fail (`h5-failing-first.txt`). The harness: 70 of 72 fail (`h7-failing-first.txt`); the other two state fixed scope and existing behaviour |
+| The controls were missing before | The pilot's tests run against the public Worker placed on the pilot's hostname: every one fails (`pilot-failing-first.txt`). The page's tests against `main`'s build: 12 of 12 fail (`h5-failing-first.txt`); against this branch's, 12 of 12 pass (`h5-passing.txt`). The harness: 70 of 72 fail (`h7-failing-first.txt`); the other two state fixed scope and existing behaviour |
 | Each control is what makes its test pass | 65 changes, each removing the line that enforces one rule, over authorization, expiry, revocation, rollback, concurrency, each budget, the cost bound, provider failure, reconciliation and what is kept: **65 caught** (`pilot-controls.txt`). 19 for the harness, all caught (`h7-controls.txt`) |
 | The public artifact did not change | `main`'s build and this one: 30 files, no difference beyond per-build names (`default-artifact-same.txt`, made by `tools/compare-default-artifact.py`) |
 | The benchmark can run whole | Both stages on the synthetic stub, 195 and 130 builds, marked synthetic and deciding nothing (`h7-stub-stage-a.txt`, `h7-stub-stage-b.txt`). A one-repetition arm against the real pilot Worker ends with the harness's total equal to the ledger's |
@@ -213,3 +213,34 @@ been explained. Corrected, with its test and control.
 Independent acceptance of this increment. Then, each by the owner's own decision: merging; provisioning (D-3); the first deploy, off; the
 rehearsals; the benchmark's expenditure (D-5) and the choice of a model (D-6); the final limits (D-8); activation (D-10). A8 comes before
 participants, to the extent the owner requires. The conditions for a public experimental UI are in section 3.
+
+## 13. Local verification
+
+Every check of CI's main job, in a cloud container and not on CI's own machines, on `260c11ce` (its code is `f8f13c60`; only records follow
+it). The main site's and the public Composer's page tests started before the last corrections were committed; those changed only the pilot's
+own files, which neither page uses. CI's separate conformance job, which this increment does not touch, was not run here. The totals are in
+`verification.txt`.
+
+| Check | Result |
+|---|---|
+| Unit tests, every workspace | All pass. Composer 2,627; authority 421, with the 3 interoperability tests run separately; block-bench 381 |
+| Type checks, contract gates, copy check | Pass |
+| The independent agent against the local authority | 4 of 4 |
+| Page tests: main site | 109 pass, 4 skipped as in CI (three need a live model, one is a manual benchmark) |
+| Page tests: public Composer | 294 pass |
+| Page tests: agent | 91 pass |
+| Page tests: experimental, A2UI 0.9.1 and 1.0 | 1,421 pass; 890 pass, 5 skipped as on `main` (they state A2UI 0.9.1 only) |
+| Page tests: local-only; agent on both builds | 97 pass; 10 pass |
+| Artifact and isolation checks: public, experimental, pilot, local-only | Pass |
+| The pilot configuration built by wrangler, without credentials and without deploying | Bundles, with its three bindings and hosted AI off (`pilot-dry-run.txt`) |
+| Production, read only, before and after | The same version live, hosted AI off, every proposal refused (`production-before.txt`, `production-after.txt`) |
+
+The scan of every added line found no credential, no real address and no account number. The pilot's shipped code writes no log and imports
+nothing of authority, publication or live execution.
+
+**No existing test was edited.** One existing test setting changed: the experimental suite's list has the new page test added. CI's workflow and
+the public checks are unchanged.
+
+**One run was thrown away and repeated.** The first full experimental run had used a server left over from the failing-first check, so it tested
+`main`'s build and not this one, and the script around it recorded every step as passed. Both were found by reading the outputs. The figures
+above are from the repeat, with real exit codes, a fresh server and the served page's checksum compared with this build's.

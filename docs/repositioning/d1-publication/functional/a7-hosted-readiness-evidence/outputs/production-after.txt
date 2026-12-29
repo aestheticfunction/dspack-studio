@@ -1,0 +1,6 @@
+$ NODE_USE_ENV_PROXY=1 node apps/composer/scripts/verify-hosted-ai-off.mjs   # GET, and one proposal the Worker refuses; 29 December 2026, 00:40 UTC
+ok   active (100%) 4c56ce41-e7f6-4c38-9a1a-39f5af27a162: HOSTED_AI "off"
+ok   latest upload (not deployed) a38f4718-b4b5-4d3e-b2f3-541a91b9d4d2: HOSTED_AI "off"
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.
