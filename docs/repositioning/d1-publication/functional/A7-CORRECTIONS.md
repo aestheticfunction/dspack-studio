@@ -8,6 +8,7 @@
 | 1 | A restore opens its project under the project list's lock | 2 |
 | 2 | `close` is a durable shutdown that no rollback undoes | 3 |
 | 3 | The benchmark's plan is read as decided; the usefulness sheet and the cost interval exist | 4, and [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md) |
+| 4 | Added the same day: Q2's cause, and two waits in a test's set-up | 8 |
 
 **Nothing is merged, deployed, provisioned, activated or paid for. The public Composer's artifact is the same as `main`'s, but for names that change
 with every build** ([compared](a7-corrections-evidence/outputs/default-artifact-same.txt)).
@@ -236,3 +237,75 @@ no account number.
 
 One push and one CI run. If that run fails, its evidence is preserved and the work stops: no rerun, no correction. If it passes, the work stops at
 independent acceptance. The branch is not merged and nothing is deployed.
+
+## 8. Q2: why the rerun failed, and the two waits (added 29 December 2026)
+
+The push of section 7 was made, and its run, 52505885283, **failed twice**: attempt 1 on RO-2 (`e2e/composer-v6d.spec.ts:102`), and attempt 2, the one rerun the owner
+authorized, on **Q2**: `e2e/composer-confirmations.spec.ts:142`, "Discard the outline", pinched to 3, at A2UI 1.0. This section is about Q2 only. The decision:
+[A6-DECISIONS.md](A6-DECISIONS.md), section 53.
+
+### 8.1 The cause
+
+**A race in the test's set-up, inherited from `main`. It is neither a regression of this branch nor a fault that ordinary use was seen to meet.**
+
+Opening an outline gives its heading the focus two animation frames later. The test filled a title, took the focus from everything and scrolled the panel to "Discard" by
+script, all with no key, press or wheel. When the browser drew late, the focus move came after that, and the browser put the panel back at its top to show the heading. At
+three times larger only the lower part of the screen is seen, so the test could not reach the button at any of its places.
+
+| Confidence | In | Why |
+|---|---|---|
+| Very high | The mechanism | 232 traced set-ups: the panel was put back in all 30 where the focus move came after the test had taken the focus away, and in none of the other 202 |
+| High | That it is what failed in this run | CI's own lines show the heading focused and the panel at 0, after a set-up that had just taken the focus from everything. CI keeps no trace of events |
+| **Likely, not proven** | **CSA-2's earlier failure, run 52037814039** | The same test, pinch and result, at both versions. The lines that say why did not exist yet ([CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md), section 18.2) |
+
+### 8.2 Natural, arranged and induced
+
+The unchanged test on the unchanged builds. **No failure came up under normal or even load, on either build.**
+
+| | How | Candidate `eeebc8e1` | `main` `92c73fa2` |
+|---|---|---|---|
+| **Natural** | Nothing arranged | 0 of 20 failed | 0 of 20 failed |
+| **Loaded evenly** | 8, then 16 busy threads on 4 processors | 0 of 24 failed | 0 of 24 failed |
+| **Arranged** | Only the browser's drawing process slowed, by processor scheduling. Nothing put in the page, the application or the test | 10 of 16 failed | 11 of 16 failed |
+| **Induced** | The page's own frames held for 1.2 seconds | Every time | Every time |
+
+All 21 arranged failures give CI's diagnosis: the same reasons and places, the panel at 0, the heading focused. One figure differs, by 2 px sideways. That CI's shared machines draw late by
+chance is plausible and was not measured.
+
+### 8.3 A second control with the same race
+
+**"A data field's Remove"**, pinched to 2, in the same file. Adding a data field gives the focus back to "Add a data field…" a moment later, and the test went on before that.
+With drawing slowed, its unchanged test failed 7 of 18 times. It has not been seen to fail in CI. "Remove this screen…" also gets a late focus; it moves nothing, and
+its test passed 6 of 6. Only the controls of this file were looked at.
+
+### 8.4 The correction
+
+**Two waits in `e2e/confirmations.ts`, and nothing else.** Before it goes on, the set-up waits for the focus move that the application is documented to make: the outline's heading,
+and the button that adds a data field. They use the suite's ordinary limit, and each adds a check, that the focus arrives. **No assertion, timeout, required press, place or test
+is changed, no retry or skip is added, and the application is the same.**
+
+A change to the application's focus helper was considered and is not proposed: it serves many places, and could drop focus moves that keyboard users need.
+
+**Verified again on the change as committed**, in a cloud container ([q2/verification.txt](a7-corrections-evidence/q2/verification.txt)):
+
+| Check | Result |
+|---|---|
+| The confirmations tests, whole, A2UI 0.9.1 and 1.0 | **318 of 318 pass** |
+| Drawing slowed: "Discard the outline", pinched to 3 | Without the waits 3 of 10 failed on this branch's build; **with them 0 of 12 on this branch's build and 0 of 12 on `main`'s** |
+| Drawing slowed: "A data field's Remove", pinched to 2 | Without 3 of 10 failed; with them **0 of 12 and 0 of 12** |
+| Control: something covers the button | Still fails, 2 of 2: "COVERED" at all six places |
+| Control: a build that never focuses the heading | Fails, 2 of 2, at the new wait. So this focus is now protected |
+| Control: a build that focuses the heading again 1.5 seconds later, a real fault | Fails, 2 of 2: the waits do not hide it |
+
+The investigation's own figures, on the same two lines, were 21 of 32 before and 0 of 32 after, and 7 of 18 before and 0 of 18 after.
+
+### 8.5 Kept for A8
+
+**Scrolling by assistive technology.** A finger, the wheel, the scrollbar, a pinch, Tab and typing are not undone by the late focus move. **A scroll that sends the page no key,
+press or wheel event is:** the person is put back at the top of the outline, with its heading focused. Nothing they wrote is lost or changed. It was made only by script; no assistive
+technology was tried. It would have to fall within about 0.03 seconds of opening the outline, or up to 1.3 seconds at twenty times slower. **A8 looks at it with real assistive technology.**
+
+**RO-2 is not part of this section.** Its cause was not established when this was written, and it can still fail a run.
+
+Evidence, in [a7-corrections-evidence/q2/](a7-corrections-evidence/q2/): the investigation's report, the correction, its verification, CI's lines and kept page for attempt 2,
+and an archive of every run's log with the traces and the probes. **This is a local commit. No push and no CI run is authorized with it.**

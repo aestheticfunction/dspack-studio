@@ -21,6 +21,12 @@ b5edde83916d9a8fdb14d674682d767638e25acab3012a62a89b8c85984a689b  ./outputs/repe
 468f82e9f7117506e4b9292234ad965f43581ceb4fc29ebc70a63f649f892679  ./outputs/shutdown-before.txt
 41b274a8c0fc63db5a1edceaf176f65368574169a26fe8dadfe492fc349c127d  ./outputs/verification.txt
 c4384347a231d7bd9366bda66c321cc94a0e165993a1523546551b21117024ee  ./outputs/version-created-on.txt
+77618da52f91c21f25a9e7af50294f09c858c40f23cfd8c68d9cf659f35e4424  ./q2/INVESTIGATION.md
+3b75944755609e5c5b7a633cefd215e486f6a1a4fa6203b7c70fa6eb59d005c4  ./q2/ci-attempt-2-diagnosis.txt
+2be89bb3d7aa70594133b475af933a4975d9b986e9556a23ed5a1bab4da1ae66  ./q2/ci-attempt-2-playwright-test-results.zip
+add1f1481f176d66cd36c9cd486965e9152db6e4c67bb971cd3a85660d78dca2  ./q2/correction.diff
+f687cd9734ebfca895c768f57e7668902469631732f9d3b7783b583915578bdb  ./q2/q2-runs.zip
+fc6460d134f62ac64ca17ce3d9fd967c70db1d039379bf14a2e338188636bc65  ./q2/verification.txt
 0f33ead6efad6f6f1a0044ba892ba308712e3a47123b1d98bb0c3908e1058b70  ./tools/benchmark-controls.mjs
 cbeb02194ca5b4cb24a85d714e198a58ed90abef56aa5e255740dff393838d79  ./tools/clean-checkout.sh
 6072ce3d621d1289030ffe0e2f52d708207645441b00bbdefd1f08623392113f  ./tools/compare-contexts.py

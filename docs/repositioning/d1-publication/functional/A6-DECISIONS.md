@@ -1328,3 +1328,19 @@ work stops, with no rerun and no automatic correction. If it passes, the work st
 Not authorized: a merge, a deployment, provisioning, activation, paid inference, A8, A9.
 
 Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md). The operator's steps: [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), sections 4, 6, 7 and 9.
+
+## 53. Q2: the investigation accepted, and two waits in the test's set-up authorized (29 December 2026)
+
+The second run on pull request 207, 52505885283, failed twice. Its first attempt failed on RO-2 and the one authorized rerun on Q2. The owner had Q2 investigated without any change to
+the repository, accepted the finding, and authorized this:
+
+| | Decision |
+|---|---|
+| **Q2** | **Its cause is accepted as established: a race in the test's set-up, inherited from `main`** |
+| The correction | **Only the two focus waits in `e2e/confirmations.ts`.** Assertions, timeouts, required presses and coverage stay as they are. No application change |
+| Its proof | The confirmations tests at both A2UI versions, the runs with drawing slowed, and the three negative controls, again on the change itself |
+| CSA-2's earlier failure | Recorded as **likely the same cause, not proven** |
+| Scrolling by assistive technology | The observation is **kept for A8** |
+| Delivery | One separate **local** commit. **Neither a push nor a CI run is authorized with it** |
+
+Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.

@@ -313,6 +313,9 @@ Section 43 of the decisions allowed one run, and said that the work stops if it 
 - **What was done:** `35803639` changes `e2e/composer-confirmations.spec.ts` and `e2e/confirmations.ts`, and nothing else. The test now says in the log why it does not press a place. **The application is the same in both runs**: the trees of `apps/`, `packages/` and `.github/` are identical at both heads.
 - **What it found: nothing to explain.** In the second run, and in main CI, all six places were pressed every time.
 - **The cause is not established.** The passing runs do not show that it is gone, and the review notes that the diagnosis changes that one test's timing a little. No evidence of a fault of the product was found. **It is kept for the reliability checkpoint.** If it comes back, the log's lines that begin `Q2 not pressed:` say what was found.
+- **Added 29 December 2026. It came back, and the cause is established:** a race in the test's own set-up, which `main` has too. It is not a fault an ordinary use of the
+  product was seen to meet. The lines above did their work: they gave the diagnosis. **That this first failure had the same cause is likely, not proven:** its log says only that
+  nothing was pressed. The cause, the evidence and the two waits that correct it: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.
 
 ### 18.3 The merge, main CI, the artifacts and production
 
@@ -350,7 +353,7 @@ The review's evidence is emulated Chromium on Linux, partly on a newer Chromium 
 | | |
 |---|---|
 | **To A8** | **RV-3**: after Remove project at 844 × 390 the page stood 204 px from where it was, its cause not established; so "nothing moves after an act" was shown pinched, and does not hold there. **RV-4**: in the Checks tab, with the control partly under the panel's tabs, it stood 11 or 26 px away after cancelling, not compared with `main`. **RV-5**: three Enters at once on a project menu's "Remove…" leave the focus on the page body, as at `main`. **CF-N5**, CFR-4, CFR-5, CF-RL-1, and everything assigned before: real devices, browsers, screen readers, browser zoom |
-| **To the reliability checkpoint** | **The unexplained Q2 failure**; **CF-N3**; that a failed CI run keeps no Playwright report; O-4 and all assigned before |
+| **To the reliability checkpoint** | **The unexplained Q2 failure** (explained on 29 December 2026: section 18.2); **CF-N3**; that a failed CI run keeps no Playwright report; O-4 and all assigned before |
 | **To connected-execution readiness**, not Pilot A | **Not verified:** Publish and Stop publishing on a pinched page; Withdraw with wider letters and with a slowed processor; any of them beyond the sizes tried. The review filled Approve and Withdraw pinched to 2 and 3, and Approve, Publish and Stop with wider letters and at four times slower. To carry with it: repeated taps where Withdraw asks can reach the dialog's own Reason list; no reason was chosen by them, and the acting button stayed disabled |
 | Deferred, or kept as they are | CF-N6; SD-N1, SD-N2 (at `main` too); CF-N1, CF-N2 |
 | Limitations that stay | SD-RL-1, SD-RL-2, SD-RL-4 to SD-RL-6; CC-RL-1 to CC-RL-3; CF-RL-1 to CF-RL-6; O-1 |

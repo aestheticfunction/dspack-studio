@@ -111,6 +111,8 @@ The three older tests nearest to these pass under both controls `[run]`; the rev
 
 **Added 28 December 2026.** That next failure was RO-2, in this increment's own CI. **It now stands at six documented occurrences, the third in CI and the first at A2UI 1.0. Its cause is unresolved**, and it is investigated first in A8, without weakening the test: section 12.4.
 
+**Added 29 December 2026.** Q2 came back in CI, and its page and log were kept. **Its cause is established: a race in the test's set-up.** It leaves this list: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.
+
 ## 6. SW-1: deferred by the owner
 
 **Not implemented.** The limitation is accepted temporarily, for the controlled, supervised Pilot A, on four conditions: one authoring tab for each project; disclosure in the protocol and in onboarding; no representation that concurrent edits are protected; and an assessment of coherent stale-write protection before unsupervised use.
@@ -180,7 +182,7 @@ Every earlier acceptance criterion and accepted limitation stands: I1, RA-1, RA-
 | **Decided since** (corrected 28 December 2026) | The one-tab exception: **accepted, with the reload requirement** (section 6). The dead upload path in the two deploy workflows: **deferred infrastructure maintenance** (section 12.6) |
 | **Before unsupervised use** | Coherent stale-write protection, for compositions, journeys and screens, with the exception |
 | **A9's protocol and onboarding** | The words in [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
-| **A8, unchanged** | Items 2 and 4; RO-1, RO-2, RO-4; IS-RL-15; Q2; conversion outcomes; wireframe and undrawn components' wording; RR-N2; SD-N3, SD-N4; RA-6. And, as the assessment asked if SW-1 was not authorized: that the disclosure is where a participant meets it |
+| **A8, unchanged** | Items 2 and 4; RO-1, RO-2, RO-4; IS-RL-15; Q2 (cause established since, on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; one observation of it stays for A8); conversion outcomes; wireframe and undrawn components' wording; RR-N2; SD-N3, SD-N4; RA-6. And, as the assessment asked if SW-1 was not authorized: that the disclosure is where a participant meets it |
 | **With A7's documents, unchanged** | PA-5, the catalog counts |
 | **After the Pilot, unchanged** | Items 3, 5 and 6; RO-3; CF-N3; O-4; PA-4; PA-6; the mutation script |
 

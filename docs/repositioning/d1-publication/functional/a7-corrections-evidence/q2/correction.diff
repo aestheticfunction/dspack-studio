@@ -1,0 +1,22 @@
+diff --git a/e2e/confirmations.ts b/e2e/confirmations.ts
+index 8f26fc59..956d97a7 100644
+--- a/e2e/confirmations.ts
++++ b/e2e/confirmations.ts
+@@ -157,6 +157,8 @@ export async function dataFields(page: Page, size: string) {
+     await page.getByTestId("new-field-required").uncheck();
+     await page.getByTestId("new-field-add").click();
+     await expect(page.getByTestId(`data-field-${as}`)).toBeVisible();
++    // Adding gives the focus back to this button a moment later, and what the test does next must come after that.
++    await expect(page.getByTestId("add-data-field")).toBeFocused();
+   }
+ }
+ export const projectDraft = (page: Page) =>
+@@ -270,6 +272,8 @@ export const CONTROLS: Record<string, Control> = {
+       await openNew(page, "journey");
+       await page.getByTestId("journey-teammate-onboarding").click();
+       await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
++      // Opening the outline gives its heading the focus two frames later: a scroll made by script before that is undone by it (Q2, CI run 52505885283).
++      await expect(page.getByRole("heading", { name: "The journey’s outline" })).toBeFocused();
+       await page.getByTestId("flow-plan-title-0").fill("Typed by hand");
+     },
+     opener: id("flow-plan-discard"),

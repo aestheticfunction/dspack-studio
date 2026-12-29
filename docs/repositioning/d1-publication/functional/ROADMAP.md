@@ -1388,7 +1388,7 @@ Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).
 | **Closed** | CF-N4, IS-RL-11, IS-RL-12, IS-RL-14 |
 | **SD-RL-3** | Accepted as Class 3B within its documented conditions |
 | To A8 | RV-3, RV-4, RV-5, CF-N5, and all assigned before |
-| To the reliability checkpoint | The unexplained Q2 failure, CF-N3, and all assigned before |
+| To the reliability checkpoint | The unexplained Q2 failure (explained on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8), CF-N3, and all assigned before |
 | To connected-execution readiness | What of the connected dialogs is not verified. Not a Pilot A blocker; **connected execution is not authorized** |
 | Post-merge | GitHub's automatic reviewer posted four unrequested comments. SD-N3 and SD-N4 are for the owner to place; not implemented |
 | Next | **CSA-3, mandatory before Pilot A, requires its own authorization.** Nothing in it has started |
@@ -1440,7 +1440,7 @@ Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20; [A6-DE
 | **SW-1** | **Deferred by the owner, for the controlled, supervised Pilot A**, on four conditions. The disclosure that Pilot A's protocol and onboarding must carry: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
 | New, for the owner | In one tab, returning by the browser's Back button to an *earlier* Composer page and editing there puts back later work. Outside the Pilot's workflow; closed by "reload first" in the disclosure; judged not to meet the stop condition |
 | Not accepted | It waits for its one CI run, then for independent acceptance. Not merged, deployed or activated |
-| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2; conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
+| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2 (cause established since: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8); conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
 | After the Pilot, unchanged | Items 3, 5 and 6, RO-3, CF-N3, O-4, PA-4, PA-6, the mutation script, RR-N3 as accepted. **Before unsupervised use: stale-write protection** |
 | Next | Independent acceptance, once CI has passed. **A7 and A8 have not begun**, and each needs its own authorization |
 
@@ -1489,5 +1489,7 @@ The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECI
 | Next, each by the owner | Acceptance; merge; provisioning; the first deploy, off; the rehearsals; the benchmark; the model; the final limits; activation. **A8 has not begun** |
 
 **29 December.** The first CI run failed on one page test, and the owner authorized three corrections: the opening of a restored project, a shutdown that no rollback undoes, and the reading of the benchmark's plan. [A7-CORRECTIONS.md](A7-CORRECTIONS.md); decisions, [A6-DECISIONS.md](A6-DECISIONS.md), sections 51 and 52.
+
+**29 December, later.** The corrections were pushed, and the second CI run, 52505885283, failed twice: its first attempt on RO-2, and the one authorized rerun on Q2. **Q2's cause is established: a race in the test's set-up, inherited from `main`.** Two waits correct it, in a local commit that is not pushed: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 53. **To A8:** the outline's late focus move and scrolling by assistive technology.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.
