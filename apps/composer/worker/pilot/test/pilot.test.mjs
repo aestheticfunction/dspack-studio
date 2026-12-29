@@ -176,13 +176,13 @@ describe("revocation and rollback: what ended stays ended", () => {
     await p.act("close");
     const again = "INSERT OR REPLACE INTO sessions SELECT id, person, purpose, model, limit_nanos, opened_at, expires_at, 'open', NULL, NULL FROM sessions";
     for (const change of ["UPDATE sessions SET state = 'open'", "DELETE FROM sessions", again]) {
-      await p.restart(ON, [["ledger.mjs", "  tend(now, workerOn = true) {", `  tend(now, workerOn = true) {\n    this.sql.exec("${change}");`]]);
+      await p.restart(ON, [["ledger.mjs", "  tend(now, worker) {", `  tend(now, worker) {\n    this.sql.exec("${change}");`]]);
       expect((await p.propose()).status).toBeGreaterThanOrEqual(500);
     }
     await p.restart(ON);
     refusedWith(await p.propose(), "session-closed", 403);
     await p.act("revoke", { code: "P1" });
-    await p.restart(ON, [["ledger.mjs", "  tend(now, workerOn = true) {", `  tend(now, workerOn = true) {\n    this.sql.exec("INSERT OR REPLACE INTO people SELECT person, code, operator, NULL FROM people");`]]);
+    await p.restart(ON, [["ledger.mjs", "  tend(now, worker) {", `  tend(now, worker) {\n    this.sql.exec("INSERT OR REPLACE INTO people SELECT person, code, operator, NULL FROM people");`]]);
     expect((await p.propose()).status).toBeGreaterThanOrEqual(500);
     await p.restart(ON);
     refusedWith(await p.propose(), "revoked", 403);
@@ -223,6 +223,266 @@ describe("revocation and rollback: what ended stays ended", () => {
   });
 });
 
+/**
+ * The rollback correction (A7-CORRECTIONS.md, section 3). Every rollback here is to a version exactly as it was: "on",
+ * inside the window it was given, with its own upload time.
+ */
+describe("shutdown: what was shut down stays so, whatever version comes back", () => {
+  const OFF = { HOSTED_AI: "off", HOSTED_AI_UNTIL: "" };
+  const ms = (iso) => Date.parse(iso);
+  const metadata = (timestamp) => ({ CF_VERSION_METADATA: { id: "v", tag: "", timestamp } });
+  const shut = async () => (await p.status()).shutdown;
+
+  it("shutdown: closing the ledger holds when the version that was on is restored inside its window", async () => {
+    await start();
+    const on = p.version;
+    await p.open();
+    expect((await p.propose()).status).toBe(200);
+    const closed = (await p.act("close")).json;
+    expect(closed).toEqual({ closed: ["P1"], shutdown: expect.any(String) });
+    expect(ms(closed.shutdown)).toBeGreaterThan(ms(p.uploaded));
+    await p.restart(OFF);
+    refusedWith(await p.propose(), "unavailable", 503);
+    await p.rollback(on);
+    expect(p.until(0) < p.version.vars.HOSTED_AI_UNTIL).toBe(true);
+    expect(await p.status()).toMatchObject({ on: false, window: { open: true }, shutdown: closed.shutdown, uploaded: on.vars.CF_VERSION_METADATA.timestamp });
+    refusedWith(await p.propose(), "session-closed", 403);
+    refusedWith(await p.propose(TWO), "no-session", 403);
+    for (const who of [ONE, TWO, OPERATOR]) expect((await p.open(who)).json).toEqual({ refused: "shut-down" });
+    expect((await p.models()).json).toMatchObject({ models: ["scripted"], hosted: { available: false } });
+    expect(p.provider.calls).toHaveLength(1);
+    // Turning it on again is a new version, and a session opened again by the operator; the closed one stays closed.
+    await p.restart();
+    expect(await p.status()).toMatchObject({ on: true, shutdown: closed.shutdown });
+    refusedWith(await p.propose(), "session-closed", 403);
+    await p.act("reconcile", { entries: p.log() });
+    expect((await p.open()).status).toBe(200);
+    expect((await p.propose()).status).toBe(200);
+  });
+
+  it("shutdown: it needs no other version: the one that is on is off from then", async () => {
+    await start();
+    await p.act("close");
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+    refusedWith(await p.propose(), "no-session", 403);
+    expect(await p.status()).toMatchObject({ on: false, window: { open: true } });
+    expect(p.provider.calls).toHaveLength(0);
+  });
+
+  it("shutdown: it covers the version it is asked on, also where Cloudflare's clock runs ahead of the ledger's", async () => {
+    await start();
+    await p.restart(metadata(new Date(p.now() + 30_000).toISOString()));
+    expect((await p.open()).status).toBe(200);
+    await p.act("close");
+    expect(await p.status()).toMatchObject({ on: false, shutdown: p.version.vars.CF_VERSION_METADATA.timestamp });
+    expect((await p.open(TWO)).json).toEqual({ refused: "shut-down" });
+    expect(p.provider.calls).toHaveLength(0);
+  });
+
+  it("shutdown: closing one session by its code shuts nothing else down", async () => {
+    await start();
+    await p.open();
+    await p.open(TWO);
+    expect((await p.act("close", { code: "P1" })).json).toEqual({ closed: ["P1"] });
+    expect(await p.status()).toMatchObject({ on: true, shutdown: null });
+    refusedWith(await p.propose(), "session-closed", 403);
+    expect((await p.propose(TWO)).status).toBe(200);
+  });
+
+  it("shutdown: only a version uploaded after it counts; one uploaded at that very moment does not", async () => {
+    await start();
+    await p.act("close");
+    const at = ms(await shut());
+    await p.restart(metadata(new Date(at).toISOString()));
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+    // The same moment to the microsecond is the same moment; a later one in the same form counts.
+    await p.restart(metadata(new Date(at).toISOString().replace("Z", "999Z")));
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+    await p.restart(metadata(new Date(at + 1).toISOString().replace("Z", "001Z")));
+    expect((await p.open()).status).toBe(200);
+    expect((await p.propose()).status).toBe(200);
+  });
+
+  it("shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open", async () => {
+    await start();
+    const soon = (after) => new Date(p.now() + after).toISOString();
+    const unreadable = {
+      "no binding": { CF_VERSION_METADATA: undefined },
+      "nothing in it": { CF_VERSION_METADATA: {} },
+      text: { CF_VERSION_METADATA: soon(0) },
+      "no time": metadata(null),
+      empty: metadata(""),
+      words: metadata("just now"),
+      "a number": metadata(Date.now()),
+      "a date alone": metadata(soon(0).slice(0, 10)),
+      "no zone": metadata(soon(0).slice(0, -1)),
+      "another zone": metadata(soon(0).replace("Z", "+00:00")),
+      "no such day": metadata("2026-02-31T10:00:00.000Z"),
+      "a time to come": metadata(soon(10 * 60_000)),
+    };
+    for (const [name, vars] of Object.entries(unreadable)) {
+      await p.restart();
+      expect((await p.open()).status, name).toBe(200);
+      await p.restart(vars);
+      expect([name, (await p.propose()).json.error]).toEqual([name, "unavailable"]);
+      expect((await p.open(TWO)).json, name).toEqual({ refused: "unavailable" });
+      expect(await p.status(), name).toMatchObject({ on: false, uploaded: null, sessions: expect.not.arrayContaining([expect.objectContaining({ state: "open" })]) });
+    }
+    expect(p.provider.calls).toHaveLength(0);
+  }, 60_000);
+
+  it("shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded", async () => {
+    await start();
+    const on = p.version;
+    await p.open();
+    await p.restart(OFF);
+    const off = p.uploaded;
+    refusedWith(await p.propose(), "unavailable", 503);
+    expect(await shut()).toBe(off);
+    await p.rollback(on);
+    refusedWith(await p.propose(), "session-closed", 403);
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+    // On again after it was turned off, though before the ledger had seen it off: that version counts.
+    await p.restart(metadata(new Date(ms(off) + 1).toISOString()));
+    refusedWith(await p.propose(), "session-closed", 403);
+    expect((await p.open()).status).toBe(200);
+    expect(p.provider.calls).toHaveLength(0);
+  });
+
+  it("shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off", async () => {
+    const fast = [["ledger.mjs", "const LOOK_EVERY_MS = MINUTE;", "const LOOK_EVERY_MS = 300;"]];
+    await start({ edits: fast });
+    const on = p.version;
+    await p.open();
+    await p.restart(OFF, fast);
+    const off = p.uploaded;
+    await p.request("/", { as: ONE });
+    await new Promise((r) => setTimeout(r, 2500));
+    await p.rollback({ ...on, edits: [] });
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+    expect(await shut()).toBe(off);
+  });
+
+  it("shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it", async () => {
+    await start({ vars: OFF });
+    const older = p.version;
+    await p.restart({});
+    const on = p.version;
+    await p.open();
+    await p.rollback(older);
+    refusedWith(await p.propose(), "unavailable", 503);
+    await p.rollback(on);
+    refusedWith(await p.propose(), "session-closed", 403);
+    expect(await p.status()).toMatchObject({ on: true, shutdown: older.vars.CF_VERSION_METADATA.timestamp });
+  });
+
+  it("shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse", async () => {
+    const worker = (says) => [["worker.mjs", "return { on: hostedWindow(env, now).open, uploaded: uploadedAt(env, now) };", `return ${says};`]];
+    const early = (await start(), p.uploaded);
+    await p.act("close");
+    // The Worker is back at a version from before the shutdown; the ledger still runs one from after it.
+    await p.restart();
+    expect((await p.open()).status).toBe(200);
+    await p.restart({}, worker(`{ on: true, uploaded: ${ms(early)} }`));
+    refusedWith(await p.propose(), "session-closed", 403);
+    // The Worker already runs a version that is off; the ledger does not yet.
+    await p.restart();
+    expect((await p.open()).status).toBe(200);
+    const later = p.now() + 60;
+    await p.restart({}, worker(`{ on: false, uploaded: ${later} }`));
+    refusedWith(await p.propose(), "unavailable", 503);
+    expect(ms(await shut())).toBe(later);
+    // The Worker cannot say: off, and dated now.
+    await p.restart(metadata(new Date(later + 1).toISOString()));
+    expect((await p.open()).status).toBe(200);
+    const before = p.now();
+    await p.restart({}, worker("{ on: true, uploaded: undefined }"));
+    refusedWith(await p.propose(), "unavailable", 503);
+    expect(ms(await shut())).toBeGreaterThanOrEqual(before);
+    expect(p.provider.calls).toHaveLength(0);
+  });
+
+  it("shutdown: a request still running on a version from before it reserves nothing, though it was let in", async () => {
+    const early = (await start(), p.uploaded);
+    await p.act("close");
+    await p.restart();
+    expect((await p.open()).status).toBe(200);
+    // The version is asked for twice: when the request is let in, and when its call is to be reserved. Only the second is old.
+    await p.restart({}, [["worker.mjs", "return { on: hostedWindow(env, now).open, uploaded: uploadedAt(env, now) };", `return { on: true, uploaded: (globalThis.asked = (globalThis.asked ?? 0) + 1) === 2 ? ${ms(early)} : uploadedAt(env, now) };`]]);
+    refusedWith(await p.propose(), "session-closed", 403);
+    expect(p.provider.calls).toHaveLength(0);
+    expect((await p.status()).spent.pilot.totalUsd).toBe(0);
+  });
+
+  it("shutdown: no new call is reserved, and one already sent is still settled at its cost", async () => {
+    await start();
+    await p.open();
+    let release;
+    const gate = new Promise((r) => (release = r));
+    // Only the call already sent waits; one that should never be made would be answered, and seen.
+    p.provider.reply = async () => (p.provider.calls.length === 1 && (await gate), { result: answer() });
+    const sent = p.propose();
+    await expect.poll(() => p.provider.calls.length).toBe(1);
+    await p.act("close");
+    refusedWith(await p.propose(), "session-closed", 403);
+    const { sessions } = await p.status();
+    expect(sessions[0]).toMatchObject({ state: "closed", calls: 1 });
+    expect(sessions[0].usd).toBeGreaterThan(0.04);
+    release();
+    expect((await sent).status).toBe(200);
+    expect(p.provider.calls).toHaveLength(1);
+    expect(await p.status()).toMatchObject({ on: false, paused: false, unclear: [], unchecked: 1 });
+    expect((await p.status()).spent.pilot.totalUsd).toBeCloseTo(ANSWER_USD, 9);
+    expect((await p.act("reconcile", { entries: p.log() })).json).toEqual({ matched: 1, resolved: 0, waiting: 0, findings: [], paused: false });
+  });
+
+  it("shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation", async () => {
+    for (const [reply, error, unclear] of [[{ result: answer({ content: [{ type: "text", text: "Here you are:" }] }) }, "session-closed", 0], [{ reject: { message: "connection reset" } }, "provider-unavailable", 1]]) {
+      await start();
+      await p.open();
+      let release;
+      const gate = new Promise((r) => (release = r));
+      p.provider.reply = async () => (await gate, reply);
+      const sent = p.propose();
+      await expect.poll(() => p.provider.calls.length).toBe(1);
+      await p.act("close");
+      release();
+      const res = await sent;
+      expect([res.json.error, res.json.calls.length]).toEqual([error, 1]);
+      expect(p.provider.calls).toHaveLength(1);
+      const now = await p.status();
+      expect(now.unclear).toHaveLength(unclear);
+      if (unclear) expect(now.spent.pilot.totalUsd).toBeGreaterThan(0.04);
+      else expect(now.spent.pilot.totalUsd).toBeCloseTo(ANSWER_USD, 9);
+      await p.stop();
+    }
+    p = undefined;
+  });
+
+  it("shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself", async () => {
+    await start();
+    await p.act("close");
+    const at = await shut();
+    for (const change of ["DELETE FROM facts WHERE name = 'shutdown'", "UPDATE facts SET value = '0' WHERE name = 'shutdown'", "UPDATE facts SET name = 'other' WHERE name = 'shutdown'", "INSERT OR REPLACE INTO facts VALUES ('shutdown', '0')"]) {
+      await p.restart({}, [["ledger.mjs", "  tend(now, worker) {", `  tend(now, worker) {\n    this.sql.exec("${change}");`]]);
+      expect((await p.open()).status, change).toBeGreaterThanOrEqual(500);
+    }
+    await p.restart();
+    expect(await shut()).toBe(at);
+  });
+
+  it("shutdown: Cloudflare's own kind of version-metadata binding is read by the Worker and by the ledger", async () => {
+    await start({ versionMetadata: "runtime" });
+    const { on, uploaded, worker } = await p.status();
+    expect([on, uploaded]).toEqual([true, expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/)]);
+    expect(worker).toEqual({ on: true, uploaded });
+    expect((await p.open()).status).toBe(200);
+    expect((await p.propose()).status).toBe(200);
+    await p.act("close");
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+  });
+});
+
 describe("H-4: every limit, before the call", () => {
   it("session budget: the call that could pass it is refused, and a smaller one is not", async () => {
     await start();
@@ -236,7 +496,7 @@ describe("H-4: every limit, before the call", () => {
     await start({ edits: [["config.mjs", "session: usd(4)", "session: usd(0.046)"]] });
     await p.open();
     expect((await p.propose()).status).toBe(200);
-    await p.act("close");
+    await p.act("close", { code: "P1" });
     await p.act("reconcile", { entries: p.log() });
     expect((await p.open()).status).toBe(200);
     refusedWith(await p.propose(), "session-budget", 403);
@@ -435,7 +695,7 @@ describe("reconciliation: the ledger against the gateway's own accounting", () =
     await start();
     await p.open();
     await p.propose();
-    await p.act("close");
+    await p.act("close", { code: "P1" });
     expect((await p.open()).json).toEqual({ refused: "unreconciled" });
     expect((await p.act("reconcile", { entries: p.log() })).json).toEqual({ matched: 1, resolved: 0, waiting: 0, findings: [], paused: false });
     expect((await p.open()).status).toBe(200);

@@ -3,8 +3,8 @@
  *
  * Deployment configuration chooses among these and cannot add to them: another model, gateway, price or budget is a
  * reviewed change here. The switch and its end time are versioned with the Worker, so a deploy or a rollback can bring
- * them back; they are necessary and never sufficient. The other half of the permission is a session in the ledger
- * (ledger.mjs), which no version carries.
+ * them back; they are necessary and never sufficient. The rest of the permission is in the ledger (ledger.mjs), which no
+ * version carries: a session, and that this version was uploaded after hosted AI was last shut down.
  */
 
 /** The one hostname this Worker answers, whatever else is routed to it. */
@@ -91,6 +91,22 @@ export function hostedWindow(env, now) {
   if (until <= now) return { open: false, reason: "ended" };
   if (until - now > MAX_WINDOW_MS) return { open: false, reason: "too-long" };
   return { open: true, until };
+}
+
+/** Cloudflare's version-metadata binding (wrangler.composer-pilot.jsonc). Its `timestamp` is when the version was uploaded, which a rollback does not change. */
+export const VERSION_BINDING = "CF_VERSION_METADATA";
+
+const UPLOADED = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d{1,9})?Z$/;
+/** How far Cloudflare's clock for uploads may be ahead of the one here. A time further ahead was not read right. */
+const CLOCKS_DIFFER_MS = 60_000;
+
+/** When this version was uploaded, in whole milliseconds, or undefined when it cannot be read; such a version is off. */
+export function uploadedAt(env, now) {
+  const text = env?.[VERSION_BINDING]?.timestamp;
+  const seconds = typeof text === "string" ? UPLOADED.exec(text)?.[1] : undefined;
+  const at = seconds ? Date.parse(text) : NaN;
+  if (!Number.isFinite(at) || !new Date(at).toISOString().startsWith(seconds)) return undefined;
+  return at <= now + CLOCKS_DIFFER_MS ? at : undefined;
 }
 
 /** The model and gateway this version is set to, or undefined when either is not listed. */

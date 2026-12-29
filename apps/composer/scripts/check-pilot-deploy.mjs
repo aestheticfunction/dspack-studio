@@ -4,7 +4,7 @@
  *
  *   node apps/composer/scripts/check-pilot-deploy.mjs
  *     wrangler.composer-pilot.jsonc is exactly the reviewed configuration: off, one hostname, no other address, the
- *     Worker first, the closed lists' baseline and gateway, the ledger, no log. The public Composer's two configs name
+ *     Worker first, the closed lists' baseline and gateway, the ledger, the version's upload time, no log. The public Composer's two configs name
  *     none of it. The artifact is the experimental build, with no local-only client.
  *
  *   node apps/composer/scripts/check-pilot-deploy.mjs --access=before|after
@@ -20,7 +20,7 @@
  */
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { BASELINE, GATEWAYS, PILOT_HOST } from "../worker/pilot/config.mjs";
+import { BASELINE, GATEWAYS, PILOT_HOST, VERSION_BINDING } from "../worker/pilot/config.mjs";
 import { checkAccess, checkArtifact, readConfig } from "./check-experimental-deploy.mjs";
 import { checkEffectiveConfig } from "./verify-hosted-ai-off.mjs";
 
@@ -42,6 +42,7 @@ export const EXPECTED = Object.freeze({
   vars: { HOSTED_AI: "off", HOSTED_AI_UNTIL: "", HOSTED_MODEL: BASELINE, HOSTED_GATEWAY: GATEWAYS[0] },
   assets: { directory: "./apps/composer/out-experimental", not_found_handling: "404-page", binding: "ASSETS", run_worker_first: true },
   ai: { binding: "AI" },
+  version_metadata: { binding: VERSION_BINDING },
   durable_objects: { bindings: [{ name: "LEDGER", class_name: "PilotLedger" }] },
   migrations: [{ tag: "v1", new_sqlite_classes: ["PilotLedger"] }],
 });

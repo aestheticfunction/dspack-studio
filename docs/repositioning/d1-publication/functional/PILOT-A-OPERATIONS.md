@@ -7,6 +7,14 @@ This gives the commands for the steps the accepted runbook left to the implement
 ([../a7-model-access-assessment/RUNBOOK.md](../a7-model-access-assessment/RUNBOOK.md)). That runbook's preconditions (its section 0), its
 rehearsals and its record-keeping still apply. Where the two differ, this one describes what was built.
 
+**Withdrawn from that runbook: the dashboard's switch as the way to pause or to stop.** Its sections 4, 5 and 7 use it (and 10, by way of 5), and section 7 calls
+it certain. It is not: a rollback can undo it. **To pause, to end a session and in an emergency, use `close`, and see it verified** (sections 4 and 6 here).
+To go on after a pause: `reconcile` until `status` shows `unchecked: 0` and `paused: false`. Until then `open` is refused as `unreconciled`, and the
+gateway can take some minutes to list a call. Then begin again at "Open" in section 4.
+
+**Corrected on 29 December 2026: how hosted AI is shut down** (sections 1, 3, 4, 6, 7 and the new section 9), on the owner's decision of that
+day ([A6-DECISIONS.md](A6-DECISIONS.md), section 52).
+
 ## 1. What decides whether a person can generate
 
 All of these at once. Any one missing, and the request is refused before a model is called.
@@ -14,7 +22,8 @@ All of these at once. Any one missing, and the request is refused before a model
 | | Decided by | Survives a deploy or rollback |
 |---|---|---|
 | Cloudflare Access admits them, and the Worker verifies Access's token itself | Access's policy; `ACCESS_ISSUER`, `ACCESS_AUD` | The policy, yes |
-| The switch is `on` and its end time is ahead, by at most 3 hours | `HOSTED_AI`, `HOSTED_AI_UNTIL` | No. A deploy sets it off; an old `on` has ended |
+| The switch is `on` and its end time is ahead, by at most 3 hours | `HOSTED_AI`, `HOSTED_AI_UNTIL` | No. A deploy sets it off; a rollback brings back what the version had |
+| **This version was uploaded after hosted AI was last shut down** | The ledger, by the operator's `close`; the upload time is Cloudflare's | Yes. A shutdown never moves back, and a rollback does not change when a version was uploaded (on Cloudflare itself: to be shown by section 9) |
 | **Their session is open** | The ledger, by the operator's `open` | Yes. Closed, expired and revoked are final |
 | No call is unexplained | The ledger | Yes |
 | The most the call can cost still fits every limit | The ledger | Yes |
@@ -45,11 +54,16 @@ On the owner's machine, with `cloudflared` installed: `cloudflared access login 
 ```bash
 node apps/composer/scripts/pilot-operator.mjs status
 node apps/composer/scripts/pilot-operator.mjs open --email ADDRESS --code P1 --minutes 90
-node apps/composer/scripts/pilot-operator.mjs close                  # every open session; or --code P1
+node apps/composer/scripts/pilot-operator.mjs close                  # SHUTS HOSTED AI DOWN, and reads that back
+node apps/composer/scripts/pilot-operator.mjs close --code P1        # one session only; nothing is shut down
 node apps/composer/scripts/pilot-operator.mjs revoke --code P1       # that person, for the whole pilot; or --email ADDRESS
 node apps/composer/scripts/pilot-operator.mjs reconcile              # needs CLOUDFLARE_API_TOKEN (AI Gateway: Read) and CLOUDFLARE_ACCOUNT_ID
 node apps/composer/scripts/pilot-operator.mjs end --confirm "end the pilot"
 ```
+
+**`close` without a code is the shutdown.** It ends every open session and records the time in the ledger. No version uploaded up to then can
+be on again, whatever its switch says. The script then asks for `status` and exits 0 only if the ledger holds the shutdown, no session is open
+and the Worker's version no longer counts. If it says NOT SHUT DOWN, repeat it, or stop everyone at Access or the gateway (section 6).
 
 A code is a letter and one or two digits. It stands for the person in every record; the ledger keeps a salted digest of their address and
 never the address. `open --limit-usd 2` gives a session less than its 4 USD; nothing gives it more.
@@ -70,11 +84,16 @@ most 3 hours ahead. **Wait a minute**, until `status` says `on` is true twice in
 `paused` is false. The person reloads Composer. (While the new version spreads, a request may still reach the old one, which is off, and that
 closes every open session for good. It costs nothing, but the session must then be opened again.)
 
+**After a shutdown, hosted AI needs a new version to be on.** Saving the switch in the dashboard is expected to make one (section 9 checks it), and
+each session needs its own end time, so this is the ordinary step above. If `open` is refused as `shut-down`, the version is an older one: save
+the switch again with a new end time. **Any other setting saved there makes a new version too, with the switch as it stands.** So while the switch
+still says `on` (after `close` and before step 2 below, or after a rollback), turn it off before saving anything else.
+
 **During.** `status` shows each session's spending and whether generation is paused. No deploy during a session.
 
-**Close, in this order.** The order matters: a session closed first cannot come back, whatever happens to the switch.
+**Close, in this order.** The ledger's shutdown is the one that lasts. The dashboard's switch comes second, and only once the shutdown is verified.
 
-1. `close`.
+1. `close`, and see it say "Hosted AI has been shut down since …, and no session is open".
 2. In the dashboard: `HOSTED_AI` = `off`.
 3. `check-pilot-deploy.mjs --off`, then `verify-hosted-ai-off.mjs`.
 4. After five minutes: `reconcile`. Record the spending from `status`.
@@ -116,22 +135,45 @@ and a correction in code is then needed; do not accept the findings to go on.
 Access session. In the other order there is a gap: Cloudflare gives 20 to 60 seconds for a revocation to take effect, and a token already
 issued stays valid as a signature until it expires.
 
-**Stop everything.** Any one is enough; do the first you can reach, then the others:
+**Stop everything.** `close`, and see it verified. It is the only shutdown that a rollback cannot undo. (`end` ends the whole pilot, for good.)
 
-1. `close` (or `end`, which is for good).
-2. Dashboard: `HOSTED_AI` = `off`.
-3. Access: empty the policy and revoke all sessions.
-4. The gateway: require provider credentials, or delete it.
+**If the script or the Worker cannot be reached, contain it from outside.** Each of these works by itself, without the Worker and its ledger:
 
-Do not use a rollback as a stop.
+- Access: empty the policy and revoke all sessions.
+- The gateway: require provider credentials. Delete it only if that cannot be done. Its log goes with it, `reconcile` then has nothing to read,
+  and every call not yet compared has to be accepted by name, at its whole reservation. Before step 4 below, make it again, still closed.
+
+**Containment is not a shutdown.** The ledger knows nothing of it, so it holds only while it is in place. **Before anything is resumed, restored
+or rolled back**, bring the ledger up to date, in this order:
+
+1. In Access, admit the operator only. Leave the gateway closed.
+2. `close`, and see it verified. If a new version has to be deployed for this, deploy it with the switch off, as every deploy is.
+3. `status`: a `shutdown` time, `on` false, and no session open.
+4. `reconcile`, until nothing is unclear.
+5. Then open the gateway, then admit the others, then section 4 from its start.
+
+**Two things that are not a shutdown, and must not be used as one:**
+
+- **Turning the switch off in the dashboard, alone. Unsupported.** See the exception in section 7.
+- **A rollback to a version that was off.** It ends the open sessions, and shuts down only what was uploaded before that version. A later
+  version that was on can be restored and counts again, though it still has no session until the operator opens one.
 
 ## 7. Deploys, rollbacks and what they cannot do
 
 - A deploy sets the switch off. It ends open sessions once the ledger sees that, which is at the next request or within a minute.
-- A rollback restores the switch and end time its version had. An end time in the past is off. **It cannot reopen a closed, expired or revoked
-  session, and cannot give back spending.**
-- One gap remains, and closing first avoids it: if the switch is turned off **without** `close`, and a version that is still `on` is
-  restored within about a minute and before anyone makes a request, a session that nobody closed is still open. Its limits still hold.
+- A rollback restores the switch and end time its version had. An end time in the past is off. **After `close`, a version uploaded before it is
+  off, inside its original window too, and the operator cannot open a session on it.** No rollback reopens a closed, expired or revoked
+  session, or gives back spending.
+- A version that cannot show when it was uploaded, or shows a time that cannot be read, is off.
+  A time still to come is off until it arrives. `close` then says NOT SHUT DOWN, and has to be repeated until it is verified.
+- **The accepted exception, for the unsupported procedure only:** the switch is turned off in the dashboard without `close`, and a version still
+  `on` is restored later, inside its window. Two cases:
+  - *A session was open.* The ledger ends it and records a shutdown once it sees the switch off, by a request or by its own check once a minute.
+    If the version is restored before that, the session is still open, inside its limits and until its end time.
+  - *No session was open.* **The ledger records nothing, however long the switch stays off.** The restored version is on again. Nobody can
+    generate, because no ended session comes back, but the operator could open a new session on it.
+- The Worker holds no Cloudflare credential, so it cannot ask what other versions exist. Closing the exception would take one; the owner
+  decided against it.
 - Roll back by version id only: `npx --yes wrangler@4.146.0 rollback <version id> --config wrangler.composer-pilot.jsonc`. Then
   `check-pilot-deploy.mjs --off`.
 - Cloudflare refuses a rollback across a change to the ledger's class. Such a change goes forward only.
@@ -144,7 +186,34 @@ Do not use a rollback as a stop.
 - The operator's own `pilot` sessions count in the day's and the pilot's totals.
 - 18 calls are started in any minute, under the gateway's 20, so that a refusal by the gateway stays rare.
 
-## 9. The benchmark, when the owner authorizes its cost
+## 9. Before any paid call: rehearse the shutdown on Cloudflare itself
+
+**Mandatory, and an acceptance check of the infrastructure. It costs nothing: no prompt is sent.** The shutdown rests on Cloudflare keeping a
+version's upload time when that version is restored. That is what its documentation says; it was not tried, because nothing is deployed. **If any
+line below does not hold, stop: no paid call, no participant, and the owner decides.**
+
+After the first deploy and the settings of section 2. Admit only the operator in Access, and keep the gateway closed (section 6), so that
+nothing can be paid by accident. Note each version's id and its "created" time as Cloudflare lists them (`npx --yes wrangler@4.146.0 versions
+view <version id> --config wrangler.composer-pilot.jsonc`).
+
+| | Do | It must show |
+|---|---|---|
+| 1 | `status` | `uploaded` and `worker.uploaded` are the live version's created time, to the second. Null means the format is not the one expected: stop |
+| 2 | Save the switch `on` in the dashboard, with an end time 90 minutes ahead. Call this version A | A new version id and a new upload time. If saving a setting makes no new version, stop |
+| 3 | `open` for the operator's own address, then `status` | One session open. **Do not generate** |
+| 4 | `close`, then `status` | "Hosted AI has been shut down since …"; `on` false |
+| 5 | Try `open` again, with A still live | Refused: `shut-down` |
+| 6 | Save the switch `off`. This is version B | `status` shows B's upload time |
+| 7 | **Roll back to A by its id**, inside A's 90 minutes | `uploaded` **and** `worker.uploaded` are A's *original* time, not the time of the rollback; `window` is open; `on` is false; the session is closed; `open` is refused as `shut-down`; the page offers no generation |
+| 8 | Save the switch `on` again with a new end time. This is version D | `on` is true, and `open` works. Then `close` |
+| 9 | The unsupported way, once: `on` with a new end time, `open`, then only the switch `off`. Wait two minutes with **no request and no `status`** (`status` looks at the switch itself, and would hide a check that never runs). Roll back to the version that was on. Wait a minute, still without a request. Then `status` | This first `status` already gives the restored version's upload time (if not, repeat the row). The session is closed, `on` is false, and `shutdown` is the `off` version's upload time |
+| 10 | End: `close`, switch `off`, `check-pilot-deploy.mjs --off`, `reconcile` | Off; no call and no cost in the ledger or the gateway's log |
+
+Keep the operator script's outputs with the pilot's records: they hold no address and no credential. From `versions view` note only the id and the created
+time. It also prints the address of whoever made the version, and the Access settings.
+
+## 10. The benchmark, when the owner authorizes its cost
 
 The same ledger holds it, under its own purposes with their own ceilings: `open --purpose benchmark-a` (10 USD) and `benchmark-b` (9 USD), for
-the operator only, with `HOSTED_MODEL` set to the model under test. The harness and its commands: `packages/block-bench/live/README.md`.
+the operator only, with `HOSTED_MODEL` set to the model under test. The harness and its commands: `packages/block-bench/live/README.md`. How the
+plan is read, the usefulness sheet and the cost interval: [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md). Section 9 comes first.

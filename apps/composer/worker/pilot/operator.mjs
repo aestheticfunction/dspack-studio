@@ -19,7 +19,8 @@ function entryOf(row) {
   return { id, at, model: text(row.model, 100), status: number(row.status) ?? 0, cost: number(row.cost), call: text(row.call, 100) };
 }
 
-export async function operatorAct(request, env, act, ledger) {
+/** `version` is what the Worker's own version says; the ledger answers for its own. */
+export async function operatorAct(request, env, act, ledger, version) {
   if (request.method !== "POST" || request.headers.get("x-composer-pilot") !== "operator" || !/^application\/json\s*(;|$)/i.test(request.headers.get("content-type") ?? "")) {
     return json(400, { error: "invalid-request", message: "Use the operator's script." });
   }
@@ -35,7 +36,7 @@ export async function operatorAct(request, env, act, ledger) {
   const answer = async () => {
     switch (act) {
       case "status":
-        return ledger.status();
+        return { ...(await ledger.status()), worker: { on: version.on, uploaded: version.uploaded === undefined ? null : new Date(version.uploaded).toISOString() } };
       case "open": {
         const who = email(body.email);
         if (!who) return { refused: "invalid-request" };

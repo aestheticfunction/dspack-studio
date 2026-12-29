@@ -8,13 +8,15 @@ name: deploy-composer-pilot
 # CLOUDFLARE_API_TOKEN_PILOT, is a secret of the protected composer-pilot environment, for this one Worker. The name is
 # the pilot's own, so that a dispatch before the environment exists finds no secret and refuses.
 #
-# A deploy always leaves hosted AI off. It opens no session and closes none: those are in the ledger, which a deploy does
-# not touch. Turning hosted AI on is the operator's act afterwards, for one session, and never this workflow's.
+# A deploy always leaves hosted AI off. It opens no session, and any left open ends once the ledger sees the switch off.
+# Turning hosted AI on is the operator's act afterwards, for one session, and never this workflow's.
 #
 # The token reaches only the steps that call Cloudflare, never an install or the build, which run third-party code.
 #
 # Rollback: npx --yes wrangler@4.146.0 rollback <version id> --config wrangler.composer-pilot.jsonc
-# A version that was once "on" is off again after its end time, and no rollback reopens a session or gives back spending.
+# A version that was once "on" is off after its end time, and at once after the operator's `close`, which shuts hosted AI
+# down for every version uploaded until then. No rollback reopens a session, undoes a shutdown or gives back spending.
+# A rollback is never the way to shut hosted AI down.
 
 on:
   workflow_dispatch:

@@ -1,0 +1,8 @@
+Read by GET on 29 December 2026. The answers also hold a person's address: only these fields are kept.
+
+GET /accounts/(account)/workers/scripts/dspack-studio-composer/versions/65b2b753-ef1a-4dfd-968e-c93cdfbe9a4f
+   metadata.created_on 2026-11-25T12:54:15.13553Z
+
+GET /accounts/(account)/workers/scripts/dspack-studio-composer/deployments?per_page=100: the deployments of that version
+   2026-11-25T12:54:15.550817Z 62c78b5f-b84b-4ab4-8e86-e0d79f4ea3f0 by wrangler 100% deployment
+   2026-11-25T22:42:38.06743Z 20f8e902-9484-416a-9b0b-86eee9caf62a by api 100% deployment

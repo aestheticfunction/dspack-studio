@@ -4,7 +4,9 @@
  *
  *   node apps/composer/scripts/pilot-operator.mjs status
  *   ... open --email ADDRESS --code P1 --minutes 90 [--purpose pilot] [--limit-usd 4]
- *   ... close [--code P1]                 one session, or all of them; final
+ *   ... close                             SHUTS HOSTED AI DOWN: every session ends, and no version uploaded up to now can be
+ *                                         on again. Then reads the ledger back, and exits 1 unless it is so
+ *   ... close --code P1                   that one session; final, and nothing else is shut down
  *   ... revoke --code P1 | --email ADDRESS   that person, for good
  *   ... reconcile [--accept FINDING]...   compares the ledger with the gateway's own log, and clears only what is named
  *   ... end --confirm "end the pilot"     the whole pilot, for good
@@ -23,6 +25,9 @@ const BASE = `https://${PILOT_HOST}`;
 const API = "https://api.cloudflare.com/client/v4";
 const PER_PAGE = 50;
 const ACTS = ["status", "open", "close", "revoke", "reconcile", "end"];
+
+/** What the operator does about a refusal whose code does not say it. */
+const NEXT = { "shut-down": "this version was uploaded before hosted AI was last shut down, so it stays off. In the dashboard, save the switch again with a new end time, wait a minute, then open" };
 
 const signIn = () => execFileSync("cloudflared", ["access", "token", `-app=${BASE}`], { encoding: "utf8" }).trim();
 
@@ -52,6 +57,17 @@ export async function gatewayLog({ fetchImpl = fetch, token, accountId, since })
   }
 }
 
+/** What still speaks against hosted AI being shut down, by what the ledger and the Worker say after a close(). */
+export function notShutDown({ shutdown, on, worker, sessions } = {}) {
+  const at = Date.parse(shutdown);
+  return [
+    !Number.isFinite(at) && "the ledger has no shutdown on record",
+    on !== false && "the ledger still counts its version as on",
+    worker?.on !== false && !(Date.parse(worker?.uploaded) <= at) && "the Worker answers with a version that is on and was uploaded after the shutdown",
+    !(Array.isArray(sessions) && sessions.every((s) => s.state !== "open")) && "a session is open",
+  ].filter(Boolean);
+}
+
 export async function run(argv, { env = process.env, fetchImpl = fetch, accessToken = signIn, log = console.log } = {}) {
   const [act, ...rest] = argv;
   if (!ACTS.includes(act)) throw new Error(`one of: ${ACTS.join(", ")}`);
@@ -62,7 +78,8 @@ export async function run(argv, { env = process.env, fetchImpl = fetch, accessTo
     const res = await fetchImpl(`${BASE}/api/pilot/${name}`, { method: "POST", redirect: "manual", headers: { "content-type": "application/json", "x-composer-pilot": "operator", "cf-access-token": token }, body: JSON.stringify(body) });
     const answer = await res.json().catch(() => null);
     if (res.ok && answer) return answer;
-    throw new Error(`${name} was refused: ${answer?.refused ?? answer?.error ?? `${res.status}, and no answer from the pilot's Worker`}`);
+    const code = answer?.refused ?? answer?.error ?? `${res.status}, and no answer from the pilot's Worker`;
+    throw new Error(`${name} was refused: ${code}${NEXT[code] ? `: ${NEXT[code]}` : ""}`);
   };
   const body = {
     status: {},
@@ -74,7 +91,12 @@ export async function run(argv, { env = process.env, fetchImpl = fetch, accessTo
   if (act !== "reconcile") {
     const answer = await ask(act, body);
     log(JSON.stringify(answer, null, 2));
-    return 0;
+    if (act !== "close" || values.code !== undefined) return 0;
+    const now = await ask("status", {});
+    const problems = notShutDown(now);
+    if (problems.length > 0) log(`NOT SHUT DOWN: ${problems.join("; ")}. Run close again, or stop everyone at Access or at the gateway.`);
+    else log(`Hosted AI has been shut down since ${now.shutdown}, and no session is open. Now turn the switch off in the dashboard too.`);
+    return problems.length > 0 ? 1 : 0;
   }
   const { logsSince } = await ask("status", {});
   const entries = await gatewayLog({ fetchImpl, token: env.CLOUDFLARE_API_TOKEN, accountId: env.CLOUDFLARE_ACCOUNT_ID, since: logsSince });

@@ -1,8 +1,9 @@
 /**
  * The pilot Worker in the local Worker runtime (workerd, through miniflare): the shipped modules, a real Durable Object
  * with its state on disk, and tokens signed by a key the test made and published at the team's own key address, so they
- * are verified by the code a deployment would run. `restart` is a deployment, or a rollback: other configuration, or
- * other code, over the same state. Nothing leaves this machine.
+ * are verified by the code a deployment would run. `restart` is a deployment: other configuration, or other code, over
+ * the same state, as a version uploaded then. `rollback` is an earlier version's again, with the upload time it had.
+ * Nothing leaves this machine.
  */
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -64,16 +65,33 @@ export const answer = (over = {}) => ({ model: "claude-haiku-4-5-20251001", stop
 export const ANSWER_USD = (1000 * 1 + 500 * 5) * 1.05 / 1e6;
 export const REQUEST = { system: "s", messages: [{ role: "user", content: "a form" }], jsonSchema: { type: "object" } };
 
-export async function pilot({ vars = {}, edits = [], entry = process.env.PILOT_ENTRY ?? "entry.mjs" } = {}) {
+/** `versionMetadata` "runtime": the runtime's own version-metadata binding, in place of the one the tests can set. */
+export async function pilot({ vars = {}, edits = [], entry = process.env.PILOT_ENTRY ?? "entry.mjs", versionMetadata } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "pilot-"));
   const calls = [];
   const logs = [];
   const provider = { calls, reply: () => ({ result: answer() }), keys: () => JWKS };
   let offset = 0;
   let mf;
+  /** The version now running: what it was given, and the metadata Cloudflare would give it. */
+  let version;
 
   const boot = async (nextVars, nextEdits) => {
     const contents = await bundle(entry, nextEdits, { platform: "neutral", external: ["node:*", "cloudflare:*"] });
+    const metadata = { id: crypto.randomUUID(), tag: "", timestamp: new Date(now()).toISOString() };
+    const bindings = {
+      HOSTED_AI: "on",
+      HOSTED_AI_UNTIL: until(2 * HOUR),
+      HOSTED_MODEL: HAIKU,
+      HOSTED_GATEWAY: "composer-pilot-a",
+      ACCESS_ISSUER: ISSUER,
+      ACCESS_AUD: AUD,
+      PILOT_OPERATOR: OPERATOR,
+      ...(versionMetadata === "runtime" ? {} : { CF_VERSION_METADATA: metadata }),
+      ...nextVars,
+    };
+    for (const name of Object.keys(bindings)) if (bindings[name] === undefined) delete bindings[name];
+    version = { vars: bindings, edits: nextEdits };
     mf = new Miniflare(
       convertV4MiniflareOptions({
         modules: [{ type: "ESModule", path: "pilot.mjs", contents }],
@@ -82,16 +100,8 @@ export async function pilot({ vars = {}, edits = [], entry = process.env.PILOT_E
         durableObjects: { LEDGER: { className: "PilotLedger", useSQLite: true } },
         resourcePersistencePath: dir,
         handleStructuredLogs: (line) => logs.push(line),
-        bindings: {
-          HOSTED_AI: "on",
-          HOSTED_AI_UNTIL: until(2 * HOUR),
-          HOSTED_MODEL: HAIKU,
-          HOSTED_GATEWAY: "composer-pilot-a",
-          ACCESS_ISSUER: ISSUER,
-          ACCESS_AUD: AUD,
-          PILOT_OPERATOR: OPERATOR,
-          ...nextVars,
-        },
+        bindings,
+        ...(versionMetadata === "runtime" ? { versionMetadata: "CF_VERSION_METADATA" } : {}),
         outboundService: async (request) => {
           if (request.url === `${ISSUER}/cdn-cgi/access/certs`) return new Response(provider.keys(), { headers: { "content-type": "application/json" } });
           if (request.url !== "https://provider.test/run") return new Response("no such place", { status: 599 });
@@ -140,7 +150,16 @@ export async function pilot({ vars = {}, edits = [], entry = process.env.PILOT_E
       offset += ms;
       await mf.dispatchFetch(HOST, { headers: { "x-test-clock": String(offset) } });
     },
-    /** A deployment or a rollback: this configuration and code from now on, the ledger as it was. */
+    /** The version now running, to roll back to later; and when it was uploaded. */
+    get version() {
+      return version;
+    },
+    get uploaded() {
+      return version.vars.CF_VERSION_METADATA.timestamp;
+    },
+    /** A rollback: an earlier version exactly as it was, its settings, its end time and its upload time included. */
+    rollback: (to) => self.restart(to.vars, to.edits),
+    /** A deployment: this configuration and code from now on, uploaded now, the ledger as it was. */
     async restart(nextVars = vars, nextEdits = edits) {
       await mf.dispose();
       await boot(nextVars, nextEdits);

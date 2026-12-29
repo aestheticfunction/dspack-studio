@@ -8,8 +8,8 @@
 //
 // apps/composer/scripts/check-pilot-deploy.mjs holds this file to exactly these values:
 // - Every deploy sets hosted AI off, with no end time. The operator turns it on for one session, in the dashboard, and
-//   the end time turns it off by itself. Even on, nobody can generate without a session in the ledger, which no
-//   version, deploy or rollback carries.
+//   the end time turns it off by itself. Even on, nobody can generate without a session in the ledger, and no version
+//   uploaded before the ledger was last shut down can be on: no version, deploy or rollback carries either.
 // - One hostname. No workers.dev address, no preview address, on either the Worker or the custom domain; the Worker
 //   also refuses every other hostname itself.
 // - The Worker answers first for everything, assets included, so nothing is served to a person it has not verified.
@@ -44,6 +44,8 @@
     "run_worker_first": true
   },
   "ai": { "binding": "AI" },
+  // When this version was uploaded, by Cloudflare's own record: what the ledger compares with its last shutdown.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   // The spending ledger: one Durable Object with its own SQLite storage, outside every version.
   "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "PilotLedger" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PilotLedger"] }]

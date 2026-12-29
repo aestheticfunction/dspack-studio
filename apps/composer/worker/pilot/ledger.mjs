@@ -6,6 +6,8 @@
  * only after its whole worst case has been written down.
  *
  *   a session   open -> closed | expired        and never back (a trigger in the database refuses it)
+ *   a shutdown  recorded by close(), or when the switch is seen off with a session open: no version uploaded up to then
+ *               can be on again, and the time recorded never moves back (the same)
  *   a call      reserved -> settled             the provider's report proves its cost
  *                        -> held                it does not: the reservation stands and all generation stops
  *               held, or reserved past its time -> resolved, only by reconcile()
@@ -13,7 +15,7 @@
  * It stores no address, no request and no answer. A person is a salted digest and the code the operator gave them.
  */
 import { DurableObject } from "cloudflare:workers";
-import { CALLS_PER_MINUTE, DAY_MS, MAX_WINDOW_MS, MODELS, PURPOSES, hostedTarget, hostedWindow, modelFor, purposeFor } from "./config.mjs";
+import { CALLS_PER_MINUTE, DAY_MS, MAX_WINDOW_MS, MODELS, PURPOSES, hostedTarget, hostedWindow, modelFor, purposeFor, uploadedAt } from "./config.mjs";
 import { billed, boundNanos, loggedNanos, priceNanos } from "./cost.mjs";
 
 const SCHEMA = `
@@ -35,6 +37,9 @@ CREATE TRIGGER IF NOT EXISTS session_never_grows BEFORE UPDATE ON sessions WHEN 
 CREATE TRIGGER IF NOT EXISTS revoked_is_final BEFORE UPDATE ON people WHEN OLD.revoked_at IS NOT NULL AND NEW.revoked_at IS NULL BEGIN SELECT RAISE(ABORT, 'a revoked person stays revoked'); END;
 CREATE TRIGGER IF NOT EXISTS person_is_not_replaced BEFORE INSERT ON people WHEN EXISTS (SELECT 1 FROM people WHERE person = NEW.person OR code = NEW.code) BEGIN SELECT RAISE(ABORT, 'a revoked person stays revoked'); END;
 CREATE TRIGGER IF NOT EXISTS person_is_kept BEFORE DELETE ON people BEGIN SELECT RAISE(ABORT, 'people are kept'); END;
+CREATE TRIGGER IF NOT EXISTS shutdown_is_not_replaced BEFORE INSERT ON facts WHEN NEW.name = 'shutdown' AND EXISTS (SELECT 1 FROM facts WHERE name = 'shutdown' AND CAST(value AS INTEGER) > CAST(NEW.value AS INTEGER)) BEGIN SELECT RAISE(ABORT, 'a shutdown never moves back'); END;
+CREATE TRIGGER IF NOT EXISTS shutdown_never_moves_back BEFORE UPDATE ON facts WHEN OLD.name = 'shutdown' AND (NEW.name <> 'shutdown' OR CAST(NEW.value AS INTEGER) < CAST(OLD.value AS INTEGER)) BEGIN SELECT RAISE(ABORT, 'a shutdown never moves back'); END;
+CREATE TRIGGER IF NOT EXISTS shutdown_is_kept BEFORE DELETE ON facts WHEN OLD.name = 'shutdown' BEGIN SELECT RAISE(ABORT, 'a shutdown is kept'); END;
 CREATE TRIGGER IF NOT EXISTS call_is_not_replaced BEFORE INSERT ON calls WHEN EXISTS (SELECT 1 FROM calls WHERE id = NEW.id) BEGIN SELECT RAISE(ABORT, 'calls are kept'); END;
 CREATE TRIGGER IF NOT EXISTS call_is_kept BEFORE DELETE ON calls BEGIN SELECT RAISE(ABORT, 'calls are kept'); END;
 `;
@@ -56,6 +61,7 @@ const BREACHES = ["other-model", "over-bound", "other-billing"];
 const HOLDS = ["provider-error", "timeout", "usage-missing", "model-not-named", ...BREACHES];
 
 const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+const iso = (ms) => (ms ? new Date(ms).toISOString() : null);
 
 export class PilotLedger extends DurableObject {
   constructor(ctx, env) {
@@ -95,12 +101,33 @@ export class PilotLedger extends DurableObject {
     this.sql.exec(`UPDATE sessions SET state = 'closed', ended_at = ?, ended_by = ? WHERE state = 'open' AND ${where}`, now, by, ...values);
   }
 
-  /** Brings the sessions up to date: past their time, or seen with the switch off, they end, and stay ended. */
-  tend(now, workerOn = true) {
+  /** When hosted AI was last shut down; 0 before it ever was. */
+  shutdown() {
+    return Number(this.fact("shutdown") ?? 0);
+  }
+
+  /** Shuts hosted AI down for every version uploaded up to `at`, for good. A later shutdown on record stands. */
+  shutDown(at) {
+    if (at > this.shutdown()) this.setFact("shutdown", String(at));
+  }
+
+  /**
+   * Brings the sessions up to date: past their time, or without a version that counts, they end, and stay ended.
+   *
+   * A version counts when its switch is on and it was uploaded after the last shutdown. During a deployment the Worker
+   * and this ledger can run different ones (`worker` is the Worker's, where a request brought it), and both must count.
+   * One that is off, or cannot show when it was uploaded, seen while a session is open, is itself a shutdown: dated by
+   * its upload, because a version turned on after it, before anyone looked, was meant to be on.
+   */
+  tend(now, worker) {
     this.sql.exec("UPDATE sessions SET state = 'expired', ended_at = ?, ended_by = 'time' WHERE state = 'open' AND expires_at <= ?", now, now);
-    const on = workerOn && hostedWindow(this.env, now).open && hostedTarget(this.env) !== undefined;
-    if (!on) this.endOpen(now, "switch-off");
-    return on;
+    const own = { on: hostedWindow(this.env, now).open && hostedTarget(this.env) !== undefined, uploaded: uploadedAt(this.env, now) };
+    const versions = worker ? [own, worker] : [own];
+    const off = versions.filter((v) => !v.on || v.uploaded === undefined);
+    if (off.length > 0 && this.one("SELECT 1 AS yes FROM sessions WHERE state = 'open' LIMIT 1")) this.shutDown(Math.max(...off.map((v) => v.uploaded ?? now)));
+    const counts = off.length === 0 && versions.every((v) => v.uploaded > this.shutdown());
+    if (!counts) this.endOpen(now, "switch-off");
+    return { on: off.length === 0, counts, uploaded: own.uploaded };
   }
 
   /** Whether the pilot is over: ended by the operator, or past its days from the first participant's session. */
@@ -116,8 +143,9 @@ export class PilotLedger extends DurableObject {
     return this.one("SELECT 1 AS yes FROM findings LIMIT 1") !== undefined || this.one("SELECT 1 AS yes FROM calls WHERE state = 'held' OR (state = 'reserved' AND lapses_at <= ?) LIMIT 1", now) !== undefined;
   }
 
-  standing(person, now, workerOn) {
-    if (!this.tend(now, workerOn)) return { refused: "unavailable" };
+  standing(person, now, version) {
+    // On, but shut down: no session is open now, and what follows says why this person has none.
+    if (!this.tend(now, version).on) return { refused: "unavailable" };
     if (this.over(now)) return { refused: "pilot-ended" };
     if (this.one("SELECT revoked_at FROM people WHERE person = ?", person)?.revoked_at) return { refused: "revoked" };
     const session = this.one("SELECT * FROM sessions WHERE person = ? ORDER BY id DESC LIMIT 1", person);
@@ -131,19 +159,19 @@ export class PilotLedger extends DurableObject {
 
   // --- For a participant's request ---
   /** Whether this person may generate now, and until when; decides nothing about money. */
-  async may({ who, on }) {
+  async may({ who, version }) {
     const person = await this.digest(who);
     return this.atomically((now) => {
-      const { refused, session } = this.standing(person, now, on);
+      const { refused, session } = this.standing(person, now, version);
       return refused ? { refused } : { model: session.model, until: session.expires_at };
     });
   }
 
   /** Reserves the most one call can cost, or says which rule refuses it. Nothing is sent before this returns an id. */
-  async reserve({ who, on, model, bound }) {
+  async reserve({ who, version, model, bound }) {
     const person = await this.digest(who);
     return this.atomically((now) => {
-      const { refused, session } = this.standing(person, now, on);
+      const { refused, session } = this.standing(person, now, version);
       if (refused) return { refused };
       if (model !== session.model || !Number.isSafeInteger(bound) || bound < 1) return { refused: "unavailable" };
       if (this.one("SELECT COUNT(*) AS n FROM calls WHERE session IS NOT NULL AND reserved_at > ?", now - MINUTE).n >= CALLS_PER_MINUTE) return { refused: "rate-limited" };
@@ -201,7 +229,9 @@ export class PilotLedger extends DurableObject {
       if (!terms || !CODE.test(code ?? "") || !Number.isSafeInteger(minutes) || minutes < 1 || minutes * MINUTE > MAX_WINDOW_MS) return { refused: "invalid-request" };
       const limit = limitUsd === undefined ? terms.session : Math.round(limitUsd * 1e9);
       if (!Number.isSafeInteger(limit) || limit <= 0 || limit > terms.session) return { refused: "invalid-request" };
-      if (!this.tend(now)) return { refused: "unavailable" };
+      const { on, counts } = this.tend(now);
+      if (!on) return { refused: "unavailable" };
+      if (!counts) return { refused: "shut-down" };
       const { model } = hostedTarget(this.env);
       if (this.over(now, purpose)) return { refused: "pilot-ended" };
       if (this.stopped(now)) return { refused: "paused" };
@@ -227,13 +257,18 @@ export class PilotLedger extends DurableObject {
     return answer;
   }
 
-  /** Ends one person's session by code, or every open one. */
+  /**
+   * Ends one person's session by code. Without a code it shuts hosted AI down: every open session ends, and no version
+   * uploaded up to now can be on again, so neither a rollback nor any setting brings back what was on.
+   */
   async close({ code } = {}) {
     return this.atomically((now) => {
+      if (code === undefined) this.shutDown(Math.max(now, uploadedAt(this.env, now) ?? now));
       const open = this.all("SELECT p.code, s.person FROM sessions s JOIN people p ON p.person = s.person WHERE s.state = 'open'").filter((s) => code === undefined || s.code === code);
       for (const s of open) this.endOpen(now, "operator", "person = ?", s.person);
-      this.note(now, "close", { closed: open.map((s) => s.code) });
-      return { closed: open.map((s) => s.code) };
+      const closed = { closed: open.map((s) => s.code), ...(code === undefined ? { shutdown: iso(this.shutdown()) } : {}) };
+      this.note(now, "close", closed);
+      return closed;
     });
   }
 
@@ -341,13 +376,13 @@ export class PilotLedger extends DurableObject {
   /** Everything the operator needs and nothing that identifies a person beyond their code. */
   async status() {
     return this.atomically((now) => {
-      const on = this.tend(now);
+      const { counts: on, uploaded } = this.tend(now);
       const spend = (purpose, where = "1 = 1", ...values) => this.one(`SELECT COALESCE(SUM(nanos), 0) AS n FROM calls WHERE purpose IN (?, '*') AND ${where}`, purpose, ...values).n / 1e9;
       const unchecked = this.one("SELECT COUNT(*) AS n, MIN(reserved_at) AS since FROM calls WHERE checked_at IS NULL");
       const reconciled = Number(this.fact("reconciled") ?? 0);
       const since = Math.min(reconciled - 60 * MINUTE, (unchecked.since ?? Infinity) - LOG_DELAY_MS);
       return {
-        now, on, window: hostedWindow(this.env, now), target: hostedTarget(this.env) ?? null, ended: this.over(now), paused: this.stopped(now),
+        now, on, shutdown: iso(this.shutdown()), uploaded: iso(uploaded), window: hostedWindow(this.env, now), target: hostedTarget(this.env) ?? null, ended: this.over(now), paused: this.stopped(now),
         findings: this.all("SELECT key FROM findings ORDER BY key").map((f) => f.key),
         unclear: this.all("SELECT id, why, state, nanos / 1e9 AS usd FROM calls WHERE state = 'held' OR (state = 'reserved' AND lapses_at <= ?)", now),
         unchecked: unchecked.n, logsSince: Math.max(0, since),

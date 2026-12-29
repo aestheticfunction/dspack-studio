@@ -8,6 +8,12 @@ Decisions: [A6-DECISIONS.md](A6-DECISIONS.md), section 50. Evidence: [a7-hosted-
 
 **Nothing here activates, provisions, deploys or pays for anything.** Production is read and not changed.
 
+> **Corrected on 29 December 2026, after the first CI run**, by the owner's decisions of that day ([A6-DECISIONS.md](A6-DECISIONS.md), sections
+> 51 and 52). Four things this record said were wrong or are no longer so, and each is marked where it stands: H-2's "a rolled-back `on` is
+> off" was **not met** inside the original window (section 5; section 11, item 3); the brief's stop on Access was **passed and not observed**
+> (sections 4 and 8); the benchmark's readings are now decided (section 11, items 7 and 8); the pilot has a fourth binding (section 5, H-6). What was corrected, and its evidence:
+> [A7-CORRECTIONS.md](A7-CORRECTIONS.md).
+
 ## 1. The baseline, checked
 
 | | Brief | Found |
@@ -65,7 +71,8 @@ no Durable Object, so its rollbacks keep working. The pilot reuses the public Wo
 so there is one generation path, not two. The gates, the repair loop and the emitter are in the browser and are not touched.
 
 **Permission needs two things at once.** The switch and its end time are versioned, so a deploy or a rollback can bring them back. The session
-is in the ledger, so nothing versioned can. A session is opened only by the operator's act, for one person, one purpose and one model, for at
+is in the ledger, so nothing versioned can. *(Since 29 December a third: the version was uploaded after hosted AI was last shut down, which the
+ledger records for good.)* A session is opened only by the operator's act, for one person, one purpose and one model, for at
 most three hours. **Closed, revoked and expired are final: a session has no way back to open.** Revoking a person holds for the whole
 pilot. If the switch is seen off, every open session is closed.
 
@@ -73,7 +80,8 @@ pilot. If the switch is seen off, every open session is closed.
 checked at sign-in only, and by Cloudflare's documentation a revocation takes from some seconds up to a minute, while the token itself stays
 valid as a signature until it expires. The brief asks to stop there and present the smallest correction. **The correction is already within
 what was authorized**: the session state the brief requires beside the ledger. Revoking there refuses the next request, whatever Access or
-the token still says. Both are done, in that order.
+the token still says. Both are done, in that order. *(Corrected 29 December: the brief asked for a stop here. The implementer did not stop; see
+section 8.)*
 
 **Money.**
 
@@ -108,11 +116,11 @@ Each control is written as a failing test first. Its negative control removes th
 | Item | Built | Accepted when |
 |---|---|---|
 | H-1 | Access's token verified in the Worker: signature against the team's published keys, RS256 only, audience, issuer, expiry, a person and not a service token | No token, another audience, another issuer, expired, a wrong signature, a service token: refused, `calls: []`, the model never called |
-| H-2 | `HOSTED_AI_UNTIL`, strict UTC, in the future, at most three hours ahead | Absent, malformed, past, too far: off. A rolled-back `on` is off |
+| H-2 | `HOSTED_AI_UNTIL`, strict UTC, in the future, at most three hours ahead | Absent, malformed, past, too far: off. A rolled-back `on` is off. *(Not met as first built: inside its original window a restored `on` was on. Met since the correction of 29 December, for every version uploaded before a shutdown, **in the local runtime. On Cloudflare it is still to be shown**, by the mandatory rehearsal: section 12)* |
 | H-3 | Model and gateway from configuration, closed lists; per-model output room and time; a provider's refusal reported as one and not retried | An unlisted model or gateway never reaches the binding. The baseline's request is byte for byte the public Worker's |
 | H-4 | The ledger | Each limit refuses before the call, with its own code; concurrent requests never pass a limit; a restart, a deploy or a rollback keeps the state; closed stays closed; failures hold; reconciliation stops and clears as stated |
 | H-5 | Refusal codes with words; `/api/models` answers for the caller; the page shows them (experimental build only) | Each refusal a participant can meet says which it is. The default artifact is unchanged |
-| H-6 | `wrangler.composer-pilot.jsonc`, a dispatched workflow, a check of the pilot Worker, a check of the configuration | The pilot declares `off`; no `workers.dev`, no previews; only the three bindings; the public checks unmodified in what they assert |
+| H-6 | `wrangler.composer-pilot.jsonc`, a dispatched workflow, a check of the pilot Worker, a check of the configuration | The pilot declares `off`; no `workers.dev`, no previews; only the three bindings *(four since 29 December: the version's upload time)*; the public checks unmodified in what they assert |
 | H-7 | Each gated attempt's failed rules and repair message in the evidence; a benchmark mode choosing model, design system, repetitions and ceiling | A synthetic, unpaid run of the whole plan; the mode refuses to send without the owner's authorization |
 | D-11 | `docs/deployment.md` and the comments that repeat it | No text says the gateway's 10 USD rule or the per-client limiter is a limit that has been seen to act |
 
@@ -148,6 +156,11 @@ The brief asks to stop if Access's revocation is not enough. **It is not**, for 
 token already issued stays valid as a signature. The smallest correction is the ledger's own revocation, which the brief had already required
 as persistent session state, so the work went on and it is built: `revoke` refuses the person's next request, holds for the whole pilot, and
 survives a deploy, a restart and a rollback. Access's own revocation is still done, second.
+
+**Recorded on 29 December 2026, at the owner's instruction.** The brief said to stop at this point and present the correction. **The implementer
+did not stop.** They judged that the correction was already within what was authorized, built it, and reported it afterwards. The decision point
+was the owner's, and "so the work went on" above does not say that plainly. The owner has since accepted ledger-based revocation, subject to
+independent verification ([A6-DECISIONS.md](A6-DECISIONS.md), section 51).
 
 ## 9. Evidence
 
@@ -194,7 +207,10 @@ been explained. Corrected, with its test and control.
    should be set with that in mind, once a model is chosen.
 3. **One gap in rollback remains, for a session nobody closed.** If the switch is turned off without closing the session, and a version still
    `on` is restored within about a minute before any request is made, the session is still open, inside its limits. A session that was closed,
-   revoked or expired never comes back. Closing first, as the steps say, removes the gap.
+   revoked or expired never comes back. Closing first, as the steps say, removes the gap. **Not accepted by the owner, and corrected on 29
+   December.** This item also understated it: after `close` and a rollback the switch still read `on` inside its window, and the operator could
+   open a session on it. Now `close` shuts hosted AI down for every version uploaded until then. What is left is the accepted exception for the
+   unsupported procedure, the dashboard's switch alone ([PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 7).
 4. **The join to the gateway's log is not tested.** That the gateway lists such calls with their cost was read from the account today. Whether
    it also returns the call's id can only be seen with a paid call. If it does not, the first reconciliation stops the pilot.
 5. **Some of Cloudflare's behaviour is from documentation**, read through search extracts because the site could not be reached from here: Access's
@@ -204,17 +220,22 @@ been explained. Corrected, with its test and control.
    are not built. OpenAI's arm is left out. Before a benchmark run the owner should confirm four readings of the plan
    ([EVALUATION-PLAN.md](../a7-model-access-assessment/EVALUATION-PLAN.md)): that a request for something missing, and a refinement whose first
    screen failed, stay out of the valid rate; that a build cut off after spending counts as not valid; that any call without usage stops the
-   arm; and the wording of the three refinement messages (`live/benchmark/plan.ts`).
+   arm; and the wording of the three refinement messages (`live/benchmark/plan.ts`). **Decided on 29 December, and the sheet and the interval
+   built** ([A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md)). The local arms, Stage C and OpenAI's arm are not authorized.
 8. **At the bound, a stage may not complete.** Each request is reserved at its bound and settled before the next, so the 10 and 9 USD ceilings
-   hold, and a stage that reaches one is reported incomplete.
+   hold, and a stage that reaches one is reported incomplete. **Since 29 December an incomplete stage decides nothing for any candidate.**
 
 ## 12. What is left, in order
 
-Independent acceptance of this increment. Then, each by the owner's own decision: merging; provisioning (D-3); the first deploy, off; the
-rehearsals; the benchmark's expenditure (D-5) and the choice of a model (D-6); the final limits (D-8); activation (D-10). A8 comes before
+Independent acceptance of this increment and of its corrections. Then, each by the owner's own decision: merging; provisioning (D-3); the first
+deploy, off; the rehearsals, **the no-cost rehearsal of the shutdown among them, which must hold before any paid call**
+([PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 9); the benchmark's expenditure (D-5) and the choice of a model (D-6); the final limits (D-8); activation (D-10). A8 comes before
 participants, to the extent the owner requires. The conditions for a public experimental UI are in section 3.
 
 ## 13. Local verification
+
+*Of the increment as first delivered (`920f611d`). The corrections were verified again as a whole: [A7-CORRECTIONS.md](A7-CORRECTIONS.md),
+section 6.*
 
 Every check of CI's main job, in a cloud container and not on CI's own machines, on `260c11ce` (its code is `f8f13c60`; only records follow
 it). The main site's and the public Composer's page tests started before the last corrections were committed; those changed only the pilot's

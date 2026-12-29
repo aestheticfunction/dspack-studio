@@ -13,7 +13,7 @@
 import { blocksBetaFor } from "../blocks-beta.mjs";
 import { callModel, failed, json, readProposal, refuse, written } from "../propose.mjs";
 import { accessConfigured, isOperator, personOf } from "./access.mjs";
-import { PILOT_HOST, hostedTarget, hostedWindow, modelFor } from "./config.mjs";
+import { PILOT_HOST, hostedTarget, hostedWindow, modelFor, uploadedAt } from "./config.mjs";
 import { inputBound } from "./cost.mjs";
 import { operatorAct } from "./operator.mjs";
 import { REFUSALS, refusal } from "./refusals.mjs";
@@ -21,6 +21,12 @@ import { REFUSALS, refusal } from "./refusals.mjs";
 const refused = (code) => refuse(REFUSALS[code].status, refusal(code));
 /** One ledger for the pilot: every request meets the same one, so every limit is one count. */
 export const ledgerOf = (env) => env.LEDGER.get(env.LEDGER.idFromName("pilot-a"));
+
+/** What this Worker's own version says: whether its switch is on, and when it was uploaded. The ledger judges both. */
+function versionOf(env) {
+  const now = Date.now();
+  return { on: hostedWindow(env, now).open, uploaded: uploadedAt(env, now) };
+}
 
 /** A provider call this Worker did not make: the ledger refused it, or the model had already declined the request. */
 class NotSent extends Error {
@@ -59,7 +65,7 @@ function meteredAi(env, { who, model, gateway }) {
       if (declined) throw new NotSent("declined");
       const bound = inputBound(model, input);
       if (bound === undefined || !wellFormed(input.messages)) throw new NotSent("invalid-request");
-      const { id, refused: code } = await ledger.reserve({ who, on: hostedWindow(env, Date.now()).open, model, bound });
+      const { id, refused: code } = await ledger.reserve({ who, version: versionOf(env), model, bound });
       if (!id) throw new NotSent(code ?? "unavailable");
       if (ended) {
         await ledger.hold({ id, why: ended });
@@ -97,7 +103,7 @@ async function propose(request, env, who) {
   if (request.method !== "POST") return refuse(405, { error: "method-not-allowed", message: "This endpoint accepts POST only." });
   const target = hostedTarget(env);
   // Asked even when this version is off, so that a session seen with the switch off ends there and then.
-  const { refused: code } = await ledgerOf(env).may({ who, on: hostedWindow(env, Date.now()).open });
+  const { refused: code } = await ledgerOf(env).may({ who, version: versionOf(env) });
   if (code || !target || !env.AI) return refused(code ?? "unavailable");
   const read = await readProposal(request);
   if (read.refused) return read.refused;
@@ -126,7 +132,7 @@ const usageOf = ([call]) => (call ? { inputTokens: call.inputTokens, outputToken
 
 async function models(env, who) {
   const blocks = blocksBetaFor(env);
-  const { refused: code, model, until } = await ledgerOf(env).may({ who, on: hostedWindow(env, Date.now()).open });
+  const { refused: code, model, until } = await ledgerOf(env).may({ who, version: versionOf(env) });
   const hosted = code || !env.AI ? { available: false, ...refusal(code ?? "unavailable") } : { available: true, model, label: modelFor(model).label, until };
   return json(200, { models: hosted.available ? ["scripted", "hosted-ai"] : ["scripted"], ...(blocks === undefined ? {} : { blocks }), hosted });
 }
@@ -150,6 +156,6 @@ export async function pilotFetch(request, env, ctx) {
     return work;
   }
   if (url.pathname === "/api/models") return models(env, who);
-  if (url.pathname.startsWith("/api/pilot/") && isOperator(who, env)) return operatorAct(request, env, url.pathname.slice("/api/pilot/".length), ledgerOf(env));
+  if (url.pathname.startsWith("/api/pilot/") && isOperator(who, env)) return operatorAct(request, env, url.pathname.slice("/api/pilot/".length), ledgerOf(env), versionOf(env));
   return notFound();
 }

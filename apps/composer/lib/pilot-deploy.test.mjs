@@ -9,7 +9,7 @@ import { build } from "esbuild";
 import { afterEach, describe, expect, it } from "vitest";
 import { checkConfigs, readConfig } from "../scripts/check-experimental-deploy.mjs";
 import { FILE, SCRIPT, checkPilotAccess, checkPilotConfig } from "../scripts/check-pilot-deploy.mjs";
-import { gatewayLog, rowOf, run } from "../scripts/pilot-operator.mjs";
+import { gatewayLog, notShutDown, rowOf, run } from "../scripts/pilot-operator.mjs";
 import * as verify from "../scripts/verify-hosted-ai-off.mjs";
 import { ANSWER_USD, HOST, ONE, OPERATOR, pilot as startPilot } from "../worker/pilot/test/harness.mjs";
 
@@ -42,6 +42,8 @@ describe("the pilot's configuration", () => {
     ["serves assets before the Worker has seen who asks", (c) => ({ ...c, assets: { ...c.assets, run_worker_first: ["/api/*"] } }), "assets"],
     ["keeps a request log, which holds addresses", (c) => ({ ...c, observability: { enabled: true } }), "observability"],
     ["forgets the dashboard's variables", (c) => ({ ...c, keep_vars: false }), "keep_vars"],
+    ["cannot tell when it was uploaded", ({ version_metadata: _m, ...c }) => c, "version_metadata"],
+    ["gives its upload time another name", (c) => ({ ...c, version_metadata: { binding: "VERSION" } }), "version_metadata"],
     ["drops the ledger", ({ durable_objects: _d, ...c }) => c, "durable_objects"],
     ["deletes the ledger", (c) => ({ ...c, migrations: [...c.migrations, { tag: "v2", deleted_classes: ["PilotLedger"] }] }), "migrations"],
     ["adds an environment", (c) => ({ ...c, env: { preview: {} } }), "env"],
@@ -199,6 +201,45 @@ describe("the operator's commands, against the pilot's Worker itself", () => {
     expect((await p.status()).spent.pilot.totalUsd).toBeCloseTo(ANSWER_USD, 9);
     expect(at.out.join("")).not.toMatch(/@|MARK/);
     expect(at.asked.join("")).not.toContain("MARK");
+  });
+
+  it("close shuts hosted AI down and reads it back; close with a code does not; and what was on is not on again", async () => {
+    p = await startPilot();
+    const on = p.version;
+    const at = desk(() => []);
+    for (const [who, code] of [[ONE, "P1"], [OPERATOR, "A1"]]) await at.run("open", "--email", who, "--code", code, "--minutes", "60");
+    expect(await at.run("close", "--code", "P1")).toBe(0);
+    expect(JSON.parse(at.out.at(-1))).toEqual({ closed: ["P1"] });
+    expect(await p.status()).toMatchObject({ on: true, shutdown: null });
+    expect(await at.run("close")).toBe(0);
+    const { shutdown } = await p.status();
+    expect(at.out.at(-1)).toBe(`Hosted AI has been shut down since ${shutdown}, and no session is open. Now turn the switch off in the dashboard too.`);
+    await p.restart({ HOSTED_AI: "off", HOSTED_AI_UNTIL: "" });
+    await p.rollback(on);
+    await expect(at.run("open", "--email", ONE, "--code", "P1", "--minutes", "60")).rejects.toThrow(/open was refused: shut-down: .*save the switch again with a new end time/);
+    // Once more over what is already shut down: still so.
+    expect(await at.run("close")).toBe(0);
+  });
+
+  it("a close that did not shut everything down says so, and exits 1", async () => {
+    const down = { shutdown: "2027-01-10T12:00:00.000Z", on: false, worker: { on: true, uploaded: "2027-01-10T10:00:00.000Z" }, sessions: [{ state: "closed" }, { state: "expired" }] };
+    expect(notShutDown(down)).toEqual([]);
+    expect(notShutDown({ ...down, worker: { on: false, uploaded: null } })).toEqual([]);
+    const wrong = [
+      [{}, 4],
+      [{ ...down, shutdown: null }, 2],
+      [{ ...down, on: true }, 1],
+      [{ ...down, worker: { on: true, uploaded: "2027-01-10T12:00:00.001Z" } }, 1],
+      [{ ...down, worker: { on: true, uploaded: null } }, 1],
+      [{ ...down, sessions: [{ state: "closed" }, { state: "open" }] }, 1],
+    ];
+    for (const [status, problems] of wrong) {
+      expect(notShutDown(status), JSON.stringify(status)).toHaveLength(problems);
+      const out = [];
+      const fetchImpl = async (url) => new Response(JSON.stringify(String(url).endsWith("/close") ? { closed: [] } : status));
+      expect(await run(["close"], { fetchImpl, accessToken: () => "t", log: (line) => out.push(line) })).toBe(1);
+      expect(out.at(-1)).toMatch(/^NOT SHUT DOWN: /);
+    }
   });
 
   it("an unexplained row pauses the pilot, exits 1, and is cleared only by name", async () => {
