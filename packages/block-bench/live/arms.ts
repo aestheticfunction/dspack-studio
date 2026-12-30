@@ -54,6 +54,7 @@ import {
 import { parityComponents, refinementFor, type Corpus, type CorpusPrompt } from "./corpus";
 import { checkOperation } from "./operation";
 import { checkParity } from "./parity";
+import { gatedEvidence, type GatedEvidence } from "./gated";
 import { RunStop } from "./pacing";
 import { createMeter, failureKindOf, type Provider } from "./providers/types";
 import type { LoadedReference } from "./references";
@@ -77,6 +78,10 @@ export interface CellInput {
   corpus: Corpus;
   /** The same arm's fresh result for this prompt; required for a refinement. */
   prior?: PriorResult;
+  /** A refinement's message, in place of the corpus's template for the condition. */
+  instruction?: string;
+  /** End a build whose plan names a missing capability before it generates, as the app does. Absent: generate whatever the plan says. */
+  declines?: true;
   now?: () => number;
   clock?: () => string;
 }
@@ -85,6 +90,8 @@ export interface CellOutput {
   record: RunRecord;
   /** For a passing fresh build: what this arm's refinements build on. */
   prior?: PriorResult;
+  /** Why each attempt failed and what the next was told, for a run that may write it down (live/gated.ts). */
+  gated?: GatedEvidence;
 }
 
 /** The intent's LAST worked example, as the app's scripted twin replays it; undefined when the context has none. */
@@ -257,11 +264,30 @@ export async function runCell(input: CellInput): Promise<CellOutput> {
   }
   const intent = plan.intent;
   const choice: BlockChoice | undefined = plan.block;
+  if (input.declines && condition === "fresh" && plan.feasible === false && plan.missingCapability) {
+    const calls = [...recorder.calls];
+    return {
+      record: {
+        ...key,
+        at: clock(),
+        expected,
+        plan: { intent, source: plan.source, missingCapability: plan.missingCapability, calls: planCalls, bytes: planBytes, durationMs: planMs ?? 0 },
+        status: "completed",
+        outcome: "declined",
+        passed: false,
+        attempts: 0,
+        calls,
+        tokens: tokensOf(calls),
+        requestBytes: meter.bytes,
+        timings: timingsOf(mark()),
+      },
+    };
+  }
 
   // --- ARM ---
   const refinementKind = condition === "fresh" ? undefined : REFINEMENT_KIND[condition];
-  const template = refinementKind ? refinementFor(corpus, prompt.block, refinementKind) : undefined;
-  const promptText = template ? template.instruction : goal;
+  const template = refinementKind && input.instruction === undefined ? refinementFor(corpus, prompt.block, refinementKind) : undefined;
+  const promptText = refinementKind ? (input.instruction ?? template!.instruction) : goal;
   const conversation = condition === "fresh" ? undefined : refinementConversation(input.prior!.goal, input.prior!.surface);
   const deps: BlockPhaseDeps = { classify: provider.classify, lint: reference.lint, makeError: provider.makeError };
   const scripted = provider.kind === "scripted" ? { scripted: { example: exampleFor(reference, intent), ...(input.prior ? { prior: input.prior.surface } : {}), goal } } : {};
@@ -412,5 +438,5 @@ export async function runCell(input: CellInput): Promise<CellOutput> {
     condition === "fresh" && passed && surface
       ? { goal, record, surface: surface as Json, progress, plan: { intent, source: plan.source, ...(choice ? { block: choice } : {}) } }
       : undefined;
-  return { record, ...(prior ? { prior } : {}) };
+  return { record, ...(prior ? { prior } : {}), ...(result ? { gated: gatedEvidence(result.report) } : {}) };
 }

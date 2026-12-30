@@ -1,0 +1,278 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ worker/pilot/test/cost.test.mjs (24 tests) 10ms
+ ❯ lib/pilot-deploy.test.mjs (38 tests | 1 failed) 924ms
+   ✓ the pilot's configuration > as committed: off, with no end time, on its one hostname 196ms
+   ✓ the pilot's configuration > a configuration that turns hosted AI on is refused 5ms
+   ✓ the pilot's configuration > a configuration that declares an end time is refused 3ms
+   ✓ the pilot's configuration > a configuration that leaves the switch to what the last upload had is refused 4ms
+   ✓ the pilot's configuration > a configuration that names another model is refused 3ms
+   ✓ the pilot's configuration > a configuration that names the shared gateway is refused 3ms
+   ✓ the pilot's configuration > a configuration that carries a person's address is refused 3ms
+   ✓ the pilot's configuration > a configuration that has a workers.dev address is refused 3ms
+   ✓ the pilot's configuration > a configuration that leaves workers.dev to the default is refused 3ms
+   ✓ the pilot's configuration > a configuration that has preview addresses is refused 2ms
+   ✓ the pilot's configuration > a configuration that has previews on its domain is refused 2ms
+   ✓ the pilot's configuration > a configuration that answers the public hostname too is refused 2ms
+   ✓ the pilot's configuration > a configuration that is the public Worker is refused 12ms
+   ✓ the pilot's configuration > a configuration that runs the public Worker's code, which has no ledger is refused 2ms
+   ✓ the pilot's configuration > a configuration that serves assets before the Worker has seen who asks is refused 2ms
+   ✓ the pilot's configuration > a configuration that keeps a request log, which holds addresses is refused 2ms
+   ✓ the pilot's configuration > a configuration that forgets the dashboard's variables is refused 2ms
+   ✓ the pilot's configuration > a configuration that drops the ledger is refused 2ms
+   ✓ the pilot's configuration > a configuration that deletes the ledger is refused 2ms
+   ✓ the pilot's configuration > a configuration that adds an environment is refused 3ms
+   ✓ the pilot's configuration > a configuration that adds a queue, or any other binding is refused 2ms
+   ✓ the pilot's configuration > a public configuration that names any part of the pilot is refused 2ms
+   ✓ isolation from the public Composer > the public Worker contains nothing of the pilot's: no ledger, no sign-in, no operator's endpoint 12ms
+   ✓ isolation from the public Composer > the pilot's Worker is the public Worker's modules, its own, and jose: no authority, publication, runner or agent 25ms
+   ✓ isolation from the public Composer > no page's code imports the Worker's, so no build can carry it 12ms
+   ✓ isolation from the public Composer > the public checks are as they were: the same Worker, the same address, and both public configurations pass 4ms
+   ✓ isolation from the public Composer > the check that hosted AI is off reads the pilot's own Worker, its active version and its latest upload 5ms
+   ✓ Access in front of the pilot > before a deploy only the login passes, on the pilot's own hostname 2ms
+   ✓ Access in front of the pilot > after a deploy only the login passes, on the pilot's own hostname 1ms
+   ✓ the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own 0ms
+   ✓ the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off 0ms
+   ✓ the deploy workflow > the credential reaches only the steps that call Cloudflare 0ms
+   ✓ the deploy workflow > nothing else deploys the pilot, or names its configuration: not CI, and not another deploy 0ms
+   ✓ the operator's commands, against the pilot's Worker itself > open, a call, a reconciliation from the gateway's own rows, and close 254ms
+   ✓ the operator's commands, against the pilot's Worker itself > an unexplained row pauses the pilot, exits 1, and is cleared only by name 186ms
+   ✓ the operator's commands, against the pilot's Worker itself > someone else's sign-in, and a refusal, are errors 149ms
+   × the operator's commands, against the pilot's Worker itself > the whole log is read, or none: every page back to the time asked for, and an unreadable page is an error 13ms
+     → promise resolved "[ { id: 'r0', …(3) } ]" instead of rejecting
+   ✓ the operator's commands, against the pilot's Worker itself > a row's call is read from its metadata, given as text or as an object, and never guessed 1ms
+ ❯ worker/pilot/test/pilot.test.mjs (52 tests | 7 failed) 21403ms
+   ✓ H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called  375ms
+   ✓ H-1: only a person Access vouches for > authorization: a verified person with no session is refused 154ms
+   ✓ H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted 285ms
+   ✓ H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing 155ms
+   ✓ H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act 137ms
+   ✓ H-2: on only until a time > expiry: the switch without an exact, near, future end time is off  898ms
+   ✓ H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner 184ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it  591ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again  302ms
+   ✓ revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back  400ms
+   ✓ revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself  2880ms
+   × revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself 556ms
+     → expected 200 to be greater than or equal to 500
+   ✓ revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback  301ms
+   ✓ revocation and rollback: what ended stays ended > revocation: ending the pilot is final 293ms
+   ✓ revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session 280ms
+   ✓ H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not 142ms
+   ✓ H-4: every limit, before the call > session budget: also bounds one person's day, across sessions 175ms
+   ✓ H-4: every limit, before the call > participant budget: over all their sessions 156ms
+   ✓ H-4: every limit, before the call > day budget: everyone's, and it starts again the next day 298ms
+   ✓ H-4: every limit, before the call > total budget: everyone's, for the whole pilot 148ms
+   ✓ H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit  576ms
+   ✓ H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing 238ms
+   ✓ H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent 148ms
+   ✓ H-4: every limit, before the call > a request that is not text alone has no bound, and is refused 155ms
+   × H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone 141ms
+     → expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
+   ✓ H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit  309ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart 290ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart 278ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart 297ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart 286ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart 291ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart  364ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart  318ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart 276ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart 280ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart 271ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing  1664ms
+   × provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held 1477ms
+     → expected [ { …(3) } ] to have a length of +0 but got 1
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed  382ms
+   ✓ provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again 161ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens 193ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named  2050ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none  636ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost 189ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding 171ms
+   × reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one 195ms
+     → expected [ 'cost-differs', [], false, +0 ] to deeply equal [ 'cost-differs', …(3) ]
+   × reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees 178ms
+     → expected [ 'not-logged' ] to include 'cost-not-logged'
+   × reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another 156ms
+     → expected [ 'not-logged' ] to deeply equal [ 'not-logged', 'other-model' ]
+   × reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row 184ms
+     → expected 0.0442554 to be close to 0.0885108, received difference is 0.0442554, but expected 5e-10
+   ✓ what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged 199ms
+   ✓ what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log 182ms
+   ✓ what is sent, and what is kept > H-5: the page is told what this person can use, and why not 154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > the whole log is read, or none: every page back to the time asked for, and an unreadable page is an error
+AssertionError: promise resolved "[ { id: 'r0', …(3) } ]" instead of rejecting
+
+- Expected: 
+Error {
+  "message": "rejected promise",
+}
+
++ Received: 
+[
+  {
+    "at": "2027-01-10T10:01:59.000Z",
+    "id": "r0",
+    "model": undefined,
+    "status": 200,
+  },
+]
+
+ ❯ lib/pilot-deploy.test.mjs:232:86
+    230|     for (const created_at of [undefined, "yesterday"]) {
+    231|       const odd = async () => new Response(JSON.stringify({ success: t…
+    232|       await expect(gatewayLog({ fetchImpl: odd, token: "t", accountId:…
+       |                                                                                      ^
+    233|     }
+    234|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself
+AssertionError: expected 200 to be greater than or equal to 500
+ ❯ worker/pilot/test/pilot.test.mjs:180:42
+    178|     for (const change of ["UPDATE sessions SET state = 'open'", "DELET…
+    179|       await p.restart(ON, [["ledger.mjs", "  tend(now, workerOn = true…
+    180|       expect((await p.propose()).status).toBeGreaterThanOrEqual(500);
+       |                                          ^
+    181|     }
+    182|     await p.restart(ON);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone
+AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
+
+- Expected
++ Received
+
+  [
+-   "invalid-request",
+-   400,
+-   [],
++   undefined,
++   200,
++   [
++     {
++       "durationMs": 4,
++       "inputTokens": 1000,
++       "model": "claude-haiku-4-5-20251001",
++       "outcome": "ok",
++       "outputTokens": 500,
++     },
++   ],
+  ]
+
+ ❯ refusedWith worker/pilot/test/pilot.test.mjs:14:58
+     12| 
+     13| const refusedWith = (res, code, status) => {
+     14|   expect([res.json?.error, res.status, res.json?.calls]).toEqual([code…
+       |                                                          ^
+     15|   expect(res.json.message.length).toBeGreaterThan(20);
+     16| };
+ ❯ worker/pilot/test/pilot.test.mjs:336:147
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held
+AssertionError: expected [ { …(3) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ worker/pilot/test/pilot.test.mjs:404:30
+    402|     expect([res.status, res.json.error]).toEqual([502, "provider-unava…
+    403|     await new Promise((r) => setTimeout(r, 1000));
+    404|     expect(p.provider.calls).toHaveLength(0);
+       |                              ^
+    405|     expect((await p.status()).unclear).toMatchObject([{ why: "timeout"…
+    406|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one
+AssertionError: expected [ 'cost-differs', [], false, +0 ] to deeply equal [ 'cost-differs', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "cost-differs",
+-   [
+-     "cost-differs",
+-   ],
+-   true,
++   [],
++   false,
+    0,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:538:70
+    536|       for (const next of [[], p.log()]) {
+    537|         const found = await run(next);
+    538|         expect([finding, kinds(found), found.paused, found.matched]).t…
+       |                                                                      ^
+    539|         refusedWith(await p.propose(), "paused", 503);
+    540|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees
+AssertionError: expected [ 'not-logged' ] to include 'cost-not-logged'
+ ❯ worker/pilot/test/pilot.test.mjs:551:34
+    549|     expect(kinds(await run([]))).toEqual(["not-logged"]);
+    550|     expect(kinds(await run(p.log(undefined, () => ({ cost: undefined }…
+    551|     expect(kinds(await run([]))).toContain("cost-not-logged");
+       |                                  ^
+    552|     expect(await run(p.log())).toEqual({ matched: 1, resolved: 0, wait…
+    553|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another
+AssertionError: expected [ 'not-logged' ] to deeply equal [ 'not-logged', 'other-model' ]
+
+- Expected
++ Received
+
+  [
+    "not-logged",
+-   "other-model",
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:559:26
+    557|     await p.advance(LATER);
+    558|     const found = await run([]);
+    559|     expect(kinds(found)).toEqual(["not-logged", "other-model"]);
+       |                          ^
+    560|     for (const one of found.findings) {
+    561|       const still = await run([], [one]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row
+AssertionError: expected 0.0442554 to be close to 0.0885108, received difference is 0.0442554, but expected 5e-10
+ ❯ worker/pilot/test/pilot.test.mjs:579:126
+    577|     await called({ reject: { message: "socket closed" } });
+    578|     const reserved = await reservedStill();
+    579|     expect(await accepted(() => [...p.log(undefined, free), ...p.log(u…
+       |                                                                                                                              ^
+    580|     await p.stop();
+    581|     // More than was reserved, by the provider's own report: that repo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  8 failed | 106 passed (114)
+   Start at  20:44:33
+   Duration  22.41s (transform 198ms, setup 0ms, collect 2.15s, tests 22.34s, environment 5ms, prepare 248ms)
+

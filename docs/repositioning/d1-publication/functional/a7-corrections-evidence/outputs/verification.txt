@@ -1,0 +1,89 @@
+Local verification of the corrections, 29 December 2026. Not CI's machines. Times in UTC.
+
+1. In a clean checkout of the final code, installed from the lockfile (tools/clean-checkout.sh)
+(The two checksums on the first line differ only by 43 older evidence files, tracked although an ignore rule matches their folder.)
+
+code: working tree c83861ae28956831, clean checkout 3429112bcfa536d2; built files in it: 0
+10:17:26Z install exit 0 (2 s)
+10:17:27Z contracts-build exit 0 (1 s)
+10:17:28Z contracts-sync exit 0 (1 s)
+10:17:32Z contracts-drift exit 0 (4 s)
+10:21:01Z unit exit 0 (209 s)
+10:21:35Z typecheck exit 0 (34 s)
+10:22:06Z build-web exit 0 (31 s)
+10:22:14Z s3-interop exit 0 (8 s)
+10:23:48Z pw-main exit 0 (94 s)
+10:24:26Z build-default exit 0 (38 s)
+10:36:16Z pw-smoke exit 0 (710 s)
+10:38:43Z pw-agent exit 0 (147 s)
+10:39:22Z build-experimental exit 0 (39 s)
+10:42:20Z pw-experimental-part exit 0 (178 s)
+10:42:58Z build-local exit 0 (38 s)
+10:42:58Z isolation-local exit 0 (0 s)
+10:49:59Z pw-local exit 0 (421 s)
+10:50:54Z pw-agent-experimental exit 0 (55 s)
+10:50:54Z check-experimental exit 0 (0 s)
+10:50:54Z check-pilot exit 0 (0 s)
+done 10:50:54Z, code 3429112bcfa536d2
+
+Unit tests: 4942 pass
+packages/a2ui-versions test: Tests 2 passed (2)
+packages/contracts test: Tests 2 passed (2)
+packages/agui-bridge test: Tests 10 passed (10)
+packages/a2ui-ingest test: Tests 24 passed (24)
+packages/composer-core test: Tests 1104 passed (1104)
+packages/replay test: Tests 25 passed (25)
+packages/wireframe-renderers test: Tests 11 passed (11)
+packages/shadcn-renderers test: Tests 107 passed (107)
+packages/worker-runtime test: Tests 19 passed (19)
+packages/block-bench test: Tests 422 passed (422)
+apps/authority test: Tests 421 passed | 3 skipped (424)
+packages/scenarios test: Tests 5 passed (5)
+packages/shadcn-form-renderers test: Tests 37 passed (37)
+apps/composer-runner test: Tests 35 passed (35)
+apps/web test: Tests 6 passed (6)
+apps/agent test: Tests 66 passed (66)
+apps/composer test: Tests 2646 passed (2646)
+S3 interoperability: 4 passed (4)
+pw-main: 4 skipped, 111 passed
+pw-smoke: 294 passed
+pw-agent: 91 passed
+pw-experimental-part: 96 passed
+pw-local: 97 passed
+pw-agent-experimental: 10 passed
+
+2. In the working folder, before the sheet made its own stylesheets (the one change of code after it)
+
+HEAD 920f611d0aa1616eeb0468daa2d292d2479afc15, code 1c6708f183ae5657, started 08:19:21Z
+08:19:22Z contracts-build exit 0 (1 s)
+08:19:23Z contracts-sync exit 0 (1 s)
+08:19:27Z contracts-drift exit 0 (4 s)
+08:22:44Z unit exit 0 (197 s)
+08:23:07Z typecheck exit 0 (23 s)
+08:23:29Z build-web exit 0 (22 s)
+08:23:37Z s3-interop exit 0 (8 s)
+08:24:13Z build-default exit 0 (36 s)
+08:24:50Z build-experimental exit 0 (37 s)
+08:24:50Z check-experimental exit 0 (0 s)
+08:24:50Z check-pilot exit 0 (0 s)
+08:25:26Z build-local exit 0 (36 s)
+08:25:26Z isolation-local exit 0 (0 s)
+08:27:09Z pw-main exit 0 (103 s)
+08:39:22Z pw-smoke exit 0 (733 s)
+08:42:01Z pw-agent exit 0 (159 s)
+08:49:18Z pw-local exit 0 (437 s)
+08:50:13Z pw-agent-experimental exit 0 (55 s)
+10:08:17Z pw-experimental exit 0 (6171 s)
+done 10:08:17Z, code 1c6708f183ae5657
+
+Unit tests: 4942 pass
+pw-main: 4 skipped, 111 passed
+pw-smoke: 294 passed
+pw-agent: 91 passed
+pw-experimental: 5 skipped, 2318 passed
+pw-local: 97 passed
+pw-agent-experimental: 10 passed
+
+3. The experimental build that run 2 tested, beside the final code's, built again in the same folder
+58 files each. Apart from build ids, chunk hashes and module numbers, two differ: the time stamped on the sample data
+(generatedAt), and the letter the minifier gave one variable in webpack's own loader.

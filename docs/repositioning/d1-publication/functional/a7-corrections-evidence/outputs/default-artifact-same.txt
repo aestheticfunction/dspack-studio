@@ -1,0 +1,7 @@
+main (92c73fa2), built at the folder of the first delivery's comparison, against this branch:
+30 files in the first, 30 in the second, 0 names that differ
+
+The first delivery's own build, kept from 28 December, against this branch:
+30 files in the first, 30 in the second, 0 names that differ
+
+main's build in another folder differed in one file, the layout's script: the same 12 modules, those that are empty in another order.

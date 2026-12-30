@@ -1,0 +1,17 @@
+495ea69283146ef61e7ba35678ad9175c09910cf06b60f47a21cf40603bc998f  ./outputs/default-artifact-same.txt
+3959aa7570f91b81f4443b527ef177ea9032fea213e07bd96ef95d633d4f66b0  ./outputs/h5-failing-first.txt
+cf23256c2f1c54c7bddf10cebef021bcbbd8789afd52b69df44ce17d9e8c40f9  ./outputs/h5-passing.txt
+32640aa99404a8eec78978d14e4b63ec595302aae3380e1a025779e2d152efbc  ./outputs/h7-controls.txt
+269e3d3c6602f99aaa45c0baf597218a71639d3471d7d14c557e4c3fe2cf3e85  ./outputs/h7-failing-first.txt
+597dd307dafbddd9468af47d18c9dd3f77b70dfa11b06c15ed9bfd5d7c23128b  ./outputs/h7-stub-stage-a.txt
+702d3bd6cf600be48321b50e2d578dba4fe43e43a537085b73435f2adec7040d  ./outputs/h7-stub-stage-b.txt
+676a0fd68dc0fd4c8640f512d4ee29f36cd20fee67538b65ee62256e64c41a74  ./outputs/h7-tests.txt
+014e780ad0af3ac9cc4dfaca6e37cb72507ddc7bf5a66b7a8ae46807bbd11f25  ./outputs/pilot-controls.txt
+4c25d39b081c4d22cf8a9ec6c28a28fc80767a95b3edde16bc3455891c3c5955  ./outputs/pilot-dry-run.txt
+3eeea07c08937add7f9e3870e1046cc839115ccd175ebb7a004486831be7053f  ./outputs/pilot-failing-first.txt
+19f63c8fad6cb7a94265a61e9e8cc64c6a2e9c91588372188926e82458748d93  ./outputs/production-after.txt
+f7c7962782b95fe77e1a1e57060c164a14c690d250b5c738f9b1a4aefb595645  ./outputs/production-before.txt
+e0a4fed0169dffcc0ddff30591405f765f05e4306559127a9bc769275ec12b28  ./outputs/review-failing-first.txt
+ef1055b12c2b0297bec40305e172726e049df953b479bf6c825523bce602d57d  ./outputs/verification.txt
+0e14fdccd5fbf89802b7c161c5c5bf69726fe516f9eedf6f9b99846d81d2d002  ./skills.md
+f5c3c80bb37ae337f1f1b74fd58f770afc6dc7fbbea6f8c44e7c1165b3f31c2b  ./tools/compare-default-artifact.py

@@ -1224,3 +1224,141 @@ The product owner accepted the bounded reliability and catalog readiness assessm
 | Not authorized | A7, A8, A9, CSA-4, C1 to C6, connected-execution readiness; a merge, a deployment, hosted AI, an authority |
 
 The conditions of SW-1, the demonstrated effect on compositions and journeys, and the words of the disclosure: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md). Record of the increment: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md).
+
+## 49. The readiness corrections accepted and closed; the one-tab exception accepted; RO-2 first in A8 (28 December 2026)
+
+Section 48 stands as written. The decisions below were taken in two steps: the first four rows after the first CI attempt of pull request 206, kept outside the repository until now ([the original](pilot-a-readiness-corrections-closure-evidence/preserved/DECISIONS-AFTER-CI.md)); the rest at acceptance.
+
+| | Decision |
+|---|---|
+| **CI** | One rerun of the failed `test` job of run 52216685161 authorized, on the unchanged head. It passed |
+| **RO-2** | Recorded as its **sixth documented occurrence, third in CI, first at A2UI 1.0. Its cause remains unresolved.** Its investigation is **prioritized during A8, without weakening the test** |
+| **The one-tab exception (browser history)** | **Accepted as a temporary Pilot A limitation. Composer must be reloaded before authoring resumes after a return through browser history** |
+| **SW-1** | **Stays deferred**, on section 48's conditions. **Coherent stale-write protection is required before unsupervised use** |
+| **Acceptance** | Pull request 206 accepted at `50241c054f9b3752d9bcbfc434ee2ade2aa553f3` on the independent review (`12c5ca9e`, ACCEPT); its merge, verification and closure authorized. **RR-N1, PA-3 and both CSA-3 regression tests formally accepted** |
+| The preview's redraw; the queued edit's display | **Nonblocking observations** (the review's O-3 and O-2). Typing into the visual preview stays told apart from collecting typed values through a composition |
+| The two deployment workflows' artifact paths | **Deferred infrastructure maintenance** |
+| Automatic review comments | Recorded, not corrected unless separately authorized. There was one, on an evidence tool |
+| Not authorized | A7, A8, A9, CSA-4, catalog expansion, connected-execution readiness |
+
+It merged as `92c73fa2`, its tree the accepted head's. Main CI passed every job on its first attempt (run 52290969524). Production serves the merge (`4c56ce41`), its content unchanged. **The increment is closed** ([PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md), section 12). The work stops at the owner's checkpoint for A7.
+
+## 50. A7 accepted; hosted readiness authorized, nothing activated; the two environments (28 December 2026)
+
+The product owner accepted the A7 model access assessment at `92913889` ([../a7-model-access-assessment/](../a7-model-access-assessment/)) with the decisions and qualifications below. Section 49 stands as written.
+
+| | Decision |
+|---|---|
+| **D-1** | **A separate, restricted Pilot A deployment. This reverses the single-host decision of 17 October 2026 for the pilot.** Public Composer is unchanged, hosted AI off |
+| **D-2** | H-1, H-2, H-3, H-5 and H-6 authorized |
+| **D-3** | The dedicated pilot AI Gateway approved as architecture. **Provisioning on Cloudflare needs a later authorization** |
+| **D-4** | H-4 authorized, **with enforced spending limits. Advisory monitoring alone is not enough** |
+| **D-5** | H-7 authorized: the benchmark harness and its evidence. Stages A and B approved in principle, 19 USD at most. **No expenditure yet** |
+| **D-6** | The hosted model is chosen after the benchmark. Haiku 4.5 stays the baseline |
+| **D-7** | No local provider change unless the owner's checks on the Mac or the Spark show the need and it is separately authorized |
+| **D-8** | Provisionally: five invited designers, moderated sessions, 21 days, the proposed budgets. The final limits are reassessed after the model is chosen |
+| **D-9** | No credit top-up yet. Automatic top-up stays off |
+| **D-10** | **No activation** |
+| **D-11** | The deployment documentation's unsupported statements about a hard gateway limit and per-client limiting are corrected |
+
+**Qualifications.** An unverified, unauthorized or expired identity is refused before any provider call. A session explicitly closed or revoked is not reopened by an ordinary deployment, a preview upload or a rollback, even before its original expiry; the persistent session state is reconciled with the spending ledger, so versioned configuration alone cannot bring permission back. If Access's revocation does not enforce this, the work stops and presents the smallest correction. Session, participant, daily and total limits are enforced atomically before the call, under concurrency, with conservative reservations for each model. An ambiguous outcome keeps its reservation and fails closed until reconciliation; no failure is assumed free; a call with no defensible bound is refused. The ledger survives deployments and rollbacks, and a discrepancy with the gateway's accounting has a stated stop. The pilot defaults to off, with no public preview and no second inference endpoint, and does not weaken production's checks or its rollbacks.
+
+**The end state.** Both environments eventually serve the present experimental UI: the public one with hosted AI disabled and local models kept, the pilot one behind restricted access with hosted AI. They are two deployments, not two products or two interfaces. **This supersedes the assessment's longer-term recommendation to keep the older default UI in public production. It does not authorize the promotion**, which follows A8's verification and a separate authorization, and is subject to SW-1: no unsupervised authoring before coherent stale-write protection.
+
+Delivery: the plan and these decisions recorded before application changes; six hours at first; one draft pull request when the scope is coherent and verified locally; one CI run. If it fails, its evidence is preserved and the work stops. If it passes, it stops at independent acceptance.
+
+Not authorized: provisioning, activation, paid inference, a merge, a deployment, recruiting, A8, A9, P4, R9, CSA-4, catalog expansion.
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), which also holds the result, the limits the owner should know before deciding (section 11) and what is left (section 12).
+
+## 51. After the first CI run of pull request 207: dispositions on A7, and one bounded investigation (29 December 2026)
+
+Pull request 207 was delivered as a draft at `920f611d`. Its one CI run, 52419476652, failed on one page test that was already on `main`. The work
+stopped, and the owner decided:
+
+| | Decision |
+|---|---|
+| **The failed test** | One bounded, read-only investigation: no correction, push, CI rerun, merge, deployment, provisioning, activation or expenditure |
+| **Ledger-based revocation** | **Accepted, subject to independent verification.** How it was reached is recorded, at the owner's instruction: section 50's brief said that if Access's revocation did not provide the enforcement, the work stops and presents the smallest correction. It does not provide it. **The implementer did not stop.** They judged that the ledger's session state, which the brief already required, was that correction, built it, and reported it afterwards. The decision point was the owner's |
+| **The rollback gap** | **Not accepted.** An intentional shutdown of hosted AI stays effective across a rollback, also inside the original permitted window. The smallest correction is proposed first |
+| **The accounting pause; the reserved headroom** | Acceptable for the controlled pilot |
+| **The benchmark plan** | Its remaining discrepancies are reconciled before any paid run is authorized |
+
+## 52. Pull request 207: targeted corrections, and how the benchmark's plan is read (29 December 2026)
+
+The owner accepted the investigation and authorized three corrections on pull request 207, as separate commits, then one push and one CI run.
+
+**1. Two restores at once.** The restore's own opening of a project is made under the project list's existing lock, for "Finish restoring" too. The
+original CI test and its timeout stay as they are, and it is repeated at least 120 times on the corrected build. **Recorded as decided: the
+inherited defect was confirmed naturally on both the baseline and the candidate. That it is what happened in CI remains strongly supported, and
+is not proven by an event trace.** Other writers of the list that take no lock stay outside scope. SW-1 stays deferred on section 48's conditions.
+
+**2. The durable shutdown.** The authoritative shutdown is a persistent closure in the ledger, not a change of the dashboard's variable alone. The
+residual exception, a shutdown by the dashboard alone, is accepted on these conditions:
+
+| | Condition |
+|---|---|
+| 1 | It is documented as an **unsupported** shutdown procedure |
+| 2 | The operator closes the ledger and **verifies the shutdown before relying on the dashboard's switch** |
+| 3 | Emergency containment at Access or the gateway stays available independently |
+| 4 | Before anything is resumed or restored after an emergency containment, **the ledger's durable shutdown state is reconciled** |
+| 5 | **Neither a rollback nor versioned configuration reopens a durably closed session** |
+| 6 | **No Cloudflare management credential enters the Worker** |
+
+A shutdown refuses new reservations without losing the accounting of calls already authorized. **A rehearsal of the version metadata on
+Cloudflare itself is a mandatory, no-cost acceptance check before any paid inference. If the mechanism does not hold there, the work stops for a
+decision.**
+
+**3. The benchmark.**
+
+| | Decision |
+|---|---|
+| **B-1** | An unanswered call is a failed build, at its full reservation in the conservative cost. Measured expenditure is reported separately. An answered call without usage disqualifies the candidate. The live ledger's reconciliation and fail-closed rules stay |
+| **B-2** | Both success rates are reported: of the builds attempted, and with refinements blocked by an earlier failure counted as unsuccessful. **Both must meet the rule** |
+| **B-3** | S5's expected refusal is evaluated apart from the valid-build rates. Its cost is kept |
+| **B-4** | No retries beyond the product's. Cut-offs are reported. **An incomplete stage is not presented as a completed comparison** |
+| **B-5** | R1, R2 and R3 approved. Whether R3 applies is recorded before the models are revealed; where the element is absent, the case is left out of the usefulness score, and that is disclosed |
+| The sheet, the interval | The blinded usefulness sheet and the smallest harness changes authorized, on unpaid stubs. The cost interval's method is documented before paid evaluation |
+| The plan | The checksummed original stays as it is. The readings are in a dated addendum: [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md) |
+| **Not authorized** | Stage C, the optional OpenAI arm, local-provider changes |
+
+**4. Delivery.** The first failed CI run and the investigation's evidence are preserved. If the new CI run fails, its evidence is preserved and the
+work stops, with no rerun and no automatic correction. If it passes, the work stops at independent acceptance.
+
+Not authorized: a merge, a deployment, provisioning, activation, paid inference, A8, A9.
+
+Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md). The operator's steps: [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), sections 4, 6, 7 and 9.
+
+## 53. Q2: the investigation accepted, and two waits in the test's set-up authorized (29 December 2026)
+
+The second run on pull request 207, 52505885283, failed twice. Its first attempt failed on RO-2 and the one authorized rerun on Q2. The owner had Q2 investigated without any change to
+the repository, accepted the finding, and authorized this:
+
+| | Decision |
+|---|---|
+| **Q2** | **Its cause is accepted as established: a race in the test's set-up, inherited from `main`** |
+| The correction | **Only the two focus waits in `e2e/confirmations.ts`.** Assertions, timeouts, required presses and coverage stay as they are. No application change |
+| Its proof | The confirmations tests at both A2UI versions, the runs with drawing slowed, and the three negative controls, again on the change itself |
+| CSA-2's earlier failure | Recorded as **likely the same cause, not proven** |
+| Scrolling by assistive technology | The observation is **kept for A8** |
+| Delivery | One separate **local** commit. **Neither a push nor a CI run is authorized with it** |
+
+Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.
+
+## 54. RO-2: the investigation accepted, its test corrected, and one push (29 December 2026)
+
+After run 52505885283's first attempt the owner recorded RO-2's **seventh documented occurrence, the fourth in CI**, and authorized exactly one rerun, which failed on Q2 (section 53). The owner then brought RO-2's
+investigation forward, ahead of A8, on unchanged builds, accepted its findings, and authorized this:
+
+| | Decision |
+|---|---|
+| **RO-2** | **Its cause is accepted as established: a synchronization race in the test, inherited from `main`.** The causes of the seven occurrences, one by one, are not recorded as proven |
+| The correction | **The one test only.** The watcher is ready before Enter is pressed, and reads the button's real changes, its words and its unavailable state together. The assertions, the focus checks, the time watched and the final state stay. No application change, no prolonged state, no retry, no longer timeout |
+| **What the test establishes** | **Accepted: what the button says and is, and not that a rendered frame displayed it** |
+| **The feedback observation** | "Checking…" may be too short to perceive, and nothing announces completion when the results are unchanged. **Genuine and separate. To A8, on real devices and with screen readers. No application correction now** |
+| **Q2 and RO-2** | **Pending formal closure** until their corrections are independently accepted, merged and verified |
+| Delivery | A commit of its own beside Q2's. **One consolidated push and exactly one new CI run.** If it passes, stop at independent acceptance. If it fails, preserve everything and stop: no rerun, no further correction |
+
+Not authorized: a merge, a deployment, provisioning, activation, a paid model call, a public promotion of the experimental UI, or more of A8.
+
+Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9.

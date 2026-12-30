@@ -1,0 +1,191 @@
+CI: 57 lines
+differs   57 lines  busy4/results-candidate/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-candidate-repeat23
+    -- alert
+    +- alert
+differs   57 lines  busy4/results-candidate/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-candidate-repeat24
+    -- alert
+    +- alert
+differs   57 lines  busy4/results-candidate/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-candidate-repeat27
+    -- alert
+    +- alert
+differs   67 lines  busy4/results-candidate/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-candidate-repeat52
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+differs   67 lines  busy4/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat12
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+differs   57 lines  busy4/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat15
+    -- alert
+    +- alert
+differs   57 lines  busy4/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat38
+    -- alert
+    +- alert
+differs   57 lines  busy4/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat40
+    -- alert
+    +- alert
+differs   67 lines  busy4/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat47
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+differs   57 lines  busy4/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat57
+    -- alert
+    +- alert
+same      57 lines  idle/results-candidate/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-candidate-repeat27
+same      57 lines  idle/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat33
+differs   67 lines  idle/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat38
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+differs   57 lines  idle/results-main/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-main-repeat48
+    -- alert
+    +- alert
+same      57 lines  busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat10
+differs   67 lines  busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat44
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+same      57 lines  busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat72
+differs   67 lines  idle/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat3
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+differs   57 lines  idle/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat42
+    -- alert
+    +- alert
+same      57 lines  repeats-final-busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat3
+same      57 lines  repeats-final-busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat24
+same      57 lines  repeats-final-busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat35
+differs   57 lines  repeats-final-busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat47
+    -- alert
+    +- alert
+differs   67 lines  repeats-final-busy4/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat58
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+differs   67 lines  repeats-final-idle/results-before/composer-a6-3b-tabs-A6-3b--cc7cd-ect-each-with-its-own-scope-before-repeat72
+    -- alert
+    -  - 'button "Second copy, This device only · Astryx: project details and Save a copy"': Second copy This device only · Astryx
+    +  - 'button "Pilot copy, This device only · Imported: project details and Save a copy"': Pilot copy This device only · Imported
+    -  - region "Your projects 3":
+    -    - heading "Your projects 3" [level=2]
+    +  - region "Your projects 5":
+    +    - heading "Your projects 5" [level=2]
+    +      - listitem:
+    +        - heading "Second copy" [level=3]:
+    +          - button "Second copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Second copy: project actions"'
+    +      - listitem:
+    +        - heading "Pilot copy" [level=3]:
+    +          - button "Pilot copy"
+    +        - paragraph: Restored copyOpened just now
+    +        - 'button "Pilot copy: project actions"'
+    +- alert
+7 of 25 have exactly CI's page

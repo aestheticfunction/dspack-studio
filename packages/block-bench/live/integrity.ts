@@ -70,7 +70,14 @@ function shown(value: unknown): string {
  * reply has passed every other check it makes too (providers/hosted.ts: the price and the bounds), so a reply the run
  * rejects never records one.
  */
-export function holdCalls(calls: readonly ModelCallRecord[], served: ServedModel, configured: string, reply: { itemized: boolean; statedOnce: boolean; model?: unknown }): string | undefined {
+export function holdCalls(
+  calls: readonly ModelCallRecord[],
+  served: ServedModel,
+  configured: string,
+  reply: { itemized: boolean; statedOnce: boolean; model?: unknown },
+  /** The model the run measures, where it is not today's (cost.ts Pricing). */
+  { family, label }: { family: RegExp; label: string } = { family: MODEL_FAMILY, label: "Claude Haiku 4.5" },
+): string | undefined {
   const reached = calls.filter((call) => call.source !== "none");
   if (reached.length === 0) throw new RunHalted("usage-missing", "a reply that is not a refusal made before any provider call reported no call that reached the provider, so the run cannot show whether a model ran, or meter it");
   if (!reply.itemized) throw new RunHalted("usage-missing", "a reply did not itemize its calls (calls[]), so the run cannot show that its usage covers every call it made");
@@ -82,13 +89,13 @@ export function holdCalls(calls: readonly ModelCallRecord[], served: ServedModel
       throw new RunHalted("usage-missing", `${where} reached the provider without reporting its ${whole(call.inputTokens, 1) ? "output" : "input"} tokens as a whole count, so the run cannot meter it`);
     }
     if (!call.model) throw new RunHalted("model-missing", `${where} reached the provider without naming the model that served it`);
-    if (!MODEL_FAMILY.test(call.model)) throw new RunHalted("model-family", `${where} was served by ${call.model}, not Claude Haiku 4.5 (${configured})`);
+    if (!family.test(call.model)) throw new RunHalted("model-family", `${where} was served by ${call.model}, not ${label} (${configured})`);
     if (call.model !== measured) throw new RunHalted("model-changed", `${where} was served by ${call.model}, but the run measures ${measured}${served.id === undefined ? "" : " (manifest.json)"}`);
   }
   if (reply.model !== undefined) {
     // Present at all, it must be a whole Claude Haiku 4.5 id: a number, an object or null at the top is no model.
-    if (typeof reply.model !== "string" || !MODEL_FAMILY.test(reply.model)) {
-      throw new RunHalted("model-family", `a reply names ${shown(reply.model)} at its top, not Claude Haiku 4.5 (${configured})`);
+    if (typeof reply.model !== "string" || !family.test(reply.model)) {
+      throw new RunHalted("model-family", `a reply names ${shown(reply.model)} at its top, not ${label} (${configured})`);
     }
     if (reply.model !== measured) throw new RunHalted("model-changed", `a reply names ${reply.model} at its top, but its calls were served by ${measured}`);
   }

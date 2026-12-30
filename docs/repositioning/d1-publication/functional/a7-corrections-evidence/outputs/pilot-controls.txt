@@ -1,0 +1,173 @@
+caught  authorization: a token is not verified
+        by "authorization: no token": AssertionError: expected [ 'signature', 200, undefined, …(1) ] to deeply equal [ 'signature', 401, …(2) ]
+caught  authorization: any audience
+        by "authorization: no token": AssertionError: expected [ 'audience', 200, undefined, …(1) ] to deeply equal [ 'audience', 401, …(2) ]
+caught  authorization: any issuer
+        by "authorization: no token": AssertionError: expected [ 'issuer', 200, undefined, …(1) ] to deeply equal [ 'issuer', 401, …(2) ]
+caught  authorization: a service token is a person
+        by "authorization: no token": AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+caught  authorization: any kind of Access token
+        by "authorization: no token": AssertionError: expected [ 'not an application token', …(3) ] to deeply equal [ 'not an application token', …(3) ]
+caught  authorization: an unidentified caller goes on
+        by "authorization: no token": AssertionError: expected [ Array(4) ] to deeply equal [ 'none', 401, 'sign-in-required', [] ]
+caught  authorization: a person without a session goes on
+        by "authorization: a verified person with no session": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'no-session', 403, [] ]
+caught  authorization: anyone can act as operator
+        by "authorization: only the operator": AssertionError: expected 200 to be greater than or equal to 400
+caught  isolation: any hostname
+        by "isolation: another hostname": AssertionError: expected 200 to be 404 // Object.is equality
+caught  expiry: a token never expires
+        by "authorization: no token": AssertionError: expected [ 'expired', 200, undefined, …(1) ] to deeply equal [ 'expired', 401, …(2) ]
+caught  expiry: on without an end time
+        by "expiry: the switch": AssertionError: expected [ 'no end time', undefined ] to deeply equal [ 'no end time', 'unavailable' ]
+caught  expiry: a past end time is on
+        by "expiry: the switch": AssertionError: expected [ 'past', 'session-closed' ] to deeply equal [ 'past', 'unavailable' ]
+caught  expiry: a far end time is on
+        by "expiry: the switch": AssertionError: expected [ 'too far', 'session-closed' ] to deeply equal [ 'too far', 'unavailable' ]
+caught  expiry: a session has no end
+        by "expiry: a session ends": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-expired', 403, [] ]
+caught  expiry: the pilot has no last day
+        by "expiry: the pilot ends": AssertionError: expected { opened: 'P2', …(2) } to deeply equal { refused: 'pilot-ended' }
+caught  revocation: a closed session still serves
+        by "revocation: a closed session": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+caught  revocation: revoking withdraws nothing
+        by "revocation: a revoked person": AssertionError: expected [ 'session-closed', 403, [] ] to deeply equal [ 'revoked', 403, [] ]
+caught  revocation: a revoked person can be given a session
+        by "revocation: a revoked person": AssertionError: expected { opened: 'P1', …(2) } to deeply equal { refused: 'revoked' }
+caught  revocation: an ended pilot goes on
+        by "revocation: ending the pilot": AssertionError: expected [ 'session-closed', 403, [] ] to deeply equal [ 'pilot-ended', 403, [] ]
+caught  rollback: the switch seen off ends nothing
+        by "rollback: once seen": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+caught  rollback: the ledger never looks by itself
+        by "rollback: with nobody asking": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+caught  rollback: stored state can be reopened
+        by "rollback: a version whose code": AssertionError: expected 200 to be greater than or equal to 500
+caught  rollback: a stored session can be replaced
+        by "rollback: a version whose code": AssertionError: expected 200 to be greater than or equal to 500
+caught  rollback: a stored person can be replaced
+        by "rollback: a version whose code": AssertionError: expected 403 to be greater than or equal to 500
+caught  rollback: spending is kept in memory
+        by "rollback: what was spent survives": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-budget', 403, [] ]
+caught  shutdown: closing the ledger records nothing
+        by "shutdown: closing the ledger holds": AssertionError: expected { closed: [ 'P1' ], shutdown: null } to deeply equal { closed: [ 'P1' ], …(1) }
+caught  shutdown: closing the ledger is dated by its own clock alone
+        by "shutdown: it covers the version it is asked on": AssertionError: expected { now: 1798529879501, on: true, …(14) } to match object { on: false, …(1) }
+caught  shutdown: the version is not asked for when a call is reserved
+        by "shutdown: a request still running on a version from before it": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+caught  shutdown: closing one session shuts everything down
+        by "shutdown: closing one session": AssertionError: expected { Object (now, on, ...) } to match object { on: true, shutdown: null }
+caught  shutdown: a version from before it counts
+        by "shutdown: closing the ledger holds": AssertionError: expected { now: 1798529882271, on: true, …(14) } to match object { on: false, …(3) }
+caught  shutdown: the same moment counts as after
+        by "shutdown: only a version uploaded after it": AssertionError: expected { opened: 'P1', …(2) } to deeply equal { refused: 'shut-down' }
+caught  shutdown: a session opens all the same
+        by "shutdown: closing the ledger holds": AssertionError: expected { refused: 'unreconciled' } to deeply equal { refused: 'shut-down' }
+caught  shutdown: an unknown upload time counts
+        by "shutdown: a version that cannot show": AssertionError: expected [ 'no binding', undefined ] to deeply equal [ 'no binding', 'unavailable' ]
+caught  shutdown: any text is a time
+        by "shutdown: a version that cannot show": AssertionError: expected [ 'a date alone', 'session-closed' ] to deeply equal [ 'a date alone', 'unavailable' ]
+caught  shutdown: a day that does not exist is a time
+        by "shutdown: a version that cannot show": AssertionError: expected [ 'no such day', 'session-closed' ] to deeply equal [ 'no such day', 'unavailable' ]
+caught  shutdown: a time to come is an upload time
+        by "shutdown: a version that cannot show": AssertionError: expected [ 'a time to come', undefined ] to deeply equal [ 'a time to come', 'unavailable' ]
+caught  shutdown: the switch seen off is not one
+        by "shutdown: the switch seen off": AssertionError: expected null to be '2026-12-29T07:38:09.634Z' // Object.is equality
+caught  shutdown: the switch seen off is dated when it was seen
+        by "shutdown: the switch seen off": AssertionError: expected '2026-12-29T07:38:13.645Z' to be '2026-12-29T07:38:13.374Z' // Object.is equality
+caught  shutdown: what the Worker's own version says is not asked
+        by "shutdown: the Worker and the ledger can run": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+caught  shutdown: what the ledger's own version says is not asked
+        by "shutdown: with nobody asking": AssertionError: expected { refused: 'already-open' } to deeply equal { refused: 'shut-down' }
+caught  shutdown: a version that cannot tell is dated long ago
+        by "shutdown: the Worker and the ledger can run": AssertionError: expected 1798529899931 to be greater than or equal to 1798529900309
+caught  shutdown: a call is reserved all the same
+        by "shutdown: no new call is reserved": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-closed', 403, [] ]
+caught  shutdown: what is under way is forgotten
+        by "shutdown: no new call is reserved": AssertionError: expected 0.0442554 to be close to 0.003675, received difference is 0.0405804, but expected 5e-10
+caught  shutdown: the stored time can be moved back
+        by "shutdown: a version whose code": AssertionError: UPDATE facts SET value = '0' WHERE name = 'shutdown': expected 200 to be greater than or equal to 500
+caught  shutdown: the stored time can be replaced
+        by "shutdown: a version whose code": AssertionError: INSERT OR REPLACE INTO facts VALUES ('shutdown', '0'): expected 200 to be greater than or equal to 500
+caught  shutdown: the stored time can be deleted
+        by "shutdown: a version whose code": AssertionError: DELETE FROM facts WHERE name = 'shutdown': expected 200 to be greater than or equal to 500
+caught  concurrency: checked first, reserved later
+        by "concurrency: requests sent together": AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(11) ] to have a length of 6 but got 14
+caught  concurrency: a reservation counts for nothing until settled
+        by "concurrency: requests sent together": AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(11) ] to have a length of 6 but got 14
+caught  concurrency: no pace
+        by "concurrency: at most eighteen": AssertionError: expected [ { status: 200, …(2) }, …(21) ] to have a length of 18 but got 22
+caught  budget: session
+        by "session budget: the call": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-budget', 403, [] ]
+caught  budget: a person's day
+        by "session budget: also bounds": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'session-budget', 403, [] ]
+caught  budget: participant
+        by "participant budget": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'participant-budget', 403, [] ]
+caught  budget: day
+        by "day budget": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'day-budget', 403, [] ]
+caught  budget: total
+        by "total budget": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'pilot-budget', 403, [] ]
+caught  budget: the retry is not reserved
+        by "the parse retry": AssertionError: expected [ 'provider-unavailable', 2 ] to deeply equal [ 'session-closed', 1 ]
+caught  bound: the price step is ignored
+        by "Haiku 5.5 costs five times": AssertionError: expected 11025105 to be 55125525 // Object.is equality
+caught  bound: the credit fee is ignored
+        by "the providers' list prices": AssertionError: expected 6 to be close to 6.300000000000001, received difference is 0.3000000000000007, but expected 5e-10
+caught  bound: characters, not bytes
+        by "every byte the model reads": AssertionError: expected 1800 to be greater than or equal to 3300
+caught  bound: messages are free
+        by "every byte the model reads": AssertionError: expected 0 to be greater than or equal to 4000
+caught  bound: anything is text
+        by "none for a model not listed": AssertionError: expected 1018 to be undefined
+caught  bound: an image is accepted
+        by "a request that is not text alone": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
+caught  provider failure: a failed call is free
+        by "provider failure: a transport error": AssertionError: expected [] to have a length of 1 but got +0
+caught  provider failure: a held call does not stop the pilot
+        by "provider failure: a 429": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'paused', 503, [] ]
+caught  provider failure: a lost call is forgotten
+        by "provider failure: a call whose Worker died": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'paused', 503, [] ]
+caught  provider failure: missing usage is zero
+        by "provider failure: no usage": AssertionError: expected [] to have a length of 1 but got +0
+caught  provider failure: any model may answer
+        by "provider failure: another model": AssertionError: expected [] to have a length of 1 but got +0
+caught  provider failure: a late answer settles a held call
+        by "provider failure: a call that ran out": AssertionError: expected [] to match object [ { why: 'timeout' } ]
+caught  provider failure: a call is made after its request ended
+        by "provider failure: a call whose turn comes after": AssertionError: expected [ { …(3) } ] to have a length of +0 but got 1
+caught  provider failure: a request of no use is sent
+        by "a conversation the provider would refuse": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'invalid-request', 400, [] ]
+caught  provider failure: a declined request is asked again
+        by "a request the model declines": AssertionError: expected [ 502, 'provider-unavailable', …(2) ] to deeply equal [ 502, 'declined', …(2) ]
+caught  reconciliation: any cost agrees
+        by "reconciliation: a cost that differs": AssertionError: cost-differs: expected [] to deeply equal [ 'cost-differs' ]
+caught  reconciliation: a call nobody reserved is ignored
+        by "reconciliation: a cost that differs": AssertionError: unrecorded: expected [] to deeply equal [ 'unrecorded' ]
+caught  reconciliation: only a call logged once is remembered
+        by "reconciliation: a cost that differs": AssertionError: logged-twice: expected { matched: +0, resolved: +0, …(3) } to deeply equal { matched: +0, resolved: +0, …(3) }
+caught  reconciliation: an unlisted call is forgotten
+        by "reconciliation: a cost that differs": AssertionError: not-logged: expected [] to deeply equal [ 'not-logged' ]
+caught  reconciliation: a finding stops nothing
+        by "reconciliation: a cost that differs": AssertionError: expected [ undefined, 200, [ { …(5) } ] ] to deeply equal [ 'paused', 503, [] ]
+caught  reconciliation: a failure without a logged cost is free
+        by "reconciliation: a held call": AssertionError: expected +0 to be close to 0.0442554, received difference is 0.0442554, but expected 5e-10
+caught  reconciliation: another model is cleared by its cost
+        by "reconciliation: another model having served": AssertionError: expected [] to have a length of 1 but got +0
+caught  reconciliation: a better row clears a finding
+        by "reconciliation: a finding stands": AssertionError: expected [ 'cost-differs', [], false, 1 ] to deeply equal [ 'cost-differs', …(3) ]
+caught  reconciliation: naming one reason clears them all
+        by "reconciliation: every reason is listed": AssertionError: expected [ [], false ] to deeply equal [ …(2) ]
+caught  reconciliation: a row without a cost is free
+        by "reconciliation: what is accepted": AssertionError: expected 0.0442554 to be close to 0.0885108, received difference is 0.0442554, but expected 5e-10
+caught  reconciliation: another model costs what this one would
+        by "reconciliation: what is accepted": AssertionError: expected 0.0442554 to be close to 2.3740416, received difference is 2.3297862, but expected 5e-10
+caught  reconciliation: a call past its bound counts at its bound
+        by "reconciliation: what is accepted": AssertionError: expected 0.0442554 to be close to 0.137508, received difference is 0.09325259999999999, but expected 5e-10
+caught  reconciliation: a session opens over unchecked ones
+        by "reconciliation: calls that agree": AssertionError: expected { opened: 'P1', …(2) } to deeply equal { refused: 'unreconciled' }
+caught  privacy: the address is stored
+        by "no address, request or answer": AssertionError: one@example.test: expected 'SQLite format 3\u0000\u0010\u0000\u00…' not to contain 'one@example.test'
+caught  privacy: a request is logged
+        by "no address, request or answer": AssertionError: expected [ { timestamp: 1798529945049, …(2) } ] to deeply equal []
+caught  isolation: the shared gateway is allowed
+        by "never the shared gateway": AssertionError: expected { …(2) } to be undefined
+86 controls, 86 caught, 0 missed

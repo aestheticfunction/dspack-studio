@@ -37,7 +37,7 @@ const HEADERS = {
   "referrer-policy": "no-referrer",
 };
 const reply = (status, text) => new Response(text + "\n", { status, headers: HEADERS });
-const json = (status, body) => reply(status, JSON.stringify(body));
+export const json = (status, body) => reply(status, JSON.stringify(body));
 /* What this Worker reports beyond its Phase 0.5 shape, advertised on every
    refusal made before a provider call, so a probe that costs no model call
    (an empty body, refused 400) can tell it from an older Worker.
@@ -47,7 +47,7 @@ export const CAPABILITIES = Object.freeze(["per-call-model"]);
 /* A /api/propose reply sent BEFORE any provider call. `calls: []` says so
    explicitly, so the browser can tell "no model was reached" from an older
    Worker that reported nothing. */
-const refuse = (status, body) => json(status, { ...body, calls: [], capabilities: CAPABILITIES });
+export const refuse = (status, body) => json(status, { ...body, calls: [], capabilities: CAPABILITIES });
 
 /* Hosted generation is ENABLED ONLY by the exact string "on". Absent, empty,
    "ON", "true", " on" or anything else is off: the switch fails closed
@@ -73,9 +73,10 @@ export function handleModels(env) {
 }
 
 /* The generation schema goes to the model as PROMPT GUIDANCE, not as a
-   structured-output constraint. The A2UI surface schema is large and RECURSIVE
-   (~230 KB, `$defs`/`$ref`), which the providers' constrained-decoding formats
-   reject (Anthropic: 7003 User Input Error). This matches dspack-gen's own
+   structured-output constraint. The A2UI surface schema is large (32 KB for
+   Astryx, 195 KB for shadcn/ui; `$defs`/`$ref`, not recursive), which the
+   providers' constrained-decoding formats reject (Anthropic: 7003 User Input
+   Error). This matches dspack-gen's own
    honesty note — "constrained decoding cannot be assumed; conformance is judged
    by the surface gates S1/S2/S3 over the artifact." So the Worker asks for a
    bare JSON object and the BROWSER's gates are the authoritative validator;
@@ -164,7 +165,7 @@ class Rejected extends Error {
 
 /** ONE provider call. Rejection here is a provider FAILURE (429/busy/timeout/
     transport) and is classified by the caller — never retried in this Worker. */
-async function runModel(env, model, request) {
+async function runModel(env, model, request, timeoutMs) {
   const ai = env.AI;
   const began = Date.now();
   const alone = !othersInFlight(began);
@@ -190,7 +191,7 @@ async function runModel(env, model, request) {
         timer = setTimeout(() => {
           timedOut = true;
           reject(new Error("provider timeout"));
-        }, PROVIDER_TIMEOUT_MS);
+        }, timeoutMs);
       }),
     ]);
   } catch (error) {
@@ -292,15 +293,16 @@ class CallFailure extends Error {
    output is parsed or a retry is decided, so every reply sent after the call
    carries them; a rejected call returned no response and names no model.
    `maxCalls` (1 or 2) caps the calls this request may make; 1 disables the
-   retry. Exported for unit tests. */
-export async function callModel(env, model, request, maxCalls = 2) {
+   retry. `timeoutMs` is given only by the pilot Worker (pilot/worker.mjs), for
+   the slower models of its list. Exported for it, and for unit tests. */
+export async function callModel(env, model, request, maxCalls = 2, timeoutMs = PROVIDER_TIMEOUT_MS) {
   const calls = [];
   let unusable;
   for (let i = 0; i < maxCalls; i++) {
     const started = Date.now();
     let raw;
     try {
-      raw = await runModel(env, model, request);
+      raw = await runModel(env, model, request, timeoutMs);
     } catch (error) {
       calls.push({ inputTokens: null, outputTokens: null, outcome: "provider-error", durationMs: Date.now() - started });
       throw new CallFailure(error, calls, "provider");
@@ -353,11 +355,12 @@ async function readBounded(request, limit) {
    and callable on production but does NOT currently enforce on this account —
    .limit() returns success for every call (verified: 20+ rapid requests all
    passed). That is an account-side limitation, not a bug here; the binding is
-   kept so it starts working if the account enables it. The ENFORCED cost cap is
-   the ds-ai-gateway's own zone rate limit (verified: a concurrent burst is
-   rate-limited to 503 'busy' below), plus the HOSTED_AI kill switch and the
-   per-call token + body-size caps. A limiter ERROR still denies (fail closed);
-   a limiter that reports success is trusted (the gateway is the real gate). */
+   kept so it starts working if the account enables it. What has been seen to act
+   is the HOSTED_AI switch and the ds-ai-gateway's rate limit (a concurrent burst
+   is refused, 503 'busy' below), which bounds the pace and not a sum of money.
+   Nothing here enforces a budget: the gateway's daily spend rule has never been
+   seen to act (docs/deployment.md, "What limits spending on the public Worker").
+   A limiter ERROR still denies (fail closed). */
 async function rateLimited(env, request) {
   if (!env.PROPOSE_RATE_LIMIT) return null;
   const key = request.headers.get("cf-connecting-ip") ?? "anonymous";
@@ -405,9 +408,21 @@ async function proposeReply(request, env, note) {
   const limited = await rateLimited(env, request);
   if (limited) return limited;
 
+  const read = await readProposal(request);
+  if (read.refused) return read.refused;
+  if (note) note.maxCalls = read.maxCalls;
+  try {
+    return written(await callModel(env, PRIMARY, read.request, read.maxCalls));
+  } catch (error) {
+    return failed(error);
+  }
+}
+
+/** The request a caller sent, read within its bounds: `{ request, maxCalls }`, or `{ refused }`, the reply that says why not. */
+export async function readProposal(request) {
   const contentType = request.headers.get("content-type") ?? "";
   if (!/^application\/json\s*(;|$)/i.test(contentType)) {
-    return refuse(415, { error: "unsupported-media-type", message: "Send application/json." });
+    return { refused: refuse(415, { error: "unsupported-media-type", message: "Send application/json." }) };
   }
 
   // Size ceiling enforced by a bounded read (Content-Length may be absent).
@@ -415,39 +430,35 @@ async function proposeReply(request, env, note) {
   try {
     raw = await readBounded(request, MAX_BODY_BYTES);
   } catch {
-    return refuse(413, { error: "payload-too-large", message: "The generation request is larger than this endpoint accepts." });
+    return { refused: refuse(413, { error: "payload-too-large", message: "The generation request is larger than this endpoint accepts." }) };
   }
   let body;
   try {
     body = JSON.parse(raw);
   } catch {
-    return refuse(400, { error: "malformed-json", message: "The request body is not valid JSON." });
+    return { refused: refuse(400, { error: "malformed-json", message: "The request body is not valid JSON." }) };
   }
   const { system, messages, jsonSchema, maxCalls = 2 } = body ?? {};
   if (typeof system !== "string" || !Array.isArray(messages) || typeof jsonSchema !== "object" || jsonSchema === null) {
-    return refuse(400, { error: "invalid-request", message: "Expected { system, messages, jsonSchema }." });
+    return { refused: refuse(400, { error: "invalid-request", message: "Expected { system, messages, jsonSchema }." }) };
   }
   // Optional cap on this request's provider calls; absent means today's
   // behavior (one parse retry). Anything but 1 or 2 is refused, never clamped.
   if (maxCalls !== 1 && maxCalls !== 2) {
-    return refuse(400, { error: "invalid-request", message: "maxCalls must be 1 or 2." });
+    return { refused: refuse(400, { error: "invalid-request", message: "maxCalls must be 1 or 2." }) };
   }
-  if (note) note.maxCalls = maxCalls;
+  return { request: { system, messages, jsonSchema }, maxCalls };
+}
 
-  let result;
-  try {
-    result = await callModel(env, PRIMARY, { system, messages, jsonSchema }, maxCalls);
-  } catch (error) {
-    return failed(error);
-  }
-  // Serialized here rather than inside json(): an answer that parsed but
-  // cannot be written back (nesting past the serializer's depth) still reports
-  // the call it cost, its usage and its model, as a provider failure.
+/** The reply carrying a proposal. Serialized here rather than inside json(): an answer that parsed but cannot be
+    written back (nesting past the serializer's depth) still reports the call it cost, its usage and its model, as a
+    provider failure. */
+export function written(result) {
   let text;
   try {
     text = JSON.stringify(result);
   } catch (error) {
-    return failed(new CallFailure(error, result.calls, "provider"));
+    throw new CallFailure(error, result.calls, "provider");
   }
   return reply(200, text);
 }
@@ -535,7 +546,7 @@ function isBusy(error, calls) {
 }
 
 /** The error reply for a request that made provider calls, carrying them. */
-function failed(error) {
+export function failed(error) {
   // Every provider call this request made is reported, on every reply, so
   // a failed request is never free in the browser's accounting.
   const calls = Array.isArray(error?.calls) ? error.calls : [];

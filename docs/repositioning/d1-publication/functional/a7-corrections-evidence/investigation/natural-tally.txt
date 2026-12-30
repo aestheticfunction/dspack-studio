@@ -1,0 +1,4 @@
+busy4    candidate  runs 60 failed 4 median 9.7s  at ['133:26', '133:46', '133:46', '133:26'] (133:26 first tab, 133:46 second)
+busy4    main       runs 60 failed 6 median 9.7s  at ['133:26', '133:46', '133:46', '133:46', '133:26', '133:46'] (133:26 first tab, 133:46 second)
+idle     candidate  runs 60 failed 1 median 7.2s  at ['133:46'] (133:26 first tab, 133:46 second)
+idle     main       runs 60 failed 3 median 7.2s  at ['133:46', '133:26', '133:46'] (133:26 first tab, 133:46 second)

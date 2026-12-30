@@ -1,0 +1,21 @@
+# H-7, negative controls: each removes or weakens the one line that enforces something, runs the tests, and puts it back. 2026-12-28T20:25:16Z
+CAUGHT any gate failure loses its repair message: 3 failed; first: the evidence of each gated attempt > names each failed gate, its rule or error and where, and the exact message the next attempt was given
+CAUGHT a gap no longer ends the build: 2 failed; first: what the benchmark asks of a cell, and nothing else does > a plan that names a missing capability ends the build before generation, as the app ends it
+CAUGHT another model is accepted: 1 failed; first: what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again
+CAUGHT missing usage is accepted: 2 failed; first: a reply of the pilot Worker > no usage stops the run, charged at the request's bound
+CAUGHT a pilot refusal does not stop the run: 22 failed; first: a reply of the pilot Worker > sign-in-required, before any call: nothing is charged, nothing is tried again, and the run stops
+CAUGHT a busy gateway is taken to be free: 1 failed; first: a reply of the pilot Worker > a busy gateway is not taken to be free: its call is held at the bound and the run stops
+CAUGHT the ceiling is not checked: 1 failed; first: what stops a run > its ceiling: nothing is sent that could pass it
+CAUGHT one price tier for the whole model: 1 failed; first: the pilot's prices are the pilot Worker's > prices Haiku 5.5 on each side of its step, call by call
+CAUGHT output past the room sent is accepted: 1 failed; first: the pilot's prices are the pilot Worker's > counts thinking inside the output: up to the max_tokens sent is priced as output, and one token more is past the bound
+CAUGHT paid without an authorization: 1 failed; first: a paid run > is refused with no authorization, and nothing is sent
+CAUGHT paid on another host: 2 failed; first: a paid run > is refused with another host, and nothing is sent
+CAUGHT paid without a token: 1 failed; first: a paid run > is refused with no token, and nothing is sent
+CAUGHT the session's model is not checked: 1 failed; first: a paid run > sends no request that can spend when the open session is for another model
+CAUGHT a cut-off build is dropped: 7 failed; first: what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again
+CAUGHT a killed build is run again: 1 failed; first: a resume after a kill > counts a request that was never answered at its bound, and its build as cut off
+CAUGHT a finished build is run again: 5 failed; first: what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again
+CAUGHT a synthetic run decides: 1 failed; first: the summary > marks a synthetic run everywhere it could be read, and decides nothing from it
+CAUGHT failed builds leave the valid rate: 3 failed; first: the summary > holds each candidate to its own column, and leaves usefulness to the owner
+CAUGHT synthetic evidence can be continued as paid: 1 failed; first: one arm on the stub > a run cannot change its repetitions, or turn from synthetic to paid
+controls: 19 missed: 0

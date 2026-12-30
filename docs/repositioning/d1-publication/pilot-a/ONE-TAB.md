@@ -1,6 +1,6 @@
 # Pilot A: one tab for each project
 
-**A condition of the controlled, supervised Pilot A, and the words that disclose it.** The product owner deferred the correction of concurrent edits (SW-1) on 28 December 2026 and accepted the limitation temporarily, on the conditions in section 1 ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 48). Pilot A's protocol and onboarding are not written; they belong to A9, which has not begun. **When they are, sections 4 and 5 go into them as they stand.**
+**A condition of the controlled, supervised Pilot A, and the words that disclose it.** The product owner deferred the correction of concurrent edits (SW-1) on 28 December 2026 and accepted the limitation temporarily, on the conditions in section 1 ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 48), and then the exception in section 3, with a fifth condition (section 49). Pilot A's protocol and onboarding are not written; they belong to A9, which has not begun. **When they are, sections 4 and 5 go into them as they stand.**
 
 ## 1. The conditions
 
@@ -8,6 +8,7 @@
 2. The limitation is disclosed in the protocol (section 4) and in each participant's onboarding (section 5).
 3. **Nobody says or implies that Composer protects a project that is edited in two places at once.** It does not.
 4. Coherent protection against stale writes is **assessed before any unsupervised use**. This acceptance does not carry over to it.
+5. **After a return to Composer through browser history, Composer is reloaded before authoring resumes.** Mandatory; added with the acceptance of section 3's exception.
 
 ## 2. What happens without it
 
@@ -22,7 +23,15 @@ A page of Composer reads a project's drafts when it opens, and at each edit stor
 
 At both A2UI versions, on disposable projects. Records: [../pilot-a-readiness-assessment/PILOT-A-READINESS-ASSESSMENT.md](../pilot-a-readiness-assessment/PILOT-A-READINESS-ASSESSMENT.md), section 5.2.
 
-**Not lost:** approved versions (an approval keeps those another tab made) and the list of projects. A second tab that is only looked at loses nothing, and shows what it read when it opened.
+**Not lost:** approved versions (an approval keeps those another tab made). A second tab that is only looked at changes no draft, and shows what it read when it opened.
+
+**The list of projects can be lost from, too.** *(Corrected 29 December 2026: this section said that it could not.)* Creating, opening, renaming,
+duplicating or removing a project writes the whole list, and takes no turn with another tab. So does loading or reloading Composer, which reopens
+the last project. When two tabs do it within the same few
+milliseconds, a project one of them created or restored can be missing from the list, and one it removed can come back. **The content stays in
+the browser.** For a restored project, Composer usually says that the restore did not finish, and "Finish restoring" lists it. For a project
+that was *created*, nothing is said and nothing offers it again. Two restores at once no longer do this to each other
+([../functional/A7-CORRECTIONS.md](../functional/A7-CORRECTIONS.md), section 2).
 
 ## 3. Is one tab enough?
 
@@ -35,17 +44,20 @@ At both A2UI versions, on disposable projects. Records: [../pilot-a-readiness-as
 
 The exception takes a sequence no step of the Pilot asks for, and a facilitator is present. It was found while checking the condition, in Chromium only; how long a browser keeps such a page differs between browsers and was not measured. Evidence: [../functional/pilot-a-readiness-corrections-evidence/one-tab/](../functional/pilot-a-readiness-corrections-evidence/one-tab/).
 
+**Accepted by the owner, 28 December 2026, as a temporary Pilot A limitation**, on condition 5. (Until then this record left it for the owner to confirm.)
+
 **If Pilot A's form changes so that a project is open twice** (a facilitator editing beside a participant in the same browser, two windows side by side, unsupervised use), this acceptance does not cover it.
 
 ## 4. For the protocol
 
-> **One tab for each project.** Composer does not protect a project that is open for editing in two tabs or windows. An edit in one silently puts back what the other saved, in compositions, journeys and screens. Approved versions are not affected.
+> **One tab for each project.** Composer does not protect a project that is open for editing in two tabs or windows. An edit in one silently puts back what the other saved, in compositions, journeys and screens. Approved versions are not affected. A project can also go missing from the list when two tabs change the list at the same moment.
 >
 > - Before a session: one Composer tab, and no other window with Composer open. Reload it once.
 > - During it: work in that tab. If a second tab or window with Composer appears, close it and reload the first before anything else is changed.
 > - If the participant returned to Composer with the browser's Back button, or is unsure which page is current: reload before editing.
 > - Before a reload that follows such a mix-up, note what is on screen. What another tab put back is not recoverable from Composer.
 > - Use "Save a copy…" at the end of each session.
+> - If Composer says that a restore did not finish, choose "Finish restoring". Do not choose "Remove what was copied": it deletes that copy from the browser.
 > - If work goes missing, write down which tabs were open and what was done in each. Do not record it as a defect of the step the participant was on.
 > - Some messages mention another tab ("changed in another tab or window after this page loaded"). They are about approvals, block information, and saving or restoring a copy. **They do not mean that edits are protected.** Do not tell a participant that Composer will warn them.
 
@@ -57,4 +69,4 @@ The exception takes a sequence no step of the Pilot asks for, and a facilitator 
 
 ## 6. Before unsupervised use
 
-An assessment of coherent stale-write protection, with its own authorization. It should cover compositions, journeys and screens together, and section 3's exception as well as two tabs. The scratch patch of the readiness assessment covers compositions only, and is not implemented.
+**Coherent stale-write protection is a requirement before unsupervised use.** It begins with an assessment, which needs its own authorization. It should cover compositions, journeys and screens together, and section 3's exception as well as two tabs. The scratch patch of the readiness assessment covers compositions only, and is not implemented.

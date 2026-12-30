@@ -21,14 +21,13 @@ import { join } from "node:path";
 import { emitSurface, extractInstances } from "@aestheticfunction/dspack-emit";
 import { buildFlowPlanRequest, createCallRecorder, flowPlanDeterministic, reconcileFlowPlan, type FlowPlan } from "@dspack-studio/composer-core";
 import type { GenerateContext, GenerateRequest, StructuralAdapter } from "@dspack-studio/composer-core/blocks";
-import { runCell } from "../arms";
+import { runCell, type CellInput, type CellOutput } from "../arms";
 import type { Corpus } from "../corpus";
 import { reportedUsd, toNanos } from "../cost";
 import { createPacer, RunStop } from "../pacing";
 import { createHostedProvider } from "../providers/hosted";
 import { createMeter, type Provider } from "../providers/types";
 import { loadReference, type LoadedReference } from "../references";
-import type { RunRecord } from "../types";
 import { openPilotLedger } from "./ledger";
 import { createMonitor, PilotStop, type Monitor } from "./monitor";
 import { goalFor, PILOT_CEILING_USD, PILOT_MAX_REQUESTS, PILOT_REFERENCE, PILOT_RUNS, PILOT_SPACING_MS, TASK_FIT, taskFitKey, type PilotRun } from "./runs";
@@ -69,7 +68,8 @@ export interface PilotResult {
   requests: number;
 }
 
-const PILOT_CORPUS: Corpus = { corpus: "live-pilot", version: 1, frozenAt: "2026-11-25", refinements: {}, prompts: [] };
+/** No templates: a run outside the block corpus gives its own goals and messages. */
+export const PILOT_CORPUS: Corpus = { corpus: "live-pilot", version: 1, frozenAt: "2026-11-25", refinements: {}, prompts: [] };
 
 const readState = (file: string): PilotState => (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as PilotState) : { completed: [] });
 
@@ -88,7 +88,7 @@ function rendererCoverage(surface: unknown, reference: LoadedReference): { used:
  * The provider, watched by the pilot's stop rules. `intent` overrides a flow step's planned intent, as the app's Build a
  * flow does (the planning call is still made and paid for); `track` feeds goal-level plans to the identical-plan rule.
  */
-function watched(provider: Provider, monitor: Monitor, how: { intent?: string; track?: boolean }, stopFile: string): Provider {
+export function watched(provider: Provider, monitor: Monitor, how: { intent?: string; track?: boolean }, stopFile: string): Provider {
   const watch = async <T>(work: () => Promise<T>): Promise<T> => {
     // The operator's stop: a STOP file in the run directory, read before every request.
     if (existsSync(stopFile)) throw new PilotStop("operator", `${stopFile} exists, so nothing more is sent; delete it to resume`);
@@ -118,19 +118,19 @@ function watched(provider: Provider, monitor: Monitor, how: { intent?: string; t
 }
 
 /** One ordinary build: the production arm of the Phase 1B evaluation, which is the app's single build. */
-async function build(provider: Provider, reference: LoadedReference, id: string, goal: string): Promise<RunRecord> {
-  const { record } = await runCell({
+export function build(provider: Provider, reference: LoadedReference, id: string, goal: string, more: Partial<CellInput> = {}): Promise<CellOutput> {
+  return runCell({
     reference,
     provider,
     arm: "production",
     condition: "fresh",
     prompt: { id, goal, block: null, intent: {}, parity: { labels: [] }, expectedIntent: "" },
     corpus: PILOT_CORPUS,
+    ...more,
   });
-  return record;
 }
 
-function buildEvidence(record: RunRecord, reference: LoadedReference) {
+function buildEvidence({ record, gated }: CellOutput, reference: LoadedReference) {
   const repairs = Math.max(0, record.attempts - 1);
   return {
     plan: record.plan ? { intent: record.plan.intent, source: record.plan.source, failure: record.plan.failure, durationMs: record.plan.durationMs } : undefined,
@@ -140,6 +140,8 @@ function buildEvidence(record: RunRecord, reference: LoadedReference) {
     attempts: record.attempts,
     repairs,
     failure: record.failure,
+    // Every gated attempt: what it failed on, and what the next was told (LIVE-PILOT-REPORT.md, section 8).
+    gated,
     models: [...new Set(record.calls.map((c) => c.model).filter(Boolean))],
     tokens: record.tokens,
     usd: reportedUsd(record.calls),
@@ -197,8 +199,8 @@ export async function runPilot(options: PilotOptions): Promise<PilotResult> {
     const file = join(options.outDir, `${run.id}.json`);
     try {
       if (run.kind === "single") {
-        const record = await build(watched(provider, monitor, { track: true }, stopFile), reference, run.id, goal);
-        evidence.builds = [buildEvidence(record, reference)];
+        const built = await build(watched(provider, monitor, { track: true }, stopFile), reference, run.id, goal);
+        evidence.builds = [buildEvidence(built, reference)];
       } else {
         let flow: FlowPlan;
         const recorder = createCallRecorder();
@@ -216,8 +218,8 @@ export async function runPilot(options: PilotOptions): Promise<PilotResult> {
         const builds: unknown[] = [];
         evidence.builds = builds;
         for (const [index, step] of flow.steps.entries()) {
-          const record = await build(watched(provider, monitor, { intent: step.intent }, stopFile), reference, `${run.id}-step-${index + 1}`, step.goal.trim() || step.title);
-          builds.push({ step: { index: index + 1, title: step.title, intent: step.intent }, ...buildEvidence(record, reference) });
+          const built = await build(watched(provider, monitor, { intent: step.intent }, stopFile), reference, `${run.id}-step-${index + 1}`, step.goal.trim() || step.title);
+          builds.push({ step: { index: index + 1, title: step.title, intent: step.intent }, ...buildEvidence(built, reference) });
         }
       }
       evidence.durationMs = Date.now() - started;

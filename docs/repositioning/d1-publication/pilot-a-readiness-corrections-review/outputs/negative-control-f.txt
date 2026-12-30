@@ -1,0 +1,307 @@
+
+Running 20 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/composer-receipts.spec.ts:740:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (3.3s)
+  ✓   1 [composer-experimental] › e2e/composer-receipts.spec.ts:684:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (4.6s)
+  ✓   3 [composer-experimental] › e2e/composer-receipts.spec.ts:767:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (3.2s)
+  ✓   4 [composer-experimental] › e2e/composer-receipts.spec.ts:789:1 › R5 an outline's step (section 7: how long): looked away from, its receipt stays; another project opened, and the first again: it is not there (2.4s)
+  ✘   5 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (6.3s)
+  ✘   6 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (7.9s)
+  ✘   8 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (6.5s)
+  ✘   7 [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (9.5s)
+  ✘   9 [composer-experimental] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.4s)
+  ✓  10 [composer-experimental] › e2e/composer-receipts.spec.ts:1009:1 › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (4.1s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:740:1 › R5 an example (section 7: how long, what it is not): put back, the checks are not passed again; approved, the receipt is gone (3.1s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:684:1 › R5 an example (section 7: how long): the receipt stays while the draft is only looked away from, and is gone with another version, another composition, a discard and a reload (4.7s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:767:1 › R5 an example (section 7: how long): another project opened, and the first again: the draft has what it had, and no receipt (3.3s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:789:1 › R5 an outline's step (section 7: how long): looked away from, its receipt stays; another project opened, and the first again: it is not there (2.3s)
+  ✘  15 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other (6.5s)
+  ✘  16 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other (8.4s)
+  ✘  18 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other (6.6s)
+  ✘  17 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other (9.6s)
+  ✘  19 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole (4.3s)
+  ✓  20 [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:1009:1 › R8 an example (section 7: how long): the workspace left for Projects, another project opened there, and the first again: what was removed has no receipt, and stays removed (4.3s)
+
+
+  1) [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+        "none",
+        "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-37a1e-e-pressed-goes-and-no-other-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+    -   "none",
+        "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-3e814-e-pressed-goes-and-no-other-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+    -   "none",
+    -   "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-0e0a3-e-pressed-goes-and-no-other-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+        "none",
+        "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-4e557-e-pressed-goes-and-no-other-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole 
+
+    Error: the two pressed went
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "three",
+    -   "none",
+    +   "one",
+        "confirm",
+      ]
+
+      1001 |   const after = await idsAtRest(page);
+      1002 |   await applyAfter(page, 0);
+    > 1003 |   expect(after, "the two pressed went").toEqual(before.map(EXAMPLES.keyOf).filter((x) => x !== "two" && x !== "one"));
+           |                                         ^
+      1004 |   await putBack(page, EXAMPLES, "one");
+      1005 |   await putBack(page, EXAMPLES, "two");
+      1006 |   expect(await itemsWhen(page, EXAMPLES, before), "as before, each where it was and whole").toEqual(before);
+        at <scratch>/same/e2e/composer-receipts.spec.ts:1003:41
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-f945d-hey-stood-both-return-whole-composer-experimental/error-context.md
+
+  6) [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+        "none",
+        "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-37a1e-e-pressed-goes-and-no-other-composer-experimental-a2ui-1-0/error-context.md
+
+  7) [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+    -   "none",
+        "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-3e814-e-pressed-goes-and-no-other-composer-experimental-a2ui-1-0/error-context.md
+
+  8) [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+    -   "none",
+    -   "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-0e0a3-e-pressed-goes-and-no-other-composer-experimental-a2ui-1-0/error-context.md
+
+  9) [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other 
+
+    Error: one example went, the one pressed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "three",
+    -   "one",
+        "none",
+        "confirm",
+      ]
+
+      982 |     await applyAfter(page, 0);
+      983 |     expect(seen.at(-1)!.stored, "this is a test of an edit that waits: every press came before the removal was applied").toBe(before.length);
+    > 984 |     expect(after, "one example went, the one pressed").toEqual(before.filter((x) => x !== "two"));
+          |                                                        ^
+      985 |     expect(seen.map((x) => x.receipt), "its receipt stood from the first press").toEqual(seen.map(() => 1));
+      986 |     expect(seen.map((x) => x.canPutBack), "and offered nothing to put back until the removal was applied").toEqual(seen.map(() => 0));
+      987 |     await expect(page.getByTestId("receipt-two-back")).toBeEnabled();
+        at <scratch>/same/e2e/composer-receipts.spec.ts:984:56
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-4e557-e-pressed-goes-and-no-other-composer-experimental-a2ui-1-0/error-context.md
+
+  10) [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole 
+
+    Error: the two pressed went
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "three",
+    -   "none",
+    +   "one",
+        "confirm",
+      ]
+
+      1001 |   const after = await idsAtRest(page);
+      1002 |   await applyAfter(page, 0);
+    > 1003 |   expect(after, "the two pressed went").toEqual(before.map(EXAMPLES.keyOf).filter((x) => x !== "two" && x !== "one"));
+           |                                         ^
+      1004 |   await putBack(page, EXAMPLES, "one");
+      1005 |   await putBack(page, EXAMPLES, "two");
+      1006 |   expect(await itemsWhen(page, EXAMPLES, before), "as before, each where it was and whole").toEqual(before);
+        at <scratch>/same/e2e/composer-receipts.spec.ts:1003:41
+
+    Error Context: ../pw/results-nc-f/composer-receipts-R8-an-ex-f945d-hey-stood-both-return-whole-composer-experimental-a2ui-1-0/error-context.md
+
+  10 failed
+    [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole 
+    [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 0 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 3 times, 40 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 6 times, 100 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:969:3 › R8 an example (section 7: an edit applied late): Remove pressed 2 times, 250 ms apart, before the first is applied: the one pressed goes, and no other 
+    [composer-experimental-a2ui-1.0] › e2e/composer-receipts.spec.ts:990:1 › R8 an example (section 7: an edit applied late): two different Removes pressed before either is applied take those two, by what they are and not where they stood; both return whole 
+  10 passed (1.1m)

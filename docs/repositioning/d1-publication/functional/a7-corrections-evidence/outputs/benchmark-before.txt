@@ -1,0 +1,68 @@
+ × live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > a call never answered is one failed build at its whole reservation, and does not disqualify 11ms
+ × live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > what the calls reported is given apart from what was reserved 1ms
+ ✓ live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > an answer without its usage disqualifies the candidate, however good the rest is 1ms
+ ✓ live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > an answer that was not JSON without its usage disqualifies the candidate, however good the rest is 1ms
+ × live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > an error that names its model without its usage disqualifies the candidate, however good the rest is 2ms
+ × live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > one that states half its usage without its usage disqualifies the candidate, however good the rest is 1ms
+ × live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > another model's answer is no measured cost of this one, and disqualifies as before 3ms
+ × live/benchmark/usefulness.test.ts > B-1: a call nobody answered, and an answer without its usage > the cost rule holds on both figures: a reservation held for the baseline does not make a candidate cheap 1ms
+ × live/benchmark/usefulness.test.ts > B-1 for a journey's plan > one never answered is a failed build in both rates, named, though every step was built from the outline 1ms
+ × live/benchmark/usefulness.test.ts > B-1 for a journey's plan > can decide the valid rule: 52 of 60 builds and two plans never answered is under 85% 2ms
+ × live/benchmark/usefulness.test.ts > B-1 for a journey's plan > a run killed while it was planned is one too, and its calls are said not to be on record 1ms
+ × live/benchmark/usefulness.test.ts > B-1 for a journey's plan > one that was answered and could not be used is no failed build: the product goes on from its outline there too 1ms
+ × live/benchmark/usefulness.test.ts > B-1 and B-4, through a run > a journey's plan that nobody answers is a failed build once the run goes on, and is not asked for again 1698ms
+ × live/benchmark/usefulness.test.ts > B-1 and B-4, through a run > a journey's plan that a page from the edge turns away is a failed build once the run goes on, and is not asked for again 1375ms
+ × live/benchmark/usefulness.test.ts > B-1 and B-4, through a run > an answer with too few steps to plan by is said to have been built from the outline, and is no failed build 1458ms
+ × live/benchmark/usefulness.test.ts > B-1 and B-4, through a run > a call nobody answers stops the run, is never sent again, and is in the arm's figures once the run goes on 1100ms
+ × live/benchmark/usefulness.test.ts > B-2 and B-3: two valid rates, and the gap in neither > counts a refinement that a failed screen blocked in the second rate alone 1ms
+ × live/benchmark/usefulness.test.ts > B-2 and B-3: two valid rates, and the gap in neither > both must meet the rule: 87% of those attempted is not enough when 77% of all were built 2ms
+ × live/benchmark/usefulness.test.ts > B-2 and B-3: two valid rates, and the gap in neither > S5 is in neither rate, has its own rule, and what it cost counts 1ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > one missing build in any arm leaves every candidate undecided, says which arm, and shows no verdict 1ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > one that stopped at its ceiling inside its last build is incomplete, though every build is on record 1ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > a build cut off by ceiling leaves its arm incomplete unless a higher ceiling was authorized to go on 3ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > a build cut off by session-budget leaves its arm incomplete unless a higher ceiling was authorized to go on 2ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > a build cut off by participant-budget leaves its arm incomplete unless a higher ceiling was authorized to go on 2ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > a build cut off by day-budget leaves its arm incomplete unless a higher ceiling was authorized to go on 2ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > a build cut off by pilot-budget leaves its arm incomplete unless a higher ceiling was authorized to go on 2ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > what is written beside the report holds no verdict either, and an unfinished stub's shows none as computed 1ms
+ × live/benchmark/usefulness.test.ts > B-4: a stage that is incomplete compares nothing > an unfinished arm has no interval: a repetition that never ran is no draw 1ms
+ ✓ live/benchmark/usefulness.test.ts > the interval on the cost of a valid build > is worked out by hand in the addendum's own example, and by this 0ms
+ ✓ live/benchmark/usefulness.test.ts > the interval on the cost of a valid build > takes a screen with its refinement, and a journey with its steps, as one 0ms
+ ✓ live/benchmark/usefulness.test.ts > the interval on the cost of a valid build > has none for one repetition or no valid build, and two arms' errors add in the ratio 0ms
+ × live/benchmark/usefulness.test.ts > the cost rule, where chance alone could turn it > says that the cost is not settled where the ratio's interval reaches past the limit, on either side, and leaves the verdict 1ms
+ × live/benchmark/usefulness.test.ts > usefulness, once the owner has rated > the cost candidate may be at most ten points below the baseline in what fits 1ms
+ × live/benchmark/usefulness.test.ts > usefulness, once the owner has rated > the quality candidate needs fifteen points more, or stays the owner's to judge by S5 and S4 1ms
+ × live/benchmark/usefulness.test.ts > usefulness, once the owner has rated > B-5: an R3 whose screen had no note is out of the rate, and counted apart 1ms
+ ↓ live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage > what was written before the stage was whole holds no verdict
+ ↓ live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage > has every valid screen once, under its own code, with what was asked
+ ↓ live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage > leaves out an S5 that was built all the same: it has its own rule and is not rated
+ ↓ live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage > holds nothing that says which model, arm, build or repetition a screen is from
+ ↓ live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage > is made once, and codes and order are drawn anew for another
+ ↓ live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage > keeps ratings only when every one is in, says why by code alone, and never changes them after
+Error: unknown option --sheet: the benchmark's tasks, models, references and ceilings are fixed
+AssertionError: expected { …(4) } to match object { neverAnswered: 1, withoutUsage: +0 }
+AssertionError: expected undefined to be close to 0.01008, received difference is NaN, but expected 5e-10
+AssertionError: expected { …(4) } to match object { neverAnswered: +0, withoutUsage: 1 }
+AssertionError: expected undefined to be close to 0.01008, received difference is NaN, but expected 5e-10
+AssertionError: expected NaN to be greater than 0.5
+AssertionError: expected { of: 60, first: 60, …(4) } to match object { of: 61, not: 1, …(2) }
+AssertionError: expected 'met' to be 'not met' // Object.is equality
+AssertionError: expected [] to deeply equal [ Array(1) ]
+AssertionError: expected { arm: 'H1', …(16) } to match object { valid: { of: 60, not: +0 }, …(2) }
+AssertionError: expected { arm: 'H1', …(16) } to match object { complete: true, …(3) }
+AssertionError: expected { arm: 'H1', …(16) } to match object { …(3) }
+AssertionError: expected { arm: 'H1', …(16) } to match object { complete: true, notReached: 1, …(2) }
+AssertionError: expected { of: 57, first: 54, …(4) } to match object { of: 57, not: 3, …(2) }
+TypeError: Cannot read properties of undefined (reading 'rate')
+AssertionError: expected { of: 60, first: 60, …(4) } to match object { of: 60, not: +0, …(1) }
+AssertionError: expected undefined to be false // Object.is equality
+AssertionError: expected undefined to be false // Object.is equality
+AssertionError: expected { stage: 'a', …(5) } to match object { complete: false }
+TypeError: (0 , forRecord) is not a function
+AssertionError: expected undefined to be defined
+AssertionError: expected { rule: 'cost', …(3) } to match object { verdict: 'met', …(1) }
+AssertionError: expected 'needs the owner\'s rating' to be 'met' // Object.is equality
+AssertionError: expected 'needs the owner\'s rating' to be 'met' // Object.is equality
+AssertionError: expected undefined to match object { of: 58, fits: 58, …(2) }
+ Test Files  1 failed (1)
+      Tests  30 failed | 5 passed | 6 skipped (41)

@@ -5,6 +5,7 @@
  */
 import { HttpAgent, type BaseEvent } from "@dspack-studio/agui-bridge";
 import type { ComposerFinding, Flow, LedgerStatus, ProjectManifest } from "@dspack-studio/composer-core";
+import { noteHostedAccess } from "./hosted-access";
 import type { ProviderConfig } from "./providers";
 
 export interface EmitPayload {
@@ -166,7 +167,8 @@ export async function hostedModels(): Promise<string[]> {
   try {
     const res = await fetch("/api/models", { signal: AbortSignal.timeout(3000) });
     if (!res.ok) return ["scripted"];
-    const body = (await res.json()) as { models?: string[] };
+    const body = (await res.json()) as { models?: string[]; hosted?: unknown };
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") noteHostedAccess(body.hosted);
     return Array.isArray(body.models) && body.models.length ? body.models : ["scripted"];
   } catch {
     return ["scripted"];

@@ -1388,7 +1388,7 @@ Record: [CONFIRMATION-DIALOGS.md](CONFIRMATION-DIALOGS.md).
 | **Closed** | CF-N4, IS-RL-11, IS-RL-12, IS-RL-14 |
 | **SD-RL-3** | Accepted as Class 3B within its documented conditions |
 | To A8 | RV-3, RV-4, RV-5, CF-N5, and all assigned before |
-| To the reliability checkpoint | The unexplained Q2 failure, CF-N3, and all assigned before |
+| To the reliability checkpoint | The unexplained Q2 failure (explained on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8), CF-N3, and all assigned before |
 | To connected-execution readiness | What of the connected dialogs is not verified. Not a Pilot A blocker; **connected execution is not authorized** |
 | Post-merge | GitHub's automatic reviewer posted four unrequested comments. SD-N3 and SD-N4 are for the owner to place; not implemented |
 | Next | **CSA-3, mandatory before Pilot A, requires its own authorization.** Nothing in it has started |
@@ -1440,8 +1440,58 @@ Record: [CONFIRMATION-RECEIPTS.md](CONFIRMATION-RECEIPTS.md), section 20; [A6-DE
 | **SW-1** | **Deferred by the owner, for the controlled, supervised Pilot A**, on four conditions. The disclosure that Pilot A's protocol and onboarding must carry: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
 | New, for the owner | In one tab, returning by the browser's Back button to an *earlier* Composer page and editing there puts back later work. Outside the Pilot's workflow; closed by "reload first" in the disclosure; judged not to meet the stop condition |
 | Not accepted | It waits for its one CI run, then for independent acceptance. Not merged, deployed or activated |
-| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2; conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
+| To A8, unchanged | Items 2 and 4, RO-1, RO-2, RO-4, IS-RL-15, Q2 (RO-2's and Q2's causes established since: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), sections 9 and 8); conversion outcomes; wireframe and undrawn components' wording; RR-N2, SD-N3, SD-N4, RA-6 |
 | After the Pilot, unchanged | Items 3, 5 and 6, RO-3, CF-N3, O-4, PA-4, PA-6, the mutation script, RR-N3 as accepted. **Before unsupervised use: stale-write protection** |
 | Next | Independent acceptance, once CI has passed. **A7 and A8 have not begun**, and each needs its own authorization |
 
 Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md); evidence [pilot-a-readiness-corrections-evidence/](pilot-a-readiness-corrections-evidence/).
+
+### 7.71 The targeted readiness corrections accepted, integrated and closed
+
+7.70 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 206 at `50241c05` (`12c5ca9e`): **ACCEPT**. Preserved unedited (`a56ca134`) |
+| The merge | #206 merged as `92c73fa2`; parents `e6f30935` and `50241c05`; tree `1eb2e78e`, the accepted head's |
+| CI | The pull request's run, 52216685161: **attempt 1 failed on RO-2; attempt 2, the one rerun the owner authorized, passed.** Main's, 52290969524: every job passed on the first attempt |
+| Production | Version `4c56ce41` (deployment `3d098044`) serves 100%. **Its content is unchanged.** Hosted AI off; no authority; no experimental or local-only code served |
+| Accepted | RR-N1, PA-3, both CSA-3 regression tests. CI's failure evidence worked in a real failure on GitHub |
+| **SW-1** | **Deferred, for the supervised Pilot A only**: one authoring tab for each project, and **Composer reloaded before authoring resumes after a return through browser history** (7.70's exception, now accepted) |
+| **Before unsupervised use** | **Coherent stale-write protection is required** |
+| **To A8, first** | **RO-2**: six documented occurrences, three in CI, one at A2UI 1.0; cause unresolved; the test is not weakened (cause established on 29 December 2026: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9) |
+| To A8, nonblocking | The preview's redraw and the queued edit's display (O-3, O-2); all assigned before |
+| Deferred infrastructure maintenance | The artifact paths of the two deployment workflows |
+| Next | **The product owner's checkpoint for A7.** A7, A8, A9, CSA-4, catalog expansion and connected-execution readiness have not begun, and each needs its own authorization |
+
+Record: [PILOT-A-READINESS-CORRECTIONS.md](PILOT-A-READINESS-CORRECTIONS.md), section 12; [A6-DECISIONS.md](A6-DECISIONS.md), section 49; [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md); evidence [pilot-a-readiness-corrections-closure-evidence/](pilot-a-readiness-corrections-closure-evidence/).
+
+### 7.72 A7 accepted; hosted readiness for Pilot A authorized
+
+The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECISIONS.md](A6-DECISIONS.md), section 50). **One bounded increment, H-1 to H-7, is authorized. Provisioning, activation and paid inference are not.**
+
+| | |
+|---|---|
+| The pilot | A separate, restricted deployment with its own gateway and enforced limits. Reverses 17 October's single host for the pilot only |
+| Public Composer | Unchanged. Hosted AI off |
+| The model | Haiku 4.5 is the baseline. Chosen after a benchmark that is prepared and not authorized to run |
+| **The end state** | **Both environments serve the present experimental UI**, as two deployments of one product. Supersedes the assessment's recommendation to keep the older UI public |
+| **Before that UI is public** | A8's verification; **stale-write protection (SW-1), because the public site is unsupervised**; hosted AI off there; a separate authorization |
+
+**The result, the same day.** H-1 to H-7 and D-11 are built and verified locally, and offered as one draft pull request. Nothing exists at Cloudflare, no model was called and nothing was paid. Production is unchanged.
+
+| | |
+|---|---|
+| Built | The pilot's own Worker, its spending ledger, its deployment (prepared, off), the operator's commands, the page's reasons, the benchmark harness |
+| Access's revocation | Not enough alone. The ledger's own revocation is the correction, already within what was authorized. *(Corrected 29 December: the brief asked for a stop here, and the implementer did not stop. The owner accepted the ledger's revocation afterwards, subject to independent verification: A6-DECISIONS.md, section 51.)* |
+| Independent review | No unauthorized or unreserved call, no limit passed, no session reopened. Seven smaller defects, all corrected |
+| Not accepted | It waits for its one CI run, then for independent acceptance |
+| Next, each by the owner | Acceptance; merge; provisioning; the first deploy, off; the rehearsals; the benchmark; the model; the final limits; activation. **A8 has not begun** |
+
+**29 December.** The first CI run failed on one page test, and the owner authorized three corrections: the opening of a restored project, a shutdown that no rollback undoes, and the reading of the benchmark's plan. [A7-CORRECTIONS.md](A7-CORRECTIONS.md); decisions, [A6-DECISIONS.md](A6-DECISIONS.md), sections 51 and 52.
+
+**29 December, later.** The corrections were pushed, and the second CI run, 52505885283, failed twice: its first attempt on RO-2, and the one authorized rerun on Q2. **Q2's cause is established: a race in the test's set-up, inherited from `main`.** Two waits correct it: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 53. **To A8:** the outline's late focus move and scrolling by assistive technology.
+
+**RO-2's cause is established too, on the same day: its test did not wait for its own watcher, and looked for a state of 5 to 22 ms. Inherited from `main`.** The test is corrected; the application is not changed: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 54. **To A8, on real devices and with screen readers:** "Checking…" may be too short to notice, and nothing says that asking has finished when the results are the same. **Q2 and RO-2 close when their corrections are independently accepted, merged and verified.** One push of both, and one CI run, are authorized.
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.

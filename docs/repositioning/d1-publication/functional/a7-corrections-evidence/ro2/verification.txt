@@ -1,0 +1,39 @@
+RO-2: the verification of the correction as committed, 29 December 2026, 19:42 to 19:52 UTC, in a cloud container with 4 processors.
+e2e/composer-v6d.spec.ts: git blob 683604669d80301ac42b6af49347f7afdd2dea34. Builds, from clean copies: this branch at eeebc8e1 ('ro2fix', 'cand') and main at 92c73fa2 ('ro2fixmain', 'main').
+'ro2fix' and 'ro2fixmain' use the committed file; 'cand' and 'main' keep the unchanged one. Half of each number is A2UI 0.9.1 and half 1.0. Timeouts and retries (none) are the suite's own.
+
+== The whole spec, both versions
+whole ro2fix:  44 passed (1.7m)
+whole ro2fixmain:  44 passed (1.7m)
+
+== Only the test runner slowed: its worker processes kept on one processor with 5 busy threads, the browsers on the other three. All four at the same time
+runner-before main:  6 failed; 4 passed (1.8m)
+runner-before cand:  5 failed; 5 passed (1.9m)
+runner-after ro2fixmain:  16 passed (3.0m)
+runner-after ro2fix:  16 passed (3.0m)
+-- runner round done 19:47:57
+
+== Only drawing slowed: the browsers' drawing processes kept on one busy processor at the lowest priority. All four at the same time
+draw-before cand:  10 passed (1.2m)
+draw-before main:  1 failed; 9 passed (1.2m)
+draw-after ro2fixmain:  16 passed (1.8m)
+draw-after ro2fix:  16 passed (1.9m)
+-- drawing round done 19:49:50
+
+== How the unchanged test failed
+     12 > 131 |     expect(seen.words).toContain("Checking… (unavailable)");
+     12 Received array: ["Ask again"]
+
+== The watcher against the key: the committed test with three extra recordings (ro2-ready.spec.ts)
+normal-ro2fix - 8 runs; in place before the key in 8, by 2 to 6 ms; words and unavailable state together in 8; first look ['Ask again']
+normal-ro2fixmain - 8 runs; in place before the key in 8, by 2 to 6 ms; words and unavailable state together in 8; first look ['Ask again']
+runner-ro2fix - 8 runs; in place before the key in 8, by 2 to 13 ms; words and unavailable state together in 8; first look ['Ask again']
+runner-ro2fixmain - 8 runs; in place before the key in 8, by 4 to 20 ms; words and unavailable state together in 8; first look ['Ask again']
+
+== The six builds with one fault, both versions, and what failed
+neverbusy:  2 failed;  2 > 133 | expect(seen.words).toContain("Checking… (unavailable)");; 2 Received array: ["Ask again"];
+notunavailable:  2 failed;  2 > 133 | expect(seen.words).toContain("Checking… (unavailable)");; 2 Received array: ["Ask again", "Checking…"];
+saysnothing:  2 failed;  2 > 133 | expect(seen.words).toContain("Checking… (unavailable)");; 2 Received array: ["Ask again", "Ask again (unavailable)"];
+disabled:  2 failed;  2 > 131 | expect(seen.focus).toEqual(["discovery-refresh"]);;
+deadpress:  2 failed;  2 > 133 | expect(seen.words).toContain("Checking… (unavailable)");; 2 Received array: ["Ask again"];
+neverback:  2 failed;  2 > 106 | await expect(ask).toHaveText("Ask again");; 2 Received: "Checking…";

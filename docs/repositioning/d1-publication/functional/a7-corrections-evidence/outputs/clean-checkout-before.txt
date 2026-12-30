@@ -1,0 +1,15 @@
+The first run in a clean checkout, before the sheet made its own stylesheets.
+In the working folder, where earlier builds had left them, both had passed.
+
+packages/block-bench, pnpm test
+ FAIL  live/benchmark/usefulness.test.ts > the blinded sheet, made from a stub's whole stage
+../../apps/composer/scripts/usefulness-sheet.tsx:10:7: ERROR: Could not resolve "@dspack-studio/shadcn-renderers/styles.css"
+../../apps/composer/scripts/usefulness-sheet.tsx:14:7: ERROR: Could not resolve "@dspack-studio/shadcn-form-renderers/styles.css"
+ Test Files  1 failed | 24 passed (25)
+      Tests  416 passed | 6 skipped (422)
+
+playwright.config.ts, usefulness-sheet.spec.ts, after the main site's build (which makes one of the two)
+../../apps/composer/scripts/usefulness-sheet.tsx:14:7: ERROR: Could not resolve "@dspack-studio/shadcn-form-renderers/styles.css"
+  ✘  1 [studio] › e2e/usefulness-sheet.spec.ts:44:1 › every screen is drawn, and the page says nothing of the model that made it (0ms)
+  1 failed
+  1 did not run

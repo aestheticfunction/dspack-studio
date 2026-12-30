@@ -1,0 +1,20 @@
+idle   after   runs 80  passed 80  failed 0  median 8.3 s  
+               Playwright's own count: {'startTime': '2026-12-29T07:28:45.421Z', 'duration': 709033.684, 'expected': 80, 'skipped': 0, 'unexpected': 0, 'flaky': 0}  errors: 0
+idle   before  runs 80  passed 79  failed 1  median 8.4 s  ['77:24']
+               Playwright's own count: {'startTime': '2026-12-29T07:28:45.430Z', 'duration': 707825.317, 'expected': 79, 'skipped': 0, 'unexpected': 1, 'flaky': 0}  errors: 0
+busy4  after   runs 80  passed 80  failed 0  median 9.9 s  
+               Playwright's own count: {'startTime': '2026-12-29T07:40:36.635Z', 'duration': 901759.045, 'expected': 80, 'skipped': 0, 'unexpected': 0, 'flaky': 0}  errors: 0
+busy4  before  runs 80  passed 75  failed 5  median 10.0 s  ['77:24', '77:24', '77:24', '77:24', '77:24']
+               Playwright's own count: {'startTime': '2026-12-29T07:40:36.917Z', 'duration': 896069.392, 'expected': 75, 'skipped': 0, 'unexpected': 5, 'flaky': 0}  errors: 0
+port 4101 index 33503cf4c610f0b5
+port 4102 index e4cbd94630ac3b25
+07:28:44 idle start, 80 repeats each, 0 busy loops, load 0.87
+07:40:33 idle before exit 1
+07:40:34 idle after exit 0
+07:40:34 idle end, load 5.22
+port 4101 index 33503cf4c610f0b5
+port 4102 index e4cbd94630ac3b25
+07:40:35 busy4 start, 80 repeats each, 4 busy loops, load 5.22
+07:55:33 busy4 before exit 1
+07:55:38 busy4 after exit 0
+07:55:38 busy4 end, load 8.17

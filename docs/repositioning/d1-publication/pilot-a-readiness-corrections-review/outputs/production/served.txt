@@ -1,0 +1,21 @@
+checked (UTC): 2026-12-28T11:40:17Z, by GET only; nothing was opened in a browser and no POST was sent
+compared with the candidate's own record of what deployment 24bcf385 served (production/prod-mirror-sha256-after.txt, 29 files),
+each fetched with the request headers that record was made with (User-Agent 'Mozilla/5.0 closure-check', Accept 'text/html,*/*')
+byte-identical: 29 of 29
+
+GET /api/models: {"models":["scripted"]}
+GET /api/authority: 404
+GET /api/authority/health: 404
+
+words only the experimental and local-only builds hold, in the 29 served files:
+   "example-state": in 0
+   "expect-rule": in 0
+   "What is typed is not collected": in 0
+   "Put back": in 0
+   "data-receipt": in 0
+
+A first comparison here, made with a plain client, found 27 of 29: / and /404 came back 367 bytes shorter than the record. The record's client presents
+itself as a browser, and to such a client Cloudflare adds its Web Analytics tag to an HTML page as it is served; the tag is not in the artifact.
+Fetched as the record was, both match. It was this review's way of looking, not a change in production.
+plain client:      /  dd2100e5db27348de3ec031fe375d4b2eaac94365043b6569d64200ad0d8dc36 (7891 bytes)
+the record's client: /  2186fca354369cd766905673dd676c04508a6cdbab5e0d94a3ad0026db393b0d (8258 bytes)

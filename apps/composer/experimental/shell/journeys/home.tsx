@@ -10,6 +10,7 @@
  * stage for the designer to edit. The guided first build starts here and runs inside New….
  */
 import { useId } from "react";
+import { useHostedAccess } from "../../../app/hosted-access";
 import type { JourneyStarter } from "../build-starters";
 import { LazyThumb } from "./canvas";
 import type { Screen } from "./screens";
@@ -36,6 +37,7 @@ export interface HomeProps {
 export function Home(props: HomeProps) {
   const ids = useId();
   const { system } = props;
+  const hosted = useHostedAccess();
   const tour = props.canTour && (
     <button type="button" className="sh-btn sh-btn--quiet" onClick={props.onTour} data-testid="build-tour-start">
       Walk me through a first build
@@ -75,6 +77,7 @@ export function Home(props: HomeProps) {
           {props.replayChosen
             ? "Example replay is chosen, so you start from examples. Choose a model in New… to describe your own."
             : "No model is connected, so you start from examples. Connect one in Settings to describe your own."}
+          {!props.replayChosen && hosted?.available === false && <span data-testid="hosted-access"> {hosted.message}</span>}
         </p>
       )}
       <p className="bw-home__sub">Each passes {system}’s checks. Use one as it is, or make your own copy to change.</p>

@@ -145,6 +145,9 @@ Everything else must be recorded in a post-beta backlog instead of starting anot
 
 ## The single-host amendment (2026-10-17)
 
+> **Reversed for Pilot A on 2026-12-28** (decision D-1: `docs/repositioning/d1-publication/functional/A6-DECISIONS.md`, section 50). The pilot
+> gets its own Worker and hostname. The amendment below stands as written for the public host and for what was done under it.
+
 Later on 2026-10-17 the owner changed the deployment decision. This is a deliberate amendment to the release plan's recommendation of a separate beta origin (§6 and §13, decision 1, as decided on 2026-10-16). The owner's decisions, in the owner's words:
 
 1. "Do not create composer-beta.aesthetic-function.com or any other new subdomain."

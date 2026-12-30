@@ -15,6 +15,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { intentLabel } from "@dspack-studio/composer-core";
+import { hostedLabel, useHostedAccess } from "../../../app/hosted-access";
 import { useComposer } from "../../../app/state";
 import { providerCopy } from "../../../app/views/build-view";
 import { useModalSheet } from "../../workspace/frame";
@@ -28,7 +29,7 @@ export type NewKind = "screen" | "journey";
 /** A model, named for a designer: the replay is said to be one, never "scripted". */
 export function modelLabel(ref: string): string {
   if (ref === "scripted") return "Example replay";
-  if (ref === "hosted-ai") return "Claude Haiku (hosted)";
+  if (ref === "hosted-ai") return `${hostedLabel()} (hosted)`;
   if (ref.startsWith("ollama:")) return `Local: ${ref.slice("ollama:".length)}`;
   if (ref.startsWith("openai:")) return `Local: ${ref.slice("openai:".length)}`;
   return ref;
@@ -147,12 +148,12 @@ export function NewDialog(props: NewDialogProps) {
           </label>
         )}
         <p className="bw-hint" data-testid="build-privacy">
-          <strong>{modelLabel(activeModel)}.</strong> {activeModel === "scripted" ? "No model is called, and nothing leaves this machine." : providerCopy(activeModel)}
+          <strong>{modelLabel(activeModel)}.</strong> {activeModel === "scripted" ? "No model is called, and nothing leaves this machine." : providerCopy(activeModel).replace("Claude Haiku", hostedLabel())}
         </p>
         {mode !== "agent" && (
           <p className="bw-hint" data-testid="build-hosted-note">
             This project runs in your browser, with nothing to install: the checks and the rendering happen here.
-            {buildModels.includes("hosted-ai") ? " Claude Haiku (hosted) drafts from your words." : ""} To build with your own component library, run the
+            {buildModels.includes("hosted-ai") ? ` ${hostedLabel()} (hosted) drafts from your words.` : ""} To build with your own component library, run the
             local agent and connect it from Projects{agentUp ? "; it is running now." : "."}
           </p>
         )}
@@ -175,6 +176,7 @@ export function NewDialog(props: NewDialogProps) {
     ) : null;
 
   // W2: with a model there and Example replay chosen, say that, and that the model menu above undoes it.
+  const hosted = useHostedAccess();
   const replayChosen = activeModel === "scripted" && selectableModels.some((m) => m !== "scripted");
   const noModel = !makesDrafts ? (
     replayChosen ? (
@@ -184,6 +186,7 @@ export function NewDialog(props: NewDialogProps) {
     ) : (
       <p className="bw-hint bw-new__nomodel" data-testid="availability-build">
         No model is connected, so Build opens {system}’s closest example instead of making a screen from your words.{" "}
+        {hosted?.available === false && <span data-testid="hosted-access">{hosted.message} </span>}
         <button type="button" className="bw-link" onClick={props.onSettings} data-testid="availability-settings">
           {agentUp ? "Choose a local model in Settings" : "Connect a local model in Settings"}
         </button>

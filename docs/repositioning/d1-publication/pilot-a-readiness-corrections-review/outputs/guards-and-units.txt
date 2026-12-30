@@ -1,0 +1,30 @@
+== check-default-artifact (candidate's default artifact)
+check-default-artifact: 30 files clean of 138 markers
+exit 0
+== check-experimental-deploy
+check-experimental-deploy: configs and artifact pass
+exit 0
+== check-experimental-deploy --local-artifact
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+exit 0
+== composer unit tests
+
+ ✓ experimental/workspace/protocol-canvas.test.ts (2 tests) 26ms
+
+ Test Files  126 passed (126)
+      Tests  2508 passed (2508)
+   Start at  11:13:33
+   Duration  76.41s (transform 3.60s, setup 0ms, collect 28.09s, tests 177.91s, environment 19ms, prepare 6.81s)
+
+exit 0
+== composer typecheck
+> node scripts/demo-assets.mjs && tsc -p tsconfig.json
+
+[composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+== composer-core unit tests
+ Test Files  54 passed (54)
+      Tests  1104 passed (1104)
+   Start at  11:15:06
+   Duration  18.70s (transform 1.77s, setup 0ms, collect 8.13s, tests 37.92s, environment 9ms, prepare 3.09s)
+

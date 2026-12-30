@@ -17,13 +17,21 @@ import type { RunLedger } from "../pacing";
 
 type Line = { request?: unknown; usd?: unknown; adjust?: unknown; final?: unknown };
 
+/** The least an unsettled request counts at beside its own price, and what a line with no readable price counts at. */
+export interface UnsettledUsd {
+  unsettled: number;
+  unpriced: number;
+}
+const ABSOLUTE: UnsettledUsd = { unsettled: REQUEST_USD_BOUND, unpriced: REQUEST_USD_BOUND };
+
 /** What a ledger file says has been committed: requests counted and dollars, in nanodollars. */
-export function readPilotLedger(file: string): { sent: number; nanos: number } {
+export function readPilotLedger(file: string, least: UnsettledUsd = ABSOLUTE): { sent: number; nanos: number } {
   if (!existsSync(file)) return { sent: 0, nanos: 0 };
   const lines = readFileSync(file, "utf8").split("\n");
   // A last line cut off partway is set aside: a request line cut off was never sent.
   if (lines.at(-1)!.trim() !== "") lines.pop();
-  const bound = toNanos(REQUEST_USD_BOUND);
+  const bound = toNanos(least.unpriced);
+  const floor = toNanos(least.unsettled);
   const priced = new Map<string, number>();
   const finals = new Map<string, number>();
   let sent = 0;
@@ -48,13 +56,13 @@ export function readPilotLedger(file: string): { sent: number; nanos: number } {
     }
   }
   let nanos = unpriced;
-  for (const [request, price] of priced) nanos += finals.get(request) ?? Math.max(bound, price);
+  for (const [request, price] of priced) nanos += finals.get(request) ?? Math.max(floor, price);
   return { sent, nanos };
 }
 
 /** A RunLedger on one file, for the Phase 1B pacer (pacing.ts): the pilot's cumulative caps. */
-export function openPilotLedger(file: string, caps: { cap: number; capUsd: number }, invocation: string): RunLedger {
-  const done = readPilotLedger(file);
+export function openPilotLedger(file: string, caps: { cap: number; capUsd: number }, invocation: string, least: UnsettledUsd = ABSOLUTE): RunLedger {
+  const done = readPilotLedger(file, least);
   let committed = done.nanos;
   let sequence = 0;
   let open: { request: string; nanos: number } | undefined;

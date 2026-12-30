@@ -1,0 +1,18 @@
+$ npx --yes wrangler@4.146.0 deploy --dry-run --config wrangler.composer-pilot.jsonc   # no credential; reads the configuration and bundles, contacts nothing
+ ⛅️ wrangler 4.146.0 (update available 4.177.0)
+───────────────────────────────────────────────
+✨ Read 68 files from the assets directory apps/composer/out-experimental
+Total Upload: 89.92 KiB / gzip: 24.71 KiB
+Your Worker has access to the following bindings:
+Binding                                                 Resource                  
+env.LEDGER (PilotLedger)                                Durable Object            
+env.AI                                                  AI                        
+env.ASSETS                                              Assets                    
+env.HOSTED_AI ("off")                                   Environment Variable      
+env.HOSTED_AI_UNTIL ("")                                Environment Variable      
+env.HOSTED_MODEL ("anthropic/claude-haiku-4.5")         Environment Variable      
+env.HOSTED_GATEWAY ("composer-pilot-a")                 Environment Variable      
+--dry-run: exiting now.
+
+$ node apps/composer/scripts/check-pilot-deploy.mjs
+check-pilot-deploy: config and artifact pass

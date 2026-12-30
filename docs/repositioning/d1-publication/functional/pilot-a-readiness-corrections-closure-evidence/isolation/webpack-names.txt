@@ -1,0 +1,2 @@
+out-experimental webpack's loader: the same but for one-letter local names given out differently, one for one: True [('d', 'i'), ('i', 'd')]
+out-local webpack's loader: the same but for one-letter local names given out differently, one for one: True [('c', 'd'), ('d', 'i'), ('i', 'c')]

@@ -1,0 +1,377 @@
+
+Running 12 tests using 1 worker
+
+(node:31141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:51:1 › outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing (6.1s)
+(node:31232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:64:1 › in a session, the model has the name the Worker gives it, and Settings says until when (6.3s)
+(node:31462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   3 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-expired): the draft says so in the Worker's words, not that the model failed (6.3s)
+(node:31545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-budget): the draft says so in the Worker's words, not that the model failed (6.5s)
+(node:31636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   5 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (participant-budget): the draft says so in the Worker's words, not that the model failed (6.8s)
+(node:31877) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   6 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (day-budget): the draft says so in the Worker's words, not that the model failed (6.3s)
+(node:31971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   7 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (pilot-budget): the draft says so in the Worker's words, not that the model failed (6.2s)
+(node:32066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (revoked): the draft says so in the Worker's words, not that the model failed (6.4s)
+(node:32402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   9 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (paused): the draft says so in the Worker's words, not that the model failed (6.6s)
+(node:32484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (rate-limited): the draft says so in the Worker's words, not that the model failed (6.4s)
+(node:32573) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:88:1 › a Try again that is refused says why, and the draft it was for is unchanged (6.4s)
+(node:620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  12 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:102:1 › a sign-in that ended says to reload, not that the model failed (6.5s)
+
+
+  1) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:51:1 › outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-home-no-model')
+    Expected substring: "No hosted AI session is open for you. Ask your facilitator to open one, then reload this page. Examples and local models still work."
+    Received string:    "No model is connected, so you start from examples. Connect one in Settings to describe your own."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-home-no-model')
+        14 × locator resolved to <p class="bw-home__note" data-testid="bw-home-no-model">No model is connected, so you start from examples…</p>
+           - unexpected value "No model is connected, so you start from examples. Connect one in Settings to describe your own."
+
+
+      51 | test("outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing", async ({ page }) => {
+      52 |   const asked = await pilot(page, { available: false, ...refusal("no-session") });
+    > 53 |   await expect(page.getByTestId("bw-home-no-model")).toContainText(REFUSALS["no-session"].message);
+         |                                                      ^
+      54 |   await openNew(page, "screen");
+      55 |   await expect(page.getByTestId("availability-build")).toContainText(REFUSALS["no-session"].message);
+      56 |   await expect(page.getByTestId("build-model")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:53:54
+
+    Error Context: test-results/composer-a7-hosted-outside-287d2--model-and-asks-for-nothing-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:64:1 › in a session, the model has the name the Worker gives it, and Settings says until when 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('build-model').locator('option:checked')
+    Expected: "Claude Haiku 4.5 (hosted)"
+    Received: "Claude Haiku (hosted)"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('build-model').locator('option:checked')
+        14 × locator resolved to <option value="hosted-ai">Claude Haiku (hosted)</option>
+           - unexpected value "Claude Haiku (hosted)"
+
+
+      65 |   await pilot(page, HAIKU);
+      66 |   await openNew(page, "screen");
+    > 67 |   await expect(page.getByTestId("build-model").locator("option:checked")).toHaveText("Claude Haiku 4.5 (hosted)");
+         |                                                                           ^
+      68 |   await page.getByTestId("build-new-cancel").click();
+      69 |   await page.getByTestId("nav-settings").click();
+      70 |   await expect(page.getByTestId("active-provider")).toContainText("Hosted · Claude Haiku 4.5");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:67:75
+
+    Error Context: test-results/composer-a7-hosted-in-a-se-ddbe5-nd-Settings-says-until-when-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-expired): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Your hosted AI session has reached its end time. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        14 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-94321-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-budget): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "This session's hosted AI budget is used up. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        13 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-37ea0-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (participant-budget): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Your hosted AI budget for this pilot is used up. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        13 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-6d125-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (day-budget): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Today's hosted AI budget is used up. It starts again at midnight UTC. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        13 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-ea490-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (pilot-budget): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "The pilot's hosted AI budget is used up. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        13 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-0d5e7-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (revoked): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Your access to hosted AI has been withdrawn. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        13 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-2c470-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (paused): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Hosted AI is paused while the cost of an earlier request is checked. Tell your facilitator. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        14 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-9077d-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (rate-limited): the draft says so in the Worker's words, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Hosted AI is at its limit for this minute. Try again shortly. Examples and local models still work. Your request is kept."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        14 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      77 |     await ask(page);
+      78 |     const frame = page.getByTestId("bw-draft-unavailable");
+    > 79 |     await expect(frame).toContainText(`${REFUSALS[code].message} Your request is kept.`);
+         |                         ^
+      80 |     await expect(frame).toContainText(EXPENSE);
+      81 |     await expect(frame).not.toContainText("could not make a screen");
+      82 |     await expect(page.getByTestId("bw-draft-what")).toContainText(REFUSALS[code].message);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:79:25
+
+    Error Context: test-results/composer-a7-hosted-refused-2f7ae-s-not-that-the-model-failed-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:88:1 › a Try again that is refused says why, and the draft it was for is unchanged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('bw-try-failed')
+    Expected: "Trying again made nothing: Today's hosted AI budget is used up. It starts again at midnight UTC. Examples and local models still work. This draft is unchanged."
+    Received: "Trying again made nothing: the model could not make a screen this time. This draft is unchanged."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByTestId('bw-try-failed')
+        13 × locator resolved to <p role="alert" class="bw-keep__failed" data-testid="bw-try-failed">Trying again made nothing: the model could not ma…</p>
+           - unexpected value "Trying again made nothing: the model could not make a screen this time. This draft is unchanged."
+
+
+       96 |   spent = true;
+       97 |   await page.getByTestId("bw-try-again").click();
+    >  98 |   await expect(page.getByTestId("bw-try-failed")).toHaveText(`Trying again made nothing: ${REFUSALS["day-budget"].message} This draft is unchanged.`);
+          |                                                   ^
+       99 |   await expect(page.getByTestId("build-accept-1")).toBeVisible();
+      100 | });
+      101 |
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:98:51
+
+    Error Context: test-results/composer-a7-hosted-a-Try-a-3b4b9-aft-it-was-for-is-unchanged-composer-experimental/error-context.md
+
+  12) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:102:1 › a sign-in that ended says to reload, not that the model failed 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('bw-draft-unavailable')
+    Expected substring: "Your sign-in has expired. Keep any draft you want, then reload this page to sign in again."
+    Received string:    "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('bw-draft-unavailable')
+        10 × locator resolved to <div data-testid="bw-draft-unavailable" class="bw-artboard bw-artboard--state">…</div>
+           - unexpected value "Not draftedThe model could not make a screen this time, so nothing was drafted. Your request is kept: try again.You asked for a form to submit an expense report for approval"
+
+
+      103 |   await pilot(page, HAIKU, () => ({ status: 302, location: "https://synthetic-team.cloudflareaccess.com/cdn-cgi/access/login" }));
+      104 |   await ask(page);
+    > 105 |   await expect(page.getByTestId("bw-draft-unavailable")).toContainText("Your sign-in has expired. Keep any draft you want, then reload this page to sign in again.");
+          |                                                          ^
+      106 | });
+      107 |
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:105:58
+
+    Error Context: test-results/composer-a7-hosted-a-sign--58647-d-not-that-the-model-failed-composer-experimental/error-context.md
+
+  12 failed
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:51:1 › outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:64:1 › in a session, the model has the name the Worker gives it, and Settings says until when 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-expired): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-budget): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (participant-budget): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (day-budget): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (pilot-budget): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (revoked): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (paused): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (rate-limited): the draft says so in the Worker's words, not that the model failed 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:88:1 › a Try again that is refused says why, and the draft it was for is unchanged 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:102:1 › a sign-in that ended says to reload, not that the model failed 

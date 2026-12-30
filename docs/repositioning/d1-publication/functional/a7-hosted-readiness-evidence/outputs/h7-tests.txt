@@ -1,0 +1,85 @@
+# H-7: the package's whole test suite, then its typecheck. 2026-12-28T20:33:09Z
+$ pnpm --filter @dspack-studio/block-bench test
+
+> @dspack-studio/block-bench@0.1.0 test /home/user/dspack-studio/packages/block-bench
+> vitest run
+
+
+ RUN  v3.2.7 /home/user/dspack-studio/packages/block-bench
+
+ ✓ live/benchmark/pricing.test.ts (31 tests) 30ms
+ ✓ live/gated.test.ts (7 tests) 604ms
+ ✓ live/baseline.test.ts (5 tests) 4809ms
+   ✓ pnpm --filter @dspack-studio/block-bench baseline > writes the record where the owner asked, with only zero-cost requests and no model call  1055ms
+   ✓ pnpm --filter @dspack-studio/block-bench baseline > writes nothing against a Worker that does not name each call's model, and says why, at no model cost  1092ms
+   ✓ pnpm --filter @dspack-studio/block-bench baseline > writes nothing when the deployment cannot be read whole, and says why  995ms
+   ✓ pnpm --filter @dspack-studio/block-bench baseline > refuses an unknown option or a missing value before any request  1652ms
+ ✓ src/bench.test.ts (9 tests) 4915ms
+   ✓ approval status > a block is approved only when it and its sidecar both are, as the live gate holds (live/preflight.ts), and the RESULTS.md heading follows  723ms
+ ✓ src/per-version.test.ts (13 tests) 3730ms
+   ✓ F2-BB1: the bench gates each version's own messages > gates, for every worked example of both references, exactly what the emitter says of that version's own messages  3055ms
+ ✓ live/benchmark/benchmark.test.ts (35 tests) 17937ms
+   ✓ a paid run > with everything, runs on the pilot's host alone, and its token is in no file and no line  1795ms
+   ✓ one arm on the stub > records every build with its attempts, repairs, emission, calls, model and cost, and its ledger holds the same total  1524ms
+   ✓ one arm on the stub > a finished arm sends nothing more  1479ms
+   ✓ what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again  1079ms
+   ✓ what stops a run > missing usage: the build is counted as cut off, at its bound, and is not run again  1130ms
+   ✓ what stops a run > a refusal before a build has spent anything leaves it to be run  1361ms
+   ✓ a resume after a kill > counts a request that was never answered at its bound, and its build as cut off  1095ms
+   ✓ a resume after a kill > keeps the journey it had planned, and runs only the steps that are missing  2692ms
+   ✓ the summary > marks a synthetic run everywhere it could be read, and decides nothing from it  4539ms
+ ✓ live/pilot/pilot.test.ts (24 tests) 3905ms
+   ✓ a complete pilot on a fake Worker > records every request before it is sent, accounts for planning and generation, and stops at twelve runs  1265ms
+   ✓ early termination > stops when every goal plan is identical across three different goals  911ms
+   ✓ early termination > stops before the next request when the operator creates STOP, and resumes when it is removed  1149ms
+ ✓ live/integrity.test.ts (17 tests) 2987ms
+   ✓ the model a hosted run measures > is recorded once, from the run's first metered call, and every later call that reports it continues  509ms
+   ✓ the model a hosted run measures > records the configured id when the provider names it, and the report says it confirms no snapshot  348ms
+   ✓ the model a hosted run measures > stops the run cleanly when the model changes, logs no record for the cell in flight but keeps what it spent, and a resume holds to the recorded model  345ms
+   ✓ a resume holds to the model the run measured, whatever its manifest now says > refuses a resume whose manifest no longer names the model its records show it measured, or names another, even with its ledger gone  308ms
+   ✓ a resume holds to the model the run measured, whatever its manifest now says > sets aside a cut-off last line of the run log, which names no model, and resumes  346ms
+ ✓ live/dry-run.test.ts (14 tests) 24541ms
+   ✓ dry run > runs on the approved sidecars with no allowance, and refuses a draft sidecar or block unless allowed, marking that run provisional  733ms
+   ✓ dry run > runs every cell prompt-major, logs each record, writes the summary and the report, and never touches the network  7889ms
+   ✓ dry run > with faults, provider failures are re-run on request and the log stays one record per cell  495ms
+   ✓ a run directory stays whole across resumes > re-running a failed fresh cell re-runs the refinements skipped for want of it, and keeps what the failed attempt spent  824ms
+   ✓ named against positional in the report (ADR-B2) > sets the two encodings side by side per condition, and the ADR-B3 decision is the same with or without the positional arm  4111ms
+   ✓ the run log keeps no raw model output > leaves out invalid answers, repair text, literal positional answers and the sentinel's words, and keeps validated calls, hashes and issue paths  343ms
+   ✓ a dry run on corpus v2 (ADR-B3 amendment 2) > records v2 in its manifest, scores the add and remove check as binding in every arm alike, and never resumes a run made on v1  8773ms
+ ✓ live/ledger.test.ts (33 tests) 2396ms
+   ✓ the model the run measures is on the record before the run goes on > stops the run when the model cannot be written, leaving it uncommitted, and a resume records it afresh  369ms
+   ✓ a model none of the run's records shows measured > was never measured: whatever the manifest then says, the resume sets it aside on the record, records the model it is served afresh, and the run measures on that one alone  304ms
+ ✓ live/benchmark/worker.test.ts (3 tests) 3925ms
+   ✓ one repetition on the pilot Worker > runs whole, and the harness's total is the Worker's ledger's  2954ms
+   ✓ one repetition on the pilot Worker > a call the gateway refused is held by both: the run stops, and going on is refused until the operator has reconciled it  328ms
+   ✓ one repetition on the pilot Worker > a session the operator closes stops the run before its next call  582ms
+ ✓ live/parity.test.ts (6 tests) 1446ms
+   ✓ the same reading scores every arm and every condition > rt-01 on Astryx: every arm's table lists Status and Priority, and every passing cell's parity counts both, fresh and refined  1392ms
+ ✓ live/hosted.test.ts (41 tests) 1270ms
+   ✓ the gateway's busy reply and a planning outage, through the real Worker > holds the run's dollar ceiling across resumes: each request reserves its own priced worst case before it is sent, a cell is admitted only when its worst case fits, and a resume holds to the recorded ceiling until a new one is named  366ms
+ ✓ live/arms.test.ts (17 tests) 2940ms
+   ✓ add and remove refinements are checked for the operation they ask for (live/operation.ts) > the scripted twin answers an add and a remove by rewriting text alone: the gates pass and the surface changed, but the record says no list changed  555ms
+   ✓ add and remove refinements are checked for the operation they ask for (live/operation.ts) > a refinement that adds a row, or removes one, is recorded as doing so, on a primitive refinement and on the block arm's fallback alike  356ms
+ ✓ live/methodology.test.ts (29 tests) 561ms
+ ✓ live/per-call-model.test.ts (22 tests) 362ms
+ ✓ live/corpus.test.ts (13 tests) 159ms
+ ✓ live/run.test.ts (14 tests) 154ms
+ ✓ live/metrics.test.ts (17 tests) 32ms
+ ✓ live/cost.test.ts (8 tests) 14ms
+ ✓ live/pacing.test.ts (6 tests) 6ms
+ ✓ live/operation.test.ts (9 tests) 8ms
+ ✓ live/applicability.test.ts (6 tests) 128ms
+ ✓ live/ollama.test.ts (2 tests) 72ms
+
+ Test Files  24 passed (24)
+      Tests  381 passed (381)
+   Start at  20:33:10
+   Duration  32.36s (transform 1.22s, setup 0ms, collect 15.66s, tests 76.93s, environment 3ms, prepare 1.28s)
+
+exit 0
+$ pnpm --filter @dspack-studio/block-bench typecheck
+
+> @dspack-studio/block-bench@0.1.0 typecheck /home/user/dspack-studio/packages/block-bench
+> tsc -p tsconfig.json
+
+exit 0

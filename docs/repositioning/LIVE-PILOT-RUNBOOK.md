@@ -2,6 +2,11 @@
 
 **Status:** executed 2026-11-25; results in [LIVE-PILOT-REPORT.md](LIVE-PILOT-REPORT.md). As run, the temporary Access application was removed at cleanup (section 2 action 9 kept it) and requests were paced 31 s apart for the gateway's 5-per-minute limit. Written before the run:
 
+> **Corrected on 28 December 2026 (A7, D-11).** Below, the AI Gateway's daily limit is named as the outer bound (sections 1 and 2, and the
+> table of bounds). It is a configured rule that has never been seen to act ([../deployment.md](../deployment.md), "What limits spending on
+> the public Worker"). For hosted generation with people, use
+> [PILOT-A-OPERATIONS.md](d1-publication/functional/PILOT-A-OPERATIONS.md), not this runbook.
+
 ## 1. Recommended restricted environment
 
 **Put Cloudflare Access in front of `/api` only, admit one service token, then switch hosted AI on.**

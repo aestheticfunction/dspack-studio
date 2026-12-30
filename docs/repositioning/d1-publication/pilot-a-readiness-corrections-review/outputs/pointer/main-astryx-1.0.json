@@ -1,0 +1,249 @@
+{
+ "build": "main",
+ "where": "astryx",
+ "a2ui": "1.0",
+ "example": "example",
+ "stateOptions": [
+  "",
+  "start"
+ ],
+ "state": [
+  {
+   "field": "state",
+   "was": {
+    "shown": "",
+    "stored": null
+   },
+   "list": {
+    "x": 1112,
+    "y": 849,
+    "w": 296,
+    "h": 100,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1260,
+    "y": 941,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "start"
+    }
+   ],
+   "chosenByPointer": "start",
+   "row": "2 of 2",
+   "shownAfter": "",
+   "storedAfter": null,
+   "shownLater": "",
+   "storedLater": null,
+   "kept": false
+  },
+  {
+   "field": "state",
+   "was": {
+    "shown": "",
+    "stored": null
+   },
+   "list": {
+    "x": 1116,
+    "y": 899,
+    "w": 292,
+    "h": 50,
+    "opens": "below"
+   },
+   "pressedAt": {
+    "x": 1262,
+    "y": 909,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    }
+   ],
+   "chosenByPointer": null,
+   "note": "the press chose no other row (it fell on the row already chosen, or outside a row)",
+   "shownAfter": "",
+   "storedAfter": null
+  }
+ ],
+ "ruleOptions": [
+  "rule.destructive-requires-alertdialog",
+  "rule.alertdialog-carries-content",
+  "rule.alertdialog-action-label-specific",
+  "rule.button-carries-label",
+  "rule.input-carries-label",
+  "rule.dialog-no-nested-overlays",
+  "rule.record-collection-requires-table",
+  "rule.table-carries-data",
+  "rule.data-collection-requires-input-and-action",
+  "rule.review-presents-options",
+  "rule.review-offers-alternatives",
+  "rule.option-states-attributes",
+  "rule.metadata-carries-items",
+  "rule.option-carries-label",
+  "data",
+  "state"
+ ],
+ "ruleBefore": "rule.destructive-requires-alertdialog",
+ "rule": [
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.destructive-requires-alertdialog",
+    "stored": "rule.destructive-requires-alertdialog"
+   },
+   "list": {
+    "x": 863,
+    "y": 425,
+    "w": 545,
+    "h": 461,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 656,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "rule.data-collection-requires-input-and-action"
+    }
+   ],
+   "chosenByPointer": "rule.data-collection-requires-input-and-action",
+   "row": "9 of 16",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog",
+   "shownLater": "rule.destructive-requires-alertdialog",
+   "storedLater": "rule.destructive-requires-alertdialog",
+   "kept": false
+  },
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.destructive-requires-alertdialog",
+    "stored": "rule.destructive-requires-alertdialog"
+   },
+   "list": {
+    "x": 863,
+    "y": 425,
+    "w": 545,
+    "h": 418,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 509,
+    "wheel": 0
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "rule.button-carries-label"
+    }
+   ],
+   "chosenByPointer": "rule.button-carries-label",
+   "row": "4 of 16",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog",
+   "shownLater": "rule.destructive-requires-alertdialog",
+   "storedLater": "rule.destructive-requires-alertdialog",
+   "kept": false
+  },
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.destructive-requires-alertdialog",
+    "stored": "rule.destructive-requires-alertdialog"
+   },
+   "list": {
+    "x": 863,
+    "y": 425,
+    "w": 545,
+    "h": 418,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 830,
+    "wheel": 40
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    },
+    {
+     "type": "change",
+     "trusted": true,
+     "value": "state"
+    }
+   ],
+   "chosenByPointer": "state",
+   "row": "16 of 16",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog",
+   "shownLater": "rule.destructive-requires-alertdialog",
+   "storedLater": "rule.destructive-requires-alertdialog",
+   "kept": false
+  },
+  {
+   "field": "refusedBy",
+   "was": {
+    "shown": "rule.destructive-requires-alertdialog",
+    "stored": "rule.destructive-requires-alertdialog"
+   },
+   "list": {
+    "x": 863,
+    "y": 425,
+    "w": 545,
+    "h": 418,
+    "opens": "above"
+   },
+   "pressedAt": {
+    "x": 1136,
+    "y": 438,
+    "wheel": -40
+   },
+   "events": [
+    {
+     "type": "pointerdown",
+     "trusted": true,
+     "pointer": "mouse"
+    }
+   ],
+   "chosenByPointer": null,
+   "note": "the press chose no other row (it fell on the row already chosen, or outside a row)",
+   "shownAfter": "rule.destructive-requires-alertdialog",
+   "storedAfter": "rule.destructive-requires-alertdialog"
+  }
+ ],
+ "ruleCleared": {
+  "stored": null,
+  "fieldGone": true
+ }
+}

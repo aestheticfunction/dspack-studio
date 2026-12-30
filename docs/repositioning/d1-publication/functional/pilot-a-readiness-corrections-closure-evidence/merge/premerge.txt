@@ -1,0 +1,58 @@
+checked (UTC): 2026-12-28T12:03:03Z
+== PR ==
+#206 state open draft true merged false head 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 (claude/dazzling-babbage-43gylp) base main e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd mergeable true mergeable_state clean commits 10; test merge 3cf6cfd83c70765bba91bce23322494dc40b567b
+reviews: 0; review comments: 0; issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches, by the API ==
+main: e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd
+claude/dazzling-babbage-43gylp: 50241c054f9b3752d9bcbfc434ee2ade2aa553f3
+claude/brave-galileo-lb8ucg: 12c5ca9e86edb22a66b19d895e5abb695c376451
+e6f30935 is an ancestor of the accepted head
+c5d08d8e is an ancestor of the accepted head
+8ccb4eb5 is an ancestor of the accepted head
+merge base: e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd; commits not on main: 10
+accepted head's tree: 1eb2e78e3f0032b0d55a209dac51b60045bdc150; a merge into main would give: 1eb2e78e3f0032b0d55a209dac51b60045bdc150
+tested merge 3cf6cfd83c70765bba91bce23322494dc40b567b tree 1eb2e78e3f0032b0d55a209dac51b60045bdc150 parents e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd 50241c054f9b3752d9bcbfc434ee2ade2aa553f3
+== the independent review ==
+12c5ca9e86edb22a66b19d895e5abb695c376451 parents: e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd; subject: docs(pilot-a): independent acceptance review of the readiness corrections (PR #206): ACCEPT; author date 2026-12-28T11:43:47+00:00
+verdict line: **Disposition: ACCEPT.**; names head 50241c054f9b3752d9bcbfc434ee2ade2aa553f3, base e6f30935deb5c6f1ae29f87bdfb0a55168fcc1dd, tested merge 3cf6cfd8
+3cf6cfd8, tree 1eb2e78e
+paths its branch changes from main outside its directory: 0
+tracked files: 45; tree 318264b47cff3ff329870a720f96078591417b19
+checksums 44/44 OK from a clean extract; files not listed: []
+present at the accepted head: 0 entries
+== what changed ==
+after the last application change 8ccb4eb5, paths outside docs/: 
+main..accepted head, paths outside docs/:
+   .github/workflows/ci.yml                           |  11 +-
+   .../experimental/design-system/component-page.tsx  |   2 +-
+   .../experimental/design-system/model.test.ts       |  16 +-
+   apps/composer/experimental/design-system/model.ts  |  11 +-
+   .../experimental/workspace/agent-simulation.tsx    |   8 +
+   .../experimental/workspace/data-fields-panel.tsx   |   6 +-
+   apps/composer/experimental/workspace/editors.tsx   |  12 +-
+   .../experimental/workspace/element-inspector.tsx   |  10 +-
+   apps/composer/experimental/workspace/library.tsx   |   5 +-
+   .../workspace/template-editing.test.ts             |   4 +-
+   .../experimental/workspace/template-editing.ts     |   3 +-
+   .../workspace/uncollected-field.test.ts            |  42 ++++
+   .../experimental/workspace/uncollected-field.ts    |  35 +++
+   e2e/composer-example-fields.spec.ts                | 263 +++++++++++++++++++++
+   e2e/composer-receipts.spec.ts                      | 117 ++++++++-
+   e2e/composer-text-field-words.spec.ts              | 152 ++++++++++++
+   playwright.composer-experimental.config.ts         |   4 +-
+   17 files changed, 677 insertions(+), 24 deletions(-)
+review directories: 56, changed: 0
+== CI on the pull request ==
+52216685161 ci 50241c05 attempt 2 completed success pull_request 2026-12-28T03:25:01Z
+  protocol-p0: completed success
+  production-hosted-ai-off: completed skipped
+  test: completed success
+  Workers Builds: dspack-studio-composer: completed success
+  attempt 1: 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 completed failure
+    161472825033 protocol-p0 success
+    161472825270 test failure
+    161472827117 production-hosted-ai-off skipped
+  attempt 2: 50241c054f9b3752d9bcbfc434ee2ade2aa553f3 completed success
+    161542784430 test success
+    161542786830 production-hosted-ai-off skipped
+    161542787760 protocol-p0 success

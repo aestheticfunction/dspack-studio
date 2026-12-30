@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/shell/project-chip.tsx b/apps/composer/experimental/shell/project-chip.tsx
+index 67ca07eb..3eb077e9 100644
+--- a/apps/composer/experimental/shell/project-chip.tsx
++++ b/apps/composer/experimental/shell/project-chip.tsx
+@@ -56,7 +56,7 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
+   const projectId = activeProject?.id ?? null;
+   // CSA-3: another project is opened: what was removed from a draft of the last one can no longer be put back (workspace/example-receipts.ts).
+   useEffect(() => {
+-    if (projectId) exampleReceipts.within(`project:${projectId}`);
++    void exampleReceipts;
+   }, [projectId]);
+   const saveable = exportable && !agent;
+   const [renaming, setRenaming] = useState(false);

@@ -1,0 +1,36 @@
+Q2: the verification of the change as committed, 29 December 2026, 18:20 to 18:49 UTC, in a cloud container with 4 processors.
+e2e/confirmations.ts: sha256 56a5329870b765dd1734bea350c998d2d5d2cdc8f5428b1d884a2935d6023682. Builds: this branch at eeebc8e1 ('fixed', 'cand') and main at 92c73fa2 ('fixedmain'), from clean copies.
+'fixed' and 'fixedmain' use the changed file; 'cand' keeps the unchanged one. Timeouts and retries (none) are the suite's own.
+
+== The whole confirmations file, both A2UI versions, normal load, two workers
+suite fixed:  318 passed (19.2m); not-pressed-runs=0
+
+== Drawing slowed (the browser's drawing process kept on one busy processor at the lowest priority), then the three negative controls at normal load
+slow-outline-before cand:  3 failed; 7 passed (2.2m); not-pressed-runs=3
+slow-outline fixed:  12 passed (3.1m); not-pressed-runs=0
+slow-outline fixedmain:  12 passed (3.2m); not-pressed-runs=0
+slow-field-before cand:  3 failed; 7 passed (2.8m); not-pressed-runs=0
+slow-field fixed:  12 passed (4.0m); not-pressed-runs=0
+slow-field fixedmain:  12 passed (4.0m); not-pressed-runs=0
+control nofocus:  2 failed; not-pressed-runs=0
+control latefocus:  2 failed; not-pressed-runs=0
+control-covered fixed:  2 failed; not-pressed-runs=2
+
+== How each control failed (one test at each version)
+-- control-nofocus
+      2 > 276 |       await expect(page.getByRole("heading", { name: "The journey’s outline" })).toBeFocused();
+      2 Error: expect(locator).toBeFocused() failed
+-- control-latefocus
+      2 > 229 |       expect(tried).toBeGreaterThanOrEqual(6);
+      2 Error: expect(received).toBeGreaterThanOrEqual(expected)
+-- control-covered-fixed
+      2 > 230 |       expect(tried).toBeGreaterThanOrEqual(6);
+      2 Error: expect(received).toBeGreaterThanOrEqual(expected)
+      1 Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 6 of 6 places not pressed, 0 sequences of presses made
+      1 Q2 Discard the outline, pinched to 3, composer-experimental: 6 of 6 places not pressed, 0 sequences of presses made
+
+== How the unchanged test failed with drawing slowed
+      6 > 229 |       expect(tried).toBeGreaterThanOrEqual(6);
+      6 Error: expect(received).toBeGreaterThanOrEqual(expected)
+      2 Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 6 of 6 places not pressed, 0 sequences of presses made
+      1 Q2 Discard the outline, pinched to 3, composer-experimental: 6 of 6 places not pressed, 0 sequences of presses made

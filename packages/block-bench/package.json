@@ -11,7 +11,8 @@
     "bench": "tsx src/write.ts",
     "eval:live": "tsx live/run.ts",
     "baseline": "tsx live/baseline.ts",
-    "pilot": "tsx live/pilot/cli.ts"
+    "pilot": "tsx live/pilot/cli.ts",
+    "benchmark": "tsx live/benchmark/cli.ts"
   },
   "dependencies": {
     "@aestheticfunction/dspack-emit": "^0.10.0",

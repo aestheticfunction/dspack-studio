@@ -46,7 +46,7 @@ export const CALL_OVERHEAD_TOKENS = 1000;
 /** Claude Haiku 4.5's documented 200K-token context window and 64K output tokens, each read at its larger, binary value. */
 export const MODEL_LIMITS: Readonly<{ contextTokens: number; maxOutputTokens: number }> = Object.freeze({ contextTokens: 204_800, maxOutputTokens: 65_536 });
 
-type Priced = Pick<GenerateRequest, "system" | "messages" | "jsonSchema">;
+export type Priced = Pick<GenerateRequest, "system" | "messages" | "jsonSchema">;
 const bytes = (text: string) => new TextEncoder().encode(text).length;
 const usd = (calls: number, input: number, output: number) => calls * (input * PRICE.inputPerToken + output * PRICE.outputPerToken) * PRICE.creditFee;
 
@@ -160,3 +160,42 @@ export function withinReservation(request: Priced, call: ModelCallRecord): boole
     call.outputTokens <= MAX_OUTPUT_TOKENS
   );
 }
+
+/**
+ * What a hosted provider needs to price a request, check its reply and charge it. The default is everything above:
+ * Claude Haiku 4.5 on the public Worker. The benchmark gives the pilot Worker's prices instead (benchmark/pricing.ts).
+ */
+export interface Pricing {
+  /** The model the Worker is configured for, every id the provider may name for it, and its name in words. */
+  readonly model: string;
+  readonly family: RegExp;
+  readonly label: string;
+  /** What a request is reserved at before it is sent. */
+  worstCaseUsd(request: Priced, maxCalls: 1 | 2): number;
+  /** What must still fit under the ceiling for a request reserved at `priced` to be sent. */
+  headroomUsd(priced: number): number;
+  /** The least a reply that proves nothing is charged. */
+  unverifiedUsd(priced: number, maxCalls: 1 | 2, itemized: boolean): number;
+  /** What a whole cell is reserved at, for a runner that reserves cells. */
+  readonly cellUsd: number;
+  reportedUsd(calls: readonly ModelCallRecord[]): number;
+  boundedUsd(calls: ReadonlyArray<ModelCallRecord & { stated?: boolean }>, total: { inputTokens?: number; outputTokens?: number } | undefined, floor: number, request: Priced): number;
+  totalPastModelLimits(total: { inputTokens?: number; outputTokens?: number } | undefined, calls: number): boolean;
+  pastModelLimits(call: ModelCallRecord): boolean;
+  withinReservation(request: Priced, call: ModelCallRecord): boolean;
+}
+
+export const HAIKU_45: Pricing = Object.freeze({
+  model: PRICED_MODEL,
+  family: PRICED_FAMILY,
+  label: "Claude Haiku 4.5",
+  worstCaseUsd,
+  headroomUsd: () => REQUEST_USD_BOUND,
+  unverifiedUsd: (_priced: number, maxCalls: 1 | 2, itemized: boolean) => (itemized ? absoluteUsd(maxCalls) : REQUEST_USD_BOUND),
+  cellUsd: CELL_USD_BOUND,
+  reportedUsd,
+  boundedUsd,
+  totalPastModelLimits,
+  pastModelLimits,
+  withinReservation,
+});

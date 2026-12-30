@@ -1,0 +1,52 @@
+diff --git a/e2e/composer-v6d.spec.ts b/e2e/composer-v6d.spec.ts
+index 91ea19c2..68360466 100644
+--- a/e2e/composer-v6d.spec.ts
++++ b/e2e/composer-v6d.spec.ts
+@@ -105,26 +105,28 @@ test.describe("V6d, criterion 13: Agents in the shell", () => {
+     const ask = page.getByTestId("agents-toolbar").getByTestId("discovery-refresh");
+     await expect(ask).toHaveText("Ask again");
+     await ask.focus();
+-    // Every frame from the key press until the answer is back: what holds focus, and what Ask again says.
+-    const watch = page.evaluate(
+-      () =>
+-        new Promise<{ focus: string[]; words: string[] }>((resolve) => {
+-          const focus = new Set<string>();
+-          const words = new Set<string>();
+-          const t0 = performance.now();
+-          const tick = () => {
+-            const a = document.activeElement as HTMLElement | null;
+-            focus.add(a?.dataset.testid ?? a?.tagName ?? "none");
+-            const b = document.querySelector<HTMLButtonElement>('[data-testid="agents-toolbar"] [data-testid="discovery-refresh"]');
+-            words.add(`${b?.textContent}${b?.getAttribute("aria-disabled") === "true" ? " (unavailable)" : ""}`);
+-            if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
+-            else resolve({ focus: [...focus], words: [...words] });
+-          };
+-          tick();
+-        }),
+-    );
++    // From before the key press until the answer is back: every change in what Ask again says, and what holds focus at each frame. The watcher is in
++    // place, and has looked once, before Enter is pressed. It reads the words and the unavailable state together, as they change and not once a frame:
++    // the answer is local and can be back between two frames. So it shows what the button said and was, not that a frame drew it (RO-2).
++    await page.evaluate(() => {
++      (window as unknown as { asked: Promise<{ focus: string[]; words: string[] }> }).asked = new Promise((resolve) => {
++        const b = document.querySelector<HTMLButtonElement>('[data-testid="agents-toolbar"] [data-testid="discovery-refresh"]')!;
++        const says = () => `${b.textContent}${b.getAttribute("aria-disabled") === "true" ? " (unavailable)" : ""}`;
++        const focus = new Set<string>();
++        const words = new Set<string>([says()]);
++        new MutationObserver(() => words.add(says())).observe(b, { attributes: true, characterData: true, childList: true, subtree: true });
++        const t0 = performance.now();
++        const tick = () => {
++          const a = document.activeElement as HTMLElement | null;
++          focus.add(a?.dataset.testid ?? a?.tagName ?? "none");
++          if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
++          else resolve({ focus: [...focus], words: [...words] });
++        };
++        tick();
++      });
++    });
+     await page.keyboard.press("Enter");
+-    const seen = await watch;
++    const seen = await page.evaluate(() => (window as unknown as { asked: Promise<{ focus: string[]; words: string[] }> }).asked);
+     // Focus never leaves Ask again: it is not disabled under the designer's hand (WCAG 2.2 SC 2.4.3).
+     expect(seen.focus).toEqual(["discovery-refresh"]);
+     // While it asks it says so, and it cannot be pressed twice.
