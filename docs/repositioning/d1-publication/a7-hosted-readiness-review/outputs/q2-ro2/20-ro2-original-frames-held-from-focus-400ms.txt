@@ -1,0 +1,88 @@
+# 2026-12-29T23:06:49Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-ro2orig RV_PORT=3415 RV_WORKERS=2 RV_HOLD=focusin:discovery-refresh RV_HOLD_MS=400
+# command: pnpm exec playwright test --config rv.config.ts --trace off -g 13 and 26: Ask again keeps --repeat-each 10 composer-v6d.spec.ts
+
+Running 20 tests using 2 workers
+
+  ✓   1 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.9s)
+  ✓   2 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.9s)
+  ✓   3 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.9s)
+  ✓   4 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.1s)
+  ✓   5 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.5s)
+  ✓   6 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.7s)
+  ✓   7 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.1s)
+  ✓   8 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (3.9s)
+  ✓   9 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.3s)
+  ✓  10 [composer-experimental] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.3s)
+  ✘  11 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.3s)
+  ✓  12 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.7s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.2s)
+  ✓  14 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.8s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.8s)
+  ✓  16 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.4s)
+  ✘  17 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.5s)
+  ✓  18 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (5.4s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.9s)
+  ✘  20 [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so (4.6s)
+
+
+  1) [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "Checking… (unavailable)"
+    Received array: ["Ask again"]
+
+      129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+      130 |     // While it asks it says so, and it cannot be pressed twice.
+    > 131 |     expect(seen.words).toContain("Checking… (unavailable)");
+          |                        ^
+      132 |     await expect(ask).toHaveText("Ask again");
+      133 |     await expect(ask).toBeFocused();
+      134 |     await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-ro2orig/composer-v6d.spec.ts:131:24
+
+    Error Context: test-results-rv-3415/composer-v6d-V6d-criterion-a9ba8-s-while-it-asks-and-says-so-composer-experimental-a2ui-1-0/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "Checking… (unavailable)"
+    Received array: ["Ask again"]
+
+      129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+      130 |     // While it asks it says so, and it cannot be pressed twice.
+    > 131 |     expect(seen.words).toContain("Checking… (unavailable)");
+          |                        ^
+      132 |     await expect(ask).toHaveText("Ask again");
+      133 |     await expect(ask).toBeFocused();
+      134 |     await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-ro2orig/composer-v6d.spec.ts:131:24
+
+    Error Context: test-results-rv-3415/composer-v6d-V6d-criterion-a9ba8-s-while-it-asks-and-says-so-composer-experimental-a2ui-1-0-repeat6/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "Checking… (unavailable)"
+    Received array: ["Ask again"]
+
+      129 |     expect(seen.focus).toEqual(["discovery-refresh"]);
+      130 |     // While it asks it says so, and it cannot be pressed twice.
+    > 131 |     expect(seen.words).toContain("Checking… (unavailable)");
+          |                        ^
+      132 |     await expect(ask).toHaveText("Ask again");
+      133 |     await expect(ask).toBeFocused();
+      134 |     await expect(page.getByTestId("discovery-eligible-hotel-results-1")).toBeVisible();
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-ro2orig/composer-v6d.spec.ts:131:24
+
+    Error Context: test-results-rv-3415/composer-v6d-V6d-criterion-a9ba8-s-while-it-asks-and-says-so-composer-experimental-a2ui-1-0-repeat9/error-context.md
+
+  3 failed
+    [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+    [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+    [composer-experimental-a2ui-1.0] › e2e-ro2orig/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so 
+  17 passed (1.5m)
+# exit 1

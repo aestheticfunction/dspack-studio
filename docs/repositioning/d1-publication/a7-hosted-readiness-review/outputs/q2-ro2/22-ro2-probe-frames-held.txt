@@ -1,0 +1,21 @@
+# 2026-12-29T23:09:15Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-fixed RV_PORT=3415 RV_WORKERS=1 RV_SPECS=rv-ro2-probe.spec.ts RV_HOLD=keydown:discovery-refresh RV_HOLD_MS=400
+# command: pnpm exec playwright test --config rv.config.ts --trace off 
+
+Running 2 tests using 1 worker
+
+RV RO-2 probe composer-experimental press 1: [[2.4,"Checking… (unavailable)"],[28.5,"Ask again"]] checking lasted 26.1 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 2: [[1.9,"Checking… (unavailable)"],[16.6,"Ask again"]] checking lasted 14.7 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 3: [[2.2,"Checking… (unavailable)"],[27.2,"Ask again"]] checking lasted 25 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 4: [[1.6,"Checking… (unavailable)"],[27.2,"Ask again"]] checking lasted 25.6 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental press 5: [[1.7,"Checking… (unavailable)"],[20.7,"Ask again"]] checking lasted 19 ms; animation frames inside it: 1
+  ✓  1 [composer-experimental] › e2e-fixed/rv-ro2-probe.spec.ts:17:1 › RV RO-2 probe: the checking state, timed (6.9s)
+RV RO-2 probe composer-experimental-a2ui-1.0 press 1: [[2.7,"Checking… (unavailable)"],[45.6,"Ask again"]] checking lasted 42.9 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental-a2ui-1.0 press 2: [[3.3,"Checking… (unavailable)"],[18.4,"Ask again"]] checking lasted 15.1 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental-a2ui-1.0 press 3: [[1.5,"Checking… (unavailable)"],[17.8,"Ask again"]] checking lasted 16.3 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental-a2ui-1.0 press 4: [[1.5,"Checking… (unavailable)"],[19.5,"Ask again"]] checking lasted 18 ms; animation frames inside it: 1
+RV RO-2 probe composer-experimental-a2ui-1.0 press 5: [[3.8,"Checking… (unavailable)"],[23.4,"Ask again"]] checking lasted 19.6 ms; animation frames inside it: 1
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e-fixed/rv-ro2-probe.spec.ts:17:1 › RV RO-2 probe: the checking state, timed (6.2s)
+
+  2 passed (19.9s)
+# exit 0

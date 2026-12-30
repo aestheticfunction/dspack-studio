@@ -1,0 +1,99 @@
+The review's own negative controls: one rule of the SHIPPED code removed in the bundle (REVIEW_MUTATE), and the probe that covers it run again.
+Each must FAIL. Lines shown: the mutation, then the probe's FAIL lines and its total.
+
+### M1 a service token counts as a person (access.mjs: the type check removed)
+REVIEW_MUTATE='[["payload.type !== \"app\" || ",""]]' node auth.mjs
+FAIL a service token (type other than app): propose 401, models 401, page 401, no provider call  [{"propose":200,"models":200,"page":200}]
+FAIL no type: propose 401, models 401, page 401, no provider call  [{"propose":200,"models":200,"page":200}]
+FAIL after all of that: nothing reserved, nothing spent  [0.00735]
+FAIL positive control: the same person's valid token generates  [200]
+FAIL a token that expired while the session is still open: refused 401, no call  [401]
+FAIL a service token carrying the operator's address: 401  [200]
+113 checks passed, 6 failed
+
+### M2 any algorithm accepted is not testable by removal alone; instead: the audience is not checked
+REVIEW_MUTATE='[["audience: env.ACCESS_AUD,",""]]' node auth.mjs
+FAIL another audience: propose 401, models 401, page 401, no provider call  [{"propose":200,"models":200,"page":200}]
+FAIL no audience: propose 401, models 401, page 401, no provider call  [{"propose":200,"models":200,"page":200}]
+FAIL after all of that: nothing reserved, nothing spent  [0.00735]
+FAIL positive control: the same person's valid token generates  [200]
+FAIL a token that expired while the session is still open: refused 401, no call  [401]
+114 checks passed, 5 failed
+
+### M3 the hostname is not checked (worker.mjs)
+REVIEW_MUTATE='[["url.hostname !== PILOT_HOST || ",""]]' node auth.mjs
+FAIL https://dspack-studio-composer-pilot.example.workers.dev: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL https://abc123-dspack-studio-composer-pilot.example.workers.dev: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL https://composer.aesthetic-function.com: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL https://pilot.aesthetic-function.com.evil.test: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL https://PILOT.aesthetic-function.com.: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL https://localhost: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL https://127.0.0.1: propose, models, page and operator act all 404  [[200,200,200,200]]
+FAIL no provider call from any other host  [7]
+FAIL POST /api/pilot/../propose resolves to /api/propose: generates as that person, reserved in the ledger like any call  [{"status":200,"calls":8}]
+FAIL PUT /api/propose: 405, no call  [405]
+FAIL PATCH /api/propose: 405, no call  [405]
+FAIL DELETE /api/propose: 405, no call  [405]
+
+### M4 a version uploaded before the shutdown still counts (ledger.mjs: tend)
+REVIEW_MUTATE='[["off.length === 0 && versions.every((v) => v.uploaded > this.shutdown())","off.length === 0"]]' node shutdown.mjs
+FAIL the operator's script reads this status as shut down (no problem listed)  [["the ledger still counts its version as on"]]
+FAIL status: on=false, shutdown on record, no session open, spend unchanged  [{"on":true,"shutdown":"2026-12-29T23:17:48.477Z","spent":0.00735}]
+FAIL same on-version: opening is refused 'shut-down', nothing generated  [{"propose p1":"no-session","propose p2":"no-session","calls":0}]
+FAIL the on-version restored inside its window: opening refused 'shut-down'  [{"propose p2":"no-session","open P3":"already-open","open P1 again":"already-open","calls":1}]
+FAIL ...and thirty minutes later, still inside its window: refused  [{"propose p2":"no-session","open P3":"already-open","open P1 again":"already-open","calls":1}]
+FAIL with a session OPEN when the off version is seen: a shutdown is recorded, and the restored on-version is refused  [{"shutdown":"2026-12-29T23:17:51.457Z","t":{"propose p1":"session-closed","propose p2":"no-session","calls":0}}]
+FAIL with a session open and nobody asking for 65 s of real time: the ledger's alarm saw the switch off; the restored on-version is refused  [{"propose p1":"session-closed","propose p2":"no-session","calls":0}]
+FAIL uploaded one hour older: open refused 'shut-down'  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591748155}]
+FAIL uploaded 1 ms older: open refused 'shut-down'  [{"refused":"already-open"}]
+FAIL uploaded EQUAL to the shutdown: open refused 'shut-down'  [{"refused":"already-open"}]
+FAIL uploaded 1 ms newer: open allowed  [{"refused":"already-open"}]
+FAIL uploaded in the shutdown's own millisecond, later by nanoseconds: refused (read to the millisecond, fails closed)  [{"refused":"unreconciled"}]
+
+### M5 close records no shutdown (ledger.mjs: close)
+REVIEW_MUTATE='[["if (code === void 0) this.shutDown(Math.max(now, uploadedAt(this.env, now) ?? now));",""]]' node shutdown.mjs
+FAIL close (no code): both sessions closed and a shutdown time returned  [{"closed":["P1","P2"],"shutdown":null}]
+FAIL the operator's script reads this status as shut down (no problem listed)  [["the ledger has no shutdown on record","the ledger still counts its version as on","the Worker answers with a version that is on and was uploaded after the shutdown"]]
+FAIL status: on=false, shutdown on record, no session open, spend unchanged  [{"on":true,"shutdown":null,"spent":0.00735}]
+FAIL close with nobody's session open: a shutdown is recorded  [{"closed":[],"shutdown":null}]
+FAIL same on-version: opening is refused 'shut-down', nothing generated  [{"propose p1":"no-session","propose p2":"no-session","calls":0}]
+FAIL the on-version restored inside its window: opening refused 'shut-down'  [{"propose p2":"no-session","open P3":"already-open","open P1 again":"already-open","calls":1}]
+FAIL ...and thirty minutes later, still inside its window: refused  [{"propose p2":"no-session","open P3":"already-open","open P1 again":"already-open","calls":1}]
+RangeError: Invalid time value
+
+### M6 revocation is not looked at (ledger.mjs: standing)
+REVIEW_MUTATE='[["if (this.one(\"SELECT revoked_at FROM people WHERE person = ?\", person)?.revoked_at) return { refused: \"revoked\" };",""]]' node auth.mjs
+FAIL after: the same still-valid token is refused 'revoked' (403), no call  [session-closed]
+FAIL models tells the person why: revoked  [session-closed]
+FAIL ...nor after a new deployment (a fresh token, still revoked)  [session-closed]
+FAIL ...nor a day later  [session-closed]
+115 checks passed, 4 failed
+
+### M7 no budget is checked before a call (ledger.mjs: reserve)
+REVIEW_MUTATE='[["if (past) return { refused: past[0] };",""]]' node spend.mjs
+FAIL 40 concurrent worst-case requests against 1 USD: 18 sent (each 0.258048), 22 refused; never more than floor(1/0.258048)=3  [{"ok":18,"codes":["rate-limited"],"peak":18}]
+FAIL spent stays within the session's limit  [4.644864]
+FAIL a smaller request that still fits is let through (0.774 + 0.044 <= 1)  [rate-limited]
+FAIL walked until 'pilot-budget': 800 worst-case calls sent in 8 days; the ledger's total (206.438400) equals the review's own sum (206.438400) and is within 30  [{"total":206.43840000000145,"ledger":206.4384}]
+FAIL no limit was exceeded at any step (session 4, person-day 4, participant 8, day 8, total 30)  [40]
+FAIL each kind of budget refusal was met: session, participant, day, pilot  [[]]
+FAIL no person passed 8 USD  [{"a@review.test":41.28768000000001,"b@review.test":41.28768000000001,"c@review.test":41.28768000000001,"d@review.test":41.28768000000001,"e@review.test":41.28768000000001}]
+FAIL then 40 small requests fit, until one is refused 'pilot-budget'; the total ends at 206.585400, within 30, and less than one small reservation (0.0442) below it  [{"open":{"opened":"P5","model":"anthropic/claude-haiku-4.5","until":1799285700162},"total":20
+FAIL the operator's benchmark-a session is counted apart: it opens and spends against its own 10 USD  [{"open":{"opened":"A1","model":"anthropic/claude-haiku-4.5","until":1799282620679},"bench":{"totalUsd":0.003675,"ofUsd":10,"todayUsd":0.003675,"dayUsd":10}}]
+FAIL an unusable answer with only room for one reservation (a 0.045 USD session: 0.003675 settled + 0.0442 to reserve again is over it): the retry is NOT sent; one call, settled at its cost; the reply says the budget refused it and reports the first call's usa
+90 checks passed, 10 failed
+
+### M8 a held call does not pause (ledger.mjs: stopped)
+REVIEW_MUTATE='[["state = 'held' OR (state = 'reserved' AND lapses_at <= ?) LIMIT 1\", now) !== void 0;","state = 'never' AND lapses_at <= ? LIMIT 1\", now) !== void 0;"]]' node spend.mjs
+FAIL provider rejects (500): held 'provider-error', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":502,"e":"provider-unavailable","paused":false,"spent":0.044255
+FAIL gateway refuses (429): held 'provider-error', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":503,"e":"busy","paused":false,"spent":0.0442554}]
+FAIL no usage at all: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL usage null: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL zero input tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL zero output tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL negative tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL fractional tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL tokens as text: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL only prompt_tokens/completion_tokens names: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0442554}]
+FAIL input tokens past the reserved bound: held 'over-bound', counted at 0.160125 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.160125}]
+FAIL output tokens past max_tokens: held 'over-bound', counted at 0.048300 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":false,"spent":0.0483}]

@@ -1,0 +1,10 @@
+$ node runtime-metadata.mjs   (in apps/composer/review-probes of a scratch checkout of fd2e5dc7)
+# V. The local runtime's own version-metadata binding (NOT evidence of Cloudflare's deployed behaviour)
+     status.uploaded=2026-12-29T23:25:42.186Z worker.uploaded=2026-12-29T23:25:42.186Z on=true
+ok   the local runtime's binding gives a time the Worker and the ledger both read  [{"uploaded":"2026-12-29T23:25:42.186Z","on":true}]
+ok   a session opens on it  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798592142559}]
+     after close (2026-12-29T23:25:42.582Z) and a restart of the local runtime: uploaded=2026-12-29T23:25:42.628Z; open -> 200 {"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798592142852}
+ok   DEPENDENCE DEMONSTRATED: where a restarted version is given a NEW time (as this local runtime does), the same configuration counts again after close and a session opens. The shutdown holds only if a restored version keeps its ORIGINAL upload time  [{"shutdown":"2026-12-29T23:25:42.582Z","uploadedAfterRestart":"2026-12-29T23:25:42.628Z","open":200}]
+     What the local runtime gives as a version's time after a restart says nothing about what Cloudflare gives a restored version: that is the rehearsal of PILOT-A-OPERATIONS.md section 9.
+
+3 checks passed, 0 failed

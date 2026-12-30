@@ -1,0 +1,40 @@
+# Gate integrity of the two test corrections: what changed outside docs/ in 70b9ed31 and fd2e5dc7, and the page-test counts of CI's attempts
+## git show --stat --format=%H 70b9ed31 fd2e5dc7 -- . ':!docs'
+70b9ed3121b5fe8ec67a41b8fb116bc5a9f89b57
+
+ e2e/confirmations.ts | 4 ++++
+ 1 file changed, 4 insertions(+)
+fd2e5dc798987322b10d8248927ae68ad9889940
+
+ e2e/composer-v6d.spec.ts | 40 +++++++++++++++++++++-------------------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
+## git diff 92c73fa2 fd2e5dc7 -- e2e/confirmations.ts e2e/composer-v6d.spec.ts e2e/composer-confirmations.spec.ts | grep -nE 'skip|only|fixme|retries|timeout|slow|repeat' (none expected beyond context)
+(no such line added or removed)
+## application files of the two paths, main against the candidate (no output: identical)
+ playwright.composer-experimental.config.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+(playwright.composer-experimental.config.ts differs only by the two specs added to its list:)
+      1 composer-a6-3b-opening.spec.ts
+      1 composer-a7-hosted.spec.ts
+      1 usefulness-sheet.spec.ts
+## workspace.tsx: the lines changed since main (none is the outline's focus)
+--- a/apps/composer/experimental/shell/journeys/workspace.tsx
++++ b/apps/composer/experimental/shell/journeys/workspace.tsx
+-import { DraftInspector, DraftStage, draftMeta, draftState } from "./draft";
++import { DraftInspector, DraftStage, draftMeta, draftState, notMade } from "./draft";
+-                : "Trying again made nothing: the model could not make a screen this time.";
++                : `Trying again made nothing: ${notMade(fresh)}`;
+-            : "Trying again made nothing: the model could not make a screen this time.";
++            : `Trying again made nothing: ${notMade(fresh)}`;
+## CI: the experimental page tests' totals in each attempt's log
+-- run-52419476652-attempt-1/test-job.plain.txt
+2563:  4 skipped;2564:  109 passed (1.6m);2630:  294 passed (12.9m);2641:  91 passed (3.5m);2767:  1 failed;2769:  5 skipped;2770:  2310 passed (2.0h);
+-- run-52505885283-attempt-1/job-test.plain.txt
+2308:  4 skipped;2309:  111 passed (1.6m);2375:  294 passed (11.9m);2386:  91 passed (2.4m);2503:  1 failed;2505:  5 skipped;2506:  2317 passed (1.7h);
+-- run-52505885283-attempt-2/job-test.plain.txt
+2327:  4 skipped;2328:  111 passed (1.6m);2394:  294 passed (12.0m);2405:  91 passed (2.5m);2528:  1 failed;2530:  5 skipped;2531:  2317 passed (1.7h);
+-- run-52601665076-attempt-1/log-test.txt
+2337: 4 skipped;2338: 111 passed (1.7m);2404: 294 passed (12.0m);2415: 91 passed (2.4m);2513: 5 skipped;2514: 2318 passed (1.7h);2741: 97 passed (7.0m);2751: 10 passed (53.3s);
+## the passing run: the two corrected tests, at both versions
+·····Q2 Discard the outline, pinched to 3, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+·····Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made

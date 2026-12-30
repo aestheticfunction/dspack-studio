@@ -1,0 +1,19 @@
+Concurrent-restore correction (915ebc79): the review's evidence. Candidate fd2e5dc7; Chromium headless shell build 1243
+(the container's, under the name the repository's Playwright 1.61.1 expects); 29 December 2026, 22:59 to 23:42 UTC.
+Two builds of the experimental artifact, each from a scratch worktree of fd2e5dc7 and served by e2e/serve-composer.mjs:
+  cand  as committed                                                             port 4311
+  neg   the same, with 915ebc79's three source files as before it (negative-control.applied.diff)   port 4312
+
+negative-control.applied.diff          what was reverted for "neg" (locks.ts, restore.ts, projects-home.tsx; no test file)
+original-test-unchanged.txt            R8, N4 and its helpers: the same blobs at 92c73fa2 and fd2e5dc7
+opening-spec-cand.txt / -neg.txt       the candidate's new spec, unchanged: 5 of 5 pass on cand; 5 of 5 fail on neg, at its own assertions
+raw-lock-probe.txt                     RL: Web Lock + localStorage across renderer processes, no Composer code (0 of 4,500 and 0 of 16,000 lost; controls lose)
+rv-controlled-cand.txt / -neg.txt      RC1, RC2 (held-back opening), RC3 (tight handoff), RD (lock order), RX1, RX2 (holder or waiter closed), 3 times each
+rv-tight-handoff.txt                   RC3, 12 more times on cand (3 on neg, where it asserts nothing about the lock)
+rv-natural-rounds.txt, .tally.txt      RN: 2 and 3 tabs restoring at once, nothing arranged: cand 80 of 80 rounds whole (200 restores); neg 79 of 80
+original-test-repeats.txt              the committed R8, N4, 10 times on each build: 10 and 10 passed
+unit-tests-portability.txt             the portability and RD-5 unit tests on the candidate: 531 passed; the source files the candidate changed there
+lock-boundary.txt                      the lock boundary, read and observed
+project-list-writers-inventory.txt     every writer of the project list, locked and not, with file and line
+probe-faults.txt, superseded/          three faults of the review's own probe, corrected; the runs that hit them
+Probes: ../../probes/restore/ (restore.config.ts, rv-lock-raw.spec.ts, rv-restore.spec.ts; run from a copy in the worktree's e2e/)

@@ -1,0 +1,16 @@
+# Q2: the first 'not pressed' line of CI's failed attempt 2 (run 52505885283) beside the first of the review's induced failure of the ORIGINAL set-up
+# (frames held 800 ms after the outline opens; output 10-q2-original-frames-held-800ms.txt). Read by a script from the two logs.
+
+== CI attempt 2
+reasons: Q2 not pressed: OUTSIDE: its middle is outside the visual viewport; HIT TEST: nothing is hit at its middle; GEOMETRY: 24, 931 px from where it was to be brought, as near as the page's ends allow
+panel (scrollers): [{'is': 'div[bw-stage].bw-stage', 'overflow': 'auto', 'top': 0, 'left': 0, 'height': [1479, 695], 'width': [390, 390]}]
+focus: h2.bw-plan__h; typed: Typed by hand; question open: False
+the control: {'left': 219, 'right': 374, 'top': 1500, 'bottom': 1544, 'pressable': False, 'hidden': 44}
+seen: {'x': 260, 'y': 562.7, 'w': 130, 'h': 281.3, 'left': 260, 'top': 563}
+
+== review, induced
+reasons: Q2 not pressed: OUTSIDE: its middle is outside the visual viewport; HIT TEST: nothing is hit at its middle; GEOMETRY: 26, 931 px from where it was to be brought, as near as the page's ends allow
+panel (scrollers): [{'is': 'div[bw-stage].bw-stage', 'overflow': 'auto', 'top': 0, 'left': 0, 'height': [1479, 695], 'width': [390, 390]}]
+focus: h2.bw-plan__h; typed: Typed by hand; question open: False
+the control: {'left': 223.1, 'right': 374, 'top': 1500, 'bottom': 1544, 'pressable': False, 'hidden': 44}
+seen: {'x': 260, 'y': 562.7, 'w': 130, 'h': 281.3, 'left': 260, 'top': 563}

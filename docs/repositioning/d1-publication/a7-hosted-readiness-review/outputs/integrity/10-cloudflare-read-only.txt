@@ -1,0 +1,39 @@
+checked (UTC): 2026-12-29T23:04:36Z
+accounts visible: 1
+## Workers on the account: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+   af-site created 2026-05-29T19:11:10.858816Z modified 2026-11-27T11:33:44.883614Z
+   dspack-studio created 2026-07-11T06:55:57.207084Z modified 2026-08-04T20:18:40.979107Z
+   dspack-studio-composer created 2026-08-03T20:49:02.750566Z modified 2026-12-29T20:00:26.972784Z
+   regular-superhero created 2026-06-07T20:27:59.433121Z modified 2026-06-08T14:11:24.31181Z
+## dspack-studio-composer: deployments (newest first)
+   3d098044-3eda-4503-9e43-b1254b05f00f 2026-12-28T12:06:23.227625Z wrangler [('4c56ce41-e7f6-4c38-9a1a-39f5af27a162', 100)]
+   24bcf385-d5ef-4224-adc1-7875529fdb13 2026-12-27T20:42:21.284235Z wrangler [('1a5a2e0c-b608-47d5-82b2-95fca180199a', 100)]
+   e26020f2-1cf1-485b-a453-d2d74a6b136a 2026-12-27T09:46:30.668479Z wrangler [('a09b9a5d-a709-46c8-a3b5-9b34831e8fc5', 100)]
+   1d5a2ee2-31ff-4488-935b-5dd843ca4671 2026-12-26T18:51:31.687873Z wrangler [('867f251b-e28c-49d9-995a-43ec9debf01a', 100)]
+## dspack-studio-composer: recent versions (uploads)
+   5dafda9d-a244-463b-80a0-27bc0f7cd61f 2026-12-29T20:00:26.972784Z number 823 wrangler {"workers/alias": "claude-charming-euler-ccsvyi", "workers/triggered_by": "version_upload"}
+   2de1f5f8-c4cc-48b7-a97c-a7bd6daeefa1 2026-12-29T10:59:48.187756Z number 822 wrangler {"workers/alias": "claude-charming-euler-ccsvyi", "workers/triggered_by": "version_upload"}
+   56f3b88d-a28c-4063-aa71-8393a597ea80 2026-12-29T00:47:09.591199Z number 821 wrangler {"workers/alias": "claude-charming-euler-ccsvyi", "workers/triggered_by": "version_upload"}
+   a38f4718-b4b5-4d3e-b2f3-541a91b9d4d2 2026-12-28T20:55:18.935528Z number 820 wrangler {"workers/alias": "claude-charming-euler-ccsvyi", "workers/triggered_by": "version_upload"}
+   d13dba13-94bd-45d0-91f1-e1c818cf8289 2026-12-28T18:17:08.179189Z number 819 wrangler {"workers/alias": "claude-elegant-heisenberg-p6mfkd", "workers/triggered_by": "version_upload"}
+   9f97e642-09c0-445e-85ce-7e331e5c6786 2026-12-28T14:49:24.230008Z number 818 wrangler {"workers/alias": "claude-dazzling-babbage-43gylp", "workers/triggered_by": "version_upload"}
+   0678fda1-837b-410d-a7d4-b1eb2d8ebce9 2026-12-28T12:12:33.329115Z number 817 wrangler {"workers/alias": "claude-dazzling-babbage-43gylp", "workers/triggered_by": "version_upload"}
+   4c56ce41-e7f6-4c38-9a1a-39f5af27a162 2026-12-28T12:06:22.695685Z number 816 wrangler {"workers/triggered_by": "version_upload"}
+   524d6206-9646-4643-8fb3-6aafd51702f9 2026-12-28T11:46:19.881224Z number 815 wrangler {"workers/alias": "claude-brave-galileo-lb8ucg", "workers/triggered_by": "version_upload"}
+   a3204ecb-10c1-46ae-9de9-8160963cb43e 2026-12-28T03:26:20.515513Z number 814 wrangler {"workers/alias": "claude-dazzling-babbage-43gylp", "workers/triggered_by": "version_upload"}
+## settings: bindings [('AI', 'ai', ''), ('ASSETS', 'assets', ''), ('BETA_OPERATOR_LOG', 'plain_text', 'off'), ('HOSTED_AI', 'plain_text', 'off'), ('PROPOSE_RATE_LIMIT', 'ratelimit', '')]
+## subdomain {'enabled': False, 'previews_enabled': False}
+## custom domains [('www.aesthetic-function.com', 'af-site'), ('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('regularsuperhero.com', 'regular-superhero'), ('www.regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('composer.aesthetic-function.com', 'dspack-studio-composer')]
+## Durable Object namespaces: [('af-site_P5Accounting', 'af-site', 'P5Accounting')] success True 
+## dispatch namespaces: ('not readable', "[{'code': 10121, 'message': 'You do not have access to dispatch namespaces. You can purchase it within the Cloudflare da")
+## AI Gateway: gateways [('ds-ai-gateway', '2026-07-28 01:55:15', '2026-10-16 09:33:19'), ('default', '2026-07-28 20:11:52', '2026-07-28 20:11:52')]
+## ds-ai-gateway: {'rate_limiting_limit': 5, 'rate_limiting_interval': 60, 'rate_limiting_technique': 'fixed', 'collect_logs': False, 'authentication': True, 'wholesale': True, 'modified_at': '2026-10-16 09:33:19'} spend_limits {"enabled": true, "rules": [{"id": "323b2ed6", "enabled": true, "limitType": "cost", "limit": 10, "window": 86400, "technique": "sliding"}]}
+## ds-ai-gateway logs: total 2344 newest rows: [('2026-11-25T22:42:31.686Z', 'anthropic/claude-haiku-4.5', 200, 0.014721), ('2026-11-25T22:42:00.625Z', 'anthropic/claude-haiku-4.5', 200, 0.001652), ('2026-11-25T22:41:29.544Z', 'anthropic/claude-haiku-4.5', 200, 0.01192)]
+## default logs: total 4 newest rows: [('2026-07-28T20:14:55.199Z', 'anthropic/claude-haiku-4.5', 400, 0), ('2026-07-28T20:13:49.093Z', 'anthropic/claude-haiku-4.5', 200, 0.002866), ('2026-07-28T20:12:43.795Z', 'anthropic/claude-haiku-4.5', 400, 0)]
+## credit balance {'balance': 4275.174999999999, 'topup_config': {'threshold': 0, 'amount': 0}}
+## spending-limit {'enabled': False, 'config': {'amount': 10, 'duration': 'monthly', 'strategy': 'fixed'}}
+## usage-history since 2026-12-01 by day: {"history": []}
+## Access apps: [('AF Composer', 'composer.aesthetic-function.com', 'self_hosted', '2026-11-24T22:12:14Z')]
+## Access service tokens: 0
+## Secrets stores: [('default_secrets_store', '2026-07-28T03:59:44.35775Z', '2026-07-28T03:59:44.35775Z')]
+## zones: ['abignamecompany.com', 'aesthetic-function.com', 'bignamecompany.com', 'iasda.ai', 'regularsuperhero.com']

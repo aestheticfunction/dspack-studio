@@ -1,0 +1,39 @@
+$ python3 -I probes/benchmark/blinding.py <scratch>/clean/stage-b   (the sheet made from the untouched checkout; synthetic)
+files handed to the rater: ['cases.js', 'index.html', 'sheet.css', 'sheet.js']
+mtimes (whole seconds) distinct: 1
+top-level keys of cases.js: ['cases', 'catalog', 'designSystem', 'sheet', 'synthetic'] | sheet id 4e63e80b2521 | synthetic True | designSystem shadcn
+cases: 116 | keys used by any case: ['asked', 'asks', 'before', 'change', 'code', 'screen']
+key sheet id equals the folder's: True | codes in key: 116 | every case code in key: True | unique codes: True
+  per-case data, arm id (H0/H1/H2 as a word): 0 hits 
+  per-case data, build id (H1/3/S2): 0 hits 
+  per-case data, model or vendor name: 0 hits 
+  per-case data, repetition: 0 hits 
+  per-case data, task id as a word: 0 hits 
+  per-case data, timestamp: 0 hits 
+  per-case data, cost or tokens: 20 hits [('USD', 20)]
+  per-case data, served/provider: 0 hits 
+  catalog, cost or tokens: 3 hits [('tokens', 3)]
+  index.html, build id (H1/3/S2): 0 hits 
+  index.html, model or vendor name: 0 hits 
+  index.html, arm id (H0/H1/H2 as a word): 0 hits 
+  sheet.css, build id (H1/3/S2): 0 hits 
+  sheet.css, model or vendor name: 1 hits [('gPt', 1)]
+  sheet.css, arm id (H0/H1/H2 as a word): 0 hits 
+  sheet.js, build id (H1/3/S2): 0 hits 
+  sheet.js, model or vendor name: 18 hits [('openAi', 11), ('OpenAi', 4), ('OpenAI', 2), ('gpt', 1)]
+  sheet.js, arm id (H0/H1/H2 as a word): 19 hits [('H1', 8), ('H2', 6), ('H0', 5)]
+order: arms along the sheet (first 40): 1110111110000010111001000010101011000110 | longest run of one arm: 5 | arms: {'H1': 58, 'H0': 58}
+order: repetitions along the sheet (first 40): 5112223112155133513425554134513513441511
+the sheet's order equals the key's (build) order: False | codes sorted alphabetically give the build order: False
+codes are 4 characters of the alphabet: True
+  code character 1 by arm: {'H0': '4689ABCDEFGHJKMNPQRTUWX', 'H1': '346789ABCDEFHJKMNPQRTUVWY'}
+  code character 2 by arm: {'H0': '346789ACDEGHJKMNPQRTUWXY', 'H1': '346789ABCDEFHJKMPQRTUVWX'}
+  code character 3 by arm: {'H0': '34689ABCDEFGHJKMNPQRUVWXY', 'H1': '346789ACDEFGHJKMNPRTUVWXY'}
+  code character 4 by arm: {'H0': '46789ABDEFGHJKMNPQRTVWXY', 'H1': '346789ABCDEFGHJKMNPQRTVWXY'}
+distinct case contents: 12 | contents that occur under one arm only: 0
+tasks on the sheet: {'S4': 10, 'R3': 10, 'J1': 50, 'S2': 10, 'R1': 8, 'S3': 10, 'S1': 8, 'R2': 10} | S5 on the sheet: 0
+asks: {('honest',): 10, ('applies',): 10, (): 96}
+ids inside the drawn screens that differ between copies of one task (surface ids etc.):
+  surfaceId: 7 distinct, e.g. ['destructive_action', 'loading_state', 'overlay_task', 'panel_navigation', 'record_detail', 'status_feedback']
+  id: 54 distinct, e.g. ['activity_col', 'alert', 'alertdialog', 'avatar', 'badge', 'button']
+  name: 14 distinct, e.g. ['billable', 'cancel', 'delete_project_and_all_data', 'download_invoice', 'invitees', 'pause_import']

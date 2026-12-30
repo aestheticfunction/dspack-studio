@@ -1,0 +1,16 @@
+import { pilot, recorder, P1 } from "./harness.mjs";
+const r = recorder("smoke: the harness reaches the shipped Worker");
+const p = await pilot();
+const a = await p.models(P1);
+r.check("a verified person without a session: models answers, hosted unavailable", a.status === 200 && a.json.hosted.available === false, a.json);
+const o = await p.open(P1);
+r.check("operator opens a session", o.status === 200, o.json);
+const g = await p.propose(P1);
+r.check("propose answers 200 through the synthetic provider", g.status === 200 && p.provider.calls.length === 1, { status: g.status, calls: p.provider.calls.length });
+const s = await p.status();
+r.note(JSON.stringify(s));
+await p.advance(5 * 60_000);
+const s2 = await p.status();
+r.check("the clock moves for the ledger", s2.now - s.now >= 5 * 60_000 - 5, s2.now - s.now);
+await p.stop();
+r.done();

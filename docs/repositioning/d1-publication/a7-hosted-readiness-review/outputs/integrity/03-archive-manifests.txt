@@ -1,0 +1,20 @@
+# Item 3: the owner's archive, its manifests
+zip: f99eac2b211d7c624ceda3f21ace31bf68da328d2c464ff00e6e1349dc0162e5  (2198638 bytes), files extracted: 321
+== ./SHA256SUMS (320 lines)
+   OK: 320
+== ./run-52419476652-attempt-1/SHA256SUMS (9 lines)
+   OK: 9
+== ./run-52505885283-attempt-1/SHA256SUMS (13 lines)
+   OK: 13
+== files not named by the top-level manifest
+./SHA256SUMS
+== named by the top-level manifest and missing
+== per-folder file counts
+   q2-commit/ 15
+   q2-investigation/ 95
+   ro2-commit/ 39
+   ro2-investigation/ 124
+   run-52419476652-attempt-1/ 11
+   run-52505885283-attempt-1/ 14
+   run-52505885283-attempt-2/ 12
+   run-52601665076-attempt-1/ 8

@@ -1,0 +1,43 @@
+$ PLAYWRIGHT_BROWSERS_PATH=<scratch>/pw-browsers pnpm exec playwright test --config <review>/probes/restore/restore.config.ts --project cand --trace off rv-restore.spec.ts -g 'RC1|RC2|RC3|RD|RX' --repeat-each 3   (the review's probe as kept in probes/restore/; cand build; run beside the natural rounds)
+
+Running 21 tests using 1 worker
+
+RC {"ends":["opened","opened"],"added":["Rv one","Rv one"],"aWrites":[{"held":false,"n":1},{"held":true,"n":2},{"held":true,"n":2}],"stalled":1}
+  ✓   1 [cand] › e2e/rv-restore.spec.ts:266:5 › RC controlled interleaving › RC1 the same file: B restores between the read and the write of A's opening (9.0s)
+RC {"ends":["opened","opened"],"added":["Rv two","Rv one"],"aWrites":[{"held":false,"n":2},{"held":true,"n":3},{"held":true,"n":3}],"stalled":1}
+  ✓   2 [cand] › e2e/rv-restore.spec.ts:266:5 › RC controlled interleaving › RC1 different files: B restores between the read and the write of A's opening (10.8s)
+RC {"ends":["opened","opened"],"added":["Rv two","Rv one"],"aWrites":[{"held":false,"n":2},{"held":true,"n":3},{"held":true,"n":3}],"stalled":1}
+  ✓   3 [cand] › e2e/rv-restore.spec.ts:277:3 › RC controlled interleaving › RC2: B restores between the read and the write of the opening after A's Finish restoring (12.1s)
+RC3 {"ends":["opened","opened"],"during":{"held":1,"pending":1},"added":["Rv two","Rv one"],"aWrites":[{"at":1798586829350,"held":false,"hasB":false},{"at":1798586831677,"held":true,"hasB":false},{"at":1798586834449,"held":true,"hasB":true}],"bWrites":[{"at":1798586830744,"held":false,"hasA":false},{"at":1798586831947,"held":true,"hasA":true},{"at":1798586834516,"held":true,"hasA":true}]}
+  ✓   4 [cand] › e2e/rv-restore.spec.ts:317:3 › RC3 the tightest handoff › RC3: A's opening is granted the lock the moment B's adding has written; A's read under it holds B's project (10.0s)
+RD {"asks":14,"shapes":["composer.experimental.restore.<id> (if available) while holding []","composer.projects.v1 (waits) while holding []","composer.projects.v1 (waits) while holding [composer.experimental.restore.<id>]"]}
+  ✓   5 [cand] › e2e/rv-restore.spec.ts:400:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder (6.9s)
+  ✓   6 [cand] › e2e/rv-restore.spec.ts:447:3 › RX the holder goes away › RX1: a tab holding the project list's lock is closed; another tab's restore still adds and opens (6.3s)
+  ✓   7 [cand] › e2e/rv-restore.spec.ts:467:3 › RX the holder goes away › RX2: a tab is closed while its restore waits for the lock; the other tab is offered Finish restoring, and it completes (6.6s)
+RC {"ends":["opened","opened"],"added":["Rv one","Rv one"],"aWrites":[{"held":false,"n":1},{"held":true,"n":2},{"held":true,"n":2}],"stalled":1}
+  ✓   8 [cand] › e2e/rv-restore.spec.ts:266:5 › RC controlled interleaving › RC1 the same file: B restores between the read and the write of A's opening (9.2s)
+RC {"ends":["opened","opened"],"added":["Rv two","Rv one"],"aWrites":[{"held":false,"n":2},{"held":true,"n":3},{"held":true,"n":3}],"stalled":1}
+  ✓   9 [cand] › e2e/rv-restore.spec.ts:266:5 › RC controlled interleaving › RC1 different files: B restores between the read and the write of A's opening (9.9s)
+RC {"ends":["opened","opened"],"added":["Rv two","Rv one"],"aWrites":[{"held":false,"n":2},{"held":true,"n":3},{"held":true,"n":3}],"stalled":1}
+  ✓  10 [cand] › e2e/rv-restore.spec.ts:277:3 › RC controlled interleaving › RC2: B restores between the read and the write of the opening after A's Finish restoring (10.9s)
+RC3 {"ends":["opened","opened"],"during":{"held":1,"pending":1},"added":["Rv two","Rv one"],"aWrites":[{"at":1798586889456,"held":false,"hasB":false},{"at":1798586891320,"held":true,"hasB":false},{"at":1798586894046,"held":true,"hasB":true}],"bWrites":[{"at":1798586890532,"held":false,"hasA":false},{"at":1798586891544,"held":true,"hasA":true},{"at":1798586894132,"held":true,"hasA":true}]}
+  ✓  11 [cand] › e2e/rv-restore.spec.ts:317:3 › RC3 the tightest handoff › RC3: A's opening is granted the lock the moment B's adding has written; A's read under it holds B's project (9.0s)
+RD {"asks":14,"shapes":["composer.experimental.restore.<id> (if available) while holding []","composer.projects.v1 (waits) while holding []","composer.projects.v1 (waits) while holding [composer.experimental.restore.<id>]"]}
+  ✓  12 [cand] › e2e/rv-restore.spec.ts:400:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder (6.1s)
+  ✓  13 [cand] › e2e/rv-restore.spec.ts:447:3 › RX the holder goes away › RX1: a tab holding the project list's lock is closed; another tab's restore still adds and opens (5.2s)
+  ✓  14 [cand] › e2e/rv-restore.spec.ts:467:3 › RX the holder goes away › RX2: a tab is closed while its restore waits for the lock; the other tab is offered Finish restoring, and it completes (5.5s)
+RC {"ends":["opened","opened"],"added":["Rv one","Rv one"],"aWrites":[{"held":false,"n":1},{"held":true,"n":2},{"held":true,"n":2}],"stalled":1}
+  ✓  15 [cand] › e2e/rv-restore.spec.ts:266:5 › RC controlled interleaving › RC1 the same file: B restores between the read and the write of A's opening (8.6s)
+RC {"ends":["opened","opened"],"added":["Rv two","Rv one"],"aWrites":[{"held":false,"n":2},{"held":true,"n":3},{"held":true,"n":3}],"stalled":1}
+  ✓  16 [cand] › e2e/rv-restore.spec.ts:266:5 › RC controlled interleaving › RC1 different files: B restores between the read and the write of A's opening (10.9s)
+RC {"ends":["opened","opened"],"added":["Rv two","Rv one"],"aWrites":[{"held":false,"n":2},{"held":true,"n":3},{"held":true,"n":3}],"stalled":1}
+  ✓  17 [cand] › e2e/rv-restore.spec.ts:277:3 › RC controlled interleaving › RC2: B restores between the read and the write of the opening after A's Finish restoring (11.4s)
+RC3 {"ends":["opened","opened"],"during":{"held":1,"pending":1},"added":["Rv two","Rv one"],"aWrites":[{"at":1798586946729,"held":false,"hasB":false},{"at":1798586948739,"held":true,"hasB":false},{"at":1798586951451,"held":true,"hasB":true}],"bWrites":[{"at":1798586948068,"held":false,"hasA":false},{"at":1798586948950,"held":true,"hasA":true},{"at":1798586951544,"held":true,"hasA":true}]}
+  ✓  18 [cand] › e2e/rv-restore.spec.ts:317:3 › RC3 the tightest handoff › RC3: A's opening is granted the lock the moment B's adding has written; A's read under it holds B's project (9.3s)
+RD {"asks":14,"shapes":["composer.experimental.restore.<id> (if available) while holding []","composer.projects.v1 (waits) while holding []","composer.projects.v1 (waits) while holding [composer.experimental.restore.<id>]"]}
+  ✓  19 [cand] › e2e/rv-restore.spec.ts:400:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder (6.0s)
+  ✓  20 [cand] › e2e/rv-restore.spec.ts:447:3 › RX the holder goes away › RX1: a tab holding the project list's lock is closed; another tab's restore still adds and opens (5.5s)
+  ✓  21 [cand] › e2e/rv-restore.spec.ts:467:3 › RX the holder goes away › RX2: a tab is closed while its restore waits for the lock; the other tab is offered Finish restoring, and it completes (5.2s)
+
+  21 passed (2.9m)
+exit 0

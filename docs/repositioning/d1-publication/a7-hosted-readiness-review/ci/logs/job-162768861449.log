@@ -1,0 +1,428 @@
+﻿2026-12-29T19:57:31.4582178Z Current runner version: '2.338.2'
+2026-12-29T19:57:31.4601389Z ##[group]Runner Image Provisioner
+2026-12-29T19:57:31.4602116Z Hosted Compute Agent
+2026-12-29T19:57:31.4602526Z Version: 20261207.648
+2026-12-29T19:57:31.4602949Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T19:57:31.4603513Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T19:57:31.4604019Z Worker ID: {5be6c512-9b42-4735-bfa5-022df9d03f09}
+2026-12-29T19:57:31.4604541Z Region: us-west-2
+2026-12-29T19:57:31.4604924Z Cloud: AWS
+2026-12-29T19:57:31.4605280Z ##[endgroup]
+2026-12-29T19:57:31.4606197Z ##[group]Operating System
+2026-12-29T19:57:31.4606628Z Ubuntu
+2026-12-29T19:57:31.4607282Z 26.04.1
+2026-12-29T19:57:31.4607670Z LTS
+2026-12-29T19:57:31.4608027Z ##[endgroup]
+2026-12-29T19:57:31.4608438Z ##[group]Runner Image
+2026-12-29T19:57:31.4608878Z Image: ubuntu-26.04
+2026-12-29T19:57:31.4609274Z Version: 20261214.36.1
+2026-12-29T19:57:31.4610179Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-29T19:57:31.4611225Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-29T19:57:31.4611916Z ##[endgroup]
+2026-12-29T19:57:31.4612738Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T19:57:31.4614284Z Contents: read
+2026-12-29T19:57:31.4614711Z Metadata: read
+2026-12-29T19:57:31.4615123Z ##[endgroup]
+2026-12-29T19:57:31.4616576Z Secret source: Actions
+2026-12-29T19:57:31.4617545Z Cache mode: write
+2026-12-29T19:57:31.4618041Z Prepare workflow directory
+2026-12-29T19:57:31.4850090Z Prepare all required actions
+2026-12-29T19:57:31.4886139Z Getting action download info
+2026-12-29T19:57:31.9742126Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-29T19:57:33.0528580Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+2026-12-29T19:57:33.5057671Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-29T19:57:33.5921970Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-29T19:57:33.7441131Z Complete job name: protocol-p0
+2026-12-29T19:57:33.8074681Z ##[group]Run actions/checkout@v4
+2026-12-29T19:57:33.8075232Z with:
+2026-12-29T19:57:33.8075522Z   repository: aestheticfunction/dspack-studio
+2026-12-29T19:57:33.8078012Z   token: ***
+2026-12-29T19:57:33.8078289Z   ssh-strict: true
+2026-12-29T19:57:33.8078547Z   ssh-user: git
+2026-12-29T19:57:33.8078824Z   persist-credentials: true
+2026-12-29T19:57:33.8079105Z   clean: true
+2026-12-29T19:57:33.8079361Z   sparse-checkout-cone-mode: true
+2026-12-29T19:57:33.8079692Z   fetch-depth: 1
+2026-12-29T19:57:33.8080000Z   fetch-tags: false
+2026-12-29T19:57:33.8080288Z   show-progress: true
+2026-12-29T19:57:33.8080549Z   lfs: false
+2026-12-29T19:57:33.8080790Z   submodules: false
+2026-12-29T19:57:33.8081068Z   set-safe-directory: true
+2026-12-29T19:57:33.8081351Z   allow-unsafe-pr-checkout: false
+2026-12-29T19:57:33.8081808Z ##[endgroup]
+2026-12-29T19:57:33.8878957Z Syncing repository: aestheticfunction/dspack-studio
+2026-12-29T19:57:33.8880980Z ##[group]Getting Git version info
+2026-12-29T19:57:33.8881888Z Working directory is '/home/runner/work/dspack-studio/dspack-studio'
+2026-12-29T19:57:33.8882708Z [command]/usr/bin/git version
+2026-12-29T19:57:33.8883092Z git version 2.56.1
+2026-12-29T19:57:33.8884362Z ##[endgroup]
+2026-12-29T19:57:33.8888071Z Temporarily overriding HOME='/home/runner/work/_temp/6f5cc1bd-4681-43b5-a7ec-40038dc1d680' before making global git config changes
+2026-12-29T19:57:33.8889353Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T19:57:33.8890005Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+2026-12-29T19:57:33.9193287Z Deleting the contents of '/home/runner/work/dspack-studio/dspack-studio'
+2026-12-29T19:57:33.9195934Z ##[group]Initializing the repository
+2026-12-29T19:57:33.9200234Z [command]/usr/bin/git init /home/runner/work/dspack-studio/dspack-studio
+2026-12-29T19:57:33.9879106Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-29T19:57:33.9879846Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-29T19:57:33.9880306Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-29T19:57:33.9881256Z hint: call:
+2026-12-29T19:57:33.9881498Z hint:
+2026-12-29T19:57:33.9881875Z hint: 	git config --global init.defaultBranch <name>
+2026-12-29T19:57:33.9882208Z hint:
+2026-12-29T19:57:33.9882508Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-29T19:57:33.9883010Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-29T19:57:33.9883381Z hint:
+2026-12-29T19:57:33.9883665Z hint: 	git branch -m <name>
+2026-12-29T19:57:33.9883949Z hint:
+2026-12-29T19:57:33.9884267Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-29T19:57:33.9890788Z Initialized empty Git repository in /home/runner/work/dspack-studio/dspack-studio/.git/
+2026-12-29T19:57:33.9900354Z [command]/usr/bin/git remote add origin https://github.com/aestheticfunction/dspack-studio
+2026-12-29T19:57:33.9945357Z ##[endgroup]
+2026-12-29T19:57:33.9946076Z ##[group]Disabling automatic garbage collection
+2026-12-29T19:57:33.9949004Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-29T19:57:33.9971241Z ##[endgroup]
+2026-12-29T19:57:33.9971899Z ##[group]Setting up auth
+2026-12-29T19:57:33.9976461Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T19:57:33.9998771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T19:57:34.2262401Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T19:57:34.2285608Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T19:57:34.2462250Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T19:57:34.2483185Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T19:57:34.2657287Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-29T19:57:34.2682439Z ##[endgroup]
+2026-12-29T19:57:34.2683020Z ##[group]Fetching the repository
+2026-12-29T19:57:34.2688533Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4080684ecbafd7ffb54b3f55bd88e4d3aaf19419:refs/remotes/pull/207/merge
+2026-12-29T19:57:42.7629227Z From https://github.com/aestheticfunction/dspack-studio
+2026-12-29T19:57:42.7629952Z  * [new ref]         4080684ecbafd7ffb54b3f55bd88e4d3aaf19419 -> pull/207/merge
+2026-12-29T19:57:42.7639434Z ##[endgroup]
+2026-12-29T19:57:42.7639922Z ##[group]Determining the checkout info
+2026-12-29T19:57:42.7640395Z ##[endgroup]
+2026-12-29T19:57:42.7640718Z [command]/usr/bin/git sparse-checkout disable
+2026-12-29T19:57:42.7696780Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-29T19:57:42.7716825Z ##[group]Checking out the ref
+2026-12-29T19:57:42.7717527Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/207/merge
+2026-12-29T19:57:43.7872494Z Updating files:  35% (4820/13405)
+2026-12-29T19:57:43.8189171Z Updating files:  36% (4826/13405)
+2026-12-29T19:57:43.8285744Z Updating files:  37% (4960/13405)
+2026-12-29T19:57:43.8503705Z Updating files:  38% (5094/13405)
+2026-12-29T19:57:43.8547410Z Updating files:  39% (5228/13405)
+2026-12-29T19:57:43.9030185Z Updating files:  40% (5362/13405)
+2026-12-29T19:57:43.9489024Z Updating files:  41% (5497/13405)
+2026-12-29T19:57:43.9533473Z Updating files:  42% (5631/13405)
+2026-12-29T19:57:43.9594210Z Updating files:  43% (5765/13405)
+2026-12-29T19:57:43.9632819Z Updating files:  44% (5899/13405)
+2026-12-29T19:57:43.9756414Z Updating files:  45% (6033/13405)
+2026-12-29T19:57:43.9887629Z Updating files:  46% (6167/13405)
+2026-12-29T19:57:44.0017433Z Updating files:  47% (6301/13405)
+2026-12-29T19:57:44.0070160Z Updating files:  48% (6435/13405)
+2026-12-29T19:57:44.0243921Z Updating files:  49% (6569/13405)
+2026-12-29T19:57:44.0339766Z Updating files:  50% (6703/13405)
+2026-12-29T19:57:44.0405940Z Updating files:  51% (6837/13405)
+2026-12-29T19:57:44.0467914Z Updating files:  52% (6971/13405)
+2026-12-29T19:57:44.0523311Z Updating files:  53% (7105/13405)
+2026-12-29T19:57:44.0628279Z Updating files:  54% (7239/13405)
+2026-12-29T19:57:44.0679652Z Updating files:  55% (7373/13405)
+2026-12-29T19:57:44.0743137Z Updating files:  56% (7507/13405)
+2026-12-29T19:57:44.0822191Z Updating files:  57% (7641/13405)
+2026-12-29T19:57:44.0878652Z Updating files:  58% (7775/13405)
+2026-12-29T19:57:44.0984000Z Updating files:  59% (7909/13405)
+2026-12-29T19:57:44.1030204Z Updating files:  60% (8043/13405)
+2026-12-29T19:57:44.1125199Z Updating files:  61% (8178/13405)
+2026-12-29T19:57:44.1179428Z Updating files:  62% (8312/13405)
+2026-12-29T19:57:44.1253512Z Updating files:  63% (8446/13405)
+2026-12-29T19:57:44.1361993Z Updating files:  64% (8580/13405)
+2026-12-29T19:57:44.1436147Z Updating files:  65% (8714/13405)
+2026-12-29T19:57:44.1495929Z Updating files:  66% (8848/13405)
+2026-12-29T19:57:44.1563948Z Updating files:  67% (8982/13405)
+2026-12-29T19:57:44.1610200Z Updating files:  68% (9116/13405)
+2026-12-29T19:57:44.1722400Z Updating files:  69% (9250/13405)
+2026-12-29T19:57:44.1893574Z Updating files:  70% (9384/13405)
+2026-12-29T19:57:44.2043456Z Updating files:  71% (9518/13405)
+2026-12-29T19:57:44.2103223Z Updating files:  72% (9652/13405)
+2026-12-29T19:57:44.2208690Z Updating files:  73% (9786/13405)
+2026-12-29T19:57:44.2388192Z Updating files:  74% (9920/13405)
+2026-12-29T19:57:44.2451622Z Updating files:  75% (10054/13405)
+2026-12-29T19:57:44.2686230Z Updating files:  76% (10188/13405)
+2026-12-29T19:57:44.2759778Z Updating files:  77% (10322/13405)
+2026-12-29T19:57:44.2876130Z Updating files:  78% (10456/13405)
+2026-12-29T19:57:44.3611464Z Updating files:  79% (10590/13405)
+2026-12-29T19:57:44.4406494Z Updating files:  80% (10724/13405)
+2026-12-29T19:57:44.4792848Z Updating files:  81% (10859/13405)
+2026-12-29T19:57:44.5026765Z Updating files:  82% (10993/13405)
+2026-12-29T19:57:44.5423628Z Updating files:  83% (11127/13405)
+2026-12-29T19:57:44.5735841Z Updating files:  84% (11261/13405)
+2026-12-29T19:57:44.5962743Z Updating files:  85% (11395/13405)
+2026-12-29T19:57:44.6274558Z Updating files:  86% (11529/13405)
+2026-12-29T19:57:44.6594799Z Updating files:  87% (11663/13405)
+2026-12-29T19:57:44.7064308Z Updating files:  88% (11797/13405)
+2026-12-29T19:57:44.7504565Z Updating files:  89% (11931/13405)
+2026-12-29T19:57:44.7744176Z Updating files:  90% (12065/13405)
+2026-12-29T19:57:44.7848714Z Updating files:  91% (12199/13405)
+2026-12-29T19:57:44.8362605Z Updating files:  91% (12238/13405)
+2026-12-29T19:57:44.9308669Z Updating files:  92% (12333/13405)
+2026-12-29T19:57:44.9533299Z Updating files:  93% (12467/13405)
+2026-12-29T19:57:44.9630557Z Updating files:  94% (12601/13405)
+2026-12-29T19:57:44.9729148Z Updating files:  95% (12735/13405)
+2026-12-29T19:57:44.9822159Z Updating files:  96% (12869/13405)
+2026-12-29T19:57:44.9886343Z Updating files:  97% (13003/13405)
+2026-12-29T19:57:44.9963760Z Updating files:  98% (13137/13405)
+2026-12-29T19:57:45.0010469Z Updating files:  99% (13271/13405)
+2026-12-29T19:57:45.0010770Z Updating files: 100% (13405/13405)
+2026-12-29T19:57:45.0011011Z Updating files: 100% (13405/13405), done.
+2026-12-29T19:57:45.0125017Z Note: switching to 'refs/remotes/pull/207/merge'.
+2026-12-29T19:57:45.0125287Z 
+2026-12-29T19:57:45.0125459Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T19:57:45.0125978Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T19:57:45.0126333Z state without impacting any branches by switching back to a branch.
+2026-12-29T19:57:45.0126529Z 
+2026-12-29T19:57:45.0126669Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T19:57:45.0127190Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T19:57:45.0127373Z 
+2026-12-29T19:57:45.0127627Z   git switch -c <new-branch-name>
+2026-12-29T19:57:45.0127756Z 
+2026-12-29T19:57:45.0127841Z Or undo this operation with:
+2026-12-29T19:57:45.0127963Z 
+2026-12-29T19:57:45.0128027Z   git switch -
+2026-12-29T19:57:45.0128122Z 
+2026-12-29T19:57:45.0128268Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T19:57:45.0128482Z 
+2026-12-29T19:57:45.0128765Z HEAD is now at 4080684 Merge fd2e5dc798987322b10d8248927ae68ad9889940 into 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+2026-12-29T19:57:45.0194140Z ##[endgroup]
+2026-12-29T19:57:45.0244213Z [command]/usr/bin/git log -1 --format=%H
+2026-12-29T19:57:45.0263009Z 4080684ecbafd7ffb54b3f55bd88e4d3aaf19419
+2026-12-29T19:57:45.0423148Z ##[group]Run pnpm/action-setup@v4
+2026-12-29T19:57:45.0423366Z with:
+2026-12-29T19:57:45.0423527Z   dest: ~/setup-pnpm
+2026-12-29T19:57:45.0423692Z   run_install: null
+2026-12-29T19:57:45.0423848Z   cache: false
+2026-12-29T19:57:45.0424017Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-29T19:57:45.0424230Z   package_json_file: package.json
+2026-12-29T19:57:45.0424420Z   standalone: false
+2026-12-29T19:57:45.0424575Z ##[endgroup]
+2026-12-29T19:57:45.1494091Z ##[group]Running self-installer...
+2026-12-29T19:57:45.4367538Z (node:2307) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T19:57:45.4368434Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T19:57:45.5591971Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-29T19:57:45.5651928Z Packages: +1
+2026-12-29T19:57:45.5652448Z +
+2026-12-29T19:57:45.8406135Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-29T19:57:45.8647860Z 
+2026-12-29T19:57:45.8648486Z dependencies:
+2026-12-29T19:57:45.8648815Z + pnpm 10.25.0 (12.31.0 is available)
+2026-12-29T19:57:45.8649039Z 
+2026-12-29T19:57:45.8665600Z Done in 580ms
+2026-12-29T19:57:45.8790951Z ##[endgroup]
+2026-12-29T19:57:45.8791253Z Installation Completed!
+2026-12-29T19:57:45.8936774Z ##[group]Run actions/setup-node@v4
+2026-12-29T19:57:45.8937229Z with:
+2026-12-29T19:57:45.8937387Z   node-version: 22
+2026-12-29T19:57:45.8937545Z   cache: pnpm
+2026-12-29T19:57:45.8937696Z   always-auth: false
+2026-12-29T19:57:45.8937867Z   check-latest: false
+2026-12-29T19:57:45.8939977Z   token: ***
+2026-12-29T19:57:45.8940140Z env:
+2026-12-29T19:57:45.8940341Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-29T19:57:45.8940593Z ##[endgroup]
+2026-12-29T19:57:46.1213920Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-29T19:57:46.1218046Z (node:2321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T19:57:46.1218763Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T19:57:46.1220874Z ##[group]Environment details
+2026-12-29T19:57:47.8952434Z node: v22.24.0
+2026-12-29T19:57:47.8952747Z npm: 10.9.9
+2026-12-29T19:57:47.8952934Z yarn: 1.22.22
+2026-12-29T19:57:47.8953702Z ##[endgroup]
+2026-12-29T19:57:47.8968170Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+2026-12-29T19:57:48.2502156Z /home/runner/setup-pnpm/node_modules/.bin/store/v10
+2026-12-29T19:57:48.5723437Z Cache hit for: node-cache-Linux-x64-pnpm-747b02b44276a70bb671a2ec179332bfa08e24df665bb1b3febe1bb4e651d1ec
+2026-12-29T19:57:48.5801681Z (node:2321) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T19:57:49.9107766Z Received 0 of 280709332 (0.0%), 0.0 MBs/sec
+2026-12-29T19:57:50.9148450Z Received 71303168 of 280709332 (25.4%), 33.9 MBs/sec
+2026-12-29T19:57:51.9158743Z Received 184549376 of 280709332 (65.7%), 58.6 MBs/sec
+2026-12-29T19:57:52.9133597Z Received 272629760 of 280709332 (97.1%), 64.9 MBs/sec
+2026-12-29T19:57:53.0433164Z Received 280709332 of 280709332 (100.0%), 64.8 MBs/sec
+2026-12-29T19:57:53.0434539Z Cache Size: ~268 MB (280709332 B)
+2026-12-29T19:57:53.0549380Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0569d909-f87a-4f0c-848f-48e1df3b015e/cache.tzst -P -C /home/runner/work/dspack-studio/dspack-studio --use-compress-program unzstd
+2026-12-29T19:57:54.3123232Z Cache restored successfully
+2026-12-29T19:57:54.3223088Z Cache restored from key: node-cache-Linux-x64-pnpm-747b02b44276a70bb671a2ec179332bfa08e24df665bb1b3febe1bb4e651d1ec
+2026-12-29T19:57:54.3428643Z ##[group]Run actions/setup-python@v5
+2026-12-29T19:57:54.3428867Z with:
+2026-12-29T19:57:54.3429031Z   python-version: 3.13
+2026-12-29T19:57:54.3429200Z   check-latest: false
+2026-12-29T19:57:54.3431084Z   token: ***
+2026-12-29T19:57:54.3431254Z   update-environment: true
+2026-12-29T19:57:54.3431440Z   allow-prereleases: false
+2026-12-29T19:57:54.3431620Z   freethreaded: false
+2026-12-29T19:57:54.3431778Z env:
+2026-12-29T19:57:54.3431968Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-29T19:57:54.3432192Z ##[endgroup]
+2026-12-29T19:57:54.4430984Z ##[group]Installed versions
+2026-12-29T19:57:54.5736735Z (node:2376) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T19:57:54.5737829Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T19:57:54.5738325Z Successfully set up CPython (3.13.18)
+2026-12-29T19:57:54.5738825Z ##[endgroup]
+2026-12-29T19:57:54.5867181Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-29T19:57:54.5867552Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-29T19:57:54.9473977Z shell: /usr/bin/bash -e {0}
+2026-12-29T19:57:54.9474270Z env:
+2026-12-29T19:57:54.9474541Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-29T19:57:54.9474968Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:54.9475399Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-29T19:57:54.9475826Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:54.9476219Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:54.9476585Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:54.9477144Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-29T19:57:54.9477431Z ##[endgroup]
+2026-12-29T19:57:55.1906083Z Scope: all 20 workspace projects
+2026-12-29T19:57:55.2372598Z Lockfile is up to date, resolution step is skipped
+2026-12-29T19:57:55.2607462Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-29T19:57:55.2882961Z Packages: +323
+2026-12-29T19:57:55.2884316Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-29T19:57:55.9554351Z Progress: resolved 323, reused 321, downloaded 0, added 323, done
+2026-12-29T19:57:56.1245320Z 
+2026-12-29T19:57:56.1246193Z devDependencies:
+2026-12-29T19:57:56.1246706Z + @axe-core/playwright 4.12.1
+2026-12-29T19:57:56.1247267Z + @playwright/test 1.61.1
+2026-12-29T19:57:56.1247452Z 
+2026-12-29T19:57:56.1350315Z packages/contracts prepare$ pnpm run build:catalogs
+2026-12-29T19:57:56.3333540Z packages/contracts prepare: > @dspack-studio/contracts@0.1.0 build:catalogs /home/runner/work/dspack-studio/dspack-studio/packages/contracts
+2026-12-29T19:57:56.3335288Z packages/contracts prepare: > tsx src/build.ts
+2026-12-29T19:57:56.6411230Z packages/contracts prepare:   [surface warn] surface-id-deduplicated: $.root.children[1]: node id 'text' already used; emitted as 'text_2'.
+2026-12-29T19:57:56.6412523Z packages/contracts prepare:   [surface warn] surface-prop-dropped: $.root.children[1]: prop 'as' on 'text' has no A2UI projection; dropped.
+2026-12-29T19:57:56.6413528Z packages/contracts prepare:   [surface warn] surface-synthesized-action: $.root.children[2]: A2UI requires a declarative action on Button; synthesized event 'button'.
+2026-12-29T19:57:56.6414608Z packages/contracts prepare:   [surface warn] surface-synthesized-action: $.root.children[3]: A2UI requires a declarative action on AlertDialog; synthesized event 'alert_dialog'.
+2026-12-29T19:57:56.6421601Z packages/contracts prepare:   [surface warn] surface-synthesized-wrap: $.root: 4 children wrapped in a synthesized Column ('root_col') — the target slot takes a single child.
+2026-12-29T19:57:56.6424296Z packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[4]: A2UI requires a declarative action on Button; synthesized event 'slot_0900'.
+2026-12-29T19:57:56.6426624Z packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[5]: A2UI requires a declarative action on Button; synthesized event 'slot_1030'.
+2026-12-29T19:57:56.6428163Z packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[6]: A2UI requires a declarative action on Button; synthesized event 'slot_1400'.
+2026-12-29T19:57:56.6429441Z packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[7]: A2UI requires a declarative action on Button; synthesized event 'confirm'.
+2026-12-29T19:57:56.6430500Z packages/contracts prepare:   [appointment-booking warn] surface-synthesized-action: $.root.children[8]: A2UI requires a declarative action on Button; synthesized event 'cancel'.
+2026-12-29T19:57:56.6431905Z packages/contracts prepare:   [appointment-booking warn] surface-synthesized-wrap: $.root: 9 children wrapped in a synthesized Column ('root_col') — the target slot takes a single child.
+2026-12-29T19:57:56.6433118Z packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[3]: A2UI requires a declarative action on Button; synthesized event 'servings_down'.
+2026-12-29T19:57:56.6435017Z packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[4]: A2UI requires a declarative action on Button; synthesized event 'servings_up'.
+2026-12-29T19:57:56.6455931Z packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[9]: A2UI requires a declarative action on Button; synthesized event 'apply_constraint'.
+2026-12-29T19:57:56.6457164Z packages/contracts prepare:   [recipe-creator warn] surface-synthesized-action: $.root.children[11]: A2UI requires a declarative action on Button; synthesized event 'regenerate'.
+2026-12-29T19:57:56.6458331Z packages/contracts prepare:   [recipe-creator warn] surface-synthesized-wrap: $.root: 12 children wrapped in a synthesized Column ('root_col') — the target slot takes a single child.
+2026-12-29T19:57:56.7292836Z packages/contracts prepare: A2UI 0.9.1:
+2026-12-29T19:57:56.7294738Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves.
+2026-12-29T19:57:56.7296192Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema.
+2026-12-29T19:57:56.7304228Z packages/contracts prepare:   [PASS] instance — All 6 surface component instance(s) validate against #/$defs/anyComponent.
+2026-12-29T19:57:56.7761259Z packages/contracts prepare: A2UI 1.0:
+2026-12-29T19:57:56.7763098Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves.
+2026-12-29T19:57:56.7764606Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants.
+2026-12-29T19:57:56.7779305Z packages/contracts prepare:   [shadcn surface warn] ex.delete-account-confirmation surface-composition-flattened: $.root.children[0]: compound 'alert-dialog' subtree flattened onto emitted props (documented casualty; nested props beyond text are not carried).
+2026-12-29T19:57:56.7780778Z packages/contracts prepare:   [shadcn surface warn] ex.delete-account-confirmation surface-synthesized-action: $.root.children[0]: A2UI requires a declarative action on AlertDialog; synthesized event 'delete_account'.
+2026-12-29T19:57:56.7789656Z packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-table-cell-flattened: $.root.children.children.children: nested 'badge' flattened to cell text; component structure and props are not carried by the synthesized table shape.
+2026-12-29T19:57:56.7791888Z packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-table-cell-flattened: $.root.children.children.children: nested 'badge' flattened to cell text; component structure and props are not carried by the synthesized table shape.
+2026-12-29T19:57:56.7795121Z packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-table-cell-flattened: $.root.children.children.children: nested 'badge' flattened to cell text; component structure and props are not carried by the synthesized table shape.
+2026-12-29T19:57:56.7797525Z packages/contracts prepare:   [shadcn surface warn] ex.support-ticket-queue surface-composition-flattened: $.root: compound 'table' subtree consumed into the synthesized table shape (documented casualty; cell content beyond text is not carried).
+2026-12-29T19:57:56.8216135Z packages/contracts prepare: A2UI 0.9.1 (shadcn contract):
+2026-12-29T19:57:56.8217595Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal and resolves.
+2026-12-29T19:57:56.8219018Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the A2UI v0.9.1 catalog-shape meta-schema.
+2026-12-29T19:57:56.8219787Z packages/contracts prepare:   [PASS] instance — All 2 surface component instance(s) validate against #/$defs/anyComponent.
+2026-12-29T19:57:56.8551975Z packages/contracts prepare: A2UI 1.0 (shadcn contract):
+2026-12-29T19:57:56.8553409Z packages/contracts prepare:   [PASS] schema-compile + no-external-ref — Catalog compiles as a draft-2020-12 JSON Schema; every $ref is internal or a listed common_types.json type, and resolves.
+2026-12-29T19:57:56.8572057Z packages/contracts prepare:   [PASS] catalog-shape — Catalog satisfies the official A2UI v1.0 catalog definition and dspack's v1.0 invariants.
+2026-12-29T19:57:56.8869736Z packages/contracts prepare:   [shadcn-v3 casualty] ex.workspace-members-directory: component 'pagination' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and cannot be consumed into 'card': Page-by-page navigation built from anchor links; same missing anchor vocabulary as breadcrumb (blocked upstream on A2UI). (at $.root.children[2].children[0])
+2026-12-29T19:57:56.8915572Z packages/contracts prepare:   [shadcn-v3 casualty] ex.docs-article-trail: component 'breadcrumb' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and cannot be consumed into 'card': A trail of anchor links with aria-current; A2UI has openUrl but no anchor/href/nav-landmark vocabulary, so the link semantics cannot be represented (blocked upstream on A2UI). (at $.root.children[0].children[0])
+2026-12-29T19:57:56.8918968Z packages/contracts prepare:   [shadcn-v3 casualty] ex.usage-help-affordances: component 'tooltip' is a declared casualty (cannot-represent) of the 'shadcn/ui v3 — production A2UI catalog' profile and cannot be consumed into 'card': Hover/focus-revealed label; A2UI names no hover or visibility event in client_to_server, so two renderers could not agree which event reveals it (blocked upstream on A2UI). (at $.root.children[1].children[1])
+2026-12-29T19:57:56.9499717Z packages/contracts prepare: A2UI 0.9.1 (shadcn-v3 production contract): 27 components, 3 casualty examples
+2026-12-29T19:57:56.9875782Z packages/contracts prepare: A2UI 1.0 (shadcn-v3 production contract): 27 components, 3 casualty examples
+2026-12-29T19:57:56.9876605Z packages/contracts prepare: contracts build clean
+2026-12-29T19:57:57.0061608Z packages/contracts prepare: Done
+2026-12-29T19:57:57.0337681Z ╭ Warning ─────────────────────────────────────────────────────────────────────╮
+2026-12-29T19:57:57.0338425Z │                                                                              │
+2026-12-29T19:57:57.0339251Z │   Ignored build scripts: @parcel/watcher@2.5.1, esbuild@0.28.1,              │
+2026-12-29T19:57:57.0339933Z │   sharp@0.34.5, workerd@1.20261113.1.                                        │
+2026-12-29T19:57:57.0340617Z │   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+2026-12-29T19:57:57.0341516Z │   to run scripts.                                                            │
+2026-12-29T19:57:57.0342063Z │                                                                              │
+2026-12-29T19:57:57.0342625Z ╰──────────────────────────────────────────────────────────────────────────────╯
+2026-12-29T19:57:57.0458524Z Done in 2s using pnpm v10.25.0
+2026-12-29T19:57:57.0575559Z ##[group]Run bash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"
+2026-12-29T19:57:57.0576028Z [36;1mbash docs/repositioning/protocol-check/p0/setup.sh "$RUNNER_TEMP/p0"[0m
+2026-12-29T19:57:57.0604549Z shell: /usr/bin/bash -e {0}
+2026-12-29T19:57:57.0604755Z env:
+2026-12-29T19:57:57.0604966Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-29T19:57:57.0605251Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:57.0605565Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-29T19:57:57.0605887Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:57.0606185Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:57.0606465Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:57:57.0606748Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-29T19:57:57.0607148Z ##[endgroup]
+2026-12-29T19:58:16.9450492Z upstream 36725eee042d: 28 pinned files verified
+2026-12-29T19:58:18.2992307Z mcp 1f91d4918d3a: schema verified
+2026-12-29T19:58:31.9421379Z dart.zip: OK
+2026-12-29T19:58:37.6308457Z validators ready in /home/runner/work/_temp/p0
+2026-12-29T19:58:37.6335640Z ##[group]Run bash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"
+2026-12-29T19:58:37.6336093Z [36;1mbash docs/repositioning/protocol-check/p0/run.sh "$RUNNER_TEMP/p0"[0m
+2026-12-29T19:58:37.6366060Z shell: /usr/bin/bash -e {0}
+2026-12-29T19:58:37.6366285Z env:
+2026-12-29T19:58:37.6366498Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-29T19:58:37.6366798Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:58:37.6367559Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-29T19:58:37.6367894Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:58:37.6368183Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:58:37.6368476Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T19:58:37.6368903Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-29T19:58:37.6369162Z ##[endgroup]
+2026-12-29T19:58:41.4070429Z catalog-schema: controls ok; n/a 2, pass 2
+2026-12-29T20:00:03.7740401Z spec-runner: controls ok; fail 65, pass 80
+2026-12-29T20:00:04.5331118Z python-a2ui-core: controls ok; fail 17, n/a 8, pass 35
+2026-12-29T20:00:04.7645311Z web-core: controls ok; pass 59
+2026-12-29T20:00:20.4363488Z dart-a2ui-lint: controls ok; pass 6
+2026-12-29T20:00:20.5139081Z mcp-transport: controls ok; pass 48
+2026-12-29T20:00:20.5423351Z A2UI P0 conformance at upstream 36725eee042d
+2026-12-29T20:00:20.5424077Z   catalog-schema: controls ok; conformance: pass 2, n/a 2
+2026-12-29T20:00:20.5424473Z   spec-runner: controls ok; conformance: pass 66, fail 33; diagnostic: pass 14, fail 32
+2026-12-29T20:00:20.5424879Z   python-a2ui-core: controls ok; conformance: pass 35, fail 17, n/a 8
+2026-12-29T20:00:20.5425197Z   web-core: controls ok; conformance: pass 59
+2026-12-29T20:00:20.5425507Z   dart-a2ui-lint: controls ok; conformance: pass 4; diagnostic: pass 2
+2026-12-29T20:00:20.5425821Z   mcp-transport: controls ok; conformance: pass 48
+2026-12-29T20:00:20.5426168Z since the historical baseline baseline.json: 99 rows changed
+2026-12-29T20:00:20.5426517Z since the historical baseline baseline.p1a.json: 64 rows changed
+2026-12-29T20:00:20.5426864Z since the historical baseline baseline.p1b.json: 34 rows changed
+2026-12-29T20:00:20.5427279Z baseline unchanged
+2026-12-29T20:00:20.5481944Z ##[group]Run bash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"
+2026-12-29T20:00:20.5482405Z [36;1mbash docs/repositioning/s3/interop/validate/run.sh "$RUNNER_TEMP/p0"[0m
+2026-12-29T20:00:20.5511771Z shell: /usr/bin/bash -e {0}
+2026-12-29T20:00:20.5511974Z env:
+2026-12-29T20:00:20.5512172Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-29T20:00:20.5512467Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T20:00:20.5512788Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-29T20:00:20.5513105Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T20:00:20.5513391Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T20:00:20.5513679Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-29T20:00:20.5513962Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-29T20:00:20.5514206Z ##[endgroup]
+2026-12-29T20:00:20.6439595Z s3-mcp: controls ok; n/a 1, pass 146
+2026-12-29T20:01:36.4027111Z s3-a2ui: controls ok; pass 166
+2026-12-29T20:01:36.6022601Z s3-agui: controls ok; pass 128
+2026-12-29T20:01:36.6408656Z s3-mcp: controls ok (5); n/a 1, pass 146
+2026-12-29T20:01:36.6409911Z s3-a2ui: controls ok (10); pass 166
+2026-12-29T20:01:36.6412055Z s3-agui: controls ok (5); pass 128
+2026-12-29T20:01:36.6505933Z Post job cleanup.
+2026-12-29T20:01:36.7447679Z (node:8655) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T20:01:36.7448612Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T20:01:36.7578632Z Post job cleanup.
+2026-12-29T20:01:36.8538593Z (node:8663) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T20:01:36.8539539Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T20:01:36.8541351Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-747b02b44276a70bb671a2ec179332bfa08e24df665bb1b3febe1bb4e651d1ec, not saving cache.
+2026-12-29T20:01:36.8625043Z Post job cleanup.
+2026-12-29T20:01:36.9678142Z Pruning is unnecessary.
+2026-12-29T20:01:36.9841175Z Post job cleanup.
+2026-12-29T20:01:37.0567959Z [command]/usr/bin/git version
+2026-12-29T20:01:37.0595779Z git version 2.56.1
+2026-12-29T20:01:37.0640642Z Temporarily overriding HOME='/home/runner/work/_temp/f9c3fee0-b6ce-4bc7-b46a-f6e7ee460538' before making global git config changes
+2026-12-29T20:01:37.0641795Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T20:01:37.0647491Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+2026-12-29T20:01:37.0700462Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T20:01:37.0733565Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T20:01:37.1078218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T20:01:37.1108439Z http.https://github.com/.extraheader
+2026-12-29T20:01:37.1120008Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T20:01:37.1180649Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T20:01:37.1388239Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T20:01:37.1428788Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T20:01:37.1733997Z Cleaning up orphan processes
+2026-12-29T20:01:37.1990987Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

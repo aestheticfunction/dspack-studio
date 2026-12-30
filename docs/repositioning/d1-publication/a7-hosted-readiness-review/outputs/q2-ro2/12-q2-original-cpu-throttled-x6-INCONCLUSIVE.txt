@@ -1,0 +1,110 @@
+# 2026-12-29T23:24:09Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-q2orig RV_PORT=3415 RV_WORKERS=1 RV_CPU=6
+# command: pnpm exec playwright test --config rv.config.ts --trace off -g Q2 Discard the outline 390x844 pinched to 3 --repeat-each 3 composer-confirmations.spec.ts
+
+Running 6 tests using 1 worker
+
+  ✘  1 [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (6.0s)
+Q2 Discard the outline, pinched to 3, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+  ✓  2 [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (36.9s)
+  ✘  3 [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (5.8s)
+Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+  ✓  4 [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (37.3s)
+Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+  ✓  5 [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (33.7s)
+  ✘  6 [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (5.8s)
+
+
+  1) [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('app-bar')
+    Expected: "true"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('app-bar')
+
+
+       at v5.ts:28
+
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+      27 |   await page.goto("/");
+    > 28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+         |                                             ^
+      29 | }
+      30 |
+      31 | /** Start a project on a packaged design system, through the New project dialog. It opens on Build. Returns its id. */
+        at start (/tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/v5.ts:28:45)
+        at Object.ready (/tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/confirmations.ts:268:7)
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/composer-confirmations.spec.ts:145:7
+
+    Error Context: test-results-rv-3415/composer-confirmations-a-p-687fc-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('app-bar')
+    Expected: "true"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('app-bar')
+
+
+       at v5.ts:28
+
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+      27 |   await page.goto("/");
+    > 28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+         |                                             ^
+      29 | }
+      30 |
+      31 | /** Start a project on a packaged design system, through the New project dialog. It opens on Build. Returns its id. */
+        at start (/tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/v5.ts:28:45)
+        at Object.ready (/tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/confirmations.ts:268:7)
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/composer-confirmations.spec.ts:145:7
+
+    Error Context: test-results-rv-3415/composer-confirmations-a-p-687fc-rever-it-is-in-what-is-seen-composer-experimental-repeat2/error-context.md
+
+  3) [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('app-bar')
+    Expected: "true"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('app-bar')
+
+
+       at v5.ts:28
+
+      26 |   if (options.blocks) await page.addInitScript(() => localStorage.setItem("composer.experimental.v1", JSON.stringify({ blocks: true })));
+      27 |   await page.goto("/");
+    > 28 |   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+         |                                             ^
+      29 | }
+      30 |
+      31 | /** Start a project on a packaged design system, through the New project dialog. It opens on Build. Returns its id. */
+        at start (/tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/v5.ts:28:45)
+        at Object.ready (/tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/confirmations.ts:268:7)
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/composer-confirmations.spec.ts:145:7
+
+    Error Context: test-results-rv-3415/composer-confirmations-a-p-687fc-rever-it-is-in-what-is-seen-composer-experimental-a2ui-1-0-repeat2/error-context.md
+
+  3 failed
+    [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+  3 passed (2.4m)
+# exit 1

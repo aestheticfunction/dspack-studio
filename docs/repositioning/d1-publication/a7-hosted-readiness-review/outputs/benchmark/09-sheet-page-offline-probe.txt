@@ -1,0 +1,11 @@
+$ SHEET_SPEC=rv-sheet-offline.spec.ts SHEET_DIR=<scratch>/clean/stage-b/usefulness playwright test --config rv-sheet.config.mts   (probes/benchmark/sheet-offline.spec.ts, this review's own)
+
+Running 1 test using 1 worker
+
+codes shown in the sheet's own order: A8TM JHJG RCM7 4NJ6 V6AE BVH7 KU8P WMMQ 8ARN RXFQ 4TWE QJC7
+document.title: Usefulness sheet; localStorage keys: ["usefulness-4e63e80b2521"]
+requests off the disk: 0 []
+  ✓  1 e2e/rv-sheet-offline.spec.ts:8:1 › opens from the disk with no request off it, shows codes and no arm, and saves what it was given (2.1s)
+
+  1 passed (3.2s)
+exit 0

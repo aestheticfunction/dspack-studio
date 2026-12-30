@@ -1,0 +1,31 @@
+$ RV_PORT=3515 RV_TESTDIR=e2e RV_SPECS=composer-a7-hosted.spec.ts RV_WORKERS=2 pnpm exec playwright test --config rv-h5.config.ts   (rv-h5.config.ts is probes/q2-ro2/rv.config.ts; in a clean checkout of fd2e5dc7 with the experimental artifact built there)
+
+Running 24 tests using 2 workers
+
+  ✓   2 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:51:1 › outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing (3.6s)
+  ✓   3 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:64:1 › in a session, the model has the name the Worker gives it, and Settings says until when (2.6s)
+  ✓   1 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:51:1 › outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing (4.0s)
+  ✓   4 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-expired): the draft says so in the Worker's words, not that the model failed (2.6s)
+  ✓   5 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:64:1 › in a session, the model has the name the Worker gives it, and Settings says until when (2.6s)
+  ✓   6 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-budget): the draft says so in the Worker's words, not that the model failed (2.5s)
+  ✓   7 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-expired): the draft says so in the Worker's words, not that the model failed (2.7s)
+  ✓   8 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (participant-budget): the draft says so in the Worker's words, not that the model failed (2.6s)
+  ✓   9 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (session-budget): the draft says so in the Worker's words, not that the model failed (2.9s)
+  ✓  10 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (day-budget): the draft says so in the Worker's words, not that the model failed (2.8s)
+  ✓  11 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (participant-budget): the draft says so in the Worker's words, not that the model failed (2.6s)
+  ✓  12 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (pilot-budget): the draft says so in the Worker's words, not that the model failed (2.7s)
+  ✓  13 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (day-budget): the draft says so in the Worker's words, not that the model failed (2.8s)
+  ✓  14 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (revoked): the draft says so in the Worker's words, not that the model failed (2.7s)
+  ✓  15 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (pilot-budget): the draft says so in the Worker's words, not that the model failed (2.8s)
+  ✓  16 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (paused): the draft says so in the Worker's words, not that the model failed (2.6s)
+  ✓  17 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (revoked): the draft says so in the Worker's words, not that the model failed (2.7s)
+  ✓  18 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (rate-limited): the draft says so in the Worker's words, not that the model failed (2.7s)
+  ✓  19 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (paused): the draft says so in the Worker's words, not that the model failed (2.8s)
+  ✓  20 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:88:1 › a Try again that is refused says why, and the draft it was for is unchanged (3.0s)
+  ✓  21 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:75:3 › refused while working (rate-limited): the draft says so in the Worker's words, not that the model failed (2.7s)
+  ✓  22 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:102:1 › a sign-in that ended says to reload, not that the model failed (2.6s)
+  ✓  23 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:88:1 › a Try again that is refused says why, and the draft it was for is unchanged (2.7s)
+  ✓  24 [composer-experimental-a2ui-1.0] › e2e/composer-a7-hosted.spec.ts:102:1 › a sign-in that ended says to reload, not that the model failed (2.3s)
+
+  24 passed (39.6s)
+exit 0

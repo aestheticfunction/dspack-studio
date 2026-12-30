@@ -1,0 +1,36 @@
+$ pnpm exec vitest run live/benchmark live/gated.test.ts   (candidate fd2e5dc7, fresh worktree)
+
+ RUN  v3.2.7 /tmp/claude-0/s/895082739755/scratchpad/wt-bench/packages/block-bench
+
+ ✓ live/benchmark/pricing.test.ts (31 tests) 94ms
+ ✓ live/gated.test.ts (7 tests) 1399ms
+ ✓ live/benchmark/worker.test.ts (3 tests) 12249ms
+   ✓ one repetition on the pilot Worker > runs whole, and the harness's total is the Worker's ledger's  9280ms
+   ✓ one repetition on the pilot Worker > a call the gateway refused is held by both: the run stops, and going on is refused until the operator has reconciled it  1155ms
+   ✓ one repetition on the pilot Worker > a session the operator closes stops the run before its next call  1715ms
+ ✓ live/benchmark/benchmark.test.ts (35 tests) 33313ms
+   ✓ a paid run > with everything, runs on the pilot's host alone, and its token is in no file and no line  3897ms
+   ✓ one arm on the stub > records every build with its attempts, repairs, emission, calls, model and cost, and its ledger holds the same total  4330ms
+   ✓ one arm on the stub > a finished arm sends nothing more  3804ms
+   ✓ what stops a run > a served model other than the one configured: the build is counted as cut off, at its bound, and is not run again  4249ms
+   ✓ what stops a run > missing usage: the build is counted as cut off, at its bound, and is not run again  2108ms
+   ✓ what stops a run > paused in the middle of a build: what it had spent is kept, and the build is not paid for twice  333ms
+   ✓ what stops a run > session-budget in the middle of a build: what it had spent is kept, and the build is not paid for twice  358ms
+   ✓ what stops a run > a refusal before a build has spent anything leaves it to be run  1757ms
+   ✓ a resume after a kill > counts a request that was never answered at its bound, and its build as cut off  1496ms
+   ✓ a resume after a kill > keeps the journey it had planned, and runs only the steps that are missing  3551ms
+   ✓ the summary > marks a synthetic run everywhere it could be read, and decides nothing from it  5800ms
+ ✓ live/benchmark/usefulness.test.ts (41 tests) 37514ms
+   ✓ B-1 and B-4, through a run > a journey's plan that nobody answers is a failed build once the run goes on, and is not asked for again  5790ms
+   ✓ B-1 and B-4, through a run > a journey's plan that a page from the edge turns away is a failed build once the run goes on, and is not asked for again  3453ms
+   ✓ B-1 and B-4, through a run > an answer with too few steps to plan by is said to have been built from the outline, and is no failed build  4528ms
+   ✓ B-1 and B-4, through a run > a call nobody answers stops the run, is never sent again, and is in the arm's figures once the run goes on  3462ms
+   ✓ the blinded sheet, made from a stub's whole stage > leaves out an S5 that was built all the same: it has its own rule and is not rated  3170ms
+   ✓ the blinded sheet, made from a stub's whole stage > is made once, and codes and order are drawn anew for another  6177ms
+
+ Test Files  5 passed (5)
+      Tests  117 passed (117)
+   Start at  23:00:52
+   Duration  40.80s (transform 1.53s, setup 0ms, collect 10.17s, tests 84.57s, environment 1ms, prepare 608ms)
+
+exit 0

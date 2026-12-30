@@ -1,0 +1,32 @@
+$ python3 -I prod-compare.py <candidate>/…/pilot-a-readiness-corrections-closure-evidence/production/prod-mirror-sha256-final.txt https://composer.aesthetic-function.com <scratch>
+checked (UTC): 2026-12-29T23:05:07Z | base https://composer.aesthetic-function.com
+same    200 10432 65b62993046ede11 /404
+same    200 505 c7461ae2724eba69 /_next/static/cBJuTHLqdfOZSoTYIf7S_/_buildManifest.js
+same    200 80 678f6ce2cb80b1fe /_next/static/cBJuTHLqdfOZSoTYIf7S_/_ssgManifest.js
+same    200 175654 8f02a21512da17b2 /_next/static/chunks/306-9f4e5b9dbc23e6f8.js
+same    200 700982 d65b1f04c3a25bf6 /_next/static/chunks/414.330f200b38a75f60.js
+same    200 90832 ad39cefb67f424e4 /_next/static/chunks/690246ab.f7be032e2720f66b.js
+same    200 1810550 1501844d98814bc1 /_next/static/chunks/923.fcda34a89fe1c446.js
+same    200 2245 1d05d5a8f5995f88 /_next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+same    200 3559 143d3e9cbadb98ba /_next/static/chunks/app/page-267d1ce63e7dcce8.js
+same    200 162020 19e417ed8e7b1fad /_next/static/chunks/c76334c5.bc46fd541d8533cf.js
+same    200 168418 fc0c9e4306d84064 /_next/static/chunks/fa638812-86c14648ca955a2a.js
+same    200 189832 60e192e7183a1290 /_next/static/chunks/framework-9e1f9d888983ce30.js
+same    200 530 4b41bceb4c0aef92 /_next/static/chunks/main-app-392e6a9158150230.js
+same    200 119642 6ad3fbf458512633 /_next/static/chunks/main-ba22ddacde7fbf9d.js
+same    200 240 9bbb17d051f0d32e /_next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+same    200 235 0d294ac8b4778346 /_next/static/chunks/pages/_error-6db8525219b864ad.js
+same    200 112594 0973c1d64c88adc8 /_next/static/chunks/polyfills-42372ed130431b0a.js
+same    200 3587 fea7981f85cb6835 /_next/static/chunks/webpack-fb3b91d138d727ba.js
+same    200 122914 1907010b95d98aa8 /_next/static/css/187a16d83569bf31.css
+same    200 28405 d3b5dfe082038ee7 /_next/static/css/31d4f04958e0faa5.css
+same    200 15874 333690f5e6c88951 /_next/static/css/bd69822ffaa2e6c5.css
+same    200 40240 056e4e2459f57a00 /_next/static/media/26d4368bf94c0ec4.p.woff2
+same    200 12776 b5298a57a4f1058d /_next/static/media/295ddeef6cfadcce.p.woff2
+same    200 10060 a76f53ca6612e7b3 /_next/static/media/98e207f02528a563.p.woff2
+same    200 10052 c36f509c0a8f9f85 /_next/static/media/d3ebbfd689654d3a.p.woff2
+same    200 10120 ad4580d8cb4b5f62 /_next/static/media/db96af6b531dc71f.p.woff2
+same    200 9404 b249869fc8fb37ef /_next/static/media/dd843ebd3ff03195.p.woff2
+same    200 8258 2571e795e33de9ff /
+same    200 4507 19a04821e79f2f57 /index.txt
+byte-identical to the record: 29 of 29

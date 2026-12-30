@@ -1,0 +1,73 @@
+Writers of the project list (localStorage key composer.projects.v1) at fd2e5dc7, by reading. Paths under apps/composer/.
+
+$ grep -n 'writeAll(' app/projects.ts ; grep -n 's.setItem(KEY' app/project-registry.ts
+68:function writeAll(projects: StoredProject[]): void {
+268:  writeAll([project, ...readAll()]);
+284:  writeAll(all);
+298:  writeAll(all);
+333:  writeAll(readAll().filter((p) => p.id !== id));
+88:    s.setItem(KEY, next);
+
+$ grep -rn 'composer.projects.v1' app experimental lib --include=*.ts --include=*.tsx | grep -v '\.test\.'   (every non-test mention of the key)
+app/projects.ts:40:const KEY = "composer.projects.v1";
+app/project-registry.ts:31:const KEY = "composer.projects.v1";
+experimental/portability/save-copy.ts:72:const REGISTRY = "composer.projects.v1";
+experimental/portability/restore.ts:82:const REGISTRY = "composer.projects.v1";
+experimental/portability/locks.ts:18:export const REGISTRY_LOCK = "composer.projects.v1";
+experimental/workspace/storage.ts:8: * (it reads and writes its own keys by name). Production project data (`composer.projects.v1` and the keys
+experimental/shell/projects-home.tsx:72:    const raw = window.localStorage.getItem("composer.projects.v1");
+
+$ grep -n 'touchProject(\|createProject(\|renameStoredProject(\|dupStoredProject(\|rmStoredProject(\|openProject(' app/state.tsx
+666:      touchProject(p.id);
+682:      const p = createProject(input);
+684:      openProject(p.id);
+730:    const p = createProject({ name: `My ${ref.label} project`, description: "", source: { kind: "reference", referenceId: refId } });
+741:    openProject(p.id); // clears the example workspace, merges the delta
+754:      const p = createProject({ name: parsed.name, description: parsed.description, source: { kind: "imported" } });
+756:        rmStoredProject(p.id);
+763:        rmStoredProject(p.id);
+784:      openProject(p.id);
+876:    renameStoredProject(id, name);
+881:    const dup = dupStoredProject(id);
+891:      rmStoredProject(id);
+1021:    if (last && getProject(last)) openProject(last);
+
+$ grep -rn 'locks\.\(exclusive\|ifAvailable\)\|manager.request(' app experimental --include=*.ts --include=*.tsx | grep -v '\.test\.'   (every taker of a Web Lock)
+experimental/portability/restore.ts:225:  const add = await locks.exclusive(REGISTRY_LOCK, async () => {
+experimental/portability/restore.ts:282:  const held = await locks.ifAvailable(restoreLock(id), () => staged(plan, id, deps, locks));
+experimental/portability/restore.ts:435:      const held = await locks.ifAvailable(restoreLock(id), look);
+experimental/portability/restore.ts:486:  const held = await locks.ifAvailable(restoreLock(id), async (): Promise<FinishOutcome> => {
+experimental/portability/restore.ts:547:  const held = await locks.ifAvailable(restoreLock(id), async (): Promise<RemoveOutcome> => {
+experimental/portability/locks.ts:36:      await manager.request(name, { mode: "exclusive", ifAvailable: true }, async (lock) => {
+experimental/portability/locks.ts:45:      await manager.request(name, { mode: "exclusive" }, async () => {
+experimental/shell/projects-home.tsx:139:      await depsNow()!.locks!.exclusive(REGISTRY_LOCK, async () => {
+
+INVENTORY (the review's reading of the above)
+
+Under the list's lock (REGISTRY_LOCK "composer.projects.v1"), read and written in one synchronous step inside the hold:
+  1. A restore's adding, and Finish restoring's   app/project-registry.ts:62-100 (addProjectEntry: read :68, write :88, read back :94)
+                                                   called at experimental/portability/restore.ts:225-231 (commit), from staged :358 and finishRestoring :517
+  2. A restore's own opening, and Finish restoring's   experimental/shell/projects-home.tsx:136-148 (opened) -> app/state.tsx:656-679 (openProject)
+                                                   -> app/projects.ts:293-299 (touchProject: read :294, write :298)
+
+Outside any lock (unchanged from main; the owner's SW-1 disposition, A6-DECISIONS sections 48 and 49; pilot-a/ONE-TAB.md section 2):
+  a. Create                 app/projects.ts:257-270 (createProject, write :268)
+                              callers: app/state.tsx:682 (newProject), :730 (duplicateExample), :754 (importProject, the public build's import)
+  b. Rename / update        app/projects.ts:272-290 (updateProject, write :284); caller app/state.tsx:876
+  c. Open (ordinary)        app/projects.ts:293-299 (touchProject, write :298); via app/state.tsx:666 (openProject) from:
+                              experimental/shell/projects-home.tsx:318-321 (a card), app/state.tsx:684 (after create), :741, :784,
+                              and app/state.tsx:1021 (every load or reload of Composer reopens the last project)
+  d. Duplicate              app/projects.ts:301-330 (duplicateProject -> createProject, write :268); caller app/state.tsx:881
+  e. Remove                 app/projects.ts:332-339 (removeProject, write :333); callers app/state.tsx:756, :763 (import rollback), :891 (deleteProject);
+                              from the shell: experimental/shell/projects-home.tsx:292 (the restore row's "unlist"), :650 (a card's Remove)
+  All five go through writeAll (app/projects.ts:68-78), which swallows a failed write, and readAll (:54-66), which answers
+  an empty list for a list it cannot read and drops entries it does not recognize.
+
+Readers only: experimental/portability/restore.ts:88-97 (readRegistry), experimental/portability/save-copy.ts:86,
+experimental/shell/projects-home.tsx:70-77 (registryReadable), app/projects.ts listProjects/getProject.
+
+What that leaves, precisely: a restore's two writes are serialized against other restores' two writes. They are NOT
+serialized against a-e in another tab: any of those, made from a list read before a restore's write reached that tab,
+puts back a list without the restored project. Observed in this review's runs
+as the unlocked write every page makes on load (app/state.tsx:1021): rv-controlled-*.txt, "aWrites", first entry,
+held:false.

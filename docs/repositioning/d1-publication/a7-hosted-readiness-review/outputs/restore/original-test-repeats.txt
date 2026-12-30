@@ -1,0 +1,29 @@
+$ RV_WORKERS=2 PLAYWRIGHT_BROWSERS_PATH=<scratch>/pw-browsers pnpm exec playwright test --config <review>/probes/restore/restore.config.ts --trace off composer-a6-3b-tabs.spec.ts -g 'R8, N4' --repeat-each 10   (the committed test, unchanged since main, its own timeout, no retries; cand's repeats run first, then neg's)
+Tue Dec 29 23:37:20 UTC 2026
+
+Running 20 tests using 2 workers
+
+  ✓   1 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.1s)
+  ✓   2 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.1s)
+  ✓   3 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.4s)
+  ✓   4 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.5s)
+  ✓   5 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (8.6s)
+  ✓   6 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (8.8s)
+  ✓   8 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.0s)
+  ✓   7 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.6s)
+  ✓  10 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.0s)
+  ✓   9 [cand] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.8s)
+  ✓  11 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.3s)
+  ✓  12 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.1s)
+  ✓  13 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.3s)
+  ✓  14 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.2s)
+  ✓  15 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.7s)
+  ✓  16 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.8s)
+  ✓  17 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.6s)
+  ✓  18 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (9.3s)
+  ✓  19 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (8.9s)
+  ✓  20 [neg] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope (8.8s)
+
+  20 passed (1.6m)
+exit 0
+Tue Dec 29 23:38:59 UTC 2026

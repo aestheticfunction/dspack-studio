@@ -1,0 +1,26 @@
+# Item 3b: the archive's files against the candidate's docs/ at fd2e5dc7, by SHA-256 of content
+# folder or file | files in the archive | of those, byte-identical to a file committed in the candidate
+DISPOSITIONS.md                           1    0
+no-session-probe.mjs                      1    0
+q2-commit                                15    0
+q2-investigation                         95    1
+      ./q2-investigation/REPORT.md  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/q2/INVESTIGATION.md
+ro2-commit                               39    0
+ro2-investigation                       124    1
+      ./ro2-investigation/REPORT.md  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/ro2/INVESTIGATION.md
+run-52419476652-attempt-1                11    2
+      ./run-52419476652-attempt-1/failure-excerpt.txt  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/ci-52419476652-attempt-1/failure-excerpt.txt
+      ./run-52419476652-attempt-1/playwright-test-results.zip  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/ci-52419476652-attempt-1/playwright-test-results.zip
+run-52505885283-attempt-1                14    2
+      ./run-52505885283-attempt-1/failure-excerpt.txt  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/ro2/ci-attempt-1-failure-excerpt.txt
+      ./run-52505885283-attempt-1/playwright-test-results.zip  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/ro2/ci-attempt-1-playwright-test-results.zip
+run-52505885283-attempt-2                12    2
+      ./run-52505885283-attempt-2/playwright-test-results.zip  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/q2/ci-attempt-2-playwright-test-results.zip
+      ./run-52505885283-attempt-2/q2-diagnosis.txt  ==  docs/repositioning/d1-publication/functional/a7-corrections-evidence/q2/ci-attempt-2-diagnosis.txt
+run-52601665076-attempt-1                 8    1
+      ./run-52601665076-attempt-1/artifacts.json  ==  docs/repositioning/d1-publication/functional/confirmation-synchronization-evidence/failed-ci/artifacts.json
+
+# Members of the zips committed in the candidate, against the archive (by content)
+q2/q2-runs.zip: 112 members, 109 byte-identical to an archive file {'q2-commit': 13, 'ro2-investigation': 1, 'q2-investigation': 95}
+ro2/ro2-runs.zip: 157 members, 153 byte-identical to an archive file {'ro2-commit': 41, 'q2-investigation': 7, 'ro2-investigation': 105}
+investigation/pr207-investigation-evidence.zip: 127 members, 10 byte-identical to an archive file {'run-52419476652-attempt-1': 10}

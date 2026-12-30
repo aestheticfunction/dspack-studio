@@ -1,0 +1,70 @@
+The lock boundary of the concurrent-restore correction (915ebc79), as read at fd2e5dc7 and as observed by the review's
+probes. Paths under apps/composer/. "Read" = by reading the source; "Observed" = by a probe, with its output file.
+
+1. What is held under the project list's lock (REGISTRY_LOCK, "composer.projects.v1")
+
+   Two bodies only, both synchronous (no await inside either):
+   a. the adding      experimental/portability/restore.ts:225-231   deps.add(entry) = app/project-registry.ts:62-100
+                      (read :68, write :88, read back :94), inside the restore's own lock (restore.ts:282 or :486)
+   b. the opening     experimental/shell/projects-home.tsx:139-143  setStatus; openProject(id); onOpen()
+                      openProject = app/state.tsx:656-679: getProject (read), setLastOpened (another key), touchProject
+                      (app/projects.ts:293-299: read :294, write :298), setProjects(listProjects()) (read), loadImported
+                      (app/state.tsx:575-: reads the project's own keys; sets React state)
+   Read: nothing in b awaits; the async callback returns after its synchronous body, and the lock is let go.
+   Observed: a restoring tab makes exactly two writes of the list, both inside a hold (rv-controlled-cand.txt, "aWrites":
+   the entries with held:true; the entry before them, held:false, is the page's own load, which reopens the last project).
+   No write of the list by the restoring tab follows its opening.
+
+2. Fresh reads
+
+   Read: the opening's read (projects.ts:294) and write (:298) are consecutive statements inside the hold; nothing read
+   before the lock was asked for is written. `opened` receives only the id.
+   Observed, three ways:
+   - RC1/RC2 (rv-controlled-*.txt): tab A's opening write is held back for 2.5 s after its read, and tab B restores in
+     that window. Candidate: 9 of 9 both listed, both opened, whole, each saved back equal to its file. Control (the
+     correction's three files reverted): 9 of 9 lose B's project although B had said "Restored".
+   - RC3 (rv-tight-handoff.txt): A's opening queues for the lock while B holds it to add, and is granted it within
+     milliseconds of B's write. 12 of 12 (and 3 of 3 more in rv-controlled-cand.txt): A's opening is written holding the
+     lock, after B's adding, from a list that already holds B's project.
+   - RL (raw-lock-probe.txt), no Composer code: 3 tabs x 1,500 and 4 tabs x 4,000 appends to one localStorage list, one
+     per hold of a Web Lock, each tab in its own renderer process: 0 of 4,500 and 0 of 16,000 lost. The same loops with no
+     lock lost 1,623 and 8,151. So in this Chromium (headless shell, build 1243) a read made holding a Web Lock saw what
+     the previous holder, in another process, wrote. This is an observation of one browser build, not a guarantee of the
+     platform: the Web Locks and Storage specifications do not order a lock grant after another process's storage write.
+
+3. Re-entry and lock order
+
+   Read: six places take a lock (project-list-writers-inventory.txt, last grep). restoreLock(id) is only ever asked for
+   "if available" (never waited for) and with nothing held; REGISTRY_LOCK is waited for either holding one restore's own
+   lock (the adding) or holding nothing (the opening). No holder of REGISTRY_LOCK asks for any lock. One order only:
+   restore -> list. The only lock that is waited for is the list's, and its holders wait for nothing.
+   Observed (RD, rv-controlled-cand.txt, 3 of 3): through two restores at once, an unfinished restore, the
+   sweep on reload and Finish restoring, every request for a Composer lock had one of exactly three shapes:
+     composer.experimental.restore.<id> (if available) while holding []
+     composer.projects.v1 (waits) while holding [composer.experimental.restore.<id>]
+     composer.projects.v1 (waits) while holding []
+   and after every round of every probe no Composer lock was held or pending.
+
+4. The holder goes away
+
+   Observed (RX1): a tab that holds the list's lock and never releases it is closed: the other tab's restore, which had
+   listed nothing while it waited, then adds and opens (3 of 3 in the kept run, rv-controlled-cand.txt; 3 of 3 on the control).
+   Observed (RX2): a tab is closed while its restore waits for the lock: nothing is listed; after a reload the surviving
+   tab offers Finish restoring, which lists and opens it, whole, and it saves back equal to its file (3 of 3 in the kept run; 3 of 3 on the control).
+   Read, not demonstrated: a renderer killed in the middle of body b can only be killed around one setItem; the list is
+   then the old one or the new one.
+
+5. Can a wait under or for the lock hang?
+
+   Read: nothing is awaited under the lock. FOR the lock there is no timeout: `opened` (and, since A6.3b, the adding)
+   waits as long as another context holds "composer.projects.v1". Composer's own holders are the two synchronous bodies,
+   so it cannot hold it for long; anything else on the origin that took that lock name and kept it would leave a restore
+   showing "Restoring ..." until that context went away (RX1 shows the wait and its end). If the browser REFUSES the
+   request, `opened` answers false and the outcome is said over the list (the candidate's O3 tests, 2 of 2 here).
+   While an opening waits, the project is already listed and its journal dropped: a reload then shows it as a card.
+
+6. What the lock does not cover (unchanged; SW-1)
+
+   Every other writer of the list: project-list-writers-inventory.txt. Also unchanged and outside the correction: the
+   opening writes through projects.ts readAll/writeAll, which drop a list entry this build does not recognize and
+   swallow a failed write; the adding (project-registry.ts) keeps such an entry and reports a failed write.

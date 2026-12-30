@@ -1,0 +1,42 @@
+$ (apps/composer, candidate) node scripts/demo-assets.mjs && pnpm exec vitest run experimental/portability experimental/workspace/a6-3b-rd5.test.ts
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts (44 tests) 2596ms
+   ✓ SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > respellings the hash form does not see: indentation, escapes and number spellings outside and inside string values; planned the same  318ms
+ ✓ experimental/portability/a6-2-planner.test.ts (29 tests) 1715ms
+ ✓ experimental/portability/a6-3b-words.test.ts (108 tests) 25ms
+ ✓ experimental/portability/a6-2-hash.test.ts (39 tests) 100ms
+ ✓ experimental/portability/a6-3b-corrections.test.ts (23 tests) 1622ms
+ ✓ experimental/portability/a6-3b-restore.test.ts (77 tests) 5033ms
+ ✓ experimental/portability/a6-3b-save.test.ts (11 tests) 1162ms
+   ✓ A6.3b: a copy of a project made here (R24 in unit form, R25) > astryx: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself  404ms
+   ✓ A6.3b: a copy of a project made here (R24 in unit form, R25) > shadcn: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself  324ms
+ ✓ experimental/portability/interaction-readiness.test.ts (16 tests) 1998ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text  571ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 2 rejects: the sweep rejects; the list, every project's content and every other journal keep their text  376ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 3 rejects: the sweep rejects; the list, every project's content and every other journal keep their text  324ms
+ ✓ experimental/portability/recovery-ux.test.ts (15 tests) 2078ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D1 the restore's own lock cannot be requested (before anything): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it  437ms
+   ✓ D (RU-AC-5) shadcn: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D1 the restore's own lock cannot be requested (before anything): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it  331ms
+ ✓ experimental/portability/a6-2-isolation.test.ts (12 tests) 440ms
+ ✓ experimental/portability/a6-2-history.test.ts (9 tests) 16ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests) 480ms
+   ✓ A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's  345ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts (8 tests) 2881ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the gate holds every composition of the project (a promoted draft and an ordinary one), with the unreadable-record reason  642ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written  1672ms
+
+ Test Files  15 passed (15)
+      Tests  531 passed (531)
+   Start at  23:24:02
+   Duration  12.89s (transform 1.78s, setup 0ms, collect 10.46s, tests 21.05s, environment 7ms, prepare 1.33s)
+
+exit 0
+
+$ git diff --stat 92c73fa2 fd2e5dc7 -- apps/composer/experimental/portability/ apps/composer/experimental/workspace/ apps/composer/experimental/shell/ apps/composer/app/projects.ts apps/composer/app/project-registry.ts apps/composer/app/state.tsx
+ apps/composer/experimental/portability/locks.ts    |  4 +++-
+ apps/composer/experimental/portability/restore.ts  |  3 +++
+ .../composer/experimental/shell/journeys/draft.tsx | 11 ++++++++-
+ apps/composer/experimental/shell/journeys/home.tsx |  3 +++
+ .../experimental/shell/journeys/new-dialog.tsx     |  9 ++++---
+ .../experimental/shell/journeys/workspace.tsx      |  6 ++---
+ apps/composer/experimental/shell/projects-home.tsx | 28 ++++++++++++++++------
+ 7 files changed, 49 insertions(+), 15 deletions(-)

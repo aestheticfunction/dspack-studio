@@ -1,0 +1,90 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/behaviour.mts <worktree> <scratch> ceiling-mid
+B-4: H1 under a ceiling that admits a build's planning call and not its generation (what H0 spent + 0.10 USD): a build cut off at its ceiling AFTER spending
+  runArm H0: ran 64 builds, requests so far 121, committed 4.2867 USD; fetches this invocation 0
+  runArm H1: ran 0 builds, requests so far 122, committed 4.2870 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/S1 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  the build it was in: [{"kind":"started","nanos":4286740500},{"kind":"build","outcome":"interrupted","valid":false,"stop":"ceiling","usd":0.000297255,"calls":[{"op":"plan","source":"provider","outcome":"ok","model":"claude-haiku-5-5","in":2486,"out":69}]},{"kind":"stop"}]
+
+--- after the ceiling cut a build off: the summary of the evidence as written (synthetic) ---
+complete false
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete false, builds 1, missing 44, notReached 0, interrupted [{"build":"H1/1/S1","stop":"ceiling"}], stops [{"build":"H1/1/S1","reason":"ceiling"}]
+      calls made 1 answered 1 parsed 1; valid 0 of 1 (0), with blocked of 1 (0)
+      S5 {"of":0,"declined":0,"builtAnyway":0,"other":0}; usd spent 0.000297 measured 0.000297 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval none
+--- after the ceiling cut a build off: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+  **INCOMPLETE: NOT A COMPARISON.** H1 has 44 builds not run. The figures below are of what ran, and no rule is decided on them.
+  **Not decided: the stage is incomplete (H1: 44 not run).**
+  H1: decided false (the stage is incomplete (H1: 44 not run)); valid=not decided, useful=not decided, gap=not decided, cost=not decided, time=not decided, integrity=not decided
+      valid found: 0.0%, baseline 98.3%; with the blocked ones 0.0%, baseline 96.7%
+      gap found: 0 of 0
+      cost found: none, baseline 0.0739 USD; measured none, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+
+  the same command again, same ceiling (repeated until it sends nothing more or 12 times):
+  runArm H1: ran 0 builds, requests so far 123, committed 4.2873 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/S2 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 124, committed 4.2876 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/S3 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 125, committed 4.2879 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/S4 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 1 builds, requests so far 128, committed 4.2893 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/J1.1 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 129, committed 4.2895 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/J1.2 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 130, committed 4.2898 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/J1.3 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 131, committed 4.2901 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/J1.4 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 132, committed 4.2904 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/J1.5 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 133, committed 4.2907 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/2/S1 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 134, committed 4.2910 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/2/S2 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 135, committed 4.2913 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/2/S3 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+  runArm H1: ran 0 builds, requests so far 136, committed 4.2916 USD, STOPPED (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/2/S4 (ceiling): the ceiling of 4.39 USD cannot cover the bound of the next request; the stage is reported incomplete
+
+--- again under the same ceiling: the summary of the evidence as written (synthetic) ---
+complete false
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete false, builds 17, missing 32, notReached 3, interrupted [{"build":"H1/1/S1","stop":"ceiling"},{"build":"H1/1/S2","stop":"ceiling"},{"build":"H1/1/S3","stop":"ceiling"},{"build":"H1/1/S4","stop":"ceiling"},{"build":"H1/1/J1.1","stop":"ceiling"},{"build":"H1/1/J1.2","stop":"ceiling"},{"build":"H1/1/J1.3","stop":"ceiling"},{"build":"H1/1/J1.4","stop":"ceiling"},{"build":"H1/1/J1.5","stop":"ceiling"},{"build":"H1/2/S1","stop":"ceiling"},{"build":"H1/2/S2","stop":"ceiling"},{"build":"H1/2/S3","stop":"ceiling"},{"build":"H1/2/S4","stop":"ceiling"}], stops [{"build":"H1/1/S1","reason":"ceiling"},{"build":"H1/1/S2","reason":"ceiling"},{"build":"H1/1/S3","reason":"ceiling"},{"build":"H1/1/S4","reason":"ceiling"},{"build":"H1/1/J1.1","reason":"ceiling"},{"build":"H1/1/J1.2","reason":"ceiling"},{"build":"H1/1/J1.3","reason":"ceiling"},{"build":"H1/1/J1.4","reason":"ceiling"},{"build":"H1/1/J1.5","reason":"ceiling"},{"build":"H1/2/S1","reason":"ceiling"},{"build":"H1/2/S2","reason":"ceiling"},{"build":"H1/2/S3","reason":"ceiling"},{"build":"H1/2/S4","reason":"ceiling"}]
+      calls made 15 answered 15 parsed 15; valid 0 of 13 (0), with blocked of 16 (0)
+      S5 {"of":1,"declined":1,"builtAnyway":0,"other":0}; usd spent 0.004837 measured 0.004837 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval none
+--- again under the same ceiling: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+  **INCOMPLETE: NOT A COMPARISON.** H1 has 32 builds not run. The figures below are of what ran, and no rule is decided on them.
+  **Not decided: the stage is incomplete (H1: 32 not run).**
+  H1: decided false (the stage is incomplete (H1: 32 not run)); valid=not decided, useful=not decided, gap=not decided, cost=not decided, time=not decided, integrity=not decided
+      valid found: 0.0%, baseline 98.3%; with the blocked ones 0.0%, baseline 96.7%
+      gap found: 1 of 1
+      cost found: none, baseline 0.0739 USD; measured none, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+  times H1/1/S1 was started in all: 1; builds cut off at the ceiling so far: 13
+
+  under the stage's own ceiling:
+  runArm H1: ran 44 builds, requests so far 221, committed 4.6107 USD; fetches this invocation 0
+
+--- under the stage's ceiling: the summary of the evidence as written (synthetic) ---
+complete true
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete true, builds 65, missing 0, notReached 7, interrupted [{"build":"H1/1/S1","stop":"ceiling"},{"build":"H1/1/S2","stop":"ceiling"},{"build":"H1/1/S3","stop":"ceiling"},{"build":"H1/1/S4","stop":"ceiling"},{"build":"H1/1/J1.1","stop":"ceiling"},{"build":"H1/1/J1.2","stop":"ceiling"},{"build":"H1/1/J1.3","stop":"ceiling"},{"build":"H1/1/J1.4","stop":"ceiling"},{"build":"H1/1/J1.5","stop":"ceiling"},{"build":"H1/2/S1","stop":"ceiling"},{"build":"H1/2/S2","stop":"ceiling"},{"build":"H1/2/S3","stop":"ceiling"},{"build":"H1/2/S4","stop":"ceiling"}], stops [{"build":"H1/1/S1","reason":"ceiling"},{"build":"H1/1/S2","reason":"ceiling"},{"build":"H1/1/S3","reason":"ceiling"},{"build":"H1/1/S4","reason":"ceiling"},{"build":"H1/1/J1.1","reason":"ceiling"},{"build":"H1/1/J1.2","reason":"ceiling"},{"build":"H1/1/J1.3","reason":"ceiling"},{"build":"H1/1/J1.4","reason":"ceiling"},{"build":"H1/1/J1.5","reason":"ceiling"},{"build":"H1/2/S1","reason":"ceiling"},{"build":"H1/2/S2","reason":"ceiling"},{"build":"H1/2/S3","reason":"ceiling"},{"build":"H1/2/S4","reason":"ceiling"}]
+      calls made 101 answered 101 parsed 100; valid 39 of 53 (0.7358490566037735), with blocked of 60 (0.65)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 0.323947 measured 0.323947 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+--- under the stage's ceiling: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3)
+  H1: decided true; valid=not met, useful=needs the owner's rating, gap=met, cost=met, time=met, integrity=met
+      valid found: 73.6%, baseline 98.3%; with the blocked ones 65.0%, baseline 96.7%
+      gap found: 5 of 5
+      cost found: 0.0083 USD, baseline 0.0739 USD: 0.11 times (0.09 to 0.13); measured 0.0083 USD, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+  times H1/1/S1 was started in all: 1; its record: [{"kind":"build","outcome":"interrupted","valid":false,"stop":"ceiling","usd":0.000297255,"calls":[{"op":"plan","source":"provider","outcome":"ok","model":"claude-haiku-5-5","in":2486,"out":69}]}]
+exit 0

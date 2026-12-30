@@ -1,0 +1,118 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/paid-gates.mts <worktree> <scratch>   (a fake fetch plays the pilot; the network sentinel is preloaded)
+
+### the pilot answers 200 without a token (not restricted)
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: the pilot answers without signing in, so it is not restricted
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### the pilot cannot be reached
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: the pilot could not be reached (fetch failed)
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### Access redirects the token too (not admitted)
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: the pilot did not admit the token (status 302)
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### admitted, hosted off (switch off)
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: no session is open for this operator (unavailable)
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### admitted, no session open for the operator
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: no session is open for this operator (no-session)
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### admitted, a session open for another model (the baseline)
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: the open session is for anthropic/claude-haiku-4.5, not anthropic/claude-haiku-5.5
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### admitted, available is the string 'true'
+  exit 2; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  says: refused: no session is open for this operator (no reason given)
+  says: Nothing that can spend was sent.
+  files left in the stage's directory: none; the token in any output or file: false
+
+### open, then the Worker refuses: session-budget (403)
+  exit 3; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual
+  requests that could spend (/api/propose): 1 (expected 1); every one carried the token: true
+  says: STOPPED in H1/1/S1 (session-budget): the pilot Worker refused (session-budget), so nothing more is sent: the pilot Worker says session-budget
+  says: stage b: 0.0000 USD committed over 1 requests, unproven calls at their bound
+  says: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+
+**INCOMPLETE: NOT A COMPARISON.** H0 has 45 builds not run; H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+
+5 of the plan's 5 repetitions
+  files left in the stage's directory: SUMMARY.md, builds.jsonl, manifest.json, requests.jsonl, summary.json; the token in any output or file: false
+
+### open, then the Worker refuses: paused (503)
+  exit 3; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual
+  requests that could spend (/api/propose): 1 (expected 1); every one carried the token: true
+  says: STOPPED in H1/1/S1 (paused): the pilot Worker refused (paused), so nothing more is sent: the pilot Worker says paused
+  says: stage b: 0.0000 USD committed over 1 requests, unproven calls at their bound
+  says: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+
+**INCOMPLETE: NOT A COMPARISON.** H0 has 45 builds not run; H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+
+5 of the plan's 5 repetitions
+  files left in the stage's directory: SUMMARY.md, builds.jsonl, manifest.json, requests.jsonl, summary.json; the token in any output or file: false
+
+### open, then the Worker refuses: revoked (403)
+  exit 3; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual
+  requests that could spend (/api/propose): 1 (expected 1); every one carried the token: true
+  says: STOPPED in H1/1/S1 (revoked): the pilot Worker refused (revoked), so nothing more is sent: the pilot Worker says revoked
+  says: stage b: 0.0000 USD committed over 1 requests, unproven calls at their bound
+  says: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+
+**INCOMPLETE: NOT A COMPARISON.** H0 has 45 builds not run; H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+
+5 of the plan's 5 repetitions
+  files left in the stage's directory: SUMMARY.md, builds.jsonl, manifest.json, requests.jsonl, summary.json; the token in any output or file: false
+
+### open, then the Worker refuses: unavailable (503, shut down)
+  exit 3; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual
+  requests that could spend (/api/propose): 1 (expected 1); every one carried the token: true
+  says: STOPPED in H1/1/S1 (unavailable): the pilot Worker refused (unavailable), so nothing more is sent: the pilot Worker says unavailable
+  says: stage b: 0.0000 USD committed over 1 requests, unproven calls at their bound
+  says: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+
+**INCOMPLETE: NOT A COMPARISON.** H0 has 45 builds not run; H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+
+5 of the plan's 5 repetitions
+  files left in the stage's directory: SUMMARY.md, builds.jsonl, manifest.json, requests.jsonl, summary.json; the token in any output or file: false
+
+### open, then rate-limited (429) every time: waited out three times, then stops
+  exit 3; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual | POST pilot.aesthetic-function.com/api/propose +token redirect=manual
+  requests that could spend (/api/propose): 4 (expected 4); every one carried the token: true
+  says: STOPPED in H1/1/S1 (rate-limited): the pilot Worker refused (rate-limited), so nothing more is sent: the pilot Worker says rate-limited
+  says: stage b: 0.0000 USD committed over 4 requests, unproven calls at their bound
+  says: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+
+**INCOMPLETE: NOT A COMPARISON.** H0 has 45 builds not run; H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+
+5 of the plan's 5 repetitions
+  files left in the stage's directory: SUMMARY.md, builds.jsonl, manifest.json, requests.jsonl, summary.json; the token in any output or file: false
+  its ledger: 8 lines, net 0.000000000 USD; evidence lines: invocation, started, stop
+
+### a paid run into a directory that holds a synthetic run
+  exit threw: /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-gates-stubdir/stage-b holds a run with other synthetic (true): the plan does not change after its first call, so this needs a directory of its o; requests seen by the fake pilot: GET pilot.aesthetic-function.com/api/models redirect=manual | GET pilot.aesthetic-function.com/api/models +token redirect=manual
+  requests that could spend (/api/propose): 0 (expected 0); every one carried the token: true
+  files left in the stage's directory: SUMMARY.md, builds.jsonl, manifest.json, requests.jsonl, summary.json; the token in any output or file: false
+exit 0
+network attempts: 0

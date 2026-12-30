@@ -1,0 +1,101 @@
+=== job-162151451797.log
+  L   38 actions/checkout@v4
+  L  201 pnpm/action-setup@v4
+  L  224 actions/setup-node@v4
+  L  245 pnpm install --frozen-lockfile
+  L  322 pnpm --filter @dspack-studio/contracts build:catalogs
+  L  374 pnpm --filter @dspack-studio/contracts check:sync
+  L  388 pnpm --filter @dspack-studio/contracts drift-check
+  L  402 pnpm test
+  L 2134 pnpm -r typecheck
+  L 2182 pnpm --filter web build
+  L 2280 actions/cache@v4
+  L 2294 pnpm exec playwright install --with-deps chromium
+  L 2531 S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+  L 2553 pnpm exec playwright test  | 4 skipped, 109 passed
+  L 2565 pnpm --filter composer build
+  L 2618 pnpm exec playwright test --config playwright.composer-smoke.config.ts  | 294 passed
+  L 2631 pnpm exec playwright test --config playwright.composer-agent.config.ts  | 91 passed
+  L 2642 pnpm --filter composer build:experimental
+  L 2690 pnpm exec playwright test --config playwright.composer-experimental.config.ts  | 1 failed, 5 skipped, 2310 passed
+           ! 1) [composer-experimental] › e2e/composer-a6-3b-tabs.spec.ts:121:3 › A6.3b: two tabs › R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope
+           ! ##[error]Process completed with exit code 1.
+  L 2772 actions/upload-artifact@v4
+  unit tests (all vitest summaries in `pnpm test` and S3 summed): {'tests_passed': 4886, 'tests_failed': 0, 'tests_skipped': 3, 'files_passed': 290, 'files_failed': 0, 'tests_todo': 0}
+  retry/flaky mentions: 0 []
+=== job-162439276401.log
+  L   38 actions/checkout@v4
+  L  176 pnpm/action-setup@v4
+  L  199 actions/setup-node@v4
+  L  228 pnpm install --frozen-lockfile
+  L  301 pnpm --filter @dspack-studio/contracts build:catalogs
+  L  353 pnpm --filter @dspack-studio/contracts check:sync
+  L  367 pnpm --filter @dspack-studio/contracts drift-check
+  L  381 pnpm test
+  L 1879 pnpm -r typecheck
+  L 1927 pnpm --filter web build
+  L 2025 actions/cache@v4
+  L 2039 pnpm exec playwright install --with-deps chromium
+  L 2276 S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+  L 2298 pnpm exec playwright test  | 4 skipped, 111 passed
+  L 2310 pnpm --filter composer build
+  L 2363 pnpm exec playwright test --config playwright.composer-smoke.config.ts  | 294 passed
+  L 2376 pnpm exec playwright test --config playwright.composer-agent.config.ts  | 91 passed
+  L 2387 pnpm --filter composer build:experimental
+  L 2435 pnpm exec playwright test --config playwright.composer-experimental.config.ts  | 1 failed, 5 skipped, 2317 passed
+           ! 1) [composer-experimental-a2ui-1.0] › e2e/composer-v6d.spec.ts:102:3 › V6d, criterion 13: Agents in the shell › 13 and 26: Ask again keeps keyboard focus while it asks, and says so
+           ! ##[error]Process completed with exit code 1.
+  L 2508 actions/upload-artifact@v4
+  unit tests (all vitest summaries in `pnpm test` and S3 summed): {'tests_passed': 4946, 'tests_failed': 0, 'tests_skipped': 3, 'files_passed': 291, 'files_failed': 0, 'tests_todo': 0}
+  retry/flaky mentions: 0 []
+=== job-162551287309.log
+  L   38 actions/checkout@v4
+  L  184 pnpm/action-setup@v4
+  L  207 actions/setup-node@v4
+  L  236 pnpm install --frozen-lockfile
+  L  309 pnpm --filter @dspack-studio/contracts build:catalogs
+  L  361 pnpm --filter @dspack-studio/contracts check:sync
+  L  375 pnpm --filter @dspack-studio/contracts drift-check
+  L  389 pnpm test
+  L 1898 pnpm -r typecheck
+  L 1946 pnpm --filter web build
+  L 2044 actions/cache@v4
+  L 2058 pnpm exec playwright install --with-deps chromium
+  L 2295 S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+  L 2317 pnpm exec playwright test  | 4 skipped, 111 passed
+  L 2329 pnpm --filter composer build
+  L 2382 pnpm exec playwright test --config playwright.composer-smoke.config.ts  | 294 passed
+  L 2395 pnpm exec playwright test --config playwright.composer-agent.config.ts  | 91 passed
+  L 2406 pnpm --filter composer build:experimental
+  L 2454 pnpm exec playwright test --config playwright.composer-experimental.config.ts  | 1 failed, 5 skipped, 2317 passed
+           ! 1) [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen
+           ! ##[error]Process completed with exit code 1.
+  L 2533 actions/upload-artifact@v4
+  unit tests (all vitest summaries in `pnpm test` and S3 summed): {'tests_passed': 4946, 'tests_failed': 0, 'tests_skipped': 3, 'files_passed': 291, 'files_failed': 0, 'tests_todo': 0}
+  retry/flaky mentions: 0 []
+=== job-162768861974.log
+  L   38 actions/checkout@v4
+  L  185 pnpm/action-setup@v4
+  L  208 actions/setup-node@v4
+  L  236 pnpm install --frozen-lockfile
+  L  309 pnpm --filter @dspack-studio/contracts build:catalogs
+  L  361 pnpm --filter @dspack-studio/contracts check:sync
+  L  375 pnpm --filter @dspack-studio/contracts drift-check
+  L  389 pnpm test
+  L 1908 pnpm -r typecheck
+  L 1956 pnpm --filter web build
+  L 2054 actions/cache@v4
+  L 2068 pnpm exec playwright install --with-deps chromium
+  L 2305 S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+  L 2327 pnpm exec playwright test  | 4 skipped, 111 passed
+  L 2339 pnpm --filter composer build
+  L 2392 pnpm exec playwright test --config playwright.composer-smoke.config.ts  | 294 passed
+  L 2405 pnpm exec playwright test --config playwright.composer-agent.config.ts  | 91 passed
+  L 2416 pnpm --filter composer build:experimental
+  L 2464 pnpm exec playwright test --config playwright.composer-experimental.config.ts  | 5 skipped, 2318 passed
+  L 2515 pnpm --filter composer build:local
+  L 2563 node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+  L 2570 pnpm exec playwright test --config playwright.composer-local.config.ts  | 97 passed
+  L 2742 pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts  | 10 passed
+  unit tests (all vitest summaries in `pnpm test` and S3 summed): {'tests_passed': 4946, 'tests_failed': 0, 'tests_skipped': 3, 'files_passed': 291, 'files_failed': 0, 'tests_todo': 0}
+  retry/flaky mentions: 0 []
