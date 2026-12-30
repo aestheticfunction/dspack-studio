@@ -20,6 +20,7 @@ f863f95c3daf2dcbf81dccf5e5c6f45f2c5b1567cabda05b03e5ef74fa441130  ./isolation/lo
 7a9264ded8388ea92748032b2f5d140b621fa7febd11aa0e6ab93c5f84f2b7b4  ./isolation/local-merge-against-accepted.txt
 1f4a62a9bcacc0e983723b9935e6b5a5fd931de1a66085495bd72bbeb43ac52b  ./isolation/public-worker-before-after.txt
 8ddbe90f8f7d4022c32574b06abafeef7470c5248a46e5d807857026028dc3bc  ./isolation/served-before-against-after.txt
+c023f86029ece96039fd42d85eaca1a5dd1c2e614d7476db3ff1970b3431bee9  ./manifests-from-a-clean-extract.txt
 6f464ecd0b317568c08e428d2092f57bba3d49e5f439d631b67c2adc89f1a1e4  ./merge/merge.json
 e560423b6c95ccfbfcc2e233f1a2febd66815707383d9f62e1899b49658f398a  ./merge/merge.txt
 0f4fddc629c3aa3af39003f47e70be11764a28c45a4ea4bf619154854e710b32  ./merge/premerge.txt
