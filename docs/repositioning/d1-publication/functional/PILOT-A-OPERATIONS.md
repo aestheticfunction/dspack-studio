@@ -40,6 +40,8 @@ Only after the owner authorizes provisioning. Hosted AI stays off throughout.
    to run without it.
 3. **GitHub:** an environment `composer-pilot` with the owner as required reviewer and `main` as its only branch; its secret
    `CLOUDFLARE_API_TOKEN_PILOT` (a new token: this Worker, and the zone's routes); its variable `CLOUDFLARE_ACCOUNT_ID`.
+   **Verify that protection before the workflow is dispatched for the first time** (the owner's condition, 30 December 2026): open the environment's page and see the reviewer and the one branch. Dispatching a workflow
+   whose environment does not exist makes one with no protection. Nobody has been able to read this from a cloud session.
 4. **The first deploy:** dispatch `deploy-composer-pilot` with `deploy-composer-pilot` and `first deploy`. It deploys with hosted AI off and
    checks that.
 5. **The Worker's three settings,** in the dashboard: `ACCESS_ISSUER` (`https://<team>.cloudflareaccess.com`), `ACCESS_AUD` (the
@@ -90,6 +92,10 @@ the switch again with a new end time. **Any other setting saved there makes a ne
 still says `on` (after `close` and before step 2 below, or after a rollback), turn it off before saving anything else.
 
 **During.** `status` shows each session's spending and whether generation is paused. No deploy during a session.
+
+**Tally the refusals by hand** *(decided 30 December 2026)*. The accepted runbook pauses the pilot when busy or refused answers reach **10% over at least 20 requests**. Nothing in the Worker counts them: `status` has no such figure. So the
+facilitator keeps two counts for each session, as it runs: requests made, and requests answered busy or refused. The session's code goes with them, and nothing the person wrote. At 20 requests and more, 1 refused in 10 means: pause.
+**That the rule can be applied from such a tally is verified at the operational rehearsal,** before anyone is invited. The person's remaining budget is also worked out by hand, from `status`.
 
 **Close, in this order.** The ledger's shutdown is the one that lasts. The dashboard's switch comes second, and only once the shutdown is verified.
 

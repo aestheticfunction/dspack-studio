@@ -128,3 +128,18 @@ gateway's log is the account of what was paid, and the pilot's ledger is reconci
 
 **Before a paid run,** in this order: the owner's authorization by stage (D-5); the pilot provisioned and deployed; the no-cost rehearsal of the
 durable shutdown ([PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 9).
+
+## 6. Decided at acceptance, for one step before the benchmark (30 December 2026)
+
+The independent review left five points on the harness open (its O-3). The owner decided how each is met. **None of it is built. The harness is as it was accepted, and the step that builds this needs its own
+authorization.** Until then no paid stage can be authorized.
+
+| | Decided | As the harness is now |
+|---|---|---|
+| **A stage's ceiling is final** | Once a stage has stopped at its ceiling, **no further paid request is made in it** | Running the arm again under the same ceiling can send further requests, where a smaller one still fits. The stage stays incomplete either way |
+| **The baseline's integrity** | A fault in the baseline arm's integrity (an answer without usage, another model, and the like) **invalidates the comparison** | Such a fault disqualifies a *candidate*. In the baseline it is named, and candidates can still get a verdict |
+| **Two things told apart** | The report distinguishes **a call nobody answered** from **an answered call without usage**. B-1's accounting stays: the first is a failed build at its whole reservation, the second disqualifies | Both are counted rightly. One label, `usage-missing`, is used for both |
+| **The interval** | It is **called approximate**, and the report **discloses the limits of its coverage** (section 4's table) | It is shown as a 95% interval. The limits are only in this file |
+| **Blinding** | It stays **procedural. The key is withheld from the rater until the ratings are final** | The key is in a file outside the sheet's folder, which the operator can open |
+
+Section 2, item 2 describes going on once a higher ceiling is authorized. That would be a new authorization of the owner's, and is not a further request under the old one.

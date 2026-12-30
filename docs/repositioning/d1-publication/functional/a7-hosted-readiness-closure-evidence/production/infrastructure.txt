@@ -1,0 +1,17 @@
+checked (UTC): 2026-12-30T00:33:09Z
+AI gateways: ['ds-ai-gateway', 'default']
+Access applications: [('AF Composer', 'composer.aesthetic-function.com')]
+Durable Object namespaces: ['af-site_P5Accounting']
+D1 databases: []
+Worker scripts: ['af-site', 'dspack-studio', 'dspack-studio-composer', 'regular-superhero']
+Worker custom domains: [('*.aesthetic-function.com', 'af-site'), ('aesthetic-function.com', 'af-site'), ('composer.aesthetic-function.com', 'dspack-studio-composer'), ('regularsuperhero.com', 'regular-superhero'), ('studio.aesthetic-function.com', 'dspack-studio'), ('www.aesthetic-function.com', 'af-site'), ('www.regularsuperhero.com', 'regular-superhero')]
+DNS records naming the pilot: []
+Credit balance (cents): 4275.174999999999
+gateway log rows: 2344 newest: 2026-11-25T22:42:31.686Z
+gateway log rows: 4 newest: 2026-07-28T20:14:55.199Z
+GET https://pilot.aesthetic-function.com: 522
+GET https://pilot.aesthetic-function.com/api/models: 522
+GET https://pilot.aesthetic-function.com/api/propose: 522
+GET https://composer.aesthetic-function.com/api/pilot: 404
+GET https://composer.aesthetic-function.com/api/pilot/status: 404
+GET https://composer.aesthetic-function.com/api/session: 404

@@ -1341,7 +1341,7 @@ the repository, accepted the finding, and authorized this:
 | Its proof | The confirmations tests at both A2UI versions, the runs with drawing slowed, and the three negative controls, again on the change itself |
 | CSA-2's earlier failure | Recorded as **likely the same cause, not proven** |
 | Scrolling by assistive technology | The observation is **kept for A8** |
-| Delivery | One separate **local** commit. **Neither a push nor a CI run is authorized with it** |
+| Delivery | One separate **local** commit. **Neither a push nor a CI run is authorized with it.** *(Later the same day both were, together with RO-2's correction: section 54.)* |
 
 Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 8.
 
@@ -1362,3 +1362,46 @@ investigation forward, ahead of A8, on unchanged builds, accepted its findings, 
 Not authorized: a merge, a deployment, provisioning, activation, a paid model call, a public promotion of the experimental UI, or more of A8.
 
 Record: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9.
+
+## 55. The wider dashboard-only exception, accepted as an unsupported procedure (decided 29 December 2026, recorded 30 December)
+
+Taken with the rerun of run 52505885283, before sections 53 and 54, and kept outside the repository until now ([the original](a7-hosted-readiness-closure-evidence/preserved/DISPOSITIONS.md)).
+
+**What had changed.** Section 52 accepted a residual exception, a shutdown by the dashboard's switch alone, as it was then described: about a minute, while a session is open. The implementer then found it wider: **with no session open the ledger records nothing, however long the switch stays off**, so a version still `on` can be restored at any time inside its window. No ended session comes back; only the operator could open a new one on it.
+
+| | Decision |
+|---|---|
+| **The wider exception** | **Accepted, solely as an unsupported shutdown procedure.** It is not a way to shut hosted AI down |
+| **The authoritative shutdown** | Recorded durably in the ledger (`close`), **also when no participant session is open** |
+| **The rehearsal on Cloudflare itself** | **Mandatory before any paid model call.** It costs nothing |
+
+Section 52's six conditions stand. The operator's steps: [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), sections 6, 7 and 9. The independent review reproduced the exception as it is documented (its L-1).
+
+## 56. A7's implementation accepted and closed; what operational readiness still needs (30 December 2026)
+
+The owner accepted the independent review's **ACCEPT, for the implementation only** ([../a7-hosted-readiness-review/REVIEW.md](../a7-hosted-readiness-review/REVIEW.md), `72f8ab26`), and authorized the merge of pull request 207 at `fd2e5dc798987322b10d8248927ae68ad9889940` and this closure. Sections 50 to 55 stand as written.
+
+| | Decision |
+|---|---|
+| **The implementation** | H-1 to H-7, D-11 and the three corrections of section 52: **accepted, merged as `eb54539a`, closed** |
+| **Two restores at once; Q2; RO-2** | **Closed**: accepted, merged, and `main`'s CI passed with them (run 52646148580). The mechanisms are established. **That each is what failed in a given CI run stays an inference**, because CI keeps no trace of events or times |
+| **Not accepted, and not authorized** | Operational readiness; a paid smoke test; the choice of a model; the paid benchmark; participants; public promotion of the experimental UI. Also provisioning, a manual deployment, activation, broader A8 work and A9 |
+
+**For operational readiness. Recorded, and not implemented here.**
+
+| | Decision | Kept in |
+|---|---|---|
+| **The 10% stop rule** | **A manual tally of refusals during the supervised pilot.** That the rule can be applied from it is verified at the operational rehearsal | [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 4 |
+| **A stage that has met its ceiling** | **No further paid request in that stage** | [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md), section 6 |
+| **A fault in the baseline arm's integrity** | **It invalidates the comparison** | The same |
+| **Unanswered, and answered without usage** | **Told apart in the report. B-1's accounting stays** | The same |
+| **The cost intervals** | **Called approximate, with the limits of their coverage disclosed** | The same |
+| **Blinding** | Stays procedural. **The key that tells the codes is withheld from the rater until the ratings are final** | The same |
+| **Kept limitations** | SW-1 deferred on section 48's conditions; one tab for each project; a reload after a return through browser history; the others accepted before | [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md) |
+| **To A8, still open** | **Scrolling by assistive technology just after an outline opens (Q2). Whether "Checking…" can be perceived, and that nothing says when asking has finished (RO-2)** | [A7-CORRECTIONS.md](A7-CORRECTIONS.md), sections 8.5 and 9.5 |
+
+**The benchmark's points are met in one bounded step before the benchmark, which needs its own authorization.** The harness is not changed by this closure.
+
+**Two conditions repeated, because an order depends on them.** The no-cost rehearsal on Cloudflare comes before any paid model call. The protection of the GitHub environment `composer-pilot` is verified before the pilot's deployment workflow is dispatched.
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14.

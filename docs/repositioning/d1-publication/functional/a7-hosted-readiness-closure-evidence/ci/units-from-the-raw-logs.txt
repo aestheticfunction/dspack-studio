@@ -1,0 +1,132 @@
+== docs/repositioning/d1-publication/functional/pilot-a-readiness-corrections-closure-evidence/ci/main/run-52290969524-test.txt
+  step `pnpm test`: 17 summaries; 4687 passed, 3 skipped, 0 failed
+      apps/agent: 66
+      apps/authority: 421, 3 skipped
+      apps/composer: 2508
+      apps/composer-runner: 35
+      apps/web: 6
+      packages/a2ui-ingest: 24
+      packages/a2ui-versions: 2
+      packages/agui-bridge: 10
+      packages/block-bench: 305
+      packages/composer-core: 1104
+      packages/contracts: 2
+      packages/replay: 25
+      packages/scenarios: 5
+      packages/shadcn-form-renderers: 37
+      packages/shadcn-renderers: 107
+      packages/wireframe-renderers: 11
+      packages/worker-runtime: 19
+  step `S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts`: 1 summaries; 4 passed, 0 skipped, 0 failed
+      -: 4
+  all together: 4691
+== pr207-preserved/run-52419476652-attempt-1/test-job.log
+  step `pnpm test`: 17 summaries; 4882 passed, 3 skipped, 0 failed
+      apps/agent: 66
+      apps/authority: 421, 3 skipped
+      apps/composer: 2627
+      apps/composer-runner: 35
+      apps/web: 6
+      packages/a2ui-ingest: 24
+      packages/a2ui-versions: 2
+      packages/agui-bridge: 10
+      packages/block-bench: 381
+      packages/composer-core: 1104
+      packages/contracts: 2
+      packages/replay: 25
+      packages/scenarios: 5
+      packages/shadcn-form-renderers: 37
+      packages/shadcn-renderers: 107
+      packages/wireframe-renderers: 11
+      packages/worker-runtime: 19
+  step `S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts`: 1 summaries; 4 passed, 0 skipped, 0 failed
+      -: 4
+  all together: 4886
+== pr207-preserved/run-52505885283-attempt-1/job-test.log
+  step `pnpm test`: 17 summaries; 4942 passed, 3 skipped, 0 failed
+      apps/agent: 66
+      apps/authority: 421, 3 skipped
+      apps/composer: 2646
+      apps/composer-runner: 35
+      apps/web: 6
+      packages/a2ui-ingest: 24
+      packages/a2ui-versions: 2
+      packages/agui-bridge: 10
+      packages/block-bench: 422
+      packages/composer-core: 1104
+      packages/contracts: 2
+      packages/replay: 25
+      packages/scenarios: 5
+      packages/shadcn-form-renderers: 37
+      packages/shadcn-renderers: 107
+      packages/wireframe-renderers: 11
+      packages/worker-runtime: 19
+  step `S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts`: 1 summaries; 4 passed, 0 skipped, 0 failed
+      -: 4
+  all together: 4946
+== pr207-preserved/run-52505885283-attempt-2/job-test.log
+  step `pnpm test`: 17 summaries; 4942 passed, 3 skipped, 0 failed
+      apps/agent: 66
+      apps/authority: 421, 3 skipped
+      apps/composer: 2646
+      apps/composer-runner: 35
+      apps/web: 6
+      packages/a2ui-ingest: 24
+      packages/a2ui-versions: 2
+      packages/agui-bridge: 10
+      packages/block-bench: 422
+      packages/composer-core: 1104
+      packages/contracts: 2
+      packages/replay: 25
+      packages/scenarios: 5
+      packages/shadcn-form-renderers: 37
+      packages/shadcn-renderers: 107
+      packages/wireframe-renderers: 11
+      packages/worker-runtime: 19
+  step `S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts`: 1 summaries; 4 passed, 0 skipped, 0 failed
+      -: 4
+  all together: 4946
+== pr207-preserved/run-52601665076-attempt-1/log-test.txt
+  step `pnpm test`: 17 summaries; 4942 passed, 3 skipped, 0 failed
+      apps/agent: 66
+      apps/authority: 421, 3 skipped
+      apps/composer: 2646
+      apps/composer-runner: 35
+      apps/web: 6
+      packages/a2ui-ingest: 24
+      packages/a2ui-versions: 2
+      packages/agui-bridge: 10
+      packages/block-bench: 422
+      packages/composer-core: 1104
+      packages/contracts: 2
+      packages/replay: 25
+      packages/scenarios: 5
+      packages/shadcn-form-renderers: 37
+      packages/shadcn-renderers: 107
+      packages/wireframe-renderers: 11
+      packages/worker-runtime: 19
+  step `S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts`: 1 summaries; 4 passed, 0 skipped, 0 failed
+      -: 4
+  all together: 4946
+== ci/main/run-52646148580-test.txt
+  step `pnpm test`: 17 summaries; 4942 passed, 3 skipped, 0 failed
+      apps/agent: 66
+      apps/authority: 421, 3 skipped
+      apps/composer: 2646
+      apps/composer-runner: 35
+      apps/web: 6
+      packages/a2ui-ingest: 24
+      packages/a2ui-versions: 2
+      packages/agui-bridge: 10
+      packages/block-bench: 422
+      packages/composer-core: 1104
+      packages/contracts: 2
+      packages/replay: 25
+      packages/scenarios: 5
+      packages/shadcn-form-renderers: 37
+      packages/shadcn-renderers: 107
+      packages/wireframe-renderers: 11
+      packages/worker-runtime: 19
+  step `S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts`: 1 summaries; 4 passed, 0 skipped, 0 failed
+      -: 4
+  all together: 4946

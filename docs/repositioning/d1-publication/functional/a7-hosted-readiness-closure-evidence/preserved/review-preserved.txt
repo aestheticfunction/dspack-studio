@@ -1,0 +1,4 @@
+review branch claude/eloquent-hypatia-5eipu9, 72f8ab26bd82a0d91e9190c06f5610c2bdbe4deb: folder tree 16d4f4edea66824c6b2652a22120fa948bbc1486, 198 files
+preserved at 84aacc86882ffa05d4a358a1e388e76931bb7cb3: folder tree 16d4f4edea66824c6b2652a22120fa948bbc1486, 198 files
+paths that commit changes outside the folder: 0
+its checksums from a clean extract: 197/197

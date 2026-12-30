@@ -1,0 +1,9 @@
+# main's loader and the accepted head's, every local name read as the place it is declared; the one renamed chunk (558:"6261322919690236") read as main's (414:"330f200b38a75f60")
+words: 1913 and 1913; of them names of local variables: 413 and 413
+the same program, but for the names of local variables
+# control: without that substitution
+words: 1913 and 1913; of them names of local variables: 413 and 413
+DIFFERENT at 798: : "bc46fd541d8533cf" , 414 : "330f200b38a75f60" , | : "bc46fd541d8533cf" , 558 : "6261322919690236" ,
+# control: one use of a local name changed in main's copy
+words: 1913 and 1913; of them names of local variables: 413 and 413
+DIFFERENT at 357: ( local@0#213 = local@0#500 ) } } | ( local@0#213 = local@0#217 ) } }

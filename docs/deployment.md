@@ -133,7 +133,7 @@ section 5.2):
 | `max_tokens` and the request's size limit | In the Worker's code. They bound one call |
 | `ds-ai-gateway`'s spend rule, 10 USD in a rolling 24 hours | **Configured, never seen to act.** Since it was last changed no day has come near it. Cloudflare has deprecated the feature, describes it as approximate, and the rule is for the whole gateway, not for Composer. Treat it as a second line, never as the limit |
 | `PROPOSE_RATE_LIMIT`, 10 in 60 s for one address | **Not a limit.** Measured on 2026-08-09: `.limit()` reported success for every one of 20 and more rapid requests. The binding stays in case the account comes to enforce it |
-| The credit balance, with automatic top-up off | A real end, for everything on the account at once |
+| The credit balance, with automatic top-up off | **Not a reliable hard ceiling.** It should end paid calls for everything on the account at once, and has never been seen to act. Cloudflare says a balance may go negative in rare cases, and is then charged to the card on file *(qualified 2026-12-30)* |
 
 So nothing on the public Worker enforces a budget. That is acceptable only
 because hosted AI is off there. **Hosted generation for people needs the pilot

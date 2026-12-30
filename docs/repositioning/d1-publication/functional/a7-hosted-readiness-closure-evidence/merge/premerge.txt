@@ -1,0 +1,47 @@
+checked (UTC): 2026-12-30T00:23:38Z
+== PR ==
+#207 state open draft true merged false head fd2e5dc798987322b10d8248927ae68ad9889940 (claude/charming-euler-ccsvyi) base main 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3 mergeable true mergeable_state clean commits 21; test merge 4080684ecbafd7ffb54b3f55bd88e4d3aaf19419
+reviews: 0; review comments: 0; issue comment authors: cloudflare-workers-and-pages[bot]
+== main and branches, by the API ==
+main: 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+claude/charming-euler-ccsvyi: fd2e5dc798987322b10d8248927ae68ad9889940
+claude/eloquent-hypatia-5eipu9: 72f8ab26bd82a0d91e9190c06f5610c2bdbe4deb
+merge base: 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3; commits not on main: 21
+accepted head's tree: 2f0c0dc28441c21ea9aa381430740b17373272ba; a merge into main would give: 2f0c0dc28441c21ea9aa381430740b17373272ba
+tested merge 4080684ecbafd7ffb54b3f55bd88e4d3aaf19419 tree 2f0c0dc28441c21ea9aa381430740b17373272ba parents 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3 fd2e5dc798987322b10d8248927ae68ad9889940
+== the independent review ==
+72f8ab26bd82a0d91e9190c06f5610c2bdbe4deb parents: 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3; subject: docs(a7): independent acceptance review of A7 hosted readiness, PR #207 (ACCEPT); author date 2026-12-29T23:42:02+00:00
+verdict line: **Disposition: ACCEPT** (the implementation).; names head fd2e5dc798987322b10d8248927ae68ad9889940, base 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3, tested merge 4080684ecbafd7ffb54b3f55bd88e4d3aaf19419, run 52601665076
+paths its branch changes from main outside its directory: 0
+tracked files: 198; tree 16d4f4edea66824c6b2652a22120fa948bbc1486
+checksums 197/197 OK from a clean extract; files not listed: []
+present at the accepted head: 0 entries
+== CI on the pull request ==
+52419476652 attempt 1 920f611d pull_request completed failure 2026-12-29T00:45:25Z to 2026-12-29T03:15:41Z
+    162151451522 protocol-p0 success
+    162151451797 test failure
+    162151454432 production-hosted-ai-off skipped
+52505885283 attempt 1 eeebc8e1 pull_request completed failure 2026-12-29T10:58:05Z to 2026-12-29T13:04:21Z
+    162439275806 protocol-p0 success
+    162439276401 test failure
+    162439278559 production-hosted-ai-off skipped
+52505885283 attempt 2 eeebc8e1 pull_request completed failure 2026-12-29T14:14:29Z to 2026-12-29T16:23:04Z
+    162551287309 test failure
+    162551289955 production-hosted-ai-off skipped
+    162551392760 protocol-p0 success
+52601665076 attempt 1 fd2e5dc7 pull_request completed success 2026-12-29T19:57:12Z to 2026-12-29T22:14:53Z
+    162768861449 protocol-p0 success
+    162768861974 test success
+    162768864102 production-hosted-ai-off skipped
+  Workers Builds: dspack-studio-composer: completed success
+  production-hosted-ai-off: completed skipped
+  test: completed success
+  protocol-p0: completed success
+the review's job logs against the archive kept by this session: 162151451797 same; 162439276401 same; 162551287309 same; 162768861974 same; 
+== GitHub deployment side ==
+  ci .github/workflows/ci.yml active
+  deploy-composer-experimental .github/workflows/deploy-composer-experimental.yml active
+  deploy-composer .github/workflows/deploy-composer.yml active
+  deploy-exhibit .github/workflows/deploy-exhibit.yml active
+  Copilot dynamic/agents/copilot-pull-request-reviewer active
+{"message":"Access to this GitHub API path is not permitted through this proxy.","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}gh: Access to this GitHub API path is not permitted through this proxy. (HTTP 403)

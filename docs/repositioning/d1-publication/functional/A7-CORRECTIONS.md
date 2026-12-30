@@ -11,8 +11,10 @@
 | 4 | Added the same day: Q2's cause, and two waits in a test's set-up | 8 |
 | 5 | Added the same day: RO-2's cause, and the correction of its test | 9 |
 
-**Nothing is merged, deployed, provisioned, activated or paid for. The public Composer's artifact is the same as `main`'s, but for names that change
-with every build** ([compared](a7-corrections-evidence/outputs/default-artifact-same.txt)).
+**Nothing is merged, deployed, provisioned, activated or paid for. The public Composer's artifact holds the same code
+and the same strings as `main`'s** ([compared](a7-corrections-evidence/outputs/default-artifact-same.txt)). **Three of its file names and two of its module numbers
+differ because of this increment.** *(Corrected 30 December 2026: this said that only names that change with every build differ. The comparison's tool treated those numbers as
+placeholders and did not report them. The full account: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14.4.)*
 
 ## 1. The first CI run, and what it was
 
@@ -215,7 +217,7 @@ was not run here. The totals are in `verification.txt`.
 | Page tests: experimental, A2UI 0.9.1 and 1.0 | 2,318 pass, 5 skipped as on `main`. The test that failed in CI is one of those that pass |
 | Page tests: local-only; agent on both builds | 97 pass; 10 pass |
 | Artifact and isolation checks: public, experimental, pilot, local-only | Pass |
-| The public build beside `main`'s | 30 files, 0 that differ apart from the names each build gives (`default-artifact-same.txt`) |
+| The public build beside `main`'s | 30 files with the same code and strings (`default-artifact-same.txt`). *(Corrected 30 December 2026: three file names and two module numbers differ because of this increment, and not from build to build.)* |
 | Production, read only, on 29 December | The same version live, hosted AI off, every proposal refused |
 
 The sheet's two page tests match both the main site's configuration and the experimental one, so they run, and are counted, in both.
@@ -237,7 +239,7 @@ no account number.
 ## 7. Where it stops
 
 One push and one CI run. If that run fails, its evidence is preserved and the work stops: no rerun, no correction. If it passes, the work stops at
-independent acceptance. The branch is not merged and nothing is deployed.
+independent acceptance. The branch is not merged and nothing is deployed. *(What came of it: sections 8 and 9. Merged and closed on 30 December 2026: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14.)*
 
 ## 8. Q2: why the rerun failed, and the two waits (added 29 December 2026)
 
@@ -344,6 +346,10 @@ The unchanged test on the unchanged builds. **It never failed naturally or under
 | **Arranged** | Only the test runner slowed, by processor scheduling | 7 of 12 failed | 7 of 12 failed |
 | **Arranged** | Only the browser's drawing slowed or paused, from outside | 2 of 56 failed | 1 of 56 failed |
 
+*(Added 30 December 2026.)* **The independent review then saw it fail with nothing arranged for it.** On a machine that its other probes were loading, the original test failed **2 of 60** runs, 30 at each A2UI version,
+both at 1.0 and with CI's message; the corrected test passed 60 of 60 ([the review](../a7-hosted-readiness-review/REVIEW.md), section 5). So "never failed naturally" holds for the runs above and not in general. It
+supports the cause, and it is not CI's own machine.
+
 The 17 arranged failures give CI's result exactly: line 131, only "Ask again" seen, the focus kept. That CI's shared machines are sometimes late in this way is plausible and was not measured.
 
 ### 9.3 The seven occurrences
@@ -402,7 +408,8 @@ The old test seemed to show that, by chance of timing. To show it, a test would 
 
 ### 9.6 Where it stands
 
-**Q2 and RO-2 are corrected here and not closed.** Each closes when its correction is independently accepted, merged and verified.
+**Q2 and RO-2 are corrected here and not closed.** Each closes when its correction is independently accepted, merged and verified. ***(30 December 2026: all three hold, and both are closed.** The run authorized below, 52601665076,
+passed every step on its first attempt. [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14.)*
 
 The owner authorized one push of both corrections and exactly one new CI run. If it fails, its evidence is preserved and the work stops: no rerun, no further correction. If it passes, the work stops at independent
 acceptance. Nothing is merged, deployed, provisioned, activated or paid for.

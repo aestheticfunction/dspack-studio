@@ -1495,3 +1495,24 @@ The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECI
 **RO-2's cause is established too, on the same day: its test did not wait for its own watcher, and looked for a state of 5 to 22 ms. Inherited from `main`.** The test is corrected; the application is not changed: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 54. **To A8, on real devices and with screen readers:** "Checking…" may be too short to notice, and nothing says that asking has finished when the results are the same. **Q2 and RO-2 close when their corrections are independently accepted, merged and verified.** One push of both, and one CI run, are authorized.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.
+
+### 7.73 A7's implementation accepted, integrated and closed
+
+7.72 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 207 at `fd2e5dc7` (`72f8ab26`): **ACCEPT, for the implementation**. Preserved unedited (`84aacc86`) |
+| The merge | #207 merged as `eb54539a`; parents `92c73fa2` and `fd2e5dc7`; tree `2f0c0dc2`, the accepted head's |
+| CI | The pull request: three attempts failed, each on another test, each traced to something also in `main` and corrected; the fourth, 52601665076, passed. Main's, 52646148580: every job passed on the first attempt |
+| Production | Version `81e43325` (deployment `75bca766`) serves 100%. The same code and strings; three file names and two module numbers are new. Hosted AI off; no authority; no experimental code served |
+| The pilot | **Nothing is provisioned. No model was called and nothing was paid** |
+| **Closed** | H-1 to H-7 and D-11; two restores at once; **Q2; RO-2** |
+| **Not accepted** | **Operational readiness**, the paid smoke test, the model, the paid benchmark, participants, the public promotion |
+| Decided for later | A manual tally of refusals for the 10% stop rule; five points on the benchmark, for one bounded step before it ([A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md), section 6) |
+| **In this order** | The GitHub environment's protection verified, before the pilot's workflow is dispatched. The no-cost rehearsal on Cloudflare, before any paid call |
+| **To A8, open** | Scrolling by assistive technology after an outline opens; whether "Checking…" can be perceived, and that nothing says when asking has finished. With what 7.71 assigned, but for RO-2 itself, which is closed |
+| Kept | SW-1 on section 48's conditions; one tab for each project; a reload after a return through browser history |
+| Next | **The product owner's checkpoint.** A8 and A9 have not begun |
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14; [A6-DECISIONS.md](A6-DECISIONS.md), sections 55 and 56; evidence [a7-hosted-readiness-closure-evidence/](a7-hosted-readiness-closure-evidence/).
