@@ -1522,3 +1522,5 @@ Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14; [A6-DECISI
 The gateway (closed), Access (the operator only), the pilot's Worker and ledger, the protected GitHub environment. The one deployment run, 52855770672, **failed at its hostname step** after deploying `e74e4a5f` and creating the ledger; the owner accepted that version for this case. Operational anchor: `9198bd77`. No session, no model call, no cost, no participant; public Composer unchanged. **Before O2:** `composer-experimental-deploy` investigated. **Before the next pilot deployment:** the hostname step corrected and reviewed. O2 is not authorized.
 
 Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md).
+
+**31 December.** O1 accepted as operationally complete. What stays owed: [O1-PROVISIONING.md](O1-PROVISIONING.md), section 8. `composer-experimental-deploy` investigated; its retirement is recommended and waits for the owner.

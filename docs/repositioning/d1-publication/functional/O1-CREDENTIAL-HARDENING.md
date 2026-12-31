@@ -37,3 +37,27 @@ dashboard. Tried in turn: zone Workers Routes Read did not help; account Workers
   someone who can push to that repository might change other Workers, the pilot among them. **Do not edit, roll or delete the user tokens `af-site` or `af-site build token`:** that site may depend on them.
 - Code merged to `main` here and in af-site still runs in Workers Builds with the shared token `af-site`.
 - `composer-experimental-deploy`, in its own GitHub environment, can change routes on the whole zone, the pilot's hostname among them. It was outside this work.
+- **`dspack-studio-deploy` is a repository secret, not an environment's.** A workflow on any branch can still use it, without approval, to change public Composer or the exhibit. It is far narrower than what it replaced, and cannot reach the pilot. *(Added 31 December.)*
+
+## 5. `composer-experimental-deploy`, investigated read-only (31 December 2026)
+
+Not modified, replaced, revoked or used. `regular-superhero` was not part of this.
+
+| | |
+|---|---|
+| **Purpose** | The invite-only beta of 17 and 18 October: the experimental interface on public Composer's own Worker and hostname, all behind Access |
+| **Still relevant?** | **No.** Public Composer went back to the default interface on 25 November, and D-1 moved the restricted pilot to a Worker of its own. The public promotion needs another way: this workflow deploys only where Access stops everyone, and refuses while the site is public |
+| **Permissions** | Editor on `dspack-studio-composer`, which is **public Composer**. Workers Routes Write and Read on the whole zone `aesthetic-function.com`. No expiry, no address limit |
+| **Consumers, known** | One workflow, `deploy-composer-experimental`, on every branch that has it; no other file uses the secret. Its log entries are all one successful run, 39125289056, 18 October 12:03:50 to 12:04:01 UTC. An earlier run that day stopped because the secret was not there yet |
+| **Consumers, inferred** | None. A copy elsewhere cannot be excluded; no use has been recorded since |
+| **Last use** | 2026-10-18T12:04:01Z |
+| **Environment** | `composer-experimental` holds the secret (the owner's screenshot of 30 December). The successful run waited for, and got, the owner's approval. **Its present protection has not been seen.** The first run started four seconds after its dispatch with no approval on record, so the environment had no reviewer then |
+
+**What it could do, by its permissions; none of it was tried.**
+
+- **Public Composer: anything.** Deploy other code, or turn hosted AI on. Public Composer uses the shared gateway, which is open, so this could spend the credit.
+- **The pilot: its hostname, and nothing behind it.** It could point the hostname at another Worker, public Composer's among them. It cannot change the pilot's Worker, ledger, gateway or Access.
+- **The zone's other hostnames,** af-site's and the exhibit's, in the same way. `regularsuperhero.com` is another zone.
+
+**Recommended: retire it, without a replacement.** Its purpose is over, nothing uses it, and it is now the credential of this repository with the widest effect. The rollback of public Composer does not depend on it. Deleting the token leaves the
+workflow unable to deploy. The workflow, its configuration and the environment can go later, in a reviewed change: `check-experimental-deploy.mjs` must stay, because the pilot's checks and CI use it.

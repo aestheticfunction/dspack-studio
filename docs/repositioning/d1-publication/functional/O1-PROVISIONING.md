@@ -78,3 +78,15 @@ This is not permanent acceptance, and does not extend to paid inference or parti
 | The start page says "Everything stays in this browser. No account, nothing to install". With a sign-in and hosted AI that is not exact | Participants (for A8 or A9; not changed here) |
 
 **O2, paid inference, the benchmark, participants and activation are not authorized.**
+
+## 8. Accepted, and what stays owed (31 December 2026)
+
+The owner accepted O1 as operationally complete: operational anchor `9198bd77`, documentation checkpoint `a5b731d8`. Run 52855770672 stays recorded as failed. Owed, each with its own authorization:
+
+1. **The pilot's deployment workflow corrected and independently reviewed** before its next use, and then verified.
+2. The replacement deployment credentials verified by their next authorized deployments.
+3. That `main` alone still deploys to production, verified.
+4. **The pilot's words on privacy and hosted generation corrected before any participant is onboarded.** The start page's "Everything stays in this browser. No account, nothing to install" is the known case.
+5. The remaining shared-credential risks are **temporary exceptions, not a permanent acceptance**.
+
+`composer-experimental-deploy` was then investigated, read-only: [O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md), section 5.
