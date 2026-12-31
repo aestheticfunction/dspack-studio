@@ -1,0 +1,4 @@
+From the owner's terminal (pilot-operator.mjs), values copied; "spent" was zero everywhere, findings/unclear/revoked empty, unchecked 0, paused false in all three.
+status  now 1798724804497  on true  worker.on true  uploaded and worker.uploaded 2026-12-31T13:44:21.562Z  window open until 1798729976000  sessions []
+status  now 1798724893722  the same
+status  now 1798724968153  the same, sessions: Z1 pilot anthropic/claude-haiku-4.5 state open openedAt 1798724942868 expiresAt 1798728542868 limitUsd 4 usd 0 calls 0

@@ -1524,3 +1524,7 @@ The gateway (closed), Access (the operator only), the pilot's Worker and ledger,
 Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md).
 
 **31 December.** O1 accepted as operationally complete. What stays owed: [O1-PROVISIONING.md](O1-PROVISIONING.md), section 8. `composer-experimental-deploy` investigated; the owner deleted the token the same day, without a replacement. Its workflow and environment are left for a reviewed change.
+
+### 7.75 O2: the shutdown rehearsed on Cloudflare
+
+31 December 2026. All ten rows hold: **a restored version keeps its original upload time, and the ledger's shutdown outlasts a rollback.** No model call, no cost. The manual 10% stop rule: missed without an aid, stopped at the right request twice with one; the owner accepted the exercise, and a software count is recommended. Left off and shut down; operational version `f64d0099`. The paid smoke test may now be decided, and is not authorized. Record: [O2-REHEARSAL.md](O2-REHEARSAL.md).

@@ -1,0 +1,8 @@
+checked (UTC): 2026-12-31T13:42:08Z
+deployment 2026-12-31T00:15:55.100545Z [('9198bd77', 100)]
+deployment 2026-12-31T00:13:25.737433Z [('0a103bcd', 100)]
+deployment 2026-12-31T00:05:00.287984Z [('ebca1a6b', 100)]
+deployment 2026-12-30T23:27:33.662278Z [('e74e4a5f', 100)]
+version 9198bd77-81c7-4cf2-94d9-726cc3fe7b2a created 2026-12-31T00:15:54.728334Z HOSTED_AI off UNTIL '' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+gateway closed True
+gateway rows 0

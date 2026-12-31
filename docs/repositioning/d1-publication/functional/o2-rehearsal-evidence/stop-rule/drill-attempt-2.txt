@@ -1,0 +1,3 @@
+From the owner's terminal, copied. Second attempt, authorized, with the table.
+began 2026-12-31T14:26:37.908Z  stoppedAt 2026-12-31T14:29:04.631Z  stoppedAfter 26  ruleAppliesAfter 26  yourCounts made 23 bad 3  trueCounts made 26 bad 3  refusedAt 4,22,26  result "NOT AS EXPECTED"
+close   closed []  shutdown 2026-12-31T14:32:51.800Z  (227 s after the stop). The line that confirms the shutdown was not in the message.

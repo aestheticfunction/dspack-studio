@@ -1,0 +1,3 @@
+From the owner's terminal. The outputs of the two status commands and of open were not sent; the session's own record shows that open worked on D, which the ledger refuses unless the switch is on and the version counts.
+close   closed [Z1]  shutdown 2026-12-31T14:23:42.892Z  "Hosted AI has been shut down since 2026-12-31T14:23:42.892Z, and no session is open."
+status  now 1798727043201  on false  shutdown 2026-12-31T14:23:42.892Z  uploaded and worker.uploaded 2026-12-31T14:08:28.317Z  Z1's second session openedAt 1798726270862, closed by operator, 0 calls, 0 spent

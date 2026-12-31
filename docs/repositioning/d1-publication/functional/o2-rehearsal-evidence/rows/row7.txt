@@ -1,0 +1,12 @@
+checked (UTC): 2026-12-31T14:04:32Z
+deployment 2026-12-31T13:58:29.292249Z [('773af514', 100)]
+deployment 2026-12-31T13:56:02.418457Z [('ac85e17b', 100)]
+deployment 2026-12-31T13:44:22.241567Z [('773af514', 100)]
+deployment 2026-12-31T00:15:55.100545Z [('9198bd77', 100)]
+version ac85e17b-d47a-4cb3-8a10-de5994c50ba3 created 2026-12-31T13:56:01.974239Z HOSTED_AI off UNTIL '2026-12-31T15:12:56Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+gateway closed True
+gateway rows 0
+From the owner's terminal, after the rollback to A (773af514), inside A's window:
+status  now 1798725531816  on false  shutdown 2026-12-31T13:51:50.334Z  uploaded 2026-12-31T13:44:21.562Z  worker.uploaded 2026-12-31T13:44:21.562Z  worker.on true  window open until 1798729976000  Z1 closed by operator, 0 calls, 0 spent
+open Z1: "pilot-operator: open was refused: shut-down: ..."
+The page, signed in (owner's screenshot): Settings, Hosted AI "Unavailable", "Use hosted" disabled, "Your hosted AI session has been closed. Examples and local models still work."; active: Scripted

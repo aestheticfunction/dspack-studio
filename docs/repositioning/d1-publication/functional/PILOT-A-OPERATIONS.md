@@ -30,7 +30,7 @@ All of these at once. Any one missing, and the request is refused before a model
 
 ## 2. One-time setup, in the owner's hands
 
-***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `9198bd77`. **Do not deploy again until the hostname step is corrected.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
+***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `f64d0099` since the rehearsal of 31 December (before it, `9198bd77`). **Do not deploy again until the hostname step is corrected.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
 
 Only after the owner authorizes provisioning. Hosted AI stays off throughout.
 
@@ -97,12 +97,13 @@ still says `on` (after `close` and before step 2 below, or after a rollback), tu
 
 **Tally the refusals by hand** *(decided 30 December 2026)*. The accepted runbook pauses the pilot when busy or refused answers reach **10% over at least 20 requests**. Nothing in the Worker counts them: `status` has no such figure. So the
 facilitator keeps two counts for each session, as it runs: requests made, and requests answered busy or refused. The session's code goes with them, and nothing the person wrote. At 20 requests and more, 1 refused in 10 means: pause.
+***Rehearsed on 31 December 2026:** without an aid the rule was missed. **Use the [tally sheet](o2-rehearsal-evidence/stop-rule/tally-sheet.html), and fill in the box before the next request.** Result: [O2-REHEARSAL.md](O2-REHEARSAL.md), section 3.*
 **That the rule can be applied from such a tally is verified at the operational rehearsal,** before anyone is invited. The person's remaining budget is also worked out by hand, from `status`.
 
 **Close, in this order.** The ledger's shutdown is the one that lasts. The dashboard's switch comes second, and only once the shutdown is verified.
 
 1. `close`, and see it say "Hosted AI has been shut down since …, and no session is open".
-2. In the dashboard: `HOSTED_AI` = `off`.
+2. In the dashboard: `HOSTED_AI` = `off`. *(The dashboard can save extra versions on the way, even one that is `on`. If the list shows one newer than the shutdown, `close` again.)*
 3. `check-pilot-deploy.mjs --off`, then `verify-hosted-ai-off.mjs`.
 4. After five minutes: `reconcile`. Record the spending from `status`.
 
@@ -195,6 +196,8 @@ or rolled back**, bring the ledger up to date, in this order:
 - 18 calls are started in any minute, under the gateway's 20, so that a refusal by the gateway stays rare.
 
 ## 9. Before any paid call: rehearse the shutdown on Cloudflare itself
+
+***Done on 31 December 2026: all ten rows hold. [O2-REHEARSAL.md](O2-REHEARSAL.md).***
 
 **Mandatory, and an acceptance check of the infrastructure. It costs nothing: no prompt is sent.** The shutdown rests on Cloudflare keeping a
 version's upload time when that version is restored. That is what its documentation says; it was not tried, because nothing is deployed. **If any

@@ -1,0 +1,2 @@
+From the owner's terminal, pilot-operator.mjs reconcile with a token that holds AI Gateway Read only:
+{ "matched": 0, "resolved": 0, "waiting": 0, "findings": [], "paused": false }

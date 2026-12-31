@@ -1,0 +1,5 @@
+From the owner's terminal, values copied. A (773af514) stayed live.
+close   closed [Z1]  shutdown 2026-12-31T13:51:50.334Z  "Hosted AI has been shut down since 2026-12-31T13:51:50.334Z, and no session is open."
+status  now 1798725166095  on false  shutdown 2026-12-31T13:51:50.334Z  uploaded and worker.uploaded 2026-12-31T13:44:21.562Z  window open until 1798729976000  worker.on true (the switch itself)
+        Z1 state closed endedBy operator usd 0 calls 0; spent 0 everywhere; findings, unclear, revoked empty; unchecked 0
+open Z1 again: "pilot-operator: open was refused: shut-down: this version was uploaded before hosted AI was last shut down, so it stays off. ..."

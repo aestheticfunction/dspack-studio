@@ -1,0 +1,24 @@
+checked (UTC): 2026-12-31T15:03:10Z
+deployment 2026-12-31T14:56:41 [('f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1', 100)]
+deployment 2026-12-31T14:45:52 [('79774c92-072a-44b4-8393-ff19a4c19409', 100)]
+deployment 2026-12-31T14:42:23 [('626acab2-3eb4-4fec-9f3e-f3452c96b9d5', 100)]
+deployment 2026-12-31T14:39:12 [('79774c92-072a-44b4-8393-ff19a4c19409', 100)]
+deployment 2026-12-31T14:08:28 [('5fe78987-19b9-41a9-85a0-f4e5724c6417', 100)]
+deployment 2026-12-31T13:58:29 [('773af514-9051-43f6-8355-2bed3a44f76d', 100)]
+deployment 2026-12-31T13:56:02 [('ac85e17b-d47a-4cb3-8a10-de5994c50ba3', 100)]
+deployment 2026-12-31T13:44:22 [('773af514-9051-43f6-8355-2bed3a44f76d', 100)]
+deployment 2026-12-31T00:15:55 [('9198bd77-81c7-4cf2-94d9-726cc3fe7b2a', 100)]
+deployment 2026-12-31T00:13:25 [('0a103bcd-b8c0-4361-acb2-b87f133760ec', 100)]
+bindings [('ACCESS_AUD', 'plain_text'), ('ACCESS_ISSUER', 'plain_text'), ('AI', 'ai'), ('ASSETS', 'assets'), ('CF_VERSION_METADATA', 'version_metadata'), ('HOSTED_AI', 'plain_text'), ('HOSTED_AI_UNTIL', 'plain_text'), ('HOSTED_GATEWAY', 'plain_text'), ('HOSTED_MODEL', 'plain_text'), ('LEDGER', 'durable_object_namespace'), ('PILOT_OPERATOR', 'secret_text')]
+HOSTED_AI 'off'
+HOSTED_AI_UNTIL '2026-12-31T16:08:23Z'
+HOSTED_MODEL 'anthropic/claude-haiku-4.5'
+HOSTED_GATEWAY 'composer-pilot-a'
+ACCESS_ISSUER ('plain_text', 'is this team, exactly')
+ACCESS_AUD ('plain_text', 'is AF Composer Pilot A, exactly')
+PILOT_OPERATOR ('secret_text', 'value hidden')
+others []
+logs None
+subdomain {'enabled': False, 'previews_enabled': False}
+signed out / 302
+signed out /api/models 302

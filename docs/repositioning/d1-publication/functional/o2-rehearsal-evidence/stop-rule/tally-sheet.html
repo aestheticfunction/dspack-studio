@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pilot A: facilitator's tally</title>
+<style>body{font:15px/1.45 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111;background:#fff}h1{font-size:22px;margin:0 0 4px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #444;text-align:center;height:46px;vertical-align:top;font-size:12px;color:#555;padding:3px}th{width:150px;font-size:14px;color:#111;vertical-align:middle;text-align:left;padding-left:8px}.k{outline:3px solid #111;outline-offset:-3px}@media print{body{margin:0}}</style>
+<h1>Pilot A: facilitator's tally</h1>
+<p>Session code: ________ &nbsp; Date: ____________ &nbsp; Write no names and nothing the person typed.</p>
+<p><b>One box for each request, in order.</b> Answered: <b>/</b> &nbsp; Busy ("at its limit") or paused: <b>X</b><br>After each <b>X</b>, and at box 20, count the X's. <b>At the number on the left or more: stop, and run <code>close</code>.</b></p>
+<table id="t"></table>
+<p>Stopped at box: ______ &nbsp; X's: ______ &nbsp; Time: ________ &nbsp; Shutdown time from <code>close</code>: ______________</p>
+<script>const t=document.getElementById("t");for(let r=0;r<6;r++){const tr=t.insertRow();const h=document.createElement("th");h.textContent=r===0?"Keep going":r===1?"Only at box 20: stop at 2":`Stop at ${r+1}`;tr.append(h);for(let i=1;i<=10;i++){const c=tr.insertCell();c.textContent=r*10+i;if(r*10+i===20)c.className="k"}}</script></html>
