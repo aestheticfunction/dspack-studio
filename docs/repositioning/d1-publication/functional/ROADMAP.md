@@ -1532,3 +1532,5 @@ Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HA
 ### 7.76 Before activation: seven workstreams assessed
 
 31 December 2026. The hostname step, deployment credentials, the page's words, the refusal count, the rehearsal's loose ends, the benchmark's corrections and the retired deployment path. Five small increments are recommended, and no further rehearsal. **Nothing is implemented; the owner decides.** [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md).
+
+**Accepted the same day,** with ten dispositions ([A6-DECISIONS.md](A6-DECISIONS.md), section 57). Increment 0, the runbook's safer way to turn hosted AI on and off, is in [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 4. **Increments 2 to 5 are not begun.**

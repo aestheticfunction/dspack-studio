@@ -1405,3 +1405,26 @@ The owner accepted the independent review's **ACCEPT, for the implementation onl
 **Two conditions repeated, because an order depends on them.** The no-cost rehearsal on Cloudflare comes before any paid model call. The protection of the GitHub environment `composer-pilot` is verified before the pilot's deployment workflow is dispatched.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14.
+
+## 57. Before activation: the assessment accepted, and increments 0 and 1 authorized (31 December 2026)
+
+The owner accepted [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md) at `92738622`, with these dispositions. The assessment stays as it was accepted.
+
+| | Decision |
+|---|---|
+| **P-1** | The five separately reviewed increments, and their order |
+| **P-2** | The hostname leaves the pilot's deployment configuration. **Read-only verification of the hostname is mandatory, before and after a deployment** |
+| **P-3** | All three owner-managed security settings, one at a time. **The protection of `main` must fit the existing pull-request process and not lock approval** |
+| **P-4** | `deploy-composer` removed and `deploy-exhibit` protected: **in increment 5 only** |
+| **P-5** | The shared Workers Builds credential's risk: **accepted temporarily, for the separately authorized smoke test.** Looked at again, with the owner's explicit disposition, **before participants are activated.** `regular-superhero` and what it depends on stay untouched |
+| **P-6** | The direction of the privacy wording, for the pilot first. **To be refined:** a project kept in the browser is one thing, a prompt or answer kept by a hosted service another. **It must not imply that Composer stores no authored content.** The actual analytics and retention settings are verified before anything is claimed |
+| **P-7** | At 10%, generation pauses by itself; only the operator resumes it. **Increment 2 must deal explicitly with** requests at the same time, requests under way, persistence, repeated refusals, and a rollback to a version from before the count |
+| **P-8** | Ordinary budget exhaustion is not counted as a refusal |
+| **P-9** | The documented evidence for O2's rows 8 and 9 is accepted. **No further rehearsal for them** |
+| **P-10** | The benchmark's key is held by **an independent custodian, not the person who rates.** The owner intends to take part in the rating. **The custodian is still to be named, before any benchmark** |
+
+**Authorized now:** increment 0 (the runbook, documents only); the three settings, by the owner; **increment 1 (H1) in a draft pull request, with one CI run on the exact candidate.** If it fails, the evidence is kept and the work stops. **Not authorized:** increments 2 to 5; a merge; a deployment of the pilot or by hand to
+production; activation; a session; paid inference; the benchmark; participants; public promotion.
+
+**A correction to the assessment, found while preparing P-3.** Its section 3 names two checks to require on `main`, `test` and `protocol-p0`. **Only `test` can be required.** `protocol-p0` is non-blocking by design (`ci.yml`: it "never gates a merge") and depends on outside sites. Nor can the Workers Builds check be required: since 30
+December no branch is built, so it would never report, and every pull request would wait for ever.

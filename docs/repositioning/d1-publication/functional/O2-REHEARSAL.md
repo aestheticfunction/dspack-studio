@@ -63,3 +63,14 @@ decided:** let the software count, in a reviewed change before participants.
 - The pilot's deployment workflow, corrected and reviewed, before its next use. The words on privacy and hosted generation, before participants. The retired experimental workflow and its configuration were left alone.
 - The paid smoke test, the benchmark, participants and activation. **The rehearsal lets the smoke test be decided; it does not authorize it.** Whether the call's id reaches the gateway's log, and how the 8 USD policy acts, can only be seen there.
 - Deployment approvals stay the owner's own act.
+
+## 6. Added the same day: two limits of this evidence, accepted, and the extra versions explained
+
+Sections 1 to 5 stand as written. The owner accepted the documented evidence for rows 8 and 9 and wants no further rehearsal for them (P-9, [A6-DECISIONS.md](A6-DECISIONS.md), section 57).
+
+| | What the evidence does not show | Why it is enough |
+|---|---|---|
+| **Row 8** | The outputs of `status` and `open` were not kept | The ledger opens a session only where `on` is true, and its own record has the session. Row 9 began the same way, a new version after a shutdown, with both outputs kept |
+| **Row 9** | A full minute between the rollback and the first `status`: it was 25 seconds | The first `status` gives E's time from the Worker and from the ledger, so the rollback had arrived. F's time as the shutdown can only have been recorded while F was live |
+
+**The two versions nobody asked for (section 2).** Changing two variables and deploying them together makes one version for each, and deploys the last. Cloudflare labels each with the one variable it changed. The runbook now changes one at a time: [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 4.
