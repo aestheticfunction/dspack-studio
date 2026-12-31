@@ -1,0 +1,52 @@
+# Read at Cloudflare by GET only, 31 December 2026 (UTC), with this review session's credential. NOT the pilot's own token.
+# Identifiers (account, zone, record, certificate, version) are left out or shortened.
+
+$ node apps/composer/scripts/check-pilot-deploy.mjs --hostname=before   (candidate a9c5c57a)
+ok   pilot.aesthetic-function.com belongs to dspack-studio-composer-pilot, without previews
+ok   dspack-studio-composer-pilot has no other hostname, no route, no workers.dev address and no preview address
+check-pilot-deploy: the pilot answers on its one hostname (before the deploy)
+exit 0
+
+$ node apps/composer/scripts/check-pilot-deploy.mjs --off
+ok   active (100%) f64d0099…: HOSTED_AI "off"
+ok   latest upload f64d0099… is the active version
+check-pilot-deploy: hosted AI is off on the pilot's Worker
+
+$ node apps/composer/scripts/check-pilot-deploy.mjs --access=before
+check-pilot-deploy: anonymous requests go to the Cloudflare Access login (before the deploy)
+
+## The four reads the check makes: shape of each answer (types only)
+GET …/workers/domains/records?hostname=pilot.aesthetic-function.com
+{"success":true,"count":1,"result_info":{"page":1,"per_page":1,"count":1,"total_count":1},"shape":{"result":[{"id":"string","zone_id":"string","zone_name":"string","hostname":"string","service":"string","environment":"string","cert_id":"string","previews_enabled":"boolean","enabled":"boolean"}],"success":"boolean","errors":"null","messages":"null","result_info":{"page":"number","per_page":"number","count":"number","total_count":"number"}}}
+GET …/workers/domains/records?page=0&per_page=50&service=dspack-studio-composer-pilot
+{"success":true,"count":1,"result_info":{"page":1,"per_page":50,"count":1,"total_count":1},"shape":{"result":[{"id":"string","zone_id":"string","zone_name":"string","hostname":"string","service":"string","environment":"string","cert_id":"string","previews_enabled":"boolean","enabled":"boolean"}],"success":"boolean","errors":"null","messages":"null","result_info":{"page":"number","per_page":"number","count":"number","total_count":"number"}}}
+GET …/workers/services/dspack-studio-composer-pilot/environments/production/routes?show_zonename=true
+{"success":true,"count":0,"result_info":null,"shape":{"result":[],"success":"boolean","errors":[],"messages":[]}}
+GET …/workers/services/dspack-studio-composer-pilot/environments/production/subdomain
+{"success":true,"count":null,"result_info":null,"shape":{"result":{"enabled":"boolean","previews_enabled":"boolean"},"success":"boolean","errors":[],"messages":[]}}
+
+## Values
+{"hostname":"pilot.aesthetic-function.com","service":"dspack-studio-composer-pilot","environment":"production","enabled":true,"previews_enabled":false}
+hostnames of the Worker: ["pilot.aesthetic-function.com"]
+subdomain: {"enabled":false,"previews_enabled":false}
+
+## Is the filter honoured?
+hostname=nonexistent.aesthetic-function.com: {"success":true,"count":0,"result_info":{"page":1,"per_page":0,"count":0,"total_count":0}}
+service=nonexistent-worker-xyz: {"success":true,"count":0,"result_info":{"page":1,"per_page":0,"count":0,"total_count":0}}
+no filter (whole account): {"success":true,"count":8,"result_info":{"page":1,"per_page":8,"count":8,"total_count":8},"distinct_workers":5}
+
+## The pilot's Worker, as the stand-in assumes it
+{"last_deployed_from":"dash","migration_tag":"v1","compatibility_date":"2026-08-08","compatibility_flags":["nodejs_compat"],"handlers":["fetch"]}
+{"source":"dash","created_on":"2026-12-31T14:56:41.49124Z","versions":[{"percentage":100}]}
+{"bindings":["ACCESS_AUD:plain_text","ACCESS_ISSUER:plain_text","AI:ai","ASSETS:assets","CF_VERSION_METADATA:version_metadata","HOSTED_AI:plain_text","HOSTED_AI_UNTIL:plain_text","HOSTED_GATEWAY:plain_text","HOSTED_MODEL:plain_text","LEDGER:durable_object_namespace","PILOT_OPERATOR:secret_text"],"observability":null,"tags":[]}
+
+## Routes of the zone (the limit of H1 section 5)
+{"success":true,"count":0,"errors":[]}
+
+## Public Composer, by GET
+latest deployment: {"source":"wrangler","created_on":"2026-12-30T00:31:33.618159Z"}
+GET https://composer.aesthetic-function.com/ -> 200 text/html 7891 bytes
+GET https://composer.aesthetic-function.com/api/models -> 200 application/json; charset=utf-8 24 bytes
+{"models":["scripted"]}
+
+GET https://pilot.aesthetic-function.com/ (anonymous) -> 302 -> https://af-ai.cloudflareaccess.com/cdn-cgi/access/login/pilot.aesthetic-function.com

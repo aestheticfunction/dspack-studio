@@ -1,0 +1,60 @@
+2026-12-30T23:27:27.1664278Z ##[group]Run npx --yes wrangler@4.146.0 deploy --config wrangler.composer-pilot.jsonc
+2026-12-30T23:27:27.1664893Z npx --yes wrangler@4.146.0 deploy --config wrangler.composer-pilot.jsonc
+2026-12-30T23:27:27.1705260Z shell: /usr/bin/bash -e {0}
+2026-12-30T23:27:27.1705548Z env:
+2026-12-30T23:27:27.1705821Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-30T23:27:27.1706430Z   CLOUDFLARE_API_TOKEN: ***
+2026-12-30T23:27:27.1706737Z   CLOUDFLARE_ACCOUNT_ID: <account>
+2026-12-30T23:27:27.1707081Z ##[endgroup]
+2026-12-30T23:27:29.0243217Z 
+2026-12-30T23:27:29.0244067Z  ⛅️ wrangler 4.146.0
+2026-12-30T23:27:29.0244448Z ────────────────────
+2026-12-30T23:27:29.0337245Z 
+2026-12-30T23:27:29.0338364Z Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+2026-12-30T23:27:30.0776420Z 🌀 Building list of assets...
+2026-12-30T23:27:30.0795885Z ✨ Read 68 files from the assets directory /home/runner/work/dspack-studio/dspack-studio/apps/composer/out-experimental
+2026-12-30T23:27:30.1139877Z 🌀 Starting asset upload...
+2026-12-30T23:27:31.4947041Z 🌀 Found 58 new or modified static assets to upload. Proceeding with upload...
+2026-12-30T23:27:32.5414835Z Uploaded 19 of 58 assets
+2026-12-30T23:27:32.7952269Z Uploaded 38 of 58 assets
+2026-12-30T23:27:33.0446810Z Uploaded 58 of 58 assets
+2026-12-30T23:27:33.0450798Z ✨ Success! Uploaded 58 files (1.55 sec)
+2026-12-30T23:27:33.0451138Z 
+2026-12-30T23:27:33.0518958Z Total Upload: 93.24 KiB / gzip: 25.68 KiB
+2026-12-30T23:27:33.9870738Z Your Worker has access to the following bindings:
+2026-12-30T23:27:33.9871761Z Binding                                                     Resource                     
+2026-12-30T23:27:33.9872749Z env.LEDGER (PilotLedger)                                    Durable Object               
+2026-12-30T23:27:33.9875096Z env.AI                                                      AI                           
+2026-12-30T23:27:33.9876325Z env.ASSETS                                                  Assets                       
+2026-12-30T23:27:33.9876911Z env.CF_VERSION_METADATA                                     Worker Version Metadata      
+2026-12-30T23:27:33.9877497Z env.HOSTED_AI ("off")                                       Environment Variable         
+2026-12-30T23:27:33.9878070Z env.HOSTED_AI_UNTIL ("")                                    Environment Variable         
+2026-12-30T23:27:33.9879026Z env.HOSTED_MODEL ("anthropic/claude-haiku-4.5")             Environment Variable         
+2026-12-30T23:27:33.9880137Z env.HOSTED_GATEWAY ("composer-pilot-a")                     Environment Variable         
+2026-12-30T23:27:33.9880527Z 
+2026-12-30T23:27:33.9880744Z Uploaded dspack-studio-composer-pilot (4.25 sec)
+2026-12-30T23:27:35.2894837Z No targets deployed for dspack-studio-composer-pilot (1.30 sec)
+2026-12-30T23:27:35.2915241Z 
+2026-12-30T23:27:35.3417481Z ✘ [ERROR] Trigger configuration for "dspack-studio-composer-pilot" was only partially updated:
+2026-12-30T23:27:35.3418473Z 
+2026-12-30T23:27:35.3418612Z   
+2026-12-30T23:27:35.3418926Z     Custom domains:
+2026-12-30T23:27:35.3420095Z       - A request to the Cloudflare API (/accounts/<account>/workers/scripts/dspack-studio-composer-pilot/domains/records) failed.
+2026-12-30T23:27:35.3421006Z         - No access to the specified resource.
+2026-12-30T23:27:35.3421433Z   
+2026-12-30T23:27:35.3421820Z   Successful trigger changes were not rolled back.
+2026-12-30T23:27:35.3422214Z 
+2026-12-30T23:27:35.3422223Z 
+2026-12-30T23:27:35.3774281Z 🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-30_23-27-28_684.log"
+2026-12-30T23:27:35.4317771Z ##[error]Process completed with exit code 1.
+2026-12-30T23:27:35.4382068Z ##[group]Run node apps/composer/scripts/check-pilot-deploy.mjs --off
+2026-12-30T23:27:35.4382596Z node apps/composer/scripts/check-pilot-deploy.mjs --off
+2026-12-30T23:27:35.4422643Z shell: /usr/bin/bash -e {0}
+2026-12-30T23:27:35.4422909Z env:
+2026-12-30T23:27:35.4423177Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-30T23:27:35.4423798Z   CLOUDFLARE_API_TOKEN: ***
+2026-12-30T23:27:35.4424116Z   CLOUDFLARE_ACCOUNT_ID: <account>
+2026-12-30T23:27:35.4424451Z ##[endgroup]
+2026-12-30T23:27:36.9123156Z ok   active (100%) e74e4a5f-e197-4247-b697-b8ff448dbc8a: HOSTED_AI "off"
+2026-12-30T23:27:36.9124227Z ok   latest upload e74e4a5f-e197-4247-b697-b8ff448dbc8a is the active version
+2026-12-30T23:27:36.9125090Z check-pilot-deploy: hosted AI is off on the pilot's Worker
