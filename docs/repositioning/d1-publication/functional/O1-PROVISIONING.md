@@ -63,7 +63,7 @@ This is not permanent acceptance, and does not extend to paid inference or parti
 
 1. **`regular-superhero`** is outside the scope and is not to be changed, nor anything it may depend on. Its branch builds, if on, may be a way to change other Workers.
 2. **The shared Workers Builds credential.** Code merged to `main` runs with it. Narrowing it is to be considered separately.
-3. **`composer-experimental-deploy`** can change routes on the whole zone. **To be investigated before O2:** its purpose, dependencies, permissions and environment. Not to be changed or revoked without authorization.
+3. ***(Closed on 31 December: investigated, and the token deleted. Section 8.)*** **`composer-experimental-deploy`** can change routes on the whole zone. **To be investigated before O2:** its purpose, dependencies, permissions and environment. Not to be changed or revoked without authorization.
 4. **The approval is as strong as the owner's GitHub account.** A session connected to GitHub as the owner may be able to approve a run. Not tried.
 
 ## 7. Open, before what

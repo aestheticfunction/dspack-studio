@@ -36,7 +36,7 @@ dashboard. Tried in turn: zone Workers Routes Read did not help; account Workers
 - **`regular-superhero` is excluded by the owner and was not changed.** Workers Builds deployed it in June with a token named `af-site build token`. Whether its branch builds are on, and with which token, is not known. If they are,
   someone who can push to that repository might change other Workers, the pilot among them. **Do not edit, roll or delete the user tokens `af-site` or `af-site build token`:** that site may depend on them.
 - Code merged to `main` here and in af-site still runs in Workers Builds with the shared token `af-site`.
-- `composer-experimental-deploy`, in its own GitHub environment, can change routes on the whole zone, the pilot's hostname among them. It was outside this work.
+- `composer-experimental-deploy`, in its own GitHub environment, can change routes on the whole zone, the pilot's hostname among them. It was outside this work. *(Deleted on 31 December: section 5.)*
 - **`dspack-studio-deploy` is a repository secret, not an environment's.** A workflow on any branch can still use it, without approval, to change public Composer or the exhibit. It is far narrower than what it replaced, and cannot reach the pilot. *(Added 31 December.)*
 
 ## 5. `composer-experimental-deploy`, investigated read-only (31 December 2026)
@@ -61,3 +61,6 @@ Not modified, replaced, revoked or used. `regular-superhero` was not part of thi
 
 **Recommended: retire it, without a replacement.** Its purpose is over, nothing uses it, and it is now the credential of this repository with the widest effect. The rollback of public Composer does not depend on it. Deleting the token leaves the
 workflow unable to deploy. The workflow, its configuration and the environment can go later, in a reviewed change: `check-experimental-deploy.mjs` must stay, because the pilot's checks and CI use it.
+
+**Deleted by the owner on 31 December 2026, without a replacement.** Read back: Cloudflare no longer lists it. Every Worker serves the same version as before, every hostname has the same Worker, and hosted AI is off on public Composer and the pilot.
+The workflow `deploy-composer-experimental` can no longer deploy. **Left, for a reviewed change of its own:** that workflow, its configuration, the GitHub environment and the secret in it, which now holds a dead value. The environment's present protection was not seen; with the token gone it protects nothing.

@@ -1523,4 +1523,4 @@ The gateway (closed), Access (the operator only), the pilot's Worker and ledger,
 
 Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md).
 
-**31 December.** O1 accepted as operationally complete. What stays owed: [O1-PROVISIONING.md](O1-PROVISIONING.md), section 8. `composer-experimental-deploy` investigated; its retirement is recommended and waits for the owner.
+**31 December.** O1 accepted as operationally complete. What stays owed: [O1-PROVISIONING.md](O1-PROVISIONING.md), section 8. `composer-experimental-deploy` investigated; the owner deleted the token the same day, without a replacement. Its workflow and environment are left for a reviewed change.
