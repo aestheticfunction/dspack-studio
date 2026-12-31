@@ -1,0 +1,19 @@
+Two stale-writer cases, run on 31 December 2026 at 725d84a6 through the application's own loader and writers, over a store
+in memory (vitest, one scratch file under apps/composer/experimental/workspace/, removed afterwards). Nothing was changed.
+At this level "a tab" is one loaded library. SW-1's page tests have to show both with real tabs.
+
+P1  The Sample. Tabs A and B load it. A makes a draft of hotel-results, checks it and approves it (v5).
+    B, which loaded before that, discards the packaged draft estimate-review v1 (discardDraftVersion).
+      approved versions stored before B's discard:  hotel-results@5
+      B's discard:                                  ok, no warning
+      approved versions stored after it:            none
+    Why: authoring.ts:214 writes the whole `versions` record from the page's own copy (loaded.stored.approved).
+    Only packaged drafts take that path, so only the Sample does. A project has none.
+
+P2  A project with one draft, loaded in a tab. Its records are then removed, as removing the project in another tab does.
+    The tab edits the draft (editDraft).
+      the edit:          ok, no warning
+      keys stored after: composer.experimental.workspace.project.p1.drafts   (a record of a project that no longer exists)
+
+The first run of P1 failed in the probe's own set-up (governorFor called with its arguments in the wrong order). Corrected, and
+run again; the figures above are from that run.
