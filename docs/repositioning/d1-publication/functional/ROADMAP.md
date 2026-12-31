@@ -1528,3 +1528,7 @@ Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HA
 ### 7.75 O2: the shutdown rehearsed on Cloudflare
 
 31 December 2026. All ten rows hold: **a restored version keeps its original upload time, and the ledger's shutdown outlasts a rollback.** No model call, no cost. The manual 10% stop rule: missed without an aid, stopped at the right request twice with one; the owner accepted the exercise, and a software count is recommended. Left off and shut down; operational version `f64d0099`. The paid smoke test may now be decided, and is not authorized. Record: [O2-REHEARSAL.md](O2-REHEARSAL.md).
+
+### 7.76 Before activation: seven workstreams assessed
+
+31 December 2026. The hostname step, deployment credentials, the page's words, the refusal count, the rehearsal's loose ends, the benchmark's corrections and the retired deployment path. Five small increments are recommended, and no further rehearsal. **Nothing is implemented; the owner decides.** [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md).
