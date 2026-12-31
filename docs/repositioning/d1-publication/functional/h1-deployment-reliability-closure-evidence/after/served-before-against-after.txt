@@ -1,0 +1,9 @@
+public Composer's served files, with the old build id HCjmqvt7I0etUg6zbmfut written as the new one kN2OdLzOnkeTzOyLveJjL
+files: 29 and 29 ; the same names: True ; byte-identical: 26
+  different: 404.html 10432 10432 b'name\\":\\"robots\\",\\"content\\":\\"noindex\\"}],[\\"$\\",\\"$1\\",\\"fe3ZOQ2CoN8OA11KzsuR_\\",{\\"children\\":[[\\"$\\",\\"$Lb\\",null,{' b'name\\":\\"robots\\",\\"content\\":\\"noindex\\"}],[\\"$\\",\\"$1\\",\\"mQPAmH3Vbf3amvODGoKMA\\",{\\"children\\":[[\\"$\\",\\"$Lb\\",null,{'
+  different: index.html 8258 8258 b'se],[\\"$\\",\\"$1\\",\\"h\\",{\\"children\\":[null,[\\"$\\",\\"$1\\",\\"z2iNT4HpMjhrLYTkraclo\\",{\\"children\\":[[\\"$\\",\\"$Lf\\",null,{' b'se],[\\"$\\",\\"$1\\",\\"h\\",{\\"children\\":[null,[\\"$\\",\\"$1\\",\\"eYcb0Y9tOwlNH1kXs-scS\\",{\\"children\\":[[\\"$\\",\\"$Lf\\",null,{'
+  different: index.txt 4507 4507 b'se]},null,false],["$","$1","h",{"children":[null,["$","$1","z2iNT4HpMjhrLYTkraclo",{"children":[["$","$Lf",null,{"childr' b'se]},null,false],["$","$1","h",{"children":[null,["$","$1","eYcb0Y9tOwlNH1kXs-scS",{"children":[["$","$Lf",null,{"childr'
+Next.js also draws a new 21-character key for each page at every build. With that key written the same:
+   404.html times in each: 1 1 ; byte-identical: True
+   index.html times in each: 1 1 ; byte-identical: True
+   index.txt times in each: 1 1 ; byte-identical: True

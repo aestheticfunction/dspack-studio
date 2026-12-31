@@ -67,7 +67,15 @@ The workflow `deploy-composer-experimental` can no longer deploy. **Left, for a 
 
 ## 6. Three settings of the owner's, decided on 31 December 2026 (P-3)
 
-**Not made yet at this commit.** The owner makes them one at a time, guided. The result of each goes into increment 1's pull request, because a commit would start another CI run.
+**All three made by the owner on 31 December 2026,** one at a time. *(Corrected at H1's closure: until then this said that none was made, because a commit would have started another CI run.)*
+
+| | Made | How it is known |
+|---|---|---|
+| 1 | The environment `composer-pilot` holds no secret. The reviewer, no bypass for administrators, `main` only, and the variable are as before. The owner keeps the token | The owner's page. **Not readable from a session** |
+| 2 | No repository secret, and no organization secret that this repository can use. `CLOUDFLARE_API_TOKEN_EXPERIMENTAL` is left, with a dead value, for increment 5. The token `dspack-studio-deploy` still exists at Cloudflare, and nothing in GitHub holds it | The same |
+| 3 | The ruleset `main`, as described below. GitHub added one setting by itself, an extra approval for unattributed Copilot pull requests. It counts only where an approval is required, so not here | **Read back from GitHub.** Pull request 208 was merged under it |
+
+What was planned:
 
 | | Setting | Checked beforehand | Seen afterwards by |
 |---|---|---|---|

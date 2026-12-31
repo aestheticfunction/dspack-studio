@@ -1,0 +1,7 @@
+passes   both readings right
+passes   second reading: the Worker has no hostname (N-1, and Copilot)
+passes   second reading: switched off (Copilot)
+passes   second reading: another environment (Copilot)
+passes   second reading: previews on
+refused  for comparison, no hostname in both
+refused  for comparison, switched off in both
