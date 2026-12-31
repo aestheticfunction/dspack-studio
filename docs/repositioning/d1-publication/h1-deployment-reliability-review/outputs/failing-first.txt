@@ -1,0 +1,48 @@
+# Candidate tests with the BASELINE's (eb54539a) configuration, check script and workflow put back
+   × the pilot's configuration > as committed: off, with no end time, and naming no hostname 62ms
+   × the pilot's configuration > a configuration that names its own hostname, so that every deployment sets it again is refused 3ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > before: as it was connected, it passes, by GET alone, and says so without an identifier 1ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > after: as it was connected, it passes, by GET alone, and says so without an identifier 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is connected to nothing 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it belongs to another Worker 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is on another environment of this Worker 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it has preview addresses 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it does not say whether it has preview addresses 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is switched off 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only one of this Worker 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is gone, and the Worker answers another 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: there is a route 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: workers.dev is on 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: previews are on 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in, for all the answer says 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames, for a moment 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the routes 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the other addresses 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that is no list 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed, and lists the right hostname all the same 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an error that lists the right hostname all the same 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list longer than what is shown 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list that does not say how long it is 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list of other hostnames than were asked for 0ms
+   × the pilot's hostname at Cloudflare, read before a deployment and after it > refused when nothing answers, or with nothing to ask with 0ms
+   × the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off 0ms
+   × the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed 1ms
+   × the deploy workflow > always has a version to go back to: it takes nothing but the confirmation, and stops where it can read none 1ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  31 failed | 41 passed (72)
+ ❯ lib/pilot-deploy-run.test.mjs (4 tests | 1 failed) 3562ms
+   × wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was 848ms
+     → 
+ ⛅️ wrangler 4.146.0
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing  787ms
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with the hostname named again it fails as run 52855770672 did: the version is live, and then the refusal  796ms
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with a right to hostnames the same configuration passes, so the missing right is what fails it  788ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ ⛅️ wrangler 4.146.0
+ ❯ lib/pilot-deploy-run.test.mjs:57:25
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+files restored; changed files left: 0

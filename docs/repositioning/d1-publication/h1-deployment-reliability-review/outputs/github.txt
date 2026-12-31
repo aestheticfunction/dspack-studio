@@ -1,0 +1,89 @@
+# GitHub, read by GET on 31 December 2026 (UTC)
+
+## Pull request 208
+{"base":"eb54539abe716ba6c91cbd01fe244c863b5e160f","base_ref":"main","changed_files":375,"commits":11,"draft":true,"head":"a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e","head_ref":"claude/charming-euler-ccsvyi","mergeable":true,"mergeable_state":"clean","merged":false,"state":"open"}
+
+## Head against base
+{"ahead_by":11,"behind_by":1,"merge_base":"fd2e5dc798987322b10d8248927ae68ad9889940","status":"diverged"}
+
+## The commit CI tested (refs/pull/208/merge)
+{"parents":["eb54539abe716ba6c91cbd01fe244c863b5e160f","a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e"],"sha":"779fc6775dd7bd4002c8923e62edd58cb363ad38","tree":"c491951c9378636e2110f7f1709463f2562d2c6b"}
+candidate tree (git rev-parse a9c5c57a^{tree}): c491951c9378636e2110f7f1709463f2562d2c6b
+
+## Every workflow run of the head commit
+{"conclusion":"success","created_at":"2026-12-31T16:41:07Z","event":"pull_request","head_sha":"a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e","id":53001555643,"name":"ci","run_attempt":1,"status":"completed","updated_at":"2026-12-31T19:20:26Z"}
+
+## Check runs of the head commit
+{"app":"github-actions","completed_at":"2026-12-31T16:41:07Z","conclusion":"skipped","head_sha":"a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e","name":"production-hosted-ai-off","started_at":"2026-12-31T16:41:08Z","status":"completed"}
+{"app":"github-actions","completed_at":"2026-12-31T16:44:56Z","conclusion":"success","head_sha":"a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e","name":"protocol-p0","started_at":"2026-12-31T16:41:10Z","status":"completed"}
+{"app":"github-actions","completed_at":"2026-12-31T19:20:26Z","conclusion":"success","head_sha":"a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e","name":"test","started_at":"2026-12-31T16:41:15Z","status":"completed"}
+
+## Steps of the test job
+1	success	2026-12-31T16:41:15Z	2026-12-31T16:41:16Z	Set up job
+2	success	2026-12-31T16:41:16Z	2026-12-31T16:41:27Z	Run actions/checkout@v4
+3	success	2026-12-31T16:41:27Z	2026-12-31T16:41:28Z	Run pnpm/action-setup@v4
+4	success	2026-12-31T16:41:28Z	2026-12-31T16:41:33Z	Run actions/setup-node@v4
+5	success	2026-12-31T16:41:33Z	2026-12-31T16:41:36Z	Frozen-lockfile install
+6	success	2026-12-31T16:41:36Z	2026-12-31T16:41:38Z	Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces
+7	success	2026-12-31T16:41:38Z	2026-12-31T16:41:39Z	Contract copies match the authoritative dspack main (sync check)
+8	success	2026-12-31T16:41:39Z	2026-12-31T16:41:45Z	Astryx vocabulary drift check (report-only, local CLI)
+9	success	2026-12-31T16:41:45Z	2026-12-31T16:48:18Z	Unit tests
+10	success	2026-12-31T16:48:18Z	2026-12-31T16:48:32Z	Deploy tool rehearsal (the pilot's configuration against a local stand-in; deploys nothing)
+11	success	2026-12-31T16:48:32Z	2026-12-31T16:49:31Z	Type checks
+12	success	2026-12-31T16:49:31Z	2026-12-31T16:50:16Z	Static export (the deploy artifact)
+13	success	2026-12-31T16:50:16Z	2026-12-31T16:50:19Z	Cache Playwright browsers
+14	success	2026-12-31T16:50:19Z	2026-12-31T16:50:28Z	Install Playwright chromium
+15	success	2026-12-31T16:50:28Z	2026-12-31T16:50:39Z	S3 interop (the independent agent against the local authority)
+16	success	2026-12-31T16:50:39Z	2026-12-31T16:52:36Z	Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)
+17	success	2026-12-31T16:52:36Z	2026-12-31T16:53:29Z	Composer static export (the agent-mode suite's artifact)
+18	success	2026-12-31T16:53:29Z	2026-12-31T17:06:20Z	Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)
+19	success	2026-12-31T17:06:20Z	2026-12-31T17:09:30Z	Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)
+20	success	2026-12-31T17:09:30Z	2026-12-31T17:10:27Z	Composer experimental export (interface blocks; the beta's artifact, never production's)
+21	success	2026-12-31T17:10:27Z	2026-12-31T19:10:18Z	Playwright (composer experimental — interface blocks behind the build flag)
+22	success	2026-12-31T19:10:18Z	2026-12-31T19:11:11Z	Composer local-only export (the local demonstration's artifact, never deployed)
+23	success	2026-12-31T19:11:11Z	2026-12-31T19:11:12Z	Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+24	success	2026-12-31T19:11:12Z	2026-12-31T19:19:20Z	Playwright (the local demonstration — the connected workspace against the local runner)
+25	success	2026-12-31T19:19:20Z	2026-12-31T19:20:23Z	Playwright (composer experimental and local-only builds against the real local agent)
+26	skipped	2026-12-31T19:20:23Z	2026-12-31T19:20:23Z	Upload what the failing page tests wrote
+49	success	2026-12-31T19:20:23Z	2026-12-31T19:20:23Z	Post Cache Playwright browsers
+50	success	2026-12-31T19:20:23Z	2026-12-31T19:20:24Z	Post Run actions/setup-node@v4
+51	success	2026-12-31T19:20:24Z	2026-12-31T19:20:24Z	Post Run pnpm/action-setup@v4
+52	success	2026-12-31T19:20:24Z	2026-12-31T19:20:24Z	Post Run actions/checkout@v4
+53	success	2026-12-31T19:20:24Z	2026-12-31T19:20:24Z	Complete job
+
+## The original failed deployment
+{"conclusion":"failure","created_at":"2026-12-30T22:45:44Z","event":"workflow_dispatch","head_branch":"main","head_sha":"eb54539abe716ba6c91cbd01fe244c863b5e160f","name":"deploy-composer-pilot","run_attempt":1}
+1	success	Set up job
+2	success	The pilot deploy uses only its own credential
+3	success	Run actions/checkout@v4
+4	success	Run pnpm/action-setup@v4
+5	success	Run actions/setup-node@v4
+6	success	Frozen-lockfile install
+7	success	The pilot Worker's own tests, at this commit
+8	success	Build the experimental artifact (apps/composer/out-experimental)
+9	success	Guards (the reviewed configuration, off; an experimental artifact)
+10	success	Cloudflare Access already sends anonymous requests to its login (so its application comes first)
+11	success	Install the pinned wrangler, with no credentials
+12	success	Record the version to go back to
+13	failure	Deploy (hosted AI off)
+14	success	Hosted AI is off on the pilot's Worker
+15	success	Cloudflare Access sends anonymous requests to its login
+16	success	The public Composer still has hosted AI off
+30	skipped	Post Run actions/setup-node@v4
+31	success	Post Run pnpm/action-setup@v4
+32	success	Post Run actions/checkout@v4
+33	success	Complete job
+
+## Repository
+{"allow_merge_commit":true,"allow_rebase_merge":true,"allow_squash_merge":true,"default_branch":"main","visibility":"public"}
+
+## Ruleset on main
+{"bypass_actors":[],"conditions":{"ref_name":{"exclude":[],"include":["~DEFAULT_BRANCH"]}},"enforcement":"active","name":"main","rules":[{"parameters":null,"type":"deletion"},{"parameters":null,"type":"non_fast_forward"},{"parameters":{"allowed_merge_methods":["merge","squash","rebase"],"dismiss_stale_reviews_on_push":false,"dismissal_restriction":{"allowed_actors":[],"enabled":false},"require_code_owner_review":false,"require_extra_approval_for_unattributed_changes":true,"require_last_push_approval":false,"required_approving_review_count":0,"required_review_thread_resolution":false,"required_reviewers":[]},"type":"pull_request"},{"parameters":{"do_not_enforce_on_create":false,"required_status_checks":[{"context":"test","integration_id":15368}],"strict_required_status_checks_policy":false},"type":"required_status_checks"}],"target":"branch"}
+
+## Not readable from this session (the answer to each)
+GET repos/…/environments -> {"message":"Access to this GitHub API path is not permitted through this proxy.","documentation_url":"https://docs.anthr
+GET repos/…/environments/composer-pilot/secrets -> {"message":"Access to this GitHub API path is not permitted through this proxy.","documentation_url":"https://docs.anthr
+GET repos/…/actions/secrets -> {"message":"Access to this GitHub Actions path is not permitted through this proxy.","documentation_url":"https://docs.a
+GET repos/…/actions/permissions -> {"message":"Access to this GitHub Actions path is not permitted through this proxy.","documentation_url":"https://docs.a
+GET repos/…/actions/permissions/workflow -> {"message":"Access to this GitHub Actions path is not permitted through this proxy.","documentation_url":"https://docs.a
+GET repos/…/branches/main/protection -> {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/branches/branch-pr
