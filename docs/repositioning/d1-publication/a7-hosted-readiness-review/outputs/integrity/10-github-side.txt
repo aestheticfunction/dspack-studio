@@ -1,0 +1,30 @@
+# GitHub side: workflows, runs on the candidate's branch, deployments, environments (GET only)
+checked (UTC): 2026-12-29T23:05:37Z
+## workflows registered
+310830817 active .github/workflows/ci.yml
+388118478 active .github/workflows/deploy-composer-experimental.yml
+329995843 active .github/workflows/deploy-composer.yml
+327300604 active .github/workflows/deploy-exhibit.yml
+311285978 active dynamic/agents/copilot-pull-request-reviewer
+## the pilot deploy workflow by file name
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflows#get-a-workflow","status":"404"}gh: Not Found (HTTP 404)
+
+## every run on branch claude/charming-euler-ccsvyi
+52601665076 attempt 1 pull_request .github/workflows/ci.yml fd2e5dc7 success 2026-12-29T19:57:12Z
+52505885283 attempt 2 pull_request .github/workflows/ci.yml eeebc8e1 failure 2026-12-29T10:58:05Z
+52419476652 attempt 1 pull_request .github/workflows/ci.yml 920f611d failure 2026-12-29T00:45:25Z
+## runs since 2026-12-28 by workflow path and event
+      3 .github/workflows/ci.yml pull_request claude/charming-euler-ccsvyi
+      1 .github/workflows/ci.yml pull_request claude/dazzling-babbage-43gylp
+      1 .github/workflows/ci.yml push main
+      1 dynamic/agents/copilot-pull-request-reviewer dynamic main
+## workflow_dispatch runs, all time
+total 3
+39125289056 .github/workflows/deploy-composer-experimental.yml main success 2026-10-18T11:57:12Z
+39090512431 .github/workflows/deploy-composer-experimental.yml main failure 2026-10-18T02:33:25Z
+30947148162 .github/workflows/deploy-exhibit.yml main success 2026-08-04T20:17:09Z
+## deployments (newest 10)
+7154210690 composer-experimental main 8053151d 2026-10-18T11:57:14Z
+7148921986 composer-experimental main 8053151d 2026-10-18T02:33:27Z
+## environments
+{"message":"Access to this GitHub API path is not permitted through this proxy.","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}gh: Access to this GitHub API path is not permitted through this proxy. (HTTP 403)

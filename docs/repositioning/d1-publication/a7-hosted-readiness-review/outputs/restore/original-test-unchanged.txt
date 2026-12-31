@@ -1,0 +1,25 @@
+$ git diff --stat 92c73fa2 fd2e5dc7 -- e2e/composer-a6-3b-tabs.spec.ts e2e/a6-3b.ts e2e/v5.ts e2e/a2ui-version.ts  (empty = unchanged)
+exit 0
+
+$ git rev-parse 92c73fa2:<f> fd2e5dc7:<f>  (blob ids)
+e2e/composer-a6-3b-tabs.spec.ts 67a3d46d881dc3526b2cec7f3cdb9c62e55f1204 67a3d46d881dc3526b2cec7f3cdb9c62e55f1204
+e2e/a6-3b.ts 9c7d3c8280a0df465a7005b569e42e75f227dcb1 9c7d3c8280a0df465a7005b569e42e75f227dcb1
+e2e/v5.ts c3f463cb98a9ece43af2654bc5a2c90de7f95483 c3f463cb98a9ece43af2654bc5a2c90de7f95483
+e2e/a2ui-version.ts 126bc6f5613510467d340795ff156b31f05b4e0e 126bc6f5613510467d340795ff156b31f05b4e0e
+
+$ git diff --stat 92c73fa2 fd2e5dc7 -- e2e/
+ e2e/composer-a6-3b-opening.spec.ts | 248 +++++++++++++++++++++++++++++++++++++
+ e2e/composer-a7-hosted.spec.ts     | 106 ++++++++++++++++
+ e2e/composer-v6d.spec.ts           |  40 +++---
+ e2e/confirmations.ts               |   4 +
+ e2e/usefulness-sheet.spec.ts       | 109 ++++++++++++++++
+ 5 files changed, 488 insertions(+), 19 deletions(-)
+
+$ grep -n "R8, N4" e2e/composer-a6-3b-tabs.spec.ts
+10: * - R8, N4  Same-name, repeated and simultaneous restores, of the same file and of different files: a project each.
+121:  test("R8, N4: same-name, repeated and simultaneous restores, of the same file and of different files: a project each, with its own scope", async ({ page, context }) => {
+
+$ git log --format="%h %s" 92c73fa2..fd2e5dc7 -- playwright.composer-experimental.config.ts; git diff 92c73fa2 fd2e5dc7 -- playwright.composer-experimental.config.ts | grep -o "composer-a[67][-a-z0-9]*.spec.ts" | sort | uniq -c
+b71cdac9 The benchmark reads its plan as decided (B-1 to B-5), with a blinded usefulness sheet and an interval on cost
+915ebc79 A restore opens its project under the project list's lock, so two tabs restoring at once lose neither
+755cd0e2 The experimental page says why hosted generation is unavailable, in the pilot Worker's words (H-5)

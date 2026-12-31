@@ -1,0 +1,161 @@
+$ run-cli-gates.sh  (probes/benchmark/run-cli-gates.sh, no-network.mjs)
+
+### stage c is not a stage
+$ cli --stage c
+--stage is a or b
+exit 1
+
+### stage C upper case
+$ cli --stage C
+--stage is a or b
+exit 1
+
+### H3 is not an arm
+$ cli --stage a --arm H3
+stage a runs H0, H1, H2; --arm was H3
+exit 1
+
+### H2 is not in stage b
+$ cli --stage b --arm H2
+stage b runs H0, H1; --arm was H2
+exit 1
+
+### no --model option
+$ cli --stage a --model openai/gpt-6-luna
+unknown option --model: the benchmark's tasks, models, references and ceilings are fixed
+exit 1
+
+### no --ceiling option
+$ cli --stage a --ceiling 50
+unknown option --ceiling: the benchmark's tasks, models, references and ceilings are fixed
+exit 1
+
+### no --reference option
+$ cli --stage a --reference shadcn-v3
+unknown option --reference: the benchmark's tasks, models, references and ceilings are fixed
+exit 1
+
+### no --prompt option
+$ cli --stage a --prompt hello
+unknown option --prompt: the benchmark's tasks, models, references and ceilings are fixed
+exit 1
+
+### six repetitions
+$ cli --stage a --repetitions 6
+--repetitions is 1 to 5
+exit 1
+
+### zero repetitions
+$ cli --stage a --repetitions 0
+--repetitions is 1 to 5
+exit 1
+
+### paid without arm
+$ cli --stage a --paid
+--paid needs --arm: a session on the pilot Worker has one model
+exit 1
+
+### paid and stub together
+$ cli --stage a --arm H0 --paid --stub
+give one of --stub, --summary, --sheet, --ratings and --paid
+exit 1
+
+### paid, nothing else
+$ cli --stage a --arm H0 --paid --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: no owner's authorization: give --authorization FILE, holding { stage, ceilingUsd, record }
+refused: no Access token in PILOT_ACCESS_TOKEN
+Nothing that can spend was sent.
+exit 2
+
+### paid, authorization only (no token)
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-ok.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: no Access token in PILOT_ACCESS_TOKEN
+Nothing that can spend was sent.
+exit 2
+
+### paid, token only (no authorization)
+$ cli --stage a --arm H0 --paid --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: no owner's authorization: give --authorization FILE, holding { stage, ceilingUsd, record }
+Nothing that can spend was sent.
+exit 2
+
+### paid, authorization of the other stage
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/b.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the authorization names stage b, not a
+Nothing that can spend was sent.
+exit 2
+
+### paid, ceiling above the stage's
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-over.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the authorization must name a ceilingUsd above 0 and at most 10
+Nothing that can spend was sent.
+exit 2
+
+### paid, no record
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-norecord.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the authorization must say where the owner gave it (record)
+Nothing that can spend was sent.
+exit 2
+
+### paid, ceiling as a string
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-string.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the authorization must name a ceilingUsd above 0 and at most 10
+Nothing that can spend was sent.
+exit 2
+
+### paid, authorization not JSON
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/bad.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/bad.json cannot be read as JSON
+refused: the authorization names stage undefined, not a
+refused: the authorization must name a ceilingUsd above 0 and at most 10
+refused: the authorization must say where the owner gave it (record)
+Nothing that can spend was sent.
+exit 2
+
+### paid, authorization file missing
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/none.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/none.json cannot be read as JSON
+refused: the authorization names stage undefined, not a
+refused: the authorization must name a ceilingUsd above 0 and at most 10
+refused: the authorization must say where the owner gave it (record)
+Nothing that can spend was sent.
+exit 2
+
+### paid, another host (production)
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-ok.json --base https://composer.aesthetic-function.com --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: a paid run goes to https://pilot.aesthetic-function.com and nowhere else
+Nothing that can spend was sent.
+exit 2
+
+### paid, another host (localhost)
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-ok.json --base http://127.0.0.1:9 --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: a paid run goes to https://pilot.aesthetic-function.com and nowhere else
+Nothing that can spend was sent.
+exit 2
+
+### paid, malformed token
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-ok.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: no Access token in PILOT_ACCESS_TOKEN
+Nothing that can spend was sent.
+exit 2
+
+### paid, everything given, STOP file present
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-ok.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-stop
+refused: /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-stop/stage-a/STOP exists; delete it to go on
+Nothing that can spend was sent.
+exit 2
+
+### network attempts by every command above (must be empty)
+(end of list: 0 attempts)
+
+### POSITIVE CONTROL of the sentinel: everything given, so the pilot's /api/models is asked first; the sentinel refuses it
+$ cli --stage a --arm H0 --paid --authorization /tmp/claude-0/s/895082739755/scratchpad/work/bench/auth/a-ok.json --out /tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-out
+refused: the pilot could not be reached (probe: network refused)
+Nothing that can spend was sent.
+exit 2
+
+### network attempts by the control (the sentinel refused each; nothing left this machine)
+FETCH https://pilot.aesthetic-function.com/api/models
+
+### what the refused commands left on disk under the paid output directory
+/tmp/claude-0/s/895082739755/scratchpad/work/bench/paid-stop/stage-a/STOP

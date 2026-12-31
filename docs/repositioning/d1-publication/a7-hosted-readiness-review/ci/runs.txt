@@ -1,0 +1,70 @@
+# Pull request 207: its four CI attempts, read from GitHub's API and job logs on 29 December 2026 (23:00 to 23:10 UTC), and from the owner's archive
+
+Sources: `gh api repos/aestheticfunction/dspack-studio/actions/runs/<run>/attempts/<n>` and `…/jobs`, `…/actions/jobs/<job>/logs`, `…/actions/runs/<run>/artifacts`;
+the archive pr207-ci-history-evidence.zip (SHA-256 f99eac2b…0162e5). Totals are the runner's own closing lines, extracted by probes/integrity/ci_totals.py
+(raw: totals-raw.txt). Unit tests: every vitest summary of `pnpm test` plus the S3 step's 4.
+
+| | Run 52419476652, attempt 1 | Run 52505885283, attempt 1 | Run 52505885283, attempt 2 | Run 52601665076, attempt 1 | main: run 52290969524 (push of 92c73fa2) |
+|---|---|---|---|---|---|
+| Conclusion | failure | failure | failure | **success** | success |
+| Head | 920f611d0aa1616eeb0468daa2d292d2479afc15 | eeebc8e1e4545e32be9bad49c81217a2c3b06c9a | the same | fd2e5dc798987322b10d8248927ae68ad9889940 | 92c73fa2 |
+| Merge checked out (the log's "HEAD is now at") | 84f646d4, of 920f611d into 92c73fa2 | 18443c16, of eeebc8e1 into 92c73fa2 | 18443c16 | **4080684e, of fd2e5dc7 into 92c73fa2** | (main itself) |
+| Started / ended (UTC) | 00:45:25 / 03:15:41 | 10:58:05 / 13:04:21 | 14:14:29 / 16:23:04 | 19:57:12 / 22:14:53 | 28 Dec 12:03:47 |
+| Job `test` | 162151451797, failure | 162439276401, failure | 162551287309, failure | 162768861974, success | 161714179178, success |
+| Job `protocol-p0` | 162151451522, success | 162439275806, success | not run again (attempt 1's result carried) | 162768861449, success | success |
+| Job `production-hosted-ai-off` | skipped (pull request) | skipped | skipped | skipped | success |
+| Step that failed | 20, Playwright (composer experimental) | 20 | 20 | none | none |
+| Steps 21 to 24 (local-only build, isolation, local demonstration, real agent) | skipped | skipped | skipped | **ran, success** | ran, success |
+| Unit tests passed / skipped (files) | 4,886 / 3 (290) | 4,946 / 3 (291) | 4,946 / 3 (291) | 4,946 / 3 (291) | 4,691 / 3 (282) |
+| S3 interoperability | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4, 190/190 checks | 4 of 4 |
+| Page tests, main site | 109 passed, 4 skipped | 111, 4 | 111, 4 | 111, 4 | 109, 4 |
+| Page tests, public Composer | 294 | 294 | 294 | 294 | 294 |
+| Page tests, agent | 91 | 91 | 91 | 91 | 91 |
+| Page tests, experimental | **1 failed**, 2,310 passed, 5 skipped | **1 failed**, 2,317, 5 | **1 failed**, 2,317, 5 | **2,318 passed, 5 skipped** | 2,299, 5 |
+| Page tests, local demonstration | not run | not run | not run | 97 | 97 |
+| Page tests, real agent | not run | not run | not run | 10 | 10 |
+| Retry or flaky mentions in the test log | 0 | 0 | 0 | 0 | 0 |
+| Failure artifact (GitHub's digest = the archive's file) | 18111275931, 6,020 bytes, sha256:5f9f04c2… | 18145304666, 7,638 bytes, sha256:9520c645… | 18161319856, 7,432 bytes, sha256:2be89bb3… | none (the upload step was skipped) | none |
+
+## The three failures
+
+1. Run 52419476652, attempt 1. `[composer-experimental] e2e/composer-a6-3b-tabs.spec.ts:121:3`, "R8, N4: same-name, repeated and simultaneous restores, of the same file and
+   of different files: a project each, with its own scope". `expect(locator).toBeVisible()` on `what-arrived`, 5000 ms, "element(s) not found", at `a6-3b.ts:77` from
+   `composer-a6-3b-tabs.spec.ts:133`. (The concurrent restore; corrected by 915ebc79.)
+2. Run 52505885283, attempt 1. `[composer-experimental-a2ui-1.0] e2e/composer-v6d.spec.ts:102:3`, "13 and 26: Ask again keeps keyboard focus while it asks, and says so".
+   `expect(received).toContain("Checking… (unavailable)")`, received `["Ask again"]`, at line 131. (RO-2; its test corrected by fd2e5dc7.)
+3. Run 52505885283, attempt 2. `[composer-experimental-a2ui-1.0] e2e/composer-confirmations.spec.ts:142:5`, "Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2,
+   AC12): tapped again and again wherever it is in what is seen". `expect(tried).toBeGreaterThanOrEqual(6)`, received 0, at line 229. (Q2; its set-up corrected by 70b9ed31.)
+
+## The passing run's steps (jobs API, job 162768861974)
+
+1 Set up job; 2 checkout; 3 pnpm; 4 node; 5 frozen-lockfile install; 6 contract gates; 7 sync check; 8 drift check; 9 unit tests; 10 type checks; 11 static export;
+12 browser cache; 13 Playwright install; 14 S3 interop; 15 Playwright (main site); 16 Composer static export; 17 Playwright (public Composer); 18 Playwright (agent);
+19 experimental export; 20 Playwright (experimental); 21 local-only export; 22 isolation; 23 Playwright (local demonstration); 24 Playwright (real agent): **all success**.
+25 "Upload what the failing page tests wrote": skipped, as it is whenever nothing failed. Post steps: success. No step is missing against main's run, and
+`.github/workflows/ci.yml` is byte-identical on main and the candidate.
+
+## Counts against main, and between attempts
+
+Nothing went down and no skip was added. Unit tests: 4,691 on main, 4,946 on the candidate: block-bench 305 to 422, composer 2,508 to 2,646, every other package the same;
+the 3 skipped are the authority's, as on main. Main site: 109 to 111, the two tests of the new `e2e/usefulness-sheet.spec.ts`, which that configuration's pattern also
+matches (they run in the experimental step too). Experimental: 2,304 tests on main (2,299 and 5 skipped), 2,316 at 920f611d, 2,323 at eeebc8e1 and at fd2e5dc7 (2,318 and 5 skipped).
+The candidate's records (A7-CORRECTIONS.md, section 7) give 4,942 unit tests with the interoperability tests apart, and 2,318 experimental page tests with 5 skipped: both equal CI's.
+
+## The logs and artifacts, GitHub's against the archive's
+
+| GitHub (downloaded now) | bytes | SHA-256 | The archive's file | Same bytes |
+|---|---|---|---|---|
+| job 162151451797 log | 426,967 | c1c899c1…cfde27 | run-52419476652-attempt-1/test-job.log | yes |
+| job 162151451522 log | 38,640 | 236c8d6c…ef6f9e2 | run-52419476652-attempt-1/protocol-p0-job.log | yes |
+| job 162439276401 log | 360,274 | eddc8b26…8ce357 | run-52505885283-attempt-1/job-test.log | yes |
+| job 162439275806 log | 37,701 | b3e3b38a…6c5d98 | run-52505885283-attempt-1/job-protocol-p0.log | yes |
+| job 162551287309 log | 373,621 | 5f6c5d47…486568d | run-52505885283-attempt-2/job-test.log | yes |
+| job 162768861974 log | 388,478 | 25e0bd5f…e75c2d4 | run-52601665076-attempt-1/log-test.txt | yes |
+| job 162768861449 log | 38,444 | c03be2e2…c23aba | run-52601665076-attempt-1/log-protocol-p0.txt | yes |
+| artifact 18111275931 | 6,020 | GitHub's digest 5f9f04c2…841724 | run-52419476652-attempt-1/playwright-test-results.zip | yes (the file's SHA-256 is the digest) |
+| artifact 18145304666 | 7,638 | 9520c645…5c111e | run-52505885283-attempt-1/playwright-test-results.zip | yes |
+| artifact 18161319856 | 7,432 | 2be89bb3…a1ae66 | run-52505885283-attempt-2/playwright-test-results.zip | yes |
+
+The artifacts' bodies were not downloaded again here; each archive file was hashed and compared with the digest GitHub's API reports. The three artifacts expire on GitHub
+seven days after their runs. Kept beside this file: `api/` (the API's answers) and `logs/` (the job logs as served), with main's run for comparison.

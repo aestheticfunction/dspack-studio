@@ -1,0 +1,858 @@
+$ pnpm --filter composer test   (candidate fd2e5dc7, clean worktree)
+
+> composer@0.1.0 test /tmp/claude-0/s/895082739755/scratchpad/wt-integrity/apps/composer
+> node scripts/demo-assets.mjs && vitest run --passWithNoTests
+
+[composer reference:shadcn] emit.shadcn.json: 27 components, 14 surfaces, 381 findings
+[composer reference:astryx] emit.astryx.json: 12 components, 6 surfaces, 49 findings
+
+ RUN  v3.2.7 /tmp/claude-0/s/895082739755/scratchpad/wt-integrity/apps/composer
+
+ ✓ worker/propose.test.mjs (65 tests) 903ms
+stderr | experimental/workspace/data-fields.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/conversion.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/data-fields.test.ts (40 tests) 22889ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 0.9.1: declare, bind, and the example's value is what is drawn  2290ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > astryx, A2UI 1.0: declare, bind, and the example's value is what is drawn  1820ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 0.9.1: declare, bind, and the example's value is what is drawn  2821ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > shadcn, A2UI 1.0: declare, bind, and the example's value is what is drawn  2226ms
+   ✓ A3 to A4: a kept screen's fixed text bound to a declared data field > two fields are declared and bound independently, and binding one clears nothing else in the list  635ms
+   ✓ numbers, and true or false > a number shown as text is written with the template language's own joining, and drawn as its digits  301ms
+   ✓ numbers, and true or false > a true-or-false field is declared and kept in examples, but is not offered as text, and binding it to text is refused  385ms
+   ✓ removing a data field > a field something shows is refused, naming what shows it and where to change it; the draft and its examples are untouched  373ms
+   ✓ removing a data field > a draft that already holds a reference naming nothing is not held to it by other edits, and the list names it  302ms
+   ✓ repeating a row for each item of a list > astryx, A2UI 0.9.1: a kept screen's badge is repeated for a declared list and bound to each item's fields  405ms
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > rows written one by one are read from the template: said with what can be done, and gone once a list supplies them  705ms
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > an example whose values no longer fit the declared fields is said under checks and approval, not as authoring  356ms
+   ✓ what is left to author, read from the draft (A3.md section 20.7) > a draft with more than one state still has its data fields read, in every state, and says what the list no longer covers  305ms
+   ✓ governance: drafts only, the same checks, and approval that never carries over > an approved version is never changed; a new draft from it takes the field, and needs its own check and approval  467ms
+   ✓ governance: drafts only, the same checks, and approval that never carries over > where it came from is a note that data authoring does not touch, and the screen it was made from is not changed  391ms
+   ✓ A4 to A5: what an agent's side reads is the existing description and the existing host > a declared field is in the existing description, and the same data draws the same surface through the governed host  354ms
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > astryx, A2UI 0.9.1: optional text joined with fixed text, and an optional number shown alone, without and with a value  518ms
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > astryx, A2UI 1.0: optional text joined with fixed text, and an optional number shown alone, without and with a value  467ms
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > shadcn, A2UI 0.9.1: optional text joined with fixed text, and an optional number shown alone, without and with a value  471ms
+   ✓ A4 review S2: an optional field that a text needs is said where it is chosen, in the list and under checks > shadcn, A2UI 1.0: optional text joined with fixed text, and an optional number shown alone, without and with a value  648ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > A2UI 0.9.1: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it  442ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > A2UI 1.0: a repeat over no items draws without the venue, and is not named; with an item it is refused and named; a venue draws it  762ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > each example is read for itself: the one with items and no venue is named, the one with no items is not  751ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > a branch not taken does not need its value; the branch taken is refused and named, traced to its text  728ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > a refusal for another field's value is named for that field alone, never for a value left out of a use not drawn  323ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > an optional number shown alone draws a zero, and is named only where it has no value  398ms
+   ✓ A4 corrections review SF1: an example is named as unable to be drawn only where its expansion was refused for that value > the general guidance says a value is needed where the text is drawn, not that every example or use without one is refused  595ms
+   ✓ A4 review O3: stopping a repeat without losing the element, with the controls that exist > a list a repeat still reads says how to undo the repeat, and after a reload how to take the element out and remove the empty repeat  636ms
+ ✓ experimental/blocks-runtime.test.ts (60 tests) 6789ms
+   ✓ blockContext: eligibility at the real seams > a reference project on its unedited base, in the browser, is offered every usable block  396ms
+   ✓ runHostedBlockBuild, hosted, against the real pipeline > expanded: one block POST with maxCalls 1, attempt 0 is the expansion, the run passes, the trace rides the thread after RUN_STARTED  826ms
+   ✓ runHostedBlockBuild, hosted, against the real pipeline > two invalid calls: fallback with the remaining budget, at most 3 POSTs in all  616ms
+   ✓ runHostedBlockBuild, hosted, against the real pipeline > a switch runs today's primitive refinement under the budget, with a trace that says so and no block POST  401ms
+   ✓ runHostedBlockBuild, scripted > the scripted block script expands with no fetch at all, and every call is recorded as reaching no model  941ms
+   ✓ named calls only (Phase 2 plan, §5) > a hosted block call asks for the named call, and its trace says named  562ms
+   ✓ named calls only (Phase 2 plan, §5) > a scripted block run is named too  490ms
+   ✓ the beta's Catalog export carries the action manifest (docs/blocks/HOST-ACTIONS.md) > adds the manifest before exportedAt and changes nothing else; the accepted block surface binds, the reference's own examples bind nothing  401ms
+   ✓ the beta's Catalog export carries the action manifest (docs/blocks/HOST-ACTIONS.md) > an accepted surface edited afterwards: the manifest is recomputed from its messages, with no binding and the new action undeclared  541ms
+   ✓ the beta's Catalog export carries the action manifest (docs/blocks/HOST-ACTIONS.md) > forged provenance on a reference example grants nothing  480ms
+   ✓ the beta's Catalog export carries the action manifest (docs/blocks/HOST-ACTIONS.md) > no provenance at all: every surface is listed, and none binds  569ms
+ ❯ experimental/workspace/conversion.test.ts (37 tests | 4 failed) 52328ms
+   × the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 0.9.1 5556ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 1.0  4365ms
+   × the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 0.9.1 5530ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   × the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 1.0 5224ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > a genuine typed input, from Astryx: declared, bound and limited by the conversion  2820ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn/ui's delete-project screen (A3-I = I1): no typed input, the text field listed as not sent, nothing declared for parts without an id  494ms
+   × the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > every control the emission draws is either declared or said: nothing a person can type into or switch is passed over 6169ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ refusals read from the real emission and the canvas's own drawing rule > an action inside a part the wireframe does not draw: refused, naming the part  1445ms
+   ✓ refusals read from the real emission and the canvas's own drawing rule > the packaged Tabs screen is refused for its shared ids, and the screen is not touched  432ms
+   ✓ refusals read from the real emission and the canvas's own drawing rule > two buttons under one id, both sending an action: refused, though the design system's rules pass  405ms
+   ✓ refusals read from the real emission and the canvas's own drawing rule > a declared casualty is refused as not passing the rules now; a block-built screen is sent to “From a block”  807ms
+   ✓ the draft is what the editor's own mechanisms make > the id a blank composition of that name gets, the names declaring each field gives, and the editor's own action declarations  4108ms
+   ✓ the draft is what the editor's own mechanisms make > an AlertDialog with an id is declared as inserting a confirmation dialog declares it: consequential  437ms
+   ✓ the device record of a conversion (CONVERSION.md section 4) > names the composition, the screen, the project, the date and the surface's digest in a definition hash's form  708ms
+   ✓ the device record of a conversion (CONVERSION.md section 4) > carries the screen's own A1 source apart from the screen's identity: a copy of an example, as it was  951ms
+   ✓ the device record of a conversion (CONVERSION.md section 4) > is stored with its draft under the project, and read back with it  303ms
+   ✓ the device record of a conversion (CONVERSION.md section 4) > is validated field by field: unknown fields, another digest form, a bad date or a second record of one composition are refused 1ms
+   ✓ the device record of a conversion (CONVERSION.md section 4) > a malformed record is ignored, never trusted, and preserved once before anything overwrites it  1088ms
+   ✓ the draft and its record are written together or not at all > planning writes nothing at all: Cancel leaves the project as it was 278ms
+   ✓ the draft and its record are written together or not at all > when the draft cannot be written, the record is put back and nothing is made  519ms
+   ✓ the draft and its record are written together or not at all > when the record cannot be written, no draft is made  330ms
+   ✓ the draft and its record are written together or not at all > when storage cannot be used, nothing is made and the designer is told  466ms
+   ✓ the draft and its record are written together or not at all > refuses a second composition of one id, and a record that names another draft  475ms
+   ✓ the draft and its record are written together or not at all > converting the same screen again makes a second draft with its own id and its own record  641ms
+   ✓ the draft and its record are written together or not at all > discarding the draft before any approval removes its record; an orphaned record is ignored and dropped by the next write  381ms
+   ✓ the source screen, afterwards (CONVERSION.md section 5) > is told as unchanged, changed or removed from its stored surface alone  664ms
+   ✓ the source screen, afterwards (CONVERSION.md section 5) > editing the composition does not touch the screen, and its record still names the surface as it was converted  539ms
+   ✓ governance: a conversion makes a draft and a note, and nothing else (CONVERSION.md sections 2 and 4) > writes no approval, no approved version, no check record and no authority record  402ms
+   ✓ governance: a conversion makes a draft and a note, and nothing else (CONVERSION.md sections 2 and 4) > leaves an approved version and its check record byte-identical  783ms
+   ✓ governance: a conversion makes a draft and a note, and nothing else (CONVERSION.md sections 2 and 4) > a converted draft is not something an agent can use, and cannot be approved without its own passing check 287ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > opening it reads and writes nothing; making it stores the draft and names the screen it came from  865ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > opened again for the same screen, it names the one already made, and another gets its own name and id  1869ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > a refused screen gives the reasons in words and makes nothing  875ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > a malformed conversions record lists nothing for a screen  912ms
+   ✓ what a converted draft still leaves to its designer, read from the draft as it stands (its Inspector) > says, for the draft as made, what the dialog said was left  756ms
+   ✓ what a converted draft still leaves to its designer, read from the draft as it stands (its Inspector) > stops listing what the designer has resolved: a limit changed, a typed value an action now sends 214ms
+   ✓ what a converted draft still leaves to its designer, read from the draft as it stands (its Inspector) > says nothing this way for an approved version; once the draft has a second state, lists its data only and says what it leaves out (A4) 164ms
+ ✓ lib/experimental-deploy.test.mjs (112 tests) 980ms
+   ✓ the configs > the committed default and experimental configs pass  379ms
+ ✓ experimental/workspace/session.test.ts (50 tests) 14814ms
+   ✓ declared-phrase matching (T1, decision J1) > returns what was not read, and the agent says it was not read  713ms
+   ✓ read-only preflight (T2) > before a run: whether it can start, which composition blocks it and why, and where to fix it; records nothing  730ms
+   ✓ the hotel journey, through one governed host > search, results and confirmation: discovery chooses each exact version; typed values are validated with their labels; the data chooses each state  519ms
+   ✓ the hotel journey, through one governed host > governed refusal and empty results: one hotel is refused by the rule in the agent's words; none shows the empty state  564ms
+   ✓ the hotel journey, through one governed host > unexpected next data: shown as the data chooses, never as the intent says, compared with the intent, and said  813ms
+   ✓ private values after accepted use (T6, decision J6) > accepted, then the next screen refused: the same step is shown again through the host, the private value dropped, the rest kept  416ms
+   ✓ private values after accepted use (T6, decision J6) > a validation refusal before acceptance keeps the screen, so the person can correct it  686ms
+   ✓ private values after accepted use (T6, decision J6) > a screen that stops being usable is remounted: withdrawn, waiting and completed screens get a new epoch and an inactive kind  509ms
+   ✓ consequential actions, synthetic outcomes only > confirmed, pending, then succeeded: a completed record with the task's outcome; the negative tests go through the host and are refused  797ms
+   ✓ consequential actions, synthetic outcomes only > a failed outcome: you can try again, on a new screen with a new key  537ms
+   ✓ consequential actions, synthetic outcomes only > an unknown outcome waits and is reconciled; a pending one survives a reload settle-only and refuses a second reservation  1154ms
+   ✓ authorization throughout the session > withdrawal after discovery and initial resolution, while the screen is shown: nothing on it runs, and nothing replaces it  482ms
+   ✓ authorization throughout the session > a withdrawal while the canvas shows a screen applies as soon as the session is told, before anything is pressed  521ms
+   ✓ authorization throughout the session > a withdrawal while the tool runs or the next screen is prepared: that screen is never exposed  466ms
+   ✓ authorization throughout the session > stale authorization after a restoration elsewhere: this tab's approval predates it, so the session refuses  695ms
+   ✓ authorization throughout the session > a withdrawal while a reservation is pending: nothing new runs, and the commitment can still be reconciled  512ms
+   ✓ authorization throughout the session > an unavailable authority refuses new actions  441ms
+   ✓ what the agent says (T12) > across every path, no agent message names a key, a surface, a generation, a tool function or a camel-case identifier  3062ms
+   ✓ sensitive data > a private value typed into the journey appears in no record, trace, agent message or stored entry  308ms
+   ✓ sensitive data > the renderer's own action message, field by field (P2b review N6): a private value outside context is refused and kept nowhere; one in context reaches the step once  355ms
+ ✓ experimental/portability/a6-3b-restore.test.ts (77 tests) 8466ms
+ ❯ worker/pilot/test/pilot.test.mjs (67 tests | 1 failed) 111114ms
+   ✓ H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called  1101ms
+   ✓ H-1: only a person Access vouches for > authorization: a verified person with no session is refused  635ms
+   ✓ H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted  809ms
+   ✓ H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing  624ms
+   ✓ H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act  448ms
+   ✓ H-2: on only until a time > expiry: the switch without an exact, near, future end time is off  4064ms
+   ✓ H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner  1036ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it  3612ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again  1807ms
+   ✓ revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back  2116ms
+   ✓ revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself  4350ms
+   ✓ revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself  4876ms
+   ✓ revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback  1999ms
+   ✓ revocation and rollback: what ended stays ended > revocation: ending the pilot is final  1192ms
+   ✓ revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session  1918ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing the ledger holds when the version that was on is restored inside its window  4328ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it needs no other version: the one that is on is off from then  891ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it covers the version it is asked on, also where Cloudflare's clock runs ahead of the ledger's  1805ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing one session by its code shuts nothing else down  1016ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: only a version uploaded after it counts; one uploaded at that very moment does not  3112ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open  18422ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded  1103ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off  3437ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it  970ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse  1692ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a request still running on a version from before it reserves nothing, though it was let in  749ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: no new call is reserved, and one already sent is still settled at its cost  392ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation  781ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself  1346ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: Cloudflare's own kind of version-metadata binding is read by the Worker and by the ledger  367ms
+   ✓ H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not 253ms
+   ✓ H-4: every limit, before the call > session budget: also bounds one person's day, across sessions 299ms
+   ✓ H-4: every limit, before the call > participant budget: over all their sessions  364ms
+   ✓ H-4: every limit, before the call > day budget: everyone's, and it starts again the next day  476ms
+   ✓ H-4: every limit, before the call > total budget: everyone's, for the whole pilot 280ms
+   ✓ H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit  713ms
+   ✓ H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing  469ms
+   ✓ H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent  347ms
+   ✓ H-4: every limit, before the call > a request that is not text alone has no bound, and is refused  321ms
+   ✓ H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone  536ms
+   ✓ H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit  473ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart  514ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart  465ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart  516ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart  652ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart  517ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart  574ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart  758ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart  883ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart  1075ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart  1204ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing  2135ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held  2068ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed  1852ms
+   ✓ provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again  673ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens  959ms
+   × reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named 5158ms
+     → Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none  4074ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost  964ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding  898ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one  2490ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees  1049ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another  861ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row  3222ms
+   ✓ what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged  638ms
+   ✓ what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log  855ms
+   ✓ what is sent, and what is kept > H-5: the page is told what this person can use, and why not  522ms
+ ✓ experimental/workspace/a6-3a-promotion-safety.test.ts (98 tests) 85695ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  2150ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  2571ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  2236ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  2038ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  1534ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  1281ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  737ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  793ms
+   ✓ N17 · astryx at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  575ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  707ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  473ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  486ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  428ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  378ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  440ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  516ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  539ms
+   ✓ N17 · astryx at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  523ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  455ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  506ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  490ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  584ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  565ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  594ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  519ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  539ms
+   ✓ N17 · shadcn at A2UI 0.9.1: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  498ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block available: the block's own items block (unchanged)  525ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record, block unavailable: the block's own items block (unchanged)  482ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > invalid JSON: every composition is blocked, nothing is written  537ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > unknown record fields (as a newer build would write): every composition is blocked, nothing is written  448ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > truncated record: every composition is blocked, nothing is written  398ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > incompatible envelope (version 2): every composition is blocked, nothing is written  437ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > storage access unavailable (its read throws): every composition is blocked, nothing is written  565ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > genuinely absent record: behaves as never promoted (unchanged)  619ms
+   ✓ N17 · shadcn at A2UI 1.0: the nine states against the gate and the real approval > valid record without the composition's entry: behaves as never promoted (unchanged)  642ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  385ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  390ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  457ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  545ms
+   ✓ N19 · astryx at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  907ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents  336ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  971ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1062ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1013ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1138ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  748ms
+   ✓ N19 · astryx at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  1541ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents  415ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1348ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1522ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  2036ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1807ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  2068ms
+   ✓ N19 · shadcn at A2UI 0.9.1: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  4892ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > control: with a valid record both finalized versions a person approved are usable by agents  947ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > invalid JSON: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1942ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > unknown record fields (as a newer build would write): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  2321ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > truncated record: nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1322ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > incompatible envelope (version 2): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1137ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > storage access unavailable (its read throws): nothing in the project is offered to agents, approved versions included; authorization and resolution refuse; every record is intact; normal eligibility returns once it reads  1299ms
+   ✓ N19 · shadcn at A2UI 1.0: agents, approved versions, records and recovery > other projects and the Sample are unaffected by one project's unreadable record  2366ms
+   ✓ the Sample's own promotions record > unreadable: versions made on this device are blocked; the packaged versions, which promotion never makes, are unaffected  1700ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again  889ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again  1018ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again  1140ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again  1482ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > astryx, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again  1424ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, invalid JSON after the library loaded: approval, discovery, authorization and resolution read the record again  1227ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, unknown record fields (as a newer build would write) after the library loaded: approval, discovery, authorization and resolution read the record again  1299ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, truncated record after the library loaded: approval, discovery, authorization and resolution read the record again  834ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, incompatible envelope (version 2) after the library loaded: approval, discovery, authorization and resolution read the record again  903ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > shadcn, storage access unavailable (its read throws) after the library loaded: approval, discovery, authorization and resolution read the record again  819ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > the record changes during an approval, after its gate was evaluated and before the version is written: nothing is approved  518ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: a library loaded while the record was unreadable is not stuck: once it reads, the existing rules decide  470ms
+   ✓ F · the freshness boundary: what a library or discovery view loaded is not authoritative indefinitely > control: provenance this library knew is not forgotten because another tab's record no longer lists it  395ms
+   ✓ N18 · promote does not replace a record it could not read > keeps what another tab promoted since this library loaded  336ms
+   ✓ N18+ · no partial mutation, and what a session without device storage keeps > a discard whose draft removal cannot be stored keeps the provenance: after a reload the draft is back, still blocked, and cannot be approved  1062ms
+ ✓ experimental/portability/a6-2-integrity-limits.test.ts (44 tests) 3953ms
+   ✓ A6.2-D1 limitation: whole-item deletion is not detected (it may be accidental) > an item removed from a file that still parses: one composition fewer, nothing refused, nothing said  314ms
+   ✓ SF-1 positive controls: legitimate copies are still accepted, and arrive as the file holds them > respellings the hash form does not see: indentation, escapes and number spellings outside and inside string values; planned the same  370ms
+ ✓ experimental/workspace/a6-3a-corrections.test.ts (38 tests) 23316ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload  2586ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload  2776ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > astryx · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload  1541ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload  1797ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload  2553ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload  1801ms
+   ✓ F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2) > shadcn · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard  524ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored  1258ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > astryx · discard keeps the entry while a version of the composition is still stored (another tab finalized it)  475ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · this tab and the stored record name different blocks for X: promote and discard refuse, nothing is written; the gate holds X; a reload reads what is stored  900ms
+   ✓ F-1 · provenance that cannot be established is never chosen silently, and is not removed while its composition is stored > shadcn · discard keeps the entry while a version of the composition is still stored (another tab finalized it)  458ms
+   ✓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > astryx · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval  524ms
+   ✓ L-4 · an ordinary edit from a stale workspace does not store a block-made draft without its provenance (the review's B8 S3) > shadcn · the same for every ordinary write that would store X again: an edit of another draft, a new draft, an approval  403ms
+   ✓ M8 · an own project's versions are this device's whatever its origin map says (focused regression) > astryx · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved  485ms
+   ✓ M8 · an own project's versions are this device's whatever its origin map says (focused regression) > shadcn · record unreadable: with the origin map forged to "packaged", and emptied, every version is held and the draft is not approved  581ms
+   ✓ the connected browser fixture > is exactly what the real writers store in the Sample (A6_3A_WRITE_FIXTURE=1 writes it)  609ms
+ ✓ app/hosted-build.test.ts (47 tests) 1049ms
+   ✓ the real call sites send the Phase 0 request bytes > shadcn-v3: streamHostedBuild posts exactly the generation goldens, fresh and refine  329ms
+ ✓ experimental/workspace/l2-in-flight.test.ts (84 tests) 55440ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them  1002ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before  1523ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  1221ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  1622ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A1b (AC-1) promoted: the record changes right after the gate read it so that it names another block for this composition: that call refuses with the gate's reason  1290ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  913ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  1423ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized  836ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized  1131ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized  2187ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing  1249ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering  828ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R1 (AC-5) promoted: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering  736ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R2 (AC-5) ordinary: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason  481ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason  567ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged  552ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)  499ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > S1 (AC-5, a caller): the simulated agent's resolution is refused when its version is withdrawn while the host renders  527ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads  753ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  983ms
+   ✓ L-2 · astryx at A2UI 0.9.1 > R7 (L2-RD-7): an authority read that throws at a confirmation rejects the call, at authorizeReference and at resolve's second authorization, as a throw at the first read always has; readable again, it authorizes and resolves  497ms
+   ✓ L-2 · astryx at A2UI 1.0 > C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them  327ms
+   ✓ L-2 · astryx at A2UI 1.0 > R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before  408ms
+   ✓ L-2 · astryx at A2UI 1.0 > A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  600ms
+   ✓ L-2 · astryx at A2UI 1.0 > A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  775ms
+   ✓ L-2 · astryx at A2UI 1.0 > A1b (AC-1) promoted: the record changes right after the gate read it so that it names another block for this composition: that call refuses with the gate's reason  444ms
+   ✓ L-2 · astryx at A2UI 1.0 > A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  569ms
+   ✓ L-2 · astryx at A2UI 1.0 > A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  484ms
+   ✓ L-2 · astryx at A2UI 1.0 > A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized  671ms
+   ✓ L-2 · astryx at A2UI 1.0 > A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized  1043ms
+   ✓ L-2 · astryx at A2UI 1.0 > A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized  1025ms
+   ✓ L-2 · astryx at A2UI 1.0 > A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing  808ms
+   ✓ L-2 · astryx at A2UI 1.0 > R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering  386ms
+   ✓ L-2 · astryx at A2UI 1.0 > R1 (AC-5) promoted: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering  600ms
+   ✓ L-2 · astryx at A2UI 1.0 > R2 (AC-5) ordinary: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason  746ms
+   ✓ L-2 · astryx at A2UI 1.0 > R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason  616ms
+   ✓ L-2 · astryx at A2UI 1.0 > R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged  588ms
+   ✓ L-2 · astryx at A2UI 1.0 > R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)  634ms
+   ✓ L-2 · astryx at A2UI 1.0 > S1 (AC-5, a caller): the simulated agent's resolution is refused when its version is withdrawn while the host renders  555ms
+   ✓ L-2 · astryx at A2UI 1.0 > G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads  1007ms
+   ✓ L-2 · astryx at A2UI 1.0 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  822ms
+   ✓ L-2 · astryx at A2UI 1.0 > R7 (L2-RD-7): an authority read that throws at a confirmation rejects the call, at authorizeReference and at resolve's second authorization, as a throw at the first read always has; readable again, it authorizes and resolves  538ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them  313ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before  326ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A1a (AC-1) ordinary: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  604ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  772ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A1b (AC-1) promoted: the record changes right after the gate read it so that it names another block for this composition: that call refuses with the gate's reason  704ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  534ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  470ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A3a (AC-3) control: another version's approval is recorded right after the call read the authority: it is still authorized  400ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A3b (AC-3) control: the other finalized version is withdrawn right after the call read the authority: this one is still authorized  514ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized  1482ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing  654ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R1 (AC-5) ordinary: a withdrawal commits while the governed host renders: resolve refuses as withdrawn and returns no rendering  308ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R2 (AC-5) promoted: the block information becomes unreadable while the governed host renders: resolve refuses with the gate's reason  394ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R3 (AC-6) control: another version's approval and another composition's entry change while the host renders: the rendering is returned, unchanged  310ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R5 (AC-6): a rendering the host refuses, during which the version is withdrawn as rendering begins, is reported as ineligible (session.ts's order)  365ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads  722ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  748ms
+   ✓ L-2 · shadcn at A2UI 0.9.1 > R7 (L2-RD-7): an authority read that throws at a confirmation rejects the call, at authorizeReference and at resolve's second authorization, as a throw at the first read always has; readable again, it authorizes and resolves  315ms
+   ✓ L-2 · shadcn at A2UI 1.0 > C0 control: with no change, both versions are authorized and resolve to exactly what the governed host renders for them  333ms
+   ✓ L-2 · shadcn at A2UI 1.0 > R4 control: a rendering the governed host refuses (a state the composition does not have), with no change, is reported as before  312ms
+   ✓ L-2 · shadcn at A2UI 1.0 > A1a (AC-1) promoted: the block information becomes unreadable right after the gate read it: that call refuses; only the damage changed; it authorizes again once it reads  345ms
+   ✓ L-2 · shadcn at A2UI 1.0 > A1b (AC-1) promoted: the record changes right after the gate read it so that it names another block for this composition: that call refuses with the gate's reason  411ms
+   ✓ L-2 · shadcn at A2UI 1.0 > A2 (AC-2) ordinary: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  370ms
+   ✓ L-2 · shadcn at A2UI 1.0 > A2 (AC-2) promoted: a withdrawal commits in the authority right after the call read it: that call refuses as withdrawn; the record holds only the withdrawal; the existing rules decide after a restoration  317ms
+   ✓ L-2 · shadcn at A2UI 1.0 > A3c (AC-3) control: another composition's entry is added to the block information right after the gate read it: both versions are still authorized  773ms
+   ✓ L-2 · shadcn at A2UI 1.0 > A4 (AC-4): the authority changes after every read in the call (approvals elsewhere): it refuses, says why, ends, and writes nothing  328ms
+   ✓ L-2 · shadcn at A2UI 1.0 > G1 (AC-1, L2-RD-1): the block information becomes unreadable while the confirming authority read is in flight: the gate is confirmed after that read, so the call refuses with the gate's reason; a change elsewhere then does not refuse; it authorizes again once it reads  712ms
+   ✓ L-2 · shadcn at A2UI 1.0 > R6 (AC-5, L2-RD-4): resolve authorizes again only once the rendering has finished: nothing more is read while the host renders; a withdrawal committed then is refused; with no change the held rendering is returned  621ms
+   ✓ L-2 · shadcn at A2UI 1.0 > R7 (L2-RD-7): an authority read that throws at a confirmation rejects the call, at authorizeReference and at resolve's second authorization, as a throw at the first read always has; readable again, it authorizes and resolves  594ms
+stderr | experimental/workspace/simulation-lifecycle.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/project-agents.test.ts (23 tests) 9637ms
+   ✓ A5: what an agent finds, in words > says the agent-facing description and nothing more: kinds, required, states and actions; no example values  740ms
+   ✓ A5: an own project's discovery > Astryx: a draft is excluded for being a draft; once approved at the A2UI version in use, the exact version is eligible  899ms
+   ✓ A5: an own project's discovery > shadcn/ui: the same, with its own binding; an unused data field is not a reason  729ms
+   ✓ A5: an own project's discovery > an approval at A2UI 0.9.1 does not make it eligible at 1.0, and the other way round (wrong-protocol approval)  2898ms
+   ✓ A5: an own project's discovery > several eligible compositions are all listed; another project's are not, even on the same device  1739ms
+   ✓ A5: an own project's discovery > a withdrawal is reflected on the next evaluation; the exact reference is refused, and no other version is used  827ms
+   ✓ A5: resolving an exact version with declared data, through the governed host > valid data is drawn; a populated and an empty list both draw; nothing about the approvals or the definitions changes  818ms
+   ✓ A5: resolving an exact version with declared data, through the governed host > schema-valid data that the expander cannot draw, and data that does not fit, are refused with their stage  973ms
+stderr | experimental/workspace/conversion-corrections.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/tasks.test.ts (21 tests) 22699ms
+   ✓ the planner interface > a planner that proposes an undeclared step or a version the catalog does not hold is refused in a real run  1730ms
+   ✓ Convert an estimate to a project, through the governed host > fresh device: the packaged compositions are drafts, so the task cannot run; nothing is used in their place  378ms
+   ✓ Convert an estimate to a project, through the governed host > a successful conversion: approved estimate reviewed, project configured, conversion confirmed and created; completed from evidence  1365ms
+   ✓ Convert an estimate to a project, through the governed host > an estimate that is not approved, or already converted, cannot be converted: the precondition is recorded and the task does not proceed  1444ms
+   ✓ Convert an estimate to a project, through the governed host > missing or invalid configuration: required fields refused by the host; a past date or an existing name refused by the tool  759ms
+   ✓ Convert an estimate to a project, through the governed host > unexpected and unacceptable lookup data: shown as the data decides, or refused by the composition's own rules  1440ms
+   ✓ Convert an estimate to a project, through the governed host > cancellation before commitment: nothing is committed, the screen becomes a record, and the task reads cancelled  2053ms
+   ✓ Convert an estimate to a project, through the governed host > failed, pending and unknown outcomes: failed allows a new confirmation; pending and unknown wait; each reads as such  3869ms
+   ✓ Convert an estimate to a project, through the governed host > withdrawal mid-session: nothing new runs; a completed outcome stays completed after a later withdrawal  2085ms
+   ✓ completeness: no false positives > every composition passes its design checks, yet a success for a different estimate does not complete the task  1080ms
+   ✓ completeness: no false positives > a commitment recovered from an earlier run, settled in this one, is not this run's evidence  1750ms
+   ✓ completeness: no false positives > a run started midway: its synthetic prerequisites are shown, never counted  1890ms
+   ✓ completeness: no false positives > the hotel task completes only on its reservation's success, correlated to the chosen hotel  918ms
+   ✓ completeness: no false positives > the evaluator is read-only: evaluating changes nothing in the run or the trace  1247ms
+   ✓ no eligible composition for a capability step > the run stops at that step; the screen before it becomes a record; nothing is used in its place  664ms
+stderr | experimental/workspace/new-composition.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/conversion-corrections.test.ts (25 tests) 8907ms
+   ✓ S1: an action's line goes only when the draft's own declaration attaches > one button given an id and not declared: it is named as undeclared, and the checks line stays, as the check fails  761ms
+   ✓ S1: an action's line goes only when the draft's own declaration attaches > a confirmation given an id and not declared: still undeclared, and nothing says agents could run it after a review  376ms
+   ✓ S1: an action's line goes only when the draft's own declaration attaches > the checks line is there exactly when the governed check refuses the draft's actions  1273ms
+   ✓ S2: each typed field is told apart: not declared, not carried, or carried > a field left unsent on purpose stays said, and stays allowed: its checks pass and it can be approved  416ms
+   ✓ N5: a conversion record is its own project's > a record of this project is read and shown  380ms
+   ✓ N5: a conversion record is its own project's > a record naming another project, inside this project's storage, is not read, not shown and decides nothing  470ms
+   ✓ N5: a conversion record is its own project's > one screen and one composition id in two projects: each project reads only its own record, and a copied record is refused  733ms
+   ✓ N5: a conversion record is its own project's > after a reload the mismatched record is still not read; a later conversion here keeps it once and writes a valid record  768ms
+   ✓ N5: a conversion record is its own project's > whatever the record says, approval and eligibility are as they were  664ms
+ ✓ experimental/workspace/simulation-lifecycle.test.ts (21 tests) 15162ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 1. A's showing completes after B was chosen and drawn: it is set aside; B's surface, words and announcement stay  1092ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 2. A's showing completes after B was authorized but before B was drawn: set aside, and B's pending showing is still pending  1019ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 5. an older evaluation completing after a newer one changes nothing: the newer refusal and its reason stay (finding S1)  965ms
+   ✓ A5 corrections: a newer selection is never given an older result (B1) > 11. arrowing quickly to B and back to A: B's late answers change nothing, and A is shown once more for its new choosing  855ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 3. a showing authorized before a withdrawal and delivered after it is never drawn; the refusal stays  593ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > 4. withdrawn and restored while a showing is pending: the earlier result is not revived, and the restoration still needs a re-check here  582ms
+   ✓ A5 corrections: a withdrawal is never undone by an earlier request (B2) > an authority change while a showing is pending sets that showing aside, says so, and lets it be shown again  576ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 6. the authority cannot be read while checking: its standing is unknown, nothing is drawn, and checking again recovers  499ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 7. the authority cannot be read while showing: the showing ends, the earlier surface is not left as if its standing were known, and retrying recovers  585ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 8. an older showing's failure delivered during a newer, successful showing changes nothing  697ms
+   ✓ A5 corrections: failures end, are said, and can be retried (finding S2) > 9. an older showing delivered while a newer one is pending leaves the newer one pending  708ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 10. data changed while its showing is pending: the surface is the earlier data's, said to be, and a press on it says so  886ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > an action is explained against the drawn surface's own definition, only while it may be shown  550ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 12. leaving while a showing is pending: nothing is delivered to the closed simulation  508ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 13. a new simulation (an A2UI switch remounts it) is untouched by the earlier one's pending work  562ms
+   ✓ A5 corrections: what is drawn keeps its own reference, definition and data > 17 (O1). the lifecycle asks the authority only when chosen, revised or retried: no evaluation of its own otherwise  494ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 1. an evaluation pending when a showing's own authorization refuses it: delivered later, it changes nothing  467ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 2. an evaluation pending when a showing fails to read the authority: delivered later, the standing stays unknown  541ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 3. a stale showing's failure, delivered while a newer evaluation is pending, does not set that evaluation aside  598ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 4. after the refusal or the failure, a fresh evaluation still decides the standing through the governed path  1465ms
+   ✓ A5 N1: a showing's own refusal or failure is never undone by an older evaluation > 5. control: the governed host's ordinary expansion refusal is not an authorization refusal; a pending evaluation still applies  909ms
+ ✓ experimental/workspace/connected/model.test.ts (40 tests) 93ms
+ ✓ experimental/shell/journeys/model.test.ts (44 tests) 97ms
+stderr | experimental/workspace/a6-3a-r1.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/portability/a6-2-saver.test.ts (43 tests) 2034ms
+ ✓ experimental/portability/a6-2-validate.test.ts (89 tests) 617ms
+ ✓ experimental/workspace/connected/connection.test.ts (26 tests) 31ms
+ ✓ experimental/workspace/new-composition.test.ts (19 tests) 8737ms
+   ✓ a new composition (D1.3a) > can be honestly incomplete: a blank Astryx data-collection screen is refused by the rule, in its own words  1087ms
+   ✓ a new composition (D1.3a) > a blank shadcn preference screen passes shadcn's checks  1184ms
+   ✓ what each purpose asks for, and whether it can be completed here (D1.3a remediation, condition 1) > is truthful: a purpose offered as possible passes once what it needs is inserted, and one marked unavailable cannot be  1684ms
+   ✓ each design system's insert list (D1.3a, AC52) > every shadcn/ui insertable, placed in a blank composition, passes shadcn's checks  795ms
+   ✓ each design system's insert list (D1.3a, AC52) > draws each shadcn/ui control with the label the designer gave it, never silently dropping it  874ms
+   ✓ each design system's insert list (D1.3a, AC52) > says how each is drawn, from the registry the canvas uses: shadcn/ui's own renderers, or a wireframe  941ms
+   ✓ shadcn/ui text, editable in place (D1.3a remediation, condition 5) > an edit changes what is drawn, and keeps every id, binding and declaration  488ms
+   ✓ shadcn/ui text, editable in place (D1.3a remediation, condition 5) > adds an option beside an option, and only there  702ms
+   ✓ shadcn/ui text, editable in place (D1.3a remediation, condition 5) > an approved version's text cannot be edited: a change needs a new draft  753ms
+stderr | app/f2-build-pipeline.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/portability/a6-2-planner.test.ts (29 tests) 3921ms
+   ✓ A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > astryx: accepted, bound, nothing refused; each version's runtime identity is the saving side's  396ms
+   ✓ A6.2 F1, F2: a saved section plans back to the same definitions and the same runtime identities > shadcn: accepted, bound, nothing refused; each version's runtime identity is the saving side's  314ms
+   ✓ A6.2 F11, F20: design-system identity and packaged versions (A6.2-D3) > F11: a different upstream version or DSPack format alone is reported, not refused; one not stated says so  456ms
+   ✓ A6.2 F22, F12: the rest of the project, and the released A6a reader > F22: a twelve-step journey travels in flows, identical with and without the section  347ms
+stderr | experimental/workspace/a6-1-drafts.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ app/f2-build-pipeline.test.ts (28 tests) 4870ms
+   ✓ F2 through Build: the shipped delete confirmations > demo replay: the wrong first attempt is refused and repaired; what is kept declares destructive, is emitted destructive, gated at its own version, and drawn destructive  628ms
+   ✓ F2 through Build: the shipped delete confirmations > ex.delete-account-confirmation, proposed by a model: passes first time, and the request the model was sent states the property in the contract's own words  360ms
+   ✓ F2 through Build: the shipped delete confirmations > a scripted refinement of the kept confirmation passes and keeps its declared emphasis  301ms
+   ✓ F2 through Build: the six emphases > a confirm declared `default` is emitted and drawn primary; its label and action do not change  365ms
+   ✓ F2 through Build: the six emphases > a confirm declared `secondary` is emitted and drawn secondary; its label and action do not change  322ms
+   ✓ F2 through Build: the six emphases > a confirm declared `ghost` is emitted and drawn ghost; its label and action do not change  327ms
+   ✓ F2 through Build: the six emphases > six Buttons, one of each variant, on one screen: each is emitted as itself and drawn as six different buttons  356ms
+ ✓ experimental/workspace/a6-1-drafts.test.ts (27 tests) 2214ms
+   ✓ A6.1 G2, shadcn/ui project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)  914ms
+   ✓ A6.1 G2, Astryx project: a stored definition this build cannot open survives ordinary authoring > approving another draft keeps it (the drafts record) and keeps an unopenable finalized version (the versions record)  713ms
+ ✓ experimental/workspace/storage.test.ts (20 tests) 3212ms
+   ✓ what is never stored > after a real Library session with a synthetic sensitive value typed, storage holds no value, id, event or commitment  1256ms
+   ✓ approval records across sessions (Slice B) > a failed re-check leaves the last valid record; a passing one replaces only its own version  999ms
+   ✓ approval records across sessions (Slice B) > withApproval keeps one record per version  711ms
+ ✓ experimental/workspace/a6-3a-r1.test.ts (35 tests) 15658ms
+   ✓ R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > astryx · another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X  369ms
+   ✓ R-1 · New composition from a stale workspace does not store a block-made draft without its provenance > shadcn · another tab discards X; this tab makes a new composition: refused with reload guidance, nothing written; the receiving workspace after a reload holds no X  408ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X  340ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > astryx · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written  1363ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · another tab discards X; this tab stores a conversion: refused with reload guidance, neither the draft nor its record written; after a reload no X  383ms
+   ✓ R-1 · Convert a screen from a stale workspace does not store a block-made draft without its provenance > shadcn · Build's own flow (convert-run.ts): another tab's discard lands while it reads the project again and prepares: refused, nothing written  1181ms
+   ✓ every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > astryx · approveVersion (an approval): after another tab discards X with its entry, X is not stored without it, here or after a reload  1108ms
+   ✓ every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · approveVersion (an approval): after another tab discards X with its entry, X is not stored without it, here or after a reload  658ms
+   ✓ every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · discardDraftVersion (a discard of another block-made draft): after another tab discards X with its entry, X is not stored without it, here or after a reload  308ms
+   ✓ every drafts writer keeps the same invariant from a stale workspace (L-4 and R-1) > shadcn · promoteBlockDraft (a promotion): after another tab discards X with its entry, X is not stored without it, here or after a reload  331ms
+   ✓ controls · New composition and Convert a screen, as before > astryx · Build's own flow, current: the draft and its record are stored together, as before  786ms
+   ✓ controls · New composition and Convert a screen, as before > astryx · Build's own flow after another tab's discard (it reads the project again first): made, and X stays discarded  963ms
+   ✓ controls · New composition and Convert a screen, as before > shadcn · Build's own flow, current: the draft and its record are stored together, as before  1007ms
+   ✓ controls · New composition and Convert a screen, as before > shadcn · Build's own flow after another tab's discard (it reads the project again first): made, and X stays discarded  830ms
+ ✓ app/flows.test.ts (43 tests) 53ms
+ ✓ lib/pilot-deploy.test.mjs (42 tests) 3640ms
+   ✓ the operator's commands, against the pilot's Worker itself > open, a call, a reconciliation from the gateway's own rows, and close  752ms
+   ✓ the operator's commands, against the pilot's Worker itself > close shuts hosted AI down and reads it back; close with a code does not; and what was on is not on again  1220ms
+   ✓ the operator's commands, against the pilot's Worker itself > an unexplained row pauses the pilot, exits 1, and is cleared only by name  620ms
+   ✓ the operator's commands, against the pilot's Worker itself > someone else's sign-in, and a refusal, are errors  550ms
+ ✓ experimental/workspace/connected/agents.test.ts (31 tests) 48ms
+ ✓ experimental/portability/a6-3b-words.test.ts (108 tests) 81ms
+ ✓ experimental/portability/a6-3b-corrections.test.ts (23 tests) 3685ms
+   ✓ C1 (F-1): a restored project whose promotions record is missing is not saved as ready > astryx: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; the fallback is the screens-and-journeys file, with no compositions  731ms
+   ✓ C1 (F-1): a restored project whose promotions record is missing is not saved as ready > shadcn: held by the gate (RD-5), and Save a copy stops with A6.2's own stop; the fallback is the screens-and-journeys file, with no compositions  456ms
+   ✓ C3, C4, C5: the controls, unchanged by the correction > C3 astryx: a restored project with its record is saved as ready; the promotion travels; restored again, the draft is still held  360ms
+ ✓ experimental/workspace/p2b-review.test.ts (13 tests) 4638ms
+   ✓ N1: check evidence is kept per A2UI version, and versions coexist > checking at 1.0 keeps the 0.9.1 record; checking at 0.9.1 again replaces only the 0.9.1 one  481ms
+   ✓ agents need a person's approval for the A2UI version in use > packaged Hotel results v1 is approved for 0.9.1 only: eligible at 0.9.1; at 1.0 its passing check does not approve it  378ms
+   ✓ agents need a person's approval for the A2UI version in use > a person's approval at 1.0 is recorded with its identity and generation, and the 0.9.1 approval is untouched  400ms
+   ✓ withdrawal is composition-wide; restoration authorizes only its own A2UI version > withdrawn at 1.0: refused at both versions; restored at 1.0: eligible at 1.0 only, and 0.9.1 needs a person again  504ms
+ ✓ experimental/workspace/interaction.test.ts (9 tests) 2172ms
+   ✓ typed input > private means masked: marking a field private masks it in every state; the approved version's unmasked field blocks approval of its draft until masked  920ms
+   ✓ actions > a payload edit is previewed through the real pipeline: item k sends item k's value  567ms
+   ✓ actions > an invalid declaration that passes the loader is caught by the checks: items that cannot be told apart  320ms
+stderr | experimental/design-system/model.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/a6-1-f1.test.ts (11 tests) 5305ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > writes the kept version once, byte for byte, and the newly approved version as approved  942ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > a fresh load afterwards reports the kept version once, and opens the approved one  971ms
+   ✓ A6.1 F-1, the Sample: an approval, then a packaged draft discarded, in one session > repeating the sequence in a later session does not grow the record  1115ms
+   ✓ A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a record that already holds the kept version twice (written by the defect) is kept as stored: not repaired, not grown  401ms
+   ✓ A6.1 F-1: an identical definition is one definition; two differing definitions at one id and version are two > a kept version and a differing version this build opens, at the same id and version, are both kept, each once, exactly as stored  412ms
+   ✓ A6.1 F-1: once a build can open the kept version, the record does not keep it out > the Sample's record after the sequence, read where the kept definition fits (a shadcn/ui project), opens it  369ms
+   ✓ A6.1 F-1, control: a shadcn/ui project keeps its finalized version this build cannot open once > through an approval and a discard: the versions record holds it once, byte for byte  468ms
+   ✓ A6.1 F-1, control: an Astryx project keeps its finalized version this build cannot open once > through an approval and a discard: the versions record holds it once, byte for byte  478ms
+ ✓ experimental/confirm/place.test.ts (28 tests) 1210ms
+   ✓ clear of the pressed box > further than one tap, repeated, can reach (F-6)  1006ms
+ ✓ experimental/portability/a6-2-hash.test.ts (39 tests) 103ms
+ ✓ app/project-portability.test.ts (21 tests) 473ms
+ ✓ experimental/workspace/withdrawal.test.ts (13 tests) 5054ms
+   ✓ the race, failing-first > the old write lost a withdrawal: two tabs each wrote the localStorage record from their own copy  803ms
+   ✓ the race, failing-first > through the authority, the same interleaving keeps both, and concurrent withdrawals never overwrite each other  668ms
+   ✓ withdraw > if the withdrawal cannot be recorded, nothing is withdrawn: the record and the host stay in step  367ms
+   ✓ withdraw > applies only to the exact definition it names: another definition with the same id and version is not withdrawn  330ms
+   ✓ withdraw > only an approved version can be withdrawn  319ms
+   ✓ restore > needs a check that passes now; it removes exactly that withdrawal, keeps it in history, and authorizes the host again  390ms
+   ✓ restore > a failing check restores nothing; a restoration that cannot be recorded restores nothing  465ms
+   ✓ restore > a restoration never removes a newer withdrawal: compare and set on the withdrawal it saw  380ms
+   ✓ restore > a restoration in another tab does not authorize this tab: its approval predates the withdrawal, so it is stale until it checks here  371ms
+   ✓ the record > a version-1 record migrates conservatively: every entry stays withdrawn, ordered by generation  374ms
+ ✓ worker/operator-log.test.mjs (37 tests) 246ms
+ ✓ experimental/design-system/model.test.ts (19 tests) 11208ms
+   ✓ V6c: component states, from the project > shadcn/ui: 34 components, 17 drawn, 5 through their contents, 8 wireframes, 4 gaps  408ms
+   ✓ V6c: specimens > every specimen passes the emission gates and the rules for every screen, or says why it is not drawn  6223ms
+   ✓ V6c: specimens > a refused specimen says no specimen is shown, never that a component it can draw is not drawn  1311ms
+   ✓ V6c: specimens > an input is drawn with the field that names it, as its example has it  396ms
+   ✓ V6c: specimens > Astryx's Button: four variants, each carried to the catalog apart  351ms
+   ✓ V6c: rules and behaviour > behaviour: a field collects where a composition can take typed input from it, and otherwise can be typed into and no more (PA-3)  333ms
+ ✓ experimental/workspace/safeguards-findings.test.ts (9 tests) 3180ms
+   ✓ 1. legacy authorization migration > a migrated legacy withdrawal applies to its composition and version whatever the hash: a change in serialization cannot bypass it  584ms
+   ✓ 2. restoration ordering > restored elsewhere: a withdrawal and restoration in another tab while this tab's checks ran refuses, and needs fresh checks  650ms
+   ✓ 2. restoration ordering > the approval is bound to the generation the checks began under, never one observed after them  523ms
+   ✓ 3. exact definition identity > two tabs approving different definitions as the same version: the second is refused, not written over the first  506ms
+   ✓ 4. commitments across hosts > two independently created hosts (two tabs): an open commitment kept by one refuses a second in the other  537ms
+   ✓ 4. commitments across hosts > a kept key is never accepted again, and a terminal outcome is never overwritten by another host  335ms
+ ✓ experimental/workspace/discovery.test.ts (8 tests) 4441ms
+   ✓ discovery > returns exactly the eligible approved versions; drafts and Hotel search v1 (asks for a private value) are excluded with their reasons; nothing is published  870ms
+   ✓ discovery > exposes the minimum: reference, title, purpose, data declarations, inputs and actions by name (never values), states and intended transitions, compatibility; examples only when asked  371ms
+   ✓ discovery > a private field is described as private, never with a value  746ms
+   ✓ discovery > is evaluated at request time: a withdrawal after discovery removes the exact version, and a reference obtained before is refused  316ms
+   ✓ discovery > an unresolved promoted composition is excluded; once resolved and approved it is discoverable  650ms
+   ✓ discovery > intended transitions are exposed as intent; the simulated agent resolves deterministically, with no model  1096ms
+ ✓ experimental/portability/interaction-readiness.test.ts (16 tests) 1362ms
+   ✓ D1 (RL1-AC6) astryx: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text  319ms
+   ✓ D1 (RL1-AC6) shadcn: a sweep whose lock request rejects changes nothing outside its own rules > the lock request number 1 rejects: the sweep rejects; the list, every project's content and every other journal keep their text  312ms
+ ✓ experimental/workspace/task-journeys.test.ts (29 tests) 25001ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-succeeds  1456ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails-then-retries  892ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-fails  1965ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-unknown-reconciled  918ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-pending  754ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-unexpected-next  683ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-unacceptable-data  756ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-invalid-input  654ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-dates-precondition  654ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-none-found  544ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-refused-by-rule  625ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > hotel-not-started  804ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-succeeds  1057ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails-then-retries  1129ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-fails  1333ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-unknown  961ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-pending  1057ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-wrong-entity  1182ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-cancelled  1326ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-not-approved  1405ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-already-converted  1053ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-invalid-project  859ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-lookup-unexpected  923ms
+   ✓ S2a: both reference tasks, journey by journey, are exactly as recorded before the move > estimate-lookup-unacceptable  1963ms
+ ✓ experimental/workspace/context.test.ts (12 tests) 81ms
+ ✓ experimental/workspace/template-editing.test.ts (12 tests) 3297ms
+   ✓ content > a change to an element with an id applies in every state that shows it, previews through the pipeline, and leaves v1 alone  900ms
+   ✓ insertion > a button comes with its action, and a text field with its typed input, in one edit the loader accepts  771ms
+   ✓ insertion > a button inside each hotel's card becomes a repeated action whose items send their own values  669ms
+   ✓ approval after editing > an edited, checked draft can be approved; v1 stays byte-identical; removing a bound element without resolving is refused  610ms
+stderr | app/astryx-renderers-a11y.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/portability/a6-3b-save.test.ts (11 tests) 1028ms
+   ✓ A6.3b: a copy of a project made here (R24 in unit form, R25) > astryx: the copy holds the section; its counts are the file's own; it plans back accepted; the text is the file itself  387ms
+stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws the label as the card's visible name, and the checkbox keeps it as its accessible name
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+
+stderr | app/astryx-renderers-a11y.test.ts > SelectableCard > draws no second name where a child already shows the same text
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Card`. See https://react.dev/link/warning-keys for more information.
+
+ ✓ app/astryx-renderers-a11y.test.ts (21 tests) 49ms
+stderr | app/required-prop-consumption.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/agent-interface.test.ts (1 test) 4695ms
+   ✓ local read-only agent interface > an independent agent obtains exact versions, capabilities, task contracts and completeness; refusals hold; nothing private or authoritative leaks  4689ms
+ ✓ app/required-prop-consumption.test.ts (4 tests) 73ms
+ ✓ app/project-registry.test.ts (16 tests) 13ms
+ ✓ experimental/workspace/promotion.test.ts (7 tests) 1193ms
+   ✓ approval waits until every block action is resolved > is refused while an action is unmapped or an element is computed, even with passing checks, and allowed once resolved  862ms
+ ✓ experimental/confirm/receipts.test.ts (20 tests) 977ms
+   ✓ several receipts, put back in any order > every set of removals from a list of five, taken in every order and put back in every order, gives the list as it was  901ms
+ ✓ experimental/portability/recovery-ux.test.ts (15 tests) 2500ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D1 the restore's own lock cannot be requested (before anything): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it  604ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D3 the registry lock cannot be requested (inside the commit, before the add): Finish restoring rejects; nothing changes; the sweep offers the same row; Finish restoring again lists it  387ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D4 the settling wait rejects after the add (the commit could not be confirmed): listed with all its content; the sweep drops only the journal; nothing is added twice  403ms
+   ✓ D (RU-AC-5) astryx: an exception inside Finish restoring or Remove what was copied authorizes no cleanup > D5 Remove what was copied: the restore's own lock cannot be requested; it rejects before any removal; the sweep offers the same row; removed only by the designer's action again  349ms
+ ✓ worker/blocks-beta.test.mjs (46 tests) 42ms
+ ✓ experimental/workspace/sample-world.test.ts (10 tests) 513ms
+ ✓ experimental/workspace/authoring.test.ts (11 tests) 5664ms
+   ✓ A2: edit a draft > example issues are said in a designer's words  858ms
+   ✓ A3 and A4: checks and approval on this device > an edit invalidates the check; a stale pass never approves  1741ms
+   ✓ A3 and A4: checks and approval on this device > approving the checked draft records it on this device; v1 stays byte-identical; a reload keeps both approved  1357ms
+   ✓ A3 and A4: checks and approval on this device > a failed write approves nothing: no version is exposed or stored  606ms
+   ✓ A3 and A4: checks and approval on this device > a draft copy left behind by an unfinished cleanup is superseded by the approved version on load  579ms
+ ✓ experimental/workspace/a6-3b-rd5.test.ts (8 tests) 3933ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the gate holds every composition of the project (a promoted draft and an ordinary one), with the unreadable-record reason  684ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > the real approval refuses, and nothing is written  1212ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > promote and discard do not write a promotions record in its place  440ms
+   ✓ A6.3b RD-5: a restored project whose promotions record is later missing fails closed > once a promotions record reads again, the existing rules decide again  476ms
+   ✓ A6.3b RD-5, negative controls: a genuinely absent record is unchanged (A6.3-D6) > the same project without its restore record: a missing promotions record is never promoted, as before  353ms
+   ✓ A6.3b R13: a promoted draft whose block this build lacks stays closed in the restored project > the copy names a block this build does not bundle: the draft restores, and its gate holds it  518ms
+ ✓ lib/blocks-ratchet.test.mjs (22 tests) 5925ms
+   ✓ blocks ratchet: shadcn-v3 > records-table / blk.support-queue: expansion equals its golden, and passes the real pipeline at attempt 0  304ms
+   ✓ blocks ratchet: shadcn-v3 > records-table / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline  405ms
+   ✓ blocks ratchet: shadcn-v3 > records-table / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline  455ms
+   ✓ blocks ratchet: shadcn-v3 > auth-form / blk.sign-in: expansion equals its golden, and passes the real pipeline at attempt 0  421ms
+   ✓ blocks ratchet: shadcn-v3 > auth-form / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline  373ms
+   ✓ blocks ratchet: shadcn-v3 > guide-steps / blk.tomato-pasta: expansion equals its golden, and passes the real pipeline at attempt 0  378ms
+   ✓ blocks ratchet: shadcn-v3 > guide-steps / max boundary call: B1 and B2 hold, and the expansion passes the real pipeline  510ms
+   ✓ blocks ratchet: astryx > records-table / blk.support-triage: expansion equals its golden, and passes the real pipeline at attempt 0  524ms
+   ✓ blocks ratchet: astryx > records-table / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline  320ms
+   ✓ blocks ratchet: astryx > auth-form / blk.sign-up: expansion equals its golden, and passes the real pipeline at attempt 0  304ms
+   ✓ blocks ratchet: astryx > auth-form / min boundary call: B1 and B2 hold, and the expansion passes the real pipeline  302ms
+ ✓ experimental/workspace/build-blocks.test.ts (5 tests) 155ms
+ ✓ lib/hosted-ai-safety.test.mjs (28 tests) 152ms
+ ✓ app/surface-identity.test.ts (15 tests) 18ms
+ ✓ experimental/portability/a6-2-isolation.test.ts (12 tests) 149ms
+ ✓ lib/experimental-guard.test.mjs (10 tests) 940ms
+   ✓ experimental block code stays behind the literal flag (the app sources) > every import() of block code in app code is enclosed by the literal guard, and nothing imports it statically  884ms
+ ✓ experimental/workspace/eligibility.test.ts (6 tests) 5017ms
+   ✓ agent eligibility > Hotel results v1: approved, checked under the current rules, nothing withdrawn: eligible, and that is not publication  1103ms
+   ✓ agent eligibility > Hotel search v1 stays byte-identical and usable in preview, but is not usable by agents: it asks for a private value (R22)  1012ms
+   ✓ agent eligibility > is never stored: a withdrawal makes it ineligible at once, a restoration elsewhere leaves this tab stale until it checks  892ms
+   ✓ agent eligibility > a rule change, an unavailable authority, a draft, an unresolved promotion or an unreached intended state each make it ineligible  1149ms
+   ✓ sensitive-data rules (R4) > a field drawn as a password but not private blocks a new approval until corrected  485ms
+   ✓ sensitive-data rules (R4) > a private value is redacted from anything recorded  367ms
+ ✓ experimental/workspace/protocol-cases.test.ts (2 tests) 2131ms
+   ✓ protocol P0 cases > are what the governed pipeline emits now, and hold no private value  949ms
+   ✓ protocol P0 cases > in A2UI 1.0: the same cases, surfaces and components, written in 1.0, holding no private value  1180ms
+ ✓ experimental/workspace/version-status.test.ts (17 tests) 12ms
+ ✓ experimental/workspace/a6-1-origin.test.ts (13 tests) 13787ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin as loaded (device): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  710ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin missing: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  865ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin unexpected ("restored"): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  762ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > origin wrongly packaged: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  783ms
+   ✓ A6.1 origin safety at A2UI 0.9.1: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  3773ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin missing: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  554ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin unexpected ("restored"): discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  663ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > origin wrongly packaged: discovery excludes it for want of a person's approval here; authorization, resolution and the simulated agent refuse it  1191ms
+   ✓ A6.1 origin safety at A2UI 1.0: an own-project version never carries the packaged approval > legitimate path: a person's approval recorded in the project's own authority makes it eligible, at this A2UI version only, whatever the origin says  3153ms
+   ✓ A6.1 origin safety, positive control: the Sample's genuine packaged approval is unchanged > Hotel results v1 in the Sample is eligible at A2UI 0.9.1 with no record entry, resolves through the governed host, and is chosen by the simulated agent  369ms
+   ✓ A6.1 origin safety, positive control: the Sample's genuine packaged approval is unchanged > at A2UI 1.0 the packaged approval does not reach: Hotel results v1 needs a person's approval there (unchanged)  619ms
+ ✓ worker/pilot/test/cost.test.mjs (24 tests) 39ms
+ ✓ experimental/workspace/replay-v1_0.test.ts (2 tests) 2442ms
+   ✓ A2UI 1.0 replay fixtures > v1_0-hotel-journey: what the 1.0 pipeline delivers now, every delivery 1.0, no private value  1334ms
+   ✓ A2UI 1.0 replay fixtures > v1_0-convert-estimate: what the 1.0 pipeline delivers now, every delivery 1.0, no private value  1106ms
+stderr | experimental/workspace/honest-wireframe.test.tsx
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/honest-wireframe.test.tsx (16 tests) 90ms
+ ✓ experimental/workspace/example-receipts.test.ts (7 tests) 8ms
+ ✓ experimental/workspace/first-run.test.ts (4 tests) 3181ms
+   ✓ the first run in the sample world > before anything is done: Reserve a hotel can start; Hotel search v1 is set aside for its private value  1719ms
+   ✓ the first run in the sample world > runs to its simulated end with no editing and no approval: search v2, results v4, the reviewed confirmation, reserved  1056ms
+   ✓ the first run in the sample world > a failed reservation is tried again on a new confirmation, for the same reservation: its ordinal stays 1  403ms
+ ✓ lib/blocks-phase.test.mjs (5 tests) 567ms
+   ✓ block phase + runPipeline, with the real linter, emitter and gateway error > expanded: attempt 0 is the expansion with no call, maxRepairs is 3 - k, and the run passes  537ms
+ ✓ experimental/shell/focus-later.test.ts (10 tests) 17ms
+ ✓ experimental/workspace/appearance.test.ts (8 tests) 920ms
+   ✓ appearances > every surface hue and accent hue compiles in both schemes with the other neutral choices  842ms
+ ✓ experimental/shell/journeys/suggest.test.ts (39 tests) 47ms
+ ✓ lib/next-config.test.mjs (9 tests) 73ms
+ ✓ experimental/workspace/commitments.test.ts (5 tests) 6418ms
+   ✓ pending commitments > are kept before acceptance, with metadata only, bound to the exact version, definition and authorization generation  1301ms
+   ✓ pending commitments > after a reload, a pending commitment is re-attached settle-only: a second Reserve is refused as a duplicate, nothing is dispatched again  988ms
+   ✓ pending commitments > after a withdrawal: no new consequential action; the earlier one can still be settled by its key; it is said to be accepted before the withdrawal; restoring re-dispatches nothing  1711ms
+   ✓ pending commitments > if a commitment cannot be kept it is not accepted; if an outcome cannot be kept it is not reported as settled  684ms
+   ✓ pending commitments > a kept entry for another definition under the same key is not re-attached  1720ms
+ ✓ experimental/workspace/project-binding.test.ts (6 tests) 1381ms
+   ✓ bindings (D1.3a) > a shadcn composition is checked by shadcn's own rules and drawn from its own catalog  1088ms
+ ✓ experimental/confirm/dialog-place.test.ts (25 tests) 3969ms
+   ✓ a modal confirmation's place > a removal at 1440x900: wherever a control was pressed, the acting button is clear of it, and both buttons and some words are seen  406ms
+   ✓ a modal confirmation's place > an approval at 1440x900: wherever a control was pressed, the acting button is clear of it, and both buttons and some words are seen  388ms
+   ✓ a modal confirmation's place > a publication at 1440x900: wherever a control was pressed, the acting button is clear of it, and both buttons and some words are seen  314ms
+   ✓ a modal confirmation's place > on a page pinched larger, wherever it was pressed: clear, inside the window, the safe choice seen, and the acting button seen or said where it is  430ms
+ ✓ experimental/workspace/a6-1-standing.test.ts (19 tests) 9ms
+ ✓ experimental/workspace/completeness-owns.test.ts (7 tests) 30ms
+stderr | experimental/workspace/a6-3a-r1-await.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+stderr | experimental/workspace/version-boundaries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/a6-3a-r1-await.test.ts (4 tests) 628ms
+ ✓ experimental/design-system/look.test.ts (25 tests) 27ms
+ ✓ experimental/workspace/version-boundaries.test.ts (22 tests) 2166ms
+ ✓ experimental/shell/build-starters.test.ts (9 tests) 7724ms
+   ✓ Build's screen starters (V4) > are drawable except where a component cannot be drawn yet: shadcn/ui's members directory and article trail  4176ms
+   ✓ Build's journey starters (V4) > name only purposes the design system they were written for has, and are offered only there  3450ms
+ ✓ experimental/workspace/undo-history.test.ts (4 tests) 170ms
+ ✓ app/validation.test.ts (4 tests) 1608ms
+   ✓ browserEmit — the same emit seam the agent runs > validates BOTH canonical A2UI versions, and says which ones it ran  552ms
+   ✓ browserEmit — the same emit seam the agent runs > is projectEmit plus surface selection: same verdict, same finding set, same catalog  356ms
+   ✓ browserEmit — the same emit seam the agent runs > reports every packaged reference project identically under both versions  690ms
+ ✓ experimental/shell/journeys/outliner.test.ts (15 tests) 15ms
+ ✓ app/f2-provenance.test.ts (7 tests) 89ms
+ ✓ experimental/shell/bar-model.test.ts (8 tests) 14ms
+stderr | experimental/workspace/gallery.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ app/contract-enums.test.ts (10 tests) 15ms
+ ✓ experimental/workspace/a6-1-records.test.ts (2 tests) 403ms
+stderr | app/registries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/gallery.test.ts (6 tests) 1320ms
+   ✓ the Compositions gallery (V4) > says when the canvas draws part of a composition as a wireframe, read from the instance and the canvas's registry  1300ms
+ ✓ app/registries.test.ts (10 tests) 29ms
+ ✓ experimental/shell/journeys/place.test.ts (5 tests) 20ms
+ ✓ app/model-context.test.ts (5 tests) 235ms
+ ✓ experimental/workspace/transitions.test.ts (3 tests) 3768ms
+   ✓ transition intent on this device > a draft with intent and a title is stored, reloads with the same identity, and leaves the packaged versions unchanged  402ms
+   ✓ transition intent on this device > approval waits until every intended next state is reached by an example, even when the checks pass  1490ms
+   ✓ transition intent on this device > hotel results: with its confirm example, Choose may lead to Confirm and the draft is approved  1875ms
+ ✓ experimental/shell/journeys/provenance.test.ts (7 tests) 34ms
+ ✓ experimental/portability/a6-2-fixtures.test.ts (8 tests) 625ms
+   ✓ A6.2: the committed fixtures > fixtures/astryx.compositions-section.json is the saver's output, byte for byte, and the architecture's  368ms
+ ✓ experimental/confirm/receipt-place.test.ts (7 tests) 374ms
+   ✓ where Put back stands > across widths, controls and letter widths: Put back is 36 px or more from the control pressed, and inside the receipt  336ms
+ ✓ experimental/workspace/project-records.test.ts (4 tests) 56ms
+ ✓ app/block-provenance.test.ts (6 tests) 21ms
+ ✓ experimental/portability/a6-2-history.test.ts (9 tests) 19ms
+stderr | experimental/workspace/registries.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ app/hosted-access.test.ts (5 tests) 2112ms
+   ✓ H-5: a refusal's own words > every refusal the pilot's Worker can give a participant is shown as it was written  1430ms
+ ✓ experimental/workspace/registries.test.ts (9 tests) 40ms
+ ✓ app/save-outcome.test.ts (10 tests) 24ms
+ ✓ app/f2-source-vocabulary.test.ts (5 tests) 88ms
+ ✓ lib/compositions-isolation.test.mjs (3 tests) 264ms
+ ✓ experimental/workspace/uncollected-field.test.ts (5 tests) 69ms
+ ✓ experimental/workspace/runtime.test.ts (5 tests) 202ms
+ ✓ experimental/shell/notice-hold.test.ts (7 tests) 22ms
+ ✓ experimental/workspace/a6-1-unread.test.ts (6 tests) 8500ms
+   ✓ A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  3485ms
+   ✓ A6.1 G1 at A2UI 0.9.1: eligibility words when this device's approvals can't be read > control: without `own` (the Sample's callers) the words are as they were  910ms
+   ✓ A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > in an own project: never 'a person has not approved it', never 'withdrawn and restored'; the authority reason stays  2595ms
+   ✓ A6.1 G1 at A2UI 1.0: eligibility words when this device's approvals can't be read > control: without `own` (the Sample's callers) the words are as they were  1493ms
+ ✓ experimental/workspace/a6-3b-context.test.ts (14 tests) 4ms
+ ✓ experimental/shell/places.test.ts (5 tests) 19ms
+ ✓ lib/reference-sync.test.mjs (4 tests) 10ms
+ ✓ app/scenario-entry.test.ts (5 tests) 39ms
+ ✓ app/p2b-isolation.test.ts (8 tests) 174ms
+ ✓ experimental/shell/journeys/names.test.ts (16 tests) 31ms
+ ✓ app/c5-isolation.test.ts (12 tests) 58ms
+ ✓ experimental/workspace/tasks-moved.test.ts (2 tests) 4ms
+ ✓ lib/crypto-shim.test.mjs (10 tests) 18ms
+ ✓ scripts/next-dev.test.mjs (5 tests) 16ms
+ ✓ app/catalog-export.test.ts (4 tests) 2091ms
+   ✓ the default Catalog export is byte-identical to today's > shadcn: the reference's own emit, every surface, exported exactly as before  1430ms
+   ✓ the default Catalog export is byte-identical to today's > astryx: the reference's own emit, every surface, exported exactly as before  650ms
+ ✓ experimental/workspace/presentation.test.ts (4 tests) 34ms
+ ✓ experimental/workspace/icons.test.ts (2 tests) 16ms
+stderr | experimental/workspace/protocol-canvas.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ✓ experimental/workspace/protocol-canvas.test.ts (2 tests) 48ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/conversion.test.ts > the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 0.9.1
+ FAIL  experimental/workspace/conversion.test.ts > the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 0.9.1
+ FAIL  experimental/workspace/conversion.test.ts > the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 1.0
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ experimental/workspace/conversion.test.ts:152:7
+    150|   for (const system of ["astryx", "shadcn"] as const) {
+    151|     for (const version of ["0.9.1", "1.0"] as const) {
+    152|       it(`${system} at A2UI ${version}`, async () => {
+       |       ^
+    153|         const got: Record<string, string> = {};
+    154|         for (const e of CONTRACT[system].examples as Json[]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  experimental/workspace/conversion.test.ts > the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > every control the emission draws is either declared or said: nothing a person can type into or switch is passed over
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ experimental/workspace/conversion.test.ts:189:3
+    187|   });
+    188| 
+    189|   it("every control the emission draws is either declared or said: not…
+       |   ^
+    190|     const VALUE_ENTRY = new Set(["TextField", "Textarea", "Checkbox", …
+    191|     for (const system of ["astryx", "shadcn"] as const) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ worker/pilot/test/pilot.test.mjs:704:5
+    702|   });
+    703| 
+    704|   it("reconciliation: a cost that differs, a missing call and a call n…
+       |     ^
+    705|     const wrong = {
+    706|       "cost-differs": () => p.log(undefined, () => ({ cost: 0.004 })),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  2 failed | 128 passed (130)
+      Tests  5 failed | 2641 passed (2646)
+   Start at  23:07:18
+   Duration  275.42s (transform 11.08s, setup 0ms, collect 92.39s, tests 662.31s, environment 123ms, prepare 17.03s)
+
+/tmp/claude-0/s/895082739755/scratchpad/wt-integrity/apps/composer:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  composer@0.1.0 test: `node scripts/demo-assets.mjs && vitest run --passWithNoTests`
+Exit status 1
+exit code: 1

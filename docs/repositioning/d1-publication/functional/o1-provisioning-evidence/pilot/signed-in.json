@@ -1,0 +1,11 @@
+{
+  "what": "Read by the owner on 31 December 2026 UTC, signed in, in the pilot's own page; sent by the owner and copied here. No prompt, no session.",
+  "/api/models": { "status": 200, "models": ["scripted"], "hosted": { "available": false, "error": "unavailable", "message": "Hosted AI is off. Examples and local models still work." } },
+  "POST /api/propose with {}": { "status": 503, "error": "unavailable", "calls": [], "capabilities": ["per-call-model"] },
+  "/api/pilot/status": {
+    "status": 200, "now": 1798676480883, "on": false, "shutdown": null, "uploaded": "2026-12-31T00:15:54.728Z", "window": { "open": false, "reason": "switch-off" },
+    "target": { "model": "anthropic/claude-haiku-4.5", "gateway": "composer-pilot-a" }, "ended": false, "paused": false, "findings": [], "unclear": [], "unchecked": 0, "logsSince": 0, "sessions": [],
+    "spent": { "pilot": { "totalUsd": 0, "ofUsd": 30, "todayUsd": 0, "dayUsd": 8 }, "benchmark-a": { "totalUsd": 0, "ofUsd": 10, "todayUsd": 0, "dayUsd": 10 }, "benchmark-b": { "totalUsd": 0, "ofUsd": 9, "todayUsd": 0, "dayUsd": 9 } },
+    "revoked": [], "worker": { "on": false, "uploaded": "2026-12-31T00:15:54.728Z" }
+  }
+}

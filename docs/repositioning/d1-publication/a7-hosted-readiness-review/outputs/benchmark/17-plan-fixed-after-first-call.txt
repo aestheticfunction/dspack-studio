@@ -1,0 +1,15 @@
+$ benchmark --stage b --stub --arm H0 --repetitions 1 --out <scratch>/reps ; then the same directory with --repetitions 2 (the plan does not change after its first call)
+first exit 0
+SYNTHETIC: NOT A RESULT. A stub in this process answers; no model, no network, no cost.
+/tmp/claude-0/s/895082739755/scratchpad/work/bench/reps/stage-b holds a run with other repetitions (1): the plan does not change after its first call, so this needs a directory of its own
+second exit 1
+
+$ benchmark --stage b --sheet on a stage with one arm only (incomplete)
+INCOMPLETE: NOT A COMPARISON. The sheet is made once, when every arm of the stage is finished.
+exit 2
+SUMMARY.md builds.jsonl manifest.json requests.jsonl summary.json 
+
+$ benchmark --stage b --ratings with no sheet made
+refused: this stage has no usefulness sheet; make it with --sheet
+No rating was kept, and no code was matched to an arm.
+exit 2

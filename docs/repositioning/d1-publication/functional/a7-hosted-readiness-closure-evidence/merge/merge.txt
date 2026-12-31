@@ -1,0 +1,12 @@
+merge eb54539abe716ba6c91cbd01fe244c863b5e160f
+parents 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3 fd2e5dc798987322b10d8248927ae68ad9889940
+tree 2f0c0dc28441c21ea9aa381430740b17373272ba
+committed 2026-12-29T19:29:16-05:00
+
+Merge pull request #207: Pilot A hosted readiness (A7, H-1 to H-7): a restricted Worker with enforced spending limits, prepared and off
+
+Accepted by the independent review 72f8ab26 (ACCEPT, implementation only) and by the product owner. Merged at the exact accepted head fd2e5dc798987322b10d8248927ae68ad9889940.
+
+Implementation only. Nothing is provisioned, activated or paid for, and hosted AI stays off on the public Composer. Operational readiness is not accepted: the no-cost rehearsal on Cloudflare is mandatory before any paid model call. SW-1 stays deferred for the controlled, supervised Pilot A.
+accepted head's tree 2f0c0dc28441c21ea9aa381430740b17373272ba; tested merge's 2f0c0dc28441c21ea9aa381430740b17373272ba
+paths differing from the accepted head: 0

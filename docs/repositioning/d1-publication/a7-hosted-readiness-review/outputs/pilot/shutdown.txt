@@ -1,0 +1,95 @@
+$ node shutdown.mjs   (in apps/composer/review-probes of a scratch checkout of fd2e5dc7)
+# S. Shutdown and rollback
+
+## S1. Close the pilot with sessions active
+ok   before: both generate
+ok   close (no code): both sessions closed and a shutdown time returned  [{"closed":["P1","P2"],"shutdown":"2026-12-29T23:07:30.949Z"}]
+ok   the operator's script reads this status as shut down (no problem listed)  [[]]
+ok   status: on=false, shutdown on record, no session open, spend unchanged  [{"on":false,"shutdown":"2026-12-29T23:07:30.949Z","spent":0.00735}]
+ok   same version still deployed and 'on': everything refused, no call  [{"propose p1":"session-closed","propose p2":"session-closed","open P3":"shut-down","open P1 again":"shut-down","models P1":"session-closed","calls":0}]
+ok   the on-version restored inside its window (same upload time): everything refused, no call  [{"propose p1":"session-closed","propose p2":"session-closed","open P3":"shut-down","open P1 again":"shut-down","models P1":"session-closed","calls":0}]
+ok   ...and the ledger still shows the same shutdown
+ok   an off deployment: everything refused  [{"propose p1":"unavailable","propose p2":"unavailable","open P3":"unavailable","open P1 again":"unavailable","models P1":"unavailable","calls":0}]
+ok   rolled back to the on-version again: everything refused  [{"propose p1":"session-closed","propose p2":"session-closed","open P3":"shut-down","open P1 again":"shut-down","models P1":"session-closed","calls":0}]
+     a NEW version uploaded after the shutdown with the switch on: open -> 409 {"refused":"unreconciled"} (by design: only a later upload counts; P1/P2's closed sessions stay closed)
+ok   after the new upload, a session closed by the shutdown is still closed  [session-closed]
+ok   spend recorded before the shutdown is still there  [0.00735]
+
+## S2. Close with no session open (the authoritative shutdown must be durable here too)
+ok   close with nobody's session open: a shutdown is recorded  [{"closed":[],"shutdown":"2026-12-29T23:07:32.799Z"}]
+ok   same on-version: opening is refused 'shut-down', nothing generated  [{"propose p1":"no-session","propose p2":"no-session","open P3":"shut-down","open P1 again":"shut-down","models P1":"no-session","calls":0}]
+ok   the on-version restored inside its window: opening refused 'shut-down'  [{"propose p1":"no-session","propose p2":"no-session","open P3":"shut-down","open P1 again":"shut-down","models P1":"no-session","calls":0}]
+ok   ...and thirty minutes later, still inside its window: refused  [{"propose p1":"no-session","propose p2":"no-session","open P3":"shut-down","open P1 again":"shut-down","models P1":"no-session","calls":0}]
+
+## S2b. For contrast: the UNSUPPORTED procedure (switch turned off in the dashboard only, no session open, no close)
+     switch off by deployment alone with no session open: ledger shutdown=null; rollback to the on-version inside its window, then open -> 200 {"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591054845}
+ok   DOCUMENTED LIMITATION REPRODUCED: with no session open and no close, an off deployment records no shutdown, and the restored on-version opens a session  [{"shutdown":null,"open":200}]
+ok   with a session OPEN when the off version is seen: a shutdown is recorded, and the restored on-version is refused  [{"shutdown":"2026-12-29T23:07:35.284Z","t":{"propose p1":"session-closed","propose p2":"no-session","open P3":"shut-down","open P1 again":"shut-down","models P1":"session-closed","calls":0}}]
+ok   with a session open and nobody asking for 65 s of real time: the ledger's alarm saw the switch off; the restored on-version is refused  [{"propose p1":"session-closed","propose p2":"no-session","open P3":"shut-down","open P1 again":"shut-down","models P1":"session-closed","calls":0}]
+
+## S3. Revoke one participant: nobody else is shut down
+ok   no shutdown recorded; P2 open; pilot on  [{"shutdown":null}]
+ok   P2 generates; P1 refused
+ok   a new session can still be opened for someone else (after reconciling P1's ended session if it had calls)  [{"opened":"P3","model":"anthropic/claude-haiku-4.5","until":1798591122227}]
+ok   close --code P2: that session only; no shutdown; P3 still open and generating  [{"closed":["P2"]}]
+ok   close with a malformed code (a number) does NOT fall through to a full shutdown and closes nobody  [{"closed":[]}]
+ok   close with an empty code: nobody closed, no shutdown  [{"closed":[]}]
+ok   close with code null: nobody closed, no shutdown  [{"closed":[]}]
+
+## S5. Version upload times: absent, malformed, equal, newer
+ok   absent binding: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   binding without timestamp: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   timestamp empty: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   timestamp a number (ms): no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   timestamp null: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   date only: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   no zone: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   offset zone +00:00: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   lower-case z: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   space separator: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   leading space: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   31 February (rolls over): no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   hour 24: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   ten fractional digits: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   in the future by an hour: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   in the future by 61 seconds: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   an array: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   an object with toString: no session opens (unavailable), status on=false  [{"open":{"refused":"unavailable"},"on":false,"uploaded":null}]
+ok   accepted form, whole seconds (2026-12-29T23:08:49Z): a session opens  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591134745}]
+ok   accepted form, milliseconds (2026-12-29T23:08:50.088Z): a session opens  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591135431}]
+ok   accepted form, nanoseconds (9 digits) (2026-12-29T23:08:50.712000000Z): a session opens  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591136028}]
+ok   accepted form, ahead by 30 s (inside the allowed clock difference) (2026-12-29T23:09:26.413Z): a session opens  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591137016}]
+ok   uploaded one hour older: open refused 'shut-down'  [{"refused":"shut-down"}]
+ok   uploaded 1 ms older: open refused 'shut-down'  [{"refused":"shut-down"}]
+ok   uploaded EQUAL to the shutdown: open refused 'shut-down'  [{"refused":"shut-down"}]
+ok   uploaded 1 ms newer: open allowed  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591139101}]
+ok   ...and that newer version generates  [200]
+ok   uploaded in the shutdown's own millisecond, later by nanoseconds: refused (read to the millisecond, fails closed)  [{"refused":"shut-down"}]
+ok   after a shutdown, a version with no metadata: refused  [{"refused":"unavailable"}]
+
+## S6. Observed off-versions and overlapping versions (Worker and ledger on different versions)
+ok   (b) a new version after the shutdown opens a session
+ok   (b) a request arriving through a Worker still on the pre-shutdown version: refused, no call, and the session is ended  [{"e":"session-closed","state":"closed"}]
+ok   (c) the Worker already runs an off version while the ledger's is on: refused 503, no call, shutdown recorded, session ended  [{"e":"unavailable","shutdown":"2026-12-29T23:09:03.528Z"}]
+ok   (c) ...and the ledger's own on-version, uploaded before that off version, is now shut down too  [{"refused":"shut-down"}]
+ok   (d) the Worker's version has no metadata while the ledger's has: refused, no call  [unavailable]
+ok   (e) an older OFF version seen with a session open: that session ends, the shutdown is dated by the OLD upload, and the current newer on-version still counts  [{"e":"unavailable","shutdown":"2026-12-29T22:09:02.358Z","open":{"opened":"P2","model":"anthropic/claude-haiku-4.5","until":1798591142445}}]
+     (f) close asked through a Worker whose version is dated 20 s ahead of the ledger's clock, while the ledger still runs the previous version: shutdown=2026-12-29T23:09:02.683Z, worker.uploaded=2026-12-29T23:09:22.660Z; afterwards that version on both sides: open -> 200 {"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591143072}
+ok   (f) OBSERVATION: in that overlap the shutdown is dated before the Worker's version, which then still counts  [{"opened":"P1","model":"anthropic/claude-haiku-4.5","until":1798591143072}]
+ok   (f) ...and the operator's script, reading the ledger back after close, reports it as NOT SHUT DOWN (exit 1)  [["the Worker answers with a version that is on and was uploaded after the shutdown"]]
+
+## S7. Requests in flight when the shutdown is recorded
+ok   while the call is with the provider: its whole worst case is reserved  [0.0442554]
+ok   shutdown recorded while the call is in flight  [{"closed":["P1"],"shutdown":"2026-12-29T23:09:03.510Z"}]
+ok   the reservation was not erased by the shutdown  [0.0442554]
+ok   the provider's answer arrives after the shutdown: the call is settled at what it cost, not at zero and not left reserved  [{"status":200,"spent":0.00462,"expected":0.00462}]
+     the in-flight request's own reply: 200 a proposal
+ok   exactly one provider call was made; nothing new after the shutdown  [1]
+ok   an unusable answer arriving after the shutdown: its parse retry is NOT sent; the first call is settled at its cost  [{"status":403,"e":"session-closed","calls":1,"spent":0.003675}]
+ok   a call that fails after the shutdown keeps its whole reservation, is listed as unclear, and pauses  [{"spent":0.0442554,"unclear":[{"id":"e0a4fdef-1723-4625-9e66-99af2769eaa6","why":"provider-error","state":"held","usd":0.0442554}]}]
+
+## S8. Ending the pilot; and what survives everything
+ok   after 'end': a new on-version opens nothing and generates nothing  [{"propose p1":"pilot-ended","propose p2":"pilot-ended","open P3":"pilot-ended","open P1 again":"pilot-ended","models P1":"pilot-ended","calls":0}]
+ok   spend survives the end and the deployment  [0.003675]
+
+71 checks passed, 0 failed

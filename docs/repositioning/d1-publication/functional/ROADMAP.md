@@ -1495,3 +1495,46 @@ The A7 assessment is accepted at `92913889` with decisions D-1 to D-11 ([A6-DECI
 **RO-2's cause is established too, on the same day: its test did not wait for its own watcher, and looked for a state of 5 to 22 ms. Inherited from `main`.** The test is corrected; the application is not changed: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9; decision, [A6-DECISIONS.md](A6-DECISIONS.md), section 54. **To A8, on real devices and with screen readers:** "Checking…" may be too short to notice, and nothing says that asking has finished when the results are the same. **Q2 and RO-2 close when their corrections are independently accepted, merged and verified.** One push of both, and one CI run, are authorized.
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md). Section 8's boundaries stand.
+
+### 7.73 A7's implementation accepted, integrated and closed
+
+7.72 stands as written; it describes the work before acceptance.
+
+| | Decision or result |
+|---|---|
+| The review | Independent review of pull request 207 at `fd2e5dc7` (`72f8ab26`): **ACCEPT, for the implementation**. Preserved unedited (`84aacc86`) |
+| The merge | #207 merged as `eb54539a`; parents `92c73fa2` and `fd2e5dc7`; tree `2f0c0dc2`, the accepted head's |
+| CI | The pull request: three attempts failed, each on another test, each traced to something also in `main` and corrected; the fourth, 52601665076, passed. Main's, 52646148580: every job passed on the first attempt |
+| Production | Version `81e43325` (deployment `75bca766`) serves 100%. The same code and strings; three file names and two module numbers are new. Hosted AI off; no authority; no experimental code served |
+| The pilot | **Nothing is provisioned. No model was called and nothing was paid** |
+| **Closed** | H-1 to H-7 and D-11; two restores at once; **Q2; RO-2** |
+| **Not accepted** | **Operational readiness**, the paid smoke test, the model, the paid benchmark, participants, the public promotion |
+| Decided for later | A manual tally of refusals for the 10% stop rule; five points on the benchmark, for one bounded step before it ([A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md), section 6) |
+| **In this order** | The GitHub environment's protection verified, before the pilot's workflow is dispatched. The no-cost rehearsal on Cloudflare, before any paid call |
+| **To A8, open** | Scrolling by assistive technology after an outline opens; whether "Checking…" can be perceived, and that nothing says when asking has finished. With what 7.71 assigned, but for RO-2 itself, which is closed |
+| Kept | SW-1 on section 48's conditions; one tab for each project; a reload after a return through browser history |
+| Next | **The product owner's checkpoint.** A8 and A9 have not begun |
+
+Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14; [A6-DECISIONS.md](A6-DECISIONS.md), sections 55 and 56; evidence [a7-hosted-readiness-closure-evidence/](a7-hosted-readiness-closure-evidence/).
+
+### 7.74 O1: Pilot A provisioned, with hosted AI off
+
+The gateway (closed), Access (the operator only), the pilot's Worker and ledger, the protected GitHub environment. The one deployment run, 52855770672, **failed at its hostname step** after deploying `e74e4a5f` and creating the ledger; the owner accepted that version for this case. Operational anchor: `9198bd77`. No session, no model call, no cost, no participant; public Composer unchanged. **Before O2:** `composer-experimental-deploy` investigated. **Before the next pilot deployment:** the hostname step corrected and reviewed. O2 is not authorized.
+
+Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md).
+
+**31 December.** O1 accepted as operationally complete. What stays owed: [O1-PROVISIONING.md](O1-PROVISIONING.md), section 8. `composer-experimental-deploy` investigated; the owner deleted the token the same day, without a replacement. Its workflow and environment are left for a reviewed change.
+
+### 7.75 O2: the shutdown rehearsed on Cloudflare
+
+31 December 2026. All ten rows hold: **a restored version keeps its original upload time, and the ledger's shutdown outlasts a rollback.** No model call, no cost. The manual 10% stop rule: missed without an aid, stopped at the right request twice with one; the owner accepted the exercise, and a software count is recommended. Left off and shut down; operational version `f64d0099`. The paid smoke test may now be decided, and is not authorized. Record: [O2-REHEARSAL.md](O2-REHEARSAL.md).
+
+### 7.76 Before activation: seven workstreams assessed
+
+31 December 2026. The hostname step, deployment credentials, the page's words, the refusal count, the rehearsal's loose ends, the benchmark's corrections and the retired deployment path. Five small increments are recommended, and no further rehearsal. **Nothing is implemented; the owner decides.** [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md).
+
+**Accepted the same day,** with ten dispositions ([A6-DECISIONS.md](A6-DECISIONS.md), section 57). Increment 0, the runbook's safer way to turn hosted AI on and off, is in [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 4. **Increments 2 to 5 are not begun.**
+
+### 7.77 H1: the pilot's deployment made reliable
+
+31 December 2026, increment 1. The pilot's configuration no longer names its hostname, so a deployment no longer asks for a right that its token does not have. The hostname is read at Cloudflare before and after instead, and anything but exactly the pilot's is refused. **Verified locally; awaiting CI and independent review. No deployment made or authorized.** Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md).

@@ -1,0 +1,19 @@
+checked (UTC): 2026-12-31T15:03:05Z
+deployment 2026-12-31T14:56:41.49124Z [('f64d0099', 100)]
+deployment 2026-12-31T14:45:52.950556Z [('79774c92', 100)]
+deployment 2026-12-31T14:42:23.157506Z [('626acab2', 100)]
+deployment 2026-12-31T14:39:12.41059Z [('79774c92', 100)]
+version f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1 created 2026-12-31T14:56:41.115328Z HOSTED_AI off UNTIL '2026-12-31T16:08:23Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 626acab2-3eb4-4fec-9f3e-f3452c96b9d5 created 2026-12-31T14:42:20.887303Z HOSTED_AI off UNTIL '2026-12-31T16:08:23Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 79774c92-072a-44b4-8393-ff19a4c19409 created 2026-12-31T14:39:11.771623Z HOSTED_AI on UNTIL '2026-12-31T16:08:23Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 5fe78987-19b9-41a9-85a0-f4e5724c6417 created 2026-12-31T14:08:28.317528Z HOSTED_AI on UNTIL '2026-12-31T15:38:08Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 730bf05a-0445-423d-898d-c716bc1a5403 created 2026-12-31T14:07:26.367665Z HOSTED_AI on UNTIL '2026-12-31T15:12:56Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version ac85e17b-d47a-4cb3-8a10-de5994c50ba3 created 2026-12-31T13:56:01.974239Z HOSTED_AI off UNTIL '2026-12-31T15:12:56Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 773af514-9051-43f6-8355-2bed3a44f76d created 2026-12-31T13:44:21.562459Z HOSTED_AI on UNTIL '2026-12-31T15:12:56Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version e9ae9487-8660-4e14-b0b6-b83774ae907b created 2026-12-31T13:43:51.411982Z HOSTED_AI on UNTIL '' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 9198bd77-81c7-4cf2-94d9-726cc3fe7b2a created 2026-12-31T00:15:54.728334Z HOSTED_AI off UNTIL '' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+version 0a103bcd-b8c0-4361-acb2-b87f133760ec created 2026-12-31T00:09:53.036936Z HOSTED_AI off UNTIL '' anthropic/claude-haiku-4.5 composer-pilot-a bindings 10 etag 32ac3969474e
+version ebca1a6b-7b80-49e1-99e8-df2335f3c110 created 2026-12-31T00:04:59.812729Z HOSTED_AI off UNTIL '' anthropic/claude-haiku-4.5 composer-pilot-a bindings 9 etag 32ac3969474e
+version e74e4a5f-e197-4247-b697-b8ff448dbc8a created 2026-12-30T23:27:33.662278Z HOSTED_AI off UNTIL '' anthropic/claude-haiku-4.5 composer-pilot-a bindings 8 etag 32ac3969474e
+gateway closed True
+gateway rows 0

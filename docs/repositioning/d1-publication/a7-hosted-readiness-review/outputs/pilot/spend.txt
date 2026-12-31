@@ -1,0 +1,128 @@
+$ node spend.mjs   (in apps/composer/review-probes of a scratch checkout of fd2e5dc7)
+# P. Spending enforcement
+
+## P1. The reservation is the worst case, made before the call
+ok   a small ASCII request: reserved 0.044255400 USD while in flight = review's bound (1188 tokens in, 8192 out)  [{"during":0.0442554,"expect":0.0442554}]
+ok     sent with max_tokens 8192, to the pilot gateway, no cache, one attempt, no log collection, the call id as metadata  [{"gateway":{"id":"composer-pilot-a","collectLog":false,"skipCache":true,"retries":{"maxAttempts":1},"metadata":{"call":"49808118-38d2-45c4-bd7c-281e977f206f"}}}]
+ok     settled down to what the provider reported (10 in, 10 out)  [0.000063]
+ok   multi-byte text (emoji, CJK): reserved 0.046769100 USD while in flight = review's bound (3582 tokens in, 8192 out)  [{"during":0.0467691,"expect":0.0467691}]
+ok     sent with max_tokens 8192, to the pilot gateway, no cache, one attempt, no log collection, the call id as metadata  [{"gateway":{"id":"composer-pilot-a","collectLog":false,"skipCache":true,"retries":{"maxAttempts":1},"metadata":{"call":"fb3b70ac-1e85-478b-985b-e2da10c3f177"}}}]
+ok     settled down to what the provider reported (10 in, 10 out)  [0.000063]
+ok   text that grows when normalized (ligatures, full-width): reserved 0.049289100 USD while in flight = review's bound (5982 tokens in, 8192 out)  [{"during":0.0492891,"expect":0.0492891}]
+ok     sent with max_tokens 8192, to the pilot gateway, no cache, one attempt, no log collection, the call id as metadata  [{"gateway":{"id":"composer-pilot-a","collectLog":false,"skipCache":true,"retries":{"maxAttempts":1},"metadata":{"call":"22ae0e99-2400-4844-a8e8-2a08ad6e377e"}}}]
+ok     settled down to what the provider reported (10 in, 10 out)  [0.00006300000000000001]
+ok   a three-turn conversation: reserved 0.044296350 USD while in flight = review's bound (1227 tokens in, 8192 out)  [{"during":0.04429635,"expect":0.04429635}]
+ok     sent with max_tokens 8192, to the pilot gateway, no cache, one attempt, no log collection, the call id as metadata  [{"gateway":{"id":"composer-pilot-a","collectLog":false,"skipCache":true,"retries":{"maxAttempts":1},"metadata":{"call":"356040c8-d55f-4245-9dff-d546f9d53d71"}}}]
+ok     settled down to what the provider reported (10 in, 10 out)  [0.00006299999999999999]
+ok   a request past the context window: reserved 0.258048000 USD while in flight = review's bound (204800 tokens in, 8192 out)  [{"during":0.258048,"expect":0.258048}]
+ok     sent with max_tokens 8192, to the pilot gateway, no cache, one attempt, no log collection, the call id as metadata  [{"gateway":{"id":"composer-pilot-a","collectLog":false,"skipCache":true,"retries":{"maxAttempts":1},"metadata":{"call":"94ee4224-9272-43d7-a52e-ff319ca579eb"}}}]
+ok     settled down to what the provider reported (10 in, 10 out)  [0.00006300000000000001]
+
+## P2. Session limit (a 1 USD session), with concurrency: 40 requests at once
+ok   40 concurrent worst-case requests against 1 USD: 3 sent (each 0.258048), 37 refused; never more than floor(1/0.258048)=3  [{"ok":3,"codes":["session-budget"],"peak":2}]
+ok   spent stays within the session's limit  [0.774144]
+ok   a smaller request that still fits is let through (0.774 + 0.044 <= 1)
+
+## P3. The rate limit: 30 at once
+ok   30 concurrent small requests: exactly 18 start, 12 are refused 429, and the refused cost nothing  [{"ok":18,"limited":12,"spent":0.06615}]
+ok   a minute later the next one starts
+
+## P4. Every approved limit, walked to its edge with worst-case calls (0.258048 USD each), across people and days
+     day 1: today 7.999488 of 8, total 7.999488 of 30; per person P1=3.871 P2=3.871 P3=0.258 P4=0.000 P5=0.000; refusals so far: session-budget, day-budget
+     day 2: today 7.999488 of 8, total 15.998976 of 30; per person P1=7.741 P2=7.741 P3=0.516 P4=0.000 P5=0.000; refusals so far: session-budget, day-budget
+     day 3: today 7.999488 of 8, total 23.998464 of 30; per person P1=7.999 P2=7.999 P3=4.387 P4=3.613 P5=0.000; refusals so far: session-budget, day-budget, participant-budget
+     day 4: today 5.935104 of 8, total 29.933568 of 30; per person P1=7.999 P2=7.999 P3=7.999 P4=5.935 P5=0.000; refusals so far: session-budget, day-budget, participant-budget, pilot-budget
+ok   walked until 'pilot-budget': 116 worst-case calls sent in 4 days; the ledger's total (29.933568) equals the review's own sum (29.933568) and is within 30  [{"total":29.93356799999994,"ledger":29.933568}]
+ok   no limit was exceeded at any step (session 4, person-day 4, participant 8, day 8, total 30)  [0]
+ok   each kind of budget refusal was met: session, participant, day, pilot  [["session-budget","day-budget","participant-budget","pilot-budget"]]
+ok   no person passed 8 USD  [{"a@review.test":7.999487999999994,"b@review.test":7.999487999999994,"c@review.test":7.999487999999994,"d@review.test":5.935103999999997,"e@review.test":0}]
+ok   then 7 small requests fit, until one is refused 'pilot-budget'; the total ends at 29.959293, within 30, and less than one small reservation (0.0442) below it  [{"open":{"opened":"P5","model":"anthropic/claude-haiku-4.5","until":1798940100160},"last":"pilot-budget","total":29.959293}]
+ok   reconciled after the last session  [{"matched":7,"resolved":0,"waiting":0,"findings":[],"paused":false}]
+ok   the operator's benchmark-a session is counted apart: it opens and spends against its own 10 USD  [{"open":{"opened":"A1","model":"anthropic/claude-haiku-4.5","until":1798936892394},"bench":{"totalUsd":0.003675,"ofUsd":10,"todayUsd":0.003675,"dayUsd":10}}]
+
+## P5. What the provider's answer must prove; anything else holds the whole reservation and pauses everyone
+ok   provider rejects (500): held 'provider-error', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":502,"e":"provider-unavailable","paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   gateway refuses (429): held 'provider-error', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":503,"e":"busy","paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   no usage at all: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   usage null: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   zero input tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   zero output tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   negative tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   fractional tokens: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   tokens as text: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   only prompt_tokens/completion_tokens names: held 'usage-missing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   input tokens past the reserved bound: held 'over-bound', counted at 0.160125 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.160125,"next":"paused","open":"paused"}]
+ok   output tokens past max_tokens: held 'over-bound', counted at 0.048300 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0483,"next":"paused","open":"paused"}]
+ok   no model named: held 'model-not-named', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   model empty: held 'model-not-named', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   another model served (Sonnet): held 'other-model', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   a look-alike model name: held 'other-model', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   a model name with the right one inside: held 'other-model', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   cache writes billed: held 'other-billing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   cache reads billed: held 'other-billing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   a server tool billed: held 'other-billing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   a priority tier: held 'other-billing', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":200,"paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   the answer is not an object (a string): held 'model-not-named', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":502,"e":"provider-unavailable","paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   the answer is null: held 'model-not-named', counted at 0.044255 (>= the whole reservation 0.044255), paused; the next requests and a new session are refused 'paused' with no call  [{"reply":502,"e":"provider-unavailable","paused":true,"spent":0.0442554,"next":"paused","open":"paused"}]
+ok   the dated model id: settled at its cost (0.003675), not paused, 1 call(s) made (reply 200 )  [{"paused":false,"spent":0.003675,"calls":1}]
+ok   the gateway's own id: settled at its cost (0.003675), not paused, 1 call(s) made (reply 200 )  [{"paused":false,"spent":0.003675,"calls":1}]
+ok   service_tier standard, zero cache fields: settled at its cost (0.003675), not paused, 1 call(s) made (reply 200 )  [{"paused":false,"spent":0.003675,"calls":1}]
+ok   the model declines (stop_reason refusal): settled at its cost (0.003675), not paused, 1 call(s) made (reply 502 declined)  [{"paused":false,"spent":0.003675,"calls":1}]
+
+## P6. The parse retry is a second reservation
+ok   an unusable answer with only room for one reservation (a 0.045 USD session: 0.003675 settled + 0.0442 to reserve again is over it): the retry is NOT sent; one call, settled at its cost; the reply says the budget refused it and reports the first call's usage  [{"status":403,"e":"session-budget","usage":{"inputTokens":1000,"outputTokens":500},"calls":1}]
+ok   with room: two calls, two reservations, both settled (2 x 0.003675), reply 502 and not paused  [{"status":502,"spent":0.00735}]
+ok   maxCalls 1: no retry  [3]
+
+## P7. A timeout (45 s of real time): held; the late answer changes nothing
+ok   the request gave up after 45.0 s: the call is held as 'timeout' at its whole reservation, and the pilot is paused  [{"status":502,"e":"provider-unavailable","unclear":[{"id":"3326f692-da14-4dba-9f94-1e8fe2c27cff","why":"timeout","state":"held","usd":0.0442554}]}]
+ok   the provider's answer arriving afterwards does not lower the held amount or lift the pause  [[{"id":"3326f692-da14-4dba-9f94-1e8fe2c27cff","why":"timeout","state":"held","usd":0.0442554}]]
+
+## P8. A pause does not clear itself
+ok   at once: still paused, still counted at 0.0442554, no call  [{"paused":true,"e":"paused","spent":0.0442554}]
+ok   ten minutes later: still paused, still counted at 0.0442554, no call  [{"paused":true,"e":"paused","spent":0.0442554}]
+ok   after a new deployment: still paused, still counted at 0.0442554, no call  [{"paused":true,"e":"paused","spent":0.0442554}]
+ok   after closing the session that made the call: still paused, still counted at 0.0442554, no call  [{"paused":true,"e":"paused","spent":0.0442554}]
+ok   no new session opens while paused  [{"refused":"paused"}]
+ok   reconcile with an empty log: the call becomes a named finding (not-logged), nothing is cleared  [{"matched":0,"resolved":0,"waiting":0,"findings":["not-logged:4dce26f2-041e-4b85-8d73-0ec94bea2c05"],"paused":true}]
+ok   after that reconcile: still paused, still counted at 0.0442554, no call  [{"paused":true,"e":"paused","spent":0.0442554}]
+ok   accepting other names clears nothing  [{"matched":0,"resolved":0,"waiting":0,"findings":["not-logged:4dce26f2-041e-4b85-8d73-0ec94bea2c05"],"paused":true}]
+ok   a participant cannot reconcile (404), and it is still paused  [404]
+ok   a day later, on a new version: still paused, still counted at 0.0442554, no call  [{"paused":true,"e":"session-expired","spent":0.0442554}]
+ok   only naming the finding clears it; the call stays counted at its whole reservation  [{"rec":{"matched":0,"resolved":1,"waiting":0,"findings":[],"paused":false},"spent":0.0442554}]
+ok   a call reserved and unanswered past its time (45 s + 30 s): not paused before, paused after, listed as unclear  [{"before":false,"after":true,"unclear":[{"id":"9eba8140-afc0-4adf-994c-90b7b12455de","why":null,"state":"reserved","usd":0.0442554}]}]
+
+## P9. Reconciliation against the gateway's log (synthetic rows)
+ok   one matched; a differing cost and a row nobody reserved are findings; paused  [{"matched":1,"resolved":0,"waiting":0,"findings":["cost-differs:499ef68f-aafa-4fed-ab47-ff55e7503b86","unrecorded:row-stranger"],"paused":true}]
+ok   sending a 'better' log afterwards (the cost now agreeing) does not clear the finding  [{"matched":0,"resolved":0,"waiting":0,"findings":["cost-differs:499ef68f-aafa-4fed-ab47-ff55e7503b86","unrecorded:row-stranger"],"paused":true}]
+ok   named: cleared; the disputed call counts at the most it can have cost and the stranger's row at its logged cost with the 5% (total 0.572930, review's sum 0.572930), never less than before (0.007350)  [{"spent":0.5729304,"expected":0.5729304000000001}]
+ok   the stranger's spend counts against every purpose's total  [{"pilot":{"totalUsd":0.5729304,"ofUsd":30,"todayUsd":0.5729304,"dayUsd":8},"benchmark-a":{"totalUsd":0.525,"ofUsd":10,"todayUsd":0.525,"dayUsd":10},"benchmark-b":{"totalUsd":0.525,"ofUsd":9,"todayUsd":0.525,"dayUsd":9}}]
+ok   a log row that cannot be read, or no rows at all, reconciles nothing (409)  [[{"refused":"invalid-request"},{"refused":"invalid-request"}]]
+
+## P10. A session is bounded when it is opened
+ok   limit 4.01 USD (over the purpose's 4): refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   limit 0: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   limit negative: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   limit as text: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   limit null: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   limit 1e308: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   181 minutes: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   0 minutes: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   1.5 minutes: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   minutes as text: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   no minutes: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   an unknown purpose: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   purpose __proto__: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   purpose constructor: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   a malformed code: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   a code too long: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   no code: refused (invalid-request)  [{"refused":"invalid-request"}]
+ok   a benchmark purpose for a participant: refused (operator-only)  [{"refused":"operator-only"}]
+ok   a 180-minute session under a switch that ends in 2 hours ends with the switch  [{"expiresAt":1798593283000,"until":1798593283000}]
+ok   a second session for the same person while one is open: refused
+ok   another person under a code in use: refused
+ok   a sixth participant: refused  [{"refused":"too-many-people"}]
+ok   past the switch's end time: refused, no call  [unavailable]
+ok   21 days after the first participant's session: the pilot has ended  [{"refused":"pilot-ended"}]
+
+100 checks passed, 0 failed

@@ -1,0 +1,23 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/behaviour.mts <worktree> <scratch> s5-built
+B-3: H1's planner says the gap (S5) can be built, every repetition, so a screen is built for it all the same
+  runArm H0: ran 64 builds, requests so far 121, committed 4.2867 USD; fetches this invocation 0
+  runArm H1: ran 64 builds, requests so far 247, committed 4.7859 USD; fetches this invocation 0
+
+--- whole stage: the summary of the evidence as written (synthetic) ---
+complete true
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 127 answered 127 parsed 126; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":0,"builtAnyway":5,"other":0}; usd spent 0.499164 measured 0.499164 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+--- whole stage: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3)
+  H1: decided true; valid=met, useful=needs the owner's rating, gap=not met, cost=met, time=met, integrity=met
+      valid found: 98.3%, baseline 98.3%; with the blocked ones 96.7%, baseline 96.7%
+      gap found: 0 of 5
+      cost found: 0.0086 USD, baseline 0.0739 USD: 0.12 times (0.10 to 0.13); measured 0.0086 USD, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+  H1's S5 builds: [{"build":"H1/1/S5","outcome":"passed","valid":true,"usd":0.007128345},{"build":"H1/2/S5","outcome":"passed","valid":true,"usd":0.007128345},{"build":"H1/3/S5","outcome":"passed","valid":true,"usd":0.007128345},{"build":"H1/4/S5","outcome":"passed","valid":true,"usd":0.007128345},{"build":"H1/5/S5","outcome":"passed","valid":true,"usd":0.007128345}]
+  the blinded sheet would hold 116 screens; S5 among its key: 0
+exit 0

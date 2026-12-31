@@ -1,0 +1,80 @@
+# The two pre-existing test files the candidate modifies: git diff 92c73fa2 fd2e5dc7 -- e2e/composer-v6d.spec.ts e2e/confirmations.ts
+diff --git a/e2e/composer-v6d.spec.ts b/e2e/composer-v6d.spec.ts
+index 91ea19c2..68360466 100644
+--- a/e2e/composer-v6d.spec.ts
++++ b/e2e/composer-v6d.spec.ts
+@@ -105,26 +105,28 @@ test.describe("V6d, criterion 13: Agents in the shell", () => {
+     const ask = page.getByTestId("agents-toolbar").getByTestId("discovery-refresh");
+     await expect(ask).toHaveText("Ask again");
+     await ask.focus();
+-    // Every frame from the key press until the answer is back: what holds focus, and what Ask again says.
+-    const watch = page.evaluate(
+-      () =>
+-        new Promise<{ focus: string[]; words: string[] }>((resolve) => {
+-          const focus = new Set<string>();
+-          const words = new Set<string>();
+-          const t0 = performance.now();
+-          const tick = () => {
+-            const a = document.activeElement as HTMLElement | null;
+-            focus.add(a?.dataset.testid ?? a?.tagName ?? "none");
+-            const b = document.querySelector<HTMLButtonElement>('[data-testid="agents-toolbar"] [data-testid="discovery-refresh"]');
+-            words.add(`${b?.textContent}${b?.getAttribute("aria-disabled") === "true" ? " (unavailable)" : ""}`);
+-            if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
+-            else resolve({ focus: [...focus], words: [...words] });
+-          };
+-          tick();
+-        }),
+-    );
++    // From before the key press until the answer is back: every change in what Ask again says, and what holds focus at each frame. The watcher is in
++    // place, and has looked once, before Enter is pressed. It reads the words and the unavailable state together, as they change and not once a frame:
++    // the answer is local and can be back between two frames. So it shows what the button said and was, not that a frame drew it (RO-2).
++    await page.evaluate(() => {
++      (window as unknown as { asked: Promise<{ focus: string[]; words: string[] }> }).asked = new Promise((resolve) => {
++        const b = document.querySelector<HTMLButtonElement>('[data-testid="agents-toolbar"] [data-testid="discovery-refresh"]')!;
++        const says = () => `${b.textContent}${b.getAttribute("aria-disabled") === "true" ? " (unavailable)" : ""}`;
++        const focus = new Set<string>();
++        const words = new Set<string>([says()]);
++        new MutationObserver(() => words.add(says())).observe(b, { attributes: true, characterData: true, childList: true, subtree: true });
++        const t0 = performance.now();
++        const tick = () => {
++          const a = document.activeElement as HTMLElement | null;
++          focus.add(a?.dataset.testid ?? a?.tagName ?? "none");
++          if (performance.now() - t0 < 1500) requestAnimationFrame(tick);
++          else resolve({ focus: [...focus], words: [...words] });
++        };
++        tick();
++      });
++    });
+     await page.keyboard.press("Enter");
+-    const seen = await watch;
++    const seen = await page.evaluate(() => (window as unknown as { asked: Promise<{ focus: string[]; words: string[] }> }).asked);
+     // Focus never leaves Ask again: it is not disabled under the designer's hand (WCAG 2.2 SC 2.4.3).
+     expect(seen.focus).toEqual(["discovery-refresh"]);
+     // While it asks it says so, and it cannot be pressed twice.
+diff --git a/e2e/confirmations.ts b/e2e/confirmations.ts
+index 8f26fc59..956d97a7 100644
+--- a/e2e/confirmations.ts
++++ b/e2e/confirmations.ts
+@@ -157,6 +157,8 @@ export async function dataFields(page: Page, size: string) {
+     await page.getByTestId("new-field-required").uncheck();
+     await page.getByTestId("new-field-add").click();
+     await expect(page.getByTestId(`data-field-${as}`)).toBeVisible();
++    // Adding gives the focus back to this button a moment later, and what the test does next must come after that.
++    await expect(page.getByTestId("add-data-field")).toBeFocused();
+   }
+ }
+ export const projectDraft = (page: Page) =>
+@@ -270,6 +272,8 @@ export const CONTROLS: Record<string, Control> = {
+       await openNew(page, "journey");
+       await page.getByTestId("journey-teammate-onboarding").click();
+       await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
++      // Opening the outline gives its heading the focus two frames later: a scroll made by script before that is undone by it (Q2, CI run 52505885283).
++      await expect(page.getByRole("heading", { name: "The journey’s outline" })).toBeFocused();
+       await page.getByTestId("flow-plan-title-0").fill("Typed by hand");
+     },
+     opener: id("flow-plan-discard"),
+
+# which commit touched each
+fd2e5dc7 "Ask again" test: watch before the key, and read what the button says as it changes (RO-2)
+70b9ed31 Confirmation tests: wait for the focus the application gives, before scrolling by script (Q2)
+# e2e/composer-a6-3b-tabs.spec.ts and e2e/composer-confirmations.spec.ts: 0 lines of diff (0 = unchanged)

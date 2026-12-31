@@ -1,0 +1,25 @@
+# Item 1: candidate and tested-merge identity
+$ git rev-parse fd2e5dc7 fd2e5dc7^{tree} 4080684e 4080684e^{tree} 92c73fa2 92c73fa2^{tree}
+fd2e5dc798987322b10d8248927ae68ad9889940
+2f0c0dc28441c21ea9aa381430740b17373272ba
+4080684ecbafd7ffb54b3f55bd88e4d3aaf19419
+2f0c0dc28441c21ea9aa381430740b17373272ba
+92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+1eb2e78e3f0032b0d55a209dac51b60045bdc150
+$ git cat-file -p 4080684e | head -3
+tree 2f0c0dc28441c21ea9aa381430740b17373272ba
+parent 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+parent fd2e5dc798987322b10d8248927ae68ad9889940
+$ git diff --quiet 4080684e fd2e5dc7; echo $?
+0
+$ git merge-base 92c73fa2 fd2e5dc7
+92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+$ gh api repos/aestheticfunction/dspack-studio/pulls/207 (head, base, merge_commit_sha, state, draft)
+{"base":"92c73fa24ad71c8b0edda37e137b8698c1d3bcd3","draft":true,"head":"fd2e5dc798987322b10d8248927ae68ad9889940","merge_commit_sha":"4080684ecbafd7ffb54b3f55bd88e4d3aaf19419","merged":false,"state":"open","updated_at":"2026-12-29T20:00:34Z"}
+$ grep checkout lines in archive run-52601665076-attempt-1/log-test.txt
+96:2026-12-29T19:57:21.6589458Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4080684ecbafd7ffb54b3f55bd88e4d3aaf19419:refs/remotes/pull/207/merge
+104:2026-12-29T19:57:32.6105660Z ##[group]Checking out the ref
+105:2026-12-29T19:57:32.6108596Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/207/merge
+164:2026-12-29T19:57:34.5624869Z Note: switching to 'refs/remotes/pull/207/merge'.
+181:2026-12-29T19:57:34.5628596Z HEAD is now at 4080684 Merge fd2e5dc798987322b10d8248927ae68ad9889940 into 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+183:2026-12-29T19:57:34.5832579Z [command]/usr/bin/git log -1 --format=%H

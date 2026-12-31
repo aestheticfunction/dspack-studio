@@ -1,0 +1,25 @@
+diff --git a/apps/composer/experimental/shell/journeys/workspace.tsx b/apps/composer/experimental/shell/journeys/workspace.tsx
+index cde8b3c5..f2f4acca 100644
+--- a/apps/composer/experimental/shell/journeys/workspace.tsx
++++ b/apps/composer/experimental/shell/journeys/workspace.tsx
+@@ -730,7 +730,6 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
+ 
+   const showOutline = () => {
+     choose({ kind: "outline" });
+-    focusSoon(() => outlineHeading.current);
+   };
+   const outline = async () => {
+     const goal = flowComposition.goal.trim();
+diff --git a/apps/composer/experimental/workspace/discovery-panel.tsx b/apps/composer/experimental/workspace/discovery-panel.tsx
+index 7184dd68..41cace6c 100644
+--- a/apps/composer/experimental/workspace/discovery-panel.tsx
++++ b/apps/composer/experimental/workspace/discovery-panel.tsx
+@@ -152,7 +152,7 @@ export function DiscoveryPanel({
+   // the page (WCAG 2.2 SC 2.4.3).
+   const refreshButton = (
+     <button className="cl-tool" onClick={() => void (busy || refresh())} aria-disabled={busy || undefined} data-testid="discovery-refresh">
+-      {busy ? "Checking…" : "Ask again"}
++      {busy ? "Ask again" : "Ask again"}
+     </button>
+   );
+ 

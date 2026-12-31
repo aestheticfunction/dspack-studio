@@ -15,6 +15,9 @@ gateway can take some minutes to list a call. Then begin again at "Open" in sect
 **Corrected on 29 December 2026: how hosted AI is shut down** (sections 1, 3, 4, 6, 7 and the new section 9), on the owner's decision of that
 day ([A6-DECISIONS.md](A6-DECISIONS.md), section 52).
 
+**Changed on 31 December 2026, after the rehearsal: how the switch is turned on and off** (section 4). One variable at a time, `close` before the switch **and after it**, and the list of versions looked at each time. The words this replaces, which the rehearsal
+followed, are kept unchanged in section 11. Section 9 is the rehearsal's own procedure and is left as it was carried out.
+
 ## 1. What decides whether a person can generate
 
 All of these at once. Any one missing, and the request is refused before a model is called.
@@ -30,6 +33,8 @@ All of these at once. Any one missing, and the request is refused before a model
 
 ## 2. One-time setup, in the owner's hands
 
+***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `f64d0099` since the rehearsal of 31 December (before it, `9198bd77`). **The hostname step is corrected by increment 1 ([H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md)). Do not deploy again until that is accepted and merged, and the owner authorizes a deployment.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
+
 Only after the owner authorizes provisioning. Hosted AI stays off throughout.
 
 1. **The gateway** `composer-pilot-a`: log collection off, authentication on, caching off, retries off, 20 requests in 60 s with a fixed
@@ -39,9 +44,11 @@ Only after the owner authorizes provisioning. Hosted AI stays off throughout.
    effect before there is a Worker, because the zone's wildcard record already sends every name to Cloudflare, and the deploy workflow refuses
    to run without it.
 3. **GitHub:** an environment `composer-pilot` with the owner as required reviewer and `main` as its only branch; its secret
-   `CLOUDFLARE_API_TOKEN_PILOT` (a new token: this Worker, and the zone's routes); its variable `CLOUDFLARE_ACCOUNT_ID`.
-4. **The first deploy:** dispatch `deploy-composer-pilot` with `deploy-composer-pilot` and `first deploy`. It deploys with hosted AI off and
-   checks that.
+   `CLOUDFLARE_API_TOKEN_PILOT` (a new token: Editor on this Worker, and Workers Scripts Read; **no right to hostnames**); its variable `CLOUDFLARE_ACCOUNT_ID`.
+   **Verify that protection before the workflow is dispatched for the first time** (the owner's condition, 30 December 2026): open the environment's page and see the reviewer and the one branch. Dispatching a workflow
+   whose environment does not exist makes one with no protection. Nobody has been able to read this from a cloud session.
+4. **The first deploy:** make the Worker by hand first, with nothing in it, and connect `pilot.aesthetic-function.com` to it, previews off. The configuration names no hostname, and the workflow refuses to deploy unless it finds this one there. Then dispatch `deploy-composer-pilot`, as for every later one. The empty Worker's version is the one to go back to. It deploys with hosted AI off and
+   checks that. *(Until 31 December 2026 there was a second field, `first deploy`, for a Worker that did not exist yet. O1 did not use it.)*
 5. **The Worker's three settings,** in the dashboard: `ACCESS_ISSUER` (`https://<team>.cloudflareaccess.com`), `ACCESS_AUD` (the
    application's audience tag), and `PILOT_OPERATOR` (the owner's address; type Secret, so that reading a version does not show it). Until
    the first two are set the Worker answers nobody. They are kept by later deploys and are never put in this repository.
@@ -79,10 +86,14 @@ node apps/composer/scripts/check-pilot-deploy.mjs --off              # the pilot
 node apps/composer/scripts/pilot-operator.mjs reconcile              # earlier calls agree; needed before a session opens
 ```
 
-**Open.** In the dashboard, in one save: `HOSTED_AI` = `on`, and `HOSTED_AI_UNTIL` = the session's end in UTC, as `2027-01-20T15:30:00Z`, at
-most 3 hours ahead. **Wait a minute**, until `status` says `on` is true twice in a row. Then `open`. Then `status`: one session is open and
-`paused` is false. The person reloads Composer. (While the new version spreads, a request may still reach the old one, which is off, and that
-closes every open session for good. It costs nothing, but the session must then be opened again.)
+**Open.** Two changes in the dashboard, each deployed by itself, and then the session. *Changed together they would make a version nobody asked for (section 11).*
+
+1. **The end time, with the switch still `off`.** `HOSTED_AI_UNTIL` = the session's end in UTC, as `2027-01-20T15:30:00Z`, at most 3 hours ahead. Deploy. Hosted AI is still off.
+2. **The switch.** `HOSTED_AI` = `on`. Deploy.
+3. **Look at the list of versions** (below). Exactly these two are new, and the second is live.
+4. **Wait a minute**, until `status` says `on` is true twice in a row. Then `open`. Then `status`: one session is open and `paused` is false. The person reloads Composer.
+
+(While the new version spreads, a request may still reach the old one, which is off, and that closes every open session for good. It costs nothing, but the session must then be opened again.)
 
 **After a shutdown, hosted AI needs a new version to be on.** Saving the switch in the dashboard is expected to make one (section 9 checks it), and
 each session needs its own end time, so this is the ordinary step above. If `open` is refused as `shut-down`, the version is an older one: save
@@ -91,12 +102,37 @@ still says `on` (after `close` and before step 2 below, or after a rollback), tu
 
 **During.** `status` shows each session's spending and whether generation is paused. No deploy during a session.
 
-**Close, in this order.** The ledger's shutdown is the one that lasts. The dashboard's switch comes second, and only once the shutdown is verified.
+**Tally the refusals by hand** *(decided 30 December 2026)*. The accepted runbook pauses the pilot when busy or refused answers reach **10% over at least 20 requests**. Nothing in the Worker counts them: `status` has no such figure. So the
+facilitator keeps two counts for each session, as it runs: requests made, and requests answered busy or refused. The session's code goes with them, and nothing the person wrote. At 20 requests and more, 1 refused in 10 means: pause.
+***Rehearsed on 31 December 2026:** without an aid the rule was missed. **Use the [tally sheet](o2-rehearsal-evidence/stop-rule/tally-sheet.html), and fill in the box before the next request.** Result: [O2-REHEARSAL.md](O2-REHEARSAL.md), section 3.*
+**That the rule can be applied from such a tally is verified at the operational rehearsal,** before anyone is invited. The person's remaining budget is also worked out by hand, from `status`.
 
-1. `close`, and see it say "Hosted AI has been shut down since …, and no session is open".
-2. In the dashboard: `HOSTED_AI` = `off`.
-3. `check-pilot-deploy.mjs --off`, then `verify-hosted-ai-off.mjs`.
-4. After five minutes: `reconcile`. Record the spending from `status`.
+**Close, in this order.** The ledger's shutdown is the one that lasts. **It covers only what was uploaded before it, so it is made twice:** once to stop everything, and once more when the dashboard has finished making versions.
+
+1. **`close`**, and see it say "Hosted AI has been shut down since …, and no session is open". Go on only when it does.
+2. **The switch.** In the dashboard, `HOSTED_AI` = `off`, and nothing else. Deploy.
+3. **`close` again**, and see the same words with a later time. (It ends by asking for the switch to be turned off. It is.)
+4. **Look at the list of versions** (below). One is new, and live, and **nothing is newer than the second shutdown.**
+5. `check-pilot-deploy.mjs --off`, then `verify-hosted-ai-off.mjs`.
+6. After five minutes: `reconcile`. Record the spending from `status`.
+
+**The list of versions.** In the dashboard, on the pilot's Worker, under Deployments. Look after every change there, whatever it was. Cloudflare says of each version which variable it changed.
+
+| After | New versions, and no others |
+|---|---|
+| Opening | "Updated variable: HOSTED_AI_UNTIL", then "Updated variable: HOSTED_AI". The second is live, at 100% |
+| Closing | "Updated variable: HOSTED_AI". It is live, at 100%, and older than the second shutdown |
+
+**A version you did not expect.** Do not deploy it, and do not go back to it. It cannot be deleted, and need not be: **a `close` made after it ends it for good.**
+
+| When | Do |
+|---|---|
+| Before `open` | Do not open. `close`, verified. The version that is live is then ended too, so begin again at "Open" |
+| During a session | `close`, verified, and go on with step 2 of "Close". The session is over |
+| After closing | `close` once more, verified |
+| **You changed nothing at that time, or it says something else than a variable of yours** | Somebody or something else can write to this Worker. `close`, verified; then keep everyone out at Access and leave the gateway closed (section 6). **Nothing goes on until the owner decides** |
+
+Until it is ended, such a version can do little: it needs to be deployed, its end time is at most 3 hours after the opening, and nobody can generate without a session that the operator opens. Write down its id and time.
 
 ## 5. When generation pauses
 
@@ -160,6 +196,9 @@ or rolled back**, bring the ledger up to date, in this order:
 
 ## 7. Deploys, rollbacks and what they cannot do
 
+- **A deployment, in order** *(decided 31 December 2026, P-3)*. Each needs the owner's authorization. `close`, verified. Put the token in the environment `composer-pilot` as `CLOUDFLARE_API_TOKEN_PILOT`. Dispatch, look at the commit, approve. See the run green to its last step. **Delete the secret again,** so that between deployments
+  an approval deploys nothing, whoever gives it. Keep the token itself where only the owner can read it. Then look at the list of versions, and record the new one.
+- A deployment does not touch the hostname. It reads it before and after, and fails if it is not exactly the pilot's.
 - A deploy sets the switch off. It ends open sessions once the ledger sees that, which is at the next request or within a minute.
 - A rollback restores the switch and end time its version had. An end time in the past is off. **After `close`, a version uploaded before it is
   off, inside its original window too, and the operator cannot open a session on it.** No rollback reopens a closed, expired or revoked
@@ -187,6 +226,8 @@ or rolled back**, bring the ledger up to date, in this order:
 - 18 calls are started in any minute, under the gateway's 20, so that a refusal by the gateway stays rare.
 
 ## 9. Before any paid call: rehearse the shutdown on Cloudflare itself
+
+***Done on 31 December 2026: all ten rows hold. [O2-REHEARSAL.md](O2-REHEARSAL.md).***
 
 **Mandatory, and an acceptance check of the infrastructure. It costs nothing: no prompt is sent.** The shutdown rests on Cloudflare keeping a
 version's upload time when that version is restored. That is what its documentation says; it was not tried, because nothing is deployed. **If any
@@ -217,3 +258,20 @@ time. It also prints the address of whoever made the version, and the Access set
 The same ledger holds it, under its own purposes with their own ceilings: `open --purpose benchmark-a` (10 USD) and `benchmark-b` (9 USD), for
 the operator only, with `HOSTED_MODEL` set to the model under test. The harness and its commands: `packages/block-bench/live/README.md`. How the
 plan is read, the usefulness sheet and the cost interval: [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md). Section 9 comes first.
+
+## 11. Superseded on 31 December 2026
+
+**Do not follow this. Section 4 replaces it.** These are the words of section 4 until then, which the rehearsal of that day followed ([O2-REHEARSAL.md](O2-REHEARSAL.md)). With both variables changed in one save, the dashboard made one version for each and deployed the last. The other held the new switch and the **old** end
+time: once that was no end time, which is off, and once an end time that had not passed, which could have counted if deployed. Neither ever was.
+
+> **Open.** In the dashboard, in one save: `HOSTED_AI` = `on`, and `HOSTED_AI_UNTIL` = the session's end in UTC, as `2027-01-20T15:30:00Z`, at
+> most 3 hours ahead. **Wait a minute**, until `status` says `on` is true twice in a row. Then `open`. Then `status`: one session is open and
+> `paused` is false. The person reloads Composer. (While the new version spreads, a request may still reach the old one, which is off, and that
+> closes every open session for good. It costs nothing, but the session must then be opened again.)
+>
+> **Close, in this order.** The ledger's shutdown is the one that lasts. The dashboard's switch comes second, and only once the shutdown is verified.
+>
+> 1. `close`, and see it say "Hosted AI has been shut down since …, and no session is open".
+> 2. In the dashboard: `HOSTED_AI` = `off`. *(The dashboard can save extra versions on the way, even one that is `on`. If the list shows one newer than the shutdown, `close` again.)*
+> 3. `check-pilot-deploy.mjs --off`, then `verify-hosted-ai-off.mjs`.
+> 4. After five minutes: `reconcile`. Record the spending from `status`.

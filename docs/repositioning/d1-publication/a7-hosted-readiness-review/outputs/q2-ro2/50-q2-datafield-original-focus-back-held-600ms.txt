@@ -1,0 +1,50 @@
+# 2026-12-29T23:21:42Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-q2orig RV_PORT=3415 RV_WORKERS=1 RV_HOLD=click:new-field-add RV_HOLD_MS=600 RV_HOLD_T0=1
+# command: pnpm exec playwright test --config rv.config.ts --trace off -g Q2 A data field's Remove 390x844 pinched to 2 composer-confirmations.spec.ts
+
+Running 2 tests using 1 worker
+
+  ✘  1 [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (6.4s)
+  ✘  2 [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (6.7s)
+
+
+  1) [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 6
+    Received:    0
+
+      227 |       if (why) console.log(`Q2 ${name}, pinched to ${pinch}, ${info.project.name}: ${unmade} of 6 places not pressed, ${tried} sequences of presses made`);
+      228 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+    > 229 |       expect(tried).toBeGreaterThanOrEqual(6);
+          |                     ^
+      230 |     });
+      231 | });
+      232 |
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/composer-confirmations.spec.ts:229:21
+
+    Error Context: test-results-rv-3415/composer-confirmations-a-p-e77d8-rever-it-is-in-what-is-seen-composer-experimental/error-context.md
+
+  2) [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 6
+    Received:    0
+
+      227 |       if (why) console.log(`Q2 ${name}, pinched to ${pinch}, ${info.project.name}: ${unmade} of 6 places not pressed, ${tried} sequences of presses made`);
+      228 |       expect(wrong, "where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways").toEqual([]);
+    > 229 |       expect(tried).toBeGreaterThanOrEqual(6);
+          |                     ^
+      230 |     });
+      231 | });
+      232 |
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-q2ro2/e2e-q2orig/composer-confirmations.spec.ts:229:21
+
+    Error Context: test-results-rv-3415/composer-confirmations-a-p-e77d8-rever-it-is-in-what-is-seen-composer-experimental-a2ui-1-0/error-context.md
+
+  2 failed
+    [composer-experimental] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    [composer-experimental-a2ui-1.0] › e2e-q2orig/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+# exit 1

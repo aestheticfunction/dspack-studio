@@ -1,0 +1,2 @@
+From the owner's terminal, copied: 34 answers, no "stop" typed. Busy or paused at requests 7, 23 and 27. The rule applied at request 27 (3 of 27 = 11.1%). It did not at 23 (2 of 23 = 8.7%).
+The drill's printed result, the counts, and the outputs of open, close and status were not in the message.

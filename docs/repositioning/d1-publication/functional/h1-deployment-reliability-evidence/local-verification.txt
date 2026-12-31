@@ -1,0 +1,52 @@
+Local verification, 31 December 2026, Node 22.24.0, npm 10.9.9.
+
+pnpm test: exit 0
+  packages/a2ui-versions test:  Test Files  1 passed (1)
+  packages/a2ui-versions test:       Tests  2 passed (2)
+  packages/contracts test:  Test Files  1 passed (1)
+  packages/contracts test:       Tests  2 passed (2)
+  packages/agui-bridge test:  Test Files  3 passed (3)
+  packages/agui-bridge test:       Tests  10 passed (10)
+  packages/a2ui-ingest test:  Test Files  4 passed (4)
+  packages/a2ui-ingest test:       Tests  24 passed (24)
+  packages/composer-core test:  Test Files  54 passed (54)
+  packages/composer-core test:       Tests  1104 passed (1104)
+  packages/replay test:  Test Files  6 passed (6)
+  packages/replay test:       Tests  25 passed (25)
+  packages/wireframe-renderers test:  Test Files  1 passed (1)
+  packages/wireframe-renderers test:       Tests  11 passed (11)
+  packages/shadcn-renderers test:  Test Files  8 passed (8)
+  packages/shadcn-renderers test:       Tests  107 passed (107)
+  packages/worker-runtime test:  Test Files  1 passed (1)
+  packages/worker-runtime test:       Tests  19 passed (19)
+  packages/block-bench test:  Test Files  25 passed (25)
+  packages/block-bench test:       Tests  422 passed (422)
+  apps/authority test:  Test Files  41 passed (41)
+  apps/authority test:       Tests  421 passed | 3 skipped (424)
+  packages/scenarios test:  Test Files  1 passed (1)
+  packages/scenarios test:       Tests  5 passed (5)
+  packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+  packages/shadcn-form-renderers test:       Tests  37 passed (37)
+  apps/composer-runner test:  Test Files  4 passed (4)
+  apps/composer-runner test:       Tests  35 passed (35)
+  apps/web test:  Test Files  1 passed (1)
+  apps/web test:       Tests  6 passed (6)
+  apps/agent test:  Test Files  4 passed (4)
+  apps/agent test:       Tests  66 passed (66)
+  apps/composer test:  Test Files  130 passed | 1 skipped (131)
+  apps/composer test:       Tests  2676 passed | 4 skipped (2680) (run again after the last change)
+
+pnpm -r typecheck: exit 0
+pnpm --filter composer build: exit 0
+  check-default-artifact: 30 files clean of 138 markers
+pnpm --filter composer build:experimental: exit 0
+node apps/composer/scripts/check-pilot-deploy.mjs: config and artifact pass; exit 0
+The CI step as written, with the tool fetched into an empty cache: 4 passed, 14 s in all
+
+The real pilot, by GET, with a session's read-only credential (not the pilot's token):
+  ok   pilot.aesthetic-function.com belongs to dspack-studio-composer-pilot, without previews
+  ok   dspack-studio-composer-pilot has no other hostname, no route, no workers.dev address and no preview address
+  exit 0, for before and for after; without an account id, refused, exit 1
+  Routes of the zone: none
+  Serving 100%, 16:33 UTC: pilot f64d0099, public Composer 81e43325, af-site 51777907, exhibit 691b4f76, regular-superhero 651eb48b: each as before
+  Public Composer: hosted generation is off

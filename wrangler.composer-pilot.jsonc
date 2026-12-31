@@ -1,6 +1,6 @@
 // Cloudflare Workers: Pilot A (A7, decision D-1), a Worker of its own on a hostname of its own, for the operator and up
-// to five invited people behind Cloudflare Access. PREPARED, NOT DEPLOYED: nothing here exists at Cloudflare until the
-// owner authorizes it (docs/repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md).
+// to five invited people behind Cloudflare Access. Each deployment is a separate decision of the owner
+// (docs/repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md).
 //
 // Deployed ONLY by the dispatched deploy-composer-pilot workflow, from main, through the protected composer-pilot
 // environment. Never connected to Workers Builds, which reads ./wrangler.jsonc: a merge changes nothing here, and
@@ -10,8 +10,10 @@
 // - Every deploy sets hosted AI off, with no end time. The operator turns it on for one session, in the dashboard, and
 //   the end time turns it off by itself. Even on, nobody can generate without a session in the ledger, and no version
 //   uploaded before the ledger was last shut down can be on: no version, deploy or rollback carries either.
-// - One hostname. No workers.dev address, no preview address, on either the Worker or the custom domain; the Worker
-//   also refuses every other hostname itself.
+// - No hostname here, and no workers.dev or preview address. The Worker's one hostname, pilot.aesthetic-function.com, is
+//   connected by hand. Named here, every deployment would set it again, which the pilot's token has no right to: that
+//   failed run 52855770672 after its version was live. The same script's --hostname check reads it at Cloudflare before
+//   and after a deployment instead. The Worker also refuses every other hostname itself.
 // - The Worker answers first for everything, assets included, so nothing is served to a person it has not verified.
 // - HOSTED_MODEL and HOSTED_GATEWAY choose from closed lists in worker/pilot/config.mjs.
 // - No log. The Worker writes none, and Workers' own request log would hold each person's address.
@@ -25,9 +27,6 @@
   "compatibility_flags": ["nodejs_compat"],
   "main": "apps/composer/worker/pilot/index.mjs",
   "observability": { "enabled": false },
-  "routes": [
-    { "pattern": "pilot.aesthetic-function.com", "custom_domain": true, "previews_enabled": false }
-  ],
   "workers_dev": false,
   "preview_urls": false,
   "keep_vars": true,

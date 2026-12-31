@@ -1,0 +1,77 @@
+$ pnpm --filter composer exec vitest run experimental/workspace/conversion.test.ts worker/pilot/test/pilot.test.mjs   (the two files with timed-out tests, run again alone; no timeout or other setting changed)
+# load before: load average: 10.07, 10.20, 6.03
+ RUN  v3.2.7 /tmp/claude-0/s/895082739755/scratchpad/wt-integrity/apps/composer
+ ✓ experimental/workspace/conversion.test.ts (37 tests) 13212ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 0.9.1  1245ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > astryx at A2UI 1.0  858ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 0.9.1  1633ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > shadcn at A2UI 1.0  1553ms
+   ✓ the packaged examples, through the real emitter, loader and checks (the acceptance matrix) > every control the emission draws is either declared or said: nothing a person can type into or switch is passed over  1826ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > opening it reads and writes nothing; making it stores the draft and names the screen it came from  386ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > opened again for the same screen, it names the one already made, and another gets its own name and id  715ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > a refused screen gives the reasons in words and makes nothing  315ms
+   ✓ converting from Build's dialog: one read, then the draft and its record together (convert-run.ts) > a malformed conversions record lists nothing for a screen  504ms
+   ✓ what a converted draft still leaves to its designer, read from the draft as it stands (its Inspector) > says, for the draft as made, what the dialog said was left  871ms
+ ✓ worker/pilot/test/pilot.test.mjs (67 tests) 56110ms
+   ✓ H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called  544ms
+   ✓ H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted  562ms
+   ✓ H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act  396ms
+   ✓ H-2: on only until a time > expiry: the switch without an exact, near, future end time is off  2002ms
+   ✓ H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner  381ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it  956ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again  439ms
+   ✓ revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back  583ms
+   ✓ revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself  3082ms
+   ✓ revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself  1381ms
+   ✓ revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback  435ms
+   ✓ revocation and rollback: what ended stays ended > revocation: ending the pilot is final  402ms
+   ✓ revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session  408ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing the ledger holds when the version that was on is restored inside its window  1194ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it covers the version it is asked on, also where Cloudflare's clock runs ahead of the ledger's  401ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing one session by its code shuts nothing else down  470ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: only a version uploaded after it counts; one uploaded at that very moment does not  1820ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open  5477ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded  942ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off  3195ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it  1032ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse  1622ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a request still running on a version from before it reserves nothing, though it was let in  569ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: no new call is reserved, and one already sent is still settled at its cost  364ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation  602ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself  1295ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: Cloudflare's own kind of version-metadata binding is read by the Worker and by the ledger  336ms
+   ✓ H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not  310ms
+   ✓ H-4: every limit, before the call > day budget: everyone's, and it starts again the next day  469ms
+   ✓ H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit  679ms
+   ✓ H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing  389ms
+   ✓ H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone  306ms
+   ✓ H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit  674ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart  561ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart  485ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart  656ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart  574ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart  520ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart  462ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart  368ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart  369ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart  529ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart  624ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing  1866ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held  1641ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed  553ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named  3748ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none  850ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding  347ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one  1236ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees  577ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another  691ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row  1647ms
+   ✓ what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged  405ms
+   ✓ what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log  421ms
+   ✓ what is sent, and what is kept > H-5: the page is told what this person can use, and why not  347ms
+ Test Files  2 passed (2)
+      Tests  104 passed (104)
+   Start at  23:12:42
+   Duration  57.42s (transform 2.25s, setup 0ms, collect 4.61s, tests 69.32s, environment 0ms, prepare 225ms)
+exit code: 0
+# load after: load average: 8.14, 9.59, 6.08

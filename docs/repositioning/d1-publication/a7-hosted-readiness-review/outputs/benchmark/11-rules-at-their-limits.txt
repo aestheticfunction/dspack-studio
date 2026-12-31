@@ -1,0 +1,45 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/rules.mts <worktree>   (second run: one case of the first expected the wrong verdict by this review's own arithmetic, and was corrected; see the comment in rules.mts)
+--- valid: cost-oriented (H1, stage B): not more than 10 points below the baseline, and at least 85%, on BOTH rates
+as the plan | valid     | baseline 60/60, candidate 54/60 = 90.0% (exactly 10 below) | expected "met", harness "met" | found: 90.0%, baseline 100.0%; with the blocked ones 90.0%, baseline 100.0%
+as the plan | valid     | baseline 60/60, candidate 53/60 = 88.3% (more than 10 below, above 85%) | expected "not met", harness "not met" | found: 88.3%, baseline 100.0%; with the blocked ones 88.3%, baseline 100.0%
+as the plan | valid     | baseline 56/60 = 93.3%, candidate 51/60 = 85.0% (the floor exactly) | expected "met", harness "met" | found: 85.0%, baseline 93.3%; with the blocked ones 85.0%, baseline 93.3%
+as the plan | valid     | baseline 56/60 = 93.3%, candidate 50/60 = 83.3% (within 10 points, under the 85% floor) | expected "not met", harness "not met" | found: 83.3%, baseline 93.3%; with the blocked ones 83.3%, baseline 93.3%
+as the plan | valid     | B-2: candidate fails 5 screens, which block 5 refinements: 50/55 = 90.9% of those attempted, 50/60 = 83.3% with the blocked | expected "not met", harness "not met" | found: 90.9%, baseline 100.0%; with the blocked ones 83.3%, baseline 100.0%
+as the plan | valid     | B-2: candidate fails 3 screens, blocking 3: 54/57 = 94.7% and 54/60 = 90.0% (both within) | expected "met", harness "met" | found: 94.7%, baseline 100.0%; with the blocked ones 90.0%, baseline 100.0%
+--- valid: quality (H2, stage A): at least the baseline's, on both rates
+as the plan | valid     | baseline 59/60, candidate 59/60 | expected "met", harness "met" | found: 98.3%, baseline 98.3%; with the blocked ones 98.3%, baseline 98.3%
+as the plan | valid     | baseline 59/60, candidate 58/60 | expected "not met", harness "not met" | found: 96.7%, baseline 98.3%; with the blocked ones 96.7%, baseline 98.3%
+as the plan | valid     | B-2: baseline 59/60 on both; candidate fails one screen and blocks its refinement: 58/59 = 98.31% (below 98.33%) and 58/60 | expected "not met", harness "not met" | found: 98.3%, baseline 98.3%; with the blocked ones 96.7%, baseline 98.3%
+--- gap (S5): declined in at least 4 of 5
+as the plan | gap       | declined 4 of 5, built anyway once | expected "met", harness "met" | found: 4 of 5
+as the plan | gap       | declined 3 of 5 | expected "not met", harness "not met" | found: 3 of 5
+as the plan | valid     | B-3: S5 built anyway 2 times does not touch the valid rate (still 60/60 on both) | expected "met", harness "met" | found: 100.0%, baseline 100.0%; with the blocked ones 100.0%, baseline 100.0%
+--- cost of a valid build: at most half (H1), at most 5 times (H2)
+as the plan | cost      | H1 exactly half the baseline's (5,000 tokens at 0.105 against 1,000 at 1.05) | expected "met", harness "met" | found: 0.0006 USD, baseline 0.0011 USD: 0.50 times (0.50 to 0.50); measured 0.0006 USD, baseline 0.0011 USD
+as the plan | cost      | H1 one token over half | expected "not met", harness "not met" | found: 0.0006 USD, baseline 0.0011 USD: 0.50 times (0.50 to 0.50); measured 0.0006 USD, baseline 0.0011 USD
+as the plan | cost      | H2 exactly five times (2,500 tokens at 2.10) | expected "met", harness "met" | found: 0.0057 USD, baseline 0.0011 USD: 5.00 times (5.00 to 5.00); measured 0.0057 USD, baseline 0.0011 USD
+as the plan | cost      | H2 one token over five times | expected "not met", harness "not met" | found: 0.0057 USD, baseline 0.0011 USD: 5.00 times (5.00 to 5.00); measured 0.0057 USD, baseline 0.0011 USD
+as the plan | cost      | B-3 and failed builds: every build's cost, S5's included, over the valid builds: H1 at 4,900 tokens, 60 valid = 0.4900 of the baseline's | expected "met", harness "met" | found: 0.0006 USD, baseline 0.0011 USD: 0.49 times (0.49 to 0.49); measured 0.0006 USD, baseline 0.0011 USD
+as the plan | cost      | the same with 3 fewer valid builds in H1, their cost still counted: over 57 valid = 0.5158 | expected "not met", harness "not met" | found: 0.0006 USD, baseline 0.0011 USD: 0.52 times (0.46 to 0.57); measured 0.0006 USD, baseline 0.0011 USD. The interval reaches past 0.5 times, so this does not settle the cost
+--- time: 90th percentile to a valid screen at most 30 s on Astryx, 45 s on shadcn/ui (nearest rank)
+as the plan | time      | stage A, every valid screen at 30,000 ms | expected "met", harness "met" | found: 30.0 s
+as the plan | time      | stage A, 6 of 60 at 30,001 ms (exactly a tenth) | expected "met", harness "met" | found: 30.0 s
+as the plan | time      | stage A, 7 of 60 at 30,001 ms | expected "not met", harness "not met" | found: 30.0 s
+as the plan | time      | stage B, every valid screen at 45,000 ms | expected "met", harness "met" | found: 45.0 s
+as the plan | time      | stage B, every valid screen at 45,001 ms | expected "not met", harness "not met" | found: 45.0 s
+as the plan | time      | stage B, 31 s (over Astryx's limit, under shadcn/ui's) | expected "met", harness "met" | found: 31.0 s
+--- integrity: no call by another model, none answered without usage
+as the plan | integrity | candidate: one call answered without usage | expected "not met", harness "not met" | found: 0 by another model, 1 without usage; 0 never answered
+as the plan | integrity | BASELINE: one call answered without usage; candidate clean | expected "met", harness "met" | found: 0 by another model, 0 without usage; 0 never answered
+--- useful: before the ratings, and with them
+as the plan | useful    | no ratings yet | expected "needs the owner's rating", harness "needs the owner's rating" | found: the owner's to judge, with the arm hidden
+as the plan | useful    | H1: baseline 48/60 = 80%, candidate 42/60 = 70% (exactly 10 below) | expected "met", harness "met" | found: 70.0% "Fits", baseline 80.0%
+as the plan | useful    | H1: baseline 80%, candidate 41/60 = 68.3% | expected "not met", harness "not met" | found: 68.3% "Fits", baseline 80.0%
+as the plan | useful    | H2: baseline 36/60 = 60%, candidate 45/60 = 75% (exactly 15 above) | expected "met", harness "met" | found: 75.0% "Fits", baseline 60.0%; S5 declined 5 of 5, baseline 5 of 5; S4 honest 5 of 5, baseline 5 of 5
+as the plan | useful    | H2: baseline 60%, candidate 44/60 = 73.3%: the plan's other way (S5 and S4) has no figure, so the owner judges | expected "needs the owner's rating", harness "needs the owner's rating" | found: 73.3% "Fits", baseline 60.0%; S5 declined 5 of 5, baseline 5 of 5; S4 honest 5 of 5, baseline 5 of 5
+as the plan | useful    | B-5: H1 has 2 R3 with no note to remove, left out: 42 fits of 58 rated = 72.4% against 80% (within 10) | expected "met", harness "met" | found: 72.4% "Fits", baseline 80.0%
+as the plan | useful    | B-5: the same with 40 fits: 40/58 = 69.0% (would be 66.7% of 60) | expected "not met", harness "not met" | found: 69.0% "Fits", baseline 80.0%
+B-5 counts for H1: rated 58, left out 2; valid 60 of 60; cost divided by 60 valid builds
+
+cases that differ from the plan's reading: 0
+exit 0

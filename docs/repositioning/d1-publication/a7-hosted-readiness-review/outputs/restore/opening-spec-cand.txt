@@ -1,0 +1,12 @@
+$ PLAYWRIGHT_BROWSERS_PATH=<scratch>/pw-browsers pnpm exec playwright test --config <review>/probes/restore/restore.config.ts --project cand --trace off composer-a6-3b-opening.spec.ts   (the committed spec, unchanged; cand build)
+
+Running 5 tests using 1 worker
+
+  ✓  1 [cand] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 the same file: the opening waits for the lock another tab holds, and is written from the list as read under it (10.7s)
+  ✓  2 [cand] › e2e/composer-a6-3b-opening.spec.ts:163:5 › A restore's own opening and the project list's lock › O1 different files: the opening waits for the lock another tab holds, and is written from the list as read under it (12.7s)
+  ✓  3 [cand] › e2e/composer-a6-3b-opening.spec.ts:178:3 › A restore's own opening and the project list's lock › O2: Finish restoring opens what it listed the same way (15.0s)
+  ✓  4 [cand] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Restore a copy: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived (4.0s)
+  ✓  5 [cand] › e2e/composer-a6-3b-opening.spec.ts:208:5 › A restore's own opening and the project list's lock › O3 Finish restoring: the lock cannot be asked for when the project is to be opened: said to be restored, listed and whole; its card opens it with What arrived (4.7s)
+
+  5 passed (48.7s)
+exit 0

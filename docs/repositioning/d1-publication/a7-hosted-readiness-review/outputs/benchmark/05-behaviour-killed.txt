@@ -1,0 +1,27 @@
+$ behaviour.mts killed-child   (the process kills itself with SIGKILL while a request is out), then killed-resume
+child: H0 whole, then H1 killed (SIGKILL) while its 30th request is out
+  runArm H0: ran 64 builds, requests so far 121, committed 4.2867 USD; fetches this invocation 0
+child exit 137 (137 = killed)
+after the kill: what is on disk, then the same command again
+  last evidence line on disk: {"kind":"started","build":"H1/2/S2","nanos":4401735870}; run.lock present: true
+  last ledger lines: {"at":"2026-12-29T23:11:34.687Z","request":"H1-2026-12-29T23:11:30.744Z#29","final":0.00030387,"adjust":-0.0192717,"reason":"settled at the reported usage"} | {"at":"2026-12-29T23:11:34.691Z","request":"H1-2026-12-29T23:11:30.744Z#30","usd":0.32293485}
+  runArm H1: ran 47 builds, requests so far 242, committed 5.0713 USD; fetches this invocation 0
+
+--- after going on: the summary of the evidence as written (synthetic) ---
+complete true
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete true, builds 65, missing 0, notReached 3, interrupted [{"build":"H1/2/S2","stop":"killed"}], stops []
+      calls made 121 answered 121 parsed 119; valid 54 of 57 (0.9473684210526315), with blocked of 60 (0.9)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 0.784544 measured 0.461305 unproven 0.323239; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+--- after going on: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3)
+  H1: decided true; valid=met, useful=needs the owner's rating, gap=met, cost=met, time=met, integrity=met
+      valid found: 94.7%, baseline 98.3%; with the blocked ones 90.0%, baseline 96.7%
+      gap found: 5 of 5
+      cost found: 0.0145 USD, baseline 0.0739 USD: 0.20 times (0.08 to 0.48); measured 0.0085 USD, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+  the build that was open (H1/2/S2) now: [{"kind":"started","nanos":4401735870},{"kind":"build","outcome":"interrupted","valid":false,"stop":"killed","usd":0.32323872,"calls":[]}]
+  times it was started in all: 1
+exit 0

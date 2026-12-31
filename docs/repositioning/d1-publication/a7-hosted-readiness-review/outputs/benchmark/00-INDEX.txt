@@ -1,0 +1,50 @@
+Benchmark readiness (section 4 of the review brief): what each output here is. Candidate fd2e5dc7, 29 December 2026.
+
+Everything was run in fresh worktrees of fd2e5dc7 outside the repository (wt-bench; wt-bench-clean for the clean-checkout sheet),
+after `pnpm install --frozen-lockfile --prefer-offline`. No tracked file was changed. Two untracked copies were placed in wt-bench to
+run page tests (rv-sheet.config.mts, e2e/rv-sheet-offline.spec.ts; the originals are probes/benchmark/sheet.config.mts and
+sheet-offline.spec.ts). Every answer came from the harness's own synthetic stub, in process. No model, gateway, provider or
+Cloudflare host was contacted: most commands ran with probes/benchmark/no-network.mjs preloaded, which refuses and lists any
+socket, name lookup or fetch, and its lists are empty except for the one control that shows it works. Paths are this session's.
+
+00-build-contracts.txt        pnpm build:contracts in wt-bench (before the author's tests)
+01-author-tests.txt           the author's tests: live/benchmark and live/gated.test.ts: 5 files, 117 tests passed
+02-plan-stage-{a,b}.txt       `benchmark --stage a|b`: the scope, ceilings and bounds as the harness states them; sends nothing
+03-cli-gates.txt              25 commands that must be refused (stage c, H3, --model, --ceiling, six repetitions, --paid without or with
+                              partial or wrong authorization, another host, a malformed token, a STOP file): each refused, 0 network attempts;
+                              then the sentinel's control (everything given: one fetch to the pilot's /api/models, refused by the sentinel)
+04-stub-run{1,2}-stage-{a,b}  both stages whole on the stub, twice; builds.jsonl of run1 and run2 are the same but for times
+05-behaviour-*.txt            one fault added to the stub (probes/benchmark/behaviour.mts): a call nobody answers; a call answered
+                              without usage; a call by another model; S5 built all the same; a ceiling that admits nothing; a ceiling
+                              that cuts a build off after its planning call (ceiling-mid); the process killed with SIGKILL while a request
+                              is out; the baseline never run; faults in the BASELINE arm. Each prints the evidence as written and, in
+                              memory only, how the same evidence would be reported if it were a paid run's
+06-sheet-clean-checkout.txt   the usefulness sheet made in wt-bench-clean with nothing built beforehand; the page's two files are the
+                              same bytes as those made in wt-bench. (06-sheet-make.txt: the same in wt-bench, where the author's tests had already built the css)
+07-blinding.txt               the rater's folder read for anything that names an arm, model, repetition or build; order and codes against the key
+08-ratings-rules.txt          --ratings: nine sets that must be refused, a complete set, the same again, another set afterwards, and what
+                              happens when the kept file is removed by hand
+09-sheet-page-author-spec.txt the author's e2e/usefulness-sheet.spec.ts, unchanged, standalone: 2 passed
+09-sheet-page-offline-probe   this review's page test: the 116-screen sheet from the disk, 0 requests off it, codes shown, no arm
+10-recompute.txt              an independent reading of builds.jsonl (probes/benchmark/recompute.py, written from the plan and the
+                              addendum) against the harness's summary.json, for 9 stage directories: 382 figures the same, 0 different
+11-rules-at-their-limits.txt  33 hand-made cases at the limits of the plan's section 7: 33 as the plan. The first run had one difference,
+                              which was this review's arithmetic (4,600 tokens gives 0.4842, not over a half); the case was corrected and says so
+12-paid-gates.txt             --paid with every local condition met, against a fake fetch that plays the pilot in each state: not
+                              restricted, unreachable, token not admitted, hosted off, no session, another model's session; then open, with
+                              the Worker's own refusals of the first request. A paid run into a synthetic directory is refused. The token is in no output
+13-usage-variants.txt         19 replies to one request: every reply that does not prove its cost is counted at its reservation or more,
+                              stops the run, and its build is never sent again; the Worker's own rate limit (calls: []) alone is waited out, at no cost
+14-evidence-kept.txt          what builds.jsonl, manifest.json and requests.jsonl keep (rule codes, repair messages, both A2UI versions,
+                              served model, tokens, cost; reservation before settlement)
+15-stop-file.txt              a STOP file halts before the first request; removed, the same command runs
+16-interval-check.txt         the addendum's hand example; Student's t by its own integral; coverage on a made-up arm of this review's own
+17-plan-fixed-after-first-call.txt  another --repetitions in a directory that holds a run is refused; --sheet on an incomplete stage; --ratings with no sheet
+
+Probe artefacts, kept in view: an early 03 run listed tsx's own pipe as a socket (the sentinel was corrected and the run repeated);
+a first clean-checkout sheet attempt was cut short by this review's own `head` on the stub's output and repeated whole; an early
+13 run had the stub's script counter advanced by the probe (corrected, repeated).
+
+Not done: no paid call, no hosted model, no Stage C, no arm H3; the author's benchmark-controls.mjs was not rerun; the addendum's
+coverage table was not reproduced with the author's made-up arms; the real pilot Worker (in the local runtime) was exercised only
+through the author's worker.test.ts (3 tests, in 01).

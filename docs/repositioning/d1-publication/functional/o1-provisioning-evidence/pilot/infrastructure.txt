@@ -1,0 +1,19 @@
+checked (UTC): 2026-12-31T00:22:46Z
+gateway {'id': 'ds-ai-gateway', 'modified_at': '2026-10-16 09:33:19', 'byok_only': False, 'workers_ai_billing_mode': 'postpaid', 'collect_logs': False, 'zdr': True, 'log_classification': False, 'authentication': True, 'cache_ttl': 0, 'rate_limiting_limit': 5, 'rate_limiting_interval': 60, 'rate_limiting_technique': 'fixed', 'retry_max_attempts': None, 'multiprovider_enabled': False}
+gateway {'id': 'default', 'modified_at': '2026-07-28 20:11:52', 'byok_only': False, 'workers_ai_billing_mode': 'postpaid', 'collect_logs': True, 'zdr': False, 'log_classification': False, 'authentication': True, 'cache_ttl': 0, 'rate_limiting_limit': None, 'rate_limiting_interval': None, 'rate_limiting_technique': None, 'retry_max_attempts': None, 'multiprovider_enabled': False}
+gateway {'id': 'composer-pilot-a', 'modified_at': '2026-12-30 19:12:55', 'byok_only': True, 'workers_ai_billing_mode': 'postpaid', 'collect_logs': False, 'zdr': True, 'log_classification': False, 'authentication': True, 'cache_ttl': 0, 'rate_limiting_limit': 20, 'rate_limiting_interval': 60, 'rate_limiting_technique': 'fixed', 'retry_max_attempts': None, 'multiprovider_enabled': False}
+policy {'name': 'Everyone spend cap', 'enabled': True, 'actor': 'company:all', 'resource': {}, 'condition': 'true', 'action': {'type': 'limit', 'amount': 8, 'period': 'daily', 'technique': 'named-interval'}}
+pilot gateway log rows 0
+access AF Composer Pilot A pilot.aesthetic-function.com 4h http only True updated 2026-12-30T22:05:42Z [('Pilot A operator', 'allow', ['email'])]
+access AF Composer composer.aesthetic-function.com 24h http only False updated 2026-11-24T22:12:14Z [('composer', 'allow', ['email']), ('Public Demo Access', 'bypass', ['everyone'])]
+people who have ever signed in through Access: 1
+ledger storage af-site_P5Accounting af-site
+ledger storage dspack-studio-composer-pilot_PilotLedger dspack-studio-composer-pilot
+token af-site-deploy active expires None [(['Workers Scripts Read'], 'account'), (['Individual Workers Editor'], '1 named Worker(s)')]
+token composer-experimental-deploy active expires None [(['Individual Workers Editor'], '1 named Worker(s)'), (['Workers Routes Read', 'Workers Routes Write'], 'one zone')]
+token composer-pilot-deploy active expires 2027-03-31T03:59:59Z [(['Workers Scripts Read'], 'account'), (['Individual Workers Editor'], '1 named Worker(s)')]
+token dspack-studio-deploy active expires None [(['Individual Workers Editor'], '2 named Worker(s)'), (['Account Settings Read', 'Workers Scripts Read'], 'account')]
+worker dspack-studio-composer 81e43325-0b58-41b9-b62f-d87e168427e5 since 2026-12-30T00:31:33
+worker af-site 51777907-87c6-4e13-9c76-8c5870a0e40d since 2026-11-27T11:33:43
+worker dspack-studio 691b4f76-ca25-4e57-9afb-208278fcc901 since 2026-08-04T20:18:39
+worker regular-superhero 651eb48b-e8b3-4366-9df6-81e52d7d88f9 since 2026-06-08T14:06:53

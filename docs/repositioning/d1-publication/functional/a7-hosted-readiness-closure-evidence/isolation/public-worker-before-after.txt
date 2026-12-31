@@ -1,0 +1,6 @@
+300 requests to each; the same status, headers, body and calls to the stub: 300
+  HOSTED_AI off: statuses 200, 404, 405, 503; calls to the stub, both together: 0
+  HOSTED_AI absent: statuses 200, 404, 405, 503; calls to the stub, both together: 0
+  HOSTED_AI ON: statuses 200, 404, 405, 503; calls to the stub, both together: 0
+  HOSTED_AI on: statuses 200, 400, 404, 405, 413, 415, 502, 503; calls to the stub, both together: 38
+  HOSTED_AI on, limited: statuses 200, 404, 405, 429; calls to the stub, both together: 0

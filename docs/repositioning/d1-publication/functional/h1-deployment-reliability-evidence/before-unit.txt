@@ -1,0 +1,429 @@
+
+ RUN  v3.2.7 apps/composer
+
+ × lib/pilot-deploy.test.mjs > the pilot's configuration > as committed: off, with no end time, and naming no hostname 191ms
+   → expected '{"name":"dspack-studio-composer-pilot…' not to match /aesthetic-function\.com|"routes?"/
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that turns hosted AI on is refused 5ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that declares an end time is refused 4ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that leaves the switch to what the last upload had is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names another model is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names the shared gateway is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that carries a person's address is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that has a workers.dev address is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that leaves workers.dev to the default is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that has preview addresses is refused 6ms
+ × lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names its own hostname, so that every deployment sets it again is refused 3ms
+   → expected false to be true // Object.is equality
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that has previews on its domain is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that answers the public hostname too is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names a hostname in the older way is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that is the public Worker is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that runs the public Worker's code, which has no ledger is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that serves assets before the Worker has seen who asks is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that keeps a request log, which holds addresses is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that forgets the dashboard's variables is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that cannot tell when it was uploaded is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that gives its upload time another name is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that drops the ledger is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that deletes the ledger is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that adds an environment is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that adds a queue, or any other binding is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a public configuration that names any part of the pilot is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the public Worker contains nothing of the pilot's: no ledger, no sign-in, no operator's endpoint 12ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the pilot's Worker is the public Worker's modules, its own, and jose: no authority, publication, runner or agent 19ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > no page's code imports the Worker's, so no build can carry it 15ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the public checks are as they were: the same Worker, the same address, and both public configurations pass 1ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the check that hosted AI is off reads the pilot's own Worker, its active version and its latest upload 5ms
+ ✓ lib/pilot-deploy.test.mjs > Access in front of the pilot > before a deploy only the login passes, on the pilot's own hostname 2ms
+ ✓ lib/pilot-deploy.test.mjs > Access in front of the pilot > after a deploy only the login passes, on the pilot's own hostname 1ms
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > before: as it was connected, it passes, by GET alone, and says so without an identifier 1ms
+   → expected '' to contain 'pilot.aesthetic-function.com'
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > after: as it was connected, it passes, by GET alone, and says so without an identifier 0ms
+   → expected '' to contain 'pilot.aesthetic-function.com'
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is connected to nothing 0ms
+   → expected '' to match /is not connected/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it belongs to another Worker 0ms
+   → expected '' to match /belongs to dspack-studio-composer, not/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is on another environment of this Worker 0ms
+   → expected '' to match /environment is "staging"/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it has preview addresses 0ms
+   → expected '' to match /previews_enabled is true/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it does not say whether it has preview addresses 0ms
+   → expected '' to match /previews_enabled is undefined/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is switched off 0ms
+   → expected '' to match /enabled is false/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only one of this Worker 0ms
+   → expected '' to match /also answers another\.aesthetic-funct…/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is gone, and the Worker answers another 0ms
+   → expected '' to match /also answers another\.aesthetic-funct…/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: there is a route 0ms
+   → expected '' to match /has a route, aesthetic-function\…/pilot
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: workers.dev is on 0ms
+   → expected '' to match /workers\.dev address/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: previews are on 0ms
+   → expected '' to match /preview addresses/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in, for all the answer says 0ms
+   → expected '' to match /workers\.dev address/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames, for a moment 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the routes 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the other addresses 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that is no list 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list longer than what is shown 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list that does not say how long it is 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list of other hostnames than were asked for 0ms
+   → expected '' to match /could not be read/
+ × lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when nothing answers, or with nothing to ask with 0ms
+   → expected '' to match /could not be read \(fetch failed\)/
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own 0ms
+ × lib/pilot-deploy.test.mjs > the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off 0ms
+   → --hostname=before: expected 0 to be greater than 0
+ × lib/pilot-deploy.test.mjs > the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed 1ms
+   → .toMatch() expects to receive a string, but got undefined
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > the credential reaches only the steps that call Cloudflare 0ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > nothing else deploys the pilot, or names its configuration: not CI, and not another deploy 0ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > open, a call, a reconciliation from the gateway's own rows, and close 273ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > close shuts hosted AI down and reads it back; close with a code does not; and what was on is not on again 354ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > a close that did not shut everything down says so, and exits 1 2ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > an unexplained row pauses the pilot, exits 1, and is cleared only by name 170ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > someone else's sign-in, and a refusal, are errors 140ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > the whole log is read, or none: every page back to the time asked for, and an unreadable page is an error 2ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > a row's call is read from its metadata, given as text or as an object, and never guessed 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's configuration > as committed: off, with no end time, and naming no hostname
+AssertionError: expected '{"name":"dspack-studio-composer-pilot…' not to match /aesthetic-function\.com|"routes?"/
+
+- Expected: 
+/aesthetic-function\.com|"routes?"/
+
++ Received: 
+"{\"name\":\"dspack-studio-composer-pilot\",\"compatibility_date\":\"2026-08-08\",\"compatibility_flags\":[\"nodejs_compat\"],\"main\":\"apps/composer/worker/pilot/index.mjs\",\"observability\":{\"enabled\":false},\"routes\":[{\"pattern\":\"pilot.aesthetic-function.com\",\"custom_domain\":true,\"previews_enabled\":false}],\"workers_dev\":false,\"preview_urls\":false,\"keep_vars\":true,\"vars\":{\"HOSTED_AI\":\"off\",\"HOSTED_AI_UNTIL\":\"\",\"HOSTED_MODEL\":\"anthropic/claude-haiku-4.5\",\"HOSTED_GATEWAY\":\"composer-pilot-a\"},\"assets\":{\"directory\":\"./apps/composer/out-experimental\",\"not_found_handling\":\"404-page\",\"binding\":\"ASSETS\",\"run_worker_first\":true},\"ai\":{\"binding\":\"AI\"},\"version_metadata\":{\"binding\":\"CF_VERSION_METADATA\"},\"durable_objects\":{\"bindings\":[{\"name\":\"LEDGER\",\"class_name\":\"PilotLedger\"}]},\"migrations\":[{\"tag\":\"v1\",\"new_sqlite_classes\":[\"PilotLedger\"]}]}"
+
+ ❯ lib/pilot-deploy.test.mjs:29:41
+     27|     expect(found()).toEqual([]);
+     28|     // Its hostname is connected by hand and checked at Cloudflare (be…
+     29|     expect(JSON.stringify(pilot())).not.toMatch(/aesthetic-function\.c…
+       |                                         ^
+     30|     expect(pilot().vars).toMatchObject({ HOSTED_AI: "off", HOSTED_AI_U…
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names its own hostname, so that every deployment sets it again is refused
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/pilot-deploy.test.mjs:59:102
+     57|     ["adds a queue, or any other binding", (c) => ({ ...c, queues: {} …
+     58|   ])("a configuration that %s is refused", (_name, change, key) => {
+     59|     expect(found(change).some((p) => p.startsWith(`${FILE}: ${key} is …
+       |                                                                                                      ^
+     60|   });
+     61| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > before: as it was connected, it passes, by GET alone, and says so without an identifier
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > after: as it was connected, it passes, by GET alone, and says so without an identifier
+AssertionError: expected '' to contain 'pilot.aesthetic-function.com'
+
+- Expected
++ Received
+
+- pilot.aesthetic-function.com
+
+ ❯ lib/pilot-deploy.test.mjs:143:30
+    141|     const { problems, facts } = await checkPilotHostname(phase, { fetc…
+    142|     expect(problems).toEqual([]);
+    143|     expect(facts.join("\n")).toContain(HOSTNAME);
+       |                              ^
+    144|     expect(facts.join("\n")).not.toMatch(/acct|d1|z1|c1/);
+    145|     expect(world.log.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is connected to nothing
+AssertionError: expected '' to match /is not connected/
+
+- Expected: 
+/is not connected/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it belongs to another Worker
+AssertionError: expected '' to match /belongs to dspack-studio-composer, not/
+
+- Expected: 
+/belongs to dspack-studio-composer, not/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is on another environment of this Worker
+AssertionError: expected '' to match /environment is "staging"/
+
+- Expected: 
+/environment is "staging"/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it has preview addresses
+AssertionError: expected '' to match /previews_enabled is true/
+
+- Expected: 
+/previews_enabled is true/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it does not say whether it has preview addresses
+AssertionError: expected '' to match /previews_enabled is undefined/
+
+- Expected: 
+/previews_enabled is undefined/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is switched off
+AssertionError: expected '' to match /enabled is false/
+
+- Expected: 
+/enabled is false/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only one of this Worker
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is gone, and the Worker answers another
+AssertionError: expected '' to match /also answers another\.aesthetic-funct…/
+
+- Expected: 
+/also answers another\.aesthetic-function\.com/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: there is a route
+AssertionError: expected '' to match /has a route, aesthetic-function\…/pilot
+
+- Expected: 
+/has a route, aesthetic-function\.com\/pilot/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: workers.dev is on
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in, for all the answer says
+AssertionError: expected '' to match /workers\.dev address/
+
+- Expected: 
+/workers\.dev address/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: previews are on
+AssertionError: expected '' to match /preview addresses/
+
+- Expected: 
+/preview addresses/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:164:117
+    162|     ["is not the only way in, for all the answer says", { subdomain: {…
+    163|   ])("refused when it %s", async (_name, world, says) => {
+    164|     for (const phase of ["before", "after"]) expect((await look(cloudf…
+       |                                                                                                                     ^
+    165|   });
+    166| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames, for a moment
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the routes
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the other addresses
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that is no list
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list longer than what is shown
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list that does not say how long it is
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list of other hostnames than were asked for
+AssertionError: expected '' to match /could not be read/
+
+- Expected: 
+/could not be read/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:181:33
+    179|   ])("refused when it cannot read %s", async (_name, part, status, bod…
+    180|     const { problems } = await look(cloudflare({ answers: [[part, stat…
+    181|     expect(problems.join("\n")).toMatch(/could not be read/);
+       |                                 ^
+    182|     expect(problems.join("\n")).not.toMatch(/acct/);
+    183|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when nothing answers, or with nothing to ask with
+AssertionError: expected '' to match /could not be read \(fetch failed\)/
+
+- Expected: 
+/could not be read \(fetch failed\)/
+
++ Received: 
+""
+
+ ❯ lib/pilot-deploy.test.mjs:187:40
+    185|   it("refused when nothing answers, or with nothing to ask with", asyn…
+    186|     const silent = await checkPilotHostname("before", { fetchImpl: () …
+    187|     expect(silent.problems.join("\n")).toMatch(/could not be read \(fe…
+       |                                        ^
+    188|     for (const options of [{ token: undefined }, { accountId: undefine…
+    189|     await expect(checkPilotHostname("later", { token: "t", accountId: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+AssertionError: --hostname=before: expected 0 to be greater than 0
+ ❯ at lib/pilot-deploy.test.mjs:197:47
+    195|   const code = workflow.split("\n").filter((line) => !/^\s*#/.test(lin…
+    196|   const at = (what) => {
+    197|     expect(code.split(what).length - 1, what).toBeGreaterThan(0);
+       |                                               ^
+    198|     return code.indexOf(what);
+    199|   };
+ ❯ lib/pilot-deploy.test.mjs:211:327
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  lib/pilot-deploy.test.mjs > the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ lib/pilot-deploy.test.mjs:223:20
+    221|     expect(rest).toEqual([]);
+    222|     for (const [step, phase] of [[before, "before"], [after, "after"]]…
+    223|       expect(step).toMatch(new RegExp(`run: node apps/composer/scripts…
+       |                    ^
+    224|       expect(step).toContain("secrets.CLOUDFLARE_API_TOKEN_PILOT");
+    225|       expect(step).toContain("vars.CLOUDFLARE_ACCOUNT_ID");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  28 failed | 41 passed (69)
+   Start at  16:22:42
+   Duration  2.04s (transform 63ms, setup 0ms, collect 615ms, tests 1.25s, environment 0ms, prepare 44ms)
+

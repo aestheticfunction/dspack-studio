@@ -1,0 +1,17 @@
+# account.py: does it hide a real change? Each control changes one place in a copy of the merge's default build and compares it with the merge's own.
+== a constant, in 923.fcda34a89fe1c446.js
+the same name, other bytes: ['_next/static/chunks/923.fcda34a89fe1c446.js']
+   _next/static/chunks/923.fcda34a89fe1c446.js -> _next/static/chunks/923.fcda34a89fe1c446.js words that differ: [('38192', '316384')]
+one-letter local names given the other way round, in the loader only (see loader-names.txt): []
+numbers, one for one: {'38192': '316384'}
+files not accounted for: ['_next/static/chunks/923.fcda34a89fe1c446.js', '_next/static/chunks/c76334c5.bc46fd541d8533cf.js']
+== a local name read in one place, in webpack-c829d99b1564f593.js
+the same name, other bytes: ['_next/static/chunks/webpack-c829d99b1564f593.js']
+   _next/static/chunks/webpack-c829d99b1564f593.js -> _next/static/chunks/webpack-c829d99b1564f593.js words that differ: [('f', 'e')]
+    assert all(len(m) == len(n) == 1 and (n, m) in letters for m, n in letters), "something other than a number or a pair of one-letter local names differs"
+AssertionError: something other than a number or a pair of one-letter local names differs
+== a string, in 923.fcda34a89fe1c446.js
+the same name, other bytes: ['_next/static/chunks/923.fcda34a89fe1c446.js']
+   _next/static/chunks/923.fcda34a89fe1c446.js -> _next/static/chunks/923.fcda34a89fe1c446.js words that differ: [('Settings', 'Setting5')]
+    assert all(len(m) == len(n) == 1 and (n, m) in letters for m, n in letters), "something other than a number or a pair of one-letter local names differs"
+AssertionError: something other than a number or a pair of one-letter local names differs

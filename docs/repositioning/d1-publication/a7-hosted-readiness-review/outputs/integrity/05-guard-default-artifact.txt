@@ -1,0 +1,4 @@
+$ node apps/composer/scripts/check-default-artifact.mjs
+# in a clean worktree of fd2e5dc798987322b10d8248927ae68ad9889940, 2026-12-29T23:07:03Z
+check-default-artifact: 30 files clean of 138 markers
+exit code: 0

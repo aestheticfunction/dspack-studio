@@ -3,9 +3,15 @@
  * deploy-composer-pilot workflow runs each mode, and so can anyone, from the repository root. None changes anything.
  *
  *   node apps/composer/scripts/check-pilot-deploy.mjs
- *     wrangler.composer-pilot.jsonc is exactly the reviewed configuration: off, one hostname, no other address, the
+ *     wrangler.composer-pilot.jsonc is exactly the reviewed configuration: off, no hostname and no other address, the
  *     Worker first, the closed lists' baseline and gateway, the ledger, the version's upload time, no log. The public Composer's two configs name
  *     none of it. The artifact is the experimental build, with no local-only client.
+ *
+ *   node apps/composer/scripts/check-pilot-deploy.mjs --hostname=before|after      (CLOUDFLARE_API_TOKEN; CLOUDFLARE_ACCOUNT_ID)
+ *     Read at Cloudflare, by GET: the pilot's hostname belongs to the pilot's Worker, without previews, and nothing else
+ *     leads to it. The configuration names no hostname, because the deploy tool sets one that it names again in every
+ *     deployment, and the pilot's token has no right to (run 52855770672). It is connected by hand, once, and a
+ *     deployment that finds it anywhere else is refused. What cannot be read is refused too.
  *
  *   node apps/composer/scripts/check-pilot-deploy.mjs --access=before|after
  *     Anonymous requests go to the Cloudflare Access login: the public hostname's own check, asked about this one. It
@@ -35,7 +41,6 @@ export const EXPECTED = Object.freeze({
   compatibility_flags: ["nodejs_compat"],
   main: "apps/composer/worker/pilot/index.mjs",
   observability: { enabled: false },
-  routes: [{ pattern: PILOT_HOST, custom_domain: true, previews_enabled: false }],
   workers_dev: false,
   preview_urls: false,
   keep_vars: true,
@@ -64,14 +69,59 @@ export function checkPilotConfig({ pilot, publics }) {
 /** Access in front of the pilot, before a deploy and after it. */
 export const checkPilotAccess = (phase, options = {}) => checkAccess(`https://${PILOT_HOST}`, { ...options, phase });
 
+const API = "https://api.cloudflare.com/client/v4";
+
+/** Where the pilot's Worker answers, before a deploy and after it: every way it is not its one hostname and nothing else. */
+export async function checkPilotHostname(phase, { fetchImpl = fetch, token, accountId } = {}) {
+  if (phase !== "before" && phase !== "after") throw new Error('phase must be "before" or "after"');
+  if (!token || !accountId) throw new Error("reading the hostname needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID");
+  const problems = [];
+  const read = async (what, path, usable) => {
+    let why;
+    try {
+      const res = await fetchImpl(`${API}/accounts/${accountId}/workers/${path}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30_000) });
+      const body = await res.json().catch(() => undefined);
+      if (res.ok && body?.success === true && usable(body)) return body.result;
+      why = `${res.status}${res.ok ? ", and not an answer to what was asked" : ""}`;
+    } catch (error) {
+      why = error instanceof Error ? error.message : String(error);
+    }
+    problems.push(`${what} could not be read (${why})`);
+    return undefined;
+  };
+  /** The whole list, and only what was asked for: a filter that did nothing, or a further page, is not an answer. */
+  const all = (key, value) => ({ result, result_info: info }) => Array.isArray(result) && info?.total_count === result.length && result.every((d) => d?.[key] === value);
+
+  const holders = await read(`who has ${PILOT_HOST}`, `domains/records?hostname=${PILOT_HOST}`, all("hostname", PILOT_HOST));
+  if (holders && holders.length !== 1) problems.push(`${PILOT_HOST} is not connected to one Worker but to ${holders.length}; connect it to ${SCRIPT} by hand first (PILOT-A-OPERATIONS.md, section 2)`);
+  for (const domain of holders ?? []) {
+    if (domain.service !== SCRIPT) problems.push(`${PILOT_HOST} belongs to ${domain.service}, not to ${SCRIPT}`);
+    for (const [key, value] of [["environment", "production"], ["enabled", true], ["previews_enabled", false]]) if (domain[key] !== value) problems.push(`${PILOT_HOST}: ${key} is ${JSON.stringify(domain[key])}, not ${JSON.stringify(value)}`);
+  }
+  const own = await read(`the hostnames of ${SCRIPT}`, `domains/records?page=0&per_page=50&service=${SCRIPT}`, all("service", SCRIPT));
+  for (const domain of own ?? []) if (domain.hostname !== PILOT_HOST) problems.push(`${SCRIPT} also answers ${domain.hostname}`);
+  const routes = await read(`the routes of ${SCRIPT}`, `services/${SCRIPT}/environments/production/routes?show_zonename=true`, ({ result }) => Array.isArray(result));
+  for (const route of routes ?? []) problems.push(`${SCRIPT} has a route, ${route?.pattern}`);
+  const addresses = await read(`the other addresses of ${SCRIPT}`, `services/${SCRIPT}/environments/production/subdomain`, ({ result }) => result !== null && typeof result === "object");
+  if (addresses && addresses.enabled !== false) problems.push(`${SCRIPT} may have a workers.dev address (enabled is ${JSON.stringify(addresses.enabled)})`);
+  if (addresses && addresses.previews_enabled !== false) problems.push(`${SCRIPT} may have preview addresses (previews_enabled is ${JSON.stringify(addresses.previews_enabled)})`);
+  return { problems, facts: problems.length > 0 ? [] : [`${PILOT_HOST} belongs to ${SCRIPT}, without previews`, `${SCRIPT} has no other hostname, no route, no workers.dev address and no preview address`] };
+}
+
 async function main(argv) {
   const repo = fileURLToPath(new URL("../../../", import.meta.url));
   const access = argv.find((a) => a.startsWith("--access="))?.slice("--access=".length);
+  const hostname = argv.find((a) => a.startsWith("--hostname="))?.slice("--hostname=".length);
   let done = "config and artifact pass";
   let problems;
   if (access !== undefined) {
     problems = await checkPilotAccess(access);
     done = `anonymous requests go to the Cloudflare Access login (${access} the deploy)`;
+  } else if (hostname !== undefined) {
+    const result = await checkPilotHostname(hostname, { token: process.env.CLOUDFLARE_API_TOKEN, accountId: process.env.CLOUDFLARE_ACCOUNT_ID });
+    result.facts.forEach((fact) => console.log(`ok   ${fact}`));
+    problems = result.problems;
+    done = `the pilot answers on its one hostname (${hostname} the deploy)`;
   } else if (argv.includes("--off")) {
     const result = await checkEffectiveConfig({ token: process.env.CLOUDFLARE_API_TOKEN, accountId: process.env.CLOUDFLARE_ACCOUNT_ID, script: SCRIPT });
     result.facts.forEach((fact) => console.log(`ok   ${fact}`));

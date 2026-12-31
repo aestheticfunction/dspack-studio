@@ -1,0 +1,15 @@
+checked (UTC): 2026-12-31T15:03:18Z
+{'id': 'composer-pilot-a', 'modified_at': '2026-12-30 19:12:55', 'byok_only': True, 'collect_logs': False, 'zdr': True, 'authentication': True, 'rate_limiting_limit': 20, 'multiprovider_enabled': False}
+provider keys stored 0
+composer-pilot-a log rows 0
+ds-ai-gateway log rows 2344
+default log rows 4
+credit cents 4275.174999999999
+access AF Composer Pilot A [('Pilot A operator', 'allow', ['email'])] updated 2026-12-30T22:05:42Z
+access AF Composer [('composer', 'allow', ['email']), ('Public Demo Access', 'bypass', ['everyone'])] updated 2026-11-24T22:12:14Z
+people who ever signed in 1
+worker dspack-studio-composer 81e43325-0b58-41b9-b62f-d87e168427e5
+worker af-site 51777907-87c6-4e13-9c76-8c5870a0e40d
+worker dspack-studio 691b4f76-ca25-4e57-9afb-208278fcc901
+worker regular-superhero 651eb48b-e8b3-4366-9df6-81e52d7d88f9
+pilot deployment runs 1

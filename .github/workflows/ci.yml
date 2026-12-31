@@ -36,6 +36,11 @@ jobs:
         # typed here. `pnpm test` is the root script, so what a contributor runs
         # locally and what CI enforces are the same command by construction.
         run: pnpm test
+      # H1: the pinned deploy tool's real `deploy` with the pilot's configuration, against a stand-in on this machine. No
+      # credential, and nothing can be deployed: every other address is a closed port. Apart from `pnpm test`, because it
+      # fetches the tool from the npm registry.
+      - name: Deploy tool rehearsal (the pilot's configuration against a local stand-in; deploys nothing)
+        run: PILOT_DEPLOY_RUN=1 pnpm --filter composer exec vitest run lib/pilot-deploy-run.test.mjs
       - name: Type checks
         run: pnpm -r typecheck
       - name: Static export (the deploy artifact)

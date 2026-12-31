@@ -1,0 +1,13 @@
+diff --git a/apps/composer/experimental/workspace/discovery-panel.tsx b/apps/composer/experimental/workspace/discovery-panel.tsx
+index 7184dd68..302e0c55 100644
+--- a/apps/composer/experimental/workspace/discovery-panel.tsx
++++ b/apps/composer/experimental/workspace/discovery-panel.tsx
+@@ -151,7 +151,7 @@ export function DiscoveryPanel({
+   // focus, so a keyboard press, or the page asking again on its own after a change, would drop the designer's focus to
+   // the page (WCAG 2.2 SC 2.4.3).
+   const refreshButton = (
+-    <button className="cl-tool" onClick={() => void (busy || refresh())} aria-disabled={busy || undefined} data-testid="discovery-refresh">
++    <button className="cl-tool" onClick={() => void ((document.activeElement as HTMLElement | null)?.blur(), busy || refresh())} aria-disabled={busy || undefined} data-testid="discovery-refresh">
+       {busy ? "Checking…" : "Ask again"}
+     </button>
+   );

@@ -1,0 +1,74 @@
+caught  an unconnected hostname passes
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is connected to nothing
+caught  another Worker may have it
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it belongs to another Worker
+caught  another environment may have it
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is on another environment of this Worker
+caught  it may be switched off
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is switched off
+caught  it may have previews
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it has preview addresses
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it does not say whether it has preview addresses
+caught  the Worker may have another hostname
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only one of this Worker
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is gone, and the Worker answers another
+caught  the Worker may have a route
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: there is a route
+caught  workers.dev may be on
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: workers.dev is on
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in, for all the answer says
+caught  preview addresses may be on
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: previews are on
+caught  silence about workers.dev means off
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in, for all the answer says
+caught  what cannot be read passes
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames, for a moment
+          and 10 more
+caught  a first page is the whole list
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list longer than what is shown
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list that does not say how long it is
+caught  a filter that did nothing is believed
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list of other hostnames than were asked for
+caught  an answer that says it failed is believed
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed, and lists the right hostname all the same
+caught  an error status is believed
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an error that lists the right hostname all the same
+caught  it asks without a credential
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when nothing answers, or with nothing to ask with
+caught  any phase will do
+          the pilot's hostname at Cloudflare, read before a deployment and after it > refused when nothing answers, or with nothing to ask with
+caught  the configuration names the hostname again
+          the pilot's configuration > as committed: off, with no end time, and naming no hostname
+caught  the configuration names the hostname again, and its check allows it
+          succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was
+caught  the check before is gone
+          the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+          the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed
+caught  the check after is gone
+          the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+          the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed
+caught  the check after is skipped when the deployment failed
+          the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed
+caught  a failed check is let through
+          the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+          the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed
+caught  a failed check is let through, another way
+          the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+caught  the check before comes after the deployment
+          the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+          the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed
+caught  a version that cannot be read is no reason to stop
+          the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+          the deploy workflow > always has a version to go back to: it takes nothing but the confirmation, and stops where it can read none
+caught  there is a way round having a version to go back to
+          the deploy workflow > always has a version to go back to: it takes nothing but the confirmation, and stops where it can read none
+caught  a deployment turns hosted AI on
+          uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing
+caught  a deployment drops the settings made by hand
+          uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing
+caught  a deployment changes the ledger
+          succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was
+          uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing
+          and 2 more
+30 controls, 30 caught, 0 missed

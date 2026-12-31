@@ -1,0 +1,40 @@
+diff --git a/apps/composer/experimental/shell/journeys/workspace.tsx b/apps/composer/experimental/shell/journeys/workspace.tsx
+index cde8b3c5..e61ec549 100644
+--- a/apps/composer/experimental/shell/journeys/workspace.tsx
++++ b/apps/composer/experimental/shell/journeys/workspace.tsx
+@@ -731,6 +731,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
+   const showOutline = () => {
+     choose({ kind: "outline" });
+     focusSoon(() => outlineHeading.current);
++    setTimeout(() => outlineHeading.current?.focus(), 1500);
+   };
+   const outline = async () => {
+     const goal = flowComposition.goal.trim();
+diff --git a/apps/composer/experimental/workspace/discovery-panel.tsx b/apps/composer/experimental/workspace/discovery-panel.tsx
+index 7184dd68..eda67dd1 100644
+--- a/apps/composer/experimental/workspace/discovery-panel.tsx
++++ b/apps/composer/experimental/workspace/discovery-panel.tsx
+@@ -103,12 +103,12 @@ export function DiscoveryPanel({
+   }, [result, project?.returnTo]);
+   const [busy, setBusy] = useState(false);
+ 
+-  const refresh = async () => {
++  const refresh = async (pressed = false) => {
+     const ctx = context();
+     if (!ctx) return;
+     setBusy(true);
+     setResult(await discover(ctx));
+-    setBusy(false);
++    if (!pressed) setBusy(false);
+   };
+   useEffect(() => void refresh(), [revision]);
+ 
+@@ -151,7 +151,7 @@ export function DiscoveryPanel({
+   // focus, so a keyboard press, or the page asking again on its own after a change, would drop the designer's focus to
+   // the page (WCAG 2.2 SC 2.4.3).
+   const refreshButton = (
+-    <button className="cl-tool" onClick={() => void (busy || refresh())} aria-disabled={busy || undefined} data-testid="discovery-refresh">
++    <button className="cl-tool" onClick={() => void (busy || refresh(true))} aria-disabled={busy || undefined} data-testid="discovery-refresh">
+       {busy ? "Checking…" : "Ask again"}
+     </button>
+   );

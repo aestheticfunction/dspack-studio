@@ -1,0 +1,95 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/usage-variants.mts <worktree> <scratch>
+
+### control: the reply unchanged
+  did not stop; fetches 24; the request: reserved 0.321850, counted in the end 0.006791 USD; ledger says: settled at the reported usage
+  H1/1/S1: passed, valid true, usd 0.007088
+
+### no reply at all (the fetch fails)
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### the total disagrees with the calls (usage.inputTokens doubled)
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### token counts as strings
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### output tokens past the model's max_tokens (20,000)
+  STOPPED (UnboundedReply); fetches 2; the request: reserved 0.321850, counted in the end 0.331342 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.331639, stop UnboundedReply
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.331639455]]
+
+### input tokens past the request's bound (x100)
+  STOPPED (UnboundedReply); fetches 2; the request: reserved 0.321850, counted in the end 3.135691 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 3.135988, stop UnboundedReply
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",3.135987855]]
+
+### zero tokens reported
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### a second spelling says more (input_tokens 900000 beside inputTokens)
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.676433 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.676730, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.676730355]]
+
+### three calls listed for a request of at most two
+  STOPPED (UnboundedReply); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop UnboundedReply
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### 200 with calls: []
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### 200 with no calls array
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### no model named on the call or the reply
+  STOPPED (model-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop model-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### 502 from something that is not the Worker (HTML)
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### 429 from something that is not the Worker (HTML)
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### the Worker's own 429 rate-limited, once (calls: [])
+  did not stop; fetches 25; the request: reserved 0.321850, counted in the end 0.000000 USD; ledger says: refused before any provider call
+  H1/1/S1: passed, valid true, usd 0.007088
+
+### the Worker's own 429 rate-limited, but reporting usage
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### the gateway busy (503 busy, one call with no usage): held by the pilot Worker, so not free here
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### the Worker's 502: the provider failed, the call itemized with no usage
+  STOPPED (usage-missing); fetches 2; the request: reserved 0.321850, counted in the end 0.321850 USD; ledger says: usage not verified
+  H1/1/S1: interrupted, valid false, usd 0.322147, stop usage-missing
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.322147455]]
+
+### the Worker's 503 paused (calls: [])
+  STOPPED (paused); fetches 2; the request: reserved 0.321850, counted in the end 0.000000 USD  (less than its reservation); ledger says: refused before any provider call
+  H1/1/S1: interrupted, valid false, usd 0.000297, stop paused
+  going on with the plain stub: finished; H1/1/S1 started 1 time(s) in all; its line is unchanged: [["interrupted",0.000297255]]
+exit 0

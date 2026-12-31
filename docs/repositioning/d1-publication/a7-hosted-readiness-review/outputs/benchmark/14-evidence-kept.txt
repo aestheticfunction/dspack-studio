@@ -1,0 +1,32 @@
+$ python3 -I probes/benchmark/evidence-kept.py <scratch>/run1/stage-b ; then stage-a
+lines: {'invocation': 2, 'started': 138, 'build': 130, 'journey': 10} | every line says synthetic: True
+builds whose first attempt failed: 12
+  each names what refused it (gate, and a rule code where S3): True
+  each failed attempt that had another after it keeps the repair message it was given: True
+  example: H0/1/S3 {"gate": "S3", "rule": "rule.destructive-requires-alertdialog", "path": "$.root", "component": "surface", "message": "Required component 'alert-dialog' does not appear in the surface."}
+  its repair message begins: 'Your surface violates 1 governance rule finding(s) of the "shadcn/ui" design system:\n\nViolation 1: [rule.destructive-requires-alertdialog / must]\n  At: $.root ('
+  gates and rules seen: {('S3', 'rule.destructive-requires-alertdialog'): 10, ('S2', '(no code)'): 2}
+valid builds: 116 | each has both A2UI versions checked: True | 1.0 as instances: True
+provider calls: 244 | each names its model, both token counts and a duration: True | outcomes: {'ok': 242, 'unusable-output': 2}
+every build has its cost (usd): True | kept surface for every valid build: True | timings: True
+S5: {('declined', 'an indeterminate progress indicator'): 10}
+invocations: [('H0', 'anthropic/claude-haiku-4.5', 9, ['packages', 'sha256']), ('H1', 'anthropic/claude-haiku-5.5', 9, ['packages', 'sha256'])]
+manifest keeps the three refinement messages as sent: ['Make the primary action the most prominent element on the screen, and keep everything else as it is.', 'Add a column for the due date to the line items, and keep everything else as it is.', 'Remove the note about not retrying the operation, and keep everything else as it is.'] | served models: {'H0': 'claude-haiku-4-5', 'H1': 'claude-haiku-5-5'}
+ledger: 242 reservations made before sending, 242 settlements; net 4.751863 USD; evidence total 4.751863 USD
+every reservation is written before its settlement: True
+
+lines: {'invocation': 3, 'started': 207, 'build': 195, 'journey': 15} | every line says synthetic: True
+builds whose first attempt failed: 18
+  each names what refused it (gate, and a rule code where S3): True
+  each failed attempt that had another after it keeps the repair message it was given: True
+  example: H0/1/S3 {"gate": "S3", "rule": "rule.destructive-requires-alertdialog", "path": "$.root", "component": "surface", "message": "Required component 'alert-dialog' does not appear in the surface."}
+  its repair message begins: 'Your surface violates 1 governance rule finding(s) of the "Astryx" design system:\n\nViolation 1: [rule.destructive-requires-alertdialog / must]\n  At: $.root (com'
+  gates and rules seen: {('S3', 'rule.destructive-requires-alertdialog'): 15, ('S2', '(no code)'): 3, ('S3', 'rule.data-collection-requires-input-and-action'): 6}
+valid builds: 174 | each has both A2UI versions checked: True | 1.0 as instances: True
+provider calls: 366 | each names its model, both token counts and a duration: True | outcomes: {'ok': 363, 'unusable-output': 3}
+every build has its cost (usd): True | kept surface for every valid build: True | timings: True
+S5: {('declined', 'an indeterminate progress indicator'): 15}
+invocations: [('H0', 'anthropic/claude-haiku-4.5', 10, ['packages', 'sha256']), ('H1', 'anthropic/claude-haiku-5.5', 10, ['packages', 'sha256']), ('H2', 'anthropic/claude-sonnet-5.6', 10, ['packages', 'sha256'])]
+manifest keeps the three refinement messages as sent: ['Make the primary action the most prominent element on the screen, and keep everything else as it is.', 'Add a column for the due date to the line items, and keep everything else as it is.', 'Remove the note about not retrying the operation, and keep everything else as it is.'] | served models: {'H0': 'claude-haiku-4-5', 'H1': 'claude-haiku-5-5', 'H2': 'claude-sonnet-5-6'}
+ledger: 363 reservations made before sending, 363 settlements; net 3.058244 USD; evidence total 3.058244 USD
+every reservation is written before its settlement: True

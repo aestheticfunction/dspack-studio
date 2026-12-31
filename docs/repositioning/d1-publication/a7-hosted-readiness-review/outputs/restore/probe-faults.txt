@@ -1,0 +1,26 @@
+Faults of the review's own probe (probes/restore/rv-restore.spec.ts), found while it was written, each first examined
+as a fault of the probe and found to be one. None is a finding about the candidate. The outputs of the runs that hit
+them are kept in superseded/.
+
+1. "RC" expected What arrived when a restored project is opened from its card in the OTHER tab.
+   It is shown once, by the restore that opens the project (or by the card after the lock was refused: the candidate's
+   O3). The page had opened the project correctly (heading "Rv one"). The probe now expects the project's Build page.
+
+2. `ended()` took a sentence already on the status line for a restore's outcome.
+   Save a copy leaves one ("Saved ..."), and an unfinished restore's row is on the page before Finish restoring is
+   pressed. In the gap before the page marks a restore as running, the probe read "not running, something said" and
+   answered "over-the-list": RX2 (first version), and 1 of 3 runs of RD
+   (superseded/rv-lock-order.first-version-one-probe-fault.txt; the page's own snapshot at that moment shows
+   "Restoring “Rv one”…" with the button disabled, i.e. the restore still running and later completing).
+   The probe now notes, by a MutationObserver armed before each restore or recovery action, that the page was seen
+   running, and requires it before reading an outcome over the list.
+
+3. "RN" saved copies back from the first tab without reloading it.
+   A tab shows the project list it read when it last wrote it; projects another tab restored since are in storage but
+   not among its cards (pilot-a/ONE-TAB.md section 2 says a second tab "shows what it read when it opened"). The
+   probe waited for a card that the tab did not show until the test's own 8-minute limit
+   (superseded/rv-natural-rounds.*-attempt-probe-fault.txt: every round's tally there is whole; the wait was after
+   them). The probe now reloads that tab first.
+
+Also: Playwright runs the "cand" project's repeats before the "neg" project's when both are named in one run; the two
+builds are served side by side but were exercised one after the other, not at the same moments.

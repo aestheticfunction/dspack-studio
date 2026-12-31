@@ -1,0 +1,20 @@
+checked (UTC): 2026-12-30T02:49:59Z
+
+The complete CI history of pull request 207 (four attempts, their logs and artifacts), the three investigations, the two test corrections' patches and bundles, and the owner's dispositions.
+THE ARCHIVE HERE IS NOT THE ORIGINAL BYTE FOR BYTE. In three files the Cloudflare account id is replaced by <account>, as in the last closures. Nothing else differs.
+original archive, kept by the owner and matched by the independent review: SHA-256 f99eac2b211d7c624ceda3f21ace31bf68da328d2c464ff00e6e1349dc0162e5, its manifest 320/320
+the archive here: SHA-256 b63620ac7802e373325f5ee9881efb64d34a4bf47e9b3960f7a6f798e090abbb
+its own manifests, left as they were: pr207-preserved/SHA256SUMS 317/320; not matching, by that replacement:
+  ./run-52505885283-attempt-1/check-runs.json: FAILED
+  ./run-52505885283-attempt-2/check-runs.json: FAILED
+  ./run-52601665076-attempt-1/check-runs.json: FAILED
+their original checksums:
+  6960eecbbeb589741d17fc35cfea7fa7fe07d9625fe1a2bc504655c3206ada16  run-52505885283-attempt-1/check-runs.json
+  df22ba0d387084b4a58e03734917a024e516714e6e035aae4b42bdfe8d02b1f4  run-52505885283-attempt-2/check-runs.json
+  3687f461e5882b76b0b12787ff8f96e3deb321c43e8c580e450777f59588800e  run-52601665076-attempt-1/check-runs.json
+their checksums here:
+  4c8e9a2861da493db88c9502ea30aaff39f41a09e7c026f87404bf21fb7afd2d  run-52505885283-attempt-1/check-runs.json
+  eecacb528c81e36e9fc57d38ca27ad96ca0e12b1888a547e4af097facf48bf32  run-52505885283-attempt-2/check-runs.json
+  15738f4e98972d3862c863df153557f205ccbb779ea920bde9aa1dc004e63544  run-52601665076-attempt-1/check-runs.json
+
+DISPOSITIONS.md, unedited: dfa6385bb967cf0755f5d6b503684993aa20ea437ea6d94dd16c9f659d567102, as in the archive: same

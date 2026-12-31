@@ -1,0 +1,16 @@
+checked (UTC): 2026-12-31T14:58:40Z
+deployment 2026-12-31T14:56:41.49124Z [('f64d0099', 100)]
+deployment 2026-12-31T14:45:52.950556Z [('79774c92', 100)]
+deployment 2026-12-31T14:42:23.157506Z [('626acab2', 100)]
+deployment 2026-12-31T14:39:12.41059Z [('79774c92', 100)]
+version f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1 created 2026-12-31T14:56:41.115328Z HOSTED_AI off UNTIL '2026-12-31T16:08:23Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+gateway closed True
+gateway rows 0
+ok   active (100%) f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1: HOSTED_AI "off"
+ok   latest upload f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1 is the active version
+check-pilot-deploy: hosted AI is off on the pilot's Worker
+exit 0
+ok   active (100%) 81e43325-0b58-41b9-b62f-d87e168427e5: HOSTED_AI "off"
+ok   latest upload (not deployed) 928510b7-e6af-4e6d-b594-dac2c55b87f1: HOSTED_AI "off"
+Hosted generation is off.
+From the owner's terminal: status now 1798729037665: on false, shutdown 2026-12-31T14:54:02.766Z, uploaded and worker.uploaded 2026-12-31T14:56:41.115Z, window closed switch-off, worker.on false; Z1's three sessions closed (operator, operator, switch-off); 0 calls, 0 spent; findings, unclear, revoked empty; unchecked 0

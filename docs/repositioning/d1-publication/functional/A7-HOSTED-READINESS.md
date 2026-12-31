@@ -170,7 +170,7 @@ Outputs are in [a7-hosted-readiness-evidence/outputs/](a7-hosted-readiness-evide
 |---|---|
 | The controls were missing before | The pilot's tests run against the public Worker placed on the pilot's hostname: every one fails (`pilot-failing-first.txt`). The page's tests against `main`'s build: 12 of 12 fail (`h5-failing-first.txt`); against this branch's, 12 of 12 pass (`h5-passing.txt`). The harness: 70 of 72 fail (`h7-failing-first.txt`); the other two state fixed scope and existing behaviour |
 | Each control is what makes its test pass | 65 changes, each removing the line that enforces one rule, over authorization, expiry, revocation, rollback, concurrency, each budget, the cost bound, provider failure, reconciliation and what is kept: **65 caught** (`pilot-controls.txt`). 19 for the harness, all caught (`h7-controls.txt`) |
-| The public artifact did not change | `main`'s build and this one: 30 files, no difference beyond per-build names (`default-artifact-same.txt`, made by `tools/compare-default-artifact.py`) |
+| The public artifact did not change | `main`'s build and this one: 30 files, the same code and strings (`default-artifact-same.txt`, made by `tools/compare-default-artifact.py`). *(Corrected 30 December 2026: this said "no difference beyond per-build names". Three file names and two module numbers differ because of this increment: section 14.4.)* |
 | The benchmark can run whole | Both stages on the synthetic stub, 195 and 130 builds, marked synthetic and deciding nothing (`h7-stub-stage-a.txt`, `h7-stub-stage-b.txt`). A one-repetition arm against the real pilot Worker ends with the harness's total equal to the ledger's |
 
 The tests run the shipped Worker in Cloudflare's own runtime (workerd), with its Durable Object on disk, real signed tokens and a restart for
@@ -227,6 +227,8 @@ been explained. Corrected, with its test and control.
 
 ## 12. What is left, in order
 
+*As written before acceptance. The first two steps are done; what is left now is in section 14.6.*
+
 Independent acceptance of this increment and of its corrections. Then, each by the owner's own decision: merging; provisioning (D-3); the first
 deploy, off; the rehearsals, **the no-cost rehearsal of the shutdown among them, which must hold before any paid call**
 ([PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 9); the benchmark's expenditure (D-5) and the choice of a model (D-6); the final limits (D-8); activation (D-10). A8 comes before
@@ -265,3 +267,123 @@ the public checks are unchanged.
 **One run was thrown away and repeated.** The first full experimental run had used a server left over from the failing-first check, so it tested
 `main`'s build and not this one, and the script around it recorded every step as passed. Both were found by reading the outputs. The figures
 above are from the repeat, with real exit codes, a fresh server and the served page's checksum compared with this build's.
+
+## 14. Accepted, integrated and closed (30 December 2026)
+
+Sections 1 to 13 stand, but for what the independent review found inexact, corrected where it stands and dated (its R-1 to R-4). Evidence: [a7-hosted-readiness-closure-evidence/](a7-hosted-readiness-closure-evidence/). Decisions: [A6-DECISIONS.md](A6-DECISIONS.md), sections 55 and 56.
+
+### 14.1 Acceptance
+
+The owner accepted pull request 207 at `fd2e5dc798987322b10d8248927ae68ad9889940` on the independent review ([../a7-hosted-readiness-review/REVIEW.md](../a7-hosted-readiness-review/REVIEW.md), `72f8ab26`: **ACCEPT, for the implementation**, no defect in it), and authorized the merge, its verification and this closure. The review is preserved unedited at `84aacc86`: its tree is the review branch's, 197 of 197 checksums.
+
+**The implementation only. Operational readiness is not accepted** (14.6).
+
+### 14.2 The merge and CI
+
+Before the merge the head, `main`, the tested merge, all four CI attempts, the review and production were as accepted ([merge/premerge.txt](a7-hosted-readiness-closure-evidence/merge/premerge.txt)).
+
+| | |
+|---|---|
+| **Merge commit** | **`eb54539abe716ba6c91cbd01fe244c863b5e160f`**, 2026-12-30T00:29:16Z, the call pinned to the accepted head |
+| Parents | `92c73fa24ad71c8b0edda37e137b8698c1d3bcd3` and `fd2e5dc798987322b10d8248927ae68ad9889940` |
+| **Tree** | `2f0c0dc28441c21ea9aa381430740b17373272ba`, **the accepted head's** and the tested merge's (`4080684e`) |
+
+| Run | On | Result | |
+|---|---|---|---|
+| 52419476652, attempt 1 | `920f611d` | **Failed** | Two tabs restoring at once. A real defect, also in `main`; corrected in the application |
+| 52505885283, attempt 1 | `eeebc8e1` | **Failed** | RO-2. A race in the test, also in `main`; the test corrected |
+| 52505885283, attempt 2, the one rerun the owner authorized | `eeebc8e1` | **Failed** | Q2. A race in the test's set-up, also in `main`; the set-up corrected |
+| **52601665076**, attempt 1 | `fd2e5dc7` | **Passed, every step** | No retry |
+| **52646148580**, `push` to `main`, attempt 1 | `eb54539a` | **Passed, every step of all three jobs** | Nothing was rerun |
+
+| | Pull request, 52601665076 | Main, 52646148580 |
+|---|---|---|
+| Unit tests, `pnpm test`; of them Composer | 4,942 passed, 3 skipped; 2,646 | 4,942 passed, 3 skipped; 2,646 |
+| The interoperability step | 4 | 4 |
+| Page tests: main site; public Composer; agent | 111, 4 skipped; 294; 91 | 111, 4 skipped; 294; 91 |
+| Page tests: experimental, both A2UI versions | 2,318, 5 skipped | 2,318, 5 skipped |
+| Page tests: local-only; the agent on both builds | 97; 10 | 97; 10 |
+| Performance (limits 1.35 and 2.1; nothing recalibrated) | Strip 1.1410, Overview 1.6483 | Strip 1.0540, Overview 1.5495 |
+| `protocol-p0`; `production-hosted-ai-off` | Passed; skipped, a push to `main` only | Passed; **passed** |
+
+**The unit totals, reconciled with the raw logs** ([units](a7-hosted-readiness-closure-evidence/ci/units-from-the-raw-logs.txt)). Two figures were in use for one result, and neither is wrong. The records here give **4,942**, the sum of the 17 packages in `pnpm test`. The review gives **4,946**: the same and the 4 tests of the interoperability step. The last closure's 4,691 for `main` was counted the second way, so the first way gives 4,687. **On like terms this increment adds 255 tests:** 4,687 to 4,942, or 4,691 to 4,946. The first failed run had 4,882 and 4,886, before the corrections' own tests. The 3 skipped are the interoperability tests that `pnpm test` leaves to their own step.
+
+### 14.3 The three corrections are closed
+
+Each is accepted, merged and has passed `main`'s CI.
+
+| | Established | An inference, and it stays one |
+|---|---|---|
+| **Two restores at once** | A defect in the application, seen naturally on both builds before the correction ([A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 2) | That it is what failed run 52419476652. CI's page fits it, and nothing recorded the order of events |
+| **Q2** | A race in the test's set-up (section 8) | That it is what failed run 52505885283, attempt 2: high confidence. CSA-2's earlier failure, 52037814039: likely |
+| **RO-2** | A race between the test and its own watcher (section 9) | That it is what failed run 52505885283, attempt 1, and each of the six occurrences before it |
+
+**One passing run on the pull request and one on `main` do not prove the two test corrections, because both failures were rare.** The evidence for the corrections is the runs with the causes arranged, before and after, and the review's own.
+
+### 14.4 The public artifact, accounted for
+
+**This increment changes the public artifact's numbering and nothing it does.** Earlier statements here called the difference per-build names; that was not exact. Built in one folder from `main` before the merge and from the accepted head, and set side by side without setting any name or number aside ([account](a7-hosted-readiness-closure-evidence/isolation/default-accepted-against-main.txt)):
+
+| Changed by this increment, at every build of it | From | To |
+|---|---|---|
+| **Module number** of the page's lazy part (its chunk) | `414` | `558` |
+| **Module number** of Composer's own module in it | `72851` | `98432` |
+| **File**: that chunk | `414.330f200b38a75f60.js` | `558.6261322919690236.js` |
+| **File**: webpack's loader | `webpack-fb3b91d138d727ba.js` | `webpack-c829d99b1564f593.js` |
+| **File**: the page's script | `app/page-….js` | Another hash. It holds both numbers. Its hash also depends on the folder it is built in |
+
+- **Why.** The page's code now imports one more module. In a default build that module's code is dropped, but the numbers are given out again.
+- **The three pages** (`index.html`, `index.txt`, `404.html`) differ because they name those files.
+- **The loader** also has two of its one-letter local names, `s` and `f`, given the other way round. Read by where each name is declared, it is the same program, 1,913 words ([loader-names.txt](a7-hosted-readiness-closure-evidence/isolation/loader-names.txt), with two controls).
+- **Everything else is byte for byte the same**, and with the two numbers put back so are those files: the same code, the same strings, 3,825,068 bytes each. Set aside, as given anew by every build: the build id, Next's render key and the time on the sample data.
+- **What production served changed in exactly that way**, and in nothing else ([account](a7-hosted-readiness-closure-evidence/isolation/served-before-against-after.txt)).
+
+**The public Worker's own script changed too.** It is not part of the page's artifact. This increment took `propose.mjs` apart so that the pilot can use its pieces, and corrected its comments. The script before and the script after were given the same 300 requests with a stub in the model's place, hosted AI off, absent, wrongly written, on, and limited: **the same status, headers, body and calls, 300 of 300, and no call to the stub unless the switch was exactly `on`** ([output](a7-hosted-readiness-closure-evidence/isolation/public-worker-before-after.txt)). It imports nothing of the pilot's.
+
+The merge's experimental and local-only artifacts are the accepted head's but for a time on the sample data and the file names it changes. Every guard passes.
+
+### 14.5 Production
+
+Read by GET only, before the merge, after it, and after main CI. Nothing was deployed by hand.
+
+| | |
+|---|---|
+| **Active deployment** | The existing integration deployed the merge: deployment **`75bca766`**, version **`81e43325`**, 100% since 2026-12-30T00:31:33Z. Before it: `3d098044`, version `4c56ce41`. The same bindings and settings |
+| **Uploaded and not deployed**, kept apart | Workers Builds uploads a version for every push to a branch, and its comment on the pull request calls that "Deployment successful". From this work's branch: `a38f4718`, `56f3b88d`, `2de1f5f8`, `5dafda9d`. From the review's: `a78565db`. None ever served, and `81e43325` replaced them as the newest upload. **Pushing this closure uploads one more** |
+| **Hosted AI** | **Off**, in the active version and in the newest upload. `/api/models`: `["scripted"]` |
+| **The public default interface** | Still the one served: 29 files, clean of the 138 markers of the experimental build, and none of ten phrases that only the experimental, local-only or pilot code holds |
+| **The pilot** | **Nothing exists.** No Worker, gateway, Access application, Durable Object namespace, custom domain or DNS record of it. Its deployment workflow has never been dispatched |
+| Authority; connected execution | Absent: `/api/authority` 404, no database, no authority namespace. No local-only code is served |
+| **Paid calls** | **None.** The gateway's log has the same 2,344 rows, the newest of 25 November, and the credit is the same 4,275.17 cents |
+| After main CI | Read again at 02:48 UTC, after the run ended: the same deployment and version, hosted AI off, 29 of 29 files identical to those after the merge, no pilot resource, the same credit and gateway log |
+
+The first look, 25 seconds after the deployment, got a 404 for one of the 29 files (`_ssgManifest.js`). Fifteen seconds later it was served. Both readings are kept.
+
+### 14.6 What operational readiness still needs
+
+**None of this is accepted, authorized or begun.** In the order that the conditions give:
+
+| | | Before |
+|---|---|---|
+| 1 | Provisioning, by the owner and separately authorized: the gateway, Access before the Worker, the GitHub environment **with its protection verified** ([PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 2) | The pilot's deployment workflow is dispatched |
+| 2 | The first deployment, off, and the Worker's three settings | The rehearsal |
+| 3 | **The no-cost rehearsal on Cloudflare itself, all ten rows** (its section 9), and with it that the 10% stop rule can be applied from the manual tally. **If a row does not hold, the work stops and the owner decides** | **Any paid model call** |
+| 4 | A paid smoke test, separately authorized: one call, to show that real usage has the accepted form and that the gateway's log can be joined to the ledger | The benchmark; a participant |
+| 5 | The bounded step before the benchmark ([A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md), section 6), and then the owner's authorization by stage (D-5) | A paid stage |
+| 6 | The choice of a model (D-6) and the final limits (D-8) | Activation |
+| 7 | A8, to the extent the owner requires; Pilot A's protocol and onboarding (A9) | Participants |
+| 8 | Activation (D-10) | A session |
+
+**Before the experimental UI is public**, apart from all of this: A8, protection against stale writes (SW-1), hosted AI off there, and a separate authorization (section 3).
+
+**Still open in A8:** scrolling by assistive technology just after an outline opens (Q2); whether "Checking…" can be perceived, and that nothing says when asking has finished (RO-2). Both on real devices and with real assistive technology.
+
+**Kept, as accepted before:** the dashboard's switch alone is not a shutdown; one tab for each project, and a reload after a return through browser history; any call whose cost is not proven stops everyone until the operator reconciles; the last 0.26 USD or so of each limit cannot be used. The inherited checksum exception (`a6-2-evidence/main-ci-failure`, 27 of 28) is unchanged.
+
+### 14.7 The automatic review
+
+GitHub's automatic reviewer commented once, after the merge ([post-merge/](a7-hosted-readiness-closure-evidence/post-merge/)): `tools/compare-default-artifact.py` replaces numbers and short names before it compares, so a changed constant would pass unseen. **That is true of the tool, and it is the weakness behind the inexact statement corrected here (R-3).** The account in 14.4 does not rest on it: the closure's own tool replaces nothing of that kind, and finds a changed constant, a changed local name and a changed string when each is put in ([controls](a7-hosted-readiness-closure-evidence/isolation/account-controls.txt)). The old tool is evidence, and is left as it was. The comment was not answered on GitHub.
+
+### 14.8 Closed
+
+**A7's implementation is merged and formally closed.** The records are documentation-only commits on the implementation branch after the merge, with no new pull request: `84aacc86` the review, then this closure. `main` therefore still has these documents as they were at the merge, R-2's sentence in `docs/deployment.md` among them, until a later increment that starts from this branch carries them there. **Next: the product owner's checkpoint.**

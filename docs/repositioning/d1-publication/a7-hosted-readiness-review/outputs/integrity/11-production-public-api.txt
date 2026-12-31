@@ -1,0 +1,15 @@
+# Production's public API by GET and OPTIONS only (no POST is sent; the verifier's one empty-body POST was deliberately not run)
+checked (UTC): 2026-12-29T23:05:23Z
+GET /api/models -> 200 {"models":["scripted"]} 
+GET /api/propose -> 405 {"error":"method-not-allowed","message":"This endpoint accepts POST only.","calls":[],"capabilities":["per-call-model"]} 
+GET /api/pilot -> 404 {"error":"not-found","message":"No such endpoint."} 
+GET /api/pilot/status -> 404 {"error":"not-found","message":"No such endpoint."} 
+GET /api/session -> 404 {"error":"not-found","message":"No such endpoint."} 
+GET /api/operator -> 404 {"error":"not-found","message":"No such endpoint."} 
+GET /cdn-cgi/access/get-identity -> 400 {"err":"no app token set"}
+OPTIONS /api/propose -> 405 {"error":"method-not-allowed","message":"This endpoint accepts POST only.","calls":[],"capabilities":["per-call-model"]} 
+
+# The intended pilot hostname today (no pilot Worker exists; the zone's wildcard custom domain belongs to the Worker af-site)
+GET https://pilot.aesthetic-function.com/ -> 522 text/plain; charset=UTF-8 16 bytes title: 
+GET https://pilot.aesthetic-function.com/api/models -> 523 error code: 523 
+GET https://pilot.aesthetic-function.com/api/propose -> 522 error code: 522 

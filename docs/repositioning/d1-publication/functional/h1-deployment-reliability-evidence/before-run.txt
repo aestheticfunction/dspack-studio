@@ -1,0 +1,159 @@
+
+ RUN  v3.2.7 apps/composer
+
+ × lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was 1142ms
+   → 
+ ⛅️ wrangler 4.146.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 1 file from the assets directory <tmp>/assets
+🌀 Starting asset upload...
+No updated asset files to upload. Proceeding with deployment...
+Total Upload: 93.91 KiB / gzip: 25.72 KiB
+Worker Startup Time: 1 ms
+Your Worker has access to the following bindings:
+Binding                                                     Resource                     
+env.LEDGER (PilotLedger)                                    Durable Object               
+env.AI                                                      AI                           
+env.ASSETS                                                  Assets                       
+env.CF_VERSION_METADATA                                     Worker Version Metadata      
+env.HOSTED_AI ("off")                                       Environment Variable         
+env.HOSTED_AI_UNTIL ("")                                    Environment Variable         
+env.HOSTED_MODEL ("anthropic/claude-haiku-4.5")             Environment Variable         
+env.HOSTED_GATEWAY ("composer-pilot-a")                     Environment Variable         
+
+Uploaded dspack-studio-composer-pilot (0.04 sec)
+No targets deployed for dspack-studio-composer-pilot (0.01 sec)
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] The local configuration being used (generated from your local configuration file) differs from the remote configuration of your Worker set via the Cloudflare Dashboard:
+
+   {
+  +  assets: {
+  +    binding: "ASSETS"
+  +  }
+     routes: [
+       {
+  -      zone_name: "aesthetic-function.com"
+  -      enabled: true
+       }
+     ]
+   }
+  
+  
+  Uploading the Worker will override the remote configuration with your local one.
+
+
+✘ [ERROR] Trigger configuration for "dspack-studio-composer-pilot" was only partially updated:
+
+  
+    Custom domains:
+      - A request to the Cloudflare API (/accounts/acct/workers/scripts/dspack-studio-composer-pilot/domains/records) failed.
+        - No access to the specified resource [code: 10000]
+  
+  Successful trigger changes were not rolled back.
+
+
+🪵  Logs were written to "<tmp>/.config/.wrangler/logs/wrangler-2026-12-31_16-22-47_035.log"
+: expected [ [ 'POST', 'changeset', 403 ], …(1) ] to deeply equal []
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing 951ms
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with the hostname named again it fails as run 52855770672 did: the version is live, and then the refusal 948ms
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with a right to hostnames the same configuration passes, so the missing right is what fails it 858ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was
+AssertionError: 
+ ⛅️ wrangler 4.146.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 1 file from the assets directory <tmp>/assets
+🌀 Starting asset upload...
+No updated asset files to upload. Proceeding with deployment...
+Total Upload: 93.91 KiB / gzip: 25.72 KiB
+Worker Startup Time: 1 ms
+Your Worker has access to the following bindings:
+Binding                                                     Resource                     
+env.LEDGER (PilotLedger)                                    Durable Object               
+env.AI                                                      AI                           
+env.ASSETS                                                  Assets                       
+env.CF_VERSION_METADATA                                     Worker Version Metadata      
+env.HOSTED_AI ("off")                                       Environment Variable         
+env.HOSTED_AI_UNTIL ("")                                    Environment Variable         
+env.HOSTED_MODEL ("anthropic/claude-haiku-4.5")             Environment Variable         
+env.HOSTED_GATEWAY ("composer-pilot-a")                     Environment Variable         
+
+Uploaded dspack-studio-composer-pilot (0.04 sec)
+No targets deployed for dspack-studio-composer-pilot (0.01 sec)
+
+
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+▲ [WARNING] The local configuration being used (generated from your local configuration file) differs from the remote configuration of your Worker set via the Cloudflare Dashboard:
+
+   {
+  +  assets: {
+  +    binding: "ASSETS"
+  +  }
+     routes: [
+       {
+  -      zone_name: "aesthetic-function.com"
+  -      enabled: true
+       }
+     ]
+   }
+  
+  
+  Uploading the Worker will override the remote configuration with your local one.
+
+
+✘ [ERROR] Trigger configuration for "dspack-studio-composer-pilot" was only partially updated:
+
+  
+    Custom domains:
+      - A request to the Cloudflare API (/accounts/acct/workers/scripts/dspack-studio-composer-pilot/domains/records) failed.
+        - No access to the specified resource [code: 10000]
+  
+  Successful trigger changes were not rolled back.
+
+
+🪵  Logs were written to "<tmp>/.config/.wrangler/logs/wrangler-2026-12-31_16-22-47_035.log"
+: expected [ [ 'POST', 'changeset', 403 ], …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "POST",
++     "changeset",
++     403,
++   ],
++   [
++     "PUT",
++     "records",
++     403,
++   ],
++ ]
+
+ ❯ lib/pilot-deploy-run.test.mjs:57:25
+     55|     const world = cloudflare();
+     56|     const { code, text, asked } = await deploy(world);
+     57|     expect(asked, text).toEqual([]);
+       |                         ^
+     58|     expect(code, text).toBe(0);
+     59|     expect(world.deployed).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:22:45
+   Duration  4.89s (transform 44ms, setup 0ms, collect 60ms, tests 4.66s, environment 0ms, prepare 44ms)
+

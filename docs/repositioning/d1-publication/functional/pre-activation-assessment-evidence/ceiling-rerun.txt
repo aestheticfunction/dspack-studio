@@ -1,0 +1,3 @@
+The accepted harness, stage a, arm H0, one repetition, on the free stub: run four times in a row.
+ceiling 0.30: run 1 sent 17 and stopped at the ceiling; runs 2, 3 and 4 each sent 1 more request, cut off one more build, and stopped again (0.1287, 0.1300, 0.1313, 0.1326 committed)
+ceiling 0.25: run 1 sent 10 and stopped; runs 2 to 4 sent nothing (nothing smaller fitted)

@@ -1,0 +1,22 @@
+$ pnpm --filter @dspack-studio/block-bench benchmark -- --stage b   (plan only; sends nothing)
+
+> @dspack-studio/block-bench@0.1.0 benchmark /tmp/claude-0/s/895082739755/scratchpad/wt-bench/packages/block-bench
+> tsx live/benchmark/cli.ts -- --stage b
+
+Stage B: shadcn-v3, H0, H1; 5 repetitions, 130 builds (13 a repetition, the journey counted at 5 steps)
+ceiling 9.00 USD for the stage, 19.00 for both; the plan's estimate for the whole stage is 6.83
+  H0 Claude Haiku 4.5 (anthropic/claude-haiku-4.5): 65 builds, 120 requests before any repair; one request reserves at most 0.516 USD, all of them 39.47
+  H1 Claude Haiku 5.5 (anthropic/claude-haiku-5.5): 65 builds, 120 requests before any repair; one request reserves at most 0.325 USD, all of them 22.03
+A reservation is a bound, not an estimate: every byte a token, all the output room used, and the Worker's retry. It is settled at the reported usage before the next request, so the ceiling is held against what was spent plus one bound. Repairs (two a build at most) add requests and never pass the ceiling.
+  S1 screen, corpus prompt 3, expected solved
+  S2 screen, corpus prompt 7, expected solved
+  S3 screen, corpus prompt 8, expected solved
+  S4 screen, corpus prompt 10, expected partial
+  S5 screen, corpus prompt 9, expected gap
+  R1 refinement of S1: "Make the primary action the most prominent element on the screen, and keep everything else as it is."
+  R2 refinement of S2: "Add a column for the due date to the line items, and keep everything else as it is."
+  R3 refinement of S3: "Remove the note about not retrying the operation, and keep everything else as it is."
+  J1 journey, corpus prompt 5
+Requests are 7 s apart.
+Nothing was sent. --stub runs this against a synthetic Worker; a paid run needs --paid and the owner's authorization.
+exit 0

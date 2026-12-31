@@ -1,0 +1,81 @@
+
+ RUN  v3.2.7 apps/composer
+
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > as committed: off, with no end time, and naming no hostname 145ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that turns hosted AI on is refused 5ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that declares an end time is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that leaves the switch to what the last upload had is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names another model is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names the shared gateway is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that carries a person's address is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that has a workers.dev address is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that leaves workers.dev to the default is refused 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that has preview addresses is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names its own hostname, so that every deployment sets it again is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that has previews on its domain is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that answers the public hostname too is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that names a hostname in the older way is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that is the public Worker is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that runs the public Worker's code, which has no ledger is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that serves assets before the Worker has seen who asks is refused 5ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that keeps a request log, which holds addresses is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that forgets the dashboard's variables is refused 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that cannot tell when it was uploaded is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that gives its upload time another name is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that drops the ledger is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that deletes the ledger is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that adds an environment is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a configuration that adds a queue, or any other binding is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's configuration > a public configuration that names any part of the pilot is refused 1ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the public Worker contains nothing of the pilot's: no ledger, no sign-in, no operator's endpoint 13ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the pilot's Worker is the public Worker's modules, its own, and jose: no authority, publication, runner or agent 20ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > no page's code imports the Worker's, so no build can carry it 11ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the public checks are as they were: the same Worker, the same address, and both public configurations pass 1ms
+ ✓ lib/pilot-deploy.test.mjs > isolation from the public Composer > the check that hosted AI is off reads the pilot's own Worker, its active version and its latest upload 5ms
+ ✓ lib/pilot-deploy.test.mjs > Access in front of the pilot > before a deploy only the login passes, on the pilot's own hostname 2ms
+ ✓ lib/pilot-deploy.test.mjs > Access in front of the pilot > after a deploy only the login passes, on the pilot's own hostname 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > before: as it was connected, it passes, by GET alone, and says so without an identifier 2ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > after: as it was connected, it passes, by GET alone, and says so without an identifier 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is connected to nothing 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it belongs to another Worker 1ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is on another environment of this Worker 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it has preview addresses 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it does not say whether it has preview addresses 3ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is switched off 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only one of this Worker 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is gone, and the Worker answers another 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: there is a route 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: workers.dev is on 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in: previews are on 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only way in, for all the answer says 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the hostnames, for a moment 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the routes 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read the other addresses 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that is no list 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an answer that says it failed, and lists the right hostname all the same 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read an error that lists the right hostname all the same 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list longer than what is shown 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list that does not say how long it is 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it cannot read a list of other hostnames than were asked for 0ms
+ ✓ lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when nothing answers, or with nothing to ask with 1ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own 0ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off 1ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deployment failed 0ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > always has a version to go back to: it takes nothing but the confirmation, and stops where it can read none 112ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > the credential reaches only the steps that call Cloudflare 0ms
+ ✓ lib/pilot-deploy.test.mjs > the deploy workflow > nothing else deploys the pilot, or names its configuration: not CI, and not another deploy 0ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > open, a call, a reconciliation from the gateway's own rows, and close 257ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > close shuts hosted AI down and reads it back; close with a code does not; and what was on is not on again 354ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > a close that did not shut everything down says so, and exits 1 3ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > an unexplained row pauses the pilot, exits 1, and is cleared only by name 167ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > someone else's sign-in, and a refusal, are errors 141ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > the whole log is read, or none: every page back to the time asked for, and an unreadable page is an error 2ms
+ ✓ lib/pilot-deploy.test.mjs > the operator's commands, against the pilot's Worker itself > a row's call is read from its metadata, given as text or as an object, and never guessed 1ms
+
+ Test Files  1 passed (1)
+      Tests  72 passed (72)
+   Start at  16:35:32
+   Duration  2.12s (transform 65ms, setup 0ms, collect 635ms, tests 1.30s, environment 0ms, prepare 42ms)
+

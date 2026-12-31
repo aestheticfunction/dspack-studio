@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 apps/composer
+
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was 1149ms
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing 925ms
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with the hostname named again it fails as run 52855770672 did: the version is live, and then the refusal 919ms
+ ✓ lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with a right to hostnames the same configuration passes, so the missing right is what fails it 906ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:33:29
+   Duration  4.58s (transform 47ms, setup 0ms, collect 62ms, tests 4.34s, environment 0ms, prepare 43ms)
+

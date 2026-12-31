@@ -1,0 +1,8 @@
+30 and 30 files; 3825068 and 3825068 bytes, the build's own values set aside
+the same name and the same bytes: 30
+names only in the first: []
+names only in the second: []
+the same name, other bytes: []
+one-letter local names given the other way round, in the loader only (see loader-names.txt): []
+numbers, one for one: {}
+files not accounted for: []

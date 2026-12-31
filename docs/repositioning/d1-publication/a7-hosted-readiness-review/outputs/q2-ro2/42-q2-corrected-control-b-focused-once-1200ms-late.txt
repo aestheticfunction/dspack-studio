@@ -1,0 +1,13 @@
+# 2026-12-29T23:19:25Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-fixed RV_PORT=3415 RV_OUT=out-ncb RV_WORKERS=1
+# command: pnpm exec playwright test --config rv.config.ts --trace off -g Q2 Discard the outline 390x844 pinched to 3 composer-confirmations.spec.ts
+
+Running 2 tests using 1 worker
+
+Q2 Discard the outline, pinched to 3, composer-experimental: 0 of 6 places not pressed, 18 sequences of presses made
+  ✓  1 [composer-experimental] › e2e-fixed/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (14.7s)
+Q2 Discard the outline, pinched to 3, composer-experimental-a2ui-1.0: 0 of 6 places not pressed, 18 sequences of presses made
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e-fixed/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard the outline 390x844 pinched to 3 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (14.4s)
+
+  2 passed (34.9s)
+# exit 0

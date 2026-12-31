@@ -1,0 +1,259 @@
+﻿2026-12-30T00:29:29.4750486Z Current runner version: '2.338.2'
+2026-12-30T00:29:29.4774765Z ##[group]Runner Image Provisioner
+2026-12-30T00:29:29.4775693Z Hosted Compute Agent
+2026-12-30T00:29:29.4776345Z Version: 20261207.648
+2026-12-30T00:29:29.4777021Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-30T00:29:29.4777812Z Build Date: 2026-12-07T12:11:09Z
+2026-12-30T00:29:29.4778531Z Worker ID: {e4c2add9-170e-4723-a7a2-a2201ace9552}
+2026-12-30T00:29:29.4779250Z Region: centralus
+2026-12-30T00:29:29.4779824Z Cloud: Azure
+2026-12-30T00:29:29.4780402Z ##[endgroup]
+2026-12-30T00:29:29.4782532Z ##[group]Operating System
+2026-12-30T00:29:29.4783171Z Ubuntu
+2026-12-30T00:29:29.4783793Z 26.04.1
+2026-12-30T00:29:29.4784371Z LTS
+2026-12-30T00:29:29.4784930Z ##[endgroup]
+2026-12-30T00:29:29.4785483Z ##[group]Runner Image
+2026-12-30T00:29:29.4786053Z Image: ubuntu-26.04
+2026-12-30T00:29:29.4786714Z Version: 20261214.36.1
+2026-12-30T00:29:29.4788015Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-30T00:29:29.4789532Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-30T00:29:29.4790513Z ##[endgroup]
+2026-12-30T00:29:29.4791925Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T00:29:29.4794368Z Contents: read
+2026-12-30T00:29:29.4794997Z Metadata: read
+2026-12-30T00:29:29.4795558Z ##[endgroup]
+2026-12-30T00:29:29.4797666Z Secret source: Actions
+2026-12-30T00:29:29.4798646Z Cache mode: write
+2026-12-30T00:29:29.4799462Z Prepare workflow directory
+2026-12-30T00:29:29.5176757Z Prepare all required actions
+2026-12-30T00:29:29.5249576Z Getting action download info
+2026-12-30T00:29:29.8531339Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-30T00:29:29.9812069Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-30T00:29:30.1565989Z Complete job name: production-hosted-ai-off
+2026-12-30T00:29:30.2483722Z ##[group]Run actions/checkout@v4
+2026-12-30T00:29:30.2484701Z with:
+2026-12-30T00:29:30.2485252Z   repository: aestheticfunction/dspack-studio
+2026-12-30T00:29:30.2489705Z   token: ***
+2026-12-30T00:29:30.2490196Z   ssh-strict: true
+2026-12-30T00:29:30.2490681Z   ssh-user: git
+2026-12-30T00:29:30.2491171Z   persist-credentials: true
+2026-12-30T00:29:30.2491878Z   clean: true
+2026-12-30T00:29:30.2492486Z   sparse-checkout-cone-mode: true
+2026-12-30T00:29:30.2493082Z   fetch-depth: 1
+2026-12-30T00:29:30.2493577Z   fetch-tags: false
+2026-12-30T00:29:30.2494078Z   show-progress: true
+2026-12-30T00:29:30.2494585Z   lfs: false
+2026-12-30T00:29:30.2495038Z   submodules: false
+2026-12-30T00:29:30.2495533Z   set-safe-directory: true
+2026-12-30T00:29:30.2496095Z   allow-unsafe-pr-checkout: false
+2026-12-30T00:29:30.2497050Z ##[endgroup]
+2026-12-30T00:29:30.3594351Z Syncing repository: aestheticfunction/dspack-studio
+2026-12-30T00:29:30.3597233Z ##[group]Getting Git version info
+2026-12-30T00:29:30.3598713Z Working directory is '/home/runner/work/dspack-studio/dspack-studio'
+2026-12-30T00:29:30.3600792Z [command]/usr/bin/git version
+2026-12-30T00:29:30.3601961Z git version 2.56.1
+2026-12-30T00:29:30.3612364Z ##[endgroup]
+2026-12-30T00:29:30.3627343Z Temporarily overriding HOME='/home/runner/work/_temp/1cb51f4a-0a43-4bb4-b999-8a9f6c54c88d' before making global git config changes
+2026-12-30T00:29:30.3630002Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T00:29:30.3633676Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+2026-12-30T00:29:30.3708367Z Deleting the contents of '/home/runner/work/dspack-studio/dspack-studio'
+2026-12-30T00:29:30.3711499Z ##[group]Initializing the repository
+2026-12-30T00:29:30.3716550Z [command]/usr/bin/git init /home/runner/work/dspack-studio/dspack-studio
+2026-12-30T00:29:30.3879607Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-30T00:29:30.3881352Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-30T00:29:30.3883208Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-30T00:29:30.3884148Z hint: call:
+2026-12-30T00:29:30.3885019Z hint:
+2026-12-30T00:29:30.3885884Z hint: 	git config --global init.defaultBranch <name>
+2026-12-30T00:29:30.3886662Z hint:
+2026-12-30T00:29:30.3887389Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-30T00:29:30.3888505Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-30T00:29:30.3889677Z hint:
+2026-12-30T00:29:30.3890241Z hint: 	git branch -m <name>
+2026-12-30T00:29:30.3890860Z hint:
+2026-12-30T00:29:30.3891632Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-30T00:29:30.3895947Z Initialized empty Git repository in /home/runner/work/dspack-studio/dspack-studio/.git/
+2026-12-30T00:29:30.3908586Z [command]/usr/bin/git remote add origin https://github.com/aestheticfunction/dspack-studio
+2026-12-30T00:29:30.3982050Z ##[endgroup]
+2026-12-30T00:29:30.3983971Z ##[group]Disabling automatic garbage collection
+2026-12-30T00:29:30.3995896Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-30T00:29:30.4032633Z ##[endgroup]
+2026-12-30T00:29:30.4033541Z ##[group]Setting up auth
+2026-12-30T00:29:30.4042433Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T00:29:30.4079915Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T00:29:30.4632006Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T00:29:30.4672953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T00:29:30.4956758Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T00:29:30.5008077Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T00:29:30.5320561Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-30T00:29:30.5371995Z ##[endgroup]
+2026-12-30T00:29:30.5373171Z ##[group]Fetching the repository
+2026-12-30T00:29:30.5387122Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +eb54539abe716ba6c91cbd01fe244c863b5e160f:refs/remotes/origin/main
+2026-12-30T00:29:38.0048664Z From https://github.com/aestheticfunction/dspack-studio
+2026-12-30T00:29:38.0052194Z  * [new ref]         eb54539abe716ba6c91cbd01fe244c863b5e160f -> origin/main
+2026-12-30T00:29:38.0059158Z ##[endgroup]
+2026-12-30T00:29:38.0061947Z ##[group]Determining the checkout info
+2026-12-30T00:29:38.0064576Z ##[endgroup]
+2026-12-30T00:29:38.0074428Z [command]/usr/bin/git sparse-checkout disable
+2026-12-30T00:29:38.0138904Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-30T00:29:38.0172874Z ##[group]Checking out the ref
+2026-12-30T00:29:38.0176100Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-30T00:29:39.0474857Z Updating files:  29% (3997/13405)
+2026-12-30T00:29:39.0675197Z Updating files:  30% (4022/13405)
+2026-12-30T00:29:39.0841621Z Updating files:  31% (4156/13405)
+2026-12-30T00:29:39.0989870Z Updating files:  32% (4290/13405)
+2026-12-30T00:29:39.1092208Z Updating files:  33% (4424/13405)
+2026-12-30T00:29:39.1282031Z Updating files:  34% (4558/13405)
+2026-12-30T00:29:39.1607250Z Updating files:  35% (4692/13405)
+2026-12-30T00:29:39.1948628Z Updating files:  36% (4826/13405)
+2026-12-30T00:29:39.2082946Z Updating files:  37% (4960/13405)
+2026-12-30T00:29:39.2337911Z Updating files:  38% (5094/13405)
+2026-12-30T00:29:39.2423043Z Updating files:  39% (5228/13405)
+2026-12-30T00:29:39.2913804Z Updating files:  40% (5362/13405)
+2026-12-30T00:29:39.3384792Z Updating files:  41% (5497/13405)
+2026-12-30T00:29:39.3468745Z Updating files:  42% (5631/13405)
+2026-12-30T00:29:39.3568163Z Updating files:  43% (5765/13405)
+2026-12-30T00:29:39.3688269Z Updating files:  44% (5899/13405)
+2026-12-30T00:29:39.3886554Z Updating files:  45% (6033/13405)
+2026-12-30T00:29:39.4063069Z Updating files:  46% (6167/13405)
+2026-12-30T00:29:39.4226166Z Updating files:  47% (6301/13405)
+2026-12-30T00:29:39.4320905Z Updating files:  48% (6435/13405)
+2026-12-30T00:29:39.4538863Z Updating files:  49% (6569/13405)
+2026-12-30T00:29:39.4718263Z Updating files:  50% (6703/13405)
+2026-12-30T00:29:39.4825716Z Updating files:  51% (6837/13405)
+2026-12-30T00:29:39.4930585Z Updating files:  52% (6971/13405)
+2026-12-30T00:29:39.5026811Z Updating files:  53% (7105/13405)
+2026-12-30T00:29:39.5181988Z Updating files:  54% (7239/13405)
+2026-12-30T00:29:39.5267057Z Updating files:  55% (7373/13405)
+2026-12-30T00:29:39.5363906Z Updating files:  56% (7507/13405)
+2026-12-30T00:29:39.5485720Z Updating files:  57% (7641/13405)
+2026-12-30T00:29:39.5578785Z Updating files:  58% (7775/13405)
+2026-12-30T00:29:39.5717983Z Updating files:  59% (7909/13405)
+2026-12-30T00:29:39.5804005Z Updating files:  60% (8043/13405)
+2026-12-30T00:29:39.5948153Z Updating files:  61% (8178/13405)
+2026-12-30T00:29:39.6039525Z Updating files:  62% (8312/13405)
+2026-12-30T00:29:39.6153550Z Updating files:  63% (8446/13405)
+2026-12-30T00:29:39.6308578Z Updating files:  64% (8580/13405)
+2026-12-30T00:29:39.6430420Z Updating files:  65% (8714/13405)
+2026-12-30T00:29:39.6528739Z Updating files:  66% (8848/13405)
+2026-12-30T00:29:39.6655260Z Updating files:  67% (8982/13405)
+2026-12-30T00:29:39.6749166Z Updating files:  68% (9116/13405)
+2026-12-30T00:29:39.6914106Z Updating files:  69% (9250/13405)
+2026-12-30T00:29:39.7123448Z Updating files:  70% (9384/13405)
+2026-12-30T00:29:39.7309926Z Updating files:  71% (9518/13405)
+2026-12-30T00:29:39.7405926Z Updating files:  72% (9652/13405)
+2026-12-30T00:29:39.7552397Z Updating files:  73% (9786/13405)
+2026-12-30T00:29:39.7799488Z Updating files:  74% (9920/13405)
+2026-12-30T00:29:39.7915637Z Updating files:  75% (10054/13405)
+2026-12-30T00:29:39.8225636Z Updating files:  76% (10188/13405)
+2026-12-30T00:29:39.8375718Z Updating files:  77% (10322/13405)
+2026-12-30T00:29:39.8530644Z Updating files:  78% (10456/13405)
+2026-12-30T00:29:39.9287397Z Updating files:  79% (10590/13405)
+2026-12-30T00:29:40.0114539Z Updating files:  80% (10724/13405)
+2026-12-30T00:29:40.0344223Z Updating files:  81% (10859/13405)
+2026-12-30T00:29:40.0535393Z Updating files:  81% (10936/13405)
+2026-12-30T00:29:40.0798484Z Updating files:  82% (10993/13405)
+2026-12-30T00:29:40.1222743Z Updating files:  83% (11127/13405)
+2026-12-30T00:29:40.1564347Z Updating files:  84% (11261/13405)
+2026-12-30T00:29:40.1823234Z Updating files:  85% (11395/13405)
+2026-12-30T00:29:40.2159467Z Updating files:  86% (11529/13405)
+2026-12-30T00:29:40.2509091Z Updating files:  87% (11663/13405)
+2026-12-30T00:29:40.2996885Z Updating files:  88% (11797/13405)
+2026-12-30T00:29:40.3496185Z Updating files:  89% (11931/13405)
+2026-12-30T00:29:40.3802239Z Updating files:  90% (12065/13405)
+2026-12-30T00:29:40.4420065Z Updating files:  91% (12199/13405)
+2026-12-30T00:29:40.5365071Z Updating files:  92% (12333/13405)
+2026-12-30T00:29:40.5619447Z Updating files:  93% (12467/13405)
+2026-12-30T00:29:40.5757383Z Updating files:  94% (12601/13405)
+2026-12-30T00:29:40.5898497Z Updating files:  95% (12735/13405)
+2026-12-30T00:29:40.6032883Z Updating files:  96% (12869/13405)
+2026-12-30T00:29:40.6138703Z Updating files:  97% (13003/13405)
+2026-12-30T00:29:40.6257509Z Updating files:  98% (13137/13405)
+2026-12-30T00:29:40.6339632Z Updating files:  99% (13271/13405)
+2026-12-30T00:29:40.6340132Z Updating files: 100% (13405/13405)
+2026-12-30T00:29:40.6343342Z Updating files: 100% (13405/13405), done.
+2026-12-30T00:29:40.6500845Z Switched to a new branch 'main'
+2026-12-30T00:29:40.6507199Z branch 'main' set up to track 'origin/main'.
+2026-12-30T00:29:40.6630991Z ##[endgroup]
+2026-12-30T00:29:40.6688873Z [command]/usr/bin/git log -1 --format=%H
+2026-12-30T00:29:40.6720541Z eb54539abe716ba6c91cbd01fe244c863b5e160f
+2026-12-30T00:29:40.7087836Z ##[group]Run actions/setup-node@v4
+2026-12-30T00:29:40.7088146Z with:
+2026-12-30T00:29:40.7088359Z   node-version: 22
+2026-12-30T00:29:40.7088592Z   always-auth: false
+2026-12-30T00:29:40.7088819Z   check-latest: false
+2026-12-30T00:29:40.7091534Z   token: ***
+2026-12-30T00:29:40.7092011Z ##[endgroup]
+2026-12-30T00:29:40.8546876Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-30T00:29:40.8550910Z (node:2328) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T00:29:40.8551982Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T00:29:40.8554603Z ##[group]Environment details
+2026-12-30T00:29:41.3113013Z node: v22.24.0
+2026-12-30T00:29:41.3113895Z npm: 10.9.9
+2026-12-30T00:29:41.3114507Z yarn: 1.22.22
+2026-12-30T00:29:41.3115461Z ##[endgroup]
+2026-12-30T00:29:41.3253152Z ##[group]Run node apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600
+2026-12-30T00:29:41.3253921Z [36;1mnode apps/composer/scripts/verify-hosted-ai-off.mjs --public-only --watch 600[0m
+2026-12-30T00:29:41.3306509Z shell: /usr/bin/bash -e {0}
+2026-12-30T00:29:41.3306808Z ##[endgroup]
+2026-12-30T00:29:41.6096132Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:29:41.6096852Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:30:11.7308022Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:30:11.7310629Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:30:41.8705454Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:30:41.8706074Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:31:12.0059662Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:31:12.0060390Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:31:42.2012026Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:31:42.2014145Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:32:12.3654440Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:32:12.3656091Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:32:42.4614782Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:32:42.4615936Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:33:12.5887408Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:33:12.5888209Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:33:42.6915391Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:33:42.6916561Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:34:12.7905819Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:34:12.7906762Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:34:42.9838942Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:34:42.9840312Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:35:13.0903845Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:35:13.0906420Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:35:43.1894626Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:35:43.1896638Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:36:13.3252760Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:36:13.3253551Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:36:43.4495267Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:36:43.4498092Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:37:13.5786029Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:37:13.5789656Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:37:43.6847541Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:37:43.6848250Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:38:13.8168156Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:38:13.8170217Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:38:43.9425512Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:38:43.9426096Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:39:14.0325689Z ok   GET /api/models: ["scripted"]
+2026-12-30T00:39:14.0326844Z ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+2026-12-30T00:39:14.0327738Z Hosted generation is off.
+2026-12-30T00:39:14.0526635Z Post job cleanup.
+2026-12-30T00:39:14.1740907Z (node:2602) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T00:39:14.1742231Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T00:39:14.1926884Z Post job cleanup.
+2026-12-30T00:39:14.2965853Z [command]/usr/bin/git version
+2026-12-30T00:39:14.3014105Z git version 2.56.1
+2026-12-30T00:39:14.3059650Z Temporarily overriding HOME='/home/runner/work/_temp/5bc88d31-e3f3-468e-8cbe-09afd9748cc3' before making global git config changes
+2026-12-30T00:39:14.3061356Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T00:39:14.3065100Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspack-studio/dspack-studio
+2026-12-30T00:39:14.3107876Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T00:39:14.3170095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T00:39:14.3560677Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T00:39:14.3592686Z http.https://github.com/.extraheader
+2026-12-30T00:39:14.3606871Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-30T00:39:14.3658355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T00:39:14.4055310Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T00:39:14.4095096Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T00:39:14.4588057Z Cleaning up orphan processes
+2026-12-30T00:39:14.4987051Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

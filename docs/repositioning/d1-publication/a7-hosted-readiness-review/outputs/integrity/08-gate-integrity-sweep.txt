@@ -1,0 +1,59 @@
+# Item 8: gate-integrity sweep over git diff 92c73fa2 fd2e5dc7 -- . ':!docs' (added and removed lines only)
+diff: 6536 lines added, 133 removed
+pattern /\.skip\(/: added lines 0, removed lines 0
+pattern /\.only\(/: added lines 0, removed lines 0
+pattern /\.fixme\(/: added lines 0, removed lines 0
+pattern /test\.slow/: added lines 0, removed lines 0
+pattern /test\.fail/: added lines 0, removed lines 0
+pattern /describe\.skip/: added lines 0, removed lines 0
+pattern /it\.skip/: added lines 0, removed lines 0
+pattern /retries/: added lines 2, removed lines 0
+pattern /continue-on-error/: added lines 1, removed lines 0
+pattern /eslint-disable/: added lines 0, removed lines 0
+pattern /@ts-ignore/: added lines 0, removed lines 0
+pattern /@ts-expect-error/: added lines 0, removed lines 0
+pattern /@ts-nocheck/: added lines 0, removed lines 0
+pattern /passWithNoTests/: added lines 0, removed lines 0
+pattern /setTimeout\(/: added lines 12, removed lines 0
+pattern /timeout/: added lines 18, removed lines 0
+pattern /waitForTimeout/: added lines 0, removed lines 0
+pattern /toPass/: added lines 0, removed lines 0
+pattern /expect\.soft/: added lines 0, removed lines 0
+pattern /expect\.poll/: added lines 11, removed lines 0
+pattern /\[skip ci\]|\[ci skip\]/: added lines 0, removed lines 0
+pattern /if: *false/: added lines 0, removed lines 0
+pattern /\|\| true/: added lines 0, removed lines 0
+
+## added lines with skip/only/fixme/slow/retries/ts-ignore/eslint-disable, in full, with their file
+apps/composer/lib/pilot-deploy.test.mjs: +    expect(code).not.toMatch(/HOSTED_AI|--var|continue-on-error|\|\| true/);
+apps/composer/worker/pilot/test/pilot.test.mjs: +    expect(call.options).toEqual({ gateway: { id: "composer-pilot-a", collectLog: false, skipCache: true, retries: { maxAttempts: 1 }, metadata: { call: expect.stringMatching(/^[0-9a-f-]{36}$/) } } });
+apps/composer/worker/pilot/worker.mjs: +        { gateway: { id: gateway, collectLog: false, skipCache: true, retries: { maxAttempts: 1 }, metadata: { call: id } } },
+
+## added lines naming a timeout or a poll in pre-existing or new TEST files (e2e/, *.test.*, /test/)
+apps/composer/worker/pilot/test/pilot.test.mjs: +    await expect.poll(() => p.provider.calls.length).toBe(1);
+apps/composer/worker/pilot/test/pilot.test.mjs: +      await expect.poll(() => p.provider.calls.length).toBe(1);
+apps/composer/worker/pilot/test/pilot.test.mjs: +    await expect.poll(() => p.provider.calls.length).toBeGreaterThanOrEqual(6);
+apps/composer/worker/pilot/test/pilot.test.mjs: +    await start({ edits: [["config.mjs", "timeoutMs: 45_000", "timeoutMs: 300"]] });
+apps/composer/worker/pilot/test/pilot.test.mjs: +    expect((await p.status()).unclear).toMatchObject([{ why: "timeout" }]);
+apps/composer/worker/pilot/test/pilot.test.mjs: +    expect((await p.status()).unclear).toMatchObject([{ why: "timeout" }]);
+apps/composer/worker/pilot/test/pilot.test.mjs: +    await start({ edits: [["config.mjs", "timeoutMs: 45_000", "timeoutMs: 300"], late] });
+apps/composer/worker/pilot/test/pilot.test.mjs: +    expect((await p.status()).unclear).toMatchObject([{ why: "timeout" }]);
+apps/composer/worker/pilot/test/pilot.test.mjs: +    await expect.poll(() => p.provider.calls.length).toBe(1);
+e2e/composer-a6-3b-opening.spec.ts: +const isHeld = (page: Page, as: string) => expect.poll(() => page.evaluate((name) => !!(window as unknown as Record<string, { free?: unknown }>)[name]!.free, as)).toBe(true);
+e2e/composer-a6-3b-opening.spec.ts: +  await expect.poll(() => waiting(third)).toBe(1); // a: waits to add its project
+e2e/composer-a6-3b-opening.spec.ts: +  await expect.poll(() => waiting(third)).toBe(2);
+e2e/composer-a6-3b-opening.spec.ts: +  await expect.poll(() => waiting(third)).toBe(3); // b: waits to add its project
+e2e/composer-a6-3b-opening.spec.ts: +  await expect.poll(() => waiting(third), "the restore's own opening waits for the project list's lock").toBe(2); // b's adding, then a's opening
+e2e/composer-a6-3b-opening.spec.ts: +    await expect.poll(() => waiting(third)).toBe(1);
+e2e/composer-a6-3b-opening.spec.ts: +    await expect.poll(() => waiting(third)).toBe(0);
+packages/block-bench/live/benchmark/usefulness.test.ts: +/** A timeout, as the Worker reports one: no model, no usage. */
+
+## commit messages that skip CI
+0
+
+## pre-existing test files modified (status M under e2e/ or *.test.* or *.spec.*)
+M	e2e/composer-v6d.spec.ts
+M	e2e/confirmations.ts
+
+## pre-existing test files deleted or renamed
+(none above means none)

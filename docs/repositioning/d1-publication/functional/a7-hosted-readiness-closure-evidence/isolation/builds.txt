@@ -1,0 +1,35 @@
+Built in one folder, from the lockfile, 30 December 2026 (build-three.sh)
+== main 92c73fa24ad71c8b0edda37e137b8698c1d3bcd3
+install 0
+contracts 0
+build 0
+build:experimental 0
+build:local 0
+guard check-experimental-deploy.mjs --local-artifact: exit 0
+guard check-experimental-deploy.mjs: exit 0
+done
+== head fd2e5dc798987322b10d8248927ae68ad9889940
+install 0
+contracts 0
+build 0
+build:experimental 0
+build:local 0
+guard check-experimental-deploy.mjs --local-artifact: exit 0
+guard check-experimental-deploy.mjs: exit 0
+guard check-pilot-deploy.mjs: exit 0
+done
+== merge eb54539abe716ba6c91cbd01fe244c863b5e160f
+install 0
+contracts 0
+build 0
+build:experimental 0
+build:local 0
+guard check-experimental-deploy.mjs --local-artifact: exit 0
+guard check-experimental-deploy.mjs: exit 0
+guard check-pilot-deploy.mjs: exit 0
+done
+== guards, at the merge
+check-experimental-deploy: out-local carries all 4 runner markers; out-experimental carries none
+check-experimental-deploy: configs and artifact pass
+check-pilot-deploy: config and artifact pass
+check-default-artifact: 30 files clean of 138 markers

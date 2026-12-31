@@ -1,0 +1,11 @@
+# 2026-12-29T23:22:02Z  candidate fd2e5dc7, scratch checkout; 4 processors shared with other review work
+# env: RV_TESTDIR=e2e-fixed RV_PORT=3415 RV_WORKERS=1 RV_HOLD=click:new-field-add RV_HOLD_MS=600 RV_HOLD_T0=1
+# command: pnpm exec playwright test --config rv.config.ts --trace off -g Q2 A data field's Remove 390x844 pinched to 2 composer-confirmations.spec.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [composer-experimental] › e2e-fixed/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (18.2s)
+  ✓  2 [composer-experimental-a2ui-1.0] › e2e-fixed/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 A data field's Remove 390x844 pinched to 2 (N-9; CSA-AC2, AC12): tapped again and again wherever it is in what is seen (16.5s)
+
+  2 passed (40.4s)
+# exit 0

@@ -1,0 +1,1 @@
+From the owner's terminal: status now 1798724399192 (13:39:59Z): on false, shutdown null, uploaded and worker.uploaded 2026-12-31T00:15:54.728Z, window closed switch-off, sessions [], spent 0 everywhere, findings, unclear, revoked empty

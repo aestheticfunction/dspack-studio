@@ -1,0 +1,3 @@
+$ node apps/composer/scripts/check-experimental-deploy.mjs   (no flags: the deployable experimental artifact and its config)
+check-experimental-deploy: configs and artifact pass
+exit code: 0

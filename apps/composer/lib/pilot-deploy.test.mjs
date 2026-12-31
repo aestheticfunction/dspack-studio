@@ -3,25 +3,33 @@
  * operator's commands; and that none of it reaches the public Composer. The public Worker's own checks are in
  * hosted-ai-safety.test.mjs and experimental-deploy.test.mjs, which this increment does not change.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { afterEach, describe, expect, it } from "vitest";
 import { checkConfigs, readConfig } from "../scripts/check-experimental-deploy.mjs";
-import { FILE, SCRIPT, checkPilotAccess, checkPilotConfig } from "../scripts/check-pilot-deploy.mjs";
+import { FILE, SCRIPT, checkPilotAccess, checkPilotConfig, checkPilotHostname } from "../scripts/check-pilot-deploy.mjs";
 import { gatewayLog, notShutDown, rowOf, run } from "../scripts/pilot-operator.mjs";
 import * as verify from "../scripts/verify-hosted-ai-off.mjs";
+import { cloudflare, connected, HOSTNAME, PILOT } from "../worker/pilot/test/cloudflare.mjs";
 import { ANSWER_USD, HOST, ONE, OPERATOR, pilot as startPilot } from "../worker/pilot/test/harness.mjs";
 
 const repo = (rel) => fileURLToPath(new URL(`../../../${rel}`, import.meta.url));
 const text = (rel) => readFileSync(repo(rel), "utf8");
 const pilot = () => readConfig(repo(FILE));
 const publics = () => ({ "wrangler.jsonc": readConfig(repo("wrangler.jsonc")), "wrangler.composer-experimental.jsonc": readConfig(repo("wrangler.composer-experimental.jsonc")) });
+/** The hostname as the configuration named it until H1. */
+const OWN = { pattern: HOSTNAME, custom_domain: true, previews_enabled: false };
 const found = (change = (c) => c, others = publics()) => checkPilotConfig({ pilot: change(pilot()), publics: others });
 
 describe("the pilot's configuration", () => {
-  it("as committed: off, with no end time, on its one hostname", () => {
+  it("as committed: off, with no end time, and naming no hostname", () => {
     expect(found()).toEqual([]);
+    // Its hostname is connected by hand and checked at Cloudflare (below). Named here, every deployment would set it again.
+    expect(JSON.stringify(pilot())).not.toMatch(/aesthetic-function\.com|"routes?"/);
     expect(pilot().vars).toMatchObject({ HOSTED_AI: "off", HOSTED_AI_UNTIL: "" });
   });
 
@@ -35,8 +43,10 @@ describe("the pilot's configuration", () => {
     ["has a workers.dev address", (c) => ({ ...c, workers_dev: true }), "workers_dev"],
     ["leaves workers.dev to the default", ({ workers_dev: _w, ...c }) => c, "workers_dev"],
     ["has preview addresses", (c) => ({ ...c, preview_urls: true }), "preview_urls"],
-    ["has previews on its domain", (c) => ({ ...c, routes: [{ ...c.routes[0], previews_enabled: true }] }), "routes"],
-    ["answers the public hostname too", (c) => ({ ...c, routes: [...c.routes, { pattern: "composer.aesthetic-function.com", custom_domain: true, previews_enabled: false }] }), "routes"],
+    ["names its own hostname, so that every deployment sets it again", (c) => ({ ...c, routes: [OWN] }), "routes"],
+    ["has previews on its domain", (c) => ({ ...c, routes: [{ ...OWN, previews_enabled: true }] }), "routes"],
+    ["answers the public hostname too", (c) => ({ ...c, routes: [OWN, { pattern: "composer.aesthetic-function.com", custom_domain: true, previews_enabled: false }] }), "routes"],
+    ["names a hostname in the older way", (c) => ({ ...c, route: `${HOSTNAME}/*` }), "route"],
     ["is the public Worker", (c) => ({ ...c, name: "dspack-studio-composer" }), "name"],
     ["runs the public Worker's code, which has no ledger", (c) => ({ ...c, main: "apps/composer/worker/index.mjs" }), "main"],
     ["serves assets before the Worker has seen who asks", (c) => ({ ...c, assets: { ...c.assets, run_worker_first: ["/api/*"] } }), "assets"],
@@ -125,6 +135,67 @@ describe("Access in front of the pilot", () => {
   });
 });
 
+describe("the pilot's hostname at Cloudflare, read before a deployment and after it", () => {
+  const look = (world, options = {}, phase = "after") => checkPilotHostname(phase, { fetchImpl: world.fetchImpl, token: "t", accountId: "acct", ...options });
+
+  it.each(["before", "after"])("%s: as it was connected, it passes, by GET alone, and says so without an identifier", async (phase) => {
+    expect([PILOT, HOSTNAME]).toEqual([SCRIPT, new URL(HOST).hostname]);
+    const world = cloudflare({ domains: [connected(), connected({ id: "d2", hostname: "composer.aesthetic-function.com", service: "dspack-studio-composer" })] });
+    const { problems, facts } = await checkPilotHostname(phase, { fetchImpl: world.fetchImpl, token: "t", accountId: "acct" });
+    expect(problems).toEqual([]);
+    expect(facts.join("\n")).toContain(HOSTNAME);
+    expect(facts.join("\n")).not.toMatch(/acct|d1|z1|c1/);
+    expect(world.log.length).toBeGreaterThan(0);
+    expect(world.log.every((r) => r.method === "GET")).toBe(true);
+  });
+
+  const other = (over) => connected({ id: "d2", hostname: "another.aesthetic-function.com", ...over });
+  it.each([
+    ["is connected to nothing", { domains: [] }, /is not connected/],
+    ["belongs to another Worker", { domains: [connected({ service: "dspack-studio-composer" })] }, /belongs to dspack-studio-composer, not/],
+    ["is on another environment of this Worker", { domains: [connected({ environment: "staging" })] }, /environment is "staging"/],
+    ["has preview addresses", { domains: [connected({ previews_enabled: true })] }, /previews_enabled is true/],
+    ["does not say whether it has preview addresses", { domains: [connected({ previews_enabled: undefined })] }, /previews_enabled is undefined/],
+    ["is switched off", { domains: [connected({ enabled: false })] }, /enabled is false/],
+    ["is not the only one of this Worker", { domains: [connected(), other()] }, /also answers another\.aesthetic-function\.com/],
+    ["is gone, and the Worker answers another", { domains: [other()] }, /also answers another\.aesthetic-function\.com/],
+    ["is not the only way in: there is a route", { routes: [{ id: "r1", pattern: "aesthetic-function.com/pilot/*" }] }, /has a route, aesthetic-function\.com\/pilot/],
+    ["is not the only way in: workers.dev is on", { subdomain: { enabled: true, previews_enabled: false } }, /workers\.dev address/],
+    ["is not the only way in: previews are on", { subdomain: { enabled: false, previews_enabled: true } }, /preview addresses/],
+    ["is not the only way in, for all the answer says", { subdomain: {} }, /workers\.dev address/],
+  ])("refused when it %s", async (_name, world, says) => {
+    for (const phase of ["before", "after"]) expect((await look(cloudflare(world), {}, phase)).problems.join("\n")).toMatch(says);
+  });
+
+  const refusal = JSON.stringify({ success: false, errors: [{ code: 10000, message: "Authentication error" }], result: null });
+  const ONE_OF_ONE = { page: 1, per_page: 1, count: 1, total_count: 1 };
+  const listed = (result, info) => JSON.stringify({ success: true, errors: null, messages: null, result, result_info: info });
+  it.each([
+    ["the hostnames", "/workers/domains/records", 403, refusal],
+    ["the hostnames, for a moment", "/workers/domains/records", 429, refusal],
+    ["the routes", "/routes", 403, refusal],
+    ["the other addresses", "/subdomain", 500, "<html>error</html>"],
+    ["an answer that is no list", "/workers/domains/records", 200, listed(null)],
+    ["an answer that says it failed", "/workers/domains/records", 200, refusal],
+    ["an answer that says it failed, and lists the right hostname all the same", "/workers/domains/records", 200, listed([connected()], ONE_OF_ONE).replace('"success":true', '"success":false')],
+    ["an error that lists the right hostname all the same", "/workers/domains/records", 500, listed([connected()], ONE_OF_ONE)],
+    ["a list longer than what is shown", "/workers/domains/records", 200, listed([connected()], { page: 1, per_page: 1, count: 1, total_count: 2 })],
+    ["a list that does not say how long it is", "/workers/domains/records", 200, listed([connected()])],
+    ["a list of other hostnames than were asked for", "/workers/domains/records", 200, listed([connected(), other({ service: "dspack-studio" })], { page: 1, per_page: 2, count: 2, total_count: 2 })],
+  ])("refused when it cannot read %s", async (_name, part, status, body) => {
+    const { problems } = await look(cloudflare({ answers: [[part, status, body]] }));
+    expect(problems.join("\n")).toMatch(/could not be read/);
+    expect(problems.join("\n")).not.toMatch(/acct/);
+  });
+
+  it("refused when nothing answers, or with nothing to ask with", async () => {
+    const silent = await checkPilotHostname("before", { fetchImpl: () => Promise.reject(new TypeError("fetch failed")), token: "t", accountId: "acct" });
+    expect(silent.problems.join("\n")).toMatch(/could not be read \(fetch failed\)/);
+    for (const options of [{ token: undefined }, { accountId: undefined }, { token: "" }]) await expect(look(cloudflare(), options)).rejects.toThrow(/CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID/);
+    await expect(checkPilotHostname("later", { token: "t", accountId: "acct" })).rejects.toThrow(/"before" or "after"/);
+  });
+});
+
 describe("the deploy workflow", () => {
   const workflow = text(".github/workflows/deploy-composer-pilot.yml");
   const code = workflow.split("\n").filter((line) => !/^\s*#/.test(line)).join("\n");
@@ -143,11 +214,44 @@ describe("the deploy workflow", () => {
 
   it("deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off", () => {
     expect([...new Set(code.match(/wrangler[\w.-]*\.jsonc/g))]).toEqual([FILE]);
-    const order = ["vitest run worker lib/pilot-deploy.test.mjs", "build:experimental", "check-pilot-deploy.mjs\n", "--access=before", "deployments status", "wrangler@4.146.0 deploy --config", "check-pilot-deploy.mjs --off", "--access=after", "verify-hosted-ai-off.mjs --public-only"].map(at);
+    const order = ["vitest run worker lib/pilot-deploy.test.mjs", "build:experimental", "check-pilot-deploy.mjs\n", "--access=before", "--hostname=before", "deployments status", "wrangler@4.146.0 deploy --config", "check-pilot-deploy.mjs --off", "--hostname=after", "--access=after", "verify-hosted-ai-off.mjs --public-only"].map(at);
     expect(order).toEqual([...order].sort((a, b) => a - b));
     // It never turns hosted AI on, and no check's failure is hidden behind a pipe.
     expect(code).not.toMatch(/HOSTED_AI|--var|continue-on-error|\|\| true/);
     expect(code).not.toMatch(/check-pilot-deploy\.mjs[^\n]*\|/);
+  });
+
+  it("checks the hostname once before the deployment and once after it, and the second even when the deployment failed", () => {
+    const steps = code.split(/\n {6}- /).slice(1);
+    const [before, after, ...rest] = steps.filter((step) => step.includes("--hostname="));
+    expect(rest).toEqual([]);
+    for (const [step, phase] of [[before, "before"], [after, "after"]]) {
+      expect(step).toMatch(new RegExp(`run: node apps/composer/scripts/check-pilot-deploy\\.mjs --hostname=${phase}\\s*$`));
+      expect(step).toContain("secrets.CLOUDFLARE_API_TOKEN_PILOT");
+      expect(step).toContain("vars.CLOUDFLARE_ACCOUNT_ID");
+    }
+    expect(before).not.toMatch(/\bif:/);
+    expect(after).toContain("if: ${{ !cancelled() && steps.deploy.outcome != 'skipped' }}");
+  });
+
+  it("always has a version to go back to: it takes nothing but the confirmation, and stops where it can read none", () => {
+    expect(code.slice(code.indexOf("inputs:"), code.indexOf("concurrency:")).match(/^ {6}\w+:/gm)).toEqual(["      confirm:"]);
+    const record = code.split(/\n {6}- /).find((step) => step.includes("deployments status"));
+    const script = record.slice(record.indexOf("run: |") + 6);
+    const recorded = (tool) => {
+      const dir = mkdtempSync(join(tmpdir(), "anchor-"));
+      writeFileSync(join(dir, "npx"), `#!/bin/sh\n${tool}\n`, { mode: 0o755 });
+      // As GitHub runs it: bash, stopping at the first failure.
+      const { status, stdout } = spawnSync("bash", ["-e", "-c", script], { cwd: repo("."), encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, GITHUB_STEP_SUMMARY: join(dir, "summary"), GITHUB_SHA: "s" } });
+      rmSync(dir, { recursive: true, force: true });
+      return [status, stdout.trim()];
+    };
+    const id = "11111111-1111-4111-8111-111111111111";
+    const served = (versions) => `echo '${JSON.stringify({ versions })}'`;
+    expect(recorded(served([{ version_id: id, percentage: 100 }]))).toEqual([0, `before: ${id}`]);
+    expect(recorded("exit 1")).toEqual([1, expect.stringContaining("nothing is deployed")]);
+    expect(recorded("echo '{}'")[0]).not.toBe(0);
+    expect(recorded(served([{ version_id: id, percentage: 50 }, { version_id: id, percentage: 50 }]))[0]).not.toBe(0);
   });
 
   it("the credential reaches only the steps that call Cloudflare", () => {

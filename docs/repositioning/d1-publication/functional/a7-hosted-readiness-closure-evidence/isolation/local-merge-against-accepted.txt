@@ -1,0 +1,12 @@
+58 and 58 files; 5865382 and 5865382 bytes, the build's own values set aside
+the same name and the same bytes: 53
+names only in the first: ['_next/static/chunks/373.6b892eb4cf6e3af3.js', '_next/static/chunks/822.b9b4c3a79e0c6176.js', '_next/static/chunks/webpack-a6145a7df1ee1ba8.js']
+names only in the second: ['_next/static/chunks/373.9bb7ceb85de60abb.js', '_next/static/chunks/822.2ff3bd56f2dde1ea.js', '_next/static/chunks/webpack-fa2d24b84cf22554.js']
+the same name, other bytes: ['404.html', 'index.html']
+   _next/static/chunks/373.6b892eb4cf6e3af3.js -> _next/static/chunks/373.9bb7ceb85de60abb.js words that differ: []
+   _next/static/chunks/webpack-a6145a7df1ee1ba8.js -> _next/static/chunks/webpack-fa2d24b84cf22554.js words that differ: [('c', 'd'), ('d', 'c')]
+   _next/static/chunks/822.b9b4c3a79e0c6176.js -> _next/static/chunks/822.2ff3bd56f2dde1ea.js words that differ: []
+   but for those local names, the same bytes: _next/static/chunks/webpack-a6145a7df1ee1ba8.js
+one-letter local names given the other way round, in the loader only (see loader-names.txt): [('c', 'd'), ('d', 'c')]
+numbers, one for one: {}
+files not accounted for: []

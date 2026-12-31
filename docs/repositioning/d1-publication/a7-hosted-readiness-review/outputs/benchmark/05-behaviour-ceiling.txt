@@ -1,0 +1,68 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/behaviour.mts <worktree> <scratch> ceiling
+B-4: H1 under a ceiling too low to finish (0.02 USD), then again under the same, then under the stage's own
+  runArm H0: ran 64 builds, requests so far 121, committed 4.2867 USD; fetches this invocation 0
+  runArm H1: ran 0 builds, requests so far 121, committed 4.2867 USD, STOPPED (ceiling): the ceiling of 0.02 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/S1 (ceiling): the ceiling of 0.02 USD cannot cover the bound of the next request; the stage is reported incomplete
+
+--- after the ceiling stopped H1: the summary of the evidence as written (synthetic) ---
+complete false
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete false, builds 0, missing 45, notReached 0, interrupted [], stops [{"build":"H1/1/S1","reason":"ceiling"}]
+      calls made 0 answered 0 parsed 0; valid 0 of 0 (null), with blocked of 0 (null)
+      S5 {"of":0,"declined":0,"builtAnyway":0,"other":0}; usd spent 0.000000 measured 0.000000 unproven 0.000000; served {"models":[],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval none
+--- after the ceiling stopped H1: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+  **INCOMPLETE: NOT A COMPARISON.** H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+  **Not decided: the stage is incomplete (H1: 45 not run).**
+  H1: decided false (the stage is incomplete (H1: 45 not run)); valid=not decided, useful=not decided, gap=not decided, cost=not decided, time=not decided, integrity=not decided
+      valid found: none, baseline 98.3%; with the blocked ones none, baseline 96.7%
+      gap found: 0 of 0
+      cost found: none, baseline 0.0739 USD; measured none, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+
+  the same command again, same ceiling:
+  runArm H1: ran 0 builds, requests so far 121, committed 4.2867 USD, STOPPED (ceiling): the ceiling of 0.02 USD cannot cover the bound of the next request; the stage is reported incomplete; fetches this invocation 0
+    log: STOPPED in H1/1/S1 (ceiling): the ceiling of 0.02 USD cannot cover the bound of the next request; the stage is reported incomplete
+
+--- again under the same ceiling: the summary of the evidence as written (synthetic) ---
+complete false
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete false, builds 0, missing 45, notReached 0, interrupted [], stops [{"build":"H1/1/S1","reason":"ceiling"},{"build":"H1/1/S1","reason":"ceiling"}]
+      calls made 0 answered 0 parsed 0; valid 0 of 0 (null), with blocked of 0 (null)
+      S5 {"of":0,"declined":0,"builtAnyway":0,"other":0}; usd spent 0.000000 measured 0.000000 unproven 0.000000; served {"models":[],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval none
+--- again under the same ceiling: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+  **INCOMPLETE: NOT A COMPARISON.** H1 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+  **Not decided: the stage is incomplete (H1: 45 not run).**
+  H1: decided false (the stage is incomplete (H1: 45 not run)); valid=not decided, useful=not decided, gap=not decided, cost=not decided, time=not decided, integrity=not decided
+      valid found: none, baseline 98.3%; with the blocked ones none, baseline 96.7%
+      gap found: 0 of 0
+      cost found: none, baseline 0.0739 USD; measured none, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+
+  a ceiling above the stage's (9.01) is asked for:
+  refused: stage b's ceiling is 9 USD; 9.01 was given
+
+  under the stage's own ceiling:
+  runArm H1: ran 64 builds, requests so far 242, committed 4.7519 USD; fetches this invocation 0
+
+--- under the stage's ceiling: the summary of the evidence as written (synthetic) ---
+complete true
+  H0: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 4.286741 measured 4.286740 unproven 0.000000; served {"models":["claude-haiku-4-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+  H1: complete true, builds 65, missing 0, notReached 1, interrupted [], stops [{"build":"H1/1/S1","reason":"ceiling"},{"build":"H1/1/S1","reason":"ceiling"}]
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 0.465123 measured 0.465123 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+--- under the stage's ceiling: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3)
+  H1: decided true; valid=met, useful=needs the owner's rating, gap=met, cost=met, time=met, integrity=met
+      valid found: 98.3%, baseline 98.3%; with the blocked ones 96.7%, baseline 96.7%
+      gap found: 5 of 5
+      cost found: 0.0080 USD, baseline 0.0739 USD: 0.11 times (0.09 to 0.12); measured 0.0080 USD, baseline 0.0739 USD
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+exit 0

@@ -1,0 +1,40 @@
+$ PLAYWRIGHT_BROWSERS_PATH=<scratch>/pw-browsers pnpm exec playwright test --config <review>/probes/restore/restore.config.ts --project cand --trace off rv-restore.spec.ts -g 'RD' --repeat-each 3
+(one of the 'composer.projects.v1 (waits) while holding []' requests is the probe's own, in tab b, to hold the lock while tab a's restore waits)
+
+Running 3 tests using 1 worker
+
+RD {"asks":14,"shapes":["composer.experimental.restore.<id> (if available) while holding []","composer.projects.v1 (waits) while holding []","composer.projects.v1 (waits) while holding [composer.experimental.restore.<id>]"]}
+  ✓  1 [cand] › e2e/rv-restore.spec.ts:376:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder (7.1s)
+  ✘  2 [cand] › e2e/rv-restore.spec.ts:376:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder (4.7s)
+RD {"asks":13,"shapes":["composer.experimental.restore.<id> (if available) while holding []","composer.projects.v1 (waits) while holding []","composer.projects.v1 (waits) while holding [composer.experimental.restore.<id>]"]}
+  ✓  3 [cand] › e2e/rv-restore.spec.ts:376:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder (6.0s)
+
+
+  1) [cand] › e2e/rv-restore.spec.ts:376:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "opened",
+    +   "over-the-list",
+        "opened",
+      ]
+
+      383 |     // Two restores at once.
+      384 |     await Promise.all([restoreThroughChooser(page, asUpload("a", one.text)), restoreThroughChooser(b, asUpload("b", one.text))]);
+    > 385 |     expect(await Promise.all([ended(page), ended(b)])).toEqual(["opened", "opened"]);
+          |                                                        ^
+      386 |     await Promise.all([backToProjects(page), backToProjects(b)]);
+      387 |     // An unfinished restore (its tab reloaded while it waits to add), the sweep that finds it, and Finish restoring.
+      388 |     await b.evaluate((k) => void navigator.locks.request(k, () => new Promise<void>((free) => ((window as unknown as { rvFree: () => void }).rvFree = free))), PROJECTS_KEY);
+        at /tmp/claude-0/s/895082739755/scratchpad/wt-restore/e2e/rv-restore.spec.ts:385:56
+
+    Error Context: ../work/rv-rd/rv-restore-RD-lock-order-a-e4757-re-s-holder-or-by-no-holder-cand-repeat1/error-context.md
+
+  1 failed
+    [cand] › e2e/rv-restore.spec.ts:376:3 › RD lock order and re-entry › RD: no holder of the project list's lock asks for any lock; the list's lock is asked for by a restore's holder or by no holder 
+  2 passed (20.1s)
+exit 1

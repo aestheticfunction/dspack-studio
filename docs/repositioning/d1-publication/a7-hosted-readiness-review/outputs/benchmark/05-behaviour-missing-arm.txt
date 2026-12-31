@@ -1,0 +1,22 @@
+$ node --import probes/benchmark/no-network.mjs --import tsx probes/benchmark/behaviour.mts <worktree> <scratch> missing-arm
+B-4: only H1 was run; the baseline has nothing
+  runArm H1: ran 64 builds, requests so far 121, committed 0.4651 USD; fetches this invocation 0
+
+--- H1 alone: the summary of the evidence as written (synthetic) ---
+complete false
+  H0: complete false, builds 0, missing 45, notReached 0, interrupted [], stops []
+      calls made 0 answered 0 parsed 0; valid 0 of 0 (null), with blocked of 0 (null)
+      S5 {"of":0,"declined":0,"builtAnyway":0,"other":0}; usd spent 0.000000 measured 0.000000 unproven 0.000000; served {"models":[],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval none
+  H1: complete true, builds 65, missing 0, notReached 1, interrupted [], stops []
+      calls made 122 answered 122 parsed 121; valid 58 of 59 (0.9830508474576272), with blocked of 60 (0.9666666666666667)
+      S5 {"of":5,"declined":5,"builtAnyway":0,"other":0}; usd spent 0.465123 measured 0.465123 unproven 0.000000; served {"models":["claude-haiku-5-5"],"notConfigured":0,"withoutUsage":0,"neverAnswered":0}; interval yes
+--- H1 alone: THE SAME SYNTHETIC EVIDENCE read as if it were a paid run's (in memory; a probe, no result) ---
+  heading: # Hosted model benchmark, stage B (shadcn-v3): INCOMPLETE: NOT A COMPARISON
+  **INCOMPLETE: NOT A COMPARISON.** H0 has 45 builds not run. The figures below are of what ran, and no rule is decided on them.
+  **Not decided: the stage is incomplete (H0: 45 not run).**
+  H1: decided false (the stage is incomplete (H0: 45 not run)); valid=not decided, useful=not decided, gap=not decided, cost=not decided, time=not decided, integrity=not decided
+      valid found: 98.3%, baseline none; with the blocked ones 96.7%, baseline none
+      gap found: 5 of 5
+      cost found: 0.0080 USD, baseline none; measured 0.0080 USD, baseline none
+      integrity found: 0 by another model, 0 without usage; 0 never answered
+exit 0

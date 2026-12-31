@@ -1,0 +1,11 @@
+checked (UTC): 2026-12-31T14:47:32Z
+deployment 2026-12-31T14:45:52.950556Z [('79774c92', 100)]
+deployment 2026-12-31T14:42:23.157506Z [('626acab2', 100)]
+deployment 2026-12-31T14:39:12.41059Z [('79774c92', 100)]
+deployment 2026-12-31T14:08:28.763705Z [('5fe78987', 100)]
+version 626acab2-3eb4-4fec-9f3e-f3452c96b9d5 created 2026-12-31T14:42:20.887303Z HOSTED_AI off UNTIL '2026-12-31T16:08:23Z' anthropic/claude-haiku-4.5 composer-pilot-a bindings 11 etag 32ac3969474e
+gateway closed True
+gateway rows 0
+From the owner's terminal, the first request since F: status now 1798728378201
+on false  shutdown 2026-12-31T14:42:20.887Z (F's upload time)  uploaded and worker.uploaded 2026-12-31T14:39:11.771Z (E's original)  worker.on true  window open until 1798733303000
+Z1's third session: closed, endedBy switch-off, openedAt 1798728075219, 0 calls, 0 spent; paused false, findings and unclear empty

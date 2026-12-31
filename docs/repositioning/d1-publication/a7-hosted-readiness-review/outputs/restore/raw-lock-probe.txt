@@ -1,0 +1,23 @@
+$ RV_TABS=3 RV_K=1500 PLAYWRIGHT_BROWSERS_PATH=<scratch>/pw-browsers pnpm exec playwright test --config <review>/probes/restore/restore.config.ts --project cand --trace off rv-lock-raw.spec.ts   (cwd: scratch worktree of fd2e5dc7)
+
+Running 2 tests using 1 worker
+
+{"locked":true,"tabs":3,"k":1500,"rendererProcesses":3,"expected":4500,"kept":4500,"lost":0,"duplicated":0,"tabsAgree":true,"perTab":[{"written":1500,"ownMissingAtRead":0},{"written":1500,"ownMissingAtRead":0},{"written":1500,"ownMissingAtRead":0}]}
+  ✓  1 [cand] › e2e/rv-lock-raw.spec.ts:51:3 › RL with the lock: 3 tabs append 1500 tokens each to one list (6.8s)
+{"locked":false,"tabs":3,"k":1500,"rendererProcesses":3,"expected":4500,"kept":2877,"lost":1623,"duplicated":0,"tabsAgree":true,"perTab":[{"written":1500,"ownMissingAtRead":519},{"written":1500,"ownMissingAtRead":500},{"written":1500,"ownMissingAtRead":482}]}
+  ✓  2 [cand] › e2e/rv-lock-raw.spec.ts:51:3 › RL control, no lock: 3 tabs append 1500 tokens each to one list (9.3s)
+
+  2 passed (17.1s)
+exit 0
+
+$ RV_TABS=4 RV_K=4000 ... the same command   (a second, larger run, beside the natural rounds)
+
+Running 2 tests using 1 worker
+
+{"locked":true,"tabs":4,"k":4000,"rendererProcesses":4,"expected":16000,"kept":16000,"lost":0,"duplicated":0,"tabsAgree":true,"perTab":[{"written":4000,"ownMissingAtRead":0},{"written":4000,"ownMissingAtRead":0},{"written":4000,"ownMissingAtRead":0},{"written":4000,"ownMissingAtRead":0}]}
+  ✓  1 [cand] › e2e/rv-lock-raw.spec.ts:51:3 › RL with the lock: 4 tabs append 4000 tokens each to one list (57.3s)
+{"locked":false,"tabs":4,"k":4000,"rendererProcesses":4,"expected":16000,"kept":7849,"lost":8151,"duplicated":0,"tabsAgree":true,"perTab":[{"written":4000,"ownMissingAtRead":1557},{"written":4000,"ownMissingAtRead":1562},{"written":4000,"ownMissingAtRead":1467},{"written":4000,"ownMissingAtRead":1500}]}
+  ✓  2 [cand] › e2e/rv-lock-raw.spec.ts:51:3 › RL control, no lock: 4 tabs append 4000 tokens each to one list (23.8s)
+
+  2 passed (1.4m)
+exit 0

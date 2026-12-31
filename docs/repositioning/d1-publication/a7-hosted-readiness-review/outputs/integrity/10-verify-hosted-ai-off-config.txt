@@ -1,0 +1,7 @@
+$ NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=placeholder node apps/composer/scripts/verify-hosted-ai-off.mjs --config-only   (candidate fd2e5dc7; reads only)
+(node:4259) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   active (100%) 4c56ce41-e7f6-4c38-9a1a-39f5af27a162: HOSTED_AI "off"
+ok   latest upload (not deployed) 5dafda9d-a244-463b-80a0-27bc0f7cd61f: HOSTED_AI "off"
+Hosted generation is off.
+exit code: 0

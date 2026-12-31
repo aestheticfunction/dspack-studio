@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# GET only: the pilot's deployments and versions with Cloudflare's own created times and the switch in each. Prints no Access setting and no author. Never contacts the pilot itself.
+G=./cfget.sh; W=dspack-studio-composer-pilot; date -u +"checked (UTC): %Y-%m-%dT%H:%M:%SZ"
+$G workers/scripts/$W/deployments | python3 -c 'import json,sys; [print("deployment",d["created_on"],[(v["version_id"][:8],v["percentage"]) for v in d["versions"]]) for d in json.load(sys.stdin)["result"]["deployments"][:4]]'
+for v in $($G "workers/scripts/$W/versions?per_page=${1:-3}" | python3 -c 'import json,sys; r=json.load(sys.stdin)["result"]; print(*[v["id"] for v in (r.get("items") or r)])'); do $G workers/scripts/$W/versions/$v | python3 -c 'import json,sys; r=json.load(sys.stdin)["result"]; b={x["name"]:x for x in r["resources"]["bindings"]}; print("version",r["id"],"created",r["metadata"]["created_on"],"HOSTED_AI",b["HOSTED_AI"]["text"],"UNTIL",repr(b["HOSTED_AI_UNTIL"]["text"]),b["HOSTED_MODEL"]["text"],b["HOSTED_GATEWAY"]["text"],"bindings",len(b),"etag",r["resources"]["script"]["etag"][:12])'; done
+$G ai-gateway/gateways/composer-pilot-a | python3 -c 'import json,sys; r=json.load(sys.stdin)["result"]; print("gateway closed",r["byok_only"])'
+$G ai-gateway/gateways/composer-pilot-a/logs | python3 -c 'import json,sys; print("gateway rows",json.load(sys.stdin)["result_info"]["total_count"])'

@@ -1,0 +1,3 @@
+$ node apps/composer/scripts/check-pilot-deploy.mjs   (candidate fd2e5dc7, after build:experimental; changes nothing, no network)
+check-pilot-deploy: config and artifact pass
+exit code: 0

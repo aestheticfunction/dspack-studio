@@ -1,0 +1,3 @@
+From the owner's terminal, copied. Third attempt, authorized, with the numbered sheet.
+began 2026-12-31T14:50:10.404Z  stoppedAt 2026-12-31T14:52:56.325Z  stoppedAfter 29  ruleAppliesAfter 29  yourCounts made 28 bad 3  trueCounts made 29 bad 3  refusedAt 6,23,29  result "NOT AS EXPECTED"
+close   closed []  shutdown 2026-12-31T14:54:02.766Z (66 s after the stop)  "Hosted AI has been shut down since 2026-12-31T14:54:02.766Z, and no session is open."
