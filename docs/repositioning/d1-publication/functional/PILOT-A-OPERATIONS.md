@@ -30,6 +30,8 @@ All of these at once. Any one missing, and the request is refused before a model
 
 ## 2. One-time setup, in the owner's hands
 
+***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `9198bd77`. **Do not deploy again until the hostname step is corrected.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
+
 Only after the owner authorizes provisioning. Hosted AI stays off throughout.
 
 1. **The gateway** `composer-pilot-a`: log collection off, authentication on, caching off, retries off, 20 requests in 60 s with a fixed

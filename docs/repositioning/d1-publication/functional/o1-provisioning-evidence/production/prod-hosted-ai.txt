@@ -1,0 +1,7 @@
+checked (UTC): 2026-12-31T00:22:37Z; --config-only: the verifier's one POST is not sent
+(node:27066) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   active (100%) 81e43325-0b58-41b9-b62f-d87e168427e5: HOSTED_AI "off"
+ok   latest upload (not deployed) 928510b7-e6af-4e6d-b594-dac2c55b87f1: HOSTED_AI "off"
+Hosted generation is off.
+GET /api/models: {"models":["scripted"]}

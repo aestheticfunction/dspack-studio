@@ -1,0 +1,19 @@
+checked (UTC): 2026-12-31T00:22:37Z
+deployment 2026-12-31T00:15:55 [('9198bd77-81c7-4cf2-94d9-726cc3fe7b2a', 100)]
+deployment 2026-12-31T00:13:25 [('0a103bcd-b8c0-4361-acb2-b87f133760ec', 100)]
+deployment 2026-12-31T00:05:00 [('ebca1a6b-7b80-49e1-99e8-df2335f3c110', 100)]
+deployment 2026-12-30T23:27:33 [('e74e4a5f-e197-4247-b697-b8ff448dbc8a', 100)]
+deployment 2026-12-30T22:08:34 [('1c178b4b-a316-4997-9e41-4f93da2348c3', 100)]
+bindings [('ACCESS_AUD', 'plain_text'), ('ACCESS_ISSUER', 'plain_text'), ('AI', 'ai'), ('ASSETS', 'assets'), ('CF_VERSION_METADATA', 'version_metadata'), ('HOSTED_AI', 'plain_text'), ('HOSTED_AI_UNTIL', 'plain_text'), ('HOSTED_GATEWAY', 'plain_text'), ('HOSTED_MODEL', 'plain_text'), ('LEDGER', 'durable_object_namespace'), ('PILOT_OPERATOR', 'secret_text')]
+HOSTED_AI 'off'
+HOSTED_AI_UNTIL ''
+HOSTED_MODEL 'anthropic/claude-haiku-4.5'
+HOSTED_GATEWAY 'composer-pilot-a'
+ACCESS_ISSUER ('plain_text', 'is this team, exactly')
+ACCESS_AUD ('plain_text', 'is AF Composer Pilot A, exactly')
+PILOT_OPERATOR ('secret_text', 'value hidden')
+others []
+logs None
+subdomain {'enabled': False, 'previews_enabled': False}
+signed out / 302
+signed out /api/models 302

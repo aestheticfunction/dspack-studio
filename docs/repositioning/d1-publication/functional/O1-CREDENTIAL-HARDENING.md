@@ -27,7 +27,8 @@ dashboard. Tried in turn: zone Workers Routes Read did not help; account Workers
 ## 3. Not proven, and accepted
 
 - **That the two new tokens can deploy.** Their permissions were read back and their reads tested. The next run of `deploy-exhibit`, `deploy-composer` or af-site's `deploy` is the proof. The owner accepted this rather than deploy to production for a test.
-- **That `main` still deploys through Workers Builds** is seen at the next merge.
+- **`deploy-composer` very likely ends in an error with its new token.** The pilot's deployment showed, later the same day, that a token without a right to hostnames is refused the step that sets the hostname again ([O1-PROVISIONING.md](O1-PROVISIONING.md), section 2). The new version would be live and the run failed. Assessed separately; `deploy-exhibit` and af-site's `deploy` name no hostname.
+- **That `main` still deploys through Workers Builds** is seen at the next merge. That a branch push starts no build was tested once, on 30 December: nothing started and nothing was uploaded in over four minutes.
 - Turning branch builds back on would use Cloudflare's newer preview command, not the version uploads of before.
 
 ## 4. Exposure that remains

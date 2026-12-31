@@ -1516,3 +1516,9 @@ Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md); the operator's steps, 
 | Next | **The product owner's checkpoint.** A8 and A9 have not begun |
 
 Record: [A7-HOSTED-READINESS.md](A7-HOSTED-READINESS.md), section 14; [A6-DECISIONS.md](A6-DECISIONS.md), sections 55 and 56; evidence [a7-hosted-readiness-closure-evidence/](a7-hosted-readiness-closure-evidence/).
+
+### 7.74 O1: Pilot A provisioned, with hosted AI off
+
+The gateway (closed), Access (the operator only), the pilot's Worker and ledger, the protected GitHub environment. The one deployment run, 52855770672, **failed at its hostname step** after deploying `e74e4a5f` and creating the ledger; the owner accepted that version for this case. Operational anchor: `9198bd77`. No session, no model call, no cost, no participant; public Composer unchanged. **Before O2:** `composer-experimental-deploy` investigated. **Before the next pilot deployment:** the hostname step corrected and reviewed. O2 is not authorized.
+
+Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md).
