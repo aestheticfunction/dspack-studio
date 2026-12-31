@@ -33,7 +33,7 @@ All of these at once. Any one missing, and the request is refused before a model
 
 ## 2. One-time setup, in the owner's hands
 
-***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `f64d0099` since the rehearsal of 31 December (before it, `9198bd77`). **Do not deploy again until the hostname step is corrected.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
+***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `f64d0099` since the rehearsal of 31 December (before it, `9198bd77`). **The hostname step is corrected by increment 1 ([H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md)). Do not deploy again until that is accepted and merged, and the owner authorizes a deployment.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
 
 Only after the owner authorizes provisioning. Hosted AI stays off throughout.
 
@@ -44,11 +44,11 @@ Only after the owner authorizes provisioning. Hosted AI stays off throughout.
    effect before there is a Worker, because the zone's wildcard record already sends every name to Cloudflare, and the deploy workflow refuses
    to run without it.
 3. **GitHub:** an environment `composer-pilot` with the owner as required reviewer and `main` as its only branch; its secret
-   `CLOUDFLARE_API_TOKEN_PILOT` (a new token: this Worker, and the zone's routes); its variable `CLOUDFLARE_ACCOUNT_ID`.
+   `CLOUDFLARE_API_TOKEN_PILOT` (a new token: Editor on this Worker, and Workers Scripts Read; **no right to hostnames**); its variable `CLOUDFLARE_ACCOUNT_ID`.
    **Verify that protection before the workflow is dispatched for the first time** (the owner's condition, 30 December 2026): open the environment's page and see the reviewer and the one branch. Dispatching a workflow
    whose environment does not exist makes one with no protection. Nobody has been able to read this from a cloud session.
-4. **The first deploy:** dispatch `deploy-composer-pilot` with `deploy-composer-pilot` and `first deploy`. It deploys with hosted AI off and
-   checks that.
+4. **The first deploy:** make the Worker by hand first, with nothing in it, and connect `pilot.aesthetic-function.com` to it, previews off. The configuration names no hostname, and the workflow refuses to deploy unless it finds this one there. Then dispatch `deploy-composer-pilot`, as for every later one. The empty Worker's version is the one to go back to. It deploys with hosted AI off and
+   checks that. *(Until 31 December 2026 there was a second field, `first deploy`, for a Worker that did not exist yet. O1 did not use it.)*
 5. **The Worker's three settings,** in the dashboard: `ACCESS_ISSUER` (`https://<team>.cloudflareaccess.com`), `ACCESS_AUD` (the
    application's audience tag), and `PILOT_OPERATOR` (the owner's address; type Secret, so that reading a version does not show it). Until
    the first two are set the Worker answers nobody. They are kept by later deploys and are never put in this repository.
@@ -196,6 +196,9 @@ or rolled back**, bring the ledger up to date, in this order:
 
 ## 7. Deploys, rollbacks and what they cannot do
 
+- **A deployment, in order** *(decided 31 December 2026, P-3)*. Each needs the owner's authorization. `close`, verified. Put the token in the environment `composer-pilot` as `CLOUDFLARE_API_TOKEN_PILOT`. Dispatch, look at the commit, approve. See the run green to its last step. **Delete the secret again,** so that between deployments
+  an approval deploys nothing, whoever gives it. Keep the token itself where only the owner can read it. Then look at the list of versions, and record the new one.
+- A deployment does not touch the hostname. It reads it before and after, and fails if it is not exactly the pilot's.
 - A deploy sets the switch off. It ends open sessions once the ledger sees that, which is at the next request or within a minute.
 - A rollback restores the switch and end time its version had. An end time in the past is off. **After `close`, a version uploaded before it is
   off, inside its original window too, and the operator cannot open a session on it.** No rollback reopens a closed, expired or revoked

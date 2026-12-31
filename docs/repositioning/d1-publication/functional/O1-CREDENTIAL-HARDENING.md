@@ -64,3 +64,20 @@ workflow unable to deploy. The workflow, its configuration and the environment c
 
 **Deleted by the owner on 31 December 2026, without a replacement.** Read back: Cloudflare no longer lists it. Every Worker serves the same version as before, every hostname has the same Worker, and hosted AI is off on public Composer and the pilot.
 The workflow `deploy-composer-experimental` can no longer deploy. **Left, for a reviewed change of its own:** that workflow, its configuration, the GitHub environment and the secret in it, which now holds a dead value. The environment's present protection was not seen; with the token gone it protects nothing.
+
+## 6. Three settings of the owner's, decided on 31 December 2026 (P-3)
+
+**Not made yet at this commit.** The owner makes them one at a time, guided. The result of each goes into increment 1's pull request, because a commit would start another CI run.
+
+| | Setting | Checked beforehand | Seen afterwards by |
+|---|---|---|---|
+| 1 | **The pilot's secret leaves GitHub between deployments** (`CLOUDFLARE_API_TOKEN_PILOT`, environment `composer-pilot`), once the owner confirms having the token's value elsewhere, safely | The workflow's first step refuses without it. The variable and the environment's protection stay | The owner's page. A session cannot read secrets |
+| 2 | **The repository secret `CLOUDFLARE_API_TOKEN` is deleted** | Two workflows read it, and nothing else: `deploy-composer` (never run) and `deploy-exhibit` (once, 4 August). **For the exhibit it is the only way to deploy,** so that is suspended until increment 5. The site itself stays up. Public Composer deploys by Workers Builds, which does not use it. `regular-superhero` is in neither | The owner's page |
+| 3 | **A ruleset on `main`** (below) | Nothing in the repository pushes to `main`. Every change since #207 and before came by pull request | Read by GET. **No push to `main` is tried** |
+
+**The ruleset.** Active, on the default branch, **nobody on the bypass list.** A pull request before merging, **with 0 required approvals**; the check `test`, from GitHub Actions; no force push; no deletion. Everything else stays off.
+
+- **0 approvals, or nothing could be merged.** Pull requests are opened by the owner's own account, GitHub lets nobody approve their own, and there is no second person. The independent review stays a step of the process, not of GitHub.
+- **Only `test` is required.** `protocol-p0` never gates a merge by design. `Workers Builds` no longer reports on branches, so requiring it would block every pull request for ever.
+- Branches need not be up to date first: that would start CI again on a new commit after the review accepted another. The process compares `main` with the reviewed baseline before a merge.
+- **It does not stop an agent from merging as the owner.**

@@ -1534,3 +1534,7 @@ Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HA
 31 December 2026. The hostname step, deployment credentials, the page's words, the refusal count, the rehearsal's loose ends, the benchmark's corrections and the retired deployment path. Five small increments are recommended, and no further rehearsal. **Nothing is implemented; the owner decides.** [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md).
 
 **Accepted the same day,** with ten dispositions ([A6-DECISIONS.md](A6-DECISIONS.md), section 57). Increment 0, the runbook's safer way to turn hosted AI on and off, is in [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 4. **Increments 2 to 5 are not begun.**
+
+### 7.77 H1: the pilot's deployment made reliable
+
+31 December 2026, increment 1. The pilot's configuration no longer names its hostname, so a deployment no longer asks for a right that its token does not have. The hostname is read at Cloudflare before and after instead, and anything but exactly the pilot's is refused. **Verified locally; awaiting CI and independent review. No deployment made or authorized.** Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md).

@@ -491,13 +491,13 @@ credential exists, verify in a signed-in browser
 ([blocks/BETA-DEPLOY-PLAN.md](blocks/BETA-DEPLOY-PLAN.md), step G;
 [blocks/POST-BETA-BACKLOG.md](blocks/POST-BETA-BACKLOG.md), O3 and O4).
 
-## Pilot A (a third Worker: prepared, not deployed)
+## Pilot A (a third Worker, restricted)
 
 `wrangler.composer-pilot.jsonc` describes `dspack-studio-composer-pilot` on
 `pilot.aesthetic-function.com`: the same experimental artifact, behind
 Cloudflare Access, with hosted AI for the operator and up to five invited
-people. **Nothing of it exists at Cloudflare, and creating it needs the owner's
-separate authorization.** The operator's steps are in
+people. It was provisioned on 30 December 2026, with hosted AI off, and **each
+deployment needs the owner's separate authorization.** The operator's steps are in
 [repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md](repositioning/d1-publication/functional/PILOT-A-OPERATIONS.md);
 what was built and how it was tested, in
 [repositioning/d1-publication/functional/A7-HOSTED-READINESS.md](repositioning/d1-publication/functional/A7-HOSTED-READINESS.md).
@@ -509,6 +509,10 @@ What matters for the other deployments:
   the protected `composer-pilot` environment). Never connect it to Workers
   Builds. A merge does not deploy it, and a deploy of it does not touch the
   public Composer, its checks or its rollbacks.
+- Its configuration names no hostname. `pilot.aesthetic-function.com` is
+  connected to the Worker by hand, and the workflow reads it before and after a
+  deployment. The deploy tool sets a hostname that the configuration names in
+  every deployment, which this Worker's token has no right to.
 - Every deploy sets hosted AI off. Turning it on also needs an end time at most
   three hours ahead, and a session the operator opened in the ledger, which no
   deploy or rollback carries.
@@ -519,6 +523,7 @@ What matters for the other deployments:
 ```bash
 node apps/composer/scripts/check-pilot-deploy.mjs          # the reviewed configuration and artifact
 node apps/composer/scripts/check-pilot-deploy.mjs --off    # after a deploy: hosted AI off on the pilot's Worker
+node apps/composer/scripts/check-pilot-deploy.mjs --hostname=after   # its one hostname, and no other address
 ```
 
 ## Recommended topology
