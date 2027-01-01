@@ -1,0 +1,332 @@
+
+Running 25 tests using 1 worker
+
+  ✓   1 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:67:1 › outside a session, the page says which it is where the person would start, offers no hosted model and asks for nothing (1.9s)
+  ✓   2 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:80:1 › in a session, the model has the name the Worker gives it, and Settings says until when (1.2s)
+  ✓   3 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (session-expired): the draft says so in the Worker's words, not that the model failed (1.3s)
+  ✓   4 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (session-budget): the draft says so in the Worker's words, not that the model failed (1.5s)
+  ✓   5 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (participant-budget): the draft says so in the Worker's words, not that the model failed (1.2s)
+  ✓   6 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (day-budget): the draft says so in the Worker's words, not that the model failed (1.5s)
+  ✓   7 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (pilot-budget): the draft says so in the Worker's words, not that the model failed (1.3s)
+  ✓   8 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (revoked): the draft says so in the Worker's words, not that the model failed (1.5s)
+  ✓   9 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (paused): the draft says so in the Worker's words, not that the model failed (1.4s)
+  ✓  10 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:91:3 › refused while working (rate-limited): the draft says so in the Worker's words, not that the model failed (1.5s)
+  ✓  11 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:104:1 › a Try again that is refused says why, and the draft it was for is unchanged (1.5s)
+  ✓  12 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:118:1 › a sign-in that ended says to reload, not that the model failed (1.3s)
+  ✘  13 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:142:1 › H3, in a session: New screen and New journey say what is sent, before the first press, with nothing to open (6.1s)
+  ✘  14 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:163:1 › H3, in a session: Settings says what is sent, with the pilot's line under it, and that visits are measured (6.0s)
+  ✘  15 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:178:1 › H3, without a session: the pilot's line is still there, and no model is named that the endpoint did not name (6.5s)
+  ✘  16 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:189:1 › H3, no `hosted` part, as on the public site with hosted AI on: what is sent, and nothing of the pilot (6.2s)
+  ✘  17 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:203:1 › H3, public, with no model: the start page and Settings are true, and nothing is said of what hosted AI keeps (5.6s)
+  ✘  18 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:227:3 › H3, Ollama at an address on this computer: New screen and Settings say where it goes, and on what condition it stays (6.1s)
+  ✘  19 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:227:3 › H3, Ollama at an address on another computer: New screen and Settings say where it goes, and on what condition it stays (6.4s)
+  ✘  20 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:247:1 › H3, the OpenAI-compatible key: passed to the agent and not saved in this browser, as the page says (5.8s)
+  ✓  21 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:288:1 › H3, what is sent: a kept screen and its request go with the next request for the same purpose, and a change takes the screen (2.1s)
+  ✘  22 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:323:3 › H3, 390 px: the line is there and the button it goes with is still in view (6.1s)
+  ✘  23 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:323:3 › H3, 390 px, on a first run with the guided card: the line is there and the button it goes with is still in view (6.3s)
+  ✘  24 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:358:1 › H3: the redesigned artifact holds none of the replaced sentences (96ms)
+  ✓  25 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:364:1 › H3, control: the default artifact still holds its own words, and none of the new ones (81ms)
+
+
+  1) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:142:1 › H3, in a session: New screen and New journey say what is sent, before the first press, with nothing to open 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('new-sends')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('new-sends')
+
+
+      145 |     await openNew(page, kind);
+      146 |     const line = page.getByTestId("new-sends");
+    > 147 |     await expect(line).toBeVisible();
+          |                        ^
+      148 |     await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+      149 |     for (const part of SENT) await expect(line).toContainText(part);
+      150 |     await expect(line).toContainText("The checks run in this browser.");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:147:24
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-in-a-684da--press-with-nothing-to-open-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:163:1 › H3, in a session: Settings says what is sent, with the pilot's line under it, and that visits are measured 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('hosted-sends')
+    Expected substring: "Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('hosted-sends')
+
+
+      165 |   await page.getByTestId("nav-settings").click();
+      166 |   const sends = page.getByTestId("hosted-sends");
+    > 167 |   await expect(sends).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+          |                       ^
+      168 |   for (const part of SENT) await expect(sends).toContainText(part);
+      169 |   await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+      170 |   await expect(page.getByTestId("pilot-kept")).toContainText("saved in your project, in this browser");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:167:23
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-in-a-4bade-nd-that-visits-are-measured-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:178:1 › H3, without a session: the pilot's line is still there, and no model is named that the endpoint did not name 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('pilot-kept')
+    Expected substring: "This pilot’s servers don’t keep what you write or what comes back."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('pilot-kept')
+
+
+      182 |   await expect(page.getByTestId("new-sends")).toHaveCount(0);
+      183 |   await page.getByTestId("availability-settings").click();
+    > 184 |   await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+          |                                                ^
+      185 |   await expect(page.getByTestId("hosted-sends")).toContainText("The hosted model drafts on its provider’s servers.");
+      186 |   await expect(page.getByTestId("hosted-sends")).not.toContainText("Haiku");
+      187 | });
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:184:48
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-with-9c631-t-the-endpoint-did-not-name-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:189:1 › H3, no `hosted` part, as on the public site with hosted AI on: what is sent, and nothing of the pilot 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('new-sends')
+    Expected substring: "drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('new-sends')
+
+
+      191 |   await project(page);
+      192 |   await openNew(page, "screen");
+    > 193 |   await expect(page.getByTestId("new-sends")).toContainText("drafts on its provider’s servers.");
+          |                                               ^
+      194 |   await expect(page.getByTestId("new-sends")).not.toContainText("pilot");
+      195 |   await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+      196 |   await page.getByTestId("build-new-cancel").click();
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:193:47
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-no-h-d82e3-nt-and-nothing-of-the-pilot-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:203:1 › H3, public, with no model: the start page and Settings are true, and nothing is said of what hosted AI keeps 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.ph-hero__note')
+    Expected: "Your projects are saved in this browser. Nothing to install."
+    Received: "Everything stays in this browser. No account, nothing to install."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('.ph-hero__note')
+        14 × locator resolved to <p class="ph-hero__note">Everything stays in this browser. No account, not…</p>
+           - unexpected value "Everything stays in this browser. No account, nothing to install."
+
+
+      203 | test("H3, public, with no model: the start page and Settings are true, and nothing is said of what hosted AI keeps", async ({ page }) => {
+      204 |   await site(page, PUBLIC);
+    > 205 |   await expect(page.locator(".ph-hero__note")).toHaveText("Your projects are saved in this browser. Nothing to install.");
+          |                                                ^
+      206 |   await project(page);
+      207 |   await openNew(page, "screen");
+      208 |   await expect(page.getByTestId("new-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:205:48
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-publ-bf22f-aid-of-what-hosted-AI-keeps-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:227:3 › H3, Ollama at an address on this computer: New screen and Settings say where it goes, and on what condition it stays 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('new-sends')
+    Expected substring: "through the local agent to the address in Settings"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('new-sends')
+
+
+      230 |     await openNew(page, "screen");
+      231 |     const line = page.getByTestId("new-sends");
+    > 232 |     await expect(line).toContainText("through the local agent to the address in Settings");
+          |                        ^
+      233 |     await expect(line).toContainText("If the model there runs on this computer, what you send stays on it.");
+      234 |     await expect(line).not.toContainText("nothing leaves");
+      235 |     await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:232:24
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-Olla-a2806--on-what-condition-it-stays-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:227:3 › H3, Ollama at an address on another computer: New screen and Settings say where it goes, and on what condition it stays 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('new-sends')
+    Expected substring: "through the local agent to the address in Settings"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('new-sends')
+
+
+      230 |     await openNew(page, "screen");
+      231 |     const line = page.getByTestId("new-sends");
+    > 232 |     await expect(line).toContainText("through the local agent to the address in Settings");
+          |                        ^
+      233 |     await expect(line).toContainText("If the model there runs on this computer, what you send stays on it.");
+      234 |     await expect(line).not.toContainText("nothing leaves");
+      235 |     await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:232:24
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-Olla-5c6b0--on-what-condition-it-stays-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:247:1 › H3, the OpenAI-compatible key: passed to the agent and not saved in this browser, as the page says 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('openai-key')
+    Expected: "sk-… (not saved in this browser)"
+    Received: "sk-… (stays in memory; sent only to the agent)"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for getByTestId('openai-key')
+        14 × locator resolved to <input value="" id="openai-key" type="password" data-testid="openai-key" class="af-input af-input--mono" placeholder="sk-… (stays in memory; sent only to the agent)"/>
+           - unexpected value "sk-… (stays in memory; sent only to the agent)"
+
+
+      261 |   await page.getByTestId("nav-settings").click();
+      262 |   await expect(page.getByTestId("agent-status")).toHaveText("Agent connected");
+    > 263 |   await expect(page.getByTestId("openai-key")).toHaveAttribute("placeholder", "sk-… (not saved in this browser)");
+          |                                                ^
+      264 |   await expect(page.getByTestId("local-saved")).toContainText("A key you type is held in this page’s memory, passed to the agent and not saved.");
+      265 |   await page.getByTestId("openai-key").fill(KEY);
+      266 |   await page.getByTestId("openai-test").click();
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:263:48
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-the--711b8-is-browser-as-the-page-says-composer-experimental/error-context.md
+
+  9) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:323:3 › H3, 390 px: the line is there and the button it goes with is still in view 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('new-sends')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('new-sends')
+
+
+      329 |       else await openNew(page, kind);
+      330 |       if (tour && kind === "screen") await expect(page.getByTestId("build-tour")).toBeVisible();
+    > 331 |       await expect(page.getByTestId("new-sends")).toBeVisible();
+          |                                                   ^
+      332 |       await expect(page.getByTestId(press)).toBeInViewport({ ratio: 1 });
+      333 |       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      334 |       expect(await violations(page, '[data-testid="build-new-dialog"]')).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:331:51
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-390--519d2--goes-with-is-still-in-view-composer-experimental/error-context.md
+
+  10) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:323:3 › H3, 390 px, on a first run with the guided card: the line is there and the button it goes with is still in view 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('new-sends')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByTestId('new-sends')
+
+
+      329 |       else await openNew(page, kind);
+      330 |       if (tour && kind === "screen") await expect(page.getByTestId("build-tour")).toBeVisible();
+    > 331 |       await expect(page.getByTestId("new-sends")).toBeVisible();
+          |                                                   ^
+      332 |       await expect(page.getByTestId(press)).toBeInViewport({ ratio: 1 });
+      333 |       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      334 |       expect(await violations(page, '[data-testid="build-new-dialog"]')).toEqual([]);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:331:51
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-390--1e095--goes-with-is-still-in-view-composer-experimental/error-context.md
+
+  11) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:358:1 › H3: the redesigned artifact holds none of the replaced sentences 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 15
+
+    - Array []
+    + Array [
+    +   "Managed Claude through the governed AI Gateway",
+    +   "Run models on your own machine",
+    +   "it holds the endpoint and any key",
+    +   "stores a secret",
+    +   "stays in memory; sent only to the agent",
+    +   "no API key in your browser",
+    +   "nothing leaves your machine",
+    +   "never in the browser",
+    +   "provider keys stay on your machine",
+    +   "nothing is uploaded",
+    +   "Everything stays in this browser",
+    +   "No account, nothing to install",
+    +   "nothing to set up",
+    + ]
+
+      359 |   const all = built("out-experimental");
+      360 |   expect(all).toContain("Design the screens your agents show people."); // The files were read.
+    > 361 |   expect(REPLACED.filter((said) => all.includes(said))).toEqual([]);
+          |                                                         ^
+      362 | });
+      363 |
+      364 | test("H3, control: the default artifact still holds its own words, and none of the new ones", () => {
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:361:57
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/test-results-main/composer-a7-hosted-H3-the--d20dd-e-of-the-replaced-sentences-composer-experimental/error-context.md
+
+  11 failed
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:142:1 › H3, in a session: New screen and New journey say what is sent, before the first press, with nothing to open 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:163:1 › H3, in a session: Settings says what is sent, with the pilot's line under it, and that visits are measured 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:178:1 › H3, without a session: the pilot's line is still there, and no model is named that the endpoint did not name 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:189:1 › H3, no `hosted` part, as on the public site with hosted AI on: what is sent, and nothing of the pilot 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:203:1 › H3, public, with no model: the start page and Settings are true, and nothing is said of what hosted AI keeps 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:227:3 › H3, Ollama at an address on this computer: New screen and Settings say where it goes, and on what condition it stays 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:227:3 › H3, Ollama at an address on another computer: New screen and Settings say where it goes, and on what condition it stays 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:247:1 › H3, the OpenAI-compatible key: passed to the agent and not saved in this browser, as the page says 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:323:3 › H3, 390 px: the line is there and the button it goes with is still in view 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:323:3 › H3, 390 px, on a first run with the guided card: the line is there and the button it goes with is still in view 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:358:1 › H3: the redesigned artifact holds none of the replaced sentences 
+  14 passed (1.4m)

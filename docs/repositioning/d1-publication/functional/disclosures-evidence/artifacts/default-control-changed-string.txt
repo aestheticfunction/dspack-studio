@@ -1,0 +1,8 @@
+# control: one default string changed by hand in a copy of the candidate: the comparison must fail
+  differs: 404.html: only in the build id, render key and chunk hashes
+  differs: _next/static/chunks/558.<hash>.js: IN MORE THAN GENERATED IDS AND NAMES
+  differs: _next/static/chunks/webpack.<hash>.js: only in local variable names
+  differs: index.html: only in the build id, render key and chunk hashes
+  differs: index.txt: only in the build id and render key
+differences not explained: 1
+exit 1

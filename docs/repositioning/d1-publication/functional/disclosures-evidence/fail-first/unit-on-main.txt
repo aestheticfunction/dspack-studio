@@ -1,0 +1,137 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+stderr | app/disclosure.test.ts > H3: the words Build reads, in the redesigned interface > hosted AI: says what is sent, that it goes to the provider's servers, and names the model the endpoint names
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ❯ app/disclosure.test.ts (11 tests | 9 failed) 1312ms
+   × H3: the words Build reads, in the redesigned interface > hosted AI: says what is sent, that it goes to the provider's servers, and names the model the endpoint names 898ms
+     → expected 'managed Claude Haiku via the governed…' to match /^Claude Sonnet 5\.6 drafts on its pro…/
+   × H3: the words Build reads, in the redesigned interface > ollama:qwen3:30b: says what is sent, and that it goes through the agent to the address in Settings 69ms
+     → expected 'your local Ollama model — nothing lea…' to contain 'through the local agent to the addres…'
+   × H3: the words Build reads, in the redesigned interface > openai:local-model: says what is sent, and that it goes through the agent to the address in Settings 51ms
+     → expected 'your OpenAI-compatible endpoint throu…' to contain 'through the local agent to the addres…'
+   × H3: the words Build reads, in the redesigned interface > Ollama: what stays on this computer depends on where the model runs, not on the address alone 59ms
+     → expected 'your local Ollama model — nothing lea…' to contain 'If the model there runs on this compu…'
+   × H3: the words Build reads, in the redesigned interface > OpenAI-compatible: the key is passed to the agent and not saved in this browser 66ms
+     → expected 'your OpenAI-compatible endpoint throu…' to contain 'The key you enter is passed to the ag…'
+   ✓ H3: the words Build reads, in the redesigned interface > control: scripted mode's words are as before, in both builds 115ms
+   ✓ H3: the words Build reads, in the redesigned interface > control: a default build keeps its own words 48ms
+   × H3: the other words > the start page says where projects are saved, and no more 4ms
+     → Cannot find module './disclosure' imported from '/home/user/dspack-studio/apps/composer/app/disclosure.test.ts'
+   × H3: the other words > the pilot: no text kept by its servers, what is kept and by whom, and the provider's part left unclaimed 1ms
+     → Cannot find module './disclosure' imported from '/home/user/dspack-studio/apps/composer/app/disclosure.test.ts'
+   × H3: the other words > page visits: one sentence, claiming only that they are measured 0ms
+     → Cannot find module './disclosure' imported from '/home/user/dspack-studio/apps/composer/app/disclosure.test.ts'
+   × H3: the other words > no new sentence promises privacy, security or deletion 0ms
+     → Cannot find module './disclosure' imported from '/home/user/dspack-studio/apps/composer/app/disclosure.test.ts'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/disclosure.test.ts > H3: the words Build reads, in the redesigned interface > hosted AI: says what is sent, that it goes to the provider's servers, and names the model the endpoint names
+AssertionError: expected 'managed Claude Haiku via the governed…' to match /^Claude Sonnet 5\.6 drafts on its pro…/
+
+- Expected: 
+/^Claude Sonnet 5\.6 drafts on its provider’s servers\./
+
++ Received: 
+"managed Claude Haiku via the governed AI Gateway (no API key in your browser); every proposal is validated here before you see it."
+
+ ❯ app/disclosure.test.ts:27:18
+     25|     access.noteHostedAccess({ available: true, label: "Claude Sonnet 5…
+     26|     const said = providerCopy("hosted-ai");
+     27|     expect(said).toMatch(/^Claude Sonnet 5\.6 drafts on its provider’s…
+       |                  ^
+     28|     for (const part of SENT) expect(said).toContain(part);
+     29|     expect(said).toContain("The checks run in this browser.");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  app/disclosure.test.ts > H3: the words Build reads, in the redesigned interface > ollama:qwen3:30b: says what is sent, and that it goes through the agent to the address in Settings
+AssertionError: expected 'your local Ollama model — nothing lea…' to contain 'through the local agent to the addres…'
+
+Expected: "through the local agent to the address in Settings"
+Received: "your local Ollama model — nothing leaves your machine."
+
+ ❯ app/disclosure.test.ts:36:18
+     34|     const { providerCopy } = await load("1");
+     35|     const said = providerCopy(ref);
+     36|     expect(said).toContain("through the local agent to the address in …
+       |                  ^
+     37|     for (const part of SENT) expect(said).toContain(part);
+     38|     expect(said).not.toMatch(/nothing leaves|on your machine|never in …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  app/disclosure.test.ts > H3: the words Build reads, in the redesigned interface > openai:local-model: says what is sent, and that it goes through the agent to the address in Settings
+AssertionError: expected 'your OpenAI-compatible endpoint throu…' to contain 'through the local agent to the addres…'
+
+Expected: "through the local agent to the address in Settings"
+Received: "your OpenAI-compatible endpoint through the agent — any key stays on your machine, never in the browser."
+
+ ❯ app/disclosure.test.ts:36:18
+     34|     const { providerCopy } = await load("1");
+     35|     const said = providerCopy(ref);
+     36|     expect(said).toContain("through the local agent to the address in …
+       |                  ^
+     37|     for (const part of SENT) expect(said).toContain(part);
+     38|     expect(said).not.toMatch(/nothing leaves|on your machine|never in …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  app/disclosure.test.ts > H3: the words Build reads, in the redesigned interface > Ollama: what stays on this computer depends on where the model runs, not on the address alone
+AssertionError: expected 'your local Ollama model — nothing lea…' to contain 'If the model there runs on this compu…'
+
+Expected: "If the model there runs on this computer, what you send stays on it."
+Received: "your local Ollama model — nothing leaves your machine."
+
+ ❯ app/disclosure.test.ts:43:55
+     41|   it("Ollama: what stays on this computer depends on where the model r…
+     42|     const { providerCopy } = await load("1");
+     43|     expect(providerCopy("ollama:gpt-oss:120b-cloud")).toContain("If th…
+       |                                                       ^
+     44|   });
+     45| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  app/disclosure.test.ts > H3: the words Build reads, in the redesigned interface > OpenAI-compatible: the key is passed to the agent and not saved in this browser
+AssertionError: expected 'your OpenAI-compatible endpoint throu…' to contain 'The key you enter is passed to the ag…'
+
+Expected: "The key you enter is passed to the agent and not saved in this browser."
+Received: "your OpenAI-compatible endpoint through the agent — any key stays on your machine, never in the browser."
+
+ ❯ app/disclosure.test.ts:48:38
+     46|   it("OpenAI-compatible: the key is passed to the agent and not saved …
+     47|     const { providerCopy } = await load("1");
+     48|     expect(providerCopy("openai:x")).toContain("The key you enter is p…
+       |                                      ^
+     49|   });
+     50| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  app/disclosure.test.ts > H3: the other words > the start page says where projects are saved, and no more
+ FAIL  app/disclosure.test.ts > H3: the other words > the pilot: no text kept by its servers, what is kept and by whom, and the provider's part left unclaimed
+ FAIL  app/disclosure.test.ts > H3: the other words > page visits: one sentence, claiming only that they are measured
+ FAIL  app/disclosure.test.ts > H3: the other words > no new sentence promises privacy, security or deletion
+Error: Cannot find module './disclosure' imported from '/home/user/dspack-studio/apps/composer/app/disclosure.test.ts'
+ ❯ app/disclosure.test.ts:68:13
+     66| describe("H3: the other words", () => {
+     67|   it("the start page says where projects are saved, and no more", asyn…
+     68|     expect((await words()).START_SAVED).toBe("Your projects are saved …
+       |             ^
+     69|   });
+     70| 
+
+Caused by: Error: Failed to load url ./disclosure (resolved id: ./disclosure) in /home/user/dspack-studio/apps/composer/app/disclosure.test.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@7.3.6_@types+node@22.20.1_jiti@2.7.0_lightningcss@1.32.0_tsx@4.23.0/node_modules/vite/dist/node/chunks/config.js:22739:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+   Start at  00:32:24
+   Duration  1.50s (transform 485ms, setup 0ms, collect 44ms, tests 1.31s, environment 0ms, prepare 32ms)
+

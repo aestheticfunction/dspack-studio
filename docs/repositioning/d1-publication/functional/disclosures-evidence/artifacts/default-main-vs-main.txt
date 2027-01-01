@@ -1,0 +1,10 @@
+# control: main built twice (what two builds of one source differ in)
+main: 30 files, build id icRt7eV1VsIg9KKcI3tkY
+candidate: 30 files, build id 7ncw2dsUyiihLSidhAkL_
+the same files, once the build id and chunk hashes are set aside: True
+  differs: 404.html: only in the build id and render key
+  differs: index.html: only in the build id and render key
+  differs: index.txt: only in the build id and render key
+byte-identical: 27
+differences not explained: 0
+exit 0
