@@ -13,14 +13,18 @@
  *   joins Not kept and goes into its step when kept.
  * - **Create the journey** saves it through the project's one flow funnel (`saveFlows`). Suggested examples are put in
  *   their steps as the examples themselves, never copied; their cards say "Suggested example" for the session.
+ * - **Where pressing it drafts with a model that is sent words** (H3), what is sent stands above the button and is said
+ *   with it, as in New…, and on the pilot what is kept stands under it. The Build page opens this editor without New….
  *
  * Nothing here makes a draft without a model: a no-model outline creates a journey of examples and waiting steps.
  */
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { describeCalls, flowPlanSourceNote, intentLabel, type FlowPlan } from "@dspack-studio/composer-core";
+import { pilotKeeps } from "../../../app/disclosure";
 import { mintStepId, nextFlowId } from "../../../app/flows";
+import { useHostedAccess } from "../../../app/hosted-access";
 import { useComposer } from "../../../app/state";
-import { stepSpacingMs } from "../../../app/views/build-view";
+import { providerCopy, stepSpacingMs } from "../../../app/views/build-view";
 import { LazyThumb } from "./canvas";
 import { ScreenPicker } from "./picker";
 import type { Screens } from "./screens";
@@ -75,7 +79,8 @@ export interface OutlineStageProps {
 }
 
 export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueName, onCreated, onDiscard, headingRef }: OutlineStageProps) {
-  const { contract, flows, saveFlows, runBuild, activeModel, buildBusy, flowComposition, setFlowComposition, activeProject, notify } = useComposer();
+  const { contract, flows, saveFlows, runBuild, activeModel, buildBusy, flowComposition, setFlowComposition, activeProject, notify, mode } = useComposer();
+  const hosted = useHostedAccess();
   const ids = useId();
   const [creating, setCreating] = useState(false);
   const [picking, setPicking] = useState<number | null>(null);
@@ -160,6 +165,10 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
 
   if (!plan) return null;
   const busy = creating || buildBusy;
+  /** Whether pressing Create drafts steps, and whether the model that would is sent their words (H3). */
+  const drafts = makesDrafts && steps.some((s) => !pickFor(s));
+  const sendsWords = drafts && activeModel !== "" && activeModel !== "scripted";
+  const pilotsWords = sendsWords && activeModel === "hosted-ai" && !!hosted;
   const { keys, gone } = besideOf(plan);
   const shown = arrange(keys, gone);
 
@@ -377,6 +386,12 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
           Its {steps.length === 1 ? "one step" : `${steps.length} steps`} and what you typed in {steps.length === 1 ? "it" : "them"} are lost: an outline is not kept, and this can’t be undone. Your screens and journeys stay as they are.
         </Ask>
       ) : (
+        <>
+        {sendsWords && (
+          <p className="bw-plan__sends" id={`${ids}-sends`} data-testid="outline-sends">
+            {providerCopy(activeModel)}
+          </p>
+        )}
         <div className="bw-plan__foot">
           <button type="button" className="sh-btn sh-btn--quiet" onClick={add} disabled={busy} data-testid="flow-plan-add">
             Add a step
@@ -385,10 +400,23 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
           <button type="button" className="sh-btn sh-btn--quiet cf-asks" {...question.asks("outline", "instead")} disabled={busy} data-testid="flow-plan-discard">
             Discard the outline
           </button>
-          <button type="button" className="sh-btn sh-btn--primary" aria-disabled={steps.length === 0 || busy || undefined} onClick={() => void create()} data-testid="flow-plan-accept">
-            {busy ? "Creating…" : makesDrafts && steps.some((s) => !pickFor(s)) ? "Create the journey and draft its steps" : "Create the journey"}
+          <button
+            type="button"
+            className="sh-btn sh-btn--primary"
+            aria-disabled={steps.length === 0 || busy || undefined}
+            aria-describedby={sendsWords ? `${ids}-sends${pilotsWords ? ` ${ids}-kept` : ""}` : undefined}
+            onClick={() => void create()}
+            data-testid="flow-plan-accept"
+          >
+            {busy ? "Creating…" : drafts ? "Create the journey and draft its steps" : "Create the journey"}
           </button>
         </div>
+        {pilotsWords && (
+          <p className="bw-plan__kept" id={`${ids}-kept`} data-testid="pilot-kept">
+            {pilotKeeps(mode === "agent")}
+          </p>
+        )}
+        </>
       )}
       {picking !== null && (
         <ScreenPicker

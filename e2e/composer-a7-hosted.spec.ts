@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REFUSALS, refusal } from "../apps/composer/worker/pilot/refusals.mjs";
-import { expect, test } from "./a2ui-version";
+import { A2UI_VERSION_KEY, expect, test } from "./a2ui-version";
 import { openNew } from "./v5";
 import { buildIsOpen } from "./workspace";
 
@@ -341,6 +341,130 @@ for (const height of [844, 667]) {
     });
   }
 }
+
+/*
+ * The outline editor: "Create the journey and draft its steps" is a press that sends, and an outline can be opened from
+ * the Build page without New… (H3 correction, found after the words were placed).
+ */
+const CREATE = "Create the journey and draft its steps";
+const pending = async (page: Page) => {
+  await page.getByTestId("bw-outline-item").click();
+  await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
+};
+/** On screen in full, and on top where it stands: a bar over it would leave it in the viewport and not readable. */
+const readable = (page: Page, id: string) =>
+  page.evaluate((testId) => {
+    const el = document.querySelector(`[data-testid="${testId}"]`);
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) return false;
+    const at = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3]] as const;
+    return at.every(([x, y]) => el.contains(document.elementFromPoint(x, y)));
+  }, id);
+
+for (const version of ["0.9.1", "1.0"]) {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 667 }]) {
+    test(`H3, A2UI ${version}, ${size.width} by ${size.height} px: a ready-made outline from the Build page says what is sent before its steps are drafted`, async ({ page }) => {
+      // The same session key the A2UI 1.0 project sets (a2ui-version.ts).
+      if (version !== "0.9.1") await page.addInitScript(([key, v]) => sessionStorage.setItem(key, v), [A2UI_VERSION_KEY, version] as const);
+      const asked = await site(page, answerFor(HAIKU), { size });
+      await project(page);
+      await page.locator('[data-testid^="bw-home-journey-"]').first().click();
+      const create = page.getByTestId("flow-plan-accept");
+      await expect(create).toHaveText(CREATE);
+      await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+      const line = page.getByTestId("outline-sends");
+      await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+      for (const part of SENT) await expect(line).toContainText(part);
+      await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+      await expect(page.getByTestId("pilot-kept")).toContainText("request and refusal counts");
+      // Before the button in the document, and said with it; what the pilot keeps stands under it.
+      expect(await before(page, "outline-sends", "flow-plan-accept")).toBe(true);
+      expect(await before(page, "flow-plan-accept", "pilot-kept")).toBe(true);
+      await expect(create).toHaveAccessibleDescription(/It is sent your request.*This pilot’s servers/s);
+      // With the button brought to the foot of the screen, the words above it are whole and uncovered; and so when the
+      // keyboard reaches it. The notice that the project was opened stands there for a few seconds first.
+      await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 15_000 });
+      await create.evaluate((el) => el.scrollIntoView({ block: "end" }));
+      expect(await readable(page, "outline-sends")).toBe(true);
+      expect(await readable(page, "flow-plan-accept")).toBe(true);
+      await page.evaluate(() => scrollTo(0, 0));
+      await create.focus();
+      expect(await readable(page, "outline-sends")).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+      expect(await violations(page, '[data-testid="flow-plan-editor"]')).toEqual([]);
+      expect(asked).toEqual([]);
+      await create.press("Enter");
+      await expect.poll(() => asked.length).toBeGreaterThan(0);
+    });
+  }
+}
+
+test("H3: every way to a first generation says what is sent before it: New, each way to an outline, and a waiting step", async ({ page }) => {
+  const asked = await pilot(page, HAIKU);
+  const inNew = async () => {
+    await expect(page.getByTestId("build-new-dialog")).toBeVisible();
+    await expect(page.getByTestId("new-sends")).toContainText("It is sent your request");
+    await page.getByTestId("build-new-cancel").click();
+  };
+  const inOutline = async () => {
+    await expect(page.getByTestId("flow-plan-accept")).toHaveText(CREATE);
+    await expect(page.getByTestId("outline-sends")).toContainText("It is sent your request");
+  };
+  // The Build page's two buttons open New…, as the list's New… does.
+  await page.getByTestId("bw-home-describe-open").click();
+  await inNew();
+  await page.getByTestId("bw-home-outline-open").click();
+  await inNew();
+  await openNew(page, "screen");
+  await inNew();
+  expect(asked).toEqual([]);
+  // A written outline chosen in New journey, and the same outline returned to from the list.
+  await openNew(page, "journey");
+  await expect(page.getByTestId("new-sends")).toBeVisible();
+  await page.locator('[data-testid^="journey-"]').first().click();
+  await inOutline();
+  await page.getByTestId("nav-settings").click();
+  await page.getByTestId("nav-build").click();
+  await pending(page);
+  await inOutline();
+  expect(asked).toEqual([]);
+  // A journey made from it, whose drafting is refused: its waiting steps are drafted through New….
+  await page.getByTestId("flow-plan-accept").click();
+  // Wait for the drafting to end: a step's draft is more than one request.
+  await expect(page.getByText(/was not drafted, so the rest wait/).first()).toBeVisible();
+  const sent = asked.length;
+  expect(sent).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Draft this screen…" }).first().click();
+  await inNew();
+  expect(asked.length).toBe(sent);
+});
+
+test("H3: a provider switched while an outline waits changes what the editor says, and what it says is what is used", async ({ page }) => {
+  const asked = await site(page, answerFor(HAIKU), { providers: { ollama: { baseUrl: "http://localhost:11434", model: "qwen3:30b" }, openai: null, active: "hosted-ai" } });
+  await project(page);
+  await page.locator('[data-testid^="bw-home-journey-"]').first().click();
+  await expect(page.getByTestId("outline-sends")).toContainText("drafts on its provider’s servers.");
+  const choose = async (model: string) => {
+    await openNew(page, "screen");
+    await page.getByTestId("build-model").selectOption(model);
+    await page.getByTestId("build-new-cancel").click();
+    await pending(page);
+  };
+  await choose("ollama:qwen3:30b");
+  const line = page.getByTestId("outline-sends");
+  await expect(line).toContainText("through the local agent to the address in Settings");
+  await expect(line).toContainText("If the model there runs on this computer, what you send stays on it.");
+  await expect(line).not.toContainText("provider’s servers");
+  await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+  await choose("scripted");
+  // Nothing would be sent: no words, and the button no longer says it drafts.
+  await expect(page.getByTestId("outline-sends")).toHaveCount(0);
+  await expect(page.getByTestId("flow-plan-accept")).toHaveText("Create the journey");
+  await choose("hosted-ai");
+  await expect(page.getByTestId("outline-sends")).toContainText("drafts on its provider’s servers.");
+  expect(asked).toEqual([]);
+});
 
 /*
  * The build, not the source: every file of the redesigned artifact is read for the sentences that were replaced. The

@@ -498,6 +498,9 @@ html:has(.bw[data-frame="flow"] .bw-keep) { scroll-padding-bottom: calc(var(--v6
 .bw-ostep__words { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg); }
 .bw-ostep__wait .bw-hint { margin-top: 2px; }
 .bw-plan__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.bw-plan__sends { margin: 16px 0 0; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-plan__sends + .bw-plan__foot { margin-top: 10px; }
+.bw-plan__kept { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
 @media (max-width: 480px) {
   .bw-ostep { grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "fields" "actions" "screen"; }
   .bw-ostep__n { padding-top: 0; }

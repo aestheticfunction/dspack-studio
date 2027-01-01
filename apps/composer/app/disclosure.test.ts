@@ -69,7 +69,7 @@ describe("H3: the other words", () => {
     const said = pilotKeeps(false);
     expect(said).toContain("This pilot’s servers don’t keep what you write or what comes back.");
     expect(said).toContain("What you keep is saved in your project, in this browser.");
-    expect(said).toContain("Under a code, the pilot keeps your session’s times, counts and costs.");
+    expect(said).toContain("Under a code, the pilot keeps your session’s times, request and refusal counts, and costs.");
     expect(said).toContain("Cloudflare keeps the time, model, size and cost of each call to the model, and your email address and sign-ins.");
     expect(said).toContain("We ask the provider not to keep your text, but we can’t check that.");
     // A project opened from a folder is not kept in the browser.

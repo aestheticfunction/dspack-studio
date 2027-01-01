@@ -11,7 +11,8 @@
  * - sent with a draft: the system prompt and every example of the same purpose with its request, which includes the
  *   screens kept in the project (dspack-gen `compileContext`; `contractForModel`); and for a change, the screen and the
  *   request that made it (`refinementConversation`). e2e/composer-a7-hosted.spec.ts reads it from what is posted.
- * - kept by the pilot: no text (worker/pilot/worker.mjs, ledger.mjs); sessions and calls under a code (ledger.mjs).
+ * - kept by the pilot: no text (worker/pilot/worker.mjs, ledger.mjs); under a code, each session's times, its calls and
+ *   their costs, and how many requests it made and how many were refused (ledger.mjs: `sessions`, `calls`, `counts`).
  */
 /** What goes with a request to draft, wherever the model is. */
 const WITH_IT = "your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests";
@@ -24,7 +25,7 @@ export const HOSTED_NOT_HERE = "Not available here, so nothing is sent to it.";
 
 /** `folder`: a project opened from a folder through the local agent, which is not kept in the browser. */
 export const pilotKeeps = (folder: boolean): string =>
-  `This pilot’s servers don’t keep what you write or what comes back. What you keep is saved in ${folder ? "your project’s folder, on this computer" : "your project, in this browser"}. Under a code, the pilot keeps your session’s times, counts and costs. Cloudflare keeps the time, model, size and cost of each call to the model, and your email address and sign-ins. We ask the provider not to keep your text, but we can’t check that.`;
+  `This pilot’s servers don’t keep what you write or what comes back. What you keep is saved in ${folder ? "your project’s folder, on this computer" : "your project, in this browser"}. Under a code, the pilot keeps your session’s times, request and refusal counts, and costs. Cloudflare keeps the time, model, size and cost of each call to the model, and your email address and sign-ins. We ask the provider not to keep your text, but we can’t check that.`;
 
 /** A local or own provider. "To draft": an outline made with one is worked out in the browser, and sends nothing. */
 export const localSends = (where: string): string =>
