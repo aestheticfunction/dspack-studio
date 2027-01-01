@@ -1,0 +1,65 @@
+What was run in the cloud session before the one CI run, on the final source (4 cores; Playwright's browser build 1228 stood in for by the container's 1243).
+
+== Unit tests: pnpm test (every workspace)
+packages/a2ui-versions test: Test Files 1 passed (1)
+packages/a2ui-versions test: Tests 2 passed (2)
+packages/agui-bridge test: Test Files 3 passed (3)
+packages/agui-bridge test: Tests 10 passed (10)
+packages/contracts test: Test Files 1 passed (1)
+packages/contracts test: Tests 2 passed (2)
+packages/a2ui-ingest test: Test Files 4 passed (4)
+packages/a2ui-ingest test: Tests 24 passed (24)
+packages/composer-core test: Test Files 54 passed (54)
+packages/composer-core test: Tests 1104 passed (1104)
+packages/replay test: Test Files 6 passed (6)
+packages/replay test: Tests 25 passed (25)
+packages/wireframe-renderers test: Test Files 1 passed (1)
+packages/wireframe-renderers test: Tests 11 passed (11)
+packages/shadcn-renderers test: Test Files 8 passed (8)
+packages/shadcn-renderers test: Tests 107 passed (107)
+packages/worker-runtime test: Test Files 1 passed (1)
+packages/worker-runtime test: Tests 19 passed (19)
+packages/block-bench test: Test Files 25 passed (25)
+packages/block-bench test: Tests 422 passed (422)
+apps/authority test: Test Files 41 passed (41)
+apps/authority test: Tests 421 passed | 3 skipped (424)
+packages/scenarios test: Test Files 1 passed (1)
+packages/scenarios test: Tests 5 passed (5)
+packages/shadcn-form-renderers test: Test Files 5 passed (5)
+packages/shadcn-form-renderers test: Tests 37 passed (37)
+apps/composer-runner test: Test Files 4 passed (4)
+apps/composer-runner test: Tests 35 passed (35)
+apps/web test: Test Files 1 passed (1)
+apps/web test: Tests 6 passed (6)
+apps/agent test: Test Files 4 passed (4)
+apps/agent test: Tests 66 passed (66)
+apps/composer test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+apps/composer test: Test Files 1 failed | 130 passed | 1 skipped (132)
+apps/composer test: Tests 1 failed | 2686 passed | 4 skipped (2691)
+The one failure: apps/composer experimental/workspace/withdrawal.test.ts, 'the same interleaving keeps both' (which of two
+concurrent withdrawals is recorded first). Known: F2-IMPLEMENTATION.md, section 11.4. It imports nothing changed here. Alone, 10 of 10 runs passed.
+
+== Type checks: pnpm -r typecheck: exit 0
+
+== Redesigned page suite (playwright.composer-experimental.config.ts), 2338 listed
+shard 1 of 3:  780 passed (1.1h) 
+shard 3 of 3:  5 skipped  774 passed (1.5h) 
+shard 2 of 3 was stopped after 95 tests without a failure, being too slow for its time limit, and its files were run by name:
+  the workspace specs that open New...:  1 failed  337 passed (14.8m) 
+  its other 0.9.1 specs:  407 passed (52.4m) 
+  its A2UI 1.0 specs:  116 passed (7.6m) 
+listed: 2338 | not found in any run's log: 0
+
+The one failure, with four runs sharing the machine (load average 5.5): composer-v6a.spec.ts:611, 'R3: Edit's scroll region is named for its screen'.
+Known as RO-4 (RECOVERY-UX.md; also CONFIRMATION-FOUNDATION.md), unresolved. It opens no New..., and uses no model. Alone, 10 of 10 runs passed.
+
+== Other page suites
+composer-local:  97 passed (7.6m) 
+composer-smoke (the default artifact):  294 passed (23.9m) 
+composer-agent (the default artifact):  91 passed (2.4m) 
+composer-agent-experimental and local:  10 passed (53.1s) 
+check-experimental-deploy.mjs --local-artifact: exit 0
+out-local, Settings opened: no 'Page visits' section (the unused sentence is still in its bundle). out-experimental: one.
+
+== Not run here, no file of theirs being changed: the exhibit (apps/web) build and suite, the authority's interoperability test,
+   the contracts' sync and drift checks, the deploy tool's rehearsal. CI runs them.

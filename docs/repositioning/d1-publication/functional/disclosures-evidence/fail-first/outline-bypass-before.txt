@@ -1,0 +1,170 @@
+# The final tests against the outline editor as it was (the fix set aside, then restored).
+
+Running 6 tests using 1 worker
+
+  ✘  1 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 0.9.1, 1440 by 900 px: a ready-made outline from the Build page says what is sent before its steps are drafted (6.0s)
+  ✘  2 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 0.9.1, 390 by 667 px: a ready-made outline from the Build page says what is sent before its steps are drafted (5.9s)
+  ✘  3 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 1.0, 1440 by 900 px: a ready-made outline from the Build page says what is sent before its steps are drafted (6.0s)
+  ✘  4 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 1.0, 390 by 667 px: a ready-made outline from the Build page says what is sent before its steps are drafted (5.9s)
+  ✘  5 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:403:1 › H3: every way to a first generation says what is sent before it: New, each way to an outline, and a waiting step (6.5s)
+  ✘  6 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:443:1 › H3: a provider switched while an outline waits changes what the editor says, and what it says is what is used (6.3s)
+
+
+  1) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 0.9.1, 1440 by 900 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('outline-sends')
+    Expected substring: "Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('outline-sends')
+
+
+      375 |       await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+      376 |       const line = page.getByTestId("outline-sends");
+    > 377 |       await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+          |                          ^
+      378 |       for (const part of SENT) await expect(line).toContainText(part);
+      379 |       await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+      380 |       await expect(page.getByTestId("pilot-kept")).toContainText("request and refusal counts");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:377:26
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/outline-before/composer-a7-hosted-H3-A2UI-d74ad-efore-its-steps-are-drafted-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 0.9.1, 390 by 667 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('outline-sends')
+    Expected substring: "Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('outline-sends')
+
+
+      375 |       await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+      376 |       const line = page.getByTestId("outline-sends");
+    > 377 |       await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+          |                          ^
+      378 |       for (const part of SENT) await expect(line).toContainText(part);
+      379 |       await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+      380 |       await expect(page.getByTestId("pilot-kept")).toContainText("request and refusal counts");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:377:26
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/outline-before/composer-a7-hosted-H3-A2UI-fbd6b-efore-its-steps-are-drafted-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 1.0, 1440 by 900 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('outline-sends')
+    Expected substring: "Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('outline-sends')
+
+
+      375 |       await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+      376 |       const line = page.getByTestId("outline-sends");
+    > 377 |       await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+          |                          ^
+      378 |       for (const part of SENT) await expect(line).toContainText(part);
+      379 |       await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+      380 |       await expect(page.getByTestId("pilot-kept")).toContainText("request and refusal counts");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:377:26
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/outline-before/composer-a7-hosted-H3-A2UI-170a0-efore-its-steps-are-drafted-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 1.0, 390 by 667 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('outline-sends')
+    Expected substring: "Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('outline-sends')
+
+
+      375 |       await expect(page.getByTestId("build-new-dialog")).toHaveCount(0);
+      376 |       const line = page.getByTestId("outline-sends");
+    > 377 |       await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+          |                          ^
+      378 |       for (const part of SENT) await expect(line).toContainText(part);
+      379 |       await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+      380 |       await expect(page.getByTestId("pilot-kept")).toContainText("request and refusal counts");
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:377:26
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/outline-before/composer-a7-hosted-H3-A2UI-2a9d0-efore-its-steps-are-drafted-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:403:1 › H3: every way to a first generation says what is sent before it: New, each way to an outline, and a waiting step 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('outline-sends')
+    Expected substring: "It is sent your request"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('outline-sends')
+
+
+      410 |   const inOutline = async () => {
+      411 |     await expect(page.getByTestId("flow-plan-accept")).toHaveText(CREATE);
+    > 412 |     await expect(page.getByTestId("outline-sends")).toContainText("It is sent your request");
+          |                                                     ^
+      413 |   };
+      414 |   // The Build page's two buttons open New…, as the list's New… does.
+      415 |   await page.getByTestId("bw-home-describe-open").click();
+        at inOutline (/home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:412:53)
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:426:3
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/outline-before/composer-a7-hosted-H3-ever-8ab64--outline-and-a-waiting-step-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:443:1 › H3: a provider switched while an outline waits changes what the editor says, and what it says is what is used 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('outline-sends')
+    Expected substring: "drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('outline-sends')
+
+
+      445 |   await project(page);
+      446 |   await page.locator('[data-testid^="bw-home-journey-"]').first().click();
+    > 447 |   await expect(page.getByTestId("outline-sends")).toContainText("drafts on its provider’s servers.");
+          |                                                   ^
+      448 |   const choose = async (model: string) => {
+      449 |     await openNew(page, "screen");
+      450 |     await page.getByTestId("build-model").selectOption(model);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:447:51
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/outline-before/composer-a7-hosted-H3-a-pr-9eea1-hat-it-says-is-what-is-used-composer-experimental/error-context.md
+
+  6 failed
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 0.9.1, 1440 by 900 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 0.9.1, 390 by 667 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 1.0, 1440 by 900 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:367:5 › H3, A2UI 1.0, 390 by 667 px: a ready-made outline from the Build page says what is sent before its steps are drafted 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:403:1 › H3: every way to a first generation says what is sent before it: New, each way to an outline, and a waiting step 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:443:1 › H3: a provider switched while an outline waits changes what the editor says, and what it says is what is used 

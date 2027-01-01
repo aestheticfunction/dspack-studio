@@ -1,0 +1,15 @@
+What was run here on the candidate code, 1056ae75, with main a59efe3f merged, before any further push.
+
+== Unit tests: pnpm test, every workspace: exit 0
+apps/composer test: Test Files 131 passed | 1 skipped (132)
+apps/composer test: Tests 2723 passed | 4 skipped (2727)
+== Type checks: pnpm -r typecheck: exit 0
+
+== Affected page specs (every one that opens the outline editor, New... or a draft)
+redesigned, A2UI 0.9.1:  887 passed (34.4m) 
+redesigned, A2UI 1.0:    2 skipped  459 passed (48.9m) 
+local-only suite:        97 passed (7.3m) 
+real agent, redesigned:  10 passed (54.5s) 
+isolation of the local-only artifact: exit 0
+
+== Exhibit suite:  4 skipped  111 passed (1.5m) 

@@ -1,0 +1,9 @@
+# main (725d84a6), redesigned artifact
+pilot 390x844 | screen: button bottom 347 of 844 | flow: button bottom 399 of 844
+pilot 390x844 first-run card | screen: button bottom 523 of 844 | flow: button bottom 399 of 844
+pilot 390x667 | screen: button bottom 333 of 667 | flow: button bottom 385 of 667
+pilot 390x667 first-run card | screen: button bottom 508 of 667 | flow: button bottom 385 of 667
+ollama 390x844 | screen: button bottom 347 of 844 | flow: button bottom 372 of 844
+ollama 390x844 first-run card | screen: button bottom 523 of 844 | flow: button bottom 372 of 844
+ollama 390x667 | screen: button bottom 333 of 667 | flow: button bottom 333 of 667
+ollama 390x667 first-run card | screen: button bottom 508 of 667 | flow: button bottom 333 of 667

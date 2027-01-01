@@ -3,6 +3,7 @@
 import { useCallback, useRef } from "react";
 import { gatesSummary } from "@dspack-studio/composer-core";
 import { useComposer } from "../state";
+import { REPOSITORY_STEPS_HERE } from "../disclosure";
 import type { View } from "../composer";
 
 const STATE_COLOR: Record<string, string> = {
@@ -212,10 +213,17 @@ export function RepositoryView({ onNavigate }: { onNavigate: (view: View) => voi
       <div>
         {/* The view's one h1, styled as the h2 it replaced (M0 trust fix c). */}
         <h1 style={{ fontFamily: "var(--hl)", fontSize: 15, fontWeight: "bold", textTransform: "uppercase", color: "var(--fg)", margin: "0.83em 0" }}>Repository</h1>
-        <p style={{ fontSize: 13, color: "var(--fg-body)" }}>
-          This project reads and writes files in your repository through the local agent. Refresh the discovered catalog,
-          and decide what happens to entries you have edited or removed &mdash; nothing leaves your machine.
-        </p>
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+          <p style={{ fontSize: 13, color: "var(--fg-body)" }} data-testid="repository-lead">
+            This project reads and writes files in your repository through the local agent. Refresh the discovered
+            catalog, and decide what happens to entries you have edited or removed. {REPOSITORY_STEPS_HERE}
+          </p>
+        ) : (
+          <p style={{ fontSize: 13, color: "var(--fg-body)" }}>
+            This project reads and writes files in your repository through the local agent. Refresh the discovered catalog,
+            and decide what happens to entries you have edited or removed &mdash; nothing leaves your machine.
+          </p>
+        )}
         {mode === "agent" && manifest?.exportConfigPath && (
           <div style={{ marginTop: 14, display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
             <button className="st-btn" disabled={locked} onClick={() => void rediscover()} data-testid="rediscover">

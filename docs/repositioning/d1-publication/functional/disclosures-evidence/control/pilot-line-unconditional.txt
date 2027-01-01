@@ -1,0 +1,12 @@
+# Negative control: the pilot-only line shown unconditionally (Settings and New...). This patch was applied, built and then removed.
+-      {access && (
++      {(
+-  const keeps = pilotsWords && (
++  const keeps = (
+
+  ✘  16 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:191:1 › H3, no `hosted` part, as on the public site with hosted AI on: what is sent, and nothing of the pilot (6.1s)
+  ✘  17 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:205:1 › H3, public, with no model: the start page and Settings are true, and nothing is said of what hosted AI keeps (6.4s)
+  ✘  18 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:229:3 › H3, Ollama at an address on this computer: New screen and Settings say where it goes, and on what condition it stays (6.2s)
+  ✘  19 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:229:3 › H3, Ollama at an address on another computer: New screen and Settings say where it goes, and on what condition it stays (6.2s)
+  4 failed
+  23 passed (57.5s)

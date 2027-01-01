@@ -1,0 +1,12 @@
+# main against the candidate with R-1 corrected: the default artifact (apps/composer/out). main's build is 725d84a6's;
+# H4 (a59efe3f) changes nothing under apps/composer/app, experimental, next.config.mjs or packages.
+main: 30 files, build id icRt7eV1VsIg9KKcI3tkY
+candidate: 30 files, build id 9m03RP2ET4n0DZYM0BvFP
+the same files, once the build id and chunk hashes are set aside: True
+  renamed: _next/static/chunks/webpack-c829d99b1564f593.js -> _next/static/chunks/webpack-ab3ce64e950b3ca6.js
+  differs: 404.html: only in the build id, render key and chunk hashes
+  differs: index.html: only in the build id, render key and chunk hashes
+  differs: index.txt: only in the build id and render key
+byte-identical: 27
+differences not explained: 0
+exit 0
