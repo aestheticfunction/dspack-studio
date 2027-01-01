@@ -15,6 +15,9 @@
  * - L6  No Web Locks, or a browser that refuses them: projects are made, opened, renamed, duplicated and removed as before, and
  *       when two tabs change the list at the same moment the one whose change was lost says so.
  * - L7  A lock that is never given: the page says that nothing was made, and is not left waiting.
+ * - L8  One tab: a project just made is not changed again behind the page, and Save a copy hands it over at the first press.
+ * - L9  A project removed by keyboard, on a page that draws late: the focus goes to New project, and stays there.
+ *       (L8 and L9 are the two defects that CI run 53082826924 found in this increment: section 11 of the record.)
  * - M1  The same moment, journeys and compositions: one change is kept, and the tab whose change was not says so.
  * - M2  The same moment, an approval and an edit of the same draft: the approval stands, and the edit is not said to be kept.
  */
@@ -255,6 +258,69 @@ test.describe("SW-1: the list of projects", () => {
     await create(page, "Made once the lock is free");
     await expect.poll(() => names(page)).toContain("Made once the lock is free");
   });
+});
+
+test.describe("SW-1: one tab, and the list's turn", () => {
+  test("L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press", async ({ page }) => {
+    // Every text the new project's own entry has had, as the list was written.
+    await page.addInitScript((key) => {
+      const w = window as unknown as { __entry: string[] };
+      w.__entry = [];
+      const { setItem } = Storage.prototype;
+      Storage.prototype.setItem = function (this: Storage, k: string, v: string) {
+        setItem.call(this, k, v);
+        if (this !== localStorage || k !== key) return;
+        const mine = JSON.stringify((JSON.parse(v) as Array<{ name: string }>).find((p) => p.name === "Copied at once") ?? null);
+        if (w.__entry.at(-1) !== mine) w.__entry.push(mine);
+      };
+    }, PROJECTS_KEY);
+    await page.setViewportSize(WIDE);
+    await start(page);
+    await toProjects(page);
+    await create(page, "Copied at once");
+    await page.getByTestId("project-context").click();
+    await page.getByTestId("project-export").click();
+    await expect(page.getByTestId("save-ready")).toBeVisible({ timeout: 30_000 });
+    // Longer than an opening waits for its turn on the list, twice over: anything still to be written has been by now.
+    await page.waitForTimeout(900);
+    const download = page.waitForEvent("download", { timeout: 10_000 });
+    await page.getByTestId("save-confirm").click();
+    await expect(page.getByTestId("save-changed"), "one tab is never told that another changed its project").toHaveCount(0);
+    expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
+    await expect(page.getByTestId("save-copy-dialog")).toHaveCount(0);
+    expect(await page.evaluate(() => (window as unknown as { __entry: string[] }).__entry.length), "its entry was written once, and not changed since").toBe(1);
+  });
+
+  for (const which of ["the only project", "one of three"] as const)
+    for (const key of ["Enter", "Space"] as const)
+      test(`L9, ${which}, by ${key}: removed on a page that draws late, the focus goes to New project and stays there`, async ({ page }) => {
+        // Once armed, whatever the page has queued to draw is drawn 120 ms late, as on a device that is slow or busy. React
+        // queues its work through a message channel; nothing in the application is changed.
+        await page.addInitScript(() => {
+          const w = window as unknown as { __late?: boolean };
+          const post = MessagePort.prototype.postMessage as (...a: unknown[]) => void;
+          MessagePort.prototype.postMessage = function (this: MessagePort, ...a: unknown[]) {
+            if (w.__late) setTimeout(() => post.apply(this, a), 120);
+            else post.apply(this, a);
+          } as MessagePort["postMessage"];
+        });
+        await page.setViewportSize({ width: 390, height: 844 });
+        await start(page);
+        for (const n of which === "the only project" ? ["Gone"] : ["One", "Gone", "Three"]) await newProject(page, n);
+        await toProjects(page);
+        const id = await idOf(page, "Gone");
+        await projectAction(page, id, "delete");
+        const act = page.getByTestId(`project-delete-confirm-${id}`);
+        await act.focus();
+        await page.evaluate(() => void ((window as unknown as { __late: boolean }).__late = true));
+        await page.keyboard.press(key);
+        await expect(page.getByTestId("project-remove-dialog")).toHaveCount(0);
+        await expect.poll(() => names(page)).not.toContain("Gone");
+        // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+        await page.waitForTimeout(700);
+        await expect(page.getByTestId("new-project-open")).toBeFocused();
+        await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      });
 });
 
 test.describe("SW-1: two tabs save at the same moment", () => {

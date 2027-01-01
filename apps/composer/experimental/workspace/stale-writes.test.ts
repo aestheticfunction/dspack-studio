@@ -443,6 +443,18 @@ describe("the list of projects", () => {
     expect(listNow().map((e) => e.lastOpenedAt > 1)).toEqual([false, false, true]);
   });
 
+  it("a project just made is opened without being written to the list again: one tab is never told that another changed it; opened later, it is", async () => {
+    const made = must((await create({ name: "New", source: { kind: "reference", referenceId: "shadcn" } })) as never, "create") as unknown as { project: { id: string } };
+    const before = page.data.get(LIST)!;
+    await opened(made.project.id, "New", () => {}, () => {});
+    await new Promise((r) => setTimeout(r, 2 * SETTLE_MS));
+    expect(page.data.get(LIST), "its entry says when it was made, which is when it was opened").toBe(before);
+    await opened("one", "One", () => {}, () => {});
+    await new Promise((r) => setTimeout(r, 2 * SETTLE_MS));
+    await opened(made.project.id, "New", () => {}, () => {});
+    expect(listNow()[0]!.lastOpenedAt, "only its first opening is its making").toBeGreaterThan(JSON.parse(before)[0].lastOpenedAt);
+  });
+
   it("a lock that is never given: said, nothing is changed, and nothing is changed later", async () => {
     vi.useFakeTimers();
     let free!: () => void;

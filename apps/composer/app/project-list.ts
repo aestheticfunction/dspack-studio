@@ -121,7 +121,9 @@ function added(r: { value: ReturnType<typeof list> } | null, name: string, was: 
 export async function create(input: { name: string; description?: string; source: ProjectSource }, screens: readonly unknown[] = []): Promise<ListResult> {
   const name = input.name.trim() || "Untitled project";
   const content: Record<string, string> = screens.length > 0 ? { examples: JSON.stringify(screens) } : {};
-  return added(await inTurn(() => list({ name, description: (input.description ?? "").trim(), source: input.source }, content)), name, "created");
+  const r = added(await inTurn(() => list({ name, description: (input.description ?? "").trim(), source: input.source }, content)), name, "created");
+  if (r.ok) justMade = r.project.id;
+  return r;
 }
 
 /** A copy of a project as it is stored now: its entry, and its vocabulary, screens, journeys and block information. */
@@ -177,6 +179,8 @@ export async function remove(id: string, shown: string): Promise<{ ok: true } | 
 const stamp = (id: string) => changeProjectEntry(id, (entry) => ({ ...entry, lastOpenedAt: Date.now() }));
 let opening = 0;
 let holding = false;
+/** The project this page has just made and not opened yet: its entry already says when it was opened. */
+let justMade: string | null = null;
 /** `open` runs in this page's own hold of the list's lock, so what it writes there is written at once, in that hold. */
 export function whileHolding(open: () => void): void {
   holding = true;
@@ -194,6 +198,8 @@ export function whileHolding(open: () => void): void {
  */
 export async function opened(id: string, shown: string, done: () => void, told: (words: string) => void): Promise<void> {
   const mine = ++opening;
+  // Written again a moment later, its entry would change under whoever had begun to save a copy of it.
+  if (id === justMade) return void (justMade = null);
   const r = holding ? stamp(id) : await whenFree(() => stamp(id), () => mine === opening);
   if (!r) return;
   if (r.ok) done();

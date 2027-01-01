@@ -660,7 +660,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
             doing: "Removing…",
             run: async (byKey) => {
               const removed = (await deleteProject(removing.project.id)) !== false;
-              setRemoving(null);
+              // Drawn at once, as `settleFocus` does: a dialog still open a frame later would keep the focus from New project.
+              flushSync(() => setRemoving(null));
               // The card is gone; focus goes to the page's primary. After a press the page is not brought to it: a press repeated there would meet what came.
               focusLater(() => newRef.current, { frames: 1, preventScroll: !byKey });
               return removed ? `Removed “${removing.project.name}”.` : `“${removing.project.name}” was not removed.`;
