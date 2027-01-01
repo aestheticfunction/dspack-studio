@@ -10,6 +10,8 @@ browser contexts. No model was called, nothing was deployed, and no Cloudflare a
 | `locks/` | Whether a lock makes the comparison and the write one step. `turns.mjs`, `margin.mjs` and `delay.mjs` with their output, and `first-round.txt` |
 | `default-build/` | `main` and this branch, the public site's artifact built in one folder: every file's SHA-256, and what differs |
 | `regression/` | What was run here on the candidate, with the runners' own counts |
+| `ci-53082826924/` | CI's first run on this increment, which failed: its whole log, GitHub's answers, and the diagnosis with the script that made it |
+| `corrections/` | The two corrections (`corrections.diff`); their tests failing on the candidate CI refused (`fail-first.txt`), passing on the corrected one (`corrected.txt`), and on `main` (`on-main.txt`); the same interactions repeated, with the processor slowed too (`repeat.*`); the protections taken out again (`negative-controls-unit.txt`); the public site's artifact (`default-build.txt`); everything run (`results.txt`); and what the first correction does not cover (`not-covered.*`), with a correction that was tried and **not** applied (`not-applied-save-copy.diff`) |
 | `skills.md` | gstack, pstack and tstack: what was read, and where it shows |
 
 The browser was Chromium 159.0.8154.112 and its headless shell, as this container has them. CI installs its own.

@@ -1,0 +1,47 @@
+diff --git a/apps/composer/app/project-list.ts b/apps/composer/app/project-list.ts
+index c391ae15..9b8daecf 100644
+--- a/apps/composer/app/project-list.ts
++++ b/apps/composer/app/project-list.ts
+@@ -121,7 +121,9 @@ function added(r: { value: ReturnType<typeof list> } | null, name: string, was:
+ export async function create(input: { name: string; description?: string; source: ProjectSource }, screens: readonly unknown[] = []): Promise<ListResult> {
+   const name = input.name.trim() || "Untitled project";
+   const content: Record<string, string> = screens.length > 0 ? { examples: JSON.stringify(screens) } : {};
+-  return added(await inTurn(() => list({ name, description: (input.description ?? "").trim(), source: input.source }, content)), name, "created");
++  const r = added(await inTurn(() => list({ name, description: (input.description ?? "").trim(), source: input.source }, content)), name, "created");
++  if (r.ok) justMade = r.project.id;
++  return r;
+ }
+ 
+ /** A copy of a project as it is stored now: its entry, and its vocabulary, screens, journeys and block information. */
+@@ -177,6 +179,8 @@ export async function remove(id: string, shown: string): Promise<{ ok: true } |
+ const stamp = (id: string) => changeProjectEntry(id, (entry) => ({ ...entry, lastOpenedAt: Date.now() }));
+ let opening = 0;
+ let holding = false;
++/** The project this page has just made and not opened yet: its entry already says when it was opened. */
++let justMade: string | null = null;
+ /** `open` runs in this page's own hold of the list's lock, so what it writes there is written at once, in that hold. */
+ export function whileHolding(open: () => void): void {
+   holding = true;
+@@ -194,6 +198,8 @@ export function whileHolding(open: () => void): void {
+  */
+ export async function opened(id: string, shown: string, done: () => void, told: (words: string) => void): Promise<void> {
+   const mine = ++opening;
++  // Written again a moment later, its entry would change under whoever had begun to save a copy of it.
++  if (id === justMade) return void (justMade = null);
+   const r = holding ? stamp(id) : await whenFree(() => stamp(id), () => mine === opening);
+   if (!r) return;
+   if (r.ok) done();
+diff --git a/apps/composer/experimental/shell/projects-home.tsx b/apps/composer/experimental/shell/projects-home.tsx
+index 43e9d3f1..e5c1305f 100644
+--- a/apps/composer/experimental/shell/projects-home.tsx
++++ b/apps/composer/experimental/shell/projects-home.tsx
+@@ -660,7 +660,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
+             doing: "Removing…",
+             run: async (byKey) => {
+               const removed = (await deleteProject(removing.project.id)) !== false;
+-              setRemoving(null);
++              // Drawn at once, as `settleFocus` does: a dialog still open a frame later would keep the focus from New project.
++              flushSync(() => setRemoving(null));
+               // The card is gone; focus goes to the page's primary. After a press the page is not brought to it: a press repeated there would meet what came.
+               focusLater(() => newRef.current, { frames: 1, preventScroll: !byKey });
+               return removed ? `Removed “${removing.project.name}”.` : `“${removing.project.name}” was not removed.`;

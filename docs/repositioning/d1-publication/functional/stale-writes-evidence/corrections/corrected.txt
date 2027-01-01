@@ -1,0 +1,15 @@
+L8 and L9 on the corrected candidate: they pass
+== v0.9.1
+  ✓  2 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:264:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press (2.8s)
+  ✓  1 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there (2.8s)
+  ✓  3 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there (2.9s)
+  ✓  4 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there (3.2s)
+  ✓  5 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there (3.1s)
+  5 passed (6.9s)
+== v1.0
+  ✓  1 [v1.0] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there (2.9s)
+  ✓  2 [v1.0] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there (2.9s)
+  ✓  3 [v1.0] › e2e/composer-stale-writes-list.spec.ts:264:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press (2.7s)
+  ✓  4 [v1.0] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there (3.3s)
+  ✓  5 [v1.0] › e2e/composer-stale-writes-list.spec.ts:296:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there (3.3s)
+  5 passed (10.1s)
