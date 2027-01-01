@@ -563,6 +563,15 @@ function foreign<K extends RecordKind>(kind: K, value: Shapes[K], store: KeyValu
   return (value as StoredConversions).converted.some((c) => c.project !== project) ? "conversions: a conversion names another project" : null;
 }
 
+/** SW-1: a record's text exactly as stored: null when there is none, undefined when storage refuses the read. */
+export function storedText(kind: RecordKind, store: KeyValueStore): string | null | undefined {
+  try {
+    return store.getItem(KEYS[kind]);
+  } catch {
+    return undefined;
+  }
+}
+
 /** Read and validate one record. Never writes. */
 export function readRecord<K extends RecordKind>(kind: K, store: KeyValueStore | null = browserStore()): ReadResult<Shapes[K]> {
   const fallback = structuredClone(DEFAULTS[kind]) as Shapes[K];

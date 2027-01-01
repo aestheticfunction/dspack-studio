@@ -37,7 +37,8 @@ import { approveProtocolChange, type Authority } from "./authority";
 import { interactionIssues } from "./interaction";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, promotionsRead, reconcilePromotions, samePromotion, takenIds, unopenedOf, unreadablePromotions, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
-import { readRecord, withApproval, writeRecord, type KeyValueStore, type Promotion } from "./storage";
+import { changedElsewhere, REMOVED_ELSEWHERE, stillKept } from "../../app/page-writes";
+import { readRecord, storedText, withApproval, writeRecord, type KeyValueStore, type Promotion, type WriteResult } from "./storage";
 
 type Json = Record<string, any>;
 
@@ -52,6 +53,50 @@ function withLibrary(loaded: LoadedLibrary, library: LoadedLibrary["library"], s
 
 function draftsWith(loaded: LoadedLibrary, draft: CompositionDefinition): CompositionDefinition[] {
   return [...loaded.stored.drafts.filter((d) => keyOf(d) !== keyOf(draft)), draft];
+}
+
+/* ------------------------------------------------------------------ SW-1: what this page read, and what it may write */
+
+type Authored = "drafts" | "versions";
+
+/**
+ * SW-1 (STALE-WRITES.md): why this page may not write this library's records now, or null. Every writer stores every draft
+ * the page holds, so once either record is no longer the text this page last read or last successfully wrote, another tab
+ * or window wrote it, and storing this page's copy would put that tab's saved work back as it was. A project that is no
+ * longer listed was removed (`removedSince`): a record stored for it would belong to nothing.
+ *
+ * Asked immediately before the first write, with nothing awaited in between. Compared with the stored text, not with the
+ * drafts held: a page whose own write failed holds more than is stored, and no other tab did that.
+ */
+function changedSince(loaded: LoadedLibrary, store: KeyValueStore | null, records: readonly Authored[] = ["drafts", "versions"]): string | null {
+  const read = loaded.stored.read;
+  if (!store || !read) return null;
+  const removed = removedSince(store);
+  if (removed) return removed;
+  return records.some((kind) => storedText(kind, store) !== read[kind]) ? changedElsewhere(`${whose(loaded)} compositions`) : null;
+}
+
+/** Only a project's own store can say (context.ts); the Sample's is the browser's, and is never removed. */
+function removedSince(store: KeyValueStore): string | null {
+  const { listed } = store as { listed?: unknown };
+  return typeof listed === "function" && listed() === false ? REMOVED_ELSEWHERE.replace(/^T/, "t") : null;
+}
+
+/** The library after a write of one of them: what is stored now is what this page last wrote, unless the write failed. */
+export function wroteRecord(loaded: LoadedLibrary, kind: Authored, written: WriteResult, store: KeyValueStore | null): LoadedLibrary {
+  const read = loaded.stored.read;
+  return written.ok && store && read ? { ...loaded, stored: { ...loaded.stored, read: { ...read, [kind]: storedText(kind, store) } } } : loaded;
+}
+
+/**
+ * What a writer answers with. For a moment after it, the page looks again (page-writes.ts): another tab that saved within
+ * the same few milliseconds passed the same comparison, and the page whose change was replaced says so. Both records are
+ * looked at: an edit made while another tab approved that draft is stored, and no longer counts.
+ */
+export function kept(loaded: LoadedLibrary, store: KeyValueStore | null): LoadedLibrary {
+  const read = loaded.stored.read;
+  if (store && read) stillKept(`compositions:${(store as { project?: string }).project ?? ""}`, `${whose(loaded)} compositions`, () => storedText("drafts", store) === read.drafts && storedText("versions", store) === read.versions);
+  return loaded;
 }
 
 /** A6.3a corrections: whose block information a refusal speaks of. */
@@ -101,20 +146,26 @@ function storedDefinitionOf(id: string, store: KeyValueStore | null): boolean {
  * is left to the gate, which holds every composition of this device until it can be read; nothing here writes it.
  * A6.3a supplemental (R-1): the two drafts writers outside this file, New composition (new-composition.ts) and Convert a
  * screen (conversion.ts), store every held draft the same way, and use this same check.
+ *
+ * SW-1: and whatever else another tab changed since this page read it (`changedSince`), for every writer, block-made drafts
+ * or none. Where it was the block information, that is what is said: it is the more exact reason. `records`: an approval
+ * reads the versions as stored now and keeps another tab's, so it asks only after the drafts.
  */
-export function staleDrafts(loaded: LoadedLibrary, drafts: readonly CompositionDefinition[], store: KeyValueStore | null): string | null {
+export function staleDrafts(loaded: LoadedLibrary, drafts: readonly CompositionDefinition[], store: KeyValueStore | null, records?: readonly Authored[]): string | null {
+  const removed = store && loaded.stored.read ? removedSince(store) : null;
+  if (removed) return removed;
   const held = loaded.stored.promotions ?? [];
-  if (!store || held.length === 0) return null;
-  const now = readRecord("promotions", store);
-  if (now.status !== "ok" && now.status !== "missing") return null;
-  const stored = now.status === "ok" ? now.value.promoted : [];
-  for (const d of drafts) {
-    const mine = held.find((p) => p.composition === d.id);
-    if (!mine) continue;
-    const theirs = stored.find((p) => p.composition === d.id);
-    if (!theirs || !samePromotion(mine, theirs)) return outOfDate(loaded);
+  const now = store && held.length > 0 ? readRecord("promotions", store) : null;
+  if (now?.status === "ok" || now?.status === "missing") {
+    const stored = now.status === "ok" ? now.value.promoted : [];
+    for (const d of drafts) {
+      const mine = held.find((p) => p.composition === d.id);
+      if (!mine) continue;
+      const theirs = stored.find((p) => p.composition === d.id);
+      if (!theirs || !samePromotion(mine, theirs)) return outOfDate(loaded);
+    }
   }
-  return null;
+  return changedSince(loaded, store, records);
 }
 
 /**
@@ -149,8 +200,9 @@ export async function createDraft(loaded: LoadedLibrary, id: string, store: KeyV
   const stale = staleDrafts(loaded, draftsToStore(loaded, drafts), store);
   if (stale) return { ok: false, reason: `${stale}. No draft was made` };
   const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
+  const now = wroteRecord(loaded, "drafts", written, store);
   const origin = new Map(loaded.origin).set(keyOf(draft), "device");
-  return { ok: true, loaded: withLibrary(loaded, library, { drafts }, origin), version: draft.version, ...(written.ok ? {} : { warning: `The draft is kept for this session only: ${written.reason}.` }) };
+  return { ok: true, loaded: kept(withLibrary(now, library, { drafts }, origin), store), version: draft.version, ...(written.ok ? {} : { warning: `The draft is kept for this session only: ${written.reason}.` }) };
 }
 
 /**
@@ -178,8 +230,9 @@ export async function editDraft(loaded: LoadedLibrary, id: string, version: numb
   const stale = staleDrafts(loaded, draftsToStore(loaded, drafts), store);
   if (stale) return { ok: false, reason: `${stale}. This change was not saved` };
   const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
+  const now = wroteRecord(loaded, "drafts", written, store);
   const origin = new Map(loaded.origin).set(keyOf(draft), "device");
-  return { ok: true, loaded: withLibrary(loaded, library, { drafts }, origin), version, ...(written.ok ? {} : { warning: `This edit is kept for this session only: ${written.reason}.` }) };
+  return { ok: true, loaded: kept(withLibrary(now, library, { drafts }, origin), store), version, ...(written.ok ? {} : { warning: `This edit is kept for this session only: ${written.reason}.` }) };
 }
 
 /** Why an edit that would leave references naming nothing is refused, naming each once. */
@@ -203,6 +256,11 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
   // chosen between: nothing is discarded until a reload. One that cannot be read is left exactly as it is (below).
   const known = provenanceNow(loaded, store);
   if (!known.ok && known.kind === "stale") return { ok: false, reason: `${outOfDate(loaded)}. Nothing was discarded` };
+  // SW-1: this stores every other draft the page holds and, for a packaged draft, every approved version it holds: one
+  // another tab approved since would be erased. Nothing below is awaited.
+  const elsewhere = changedSince(loaded, store);
+  if (elsewhere) return { ok: false, reason: `${elsewhere}. The draft was not discarded` };
+  let now = loaded;
   // Provenance first: this page's drafts write stores again every draft it holds, so an entry it holds that the record
   // lacks (another tab's discard) is written back before that, or nothing is discarded.
   if (known.ok && known.stored && known.promotions.some((p) => !known.stored!.some((s) => samePromotion(p, s)))) {
@@ -213,8 +271,10 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
   if (retired !== loaded.stored.retired) {
     const w = writeRecord("versions", { approved: approvedToStore(loaded, loaded.stored.approved).map((c) => structuredClone(c)), retired }, store);
     if (!w.ok) return { ok: false, reason: `the draft was not discarded: ${w.reason}` };
+    now = wroteRecord(now, "versions", w, store);
   }
   const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
+  now = wroteRecord(now, "drafts", written, store);
   const origin = new Map(loaded.origin);
   origin.delete(key);
   // A promoted composition discarded before any version was approved is gone: its provenance goes with it. A6.1 (G2): a
@@ -244,7 +304,7 @@ export async function discardDraftVersion(loaded: LoadedLibrary, id: string, ver
     } else if (conversions?.some((c) => c.composition === id)) conversions = conversions.filter((c) => c.composition !== id);
   }
   const warning = [written.ok ? null : `Discarded for this session; ${written.reason}.`, provenance].filter(Boolean).join(" ");
-  return { ok: true, loaded: withLibrary(loaded, r.library, { drafts, retired, promotions, conversions }, origin), version, ...(warning ? { warning } : {}) };
+  return { ok: true, loaded: kept(withLibrary(now, r.library, { drafts, retired, promotions, conversions }, origin), store), version, ...(warning ? { warning } : {}) };
 }
 
 /**
@@ -306,6 +366,9 @@ export async function promoteBlockDraft(
   // governs nothing stored (one left by an earlier session); another tab's composition by that name is not overwritten.
   const existing = known.promotions.find((p) => p.composition === composition.id);
   if (existing && !samePromotion(existing, promotion) && storedDefinitionOf(composition.id, store)) return { ok: false, reason: `${outOfDate(loaded)}. Nothing was made` };
+  // SW-1: this stores every draft the page holds. Nothing below is awaited.
+  const elsewhere = changedSince(loaded, store);
+  if (elsewhere) return { ok: false, reason: `${elsewhere}. Nothing was made` };
   const promotions = [...known.promotions.filter((p) => p.composition !== composition.id), promotion];
   // Provenance first: a stored draft without it could later be approved without its block actions resolved.
   const recorded = writeRecord("promotions", { promoted: promotions.map((p) => ({ ...p })) }, store);
@@ -315,10 +378,11 @@ export async function promoteBlockDraft(
   // loaded with no device storage at all keeps a promotion for this session.
   if (!recorded.ok && (store || loaded.source)) return { ok: false, reason: "its block information could not be saved on this device, so nothing was made" };
   const written = recorded.ok ? writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store) : recorded;
+  const now = wroteRecord(loaded, "drafts", written, store);
   const origin = new Map(loaded.origin).set(keyOf(composition), "device");
   return {
     ok: true,
-    loaded: withLibrary(loaded, library, { drafts, promotions }, origin),
+    loaded: kept(withLibrary(now, library, { drafts, promotions }, origin), store),
     version: 1,
     id: composition.id,
     report,
@@ -366,6 +430,7 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   // Read what is stored now, not this tab's copy: another tab may have approved a different definition under the
   // same composition and version since this tab loaded. Two definitions cannot both be "v{n} approved" here, so
   // that is refused rather than overwritten; and versions another tab approved are kept.
+  const versionsText = store ? storedText("versions", store) : undefined;
   const stored = readRecord("versions", store);
   if (stored.status === "malformed" || stored.status === "incompatible") return { ok: false, reason: "the versions approved on this device could not be read, so nothing was approved" };
   const other = stored.value.approved.find((c) => keyOf(c) === key);
@@ -380,14 +445,18 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   if (late.length > 0) return { ok: false, reason: late[0]!.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase()) };
   const drafts = loaded.stored.drafts.filter((d) => keyOf(d) !== key);
   // A6.3a corrections (L-4): the cleanup below stores every other draft this page holds, and the version stores this one.
-  const stale = staleDrafts(loaded, [draft, ...draftsToStore(loaded, drafts)], store);
+  const stale = staleDrafts(loaded, [draft, ...draftsToStore(loaded, drafts)], store, ["drafts"]);
   if (stale) return { ok: false, reason: stale };
+  // SW-1: the versions read above, which another tab may have added to, are still what is stored: the last check was awaited since.
+  if (store && storedText("versions", store) !== versionsText) return { ok: false, reason: changedElsewhere(`${whose(loaded)} compositions`) };
   const written = writeRecord("versions", { approved: approved.map((c) => structuredClone(c)), retired }, store);
   if (!written.ok) return { ok: false, reason: `nothing was approved: ${written.reason}` };
   const cleaned = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
+  const now = wroteRecord(wroteRecord(loaded, "versions", written, store), "drafts", cleaned, store);
   // Evidence only (versions.ts): the record of this check, never an authorization.
   const evidence = readRecord("approvals", store);
   if (evidence.status !== "incompatible") writeRecord("approvals", withApproval(evidence.value, approvalRecord(again.approval)), store);
+  kept(now, store);
   const origin = new Map(loaded.origin).set(key, "device");
   // The person approved what they checked: this definition in the A2UI version in use, and no other (P2b review).
   // The definition's approval is kept above whatever happens here; without this record agents cannot use it.
@@ -402,7 +471,7 @@ export async function approveVersion(loaded: LoadedLibrary, governor: Governor, 
   const warning = [cleaned.ok ? null : "The approved version is recorded; the old draft copy could not be removed and will be ignored.", protocolWarning].filter(Boolean).join(" ");
   return {
     ok: true,
-    loaded: withLibrary(loaded, r.library, { drafts, approved, retired }, origin),
+    loaded: withLibrary(now, r.library, { drafts, approved, retired }, origin),
     approved: r.approved,
     approval: again.approval,
     scenarios: again.scenarios,

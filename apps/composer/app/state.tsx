@@ -124,6 +124,15 @@ import {
   type PreviewRegistry,
 } from "./projects";
 
+/**
+ * SW-1 (docs/repositioning/d1-publication/functional/STALE-WRITES.md): in the experimental build, a page writes a project's journeys and
+ * screens only while they are still what it last read or wrote, and changes the list of projects in turn with other tabs.
+ * Taken at once and not loaded later, because a journey's edit changes the page in the same step. In the true arm of the
+ * literal flag: a default build folds both away with what uses them (page-writes.ts).
+ */
+const pageWrites = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (require("./page-writes") as typeof import("./page-writes")) : null;
+const projectList = process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (require("./project-list") as typeof import("./project-list")) : null;
+
 export type Mode = "demo" | "agent";
 
 /** A1: said when a connected agent saved a screen but did not keep the source record Composer sent with it. */
@@ -304,15 +313,20 @@ export interface ComposerState {
   projects: StoredProject[];
   /** The open project, or null on the hub (first run / after closing). */
   activeProject: StoredProject | null;
-  /** Create a named project from a governed source and open it. */
-  newProject: (input: { name: string; description?: string; source: ProjectSource }) => StoredProject;
+  /**
+   * Create a named project from a governed source and open it. SW-1: in the experimental build the list of projects is
+   * changed in turn with other tabs, so this, and each change of it below, answers once it is done; null or false when it
+   * was not, which a notice has then said.
+   */
+  newProject: (input: { name: string; description?: string; source: ProjectSource }) => StoredProject | Promise<StoredProject | null>;
   /** Open a saved project by id (loads its vocabulary). */
   openProject: (id: string) => void;
   /** Return to the hub without a project loaded. */
   closeProject: () => void;
-  renameProject: (id: string, name: string) => void;
-  duplicateProject: (id: string) => StoredProject | null;
-  deleteProject: (id: string) => void;
+  /** `shown`: the name on screen where it was renamed (SW-1: another tab's rename since is not replaced). */
+  renameProject: (id: string, name: string, shown?: string) => void | Promise<boolean>;
+  duplicateProject: (id: string) => StoredProject | null | Promise<StoredProject | null>;
+  deleteProject: (id: string) => void | Promise<boolean>;
   /** Import a project from an exported file (validates, stores, opens). */
   importProject: (text: string) => { ok: true; name: string } | { ok: false; error: string };
   /** Export a project to a downloadable, portable file. */
@@ -325,7 +339,7 @@ export interface ComposerState {
   /** True while an example workspace is open. */
   isExample: boolean;
   /** Make the open example a real project (session-accepted work carried). */
-  duplicateExample: () => StoredProject | null;
+  duplicateExample: () => StoredProject | null | Promise<StoredProject | null>;
   discover: () => Promise<void>;
   rediscover: () => Promise<void>;
   /** Persist the contract. Only `saved: true` may be described as done (see save-outcome.ts). */
@@ -663,7 +677,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       setExampleProject(null);
       setActiveProjectId(p.id);
       setLastOpened(p.id);
-      touchProject(p.id);
+      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+        // SW-1: what is stored now is what this page reads below. The list keeps when it was opened, in its own turn and
+        // without waiting here: the lock may be this very caller's (project-list.ts, `whileHolding`).
+        pageWrites!.reading(p.id);
+        void projectList!.opened(p.id, p.name, () => setProjects(listProjects()), (words) => setNotice(words, "failure"));
+      } else touchProject(p.id);
       setProjects(listProjects());
       if (p.source.kind === "agent") {
         void connect(p.source.path);
@@ -677,8 +696,21 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     [connect, loadReference, loadImported],
   );
 
+  /** SW-1 (experimental): a project just made in its turn is opened; one that was not is said, and nothing opens. */
+  const listed = (made: Promise<import("./project-list").ListResult>): Promise<StoredProject | null> =>
+    made.then((r) => {
+      setProjects(listProjects());
+      if (!r.ok) {
+        setNotice(r.words, "failure");
+        return null;
+      }
+      openProject(r.project.id);
+      return r.project;
+    });
+
   const newProject = useCallback(
     (input: { name: string; description?: string; source: ProjectSource }) => {
+      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") return listed(projectList!.create(input));
       const p = createProject(input);
       setProjects(listProjects());
       openProject(p.id);
@@ -727,6 +759,19 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     const base = ((ref.contract.examples as ExampleEntry[] | undefined) ?? []) as ExampleEntry[];
     const live = ((contract?.examples as ExampleEntry[] | undefined) ?? base) as ExampleEntry[];
     const delta = examplesDelta(base, live);
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+      // SW-1: the kept screens first, then the list, in one turn; the block information once the project is there.
+      const provenance = { current: sessionProvenance.current };
+      return listed(
+        projectList!.create({ name: `My ${ref.label} project`, description: "", source: { kind: "reference", referenceId: refId } }, delta).then((r) => {
+          if (r.ok)
+            void import("../experimental/blocks-runtime")
+              .then((runtime) => runtime.copyProvenance(runtime.memoryProvenanceStore(provenance), runtime.projectProvenanceStore(r.project.id), live))
+              .catch(() => undefined);
+          return r;
+        }),
+      );
+    }
     const p = createProject({ name: `My ${ref.label} project`, description: "", source: { kind: "reference", referenceId: refId } });
     if (delta.length > 0) saveExamplesDelta(p.id, delta);
     // Interface blocks (experimental): the session's provenance comes along
@@ -872,26 +917,58 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
     clearBuildThread();
   }, []);
 
-  const renameProject = useCallback((id: string, name: string) => {
-    renameStoredProject(id, name);
-    setProjects(listProjects());
-  }, []);
+  // SW-1: the flag's choice between two whole functions, so the default build keeps its own unchanged.
+  const renameProject = useCallback(
+    process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+      ? (id: string, name: string, shown?: string) =>
+          projectList!.rename(id, name, shown ?? getProject(id)?.name ?? name).then((r) => {
+            setProjects(listProjects());
+            if (!r.ok) setNotice(r.words, "failure");
+            return r.ok;
+          })
+      : (id: string, name: string) => {
+          renameStoredProject(id, name);
+          setProjects(listProjects());
+        },
+    [],
+  );
 
   const duplicateProject = useCallback((id: string) => {
+    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1")
+      return projectList!.duplicate(id, getProject(id)?.name ?? "The project").then((r) => {
+        setProjects(listProjects());
+        // D1.3a: a copy starts with no compositions and no approvals; an approval is a decision about one project, and is
+        // not transferred.
+        setNotice(r.ok ? `Duplicated as “${r.project.name}”. Compositions and their approvals stay with the original; the copy starts with none.` : r.words, r.ok ? "confirmation" : "failure");
+        return r.ok ? r.project : null;
+      });
     const dup = dupStoredProject(id);
     setProjects(listProjects());
-    // Experimental only (D1.3a): a copy starts with no compositions and no approvals; an approval is a decision about
-    // one project, and is not transferred.
-    if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && dup) setNotice(`Duplicated as “${dup.name}”. Compositions and their approvals stay with the original; the copy starts with none.`, "confirmation");
     return dup;
   }, []);
 
   const deleteProject = useCallback(
     (id: string) => {
+      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1")
+        return projectList!.remove(id, getProject(id)?.name ?? "The project").then((r) => {
+          setProjects(listProjects());
+          if (!r.ok) {
+            setNotice(r.words, "failure");
+            return false;
+          }
+          // D1.3a: the project's compositions and device approvals go after the project entry, so an interrupted delete
+          // leaves only unreachable records, never a listed project with its compositions missing.
+          void import("../experimental/workspace/project-records").then((m) => m.removeProjectRecords(undefined, id));
+          if (getLastOpened() === id) setLastOpened(null);
+          if (id === activeProjectId) {
+            setActiveProjectId(null);
+            setLastOpened(null);
+            setFlows([]);
+            clearBuildThread();
+          }
+          return true;
+        });
       rmStoredProject(id);
-      // Experimental only (D1.3a): the project's compositions and device approvals go after the project entry, so an
-      // interrupted delete leaves only unreachable records, never a listed project with its compositions missing.
-      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") void import("../experimental/workspace/project-records").then((m) => m.removeProjectRecords(undefined, id));
       setProjects(listProjects());
       if (id === activeProjectId) {
         setActiveProjectId(null);
@@ -998,6 +1075,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
         setNotice(saved.saved ? "Flows saved." : notSavedNotice("saving the flows", saved), saved.saved ? "confirmation" : "failure");
         return saved;
       }
+      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && activeProjectId) {
+        // SW-1: asked immediately before the write below, with nothing awaited in between, and before the page changes.
+        const refused = pageWrites!.refusal(activeProjectId, "journeys");
+        if (refused) {
+          setNotice(refused, "refusal");
+          return { saved: false, reason: "refused", messages: [refused] };
+        }
+      }
       setFlows(next);
       const p = activeProjectId ? getProject(activeProjectId) : null;
       if (p && p.source.kind !== "agent") {
@@ -1005,11 +1090,26 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           setNotice("Saved for this session, but this browser's storage is full — your flows won't survive a reload. Export the project to keep them.", "failure");
         }
       }
+      // SW-1: what is stored now is what this page last wrote, or still what it read when the write failed.
+      if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && p && p.source.kind !== "agent") pageWrites!.wrote(p.id, "journeys");
       return { saved: true, inMemory: true };
     },
     [mode, projectPath, activeProjectId, persistThroughAgent],
   );
 
+  if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+    // SW-1: another tab's write replaced one of this page's, made at the same moment: said, never left looking saved. The
+    // flag is a build-time constant, so a build calls this hook on every render or on none.
+    useEffect(
+      () =>
+        pageWrites!.onReplaced(({ text }) => {
+          setNotice(text, "failure");
+          setProjects(listProjects());
+          return true;
+        }),
+      [],
+    );
+  }
   /** Entry point: reopen the last project if there is one; otherwise land on
    *  the hub with nothing loaded (first run). Projects replaced the auto-demo. */
   const bootstrapped = useRef(false);
@@ -1102,6 +1202,14 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   const saveContract = useCallback(
     async (doc: Record<string, any>, intent?: { label: string; onConfirmed?: () => void }): Promise<SaveOutcome> => {
       if (mode !== "agent") {
+        if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && activeProjectId) {
+          // SW-1: as for journeys. Nothing below is awaited before the write.
+          const refused = pageWrites!.refusal(activeProjectId, "screens");
+          if (refused) {
+            setNotice(refused, "refusal");
+            return { saved: false, reason: "refused", messages: [refused] };
+          }
+        }
         setContract(doc);
         void refreshLedger(doc);
         recomputeEmit(doc, profile);
@@ -1120,6 +1228,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           if (!saveExamplesDelta(p.id, examplesDelta(base, live))) {
             setNotice("Saved for this session, but this browser's storage is full — your work won't survive a reload. Export the project to keep it.", "failure");
           }
+          if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") pageWrites!.wrote(p.id, "screens");
           // Interface blocks (experimental): provenance for an example that
           // vanished, or whose surface was edited, is dropped with the save.
           if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
@@ -1978,7 +2087,12 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
           const entry: ExampleEntry = named ? { ...recorded(id), name: named } : recorded(id);
           const doc = structuredClone(contract);
           doc.examples = [...(((doc.examples as ExampleEntry[] | undefined) ?? []) as ExampleEntry[]), entry];
-          await saveContract(doc);
+          const stored = await saveContract(doc);
+          // SW-1: refused, so it is not kept: the draft stays as it was, and the notice says why.
+          if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && !stored.saved) {
+            setNotice(stored.reason === "refused" ? stored.messages.join(" ") : stored.message, "refusal");
+            return;
+          }
           // Interface blocks (experimental): provenance for an accepted block
           // surface, written only when the surface IS the expansion; the
           // accept never waits on it.

@@ -5,13 +5,17 @@
  * (`saveFlows`), and the selection follows the step: in the browser the store changes at once, so the new selection
  * is set in the same update and the Inspector never shows the wrong step in between; through the local agent the
  * selection waits for the save to be confirmed.
+ *
+ * SW-1 (STALE-WRITES.md): a change from a tab that is out of date is refused, and then the selection does not move. Whether
+ * it will be is asked here as the funnel itself asks it, in the same step with nothing awaited, so the two cannot differ.
  */
 import type { Flow } from "@dspack-studio/composer-core";
 import { useComposer } from "../../../app/state";
+import { refusal } from "../../../app/page-writes";
 import { addStep, moveStep, moveStepTo, removeStep } from "./model";
 
 export function useJourneyEdits(journey: Flow, onSelectStep: (at: number) => void) {
-  const { flows, saveFlows, mode } = useComposer();
+  const { flows, saveFlows, mode, activeProject, isExample } = useComposer();
   const commit = async (next: Flow, at: number): Promise<boolean> => {
     const all = flows.map((f) => (f.id === journey.id ? next : f));
     if (mode === "agent") {
@@ -19,8 +23,9 @@ export function useJourneyEdits(journey: Flow, onSelectStep: (at: number) => voi
       if (outcome.saved) onSelectStep(at);
       return outcome.saved;
     }
+    const refused = activeProject && !isExample ? refusal(activeProject.id, "journeys") : null;
     const pending = saveFlows(all);
-    onSelectStep(at);
+    if (!refused) onSelectStep(at);
     return (await pending).saved;
   };
   return {

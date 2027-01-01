@@ -18,7 +18,7 @@ import type { FlowStep } from "@dspack-studio/composer-core";
 import { nameInWords, quoted, removeStaleName, toggleMovesOn, unableSentence, wireframedSentence, type MovesOn } from "./model";
 import { focusLater } from "../focus-later";
 
-export function MovesOnField({ step, number, total, moves, titleId, onSave }: { step: FlowStep; number: number; total: number; moves: MovesOn | null; titleId: string; onSave: (patch: Partial<FlowStep>) => Promise<void> }) {
+export function MovesOnField({ step, number, total, moves, titleId, onSave }: { step: FlowStep; number: number; total: number; moves: MovesOn | null; titleId: string; onSave: (patch: Partial<FlowStep>) => Promise<unknown> }) {
   const heading = useRef<HTMLHeadingElement>(null);
   // A step whose screen cannot be drawn keeps its names untouched; there is nothing to choose from until it can.
   if (!moves) return null;

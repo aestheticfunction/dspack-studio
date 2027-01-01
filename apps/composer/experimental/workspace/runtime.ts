@@ -38,7 +38,7 @@ import shadcnBlocksSidecar from "../blocks/shadcn-v3.blocks.json";
 import sidecar from "../compositions/astryx.compositions.json";
 import type { ReferenceId, WorkspaceContext } from "./context";
 import { placeSample, sampleAdditions, SAMPLE_EXCLUDED, type SampleSkip } from "./sample-world";
-import { approvalRecordFor, readRecord, withApproval, writeRecord, type Conversion, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
+import { approvalRecordFor, readRecord, storedText, withApproval, writeRecord, type Conversion, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
 
 type Json = Record<string, any>;
 
@@ -135,6 +135,12 @@ export interface LoadedLibrary {
      * A malformed record is not here: it keeps its own rule (storage.ts, `.preserved`).
      */
     unopened?: { drafts: CompositionDefinition[]; approved: CompositionDefinition[] };
+    /**
+     * SW-1 (STALE-WRITES.md): the two authoring records' text as this page last read or last successfully wrote it. A
+     * write is made only while they are still that (authoring.ts, `staleDrafts`). Absent in a library built by hand, and
+     * in one with no device storage.
+     */
+    read?: { drafts: string | null | undefined; versions: string | null | undefined };
   };
 }
 
@@ -353,6 +359,8 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
   const base = inSample ? { ...sidecar, compositions: sidecar.compositions.filter((c) => !excluded.has(versionKey(c.id, c.version))) } : binding.packaged;
   // A project has no packaged sidecar (a sidecar must hold a composition): only what this device keeps for it.
   const loaded = base ? await loadCompositions(base, { baseContract: binding.contract }) : { usable: [] as CompositionDefinition[], disabled: [] as Array<{ composition: string; issues: string[] }>, issues: [] as string[] };
+  // SW-1: the text first. A record that changed between the two reads would then be refused, never taken for read.
+  const read = store ? { drafts: storedText("drafts", store), versions: storedText("versions", store) } : undefined;
   const drafts = readRecord("drafts", store);
   const versions = readRecord("versions", store);
   const promotions = readRecord("promotions", store);
@@ -402,7 +410,7 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
     packaged: [...loaded.usable, ...added],
     ...(sample ? { sample } : {}),
     source: store,
-    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status, promotions: promotions.status }, unopened },
+    stored: { drafts: storedDrafts, approved, retired: versions.value.retired, promotions: promotions.value.promoted, conversions: conversions.value.converted, status: { drafts: drafts.status, versions: versions.status, promotions: promotions.status }, unopened, ...(read ? { read } : {}) },
   };
 }
 

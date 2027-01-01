@@ -38,6 +38,7 @@ import { confirmCss } from "../confirm/confirm-css";
 import { AskDialog } from "../confirm/dialog";
 import type { Box } from "../confirm/place";
 import { AnsweredOver } from "../confirm/question";
+import { whileHolding } from "../../app/project-list";
 import { compositionCount } from "../workspace/project-records";
 import { reportOnOpen, restoreRecordOf } from "../portability/report";
 import { ARRIVED, finishSentence, removeSentence, RESTORE, restoreSentence } from "../portability/words";
@@ -103,6 +104,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   const fileRef = useRef<HTMLInputElement>(null);
   const menus = useRef(new Map<string, HTMLButtonElement | null>());
   const newRef = useRef<HTMLButtonElement>(null);
+  const making = useRef(false);
   // Keeping the project closes the confirmation and returns focus to the card's menu, where Remove was chosen.
   const keepIt = () => {
     const id = removing?.project.id;
@@ -129,7 +131,8 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
   /**
    * Opens the project a restore, or Finish restoring, has just listed. Opening writes the project list (when the project
    * was last opened), so it is done holding the list's lock, as the adding was: it reads the list as it is then, and
-   * cannot put back one that lacks what another tab's restore added meanwhile. The restore has let go of its locks by
+   * cannot put back one that lacks what another tab's restore added meanwhile. SW-1: it is written in this same hold
+   * (`whileHolding`); asked for again by its own holder, the lock would never be given. The restore has let go of its locks by
    * now. If the browser refuses the lock, nothing is written: false, and the caller says the outcome over the list, where
    * the project's card opens it, with What arrived.
    */
@@ -138,7 +141,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     try {
       await depsNow()!.locks!.exclusive(REGISTRY_LOCK, async () => {
         setStatus({ text: sentence, busy: false });
-        openProject(id);
+        whileHolding(() => openProject(id));
         onOpen();
       });
       return true;
@@ -289,8 +292,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     // RU-RL-1 (RL1-D4): an earlier alert is cleared when either removal starts, so one raised after it is announced anew.
     setFailure(null);
     if (a.kind === "unlist") {
-      deleteProject(a.id);
-      said = `Removed “${a.name}” from your projects.`;
+      said = (await deleteProject(a.id)) === false ? `“${a.name}” was not removed from your projects.` : `Removed “${a.name}” from your projects.`;
       await settle(said);
     } else {
       const d = depsNow();
@@ -320,7 +322,9 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
     onOpen();
   };
   const commitRename = (id: string, keep: boolean) => {
-    if (keep && renameValue.trim()) renameProject(id, renameValue.trim());
+    // SW-1: with the name this page shows, so another tab's rename since is not replaced.
+    const shown = projects.find((p) => p.id === id)?.name;
+    if (keep && renameValue.trim() && renameValue.trim() !== shown) void renameProject(id, renameValue.trim(), shown);
     setRenaming(null);
     // Focus goes back to the card's menu, where Rename was chosen.
     focusLater(() => menus.current.get(id), { frames: 1 });
@@ -607,10 +611,18 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
           initial={creating}
           references={references.map((r) => ({ id: r.id, label: r.label, blurb: blurbFor(r) }))}
           onClose={() => setCreating(false)}
-          onCreate={(input) => {
-            newProject(input);
-            setCreating(false);
-            onOpen();
+          onCreate={async (input) => {
+            // SW-1: made in its turn on the list. Pressed twice while it waits, it is made once. Not made, the page's
+            // notice says why, over the list.
+            if (making.current) return;
+            making.current = true;
+            try {
+              const made = await newProject(input);
+              setCreating(false);
+              if (made) onOpen();
+            } finally {
+              making.current = false;
+            }
           }}
           onConnect={() => {
             setCreating(false);
@@ -646,12 +658,12 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
           act={{
             label: "Remove project",
             doing: "Removing…",
-            run: (byKey) => {
-              deleteProject(removing.project.id);
+            run: async (byKey) => {
+              const removed = (await deleteProject(removing.project.id)) !== false;
               setRemoving(null);
               // The card is gone; focus goes to the page's primary. After a press the page is not brought to it: a press repeated there would meet what came.
               focusLater(() => newRef.current, { frames: 1, preventScroll: !byKey });
-              return `Removed “${removing.project.name}”.`;
+              return removed ? `Removed “${removing.project.name}”.` : `“${removing.project.name}” was not removed.`;
             },
             className: "sh-btn sh-btn--danger",
             testId: `project-delete-confirm-${removing.project.id}`,

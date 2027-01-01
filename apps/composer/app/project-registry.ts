@@ -20,10 +20,12 @@
  * deleting staged project content. The caller establishes the registry's current state by project id, accounts for
  * concurrent writers, and defines a safe recovery for a state that stays unreadable.
  *
- * Nothing imports this module yet: the import paths keep createProject until a later increment is authorized (A6.3).
- * It is a module of its own, not an export of projects.ts, so that neither build's module graph changes until then
- * (an unused export added to projects.ts changed the default build's webpack runtime, by its minified names only).
- * It reads the same list as projects.ts: the same key, and the same test of an entry the list can hold.
+ * Only the experimental build imports this module: restores (A6.3b), and, since SW-1 (STALE-WRITES.md, section 4), every
+ * other change of the list there (`changeProjectEntry`, `removeProjectEntry`), each made holding the list's lock
+ * (project-list.ts). It is a module of its own, not an export of projects.ts, so that the default
+ * build's module graph does not change (an unused export added to projects.ts changed the default build's webpack runtime,
+ * by its minified names only). It reads the same list as projects.ts: the same key, and the same test of an entry the list
+ * can hold.
  */
 import type { StoredProject } from "./projects";
 
@@ -97,6 +99,47 @@ export function addProjectEntry(project: StoredProject): AddProjectResult {
   }
   if (back !== next) return { ok: false, code: "commit-unconfirmed", reason: "the project list was written but read back differently, so the write could not be confirmed: the project may be listed" };
   return { ok: true, project };
+}
+
+/**
+ * SW-1: one change of the list, from the list as stored now. Every entry but the one changed is written back exactly as it
+ * was stored, in its place, one this build does not understand included; so is whatever else the changed entry holds.
+ * Nothing is written when the list cannot be read (`unreadable`, `unavailable`), when it has no such entry (`absent`), when
+ * the change is not wanted once the entry is seen (`declined`), or when the store refuses the write (`not-written`).
+ */
+export type ChangeListResult =
+  | { ok: true; project: StoredProject | null }
+  | { ok: false; code: "unavailable" | "unreadable" | "absent" | "declined" | "not-written"; reason: string };
+
+function changeList(id: string, change: (entry: StoredProject) => StoredProject | "remove" | null): ChangeListResult {
+  const s = storage();
+  if (!s) return { ok: false, code: "unavailable", reason: "this browser keeps no local storage here" };
+  let all: unknown;
+  try {
+    all = JSON.parse(s.getItem(KEY) ?? "[]");
+  } catch (e) {
+    return e instanceof SyntaxError ? { ok: false, code: "unreadable", reason: "the project list is not readable" } : { ok: false, code: "unavailable", reason: `the project list could not be read (${errorText(e)})` };
+  }
+  if (!Array.isArray(all)) return { ok: false, code: "unreadable", reason: "the project list is not a list" };
+  const at = all.findIndex((e) => holdable(e) && e.id === id);
+  if (at < 0) return { ok: false, code: "absent", reason: `no project with id ${id} is listed` };
+  const next = change(all[at] as StoredProject);
+  if (next === null) return { ok: false, code: "declined", reason: "the entry is not the one to change" };
+  const list = next === "remove" ? [...all.slice(0, at), ...all.slice(at + 1)] : [...all.slice(0, at), next, ...all.slice(at + 1)];
+  try {
+    s.setItem(KEY, JSON.stringify(list));
+  } catch (e) {
+    return { ok: false, code: "not-written", reason: `the project list could not be written (${errorText(e)})` };
+  }
+  return { ok: true, project: next === "remove" ? null : next };
+}
+export const changeProjectEntry = (id: string, change: (entry: StoredProject) => StoredProject | null): ChangeListResult => changeList(id, change);
+export const removeProjectEntry = (id: string): ChangeListResult => changeList(id, () => "remove");
+/** The entry as stored now; nothing is written. */
+export function readProjectEntry(id: string): { ok: true; project: StoredProject } | Exclude<ChangeListResult, { ok: true }> {
+  let found: StoredProject | null = null;
+  const r = changeList(id, (entry) => ((found = entry), null));
+  return found ? { ok: true, project: found } : (r as Exclude<ChangeListResult, { ok: true }>);
 }
 
 function errorText(e: unknown): string {

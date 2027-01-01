@@ -9,8 +9,9 @@
  */
 import { conversionRefusalWords, conversionWords, type ConversionWords } from "@dspack-studio/composer-core/compositions";
 import { acceptedSurfaces } from "./build-blocks";
-import { scopedStore, type WorkspaceContext } from "./context";
+import { contextKey, scopedStore, type WorkspaceContext } from "./context";
 import { a2uiVersionInUse, conversionDay, conversionRecord, conversionsFrom, planConversion, storeConversion, type ConversionPlan, type ConvertibleScreen } from "./conversion";
+import { afterOwn } from "../../app/page-writes";
 import { bindingFor, governorFor, loadLibrary, takenIds } from "./runtime";
 import { browserStore, type KeyValueStore } from "./storage";
 
@@ -78,9 +79,12 @@ export async function openConversion(input: ConversionInput): Promise<Conversion
     make: async () => {
       if (plan.outcome !== "made") return { ok: false, reason: "this screen is not converted" };
       if (context.kind !== "project") return { ok: false, reason: "only a project keeps compositions" };
-      const fresh = await loadLibrary(store, { world: "sample", binding });
-      const record = await conversionRecord(plan.definition, screen, context.id, (input.now ?? (() => new Date()))());
-      const stored = await storeConversion(fresh, plan.definition, record, store);
+      // SW-1: after any edit this page began in Compositions and has not stored yet.
+      const stored = await afterOwn(contextKey(context), async () => {
+        const fresh = await loadLibrary(store, { world: "sample", binding });
+        const record = await conversionRecord(plan.definition!, screen, context.id, (input.now ?? (() => new Date()))());
+        return storeConversion(fresh, plan.definition!, record, store);
+      });
       return stored.ok ? { ok: true, id: stored.id, version: stored.version } : { ok: false, reason: stored.reason };
     },
   };

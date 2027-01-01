@@ -150,7 +150,11 @@ describe("typed input", () => {
       expect(r.instance.inputValues.memberNumber).toBe("");
     }
     // Making a field no longer private takes its mask away too.
-    const unmasked = await input(masked.loaded, "hotel-search", version, { op: "update", name: "memberNumber", patch: { sensitive: false } }, store);
+    // SW-1's set-up: in a store of its own, as stored at this point. The approval below goes on from the masked draft, and a
+    // page whose store has moved on since is out of date (STALE-WRITES.md); before, this wrote to the same store.
+    const aside = memory();
+    for (const key of ["drafts", "versions"].map((k) => `composer.experimental.workspace.${k}`)) if (store.getItem(key) !== null) aside.setItem(key, store.getItem(key)!);
+    const unmasked = await input(masked.loaded, "hotel-search", version, { op: "update", name: "memberNumber", patch: { sensitive: false } }, aside);
     expect(unmasked.ok && isMasked(unmasked.loaded.library.get("hotel-search", version)!, "member-number")).toBe(false);
     const again = await checkVersion(governor, d, null);
     const approved = await approveVersion(masked.loaded, governor, "hotel-search", version, again, store);

@@ -43,7 +43,7 @@ import {
   type Governor,
   type OptionalValueStanding,
 } from "@dspack-studio/composer-core/compositions";
-import { plainDataIssue, staleDrafts } from "./authoring";
+import { kept, plainDataIssue, staleDrafts, wroteRecord } from "./authoring";
 import { missingValueOf, optionalPlace, placeInWords } from "./data-fields";
 import { slotsOf } from "./honest-wireframe";
 import { draftsToStore, takenIds, validated, type Binding, type LoadedLibrary } from "./runtime";
@@ -225,8 +225,9 @@ export async function storeConversion(loaded: LoadedLibrary, definition: Composi
     writeRecord("conversions", { converted: before.value.converted }, store);
     return { ok: false, reason: `the draft was not made: ${written.reason}` };
   }
+  const now = wroteRecord(loaded, "drafts", written, store);
   const origin = new Map(loaded.origin).set(versionKey(composition.id, composition.version), "device");
-  return { ok: true, loaded: { ...loaded, library, origin, stored: { ...loaded.stored, drafts, conversions: converted } }, id: composition.id, version: composition.version };
+  return { ok: true, loaded: kept({ ...now, library, origin, stored: { ...now.stored, drafts, conversions: converted } }, store), id: composition.id, version: composition.version };
 }
 
 /** The conversion records of a project that name a composition it still has. Malformed, missing or unreadable: none. */

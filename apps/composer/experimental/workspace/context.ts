@@ -11,6 +11,7 @@
  * there is no migration that could be interrupted, and historical work is never given to whichever project is open.
  * Global records (onboarding, buildIntro, view, appearance, context) are shared by every context.
  */
+import { isListed } from "../../app/page-writes";
 import { NAMESPACE, type KeyValueStore } from "./storage";
 
 export type ReferenceId = "astryx" | "shadcn";
@@ -64,8 +65,11 @@ export function projectContext(project: ProjectLike, options: { example?: boolea
 }
 
 type Listable = KeyValueStore & { readonly length?: number; key?(index: number): string | null; removeItem?(key: string): void };
-/** `project`: the project whose records the store holds, so a record that names another project is not taken as its own (A3, the review's N5). */
-export type ScopedStore = KeyValueStore & { readonly length: number; key(index: number): string | null; removeItem(key: string): void; readonly project: string };
+/**
+ * `project`: the project whose records the store holds, so a record that names another project is not taken as its own (A3,
+ * the review's N5). `listed` (SW-1): whether the list of projects, as stored now, still has it; null when it cannot say.
+ */
+export type ScopedStore = KeyValueStore & { readonly length: number; key(index: number): string | null; removeItem(key: string): void; readonly project: string; listed(): boolean | null };
 
 /**
  * The store a context's records go through. The sample's is the base store itself. A project's maps each
@@ -100,6 +104,7 @@ export function scopedStore<S extends Listable>(base: S | null, c: WorkspaceCont
     },
     key: (index) => own()[index] ?? null,
     project: c.id,
+    listed: () => isListed(c.id, base),
   };
 }
 

@@ -501,7 +501,14 @@ describe("N18 · promote does not replace a record it could not read", () => {
       const blocks = await promotableBlocks(s.binding);
       const theirs = await promoteBlockDraft(await load(s), blocks.find((b) => b.id === "auth-form")!, s.binding.label, storeOf(s));
       if (!theirs.ok) throw new Error(theirs.reason);
-      const r = await promoteBlockDraft(mine, blocks.find((b) => b.id === "records-table")!, s.binding.label, storeOf(s));
+      // SW-1 (STALE-WRITES.md, section 7; the owner's decision of 1 January 2027): from this library, which missed the other
+      // tab's promotion, this went through, and dropped that tab's draft while it kept its entry. Refused now; after a reload
+      // it goes through, and every entry is kept.
+      const promote = (from: LoadedLibrary) => promoteBlockDraft(from, blocks.find((b) => b.id === "records-table")!, s.binding.label, storeOf(s));
+      const before = JSON.stringify([...s.base.data]);
+      expect(await promote(mine)).toMatchObject({ ok: false, reason: expect.stringContaining("Reload the page") });
+      expect(JSON.stringify([...s.base.data]), "nothing written").toBe(before);
+      const r = await promote(await load(s));
       expect(r.ok).toBe(true);
       const listed = readRecord("promotions", storeOf(s)).value.promoted.map((p) => p.composition).sort();
       expect(listed, `${ref}: every entry is kept`).toEqual([s.promoted, s.promotedFinal, theirs.id, r.ok ? r.id : "?"].sort());
@@ -589,7 +596,11 @@ describe("N18 · discard does not replace a record it could not read", () => {
       const mine = await load(s);
       const theirs = await promoteBlockDraft(await load(s), (await promotableBlocks(s.binding)).find((b) => b.id === "auth-form")!, s.binding.label, storeOf(s));
       if (!theirs.ok) throw new Error(theirs.reason);
-      const r = await discardDraftVersion(mine, s.promoted, 1, storeOf(s));
+      // SW-1 (section 7), as for the promotion above.
+      const before = JSON.stringify([...s.base.data]);
+      expect(await discardDraftVersion(mine, s.promoted, 1, storeOf(s))).toMatchObject({ ok: false, reason: expect.stringContaining("Reload the page") });
+      expect(JSON.stringify([...s.base.data]), "nothing written").toBe(before);
+      const r = await discardDraftVersion(await load(s), s.promoted, 1, storeOf(s));
       expect(r.ok).toBe(true);
       expect(readRecord("promotions", storeOf(s)).value.promoted.map((p) => p.composition).sort(), `${ref}: only the discarded composition's entry left`).toEqual([s.promotedFinal, theirs.id].sort());
     }

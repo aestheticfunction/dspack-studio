@@ -12,8 +12,8 @@
  *       composition this workspace knew as promoted is left without its entry, and after a reload the gate holds it.
  * - An inventory lock: every place that writes the drafts record is one of the seven writers exercised here, so a new
  *       one cannot be added without this suite failing until it is covered.
- * - Controls: New composition and Convert a screen in a current workspace, in one that only missed another tab's new
- *       entry, in a project with no promotions record, and in a session without device storage, all as before.
+ * - Controls: New composition and Convert a screen in a current workspace, in a project with no promotions record, and in a
+ *       session without device storage, all as before. In one that missed another tab's new entry: refused, since SW-1.
  *
  * Every case runs the real loader, writers, gate and approval over a store in memory with the workspace's own envelopes.
  */
@@ -398,14 +398,25 @@ describe("controls · New composition and Convert a screen, as before", () => {
       expect(entries(p)).not.toContain(p.x);
     });
 
-    it(`${ref} · a workspace that only missed another tab's new entry: New composition and a conversion are made as before`, async () => {
+    // SW-1 (STALE-WRITES.md, the owner's assignment of 31 December 2026): this pinned the other way round. The other tab's
+    // promotion stores a draft, which either writer removed again, without a word, from a workspace that did not see it.
+    it(`${ref} · a workspace that only missed another tab's new entry: New composition and a conversion are refused, and made after a reload`, async () => {
       const p = copy(projects[ref]);
-      const mine = await load(p);
+      const stale = await load(p);
       const theirs = must(await promoteBlockDraft(await load(p), await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), "another tab's promotion");
-      const made = must(await createComposition(mine, blank(p, mine, "After another tab promoted"), storeOf(p)), "New composition after another tab only added");
+      const before = snapshot(p.base);
+      const late = await createComposition(stale, blank(p, stale, "After another tab promoted"), storeOf(p));
+      expect(late.ok ? "stored" : late.reason, "New composition").toMatch(RELOAD);
+      const c = await converted(p, stale, "Converted after another tab promoted");
+      const lateToo = await storeConversion(stale, c.definition, c.record, storeOf(p));
+      expect(lateToo.ok ? "stored" : lateToo.reason, "a conversion").toMatch(RELOAD);
+      expect(snapshot(p.base), "nothing written").toBe(before);
+      const mine = await load(p);
+      const made = must(await createComposition(mine, blank(p, mine, "After another tab promoted"), storeOf(p)), "New composition after a reload");
       const { definition, record } = await converted(p, made.loaded, "Converted after another tab promoted");
-      must(await storeConversion(made.loaded, definition, record, storeOf(p)), "a conversion after another tab only added");
+      must(await storeConversion(made.loaded, definition, record, storeOf(p)), "a conversion after a reload");
       expect(entries(p)).toEqual(expect.arrayContaining([p.x, theirs.id]));
+      expect(readRecord("drafts", storeOf(p)).value.drafts.map((d) => d.id), "the other tab's draft is still there").toContain(theirs.id);
     });
 
     it(`${ref} · a project with no promotions record: New composition and a conversion are made as before`, async () => {

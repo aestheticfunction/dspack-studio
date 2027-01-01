@@ -190,53 +190,72 @@ beforeAll(async () => {
 
 /* ================================================================== F-1 */
 
+/**
+ * SW-1 (STALE-WRITES.md, section 7; the owner's decision of 1 January 2027). The five tests below marked SW-1 had a promotion
+ * or a discard succeed from a tab that had missed another tab's change, and then checked that what it put back was still
+ * held by the gate. Putting it back was the loss. Now the writer refuses and writes nothing; what each test guards is checked
+ * as it was: in this tab, and after a reload, from which the same writer goes through and drops no entry.
+ */
+async function refusedOutOfDate(p: Project, write: Promise<{ ok: true } | { ok: false; reason: string }>, before: string, what: string) {
+  const r = await write;
+  expect(r.ok ? "written" : r.reason, what).toMatch(RELOAD);
+  expect(snapshot(p.base), `${what}: nothing written`).toBe(before);
+}
+
 describe("F-1 · both writers keep the provenance this workspace holds (the review's B8 S1 and S2)", () => {
   for (const ref of REFS) {
-    it(`${ref} · S1: another tab discards X; this tab then promotes another block: X stays gated here and after a reload`, async () => {
+    it(`${ref} · S1 (SW-1): another tab discards X; this tab then promotes another block: refused; X stays gated here, and is not stored again`, async () => {
       const p = copy(projects[ref]);
       const mine = await load(p);
       must(await discardDraftVersion(await load(p), p.x, 1, storeOf(p)), "the other tab's discard");
       expect(entries(p), "the other tab's discard removed X's entry").not.toContain(p.x);
-      const made = must(await promoteBlockDraft(mine, await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), "this tab's promotion");
-      await stillGated(p, made.loaded, p.x, "this tab");
-      expect(entries(p), "X's draft is stored again by this tab, and so is its entry").toEqual(expect.arrayContaining([p.x, made.id]));
+      await refusedOutOfDate(p, promoteBlockDraft(mine, await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), snapshot(p.base), "this tab's promotion");
+      await stillGated(p, mine, p.x, "this tab");
       const reloaded = await load(p);
-      if (reloaded.library.get(p.x, 1)) await stillGated(p, reloaded, p.x, "after a reload");
+      expect(reloaded.library.get(p.x, 1), "after a reload, X stays discarded").toBeUndefined();
+      const made = must(await promoteBlockDraft(reloaded, await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), "the promotion after a reload");
+      expect(entries(p)).toContain(made.id);
+      expect(entries(p)).not.toContain(p.x);
     });
 
-    it(`${ref} · S2: another tab discards X; this tab then discards a different block-made draft: X stays gated after a reload`, async () => {
+    it(`${ref} · S2 (SW-1): another tab discards X; this tab then discards a different block-made draft: refused; X stays gated here, and is not stored again`, async () => {
       const p = copy(projects[ref]);
       const mine = await load(p);
       must(await discardDraftVersion(await load(p), p.x, 1, storeOf(p)), "the other tab's discard");
-      const gone = must(await discardDraftVersion(mine, p.y, 1, storeOf(p)), "this tab's discard of Y");
-      await stillGated(p, gone.loaded, p.x, "this tab");
+      await refusedOutOfDate(p, discardDraftVersion(mine, p.y, 1, storeOf(p)), snapshot(p.base), "this tab's discard of Y");
+      await stillGated(p, mine, p.x, "this tab");
+      const reloaded = await load(p);
+      await stillGated(p, reloaded, p.y, "after a reload, Y");
+      must(await discardDraftVersion(reloaded, p.y, 1, storeOf(p)), "the discard of Y after a reload");
       expect(entries(p), "Y's entry goes with Y").not.toContain(p.y);
-      const reloaded = await load(p);
-      expect(draftsStored(p), "this tab's drafts write stored X again").toContain(`${p.x}@1`);
-      await stillGated(p, reloaded, p.x, "after a reload");
+      expect(draftsStored(p), "X is not stored again").not.toContain(`${p.x}@1`);
     });
 
-    it(`${ref} · S2, an ordinary draft: another tab discards X; this tab then discards the ordinary draft: X stays gated after a reload`, async () => {
+    it(`${ref} · S2, an ordinary draft (SW-1): another tab discards X; this tab then discards the ordinary draft: refused; X is not stored again`, async () => {
       const p = copy(projects[ref]);
       const mine = await load(p);
       must(await discardDraftVersion(await load(p), p.x, 1, storeOf(p)), "the other tab's discard");
-      must(await discardDraftVersion(mine, p.ordinary, p.ordinaryDraft, storeOf(p)), "this tab's discard of the ordinary draft");
-      const reloaded = await load(p);
-      expect(draftsStored(p), "this tab's drafts write stored X again").toContain(`${p.x}@1`);
-      await stillGated(p, reloaded, p.x, "after a reload");
+      await refusedOutOfDate(p, discardDraftVersion(mine, p.ordinary, p.ordinaryDraft, storeOf(p)), snapshot(p.base), "this tab's discard of the ordinary draft");
+      await stillGated(p, mine, p.x, "this tab");
+      must(await discardDraftVersion(await load(p), p.ordinary, p.ordinaryDraft, storeOf(p)), "the discard after a reload");
+      expect(draftsStored(p), "X is not stored again").not.toContain(`${p.x}@1`);
+      await stillGated(p, await load(p), p.y, "after a reload, another block-made draft");
     });
 
-    it(`${ref} · both directions at once: entries another tab added are kept, and entries this tab holds are kept, by promote and by discard`, async () => {
+    it(`${ref} · both directions at once (SW-1): another tab added an entry and discarded another: promote and discard are refused; after a reload both keep every entry`, async () => {
       for (const writer of ["promote", "discard"] as const) {
         const p = copy(projects[ref]);
         const mine = await load(p);
         const other = await load(p);
         const theirs = must(await promoteBlockDraft(other, await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), "the other tab's promotion");
         must(await discardDraftVersion(theirs.loaded, p.x, 1, storeOf(p)), "the other tab's discard");
-        if (writer === "promote") must(await promoteBlockDraft(mine, await blockOf(p.binding, "records-table"), p.binding.label, storeOf(p)), "this tab's promotion");
-        else must(await discardDraftVersion(mine, p.y, 1, storeOf(p)), "this tab's discard");
-        expect(entries(p), `${writer}: the other tab's new entry`).toContain(theirs.id);
-        expect(entries(p), `${writer}: the entry this tab holds`).toContain(p.x);
+        const write = async (from: LoadedLibrary) => (writer === "promote" ? promoteBlockDraft(from, await blockOf(p.binding, "records-table"), p.binding.label, storeOf(p)) : discardDraftVersion(from, p.y, 1, storeOf(p)));
+        await refusedOutOfDate(p, write(mine), snapshot(p.base), writer);
+        await stillGated(p, mine, p.x, `${writer}: this tab`);
+        const held = entries(p);
+        must(await write(await load(p)), `${writer} after a reload`);
+        expect(entries(p), `${writer}: every entry stored, the other tab's new one among them`).toEqual(expect.arrayContaining(writer === "promote" ? held : held.filter((e) => e !== p.y)));
+        expect(entries(p)).toContain(theirs.id);
       }
     });
   }
@@ -281,13 +300,13 @@ describe("F-1 · provenance that cannot be established is never chosen silently,
       expect(now).toEqual([expect.objectContaining({ composition: made.id, block: "auth-form", reference: p.binding.label })]);
     });
 
-    it(`${ref} · discard keeps the entry while a version of the composition is still stored (another tab finalized it)`, async () => {
+    it(`${ref} · discard of a draft another tab finalized (SW-1): refused; the version and its entry are kept`, async () => {
       const p = copy(projects[ref]);
       const mine = await load(p);
       const governor = await governorFor("none", undefined, "0.9.1", p.binding);
       const other = await load(p);
       must(await approveVersion(other, governor, p.w, 1, await checkVersion(governor, other.library.get(p.w, 1)!, null), storeOf(p)), "the other tab finalizes W");
-      must(await discardDraftVersion(mine, p.w, 1, storeOf(p)), "this tab discards the draft it still shows");
+      await refusedOutOfDate(p, discardDraftVersion(mine, p.w, 1, storeOf(p)), snapshot(p.base), "this tab discards the draft it still shows");
       expect(readRecord("versions", storeOf(p)).value.approved.map((c) => `${c.id}@${c.version}`), "W v1 is stored, finalized").toContain(`${p.w}@1`);
       expect(entries(p), "W's provenance is kept while W is stored").toContain(p.w);
     });
@@ -347,13 +366,21 @@ describe("L-4 · an ordinary edit from a stale workspace does not store a block-
       expect(receiving.library.get(p.ordinary, p.ordinaryDraft)?.status, "the ordinary draft is as it was").toBe("draft");
     });
 
-    it(`${ref} · controls: a current tab edits as before; a tab that only missed another tab's new entry edits as before`, async () => {
+    // SW-1 (STALE-WRITES.md, the owner's assignment of 31 December 2026): this pinned the second half the other way. The other
+    // tab's promotion stores a draft, which an edit from a tab that did not see it removed again, without a word.
+    it(`${ref} · controls: a current tab edits as before; a tab that only missed another tab's new entry is refused, and edits after a reload`, async () => {
       const p = copy(projects[ref]);
       const mine = await load(p);
       must(await editDraft(mine, p.x, 1, (d) => void (d.summary = "Edited here."), storeOf(p)), "an edit in a current tab");
       const stale = await load(p);
-      must(await promoteBlockDraft(await load(p), await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), "another tab's promotion");
-      must(await editDraft(stale, p.ordinary, p.ordinaryDraft, (d) => void (d.summary = "Edited after another tab promoted."), storeOf(p)), "an edit after another tab only added");
+      const theirs = must(await promoteBlockDraft(await load(p), await blockOf(p.binding, "auth-form"), p.binding.label, storeOf(p)), "another tab's promotion");
+      const before = snapshot(p.base);
+      const edit = (from: LoadedLibrary) => editDraft(from, p.ordinary, p.ordinaryDraft, (d) => void (d.summary = "Edited after another tab promoted."), storeOf(p));
+      const late = await edit(stale);
+      expect(late.ok ? "stored" : late.reason).toMatch(RELOAD);
+      expect(snapshot(p.base), "nothing written").toBe(before);
+      must(await edit(await load(p)), "an edit after a reload");
+      expect(draftsStored(p), "the other tab's draft is still there").toContain(`${theirs.id}@1`);
     });
   }
 });
