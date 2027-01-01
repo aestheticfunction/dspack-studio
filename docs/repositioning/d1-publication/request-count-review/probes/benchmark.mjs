@@ -1,0 +1,108 @@
+/**
+ * Priority 3: what a benchmark session is exempt from, and what it is not. The shipped code, unmodified. Faults come from
+ * outside it: a trigger in the ledger's database, or an instance whose word does not reach the ledger.
+ */
+import { pilot, recorder, all, P1, OP, good, GOOD_USD, ITS_TIME } from "./harness.mjs";
+const r = recorder("benchmark sessions: the exemption's reach, and every other safeguard");
+let p;
+const errors = (rs) => rs.map((x) => x.json?.error ?? x.status);
+const breakWrite = (table, on = "INSERT") => p.sql(`CREATE TRIGGER probe_${table}_${on.toLowerCase()} BEFORE ${on} ON ${table} BEGIN SELECT RAISE(ABORT, 'probe: ${table} cannot be written'); END`);
+const mend = async () => { for (const { name } of await p.sql("SELECT name FROM sqlite_master WHERE type = 'trigger' AND name LIKE 'probe\\_%' ESCAPE '\\'")) await p.sql(`DROP TRIGGER ${name}`); };
+const bench = (over = {}) => p.open(OP, { purpose: "benchmark-a", ...over });
+
+r.section("1. A benchmark answer whose count cannot be written: shown, and nothing pauses (the candidate's own decision)");
+p = await pilot(); await bench();
+await p.propose(OP);
+await breakWrite("counts");
+r.is("answered", (await p.propose(OP)).status, 200);
+r.is("not paused, no finding, shown as uncounted", [await p.state(), await p.count("A1")], [{ paused: false, findings: [] }, [1, 0, false, 1]]);
+r.is("and generation goes on, each further answer uncounted too", [(await p.propose(OP)).status, (await p.propose(OP, "b")).status, await p.count("A1")], [200, 200, [1, 0, false, 3]]);
+await mend();
+r.is("mended: counting resumes", [(await p.propose(OP)).status, await p.count("A1")], [200, [2, 0, false, 3]]);
+const named = (await p.reconcile("uncounted:A1")).json;
+r.is("there is no finding to name, and the three stay shown as uncounted", [named.findings, named.paused, await p.count("A1")], [[], false, [2, 0, false, 3]]);
+await p.act("close");
+await p.advance(6 * 60_000);
+await p.reconcile();
+r.is("also after the session has ended: nothing ever clears them", [(await p.count("A1"))[3], (await p.table("unanswered")).length], [3, 3]);
+r.note("OBSERVATION: a benchmark session's lost counts stay in the ledger for good: three rows, each with a session and a time");
+await p.stop();
+
+r.section("2. An instance that cannot tell the ledger, in a benchmark session");
+p = await pilot(); await bench();
+await p.faults("b", { answered: { mode: "unreached", times: -1 } });
+r.is("the answer is given", (await p.propose(OP, "b")).status, 200);
+r.is("that instance then refuses the benchmark too: its own guard does not ask what the session is for", errors([await p.propose(OP, "b")]), ["paused"]);
+r.is("the other instance goes on", (await p.propose(OP, "a")).status, 200);
+await p.advance(ITS_TIME + 1000);
+r.is("when its time has passed: no finding, not paused, shown", [await p.state(), await p.count("A1"), (await p.propose(OP, "a")).status], [{ paused: false, findings: [] }, [1, 0, false, 1], 200]);
+await p.stop();
+
+r.section("3. Where the exemption does not reach: a benchmark request that cannot be written down");
+p = await pilot(); await bench();
+await breakWrite("unanswered");
+r.is("refused, nothing sent", [(await p.propose(OP)).json.error, p.provider.calls.length], ["paused", 0]);
+r.is("and that IS a finding, which pauses everyone", await p.state(), { paused: true, findings: ["uncounted:A1"] });
+await mend();
+r.is("its name clears it", (await p.reconcile("uncounted:A1")).json.paused, false);
+await p.stop();
+p = await pilot(); await bench();
+p.provider.reply = () => ({ reject: { message: "connection reset" } });
+await p.propose(OP);
+p.provider.reply = () => ({ result: good() });
+await breakWrite("counts");
+r.is("nor a refusal at the door whose count cannot be written", [(await p.propose(OP)).json.error, (await p.state()).findings], ["paused", ["uncounted:A1"]]);
+r.note("OBSERVATION: the exemption holds for an answer's count (1, 2) and not for these two paths; REQUEST-COUNT.md states it without that distinction");
+await p.stop();
+
+r.section("4. Spending, accounting, shutdown and reconciliation in a benchmark session, while its counts are being lost");
+p = await pilot(); await bench({ limitUsd: 0.1 });
+await breakWrite("counts");
+const spent = async () => Math.round((await p.status()).spent["benchmark-a"].totalUsd * 1e9);
+r.is("a call is reserved and settled at its cost", [(await p.propose(OP)).status, await spent()], [200, Math.round(GOOD_USD * 1e9)]);
+let fitted = 1;
+while ((await p.propose(OP)).status === 200) fitted += 1;
+r.is("the session's own limit still refuses, at the same call as its arithmetic says", [fitted, (await p.propose(OP)).json.error, await spent()], [16, "session-budget", Math.round(16 * GOOD_USD * 1e9)]);
+r.note("one after another, 16 calls fit under 0.10 USD (each reserved at about 0.044, settled at 0.003675); the 17th does not");
+await p.stop();
+p = await pilot(); await bench();
+await breakWrite("counts");
+const burst = await all(20, () => p.propose(OP));
+r.is("eighteen calls a minute", [burst.filter((x) => x.status === 200).length, burst.filter((x) => x.json?.error === "rate-limited").length, p.provider.calls.length], [18, 2, 18]);
+await p.advance(61_000);
+p.provider.reply = () => ({ reject: { message: "connection reset" } });
+r.is("a call whose cost is not proven", (await p.propose(OP)).json.error, "provider-unavailable");
+p.provider.reply = () => ({ result: good() });
+r.is("pauses the benchmark, as before", [(await p.propose(OP)).json.error, (await p.status()).unclear.length], ["paused", 1]);
+await p.advance(6 * 60_000);
+let rec = (await p.act("reconcile", { entries: p.logRows(p.provider.calls.slice(0, 18)) })).json;
+r.is("reconciliation: eighteen matched, the failed one not in the log", [rec.matched, rec.findings.map((f) => f.split(":")[0]), rec.paused], [18, ["not-logged", "uncounted"], true]);
+r.note("uncounted:A1 is the press at that pause, whose count could not be written: the path of section 3");
+await mend();
+rec = (await p.act("reconcile", { entries: p.logRows(p.provider.calls.slice(0, 18)), accept: rec.findings })).json;
+r.is("named: it keeps its whole reservation", [rec.paused, (await spent()) > Math.round(18 * GOOD_USD * 1e9) + 40_000_000], [false, true]);
+p.provider.reply = () => ({ result: good({ model: "claude-sonnet-5-6" }) });
+await p.propose(OP);
+r.is("another model served: held", (await p.status()).unclear.map((c) => c.why), ["other-model"]);
+const closed = await p.act("close");
+r.is("the shutdown", [closed.json.closed, (await p.status()).on, (await p.open(OP, { purpose: "benchmark-a" })).json], [["A1"], false, { refused: "shut-down" }]);
+await p.stop();
+p = await pilot();
+r.is("a participant cannot open a benchmark session", (await p.open(P1, { purpose: "benchmark-a" })).json, { refused: "operator-only" });
+await p.stop();
+
+r.section("5. A benchmark beside a pilot session: the pause is one for all");
+p = await pilot(); await p.open(); await bench();
+await all(18, () => p.propose(P1));
+r.is("the pilot session reaches the rule by the minute's limit", [errors(await all(2, () => p.propose(P1))), await p.state()], [["rate-limited", "rate-limited"], { paused: true, findings: ["stop-rule:P1"] }]);
+await p.advance(61_000);
+r.is("and the benchmark is paused with it", (await p.propose(OP)).json.error, "paused");
+r.note("OBSERVATION: a benchmark is never paused by ITS OWN count; it is paused by a pilot session's finding, as by any unclear call");
+await p.reconcile("stop-rule:P1");
+await all(18, () => p.propose(OP));
+r.is("the benchmark's own refusals", errors(await all(4, () => p.propose(OP))), ["rate-limited", "rate-limited", "rate-limited", "rate-limited"]);
+r.is("meet the rule on paper, and pause nobody", [await p.count("A1"), await p.state()], [[23, 5, true, 0], { paused: false, findings: [] }]);
+await p.advance(61_000);
+r.is("the pilot session goes on", (await p.propose(P1)).status, 200);
+await p.stop();
+r.done();

@@ -1,0 +1,49 @@
+# the version before the count (725d84a6) and the candidate (03b52857) over one ledger
+
+## 1. The candidate deployed over the earlier version's ledger
+ok   the earlier version's tables  [["acts","calls","facts","findings","people","sessions"]]
+ok   its status has no count  [false]
+ok   the candidate's tables  [["acts","calls","counts","facts","findings","people","sessions","unanswered"]]
+ok   the two new ones are empty  [["[]","[]"]]
+ok   every earlier table is the same, row for row  [[]]
+ok   no trigger added or removed  [["call_is_kept","call_is_not_replaced","person_is_kept","person_is_not_replaced","revoked_is_final","session_ended_is_final","session_is_kept","session_is_not_replaced","session_never_grows","shutdown_is_kept","shutdown_is_not_replaced","shutdown_never_moves_back"]]
+ok   the shutdown, the sessions, the unclear call and what was spent read the same  [true]
+ok   the shutdown on record  [2027-01-01T04:30:15.662Z]
+ok   each session shows its count, at zero  [[[0,0,false,0],[0,0,false,0]]]
+
+## 2. Back to the version before the count while a stop-rule finding stands (the worst case: still on)
+ok   the rule is met  [{"paused":true,"findings":["stop-rule:P1"]}]
+ok   the earlier version refuses both people  [["paused","paused"]]
+ok   its status says paused, and lists the finding it does not know  [[true,["stop-rule:P1"]]]
+ok   its reconciliation cannot clear it, though its money is reconciled  [[18,["stop-rule:P1"],true]]
+ok   still refused, no session opens, and no call was made  [["paused",200,{"refused":"paused"},18]]
+ok   the counts it cannot see are untouched  [[[1,20,2,1]]]
+ok   the candidate again: the count and the finding as they were; only the name clears it  [[[20,2,true,0],true,false]]
+
+## 3. The same in the operator's order: close, then the earlier version
+ok   the earlier version, as it was uploaded: it is shut down, and the finding stands beside that  [["session-closed",{"refused":"shut-down"},["stop-rule:P1"]]]
+ok   the earlier version uploaded anew and on: no session opens while the finding stands  [{"refused":"paused"}]
+
+## 4. A lost count that the ledger has not found yet, and then a rollback
+ok   written down, not yet due  [[1,{"paused":false,"findings":[]}]]
+ok   the earlier version does not look for it: it generates, and says nothing  [[200,200,false,[]]]
+ok   it counts nothing, and leaves the row where it is  [[0,1]]
+ok   the candidate again: found at its first look, and paused until named  [[{"paused":true,"findings":["uncounted:P1"]},"paused"]]
+     the earlier version counts nothing in any case (the tally sheet is then in use); the lost count is not forgotten, only not looked at
+
+## 5. A lost-count finding standing at the rollback
+ok   found  [{"paused":true,"findings":["uncounted:P1"]}]
+ok   the earlier version is paused by it and cannot clear it  [["paused",["uncounted:P1"],"paused"]]
+
+## 6. Instances of different versions at once (a deployment in progress)
+ok   an earlier Worker in front of the candidate's ledger: it generates  [200]
+ok   without writing the request down or counting it  [[["may","reserve","settle"],[0,0,false,0],0]]
+ok   the candidate's instance beside it counts  [[200,[1,0,false,0]]]
+     this needs an earlier-version instance that still counts as on. The next check shows what `close` before a deployment does to it
+ok   a session opens on the new version  [P1]
+ok   the earlier instance, uploaded before the shutdown, cannot generate  [[true,0]]
+     it answered: "session-closed"; seeing it ends the open session, as a version that does not count always did
+ok   the candidate's Worker in front of the earlier ledger: an error, and nothing is sent  [[500,"The RPC receiver does not implement the method \"asked\".",0]]
+ok   the earlier instance beside it still works as before  [[200,1]]
+
+31 checks passed, 0 failed

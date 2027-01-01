@@ -1,0 +1,11 @@
+# smoke: two instances of the Worker, one ledger
+ok   open P1  [200]
+ok   a request through instance a  [200]
+ok   a request through instance b  [200]
+ok   counted once each, by the one ledger  [[2,0,false,0]]
+ok   what a called  [["open","may","asked","reserve","settle","answered","status"]]
+ok   what b called  [["may","asked","reserve","settle","answered"]]
+ok   the ledger's tables, read from outside  [["acts","calls","counts","facts","findings","people","sessions","sqlite_sequence","unanswered"]]
+ok   the clock moves for both  [[true,true]]
+
+8 checks passed, 0 failed

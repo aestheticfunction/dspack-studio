@@ -1,0 +1,8 @@
+session exit 0
+session-before exit 0
+rollback exit 0
+spending exit 0
+spending-control exit 1
+base-tests-on-candidate exit 1
+candidate-tests-on-base exit 1
+controls exit 0

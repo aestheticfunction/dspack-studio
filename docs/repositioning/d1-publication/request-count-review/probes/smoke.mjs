@@ -1,0 +1,14 @@
+import { pilot, recorder, P1, P2 } from "./harness.mjs";
+const r = recorder("smoke: two instances of the Worker, one ledger");
+const p = await pilot();
+r.is("open P1", (await p.open()).status, 200);
+r.is("a request through instance a", (await p.propose(P1, "a")).status, 200);
+r.is("a request through instance b", (await p.propose(P1, "b")).status, 200);
+r.is("counted once each, by the one ledger", await p.count(), [2, 0, false, 0]);
+r.is("what a called", await p.seen("a"), ["open", "may", "asked", "reserve", "settle", "answered", "status"]);
+r.is("what b called", await p.seen("b"), ["may", "asked", "reserve", "settle", "answered"]);
+r.is("the ledger's tables, read from outside", (await p.sql("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE '\\_%' ESCAPE '\\' ORDER BY name")).map((x) => x.name), ["acts", "calls", "counts", "facts", "findings", "people", "sessions", "sqlite_sequence", "unanswered"]);
+await p.advance(61_000);
+r.is("the clock moves for both", [(await p.status("a")).now > Date.now() + 60_000, (await p.status("b")).now > Date.now() + 60_000], [true, true]);
+await p.stop();
+r.done();

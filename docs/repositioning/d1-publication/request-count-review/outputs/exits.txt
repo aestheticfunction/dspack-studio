@@ -1,0 +1,11 @@
+smoke exit 0
+rule exit 0
+gap exit 0
+failures exit 0
+benchmark exit 0
+rollback exit 0
+pending exit 0
+spend exit 0
+isolation exit 0
+unchanged exit 0
+controls exit 1
