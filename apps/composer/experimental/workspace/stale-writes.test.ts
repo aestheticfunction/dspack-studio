@@ -522,7 +522,7 @@ describe("the public site's build has none of this", () => {
       readFileSync(path, "utf8").split("\n").forEach((line, i) => {
         const names = OURS.filter((m) => new RegExp(`(from|import|require)\\s*\\(?\\s*["'][^"']*/${m}["']`).test(line));
         if (names.length === 0) return;
-        const guarded = /^const \w+ = process\.env\.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" \? \(require\("\.\/[\w-]+"\) as typeof import\("\.\/[\w-]+"\)\) : null;$/.test(line);
+        const guarded = /^const \w+ = \(\) => \(process\.env\.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" \? \(require\("\.\/[\w-]+"\) as typeof import\("\.\/[\w-]+"\)\) : null\);$/.test(line);
         const typeOnly = !/require\(|from /.test(line) && /import\("\.\/[\w-]+"\)\.\w+/.test(line);
         found.push(`${file}: ${guarded ? "guarded" : typeOnly ? "type" : `NOT GUARDED, line ${i + 1}`}`);
       });
