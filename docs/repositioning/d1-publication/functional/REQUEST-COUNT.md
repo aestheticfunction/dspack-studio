@@ -1,6 +1,6 @@
 # H4: the pilot counts its requests, and pauses itself
 
-1 January 2027. Increment 2 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md) (section 5), by P-7 and P-8 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, not deployed.** Base: `725d84a6`. Evidence: [request-count-evidence/](request-count-evidence/).
+1 January 2027. Increment 2 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md) (section 5), by P-7 and P-8 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **The implementation is independently accepted and merged as `a59efe3f` (section 10). It is not recorded as complete until `main`'s CI has passed.** Not deployed. *(Corrected at closure. Sections 1 to 9 are as they were reviewed, but for the marked corrections.)* Base: `725d84a6`. Evidence: [request-count-evidence/](request-count-evidence/).
 
 **Until this is deployed, the facilitator's tally sheet stays in use.**
 
@@ -19,7 +19,7 @@ In each session the ledger keeps two counts: requests answered, and how many of 
 
 ## 2. When a count is lost
 
-The owner's condition: the person keeps the answer they have, and nothing more is generated unseen.
+The owner's condition: the person keeps the answer they have, and nothing more is generated unseen. *(Added at closure, because the review could not find it: it came with the owner's assignment, in words that `PROMPT-H4.md` does not have. They are in [A6-DECISIONS.md](A6-DECISIONS.md), section 59.)*
 
 **The existing pause is enough for this, once the ledger knows that a count is missing.** It stops everyone, survives a deployment and a rollback, is shown in `status`, and ends only by name. What it lacked was the knowledge: if the Worker cannot reach the ledger, the ledger hears nothing. So a request is now **written down before anything is sent for it, and crossed off in the same transaction that counts it.** The ledger treats money in the same way: reserve, then settle. That is the second table. A row is there only while its request is being answered.
 
@@ -33,9 +33,12 @@ The owner's condition: the person keeps the answer they have, and nothing more i
 
 **The limit.** When the Worker that lost the count is also gone, or another instance serves the next request, the ledger learns of it only when the request's own time has passed: two calls and 30 seconds, **2 minutes** for the present model. Until then others can generate. Their requests are written down and counted, so they are not unseen. The ledger has the same tolerance for a call whose Worker died.
 
-**Resuming:** `reconcile --accept uncounted:P1`. What is not known is counted as one request more, refused, as an unclear call counts for its whole reservation. A version that cannot write the count cannot be resumed on.
+**Resuming:** `reconcile --accept uncounted:P1`. What is not known is counted as one request more, refused, as an unclear call counts for its whole reservation. A version that cannot write the count cannot be resumed on. *(Corrected at closure, N-2: naming it adds nothing for two kinds of loss: a request that could not be written down, and was not sent, and a press at a pause whose count failed. The count is then one refusal short for each.)*
 
 **Decided here: a lost count does not pause a benchmark session.** It is shown, as `uncounted`. The reason is the one given for the rule itself: a pause halfway would leave a paid stage incomplete.
+
+*(Corrected at closure, N-3 and N-4.)* **That holds for the count of an answer. Two losses do pause a benchmark, and everyone with it, as `uncounted:A1`, until it is named:** a request that cannot be written down before it is sent, and a press at a pause whose count cannot be written. An instance of the Worker that could not tell the ledger also refuses a benchmark, until it has told it.
+**A benchmark's lost counts are never cleared:** there is no finding to name. Each leaves a row in the ledger for good, with its session and the time by which it was due.
 
 ## 3. What counts
 
@@ -100,7 +103,7 @@ The other page tests were left to CI: no page's file changed.
 - **The stop rule is as good as its two numbers.** With few people it is reached mainly through the 18 calls a minute.
 - **`watch` only tells.** If nobody watches, generation is paused all the same.
 - **An answer waits for its count,** as it already waits for its settlement. If the ledger is slow, so is the answer.
-- **What is stored for the count:** for each session its number, the two counts, and two marks (this pause is counted; the rule applied). While a request is being answered, also its session and by when it must be counted. That row is deleted with the count.
+- **What is stored for the count:** for each session its number, the two counts, and two marks (this pause is counted; the rule applied). While a request is being answered, also its session and by when it must be counted. That row is deleted with the count. *(Corrected at closure, N-4: if the count is lost, a pilot session's row stays until the operator names it, and a benchmark's stays for good.)*
 
 ## 8. For the independent reviewer
 
@@ -127,3 +130,39 @@ Read as text from public copies; nothing of theirs was run. Revisions: [request-
 | pstack `principle-subtract-before-you-add` | The existing pause, findings and `reconcile`; no spending function touched. A first design that let the Worker try again at once was left out |
 | gstack `review/gate-integrity` | The changed test is named in section 5. No exception is swallowed: each becomes a finding, or stops the Worker that met it |
 | tstack `full-stop` | Its guardrail only: never merge. It ends at the draft, for review |
+
+## 10. Accepted and merged (1 January 2027)
+
+| | |
+|---|---|
+| The independent review | `00edaae6`: **ACCEPT, for the implementation.** No blocking defect. Preserved unedited: [../request-count-review/REVIEW.md](../request-count-review/REVIEW.md) |
+| The merge | Pull request 209 at the accepted head `03b52857`, as `a59efe3f0445d7ee90536049a58cd001321d57f3`. **`main`'s tree is `458702f9`, the one that was reviewed and that CI had tested** |
+| CI | The pull request: 53066755212, passed on its only attempt. `main`: 53096956655, **running when this was written** |
+| Public Composer | Deployed by its usual path as `7377036d`. **The same Worker code and settings, and the same 29 files,** but for the identifiers that every build draws anew. Hosted AI off |
+| The pilot | Still `f64d0099`, off. Its settings, hostname, Access and gateway as before. **Nothing ran its Worker or its ledger.** What the ledger holds can be read only with the operator's sign-in, and was not |
+| Everything else | `af-site`, the exhibit and `regular-superhero`: the same versions, settings and hostnames. Credit unchanged |
+
+Evidence: [request-count-closure-evidence/](request-count-closure-evidence/).
+
+**The owner's dispositions** ([A6-DECISIONS.md](A6-DECISIONS.md), section 59):
+
+| | Disposition |
+|---|---|
+| **L-1, the time a lost count may go unseen** | **Accepted, for the supervised Pilot A only.** To be looked at again with the final pilot model and budgets |
+| **L-2, the benchmark** | **Accepted as implemented: counted and shown only.** Every safeguard of money, accounting, shutdown and reconciliation must stay whole. The two paths that still pause it, and the rows that stay, are now in section 2 |
+| **L-3, the changed test** | Accepted |
+| **N-1, N-7, N-9, and trying again at once** (the review's section 4.4) | Deferred. Not implemented |
+| **N-2 to N-6, N-8** | Words, corrected here and in [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), sections 4, 5 and 10 |
+
+**L-1, as it was measured by the review, with two instances of the Worker before one ledger:**
+
+| | |
+|---|---|
+| **When it can happen** | One instance fails to tell the ledger, and another serves the next requests. The first refuses everyone from its next request on |
+| **How long** | **120 seconds** from when the lost request was asked (measured: 120 008 ms). 75 seconds if the Worker died during a call |
+| **How much** | **36 calls at most,** the lost request's own included; 35 by others were measured. All 36 were reserved, settled and explained, for 0.1323 USD at the test's request size. The other requests are counted |
+| **What limits the money, whatever the count does** | Each call is reserved at the most it can cost before it is sent: at most 0.258048 USD for the present model. **Every limit binds as at any other time:** 4 USD a session and a person's day, 8 USD a participant, 8 USD a day, 30 USD the pilot, 18 calls a minute. 35 of the dearest calls would be 9.03 USD, so the day's 8 USD stops them first. A call whose cost is unproven still stops everyone at once |
+| **What is lost** | The outcome of one request in one session's count |
+| **It depends on the model** | Twice the model's time limit, and 30 seconds. **Claude Haiku 4.5: 120 s and 36 calls. Haiku 5.5: 210 s and 72. Sonnet 5.6: 270 s and 90.** Choosing another model changes it without a line of this code changing |
+
+**Operational readiness is outstanding.** It needs the separately authorized deployment of the pilot, and there what section 6 lists. **Until then the tally sheet stays in use.**

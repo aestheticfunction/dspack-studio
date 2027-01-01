@@ -115,7 +115,7 @@ Once it is: start `watch` when the session opens. `status` shows for each sessio
 | `requests` | Requests answered. One build is several: a plan, a screen, and up to two repairs. A malformed request is not one, nor is one that met a used-up budget |
 | `refused` | Those answered busy, over this minute's limit, or paused. A pause counts once, however often the person presses |
 | `stopRule` | `true` once 1 in 10 was refused, over at least 20 requests. **In a `pilot` session generation is then paused for everyone, and only you can resume it** (section 5). A benchmark session only shows it |
-| `uncounted` | Requests whose count was lost. In a `pilot` session that pauses generation too |
+| `uncounted` | Requests whose count was lost. In a `pilot` session that pauses generation too. In a benchmark session it is only shown, and stays shown; the exceptions are in section 5 |
 
 **Tally the refusals by hand, until the count is deployed** *(decided 30 December 2026)*. The accepted runbook pauses the pilot when busy or refused answers reach **10% over at least 20 requests**. Without the count, nothing in the Worker counts them: `status` has no such figure. So the
 facilitator keeps two counts for each session, as it runs: requests made, and requests answered busy or refused. The session's code goes with them, and nothing the person wrote. At 20 requests and more, 1 refused in 10 means: pause.
@@ -173,7 +173,8 @@ says that hosted AI is paused while earlier requests are checked, and to tell th
 | `other-model`, `over-bound`, `other-billing` | Another model served, more was used than the bound allows, or something was billed at another rate |
 | `unrecorded` | A call that nobody reserved: something else is using this gateway |
 | `stop-rule:P1` | In P1's session, 1 request in 10 or more was answered busy or refused, over at least 20. Nothing is wrong with the money |
-| `uncounted:P1` | A request of P1 was answered, or cut off, and could not be counted. The person kept the answer they had |
+| `uncounted:P1` | A request of P1 was answered, or cut off, and could not be counted. The person kept the answer they had. Or a request could not be written down first, and was not sent |
+| `uncounted:A1` in a benchmark session | Only the second kind, or a press at a pause that could not be counted. **These two pause a benchmark as well.** Any other lost count there is shown and pauses nothing |
 
 A finding is cleared only by its full name, after its cause is written down: `reconcile --accept not-logged:<call id>`. A call with two
 findings needs both named in one command. It is then counted at the most it can have cost; where another model or another rate was billed and
@@ -182,8 +183,11 @@ later log does not clear one, except that a row or a cost that was missing may a
 
 **To resume after the stop rule:** `status`, and write down the session's `requests` and `refused`. Find out why so many were refused: most likely several people at once, over 18 calls in a minute. Decide whether to go on or to `close`. To go on: `reconcile --accept stop-rule:P1`. **That session's count then starts again from zero.**
 
-**To resume after a lost count:** `reconcile --accept uncounted:P1`. What is not known is counted as one more request, refused; that can itself reach the stop rule, which is then another finding to name. **If `reconcile` is refused with "500, and no answer from the pilot's Worker", if the finding comes back with the next request, or if `status` says `paused` and lists neither a finding nor an unclear call, this version cannot keep the count. `close`, and do not go on with it.**
-A person who leaves in the middle of an answer can cause both: after about a minute the call is unclear, and after two its request is `uncounted`. So wait the two minutes, then reconcile once, naming it.
+**To resume after a lost count:** *(Corrected 1 January 2027, at H4's closure.)* First write down what can be known, because nothing else records the cause: the time, the session's code and its counts in `status`, whether the person saw an error page, and whether a deployment or a change in the dashboard fell in that time. Then `reconcile --accept uncounted:P1`.
+A lost answer is counted as one more request, refused; that can itself reach the stop rule, which is then another finding to name. A request that was never sent, and a press at a pause, add nothing. **If `reconcile` is refused with "500, and no answer from the pilot's Worker", if the finding comes back with the next request, or if `status` says `paused` and lists neither a finding nor an unclear call, this version cannot keep the count. `close`, and do not go on with it.**
+A person who leaves in the middle of an answer can cause both: after about a minute the call is unclear, and after two its request is `uncounted`. So wait the two minutes, **look at `status` until it lists `uncounted:P1`,** then reconcile once, naming it. Named before the ledger has looked, it is found and not cleared, and has to be named again.
+
+**A lost count can go unseen for two minutes** *(accepted by the owner for the supervised Pilot A only)*. If one instance of the Worker cannot tell the ledger, others go on until the request's own time has passed. Their requests are counted, and every spending limit holds. **The two minutes belong to Claude Haiku 4.5** and grow with a model's time limit: [REQUEST-COUNT.md](REQUEST-COUNT.md), section 10.
 
 **After a rollback to a version without the count:**
 
@@ -235,6 +239,7 @@ or rolled back**, bring the ledger up to date, in this order:
   | The Access application, and that a stranger meets its login | The same |
   | `ACCESS_ISSUER`, `ACCESS_AUD`, `PILOT_OPERATOR` | Still there |
   | `status`: `shutdown`, the sessions, what was spent | The same |
+  | `status`: each session's `requests`, `refused`, `uncounted` *(H4, at the first deployment that carries it)* | Not there before. **After it there, at 0.** Then `watch`, once, through the real sign-in. From then on the count replaces the tally sheet |
   | The active version | The new one. **The old one is written down first,** to go back to |
   | Public Composer and the other sites | The same |
 
@@ -299,6 +304,10 @@ time. It also prints the address of whoever made the version, and the Access set
 The same ledger holds it, under its own purposes with their own ceilings: `open --purpose benchmark-a` (10 USD) and `benchmark-b` (9 USD), for
 the operator only, with `HOSTED_MODEL` set to the model under test. The harness and its commands: `packages/block-bench/live/README.md`. How the
 plan is read, the usefulness sheet and the cost interval: [A7-BENCHMARK-ADDENDUM.md](A7-BENCHMARK-ADDENDUM.md). Section 9 comes first.
+
+**Not while a pilot session is open** *(added 1 January 2027)*. The stop rule never pauses a benchmark for its own count, but a pause is one for everyone: a pilot session's finding, or any unclear call, stops the benchmark halfway.
+
+**When the pilot's model and its final limits are chosen (D-6, D-8), look again at how long a lost count may go unseen** *(the owner's condition, 1 January 2027)*. With Haiku 5.5 it would be 210 seconds and 72 calls, with Sonnet 5.6 270 seconds and 90.
 
 ## 11. Superseded on 31 December 2026
 
