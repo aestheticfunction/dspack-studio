@@ -9,7 +9,8 @@ const load = async (experimental: string) => {
   vi.stubEnv("NEXT_PUBLIC_COMPOSER_EXPERIMENTAL", experimental);
   const access = await import("./hosted-access");
   const { providerCopy } = await import("./views/build-view");
-  return { access, providerCopy };
+  const { composerCopy } = await import("./disclosure");
+  return { access, composerCopy, providerCopy };
 };
 const words = () => import("./disclosure");
 afterEach(() => void vi.unstubAllEnvs());
@@ -31,8 +32,8 @@ describe("H3: the words Build reads, in the redesigned interface", () => {
   });
 
   it.each(["ollama:qwen3:30b", "openai:local-model"])("%s: says what is sent, and that it goes through the agent to the address in Settings", async (ref) => {
-    const { providerCopy } = await load("1");
-    const said = providerCopy(ref);
+    const { composerCopy, providerCopy } = await load("1");
+    const said = composerCopy(ref, true, providerCopy(ref));
     expect(said).toContain("through the local agent to the address in Settings");
     for (const part of SENT) expect(said).toContain(part);
     expect(said).not.toMatch(/nothing leaves|on your machine|never in the browser/);
@@ -41,6 +42,30 @@ describe("H3: the words Build reads, in the redesigned interface", () => {
   it("Ollama: what stays on this computer depends on where the model runs, not on the address alone", async () => {
     const { providerCopy } = await load("1");
     expect(providerCopy("ollama:gpt-oss:120b-cloud")).toContain("If the model there runs on this computer, what you send stays on it.");
+  });
+
+  it("Ollama with no address saved: the agent's own address is named, not the one in Settings", async () => {
+    const { composerCopy, providerCopy } = await load("1");
+    // `providerCopy` alone does not know of a saved address, so it claims none.
+    for (const said of [composerCopy("ollama:found-model", false, providerCopy("ollama:found-model")), providerCopy("ollama:found-model")]) {
+      expect(said).toContain("through the local agent to Ollama at the agent’s own address, which may not be the one in Settings");
+      expect(said).not.toContain("to the address in Settings");
+      for (const part of SENT) expect(said).toContain(part);
+    }
+  });
+
+  it("an Ollama address is saved only when one would go with a request: none, or a blank one, sends none", async () => {
+    const { ollamaSaved, localSettings, AGENT_OLLAMA } = await words();
+    expect(ollamaSaved({ ollama: null })).toBe(false);
+    expect(ollamaSaved({ ollama: { baseUrl: "" } })).toBe(false);
+    expect(ollamaSaved({ ollama: { baseUrl: "http://localhost:11434" } })).toBe(true);
+    expect(localSettings(true)).toContain("through the local agent to the address set below");
+    expect(localSettings(false)).toContain("No Ollama address is saved, so an Ollama model is reached at the agent’s own address, which may not be the one shown below.");
+    expect(localSettings(false)).not.toContain("to the address set below");
+    expect(AGENT_OLLAMA).toContain("which may not be the one in Settings");
+    // A saved address changes an Ollama model's words alone.
+    const { composerCopy } = await words();
+    for (const ref of ["openai:x", "hosted-ai", "scripted"]) expect(composerCopy(ref, true, "its own words")).toBe("its own words");
   });
 
   it("OpenAI-compatible: the key is passed to the agent and not saved in this browser", async () => {
@@ -89,7 +114,7 @@ describe("H3: the other words", () => {
 
   it("no new sentence promises privacy, security or deletion", async () => {
     const w = await words();
-    const all = [w.hostedSends("M"), w.HOSTED_NOT_HERE, w.pilotKeeps(false), w.pilotKeeps(true), w.localSends("the address in Settings"), w.LOCAL_STAYS, w.OPENAI_KEY, w.LOCAL_LEAD, w.LOCAL_SAVED, w.KEY_PLACEHOLDER, w.PAGE_VISITS, w.CONNECT_LEAD, w.REPOSITORY_STEPS_HERE];
+    const all = [w.hostedSends("M"), w.HOSTED_NOT_HERE, w.pilotKeeps(false), w.pilotKeeps(true), w.localSends("the address in Settings"), w.ollamaSends(false), w.localSettings(false), w.LOCAL_STAYS, w.OPENAI_KEY, w.LOCAL_LEAD, w.LOCAL_SAVED, w.KEY_PLACEHOLDER, w.PAGE_VISITS, w.CONNECT_LEAD, w.REPOSITORY_STEPS_HERE];
     for (const said of all) expect(said).not.toMatch(NOT_WRITTEN);
   });
 });

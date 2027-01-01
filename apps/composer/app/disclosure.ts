@@ -69,11 +69,25 @@ export function followUpTo(uses: string, chosen: string, folder: boolean): Follo
 
 export const AGENT_OLLAMA = "Ollama at the agent’s own address, which may not be the one in Settings";
 
+/**
+ * Whether an Ollama address is saved, which is when one goes with a request (state.tsx `providerConfig`: none, or a blank
+ * one, sends none, and the agent uses its own). The field in Settings shows a default when nothing is saved.
+ */
+export const ollamaSaved = (configured: { ollama: { baseUrl: string } | null }): boolean => !!configured.ollama?.baseUrl;
+export const ollamaSends = (saved: boolean): string => `${localSends(saved ? "the address in Settings" : AGENT_OLLAMA)} ${LOCAL_STAYS}`;
+/** A model's words where it is known whether an Ollama address is saved; `own` is what `providerCopy` says of it. */
+export const composerCopy = (ref: string, saved: boolean, own: string): string => (saved && ref.startsWith("ollama:") ? ollamaSends(true) : own);
+/** Settings' paragraph, above both providers' fields. */
+export const localSettings = (saved: boolean): string =>
+  saved
+    ? `${localSends("the address set below")} ${LOCAL_STAYS}`
+    : `${localSends("the address saved for its provider")} No Ollama address is saved, so an Ollama model is reached at the agent’s own address, which may not be the one shown below. ${LOCAL_STAYS}`;
+
 /** `change`: "Change it" is offered too. `wordsFor`: a model's own words, as Build reads them (`providerCopy`). */
 export function followSends({ to, ref }: FollowUpTo, change: boolean, wordsFor: (ref: string) => string): string {
   const controls = change ? "Try again and Change it" : "Try again";
   const named = `${controls} ${change ? "use" : "uses"} ${modelOf(ref)}`;
   if (to === "nowhere") return `${named}, which is not the model chosen now, so nothing is sent to a model.`;
-  if (to === "agent-ollama") return `${named}. ${localSends(AGENT_OLLAMA)} ${LOCAL_STAYS}`;
+  if (to === "agent-ollama") return `${named}. ${ollamaSends(false)}`;
   return isLocalRef(ref) ? `${named}. ${wordsFor(ref)}` : `${controls}: ${wordsFor(ref)}`;
 }

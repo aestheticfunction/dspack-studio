@@ -14,7 +14,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
 import { hostedLabel, useHostedAccess } from "../hosted-access";
-import { HOSTED_NOT_HERE, HOSTED_UNNAMED, hostedSends, KEY_PLACEHOLDER, LOCAL_LEAD, LOCAL_SAVED, LOCAL_STAYS, localSends, PAGE_VISITS, pilotKeeps } from "../disclosure";
+import { HOSTED_NOT_HERE, HOSTED_UNNAMED, hostedSends, KEY_PLACEHOLDER, LOCAL_LEAD, LOCAL_SAVED, localSettings, ollamaSaved, PAGE_VISITS, pilotKeeps } from "../disclosure";
 import { useComposer } from "../state";
 import { Eyebrow } from "../ui";
 import { agentTestProvider } from "../agent-client";
@@ -203,7 +203,7 @@ export function SettingsView() {
                   {LOCAL_LEAD}
                 </p>
                 <p className="af-hint" style={{ marginBottom: 6 }} data-testid="local-sends">
-                  {localSends("the address set below")} {LOCAL_STAYS}
+                  {localSettings(ollamaSaved(configuredProviders))}
                 </p>
                 <p className="af-hint" style={{ marginBottom: 4 }} data-testid="local-saved">
                   {LOCAL_SAVED}

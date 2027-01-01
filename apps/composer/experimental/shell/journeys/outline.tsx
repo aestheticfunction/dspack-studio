@@ -20,7 +20,7 @@
  */
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { describeCalls, flowPlanSourceNote, intentLabel, type FlowPlan } from "@dspack-studio/composer-core";
-import { pilotKeeps } from "../../../app/disclosure";
+import { composerCopy, ollamaSaved, pilotKeeps } from "../../../app/disclosure";
 import { mintStepId, nextFlowId } from "../../../app/flows";
 import { useHostedAccess } from "../../../app/hosted-access";
 import { useComposer } from "../../../app/state";
@@ -79,7 +79,7 @@ export interface OutlineStageProps {
 }
 
 export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueName, onCreated, onDiscard, headingRef }: OutlineStageProps) {
-  const { contract, flows, saveFlows, runBuild, activeModel, buildBusy, flowComposition, setFlowComposition, activeProject, notify, mode } = useComposer();
+  const { contract, flows, saveFlows, runBuild, activeModel, buildBusy, flowComposition, setFlowComposition, activeProject, notify, mode, configuredProviders } = useComposer();
   const hosted = useHostedAccess();
   const ids = useId();
   const [creating, setCreating] = useState(false);
@@ -389,7 +389,7 @@ export function OutlineStage({ system, screens, registryId, makesDrafts, uniqueN
         <>
         {sendsWords && (
           <p className="bw-plan__sends" id={`${ids}-sends`} data-testid="outline-sends">
-            {providerCopy(activeModel)}
+            {composerCopy(activeModel, ollamaSaved(configuredProviders), providerCopy(activeModel))}
           </p>
         )}
         <div className="bw-plan__foot">

@@ -30,7 +30,7 @@ import { byOfferOrder, journeyPlan, journeyStarters, type JourneyStarter } from 
 import { mintStepId, nextFlowId, type StepBinding } from "../../../app/flows";
 import { planFlow } from "../../../app/planning";
 import { useComposer, type BuildTurn } from "../../../app/state";
-import { followSends, followUpModel, followUpTo } from "../../../app/disclosure";
+import { composerCopy, followSends, followUpModel, followUpTo, ollamaSaved } from "../../../app/disclosure";
 import { BuildView, providerCopy } from "../../../app/views/build-view";
 import { useLayout, useModalSheet, usePageTop, useSheetEscape, useTallEnough } from "../../workspace/frame";
 import { Artboard, ScreenLine } from "./artboard";
@@ -117,6 +117,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     references,
     manifest,
     mode: composerMode,
+    configuredProviders,
   } = composer;
   const projectId = activeProject?.id ?? null;
   const layout = useLayout();
@@ -555,7 +556,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const canChange = (turn: BuildTurn) => canRefineTurn(turn.progress) && !isDiscarded(turn) && !turn.accepted;
   const followWords = (turn: BuildTurn) => {
     const to = followUpTo(followModel(turn), activeModel, composerMode === "agent");
-    return to && followSends(to, canChange(turn), providerCopy);
+    return to && followSends(to, canChange(turn), (ref) => composerCopy(ref, ollamaSaved(configuredProviders), providerCopy(ref)));
   };
 
   // Try again repeats what made the draft: a change, against the draft it was made from (with that draft's request and

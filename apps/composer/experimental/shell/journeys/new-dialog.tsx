@@ -18,7 +18,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { intentLabel } from "@dspack-studio/composer-core";
-import { pilotKeeps } from "../../../app/disclosure";
+import { composerCopy, ollamaSaved, pilotKeeps } from "../../../app/disclosure";
 import { hostedLabel, useHostedAccess } from "../../../app/hosted-access";
 import { useComposer } from "../../../app/state";
 import { providerCopy } from "../../../app/views/build-view";
@@ -78,7 +78,7 @@ export interface NewDialogProps {
 
 export function NewDialog(props: NewDialogProps) {
   const { kind, onKind, request, onRequest, goal, onGoal, system, makesDrafts, busy, planBusy, emptyPress, noneClose } = props;
-  const { contract, flows, activeModel, setActiveModel, selectableModels, mode, buildModels, agentUp } = useComposer();
+  const { contract, flows, activeModel, setActiveModel, selectableModels, mode, buildModels, agentUp, configuredProviders } = useComposer();
   const ids = useId();
   const dialog = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
@@ -124,7 +124,7 @@ export function NewDialog(props: NewDialogProps) {
   const described = sendsWords ? `${ids}-sends${pilotsWords ? ` ${ids}-kept` : ""}` : undefined;
   const sends = sendsWords && (
     <p className="bw-new__sends" id={`${ids}-sends`} data-testid="new-sends">
-      {providerCopy(activeModel)}
+      {composerCopy(activeModel, ollamaSaved(configuredProviders), providerCopy(activeModel))}
     </p>
   );
   const keeps = pilotsWords && (
@@ -169,7 +169,7 @@ export function NewDialog(props: NewDialogProps) {
         )}
         {!sendsWords && (
           <p className="bw-hint" data-testid="build-privacy">
-            <strong>{modelLabel(activeModel)}.</strong> {activeModel === "scripted" ? "No model is called, and nothing leaves this machine." : providerCopy(activeModel)}
+            <strong>{modelLabel(activeModel)}.</strong> {activeModel === "scripted" ? "No model is called, and nothing leaves this machine." : composerCopy(activeModel, ollamaSaved(configuredProviders), providerCopy(activeModel))}
           </p>
         )}
         {mode !== "agent" && (
