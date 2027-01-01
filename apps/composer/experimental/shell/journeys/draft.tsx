@@ -205,10 +205,12 @@ export function DraftStage(props: DraftStageProps) {
     const set = () => {
       root.style.setProperty("--v6-keep-bar", `${Math.ceil(el.getBoundingClientRect().height)}px`);
       // H3: words and bar over 30% of a narrow window covered focused controls whole (SC 2.4.11), so there the bar stays
-      // under the screen, as on a short window (workspace-css.ts). A toast docked in it does not count.
-      const tallOf = (part: string) => el.querySelector(part)?.getBoundingClientRect().height ?? 0;
-      const words = tallOf(".bw-keep__sends");
-      el.toggleAttribute("data-loose", props.narrow && words > 0 && words + tallOf(".bw-keep-bar") > window.innerHeight * 0.3);
+      // under the screen, as on a short window (workspace-css.ts). A toast docked in it does not count. It is decided by
+      // the bar alone: while the bar asks its question it stays where it was, so nothing moves under a finger.
+      const bar = el.querySelector('[data-testid="bw-keep-bar"]');
+      if (!bar) return;
+      const words = el.querySelector(".bw-keep__sends")?.getBoundingClientRect().height ?? 0;
+      el.toggleAttribute("data-loose", props.narrow && words > 0 && words + bar.getBoundingClientRect().height > window.innerHeight * 0.3);
     };
     set();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
@@ -315,7 +317,9 @@ export function DraftStage(props: DraftStageProps) {
               {tryFailed}
             </p>
           )}
-          {props.sends && (
+          {/* On a narrow window the words leave the bar while it asks about discarding: Try again is not offered then, and
+              the Inspector has its own. Kept there they made the question too tall for the window. */}
+          {props.sends && !(props.narrow && question.asked === asks) && (
             <p className="bw-keep__sends" id={followSendsId(turn.id)} data-testid="follow-sends">
               {props.sends}
             </p>

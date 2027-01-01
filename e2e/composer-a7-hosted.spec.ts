@@ -746,3 +746,24 @@ test("H3: the sending words never leave a narrow window's Keep bar over a focuse
     expect(seen).toBe(true);
   }
 });
+
+for (const size of [{ width: 390, height: 844 }, { width: 390, height: 667 }]) {
+  test(`H3, ${size.width} by ${size.height} px: asking about a discard leaves the Keep bar where it was`, async ({ page }) => {
+    await site(page, answerFor(HAIKU), { reply: passes });
+    await project(page);
+    await ask(page);
+    await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "passed");
+    await page.setViewportSize(size);
+    const keep = page.getByTestId("bw-keep");
+    const position = () => keep.evaluate((el) => getComputedStyle(el).position);
+    const was = size.height === 844 ? "sticky" : "static";
+    await expect.poll(position).toBe(was);
+    await page.getByTestId("bw-draft-discard").click();
+    await expect(page.getByTestId("bw-draft-discard-question")).toBeVisible();
+    await expect(page.getByTestId("follow-sends")).toHaveCount(0);
+    expect(await position()).toBe(was);
+    await page.getByTestId("bw-draft-discard-keep").click();
+    await expect(page.getByTestId("follow-sends")).toBeVisible();
+    expect(await position()).toBe(was);
+  });
+}
