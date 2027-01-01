@@ -1448,7 +1448,7 @@ The owner accepted the independent review `eb81fb76` and authorized the merge of
 
 Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md), section 8.
 
-## 59. H4 accepted and merged as an implementation (1 January 2027)
+## 59. H4 accepted, merged and closed as an implementation (1 January 2027)
 
 The owner accepted the independent review `00edaae6` and authorized the merge of pull request 209 at `03b52857d68af23664ee65a0c9466c6ed6322aa0`, public Composer's usual deployment with it, and this closure.
 
@@ -1459,7 +1459,7 @@ The owner accepted the independent review `00edaae6` and authorized the merge of
 | **The changed test (L-3)** | Accepted |
 | Trying again at once when the ledger was not reached; N-1, N-7, N-9 | Deferred |
 | N-2 to N-6, N-8 | The documents corrected at closure |
-| **Complete as an implementation** | **Only after `main`'s CI has passed** |
+| **Complete as an implementation** | Only after `main`'s CI has passed. **It passed on its first attempt, run 53096956655: H4 is complete as an implementation** |
 | **Operational readiness** | **Outstanding,** until the separately authorized deployment of the pilot and its live verification |
 
 **The condition on a lost count, which the review could not find in any record.** It came with the owner's assignment of 1 January 2027, after the words of `PROMPT-H4.md`:
@@ -1467,5 +1467,7 @@ The owner accepted the independent review `00edaae6` and authorized the merge of
 > Preserve an already-produced answer if recording its request count fails. However, a counting failure must not silently permit subsequent unmonitored generation. Evaluate the existing operational pause mechanism for fail-closed handling, operator visibility and recovery. Do not weaken spending controls or introduce a new persistence architecture. Add a negative control for a failed count write followed by another generation request. If safe handling cannot be achieved within the authorized scope, stop and report the limitation for owner disposition.
 
 **Not authorized:** a deployment of the pilot or by hand; activation; paid inference; the benchmark; participants; a credential change; public promotion; another increment by this decision. `regular-superhero` and what it depends on stay untouched.
+
+**After the merge, two small points that nobody had raised** came from Copilot's comments, and are documented, not corrected: `watch` needs a sign-in to start, and a malformed request counts as a press while generation is already paused.
 
 Record: [REQUEST-COUNT.md](REQUEST-COUNT.md), section 10.

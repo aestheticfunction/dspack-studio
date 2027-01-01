@@ -1,0 +1,3 @@
+2027-01-01T05:51:27Z to 2027-01-01T08:28:56Z: requests that ran the pilot's Worker: 0
+2027-01-01T05:51:27Z to 2027-01-01T08:28:56Z: requests that ran the pilot's ledger: 0
+2027-01-01T05:51:27Z to 2027-01-01T08:28:56Z: requests that ran for comparison, public Composer's Worker, which this closure asked itself: 70

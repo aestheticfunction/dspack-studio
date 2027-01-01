@@ -1,6 +1,6 @@
 # H4: the pilot counts its requests, and pauses itself
 
-1 January 2027. Increment 2 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md) (section 5), by P-7 and P-8 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **The implementation is independently accepted and merged as `a59efe3f` (section 10). It is not recorded as complete until `main`'s CI has passed.** Not deployed. *(Corrected at closure. Sections 1 to 9 are as they were reviewed, but for the marked corrections.)* Base: `725d84a6`. Evidence: [request-count-evidence/](request-count-evidence/).
+1 January 2027. Increment 2 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md) (section 5), by P-7 and P-8 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implementation complete: independently accepted, merged as `a59efe3f`, and closed (section 10). Outstanding: that it works in a real deployment of the pilot. None has been made with it, and none is authorized.** *(Corrected at closure. Sections 1 to 9 are as they were reviewed, but for the marked corrections.)* Base: `725d84a6`. Evidence: [request-count-evidence/](request-count-evidence/).
 
 **Until this is deployed, the facilitator's tally sheet stays in use.**
 
@@ -48,6 +48,7 @@ As the assignment has it. Where it left room:
 - **A used-up budget is left out also when a first call was made** and only the second did not fit ("any budget refusal").
 - **`paused` counts once for each pause and each session.** A press that meets the same pause again is neither a request nor a refusal. A request that was already under way is always a request.
 - **While the ledger cannot be told, that Worker's `paused` answers are not counted.** Nothing could write them.
+- *(Added at closure.)* **While generation is already paused, a malformed request is a press like any other.** It is answered `paused` before it is read, so it counts once for that pause. Otherwise a malformed request is never counted.
 
 ## 4. The count made by hand
 
@@ -131,15 +132,15 @@ Read as text from public copies; nothing of theirs was run. Revisions: [request-
 | gstack `review/gate-integrity` | The changed test is named in section 5. No exception is swallowed: each becomes a finding, or stops the Worker that met it |
 | tstack `full-stop` | Its guardrail only: never merge. It ends at the draft, for review |
 
-## 10. Accepted and merged (1 January 2027)
+## 10. Accepted, merged and closed (1 January 2027)
 
 | | |
 |---|---|
 | The independent review | `00edaae6`: **ACCEPT, for the implementation.** No blocking defect. Preserved unedited: [../request-count-review/REVIEW.md](../request-count-review/REVIEW.md) |
 | The merge | Pull request 209 at the accepted head `03b52857`, as `a59efe3f0445d7ee90536049a58cd001321d57f3`. **`main`'s tree is `458702f9`, the one that was reviewed and that CI had tested** |
-| CI | The pull request: 53066755212, passed on its only attempt. `main`: 53096956655, **running when this was written** |
+| CI | The pull request: 53066755212. `main`: 53096956655, with the ten-minute check that hosted AI stays off. **Each passed on its first and only attempt,** with the same counts: 2712 unit tests in `composer`, 123 of them `worker/pilot`; 2921 page tests; none failed |
 | Public Composer | Deployed by its usual path as `7377036d`. **The same Worker code and settings, and the same 29 files,** but for the identifiers that every build draws anew. Hosted AI off |
-| The pilot | Still `f64d0099`, off. Its settings, hostname, Access and gateway as before. **Nothing ran its Worker or its ledger.** What the ledger holds can be read only with the operator's sign-in, and was not |
+| The pilot | Still `f64d0099`, off. Its settings, hostname, Access and gateway as before. **Nothing ran its Worker or its ledger** from just before the merge until after `main`'s CI. What the ledger holds can be read only with the operator's sign-in, and was not |
 | Everything else | `af-site`, the exhibit and `regular-superhero`: the same versions, settings and hostnames. Credit unchanged |
 
 Evidence: [request-count-closure-evidence/](request-count-closure-evidence/).
@@ -164,5 +165,15 @@ Evidence: [request-count-closure-evidence/](request-count-closure-evidence/).
 | **What limits the money, whatever the count does** | Each call is reserved at the most it can cost before it is sent: at most 0.258048 USD for the present model. **Every limit binds as at any other time:** 4 USD a session and a person's day, 8 USD a participant, 8 USD a day, 30 USD the pilot, 18 calls a minute. 35 of the dearest calls would be 9.03 USD, so the day's 8 USD stops them first. A call whose cost is unproven still stops everyone at once |
 | **What is lost** | The outcome of one request in one session's count |
 | **It depends on the model** | Twice the model's time limit, and 30 seconds. **Claude Haiku 4.5: 120 s and 36 calls. Haiku 5.5: 210 s and 72. Sonnet 5.6: 270 s and 90.** Choosing another model changes it without a line of this code changing |
+
+**Copilot,** started by GitHub when the pull request left draft, made six comments after the merge. Each was tried on the merged code (`merge/copilot-claims.txt`). **All six describe what the code does. None lets anything be generated or spent that should not be.** They are left unanswered on the pull request.
+
+| | Known before |
+|---|---|
+| A benchmark is paused by a request that cannot be written down; an instance that could not tell refuses a benchmark too | Yes: N-3 and N-7, accepted with L-2 |
+| Naming a press at a pause that could not be counted adds nothing | Yes: N-2, corrected above |
+| Naming a lost count where counts cannot be written takes the whole reconciliation back, its money included. *Copilot calls this serious* | Yes: the review's section 6. **Nothing is lost:** the calls stay uncompared at what they were, and the same command without the name reconciles them |
+| **`watch` started without a sign-in ends at once and says so.** It waits for a new sign-in only once it has run | **No.** In the guide now. Not corrected in the code |
+| **A malformed request counts as a press while generation is already paused** | **No.** In section 3 now. Composer sends none. At most one request and one refusal for each pause, as for a press. Not corrected in the code |
 
 **Operational readiness is outstanding.** It needs the separately authorized deployment of the pilot, and there what section 6 lists. **Until then the tally sheet stays in use.**

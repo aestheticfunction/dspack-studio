@@ -1,0 +1,60 @@
+copilot-pull-request-reviewer[bot] COMMENTED 2027-01-01T05:59:49Z on 03b52857d68af23664ee65a0c9466c6ed6322aa0
+
+<!-- ccr-overview-v2 -->
+
+### 🟡 Changes recommended
+
+A critical transaction-boundary flaw allows failed accepted-request counting to roll back call resolutions, cost updates, and monetary findings.
+
+<details open>
+<summary><strong>6 open issues</strong></summary>
+
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/high-v2-light.png" alt="High severity" width="62" height="18" align="texttop"></picture> [Separate monetary reconciliation from count acceptance](https://github.com/aestheticfunction/dspack-studio/pull/209#discussion_r5114976944) · New
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Keep watch startup sign-in inside the retry loop](https://github.com/aestheticfunction/dspack-studio/pull/209#discussion_r5114976972) · New
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Prevent benchmark count failures from stopping generation](https://github.com/aestheticfunction/dspack-studio/pull/209#discussion_r5114976991) · New
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Persist recoverable state when paused-request counts fail](https://github.com/aestheticfunction/dspack-studio/pull/209#discussion_r5114977000) · New
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Validate paused requests before counting them](https://github.com/aestheticfunction/dspack-studio/pull/209#discussion_r5114977021) · New
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.svg"><img src="https://github.githubassets.com/static/images/icons/copilot-code-review/medium-v2-light.png" alt="Medium severity" width="62" height="18" align="texttop"></picture> [Retry benchmark reports without stopping benchmark requests](https://github.com/aestheticfunction/dspack-studio/pull/209#discussion_r5114977036) · New
+</details>
+
+<details>
+<summary><strong>What changed in this PR</strong></summary>
+
+Adds automatic request counting to Composer’s hosted-AI pilot, using the existing pause mechanism when busy or refused answers reach 10% across at least 20 requests. Deployment remains unauthorized.
+
+**Changes:**
+- Adds persistent session counts, stop-rule findings and lost-count recovery.
+- Adds operator monitoring and named reconciliation.
+- Extends tests, operational guidance and verification evidence.
+
+| File | Description |
+| ---- | ----------- |
+| docs/​repositioning/​d1-publication/​functional/​REQUEST-COUNT.md | Documents counting behavior, limits and verification. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​spending.txt | Records spending comparison results. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​spending.mjs | Compares spending against the earlier version. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​SHA256SUMS | Lists evidence checksums. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​session.txt | Records the counted session. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​session.mjs | Scripts the session comparison. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​session-before.txt | Records earlier-version behavior. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​rollback.txt | Records rollback results. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​rollback.mjs | Exercises ledger persistence across rollback. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​README.md | Explains the evidence bundle. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​local-verification.txt | Records broader local checks. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​controls.txt | Records negative-control results. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​before.mjs | Loads earlier sources for comparisons. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​before-worker.txt | Records baseline Worker test failures. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​before-script.txt | Records baseline operator test failures. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​after-worker.txt | Records updated Worker test results. |
+| docs/​repositioning/​d1-publication/​functional/​request-count-evidence/​after-script.txt | Records updated operator test results. |
+| docs/​repositioning/​d1-publication/​functional/​PILOT-A-OPERATIONS.md | Adds monitoring and recovery guidance. |
+| apps/​composer/​worker/​pilot/​worker.mjs | Registers requests and reports outcomes. |
+| apps/​composer/​worker/​pilot/​test/​pilot.test.mjs | Tests counting, pauses, recovery and privacy. |
+| apps/​composer/​worker/​pilot/​test/​controls.mjs | Adds counting and monitoring negative controls. |
+| apps/​composer/​worker/​pilot/​refusals.mjs | Broadens the pause explanation. |
+| apps/​composer/​worker/​pilot/​ledger.mjs | Persists counts and manages associated findings. |
+| apps/​composer/​worker/​pilot/​config.mjs | Defines stop-rule thresholds. |
+| apps/​composer/​scripts/​pilot-operator.mjs | Adds status polling and pause alerts. |
+| apps/​composer/​lib/​pilot-deploy.test.mjs | Tests operator monitoring and named recovery. |
+</details>
+
+<sub>Review effort: Balanced</sub>

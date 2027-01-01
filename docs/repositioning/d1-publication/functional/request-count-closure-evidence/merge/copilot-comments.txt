@@ -1,0 +1,18 @@
+5114976944 apps/composer/worker/pilot/ledger.mjs:484
+`acceptCounts()` runs inside the monetary reconciliation transaction. If counting an accepted `uncounted:P1` request fails, it also rolls back the preceding call resolutions, cost updates and monetary findings. Commit monetary reconciliation separately before accepting counts, so a failed count retains its finding without undoing monetary settlement.
+
+5114976972 apps/composer/scripts/pilot-operator.mjs:110
+For `watch`, this initial sign-in runs outside the monitoring loop's error handler. If `accessToken()` throws on startup, the command exits immediately rather than ringing the bell, retrying, and recovering after the operator signs in. Skip this eager sign-in for `watch`; its per-reading sign-in already runs inside the guarded loop.
+
+5114976991 apps/composer/worker/pilot/ledger.mjs:217
+If `asked()` cannot insert a benchmark's pending-request row, this fallback creates `uncounted:A1`, and the global `stopped()` check blocks subsequent generation. That violates the benchmark exemption for lost counts. Restrict this fallback's global findings to pilot sessions, as `tendCounts()` does, and report benchmark losses without pausing generation.
+
+5114977000 apps/composer/worker/pilot/ledger.mjs:253
+If this paused-request count fails, `record()` creates an `uncounted` finding but leaves no pending-request row to recover. Accepting that finding can then clear it without adding the lost request or refusal. Persist recoverable state for failed counts at admission, while preserving once-per-pause deduplication.
+
+5114977021 apps/composer/worker/pilot/ledger.mjs:253
+This counts a paused request before the Worker validates its body, so malformed requests can add a request and refusal despite their explicit exclusion. At 19 requests with one refusal, a malformed POST can therefore trigger `stop-rule:P1`. Defer the paused tally until request validation succeeds, while preserving the existing refusal response.
+
+5114977036 apps/composer/worker/pilot/worker.mjs:118
+If reporting a benchmark answer fails while other ledger calls remain usable, its entry stays in `untold` and this check blocks subsequent benchmark requests. That violates the benchmark exemption for lost counts and can interrupt a paid stage. Carry the originating session's purpose with pending reports and apply this local stop only to pilot losses, while still retrying benchmark reports.
+
