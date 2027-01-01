@@ -18,6 +18,8 @@
  * - L8  One tab: a project just made is not changed again behind the page, and Save a copy hands it over at the first press.
  * - L9  A project removed by keyboard, on a page that draws late: the focus goes to New project, and stays there.
  *       (L8 and L9 are the two defects that CI run 53082826924 found in this increment: section 11 of the record.)
+ * - L10 A project that was only opened, late or in another tab, has not changed: Save a copy hands it over at the first press.
+ * - L11 A project another tab did change is still not handed over as it was: a journey, a screen, a composition.
  * - M1  The same moment, journeys and compositions: one change is kept, and the tab whose change was not says so.
  * - M2  The same moment, an approval and an edit of the same draft: the approval stands, and the edit is not said to be kept.
  */
@@ -25,10 +27,11 @@ import type { Page } from "@playwright/test";
 import { SETTLE_MS } from "../apps/composer/app/web-locks";
 import { expect, test } from "./a2ui-version";
 import {
-  anotherTab, approvedOf, atTheSameMoment, draftsOf, editExample, exampleTitle, freeList, holdList, list, listIdle, names, openComposition, openJourney,
+  anotherTab, approvedOf, atTheSameMoment, copyExample, draftsOf, editExample, exampleTitle, freeList, holdList, list, listIdle, names, openComposition, openJourney,
   PROJECTS_KEY, refused, renameJourney, said, stoppable, toExample, toProjects, twoDrafts, WIDE, work, WORKSPACE,
 } from "./stale-writes";
-import { fixtureProject, newProject, start, storedFlows } from "./v5";
+import { download, openSave } from "./a6-3b";
+import { fixtureProject, newProject, start, storedFlows, storedScreens } from "./v5";
 import { confirmApproval, projectAction } from "./workspace";
 
 test.use({ channel: "chromium", actionTimeout: 15_000 });
@@ -289,6 +292,95 @@ test.describe("SW-1: one tab, and the list's turn", () => {
     expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
     await expect(page.getByTestId("save-copy-dialog")).toHaveCount(0);
     expect(await page.evaluate(() => (window as unknown as { __entry: string[] }).__entry.length), "its entry was written once, and not changed since").toBe(1);
+  });
+
+  const openedAt = async (page: Page, id: string) => (await list(page)).find((p) => p.id === id)!.lastOpenedAt as number;
+  const CHANGED_WORDS = "This project changed in another tab. This is the copy as it is now.";
+
+  test("L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press", async ({ page }) => {
+    await three(page);
+    const [one, two] = [await idOf(page, "One"), await idOf(page, "Two")];
+    await listIdle(page);
+    await rename(page, two, "Two, renamed");
+    // Driven in the page itself: Save a copy has read the project before this tab's own turn on the list, for the rename, has ended.
+    const order = await page.evaluate(
+      async ([key, id]) => {
+        const at = (t: string) => document.querySelector<HTMLElement>(`[data-testid="${t}"]`);
+        const until = async (t: string) => {
+          while (!at(t)) await new Promise((r) => setTimeout(r, 1));
+          return at(t)!;
+        };
+        const opened = () => (JSON.parse(localStorage.getItem(key!)!) as Array<{ id: string; lastOpenedAt: number }>).find((p) => p.id === id)!.lastOpenedAt;
+        const before = opened();
+        at(`project-open-${id}`)!.click();
+        (await until("project-context")).click();
+        (await until("project-export")).click();
+        await until("save-ready");
+        return { readyFirst: opened() === before, before };
+      },
+      [PROJECTS_KEY, one] as const,
+    );
+    await expect.poll(() => openedAt(page, one), { message: "when it was opened is recorded, late" }).toBeGreaterThan(order.before);
+    expect(order.readyFirst, "the copy was prepared before that: the case this test is about").toBe(true);
+    const file = await download(page);
+    expect(file.name).toBe("one.composerproject.json");
+    await expect(page.getByTestId("save-copy-dialog")).toHaveCount(0);
+  });
+
+  test("L10, in another tab: a project only opened there has not changed here", async ({ page, context }) => {
+    await page.setViewportSize(WIDE);
+    await start(page);
+    const id = await newProject(page, "Opened twice");
+    const b = await anotherTab(context);
+    await toProjects(b);
+    const before = await openedAt(page, id);
+    const dialog = await openSave(page, "chip");
+    await expect(dialog.getByTestId("save-ready")).toBeVisible();
+    await b.getByTestId(`project-open-${id}`).click();
+    await expect(b.getByTestId("build-frame")).toBeVisible();
+    await expect.poll(() => openedAt(page, id)).toBeGreaterThan(before);
+    expect((await download(page)).name).toBe("opened-twice.composerproject.json");
+  });
+
+  test("L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change", async ({ page, context }) => {
+    const id = await fixtureProject(page, "SW copied while changed");
+    const [alpha] = await twoDrafts(page, id);
+    const b = await anotherTab(context);
+    await b.getByTestId("nav-build").click();
+    let downloads = 0;
+    page.on("download", () => downloads++);
+    /** The other tab changes the project while this page's dialog is ready. Returns the copy the second press hands over. */
+    const during = async (change: () => Promise<unknown>) => {
+      const dialog = await openSave(page, "chip");
+      await expect(dialog.getByTestId("save-ready")).toBeVisible();
+      await change();
+      const had = downloads;
+      await page.getByTestId("save-confirm").click();
+      await expect(dialog.getByTestId("save-changed")).toHaveText(CHANGED_WORDS);
+      await expect(dialog.getByTestId("save-ready")).toBeVisible();
+      await page.waitForTimeout(500);
+      expect(downloads, "nothing is handed over at the press that found the change").toBe(had);
+      const { text } = await download(page);
+      await expect(dialog).toHaveCount(0);
+      return JSON.parse(text) as Record<string, any>;
+    };
+    const journeys = await during(async () => {
+      await renameJourney(b, "flow.states", "States, renamed in tab B");
+      await expect.poll(async () => (await storedFlows(page, id)).find((f) => f.id === "flow.states")!.name).toBe("States, renamed in tab B");
+    });
+    expect(JSON.stringify(journeys.flows)).toContain("States, renamed in tab B");
+    const screens = (await storedScreens(page, id)).length;
+    await during(async () => {
+      await copyExample(b, "ex.notification-preferences");
+      await expect.poll(async () => (await storedScreens(page, id)).length).toBe(screens + 1);
+    });
+    const compositions = await during(async () => {
+      await openComposition(b, alpha);
+      await toExample(b);
+      await editExample(b, "Renamed in tab B");
+      await expect.poll(async () => exampleTitle(await draftsOf(page, id), alpha)).toBe("Renamed in tab B");
+    });
+    expect(JSON.stringify(compositions.compositions)).toContain("Renamed in tab B");
   });
 
   for (const which of ["the only project", "one of three"] as const)
