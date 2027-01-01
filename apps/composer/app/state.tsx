@@ -1712,7 +1712,13 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
       // A local provider runs through the agent; without it, don't silently
       // fall back to a different provider — say so and stop.
       if (isLocalRef(input.modelRef) && !agentUp) {
-        setNotice("This model runs on your machine through the local agent, which isn’t running. Start it (pnpm --filter agent dev), or choose Hosted or Scripted in Settings.");
+        // H3: where the agent runs is known, and where its model runs is not: its address can be another computer's, and Ollama can pass a
+        // request on (DISCLOSURES.md, section 14). Said so in the redesigned interface; the public site's present one keeps its words.
+        setNotice(
+          process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+            ? "This model is reached through the local agent, which isn’t running. Start it (pnpm --filter agent dev), or choose Hosted or Scripted in Settings."
+            : "This model runs on your machine through the local agent, which isn’t running. Start it (pnpm --filter agent dev), or choose Hosted or Scripted in Settings.",
+        );
         return "not-run";
       }
       // Only a completed, passing turn can seed a refinement (#43).
