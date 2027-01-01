@@ -1,0 +1,6 @@
+public Composer's version 81e43325 against 584f59cc, every field: 35 and 35
+   .id '81e43325-0b58-41b9-b62f-d87e168427e5' -> '584f59cc-29cc-4fe8-a469-d8e3e1a80696'
+   .metadata.created_on '2026-12-30T00:31:33.190497Z' -> '2026-12-31T20:09:47.704225Z'
+   .number 825 -> 827
+fields of the settings now: {'placement': {}, 'compatibility_date': '2026-08-08', 'compatibility_flags': ['nodejs_compat'], 'usage_model': 'standard', 'tags': [], 'tail_consumers': [], 'logpush': False, 'observability': {'enabled': True, 'head_sampling_rate': 1, 'redact_query_string': False, 'logs': {'enabled': True, 'head_sampling_rate': 1, 'persist': True, 'invocation_logs': True}, 'traces': {'enabled': False, 'persist': True, 'head_sampling_rate': 1}}, 'annotations': {'workers/triggered_by': 'version_upload'}, 'bindings': '...'}
+The digest before the merge, ce8fda79f04a, is of the same settings with one label: the newest upload was then 826, a branch build of 30 December, and Cloudflare reports its branch name there. Recomputed with that label: ce8fda79f04a

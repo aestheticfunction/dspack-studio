@@ -1,0 +1,25 @@
+(node:30796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1. The version before the count: a session, spending, and a shutdown on record
+   tables: acts, calls, facts, findings, people, sessions
+2. This version is deployed over it
+   tables: acts, calls, counts, facts, findings, people, sessions, unanswered
+   new: counts (0 rows), unanswered (0 rows)
+   every earlier table, row for row, is the same: true
+3. A session reaches the stop rule on it
+   status: {"on":true,"paused":true,"findings":["stop-rule:P1"],"P1":[{"state":"closed","requests":0,"refused":0},{"state":"open","requests":20,"refused":2}]}
+4. Back to the version before the count, while it is still on: the worst case, since `close` comes first
+   a request: paused
+   status: {"on":true,"paused":true,"findings":["stop-rule:P1"],"P1":[{"state":"closed"},{"state":"open"}]}
+   reconcile, naming it: {"matched":19,"resolved":0,"waiting":0,"findings":["stop-rule:P1"],"paused":true}
+   a request: paused
+5. The same rollback in the operator's order: this version, `close`, then the earlier one
+   status: {"on":true,"paused":true,"findings":["stop-rule:P1"],"P1":[{"state":"closed","requests":0,"refused":0},{"state":"open","requests":20,"refused":2}]}
+   a request: session-closed
+   open: {"refused":"shut-down"}
+6. This version again, uploaded now: the count and the finding are still there, and only the name clears it
+   status: {"on":true,"paused":true,"findings":["stop-rule:P1"],"P1":[{"state":"closed","requests":0,"refused":0},{"state":"closed","requests":20,"refused":2}]}
+   open: {"refused":"paused"}
+   reconcile, naming it: {"matched":0,"resolved":0,"waiting":0,"findings":[],"paused":false}
+   open: 200
+   a request: 200

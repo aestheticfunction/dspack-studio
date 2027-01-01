@@ -1,0 +1,2 @@
+Copilot 2026-12-31T20:16:46Z apps/composer/scripts/check-pilot-deploy.mjs:102
+If the hostname is disconnected between the two GETs, the service-filtered read returns an empty list, but this loop reports no problem and the check succeeds using the stale first read. Disabling the hostname or moving it to staging between reads also passes. Require the second list to contain exactly the enabled production pilot hostname with previews off before reporting success.

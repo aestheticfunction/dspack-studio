@@ -1,0 +1,9 @@
+200 /
+200 /404
+200 /index.txt
+production build id kN2OdLzOnkeTzOyLveJjL ; local WU36CGlIeXKaK9ANi8oAt
+not served (local names production does not have):
+404 /_next/static/chunks/app/layout-693c02f655d34e93.js
+404 /_next/static/chunks/app/page-505a8ca3879b01b0.js
+404 /_next/static/chunks/main-app-14f7b0750c1523c1.js
+files mirrored: 29

@@ -1,0 +1,3 @@
+2026-12-31T00:00:00Z to 2026-12-31T16:00:00Z: requests that ran the pilot's Worker: 157
+2026-12-31T00:00:00Z to 2026-12-31T16:00:00Z: requests that ran the pilot's ledger: 56
+2026-12-31T00:00:00Z to 2026-12-31T16:00:00Z: requests that ran for comparison, public Composer's Worker, which this closure asked itself: 40

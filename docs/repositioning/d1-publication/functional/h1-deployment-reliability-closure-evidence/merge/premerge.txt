@@ -1,0 +1,12 @@
+checked (UTC): 2026-12-31T20:07:33Z
+main by the API: eb54539abe716ba6c91cbd01fe244c863b5e160f
+pull request head, base, draft, state: a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e	eb54539abe716ba6c91cbd01fe244c863b5e160f	false	clean
+head's tree: c491951c9378636e2110f7f1709463f2562d2c6b
+a merge into main would give: c491951c9378636e2110f7f1709463f2562d2c6b
+CI 53001555643 attempt 1 a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e success
+  test success
+  protocol-p0 success
+  production-hosted-ai-off skipped
+runs of this head: 1
+independent review eb81fb76: parent a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e; **ACCEPT, for the implementation only.** No blocking finding. Eight nonblocking findings (section 4), none of which needs a change to the candidate before it is merged.
+reviews 0, review comments 0, comments 0

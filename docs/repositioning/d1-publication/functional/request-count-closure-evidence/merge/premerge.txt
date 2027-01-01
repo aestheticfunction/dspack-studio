@@ -1,0 +1,14 @@
+checked (UTC): 2027-01-01T05:51:51Z
+main by the API: 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4
+pull request head, base, draft, state: 03b52857d68af23664ee65a0c9466c6ed6322aa0	725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4	false	clean
+head's tree: 458702f90c52501379f9e0621eba064df595eebb
+a merge into main would give: 458702f90c52501379f9e0621eba064df595eebb
+what CI tested, 66a1cc12: 458702f90c52501379f9e0621eba064df595eebb
+CI 53066755212 attempt 1 03b52857d68af23664ee65a0c9466c6ed6322aa0 success
+  test success
+  protocol-p0 success
+  production-hosted-ai-off skipped
+runs of this head: 1
+independent review 00edaae6: parent 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4; **Implementation: ACCEPT.** No blocking defect was found. **Two t
+  47 of 47 checksums verify from a clean extract; it adds 48 files, all in its own folder; signature verified
+reviews 0, review comments 0, comments 0

@@ -1,0 +1,34 @@
+# the public Worker (worker/index.mjs)
+   modules: worker/blocks-beta.mjs, worker/index.mjs, worker/operator-log.mjs, worker/propose.mjs
+ok   its bundle is byte for byte the one at 725d84a6  [991a8c470b057c64 991a8c470b057c64]
+ok   it contains nothing of the pilot  [4 modules]
+# the pilot Worker (worker/pilot/index.mjs)
+   modules: worker/blocks-beta.mjs, worker/operator-log.mjs, worker/pilot/access.mjs, worker/pilot/config.mjs, worker/pilot/cost.mjs, worker/pilot/index.mjs, worker/pilot/ledger.mjs, worker/pilot/operator.mjs, worker/pilot/refusals.mjs, worker/pilot/worker.mjs, worker/propose.mjs
+ok   its bundle differs, as it must  [a392558054636e41 464581b658726ef6]
+ok   the same modules as before, no new one  [11 modules]
+# the diff's reach
+ok   the checkout is the candidate  [03b52857d68af23664ee65a0c9466c6ed6322aa0]
+ok   every changed file is one the assignment names  [26 files changed; outside: none]
+ok   unchanged: .github  [no difference]
+ok   unchanged: wrangler.jsonc  [no difference]
+ok   unchanged: wrangler.composer-pilot.jsonc  [no difference]
+ok   unchanged: wrangler.composer-experimental.jsonc  [no difference]
+ok   unchanged: wrangler.exhibit.jsonc  [no difference]
+ok   unchanged: apps/composer/app  [no difference]
+ok   unchanged: apps/composer/experimental  [no difference]
+ok   unchanged: apps/composer/worker/propose.mjs  [no difference]
+ok   unchanged: apps/composer/worker/index.mjs  [no difference]
+ok   unchanged: apps/composer/scripts/check-pilot-deploy.mjs  [no difference]
+ok   unchanged: apps/composer/scripts/verify-hosted-ai-off.mjs  [no difference]
+ok   unchanged: packages  [no difference]
+ok   unchanged: e2e  [no difference]
+ok   unchanged: package.json  [no difference]
+ok   unchanged: pnpm-lock.yaml  [no difference]
+ok   unchanged: apps/composer/package.json  [no difference]
+ok   unchanged: docs/repositioning/d1-publication/functional/A6-DECISIONS.md  [no difference]
+ok   unchanged: docs/repositioning/d1-publication/functional/ROADMAP.md  [no difference]
+   the pilot's migrations, as configured: { "tag": "v1", "new_sqlite_classes": ["PilotLedger"
+ok   one migration, the ledger's class, as before: no new class, so Cloudflare asks for none  [v1 only]
+ok   the operations guide changes in sections 3 to 5 only  [## 3. The operator's commands | ## 4. One session | ## 5. When generation pauses]
+
+0 failed

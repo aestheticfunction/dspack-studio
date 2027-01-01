@@ -1,0 +1,24 @@
+1. Naming a lost count on a ledger that cannot write counts takes that reconciliation's money back with it
+   naming it: 500
+   calls not yet compared: 1
+   the same without the name: {"matched":1,"resolved":0,"waiting":0,"findings":["uncounted:P1"],"paused":true}
+   calls not yet compared: 0
+2. `watch` started without a sign-in
+   it: ends at once, and says: no sign-in
+3. A benchmark request that cannot be written down
+   answer: paused
+   status: {"paused":true,"findings":["uncounted:A1"],"requests":0,"refused":0}
+4. A press at a pause whose count cannot be written, then named on a mended version
+   before: {"paused":true,"findings":["uncounted:P1"],"requests":1,"refused":0}
+   after: {"paused":false,"findings":[],"requests":1,"refused":0}
+5. A malformed request
+   not paused, answer: invalid-request
+   status: {"paused":false,"findings":[],"requests":19,"refused":1}
+   paused already, by the other person's unclear call: {"paused":true,"findings":[],"requests":19,"refused":1}
+   malformed now, answer: paused
+   status: {"paused":true,"findings":["stop-rule:P1"],"requests":20,"refused":2}
+   again, answer: paused
+   status: {"paused":true,"findings":["stop-rule:P1"],"requests":20,"refused":2}
+6. An instance that could not tell the ledger of a benchmark's answer
+   answers: [200,"paused"]
+   status: {"paused":false,"findings":[],"requests":0,"refused":0}

@@ -1537,4 +1537,12 @@ Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HA
 
 ### 7.77 H1: the pilot's deployment made reliable
 
-31 December 2026, increment 1. The pilot's configuration no longer names its hostname, so a deployment no longer asks for a right that its token does not have. The hostname is read at Cloudflare before and after instead, and anything but exactly the pilot's is refused. **Verified locally; awaiting CI and independent review. No deployment made or authorized.** Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md).
+31 December 2026, increment 1. The pilot's configuration no longer names its hostname, so a deployment no longer asks for a right that its token does not have. The hostname is read at Cloudflare before and after instead, and anything but exactly the pilot's is refused. Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md).
+
+**The same day: independently accepted, merged as `725d84a6`, `main`'s CI passed, closed.** Public Composer redeployed with the same code and settings; the pilot untouched and off. **Outstanding: the live verification, at the next deployment of the pilot, which is not authorized.** The owner's three security settings are made ([O1-CREDENTIAL-HARDENING.md](O1-CREDENTIAL-HARDENING.md), section 6). **Increments 2 to 5 are not begun.** Next: the owner's decision.
+
+### 7.78 H4: the pilot counts its requests, and pauses itself
+
+1 January 2027, increment 2. The ledger counts each session's requests and pauses generation when 1 in 10 of at least 20 was busy or refused; only the operator resumes it. A count that is lost pauses it too. Record: [REQUEST-COUNT.md](REQUEST-COUNT.md).
+
+**The same day: independently accepted, merged as `a59efe3f`, `main`'s CI passed, closed as an implementation.** Public Composer redeployed with the same code and files; the pilot untouched and off. **Outstanding: operational readiness, with the live verification at the next deployment of the pilot, which is not authorized.** Until then the tally sheet stays in use. **To be looked at again with the final model and budgets:** how long a lost count may go unseen ([A6-DECISIONS.md](A6-DECISIONS.md), section 59).

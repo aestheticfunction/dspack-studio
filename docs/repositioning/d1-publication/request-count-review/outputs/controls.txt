@@ -1,0 +1,110 @@
+caught  the rule records no finding  (rule.mjs: 34 checks fail)
+          paused, one finding
+          P1 and P2, through a and through b
+          the page is told
+          ... and 31 more
+caught  one in ten becomes more than one in ten  (rule.mjs: 31 checks fail)
+          P1's count
+          paused, one finding
+          P1 and P2, through a and through b
+          ... and 28 more
+caught  no minimum of twenty  (rule.mjs: 24 checks fail)
+          P1's count
+          not paused, no finding
+          the next minute, P2 is answered
+          ... and 21 more
+caught  every press while paused is counted  (rule.mjs: 7 checks fail)
+          P1: the failed one and one refusal
+          P2: one
+          P1: the failed one and one refusal
+          ... and 4 more
+caught  a used-up budget counts as a request  (rule.mjs: 2 checks fail)
+          not counted
+          not counted either, and nothing left written down
+caught  the minute's limit is not counted as refused  (rule.mjs: 44 checks fail)
+          P1's count
+          at nineteen
+          P1's count
+          ... and 41 more
+caught  any name clears a count's finding  (rule.mjs: 9 checks fail)
+          naming ["all"] clears nothing
+          naming ["stop-rule"] clears nothing
+          naming ["stop-rule:"] clears nothing
+          ... and 6 more
+caught  a benchmark session is paused by the rule  (rule.mjs: 2 checks fail)
+          counted, the rule shown as met, nothing paused
+          and it goes on
+caught  after a failed write the request is not marked as lost at once  (failures.mjs: 17 checks fail)
+          at once, with no time passing: paused, and the operator is shown why
+          twelve attempts at once, both people, both instances: all refused
+          a new session
+          ... and 14 more
+MISSED  a request that was not written down is sent all the same (the Worker's check alone)  (failures.mjs: 0 checks fail)
+caught  a request that was not written down is sent all the same (both lines)  (failures.mjs: 7 checks fail)
+          money is still reconciled: both calls match the gateway's log
+          mended, and still paused: only the names clear it
+          and then paused
+          ... and 4 more
+caught  a ledger that cannot record the finding does not stop  (failures.mjs: 5 checks fail)
+          nobody generates after it: refused, or an error, and no call
+          status: paused, with nothing listed, and the request shown as uncounted
+          the pause is not only in memory: after the ledger starts afresh it is still paused
+          ... and 2 more
+caught  a failing count is not kept apart from what records a shutdown  (failures.mjs: 5 checks fail)
+          nobody generates after it: refused, or an error, and no call
+          status: paused, with nothing listed, and the request shown as uncounted
+          the pause is not only in memory: after the ledger starts afresh it is still paused
+          ... and 2 more
+caught  an instance that could not tell the ledger lets the next request in  (gap.mjs: 5 checks fail)
+          b refuses both people at once
+          b tried to tell again each time, and asked the ledger nothing else
+          no call was made for them, and they are not counted
+          ... and 2 more
+caught  a request past its time is not found  (gap.mjs: 9 checks fail)
+          at its time, with no help from b: refused through a, for everyone
+          the operator sees why
+          naming it counts the lost one as one more request, refused
+          ... and 6 more
+caught  a request is counted each time it is told  (gap.mjs: 16 checks fail)
+          the ledger still holds it as under way, due two minutes after it was asked
+          the operator sees why
+          naming it counts the lost one as one more request, refused
+          ... and 13 more
+caught  a request's time is five minutes, not two  (gap.mjs: 8 checks fail)
+          the ledger still holds it as under way, due two minutes after it was asked
+          half a second before the lost request's time: the limit, not yet the pause
+          calls started from the lost request to the pause, its own included
+          ... and 5 more
+caught  the rule's finding is not among the findings an earlier version stops for  (rollback.mjs: 8 checks fail)
+          the rule is met
+          the earlier version refuses both people
+          its status says paused, and lists the finding it does not know
+          ... and 5 more
+caught  a lost count pauses nothing, so nothing waits for the candidate's return  (rollback.mjs: 3 checks fail)
+          the candidate again: found at its first look, and paused until named
+          found
+          the earlier version is paused by it and cannot clear it
+caught  a benchmark's lost count pauses like a pilot's  (benchmark.mjs: 12 checks fail)
+          not paused, no finding, shown as uncounted
+          and generation goes on, each further answer uncounted too
+          mended: counting resumes
+          ... and 9 more
+caught  one price is a nanodollar higher  (spend.mjs: 19 checks fail)
+          three calls settled at their cost  (calls in the ledger: 3; 2558 characters compared)
+          a parse retry  (calls in the ledger: 2; 1809 characters compared)
+          a model that declines  (calls in the ledger: 1; 1357 characters compared)
+          ... and 16 more
+caught  nineteen calls a minute  (spend.mjs: 1 checks fail)
+          eighteen calls a minute, two people  (calls in the ledger: 20; 12950 characters compared)
+caught  nineteen calls a minute, seen in the gap as well  (gap.mjs: 5 checks fail)
+          the minute's limit holds in the gap: an eighteenth after the lost one is refused
+          and again in the second minute
+          calls started from the lost request to the pause, its own included
+          ... and 2 more
+caught  the row is deleted outside the count's transaction  (pending.mjs: 5 checks fail)
+          the count that met the rule is not kept without its finding: nineteen still, the request uncounted, and paused for that
+          named: the lost one is taken as refused, which meets the rule; that is the next finding
+          naming the finding on a ledger that cannot count: an error
+          ... and 2 more
+
+24 controls, 1 missed

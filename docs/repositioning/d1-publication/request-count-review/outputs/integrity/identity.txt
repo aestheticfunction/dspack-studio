@@ -1,0 +1,27 @@
+# Identities, read on 1 January 2027 (UTC)
+candidate (this clone, origin/claude/inspiring-mccarthy-3b7v4g): 03b52857d68af23664ee65a0c9466c6ed6322aa0
+its tree: 458702f90c52501379f9e0621eba064df595eebb   its parents: 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4 
+baseline (origin/main): 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4
+merge base of the two: 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4
+commits from baseline to candidate: 1
+files changed: 26    26 files changed, 2952 insertions(+), 26 deletions(-)
+outside docs/: 8 files
+   apps/composer/lib/pilot-deploy.test.mjs        |  99 +++++
+   apps/composer/scripts/pilot-operator.mjs       |  49 ++-
+   apps/composer/worker/pilot/config.mjs          |   3 +
+   apps/composer/worker/pilot/ledger.mjs          | 137 ++++++-
+   apps/composer/worker/pilot/refusals.mjs        |   2 +-
+   apps/composer/worker/pilot/test/controls.mjs   |  86 ++++-
+   apps/composer/worker/pilot/test/pilot.test.mjs | 506 ++++++++++++++++++++++++-
+   apps/composer/worker/pilot/worker.mjs          |  35 +-
+   8 files changed, 893 insertions(+), 24 deletions(-)
+
+the assignment and the plan: d9eaf13c9d68ba3ab2403b3f4a2281b27879d822 (origin/claude/intelligent-ramanujan-27ueah)
+  100644 blob 4322407ba2589987b869e6585bafc669019750ab	docs/repositioning/d1-publication/release/PLAN.md
+  100644 blob e530104bab17f50ea177cf50d2665611b5ab2170	docs/repositioning/d1-publication/release/PROMPT-H4.md
+
+pull request 209, from GitHub:
+  state open  draft true  merged false  commits 1  changed files 26  +2952 -26
+  head claude/inspiring-mccarthy-3b7v4g 03b52857d68af23664ee65a0c9466c6ed6322aa0
+  base main 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4
+  commit signature verified: true

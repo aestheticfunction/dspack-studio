@@ -1,0 +1,96 @@
+# CI for the candidate 03b52857, and main's run for comparison. Read from GitHub by GET on 1 January 2027 (UTC).
+
+## Run 53066755212 (api/run-53066755212.json)
+event pull_request  status completed  conclusion success  attempt 1  run number 685
+head 03b52857d68af23664ee65a0c9466c6ed6322aa0  branch claude/inspiring-mccarthy-3b7v4g
+workflow .github/workflows/ci.yml
+started 2027-01-01T01:06:36Z  updated 2027-01-01T03:39:31Z
+pull request 209: head 03b52857d68af23664ee65a0c9466c6ed6322aa0, base 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4
+previous attempt: null
+attempt 2: GitHub answers 404 (there is none)
+runs GitHub lists for head 03b52857: 1 (this one)
+
+## Its jobs (api/run-53066755212-jobs.json)
+164324521909  test  success  attempt 1  head 03b52857d68a  2027-01-01T01:06:41Z to 2027-01-01T03:39:30Z  steps 31, not passed or skipped: 0
+164324522279  protocol-p0  success  attempt 1  head 03b52857d68a  2027-01-01T01:06:41Z to 2027-01-01T01:12:31Z  steps 14, not passed or skipped: 0
+164324523769  production-hosted-ai-off  skipped  attempt 1  head 03b52857d68a  2027-01-01T01:06:37Z to 2027-01-01T01:06:37Z  steps 0, not passed or skipped: 0
+
+## The steps of test
+  1  success  Set up job
+  2  success  Run actions/checkout@v4
+  3  success  Run pnpm/action-setup@v4
+  4  success  Run actions/setup-node@v4
+  5  success  Frozen-lockfile install
+  6  success  Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces
+  7  success  Contract copies match the authoritative dspack main (sync check)
+  8  success  Astryx vocabulary drift check (report-only, local CLI)
+  9  success  Unit tests
+  10  success  Deploy tool rehearsal (the pilot's configuration against a local stand-in; deploys nothing)
+  11  success  Type checks
+  12  success  Static export (the deploy artifact)
+  13  success  Cache Playwright browsers
+  14  success  Install Playwright chromium
+  15  success  S3 interop (the independent agent against the local authority)
+  16  success  Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)
+  17  success  Composer static export (the agent-mode suite's artifact)
+  18  success  Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)
+  19  success  Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)
+  20  success  Composer experimental export (interface blocks; the beta's artifact, never production's)
+  21  success  Playwright (composer experimental — interface blocks behind the build flag)
+  22  success  Composer local-only export (the local demonstration's artifact, never deployed)
+  23  success  Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+  24  success  Playwright (the local demonstration — the connected workspace against the local runner)
+  25  success  Playwright (composer experimental and local-only builds against the real local agent)
+  26  skipped  Upload what the failing page tests wrote
+  49  success  Post Cache Playwright browsers
+  50  success  Post Run actions/setup-node@v4
+  51  success  Post Run pnpm/action-setup@v4
+  52  success  Post Run actions/checkout@v4
+  53  success  Complete job
+
+## Check runs on the commit (api/check-runs-03b52857.json)
+production-hosted-ai-off  completed  skipped  app github-actions  head 03b52857d68a
+protocol-p0  completed  success  app github-actions  head 03b52857d68a
+test  completed  success  app github-actions  head 03b52857d68a
+
+## What it checked out (logs/run-53066755212-test.log)
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +66a1cc12b50c51729af6a94a2a233a88c99810de:refs/remotes/pull/209/merge
+##[group]Checking out the ref
+HEAD is now at 66a1cc1 Merge 03b52857d68af23664ee65a0c9466c6ed6322aa0 into 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4
+commit 66a1cc12b50c51729af6a94a2a233a88c99810de: tree 458702f90c52501379f9e0621eba064df595eebb, parents 725d84a6 and 03b52857 (GitHub, git/commits)
+commit 03b52857d68af23664ee65a0c9466c6ed6322aa0: tree 458702f90c52501379f9e0621eba064df595eebb, parent 725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4 (this clone)
+
+## Totals, from each job's log (the runner's own closing lines)
+== main-run-53030651338-test.log
+apps/composer test:  ✓ worker/pilot/test/pilot.test.mjs (67 tests)
+apps/composer test:  ✓ lib/pilot-deploy.test.mjs (72 tests)
+apps/composer test:  ✓ lib/hosted-ai-safety.test.mjs (28 tests)
+apps/composer test:  ✓ worker/pilot/test/cost.test.mjs (24 tests)
+apps/composer test:  Test Files  130 passed | 1 skipped (131)
+apps/composer test:       Tests  2676 passed | 4 skipped (2680)
+  4 skipped
+  111 passed (1.6m)
+  294 passed (12.1m)
+  91 passed (2.7m)
+  5 skipped
+  2318 passed (1.8h)
+  97 passed (7.2m)
+  10 passed (54.7s)
+== run-53066755212-test.log
+apps/composer test:  ✓ lib/pilot-deploy.test.mjs (76 tests)
+apps/composer test:  ✓ worker/pilot/test/pilot.test.mjs (99 tests)
+apps/composer test:  ✓ lib/hosted-ai-safety.test.mjs (28 tests)
+apps/composer test:  ✓ worker/pilot/test/cost.test.mjs (24 tests)
+apps/composer test:  Test Files  130 passed | 1 skipped (131)
+apps/composer test:       Tests  2712 passed | 4 skipped (2716)
+  4 skipped
+  111 passed (1.8m)
+  294 passed (12.6m)
+  91 passed (2.9m)
+  5 skipped
+  2318 passed (1.9h)
+  97 passed (7.8m)
+  10 passed (58.6s)
+
+page tests passed, candidate: 111 + 294 + 91 + 2318 + 97 + 10 = 2921
+lines naming a flaky or failed page test in the candidate's log: 0

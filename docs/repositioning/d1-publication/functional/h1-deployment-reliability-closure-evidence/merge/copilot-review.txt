@@ -1,0 +1,402 @@
+copilot-pull-request-reviewer[bot] COMMENTED 2026-12-31T20:16:46Z on a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e
+
+
+### 🟡 Changes recommended
+
+The deployment check can falsely succeed using stale data when the hostname is disconnected, disabled, or moved to staging between reads because the second response is not validated.
+
+
+1 open issue
+
+-  [Revalidate the pilot hostname on the second read](https://github.com/aestheticfunction/dspack-studio/pull/208#discussion_r5112452624) · New
+
+
+
+What changed in this PR
+
+This PR improves Composer pilot deployment reliability by leaving its manually connected hostname unchanged and checking its configuration around deployment. It also preserves earlier readiness reviews and operational evidence; no deployment is authorized.
+
+**Changes:**
+- Removes hostname management from the pilot’s Wrangler configuration.
+- Adds hostname verification and a credential-free deployment rehearsal in CI.
+- Archives provisioning, rehearsal, benchmark, and readiness evidence.
+
+| File | Description |
+| ---- | ----------- |
+| wrangler.composer-pilot.jsonc | Stops redeclaring the hostname. |
+| docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​SHA256SUMS | Assessment evidence checksums. |
+| docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​run.sh | Local deployment probe. |
+| docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​README.md | Assessment evidence index. |
+| docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​ceiling-rerun.txt | Records ceiling-resume behavior. |
+| docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​ceiling-rerun.test.ts | Probes ceiling-resume behavior. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​tools/​versions.sh | Reads deployed version settings. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​tools/​cfget.sh | Read-only Cloudflare helper. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​stop-rule/​tally-sheet.html | Facilitator request tally. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​stop-rule/​drill-attempt-3.txt | Third shutdown drill record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​stop-rule/​drill-attempt-2.txt | Second shutdown drill record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​stop-rule/​drill-attempt-1.txt | First shutdown drill record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row9c.txt | Shutdown persistence after rollback. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row9b.txt | Switch-off version record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row9a.txt | Pre-shutdown session record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row8b-owner.txt | Operator session closure. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row8b-cloudflare.txt | Cloudflare version snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row8a.txt | New enabled version record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row7.txt | Rollback remains shut down. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row6.txt | Disabled version observations. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row5-cloudflare.txt | Version after operator shutdown. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row4-5.txt | Closure and reopening refusal. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row3.txt | Session-opening observations. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row2.txt | Enabled version snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row10b.txt | Empty reconciliation result. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row10a.txt | Final shutdown verification. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row1.txt | Initial disabled version. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​row1-owner.txt | Initial operator status. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​rows/​00-pre-pilot.txt | Pre-rehearsal infrastructure snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​README.md | Rehearsal evidence index. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​prod-mirror-log.txt | Public asset retrieval record. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​prod-hosted-ai.txt | Public hosted-AI-off check. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​prod-check-default.txt | Public artifact isolation check. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​not-served.txt | Experimental marker absence. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​mirror-vs-before.txt | Public assets remain unchanged. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​infrastructure.txt | Post-rehearsal infrastructure snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​cf.txt | Public deployment history. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​authority.txt | Authority isolation snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​final/​tokens.txt | Token permission snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​final/​live-version-and-settings.txt | Final pilot configuration. |
+| docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​final/​infrastructure.txt | Final infrastructure state. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​tools/​settings-check.sh | Reads pilot configuration. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​tools/​cfget.sh | Read-only Cloudflare helper. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​run/​run.txt | Original failed deployment record. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​README.md | Provisioning evidence index. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​prod-mirror-log.txt | Public asset retrieval record. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​prod-hosted-ai.txt | Public hosted-AI-off check. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​prod-check-default.txt | Public artifact isolation check. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​not-served.txt | Experimental marker absence. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​mirror-vs-before.txt | Public assets remain unchanged. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​infrastructure.txt | Post-provisioning infrastructure snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​cf.txt | Public deployment history. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​authority.txt | Authority isolation snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​pilot/​versions.txt | Provisioned version history. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​pilot/​signed-in.json | Authenticated pilot observations. |
+| docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​pilot/​live-version-and-settings.txt | Provisioned pilot configuration. |
+| docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​SHA256SUMS | Reliability evidence checksums. |
+| docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​README.md | Reliability evidence index. |
+| docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​after-run.txt | Deployment rehearsal results. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​units.py | Extracts unit-test counts. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​strict.py | Compares normalized build artifacts. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​manifests.sh | Checks evidence manifests. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​main-ci.sh | Collects main CI records. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​loader-names.cjs | Compares loader variable bindings. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​ci_row.py | Summarizes CI logs. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​cf.sh | Reads public Worker versions. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​build-three.sh | Reproduces three artifact variants. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​authority.sh | Reads authority infrastructure. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​README.md | Readiness closure evidence index. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​version-settings.txt | Before-and-after Worker settings. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-mirror-log.txt | Post-merge asset retrieval. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-mirror-log-final.txt | Final asset retrieval. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-hosted-ai.txt | Post-merge hosted-AI-off check. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-hosted-ai-final.txt | Final hosted-AI-off check. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-check-default.txt | Post-merge artifact isolation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-check-default-final.txt | Final artifact isolation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​not-served.txt | Post-merge marker absence. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​not-served-final.txt | Final marker absence. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​mirror-vs-before.txt | Asset changes across merge. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​mirror-vs-before-final.txt | Assets stable after CI. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​infrastructure.txt | Post-merge infrastructure snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​infrastructure-final.txt | Final infrastructure snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​first-read-after-25-seconds/​prod-mirror-log.txt | Initial asset availability. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​first-read-after-25-seconds/​mirror-vs-before.txt | Initial asset comparison. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​prod-mirror-log.txt | Baseline asset retrieval. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​prod-hosted-ai.txt | Baseline hosted-AI-off check. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​prod-check-default.txt | Baseline artifact isolation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​not-served.txt | Baseline marker absence. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​mirror-vs-before.txt | Baseline asset stability. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​infrastructure.txt | Baseline infrastructure snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​authority.txt | Baseline authority isolation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​authority.txt | Post-merge authority isolation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​authority-final.txt | Final authority isolation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​preserved/​review-preserved.txt | Confirms review preservation. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​preserved/​checked.txt | Documents archive redactions. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​post-merge/​workflows.txt | Registered workflow snapshot. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​post-merge/​pull-request.json | Historical merged PR state. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​merge/​ready.json | Historical draft-state change. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​merge/​merge.txt | Historical acceptance and merge record. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​merge/​merge.json | Historical merge response. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​served-before-against-after.txt | Accounts for served asset differences. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​public-worker-before-after.txt | Compares public Worker behavior. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​local-merge-against-accepted.txt | Compares local-only artifacts. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​loader-names.txt | Loader comparison controls. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​experimental-merge-against-accepted.txt | Compares experimental artifacts. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​default-merge-against-main.txt | Compares merged default artifact. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​default-merge-against-accepted.txt | Confirms accepted artifact equivalence. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​default-accepted-against-main.txt | Compares accepted default artifact. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​builds.txt | Build and guard results. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​isolation/​account-controls.txt | Artifact comparison negative controls. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​identities.txt | Historical commits and run identities. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​pr/​run-52601665076-attempt-1-counts.txt | Historical PR test counts. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​run.txt | Historical main CI result. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​run-52646148580-attempt-1-counts.txt | Historical main test counts. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​jobs.tsv | Historical CI job results. |
+| docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​check-runs.txt | Historical check results. |
+| docs/​repositioning/​d1-publication/​functional/​A7-BENCHMARK-ADDENDUM.md | Records deferred benchmark requirements. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​restore/​restore.config.ts | Archived restore probe configuration. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​rv.config.ts | Archived interaction probe configuration. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​rv-run.sh | Captures interaction probe runs. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​rv-q2-scroll-probe.spec.ts | Observes delayed focus and scrolling. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​nc-patch.py | Creates interaction negative controls. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​nc-build.sh | Builds interaction negative controls. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​wrap.mjs | Synthetic pilot runtime wrapper. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​smoke.mjs | Pilot harness smoke probe. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​runtime-metadata.mjs | Probes local version timestamps. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​prod-compare.py | Compares served asset checksums. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​compare-artifacts.py | Compares static exports. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​classify-diff.py | Classifies historical changed paths. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​check-manifests.sh | Checks archived evidence manifests. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​build-candidate.sh | Reproduces historical candidate builds. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​build-candidate-at-mains-folder.sh | Controls build-directory differences. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​sheet.config.mts | Offline rating-sheet test configuration. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​sheet-offline.spec.ts | Checks offline rating-sheet behavior. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​ratings.py | Generates rating validation fixtures. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​no-network.mjs | Blocks probe network access. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​rv-natural-rounds.tally.txt | Concurrent restore totals. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​raw-lock-probe.txt | Cross-tab lock control results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​probe-faults.txt | Documents corrected probe errors. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​opening-spec-cand.txt | Restore-opening test results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​INDEX.txt | Restore evidence index. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​controls/​control-d.applied.diff | Archived focus-loss control patch. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​controls/​control-c.applied.diff | Archived delayed-focus and busy-state controls. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​controls/​control-b.applied.diff | Archived focus-delay and availability controls. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​controls/​control-a.applied.diff | Archived missing-focus and label controls. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​51-q2-datafield-corrected-focus-back-held-600ms.txt | Delayed-focus test results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​42-q2-corrected-control-b-focused-once-1200ms-late.txt | Late-focus control results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​41-q2-original-control-a-never-focused.txt | Missing-focus control results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​22b-ro2-probe-frames-held-focusin.txt | Busy-state timing observations. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​13-q2-symptom-ci-against-induced.txt | Compares CI and induced symptoms. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​01-sanity-corrected-natural.txt | Corrected interaction test results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​runtime-metadata.txt | Local timestamp probe results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​README.txt | Integrity evidence index. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​11-production-public-api.txt | Public API isolation observations. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​10-verify-hosted-ai-off-config.txt | Historical hosted-AI-off verification. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​10-github-side.txt | Historical GitHub workflow observations. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​07-isolation-strings.txt | Artifact marker isolation results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-typecheck.txt | Historical type-check results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-guard-pilot-deploy.txt | Historical pilot guard result. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-guard-local-artifact.txt | Historical local artifact guard. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-guard-experimental-deploy.txt | Historical experimental deployment guard. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-guard-default-artifact.txt | Historical default artifact guard. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-git-status-after-builds.txt | Records unchanged tracked files. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-build-default.txt | Historical default build output. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​03-archive-manifests.txt | Archive checksum verification. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​17-plan-fixed-after-first-call.txt | Benchmark plan immutability checks. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​16-interval-check.txt | Statistical interval coverage observations. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​15-stop-file.txt | Benchmark stop/resume observations. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​09-sheet-page-offline-probe.txt | Offline sheet probe results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​09-sheet-page-author-spec.txt | Existing sheet test results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​06-sheet-make.txt | Rating-sheet generation output. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​06-sheet-clean-checkout.txt | Clean-checkout sheet reproducibility. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-missing-arm.txt | Incomplete benchmark comparison handling. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​02-plan-stage-b.txt | Stage B benchmark plan. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​02-plan-stage-a.txt | Stage A benchmark plan. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​check-runs-fd2e5dc7.txt | Historical candidate check results. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​err-52601665076-1.txt | Empty archived API error output. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​err-52505885283-2.txt | Empty archived API error output. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​err-52505885283-1.txt | Empty archived API error output. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​err-52419476652-1.txt | Empty archived API error output. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​artifacts-52601665076.json | Historical passing-run artifact inventory. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​artifacts-52505885283.json | Historical failed-run artifact inventory. |
+| docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​artifacts-52419476652.json | Historical initial-run artifact inventory. |
+| .github/​workflows/​ci.yml | Adds local deployment rehearsal. |
+| `docs/​repositioning/​d1-publication/​functional/​ROADMAP.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​PRE-ACTIVATION-ASSESSMENT.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​hostname-step.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​pre-activation-assessment-evidence/​fake-cf.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​PILOT-A-OPERATIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​O2-REHEARSAL.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​stop-rule/​stop-rule-drill.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​production/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o2-rehearsal-evidence/​final/​versions.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​O1-PROVISIONING.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​tools/​check-token.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​run/​run-52855770672-attempt-1.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​production/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​o1-provisioning-evidence/​pilot/​infrastructure.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​O1-CREDENTIAL-HARDENING.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​H1-DEPLOYMENT-RELIABILITY.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​local-verification.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​controls.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​controls.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​before-unit.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​before-run.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​h1-deployment-reliability-evidence/​after-unit.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​A7-HOSTED-READINESS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​public-worker.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​production.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​premerge.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​mirror.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​infrastructure.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​tools/​account.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​prod-mirror-sha256-final.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​cf.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​cf-final.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​prod-mirror-sha256.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​production/​before-merge/​cf.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​preserved/​DISPOSITIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​post-merge/​pulls-207-reviews.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​post-merge/​pulls-207-comments.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​post-merge/​issues-207-comments.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​merge/​pull-request-description.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​merge/​premerge.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​manifests-from-a-clean-extract.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​units-from-the-raw-logs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​steps.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​run-52646148580-test.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​run-52646148580-protocol-p0.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​a7-hosted-readiness-closure-evidence/​ci/​main/​run-52646148580-production-hosted-ai-off.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​A7-CORRECTIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​functional/​A6-DECISIONS.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​skills.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​SHA256SUMS` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​REVIEW.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​README.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​restore/​rv-restore.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​restore/​rv-lock-raw.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​rv-ro2-probe.spec.ts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​q2-ro2/​harness.fixture.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​spend.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​shutdown.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​harness.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​config-tamper.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​pilot/​auth.mjs` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​ci_totals.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​cf-read.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​integrity/​cf-read-more.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​usage-variants.mts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​run-ratings.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​run-cli-gates.sh` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​rules.mts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​recompute.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​paid-gates.mts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​interval-check.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​evidence-kept.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​blinding.py` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​probes/​benchmark/​behaviour.mts` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​unit-tests-portability.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​superseded/​rv-natural-rounds.second-attempt-probe-fault.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​superseded/​rv-natural-rounds.first-attempt-probe-fault.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​superseded/​rv-lock-order.first-version-one-probe-fault.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​rv-tight-handoff.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​rv-natural-rounds.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​rv-controlled-neg.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​rv-controlled-cand.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​project-list-writers-inventory.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​original-test-unchanged.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​original-test-repeats.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​opening-spec-neg.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​negative-control.applied.diff` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​restore/​lock-boundary.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​README.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​61-q2-corrected-every-test-of-the-two-controls-both-versions.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​60-ro2-corrected-whole-v6d-spec-both-versions.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​50-q2-datafield-original-focus-back-held-600ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​45-q2-corrected-control-covered.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​44-q2-corrected-control-c-focused-again-1500ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​43-q2-original-control-b-focused-once-1200ms-late.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​40-q2-corrected-control-a-never-focused.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​30-ro2-corrected-control-d.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​30-ro2-corrected-control-c.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​30-ro2-corrected-control-b.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​30-ro2-corrected-control-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​27-ro2-corrected-natural-x30.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​26-ro2-original-natural-x30.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​25-ro2-corrected-frames-held-from-focus-400ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​24-ro2-corrected-runner-late-100ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​23-ro2-original-runner-late-100ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​22-ro2-probe-frames-held.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​21-ro2-probe-natural.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​20-ro2-original-frames-held-from-focus-400ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​14-q2-scroll-probe-frames-held-800ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​12-q2-original-cpu-throttled-x6-INCONCLUSIVE.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​11-q2-corrected-frames-held-800ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​10-q2-original-frames-held-800ms.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​02-gate-integrity.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​q2-ro2/​00-scratch-copies.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​spend.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​shutdown.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​probe-controls.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​h5-page-spec.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​config-tamper.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​pilot/​auth.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​11-production-served.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​10-cloudflare-versions-dns.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​10-cloudflare-read-only.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​09-decisions-reconciled.md` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​08-pre-existing-tests-diff.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​08-gate-integrity-sweep.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​08-diff-scope.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​06-public-worker-module-graph.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​06-default-artifact-main-vs-candidate.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-composer-unit-tests.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-composer-unit-tests-two-files-again.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-build-local.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-build-experimental.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​05-build-contracts.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​04-manifests-main.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​04-manifests-candidate.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​03b-archive-vs-candidate.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​integrity/​01-identity.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​14-evidence-kept.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​13-usage-variants.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​12-paid-gates.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​11-rules-at-their-limits.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​10-recompute.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​08-ratings-rules.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​07-blinding.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-unanswered.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-s5-built.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-other-model.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-no-usage.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-killed.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-ceiling.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-ceiling-mid.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​05-behaviour-baseline-fault.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​04-stub-run2-stage-b.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​04-stub-run2-stage-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​04-stub-run1-stage-b.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​04-stub-run1-stage-a.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​03-cli-gates.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​01-author-tests.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​00-INDEX.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​outputs/​benchmark/​00-build-contracts.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​totals-raw.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​runs.txt` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​main-52290969524-job-161714179178.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162768861974.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162768861449.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162551287309.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162439276401.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162439275806.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162151451797.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​logs/​job-162151451522.log` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​run-52601665076-attempt-1.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​run-52505885283-attempt-2.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​run-52505885283-attempt-1.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​run-52419476652-attempt-1.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​jobs-main-52290969524.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​jobs-52601665076-attempt-1.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​jobs-52505885283-attempt-2.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​jobs-52505885283-attempt-1.json` | This file's changes may not have been reviewed. |
+| `docs/​repositioning/​d1-publication/​a7-hosted-readiness-review/​ci/​api/​jobs-52419476652-attempt-1.json` | This file's changes may not have been reviewed. |
+| `docs/​deployment.md` | This file's changes may not have been reviewed. |
+| `apps/​composer/​worker/​pilot/​test/​cloudflare.mjs` | This file's changes may not have been reviewed. |
+| `apps/​composer/​scripts/​check-pilot-deploy.mjs` | This file's changes may not have been reviewed. |
+| `apps/​composer/​lib/​pilot-deploy.test.mjs` | This file's changes may not have been reviewed. |
+| `apps/​composer/​lib/​pilot-deploy-run.test.mjs` | This file's changes may not have been reviewed. |
+| `.github/​workflows/​deploy-composer-pilot.yml` | This file's changes may not have been reviewed. |
+
+
+Review effort: Balanced

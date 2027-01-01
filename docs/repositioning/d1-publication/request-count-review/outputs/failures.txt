@@ -1,0 +1,67 @@
+# count writes that fail in the ledger: later generation, reconciliation and shutdown
+
+## 1. The count of an answer cannot be written
+ok   the person's answer is the same  [[200,{"json":{"root":{"component":"Text","id":"t"}},"raw":"{\"root\":{\"component\":\"Text\",\"id\":\"t\"}}","model":"claude-haiku-4-5-20251001","usage":{"inputTokens":1000,"outputTokens":500},"calls":[{"inputTokens":1000,"outputTokens":500,"model":"claude-haiku-4-5-20251001","outcome":"ok"}]}]]
+ok   at once, with no time passing: paused, and the operator is shown why  [[{"paused":true,"findings":["uncounted:P1"]},[1,0,false,1]]]
+ok   twelve attempts at once, both people, both instances: all refused  [["paused"]]
+ok   a new session  [{"refused":"paused"}]
+ok   the page is told  [["paused","paused"]]
+ok   no call was made after the failed write  [2]
+ok   money is still reconciled: both calls match the gateway's log  [{"matched":2,"resolved":0,"waiting":0,"findings":["uncounted:P1","uncounted:P2"],"paused":true}]
+     uncounted:P2 is P2's refusal at the door, whose count could not be written either
+ok   naming them on a ledger that still cannot write: an error, and nothing is resumed  [[500,"probe: counts cannot be written: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)"]]
+ok   what was reconciled about money before is kept  [0]
+ok   a new version of the same code, the write still failing: paused  [["paused",true]]
+ok   mended, and still paused: only the names clear it  [["paused",["uncounted:P1","uncounted:P2"]]]
+ok   named  [false]
+ok   P1: one made, one refusal at the pause, and the lost one taken as refused  [[3,2,false,0]]
+ok   P2: its refusal at the pause could not be written, and naming the finding adds nothing for it  [[0,0,false,0]]
+     OBSERVATION: a refusal at the door whose count failed is not taken as 'one more request, refused' when named; only a request that was written down is
+ok   generation goes on, and is counted  [[200,[4,2,false,0]]]
+
+## 2. A refusal whose count cannot be written is the same refusal
+ok   over the minute's limit  [[429,"rate-limited",[]]]
+ok   and then paused  [["paused",["uncounted:P1","uncounted:P2"]]]
+
+## 3. A request that cannot be written down before it is sent is not sent
+ok   refused, with no call  [["paused",0]]
+ok   paused, and shown  [[{"paused":true,"findings":["uncounted:P1"]},[],0]]
+ok   named: nothing was lost, so nothing is added  [[false,[0,0,false,0]]]
+     OBSERVATION: that first refusal is counted nowhere: neither as a request nor as refused
+
+## 4. The finding cannot be written either
+ok   the answer is still given  [200]
+ok   nobody generates after it: refused, or an error, and no call  [[500,500,500,500,500,500]]
+ok   status: paused, with nothing listed, and the request shown as uncounted  [[true,[],[],1]]
+ok   the pause is not only in memory: after the ledger starts afresh it is still paused  [[true,true,2]]
+
+## 5. A shutdown while no count can be written at all
+ok   a request now: refused or an error, and no call  [1]
+ok   close: answered, both sessions ended, a shutdown time given  [[200,["P1","P2"],"string"]]
+ok   status reads it back, as the operator's script requires  [[false,true,["closed","closed"],["operator","operator"]]]
+ok   the shutdown is in the ledger's own table  [1798777808282]
+ok   a rollback to the version that was on: the sessions stay ended, and none opens  [["session-closed",{"refused":"shut-down"}]]
+ok   no call since  [1]
+ok   a version that is off, seen with a session open  [unavailable]
+ok   is recorded as a shutdown, whatever becomes of the counts  [1798777808804]
+ok   and the earlier version cannot be on again  [["session-closed",{"refused":"shut-down"}]]
+ok   a version that is off, seen with a session open, while the look at the counts fails  [unavailable]
+ok   is recorded as a shutdown all the same  [1798777930560]
+ok   status answers: off, the session ended by the switch, paused with nothing listed  [[false,"closed","switch-off",true,[]]]
+ok   and the earlier version cannot be on again  [["session-closed",{"refused":"shut-down"},1]]
+ok   the operator's shutdown, and its reading back, while that look fails  [[["P1"],true,false,"closed",true]]
+ok   revoke  [[{"revoked":"P2"},"revoked"]]
+ok   close one session  [{"closed":["P1"]}]
+ok   reconcile the money  [1]
+ok   end the pilot  [[{"ended":true},true]]
+ok   a session still ends at its time  [["session-expired","expired"]]
+
+## 6. An instance that could not tell the ledger does not hold up the operator
+ok   through that same instance: status, and the shutdown  [[false,"string","closed"]]
+
+## 7. Several under way when the writes begin to fail: one finding, each of them shown, each taken as refused when named
+ok   all five answered  [[200,200,200,200,200]]
+ok   one finding, five uncounted  [[{"paused":true,"findings":["uncounted:P1"]},[0,0,false,5]]]
+ok   named: five requests, five refused  [[false,[5,5,false,0],0]]
+
+47 checks passed, 0 failed

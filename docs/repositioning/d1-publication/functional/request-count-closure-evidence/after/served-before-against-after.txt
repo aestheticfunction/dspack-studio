@@ -1,0 +1,5 @@
+public Composer's served files, each with its build id written the same
+files: 29 and 29; the same names: True; byte-identical: 26
+   404.html: 1 and 1 key that Next.js draws for the page at every build; with it written the same, byte-identical: True
+   index.html: 1 and 1 key that Next.js draws for the page at every build; with it written the same, byte-identical: True
+   index.txt: 1 and 1 key that Next.js draws for the page at every build; with it written the same, byte-identical: True
