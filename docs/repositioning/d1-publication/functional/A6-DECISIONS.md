@@ -1428,3 +1428,22 @@ production; activation; a session; paid inference; the benchmark; participants; 
 
 **A correction to the assessment, found while preparing P-3.** Its section 3 names two checks to require on `main`, `test` and `protocol-p0`. **Only `test` can be required.** `protocol-p0` is non-blocking by design (`ci.yml`: it "never gates a merge") and depends on outside sites. Nor can the Workers Builds check be required: since 30
 December no branch is built, so it would never report, and every pull request would wait for ever.
+
+## 58. H1 accepted, merged and closed as an implementation (31 December 2026)
+
+The owner accepted the independent review `eb81fb76` and authorized the merge of pull request 208 at `a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e`, public Composer's usual deployment with it, and this closure.
+
+| | Decision |
+|---|---|
+| **H1** | **Implementation complete. The live verification, at a deployment of the pilot, is outstanding** |
+| N-1 to N-4 | Kept, nonblocking. Not now |
+| **N-5** | **An explicit comparison of before and after is required at the next authorized deployment** |
+| N-6, N-7 | Accepted as documented |
+| N-8 | Both stale records corrected at closure |
+| R-5 | The pinned tool's dependencies: accepted for Pilot A. A lockfile is for later |
+| The other residual risks, and the live verification | Kept as the review has them, sections 6 and 7 |
+| **The shared Workers Builds credential** | **Still only for the separately authorized smoke test.** Participants need a new disposition |
+
+**Not authorized:** another increment; a deployment of the pilot; activation; paid inference; the benchmark; participants; public promotion. `regular-superhero` and what it depends on stay untouched.
+
+Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md), section 8.

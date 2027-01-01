@@ -33,7 +33,7 @@ All of these at once. Any one missing, and the request is refused before a model
 
 ## 2. One-time setup, in the owner's hands
 
-***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `f64d0099` since the rehearsal of 31 December (before it, `9198bd77`). **The hostname step is corrected by increment 1 ([H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md)). Do not deploy again until that is accepted and merged, and the owner authorizes a deployment.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
+***Done on 30 and 31 December 2026, with departures: [O1-PROVISIONING.md](O1-PROVISIONING.md).** The operational anchor is `f64d0099` since the rehearsal of 31 December (before it, `9198bd77`). **The hostname step is corrected by increment 1 ([H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md)). It is accepted and merged, and not yet tried on Cloudflare. Do not deploy again until the owner authorizes a deployment, and then with the comparison of section 7.** In section 6, the gateway's "require provider credentials" is now the switch "Unified Billing for third-party providers", turned off. After any change in the dashboard, see that the new version is the live one: it can be saved without being deployed.*
 
 Only after the owner authorizes provisioning. Hosted AI stays off throughout.
 
@@ -227,6 +227,18 @@ or rolled back**, bring the ledger up to date, in this order:
 
 - **A deployment, in order** *(decided 31 December 2026, P-3)*. Each needs the owner's authorization. `close`, verified. Put the token in the environment `composer-pilot` as `CLOUDFLARE_API_TOKEN_PILOT`. Dispatch, look at the commit, approve. See the run green to its last step. **Delete the secret again,** so that between deployments
   an approval deploys nothing, whoever gives it. Keep the token itself where only the owner can read it. Then look at the list of versions, and record the new one.
+- **At the next deployment, the state before and after is compared by hand** *(the owner's condition, 31 December 2026; N-5)*. The workflow applies the same rules twice; it does not compare. The whole list, with what the run itself must show: [the review](../h1-deployment-reliability-review/REVIEW.md), section 6.
+
+  | Note before, and compare after | Must be |
+  |---|---|
+  | The hostname's whole answer from Cloudflare, its identifier included; the zone's routes | The same; none |
+  | The Access application, and that a stranger meets its login | The same |
+  | `ACCESS_ISSUER`, `ACCESS_AUD`, `PILOT_OPERATOR` | Still there |
+  | `status`: `shutdown`, the sessions, what was spent | The same |
+  | The active version | The new one. **The old one is written down first,** to go back to |
+  | Public Composer and the other sites | The same |
+
+  **If the pilot's token is refused at "The pilot's hostname belongs to its Worker", nothing is deployed.** Stop there: its rights are the owner's decision. A warning that the configuration differs from the dashboard's is expected.
 - A deployment does not touch the hostname. It reads it before and after, and fails if it is not exactly the pilot's.
 - A deploy sets the switch off. It ends open sessions once the ledger sees that, which is at the next request or within a minute.
 - A rollback restores the switch and end time its version had. An end time in the past is off. **After `close`, a version uploaded before it is

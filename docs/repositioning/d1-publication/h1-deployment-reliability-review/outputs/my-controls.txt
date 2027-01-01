@@ -1,0 +1,33 @@
+MISSED  the deploy command names the hostname on its command line (--domain), past the config guard
+MISSED  the deploy command adds a route on its command line (--route)
+caught  the hostname checks use another secret than the pilot's
+          lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own
+          lib/pilot-deploy.test.mjs > the deploy workflow > checks the hostname once before the deployment and once after it, and the second even when the deploym
+caught  the job gets write permission
+          lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own
+caught  the workflow may run from any branch
+          lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own
+caught  the workflow runs on push as well
+          lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own
+caught  the protected environment is dropped
+          lib/pilot-deploy.test.mjs > the deploy workflow > runs only when dispatched, from main, confirmed, in the protected environment, with a credential of its own
+caught  the token reaches the tool's install step
+          lib/pilot-deploy.test.mjs > the deploy workflow > the credential reaches only the steps that call Cloudflare
+caught  the deploy tool is unpinned in the deploy step
+          lib/pilot-deploy.test.mjs > the deploy workflow > deploys only the pilot's configuration, after its tests, its guards and Access, and then checks that hosted AI is off
+caught  the check script writes: a POST slips into the hostname read
+          lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > before: as it was connected, it passes, by GET alone, and says so without an identifier
+          lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > after: as it w
+          and 12 more
+MISSED  the per-Worker hostname list is asked for production only (another environment's hostname unseen)
+caught  the per-Worker hostname list is not asked at all (reviewer's finding F-1's neighbour)
+          lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is not the only one of this Worker
+          lib/pilot-deploy.test.mjs > the pilot's hostname at Cloudflare, read before a deployment and after it > refused when it is gone, and the Worker answers ano
+MISSED  the CI rehearsal step is removed, so the real tool is never run
+caught  the pilot's config gains an environment with a route
+          lib/pilot-deploy.test.mjs > the pilot's configuration > as committed: off, with no end time, and naming no hostname
+caught  workers.dev is turned on by the config
+          lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was
+caught  previews are turned on by the config
+          lib/pilot-deploy-run.test.mjs > wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was
+16 controls, 12 caught, 4 missed
