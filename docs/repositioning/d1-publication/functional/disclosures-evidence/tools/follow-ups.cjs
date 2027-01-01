@@ -28,7 +28,8 @@ async function start(browser, { agent = false, providers } = {}) {
     const reply = (status, body) => r.fulfill({ status, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
     if (path === "/generate") {
       const posted = JSON.parse(r.request().postData() ?? "{}");
-      sent.push({ to: `the local provider, model ${posted.provider?.model}`, last: posted.prompt });
+      const asked = posted.forwardedProps ?? {};
+      sent.push({ to: asked.provider ? `the local provider, model ${asked.provider.model}` : `the local agent, ${asked.modelRef}, no settings` });
       return reply(500, { error: "stub" });
     }
     if (path === "/provider/test") return reply(200, { ok: true, models: ["model-a", "model-b"] });
@@ -79,7 +80,7 @@ const reopen = async (page) => {
 };
 const press = async (page, sent, which) => {
   const was = sent.length;
-  const beside = (await page.getByTestId("draft-sends").count()) ? (await page.getByTestId("draft-sends").first().innerText()).slice(0, 70) + "…" : "nothing about where it sends";
+  const beside = (await page.getByTestId("follow-sends").count()) ? (await page.getByTestId("follow-sends").first().innerText()).slice(0, 70) + "…" : "nothing about where it sends";
   if (which === "Change it") {
     await page.getByTestId("bw-change-prompt").fill("CHANGE a shorter title");
     await page.getByTestId("build-refine").click();

@@ -1,6 +1,6 @@
 # H3: the page says what is saved, what is sent, and to whom
 
-1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). Of two CI runs, the first failed on an intermittent test inherited from `main`, since corrected; the second passed (section 13). The outline editor's way past the sending line is corrected (section 12). **Try again and Change it can still send without it** (section 15): reported, not corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
+1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). Of two CI runs, the first failed on an intermittent test inherited from `main`, since corrected; the second passed (section 13). The two ways past the sending line that were found afterwards, in the outline editor (section 12) and in a draft's Try again and Change it (section 15), are corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
 
 ## 1. One thing the facts did not hold
 
@@ -18,6 +18,9 @@ A journey's outline sends less. A hosted model is sent the goal and the design s
 | New screen and New journey, with a hosted model; between the box and the button. The same in Settings | *{Model}* drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser. |
 | **The pilot only:** under the button there; under the words above in Settings | This pilot’s servers don’t keep what you write or what comes back. What you keep is saved in your project, in this browser. Under a code, the pilot keeps your session’s times, request and refusal counts, and costs. Cloudflare keeps the time, model, size and cost of each call to the model, and your email address and sign-ins. We ask the provider not to keep your text, but we can’t check that. |
 | The outline editor, above “Create the journey and draft its steps” | The words for the model in use, as in New…; on the pilot, its paragraph under the button |
+| A draft: above its Keep bar, and above “Change it” where that bar is covered or not stuck (section 15) | *Try again and Change it:* then the hosted words; or *Try again and Change it use {model}.* then the local words. “Try again” alone where there is nothing to change |
+| … an Ollama draft with no local model chosen | … goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings … |
+| … an OpenAI-compatible draft with no local model chosen | *{Model}*, which is not the model chosen now, so nothing is sent to a model. |
 | Settings, where hosted AI is not offered | Not available here, so nothing is sent to it. |
 | New…, with a local or own model | To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. |
 | … Ollama adds | If the model there runs on this computer, what you send stays on it. |
@@ -118,7 +121,7 @@ The reader's page is [disclosures-evidence/reading.md](disclosures-evidence/read
 - No screen reader, no real device and no live site. The screenshots are the built artifact served locally, with `/api/models` answering as each site's Worker does.
 - gstack, pstack and tstack were not read in this session.
 - Nothing at Cloudflare was read or changed. The pilot's settings are as the table of facts gives them (31 December).
-- A refusal code that the page does not know hides the pilot's paragraph, as it already hides the message (`hosted-access.ts`, `SAID`). The only one today is `invalid-request`, which `/api/models` does not give. H4, as merged, adds none. SW-1 (pull request 211, at `9459ea2a`) also changes `workspace-css.ts` and `projects-home.tsx`; a trial merge with it was clean before the outline correction and has not been repeated with it.
+- A refusal code that the page does not know hides the pilot's paragraph, as it already hides the message (`hosted-access.ts`, `SAID`). The only one today is `invalid-request`, which `/api/models` does not give. H4, as merged, adds none.
 
 ## 10. For the independent reviewer
 
@@ -154,7 +157,7 @@ Accepted with the authorization for the outline correction, the same day:
 
 ## 12. Is the sending line read before the generation action?
 
-**From New… and in the outline editor, yes.** In New… the line is wholly on screen above the button in all 24 cases measured, before anything is pressed ([sent-before-press.txt](disclosures-evidence/sent-before-press.txt)).
+**Yes: from New…, in the outline editor, and beside a draft's Try again and Change it (section 15).** In New… the line is wholly on screen above the button in all 24 cases measured, before anything is pressed ([sent-before-press.txt](disclosures-evidence/sent-before-press.txt)).
 
 **The way past it, found and corrected.** On the Build page a ready-made journey outline opens without New…, and “Create the journey and draft its steps” sends from there: each step's sentence, with the design system and kept screens of the same purpose ([unshown-path.txt](disclosures-evidence/unshown-path.txt), taken at `657c911b`). The words now stand above that button and describe it, so a screen reader is given them with it; on the pilot what is kept stands under it. They appear only where pressing would send: a model that is sent words, and a step left to draft. Change the model while the outline waits and the words change with it.
 
@@ -189,19 +192,41 @@ At 390 × 667 the notice that a project was opened stands over the foot of the s
 
 The notice shown when a local model is chosen and the agent is not running says: “This model **runs on your machine** through the local agent, which isn’t running.” It is not so for a model at another address, or an Ollama cloud model. **To be corrected before release, together with SW-1**, which changes that file (the line is 1606 on `main` and 1715 on its branch, its words unchanged). Proposed, for redesigned builds only, so that the public site's present artifact stays as it is: “This model is reached through the local agent, which isn’t running.”, with the rest of the notice unchanged. The file is not edited here.
 
-## 15. Try again and Change it: a further way past, reported and not corrected
+## 15. Try again and Change it
 
-Found while checking them, as asked, and **reported to the owner before the push.** A draft's “Try again” and “Change it” use the model that made the draft, whatever is chosen now, and nothing beside them says where they send ([follow-ups.txt](disclosures-evidence/follow-ups.txt), model and agent stubbed):
+Found while checking them, **reported before the push, and corrected with the owner's authorization** of 1 January: words only, which model is used is unchanged.
 
-| A draft made with the hosted model, then | The page says of the chosen model | What the two controls do |
-|---|---|---|
-| Reopened, nothing switched | | Send to the hosted model, whose words stood when the draft was asked for |
-| **Example replay chosen** | “No model is called, and nothing leaves this machine.” | **Send to the hosted model** |
-| **A local model chosen** | Goes through the local agent to the address in Settings | **Send to the hosted model** |
+**Where they send.** Two rules, neither of them “the model chosen now”: the draft's own model is used while it is offered (`workspace.tsx`), and for the local agent the provider of the model chosen now goes with the request and is taken first (`state.tsx`; `apps/agent/src/project.ts`). So, on the app before the words ([follow-up-destinations-before.txt](disclosures-evidence/follow-up-destinations-before.txt), [follow-ups.txt](disclosures-evidence/follow-ups.txt)):
 
-And where the draft's own model is no longer offered, because a local provider was set up anew, they use the model chosen now: a draft asked of a local model was sent to the hosted one after Hosted was chosen. That model's words had stood in Settings.
+| A draft, then | Both controls send to |
+|---|---|
+| Hosted, reopened; or Example replay or a local model chosen | The hosted model |
+| Local, its provider set up anew so the model is gone, Hosted chosen | The hosted model |
+| Local, reopened | Its own model |
+| Local, **another local model** chosen | **The one chosen**, not the draft's |
+| Local Ollama, Hosted or Example replay chosen | Ollama at **the agent's own** address, not the one in Settings |
+| Local OpenAI-compatible, Hosted or Example replay chosen | The agent, which reaches no model |
 
-Without a switch there is no way past the line. With one, what the page last said about sending is not what happens. A correction in the same manner would stand the words for the model that will be used beside the two controls (`journeys/draft.tsx`). Changing which model they use would be a change of behaviour, not of words.
+The last three were found in this pass: the first report had the draft's own model deciding.
+
+**What was done.** The words for where the press will go stand above the Keep bar, naming the controls, and both buttons are described by them. The Inspector repeats them above “Change it” only where the bar cannot be relied on: a narrow window, where the Inspector covers it, or a short one, where it does not stick. One function gives the model to the press and to the words (`followModel`). The routing after it is written out a second time in `disclosure.ts` (`followUpTo`), because `state.tsx` is not to be edited: **the page tests are what hold the two together**, by comparing the words with what is then posted. Example replay drafts, which send nothing, have no words. The pilot's paragraph is not repeated here: each hosted draft or choice of Hosted has shown it.
+
+**What it costs in room, and two corrections the existing tests found before the push.** At 390 px the bar grows from 111 to about 223 px. Stuck at that size on a tall 320 px screen (320 × 720) it covered focused controls whole, which `composer-blocks-a11y` found ([keep-bar-covers-focus.txt](disclosures-evidence/fail-first/keep-bar-covers-focus.txt)). So **on a narrow window where words and bar are over 30% of the height, the bar no longer sticks**: it stays under the screen, directly below the words, as it already does on a window 600 px tall or less. At 390 × 844 it stays stuck; at 390 × 667 it does not, and Keep is reached by scrolling to the screen's end.
+
+Asking about a discard then found the second: the question, with the words above it, passed that 30% at 390 × 844 and unstuck the bar as it opened, moving the button from under the finger (`composer-confirmations`, two tests at both versions; [discard-question-unstuck.txt](disclosures-evidence/fail-first/discard-question-unstuck.txt)). **On a narrow window the words now leave the bar while it asks** (Try again is not offered then, and the Inspector has its own), and whether the bar sticks is decided by the bar alone.
+
+Screens: [desktop](disclosures-evidence/shots/follow-up-1440x900.png), [short window](disclosures-evidence/shots/follow-up-1440x560-short-window.png), [phone, 667 tall](disclosures-evidence/shots/follow-up-390x667-bar.png), [844 tall](disclosures-evidence/shots/follow-up-390x844-bar.png), [phone Inspector](disclosures-evidence/shots/follow-up-390x667-inspector.png).
+
+| | |
+|---|---|
+| Cases tested | The four asked for (hosted, then Example replay; hosted, then a local model; a local draft falling back to hosted; reopened unchanged) and the other routes above: 8, each pressing each control, 16 tests |
+| A2UI 0.9.1 and 1.0, at 1440 × 900, 390 × 667 and 1440 × 560 | Words before each button, on screen with it, part of its description; no axe violation; no sideways scroll; reading and typing send nothing |
+| The bar's room | Stuck at 390 × 844, not at 320 × 720, where no control of the screen is covered when focused; asking about a discard leaves it as it was, at 390 × 844 and 390 × 667 |
+| Failing first | All 23 of the words' tests fail without them ([follow-ups-before.txt](disclosures-evidence/fail-first/follow-ups-before.txt)) |
+| Control | Words that follow the model chosen now: 8 tests fail, the cases where it is not the one used ([follow-ups-selected-model.txt](disclosures-evidence/control/follow-ups-selected-model.txt)) |
+| After | The same probe, words beside each control, the same destinations ([follow-ups-after.txt](disclosures-evidence/follow-ups-after.txt)) |
+
+**Reported, not changed:** a draft's Technical details name the model reference the draft was made with (`turn.modelRef`), whichever provider the request went to.
 
 ## 16. The combined candidate
 
@@ -209,8 +234,8 @@ Without a switch there is no way past the line. With one, what the page last sai
 |---|---|
 | `main` incorporated | `a59efe3f` (H4, pull request 209), merged in `b3fc572b`; no rebase, no conflict |
 | H4's implementation | Unchanged: `apps/composer/worker` is `main`'s tree (`786733ef`) |
-| Candidate code | `1056ae75`. Trees: `apps` `8f4c38c1`, `packages` `46505b61`, `e2e` `bb5e176e`. Commits after it change documents only |
+| Candidate code | `9fe8c721`. Trees: `apps` `76dc3fdb`, `packages` `46505b61`, `e2e` `c41eb67a`. Commits after it change documents only |
 | Difference from `main` outside documents | This change's files alone: the words and their places in `apps/composer`, and the two specs |
-| Default artifact against `main`'s | 26 files identical; the rest differ only in the build id, render key, chunk names and local variable names; **0 unexplained** ([the comparison](disclosures-evidence/artifacts/default-main-vs-candidate-1056ae75.txt)) |
-| Run here before the push | Every workspace's unit tests and type checks; the affected page specs, 887 at A2UI 0.9.1, 459 at 1.0 (2 skipped), local-only 97, real-agent 10; the exhibit suite, 111 (4 skipped). All pass ([local/](disclosures-evidence/local/verification-2.txt)) |
-
+| SW-1 (pull request 211, at `9459ea2a`) | A trial merge with the candidate is clean, though both change `workspace.tsx` and `workspace-css.ts`. It was not built or tested |
+| Default artifact against `main`'s | 26 files identical; the rest differ only in the build id, render key, chunk names and local variable names; **0 unexplained** ([the comparison](disclosures-evidence/artifacts/default-main-vs-candidate-follow-up.txt)) |
+| Run here before the push | Unit tests and type checks; the 38 redesigned specs that can show a draft, at both versions (all but the two discard-question tests, fixed and rerun with the specs that open the question); local-only 97, real-agent 10, exhibit 111 (4 skipped). The other redesigned specs were left to CI ([local/](disclosures-evidence/local/verification-3.txt)) |

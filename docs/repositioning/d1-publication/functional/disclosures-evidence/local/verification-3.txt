@@ -1,0 +1,24 @@
+What was run here for the follow-up words, before the one push. Candidate code 9fe8c721, with main a59efe3f merged.
+
+== Unit tests, every workspace (pnpm test): exit 0
+apps/composer test: Test Files 131 passed | 1 skipped (132)
+apps/composer test: Tests 2739 passed | 4 skipped (2743)
+== Type checks (pnpm -r typecheck): exit 0
+
+== Every redesigned spec that can put a draft on screen (38 files), on de33c858
+A2UI 0.9.1: 2 failed  932 passed (37.8m) 
+A2UI 1.0:   2 failed  2 skipped  470 passed (52.7m) 
+The two failures of each are the discard question (fail-first/discard-question-unstuck.txt).
+
+== After that correction, which changes only the bar while it asks: the specs that open the question, H3's and the block scans, on 9fe8c721
+A2UI 0.9.1 (confirmations, confirm-dialogs, v6-close, v6b, a7-hosted, blocks-a11y): 445 passed (20.5m) 
+A2UI 1.0 (confirmations, confirm-dialogs):   273 passed (31.8m) 
+
+== On 9fe8c721
+local-only suite: 97 passed (8.2m) 
+real agent, redesigned: 10 passed (58.2s) 
+isolation of the local-only artifact: exit 0
+exhibit suite: 4 skipped  111 passed (1.7m) 
+
+Not run here on this code: the redesigned specs that cannot show a draft (the composition library and the like). The CI run has them.
+One failure in them, seen in a first full run that was stopped (composer-a6-3a P3 shadcn, approve-confirm not found, four runs sharing the machine): 5 of 5 alone.

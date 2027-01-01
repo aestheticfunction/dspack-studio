@@ -1,0 +1,251 @@
+# Control: the words follow the model chosen now instead of the model the press will use. The tests must fail where the two differ.
+
+Running 23 tests using 1 worker
+
+  ✓   1 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft, reopened with nothing switched: the words beside it say where it then goes (2.0s)
+  ✓   2 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft, reopened with nothing switched: the words beside it say where it then goes (1.9s)
+  ✘   3 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft after Example replay is chosen: the words beside it say where it then goes (6.9s)
+  ✘   4 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft after Example replay is chosen: the words beside it say where it then goes (7.0s)
+  ✘   5 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft after a local model is chosen: the words beside it say where it then goes (7.0s)
+  ✘   6 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft after a local model is chosen: the words beside it say where it then goes (6.9s)
+  ✓   7 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local draft whose provider is no longer offered, with Hosted chosen: the words beside it say where it then goes (2.3s)
+  ✓   8 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local draft whose provider is no longer offered, with Hosted chosen: the words beside it say where it then goes (2.1s)
+  ✓   9 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local draft, reopened with nothing switched: the words beside it say where it then goes (1.8s)
+  ✓  10 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local draft, reopened with nothing switched: the words beside it say where it then goes (1.8s)
+  ✓  11 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local draft with another local model chosen: the words beside it say where it then goes (2.0s)
+  ✓  12 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local draft with another local model chosen: the words beside it say where it then goes (2.0s)
+  ✘  13 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local Ollama draft with Hosted chosen: the words beside it say where it then goes (6.8s)
+  ✘  14 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local Ollama draft with Hosted chosen: the words beside it say where it then goes (6.8s)
+  ✘  15 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local OpenAI-compatible draft with Hosted chosen: the words beside it say where it then goes (7.0s)
+  ✘  16 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local OpenAI-compatible draft with Hosted chosen: the words beside it say where it then goes (6.8s)
+  ✓  17 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:640:5 › H3, A2UI 0.9.1, 1440 by 900 px: where a draft's Try again and Change it send is read before either (8.1s)
+  ✓  18 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:640:5 › H3, A2UI 0.9.1, 390 by 667 px: where a draft's Try again and Change it send is read before either (8.3s)
+  ✓  19 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:640:5 › H3, A2UI 0.9.1, 1440 by 560 px: where a draft's Try again and Change it send is read before either (8.1s)
+  ✓  20 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:640:5 › H3, A2UI 1.0, 1440 by 900 px: where a draft's Try again and Change it send is read before either (8.0s)
+  ✓  21 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:640:5 › H3, A2UI 1.0, 390 by 667 px: where a draft's Try again and Change it send is read before either (8.1s)
+  ✓  22 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:640:5 › H3, A2UI 1.0, 1440 by 560 px: where a draft's Try again and Change it send is read before either (8.0s)
+  ✓  23 [composer-experimental] › e2e/composer-a7-hosted.spec.ts:678:1 › H3: a draft with nothing to change says where Try again sends, and names no other control (1.3s)
+
+
+  1) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft after Example replay is chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Try--f0524-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  2) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft after Example replay is chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Chan-3ca09-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  3) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft after a local model is chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers."
+    Received string:    "Try again and Change it use qwen3:30b. To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+        14 × locator resolved to <p class="bw-keep__sends" id="bw-follow-sends-1" data-testid="follow-sends">Try again and Change it use qwen3:30b. To draft, …</p>
+           - unexpected value "Try again and Change it use qwen3:30b. To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it."
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Try--d0765-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  4) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft after a local model is chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers."
+    Received string:    "Try again and Change it use qwen3:30b. To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+        14 × locator resolved to <p class="bw-keep__sends" id="bw-follow-sends-1" data-testid="follow-sends">Try again and Change it use qwen3:30b. To draft, …</p>
+           - unexpected value "Try again and Change it use qwen3:30b. To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it."
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Chan-1f0c9-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  5) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local Ollama draft with Hosted chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it use qwen3:30b."
+    Received string:    "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+        14 × locator resolved to <p class="bw-keep__sends" id="bw-follow-sends-1" data-testid="follow-sends">Try again and Change it: Claude Haiku 4.5 drafts …</p>
+           - unexpected value "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Try--f317a-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  6) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local Ollama draft with Hosted chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it use qwen3:30b."
+    Received string:    "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+        14 × locator resolved to <p class="bw-keep__sends" id="bw-follow-sends-1" data-testid="follow-sends">Try again and Change it: Claude Haiku 4.5 drafts …</p>
+           - unexpected value "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Chan-e29ab-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  7) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local OpenAI-compatible draft with Hosted chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it use model-a, which is not the model chosen now, so nothing is sent to a model."
+    Received string:    "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+        14 × locator resolved to <p class="bw-keep__sends" id="bw-follow-sends-1" data-testid="follow-sends">Try again and Change it: Claude Haiku 4.5 drafts …</p>
+           - unexpected value "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Try--afc12-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  8) [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local OpenAI-compatible draft with Hosted chosen: the words beside it say where it then goes 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('follow-sends')
+    Expected substring: "Try again and Change it use model-a, which is not the model chosen now, so nothing is sent to a model."
+    Received string:    "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for getByTestId('follow-sends')
+        14 × locator resolved to <p class="bw-keep__sends" id="bw-follow-sends-1" data-testid="follow-sends">Try again and Change it: Claude Haiku 4.5 drafts …</p>
+           - unexpected value "Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser."
+
+
+      611 |       await withInspector(page);
+      612 |       const line = page.getByTestId("follow-sends");
+    > 613 |       for (const said of followUp.says) await expect(line).toContainText(said);
+          |                                                            ^
+      614 |       for (const said of followUp.not) await expect(line).not.toContainText(said);
+      615 |       // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      616 |       await expect(page.getByTestId("change-sends")).toHaveCount(0);
+        at /home/user/dspack-studio/e2e/composer-a7-hosted.spec.ts:613:60
+
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/ci/follow-control/composer-a7-hosted-H3-Chan-08ab3-e-it-say-where-it-then-goes-composer-experimental/error-context.md
+
+  8 failed
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft after Example replay is chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft after Example replay is chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a hosted draft after a local model is chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a hosted draft after a local model is chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local Ollama draft with Hosted chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local Ollama draft with Hosted chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Try again on a local OpenAI-compatible draft with Hosted chosen: the words beside it say where it then goes 
+    [composer-experimental] › e2e/composer-a7-hosted.spec.ts:603:5 › H3, Change it on a local OpenAI-compatible draft with Hosted chosen: the words beside it say where it then goes 
+  15 passed (2.1m)
