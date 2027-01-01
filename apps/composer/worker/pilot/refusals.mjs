@@ -18,7 +18,7 @@ export const REFUSALS = Object.freeze({
   "day-budget": { status: 403, message: `Today's hosted AI budget is used up. It starts again at midnight UTC. ${ELSE}` },
   "pilot-budget": { status: 403, message: `The pilot's hosted AI budget is used up. ${ELSE}` },
   "pilot-ended": { status: 403, message: `The hosted AI pilot has ended. ${ELSE}` },
-  paused: { status: 503, message: `Hosted AI is paused while the cost of an earlier request is checked. Tell your facilitator. ${ELSE}` },
+  paused: { status: 503, message: `Hosted AI is paused while earlier requests are checked. Tell your facilitator. ${ELSE}` },
   "rate-limited": { status: 429, message: `Hosted AI is at its limit for this minute. Try again shortly. ${ELSE}` },
   "invalid-request": { status: 400, message: "Expected { system, messages, jsonSchema }, with text messages only." },
 });
