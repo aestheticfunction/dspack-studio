@@ -1,0 +1,24 @@
+# spending: 725d84a6 and the candidate, act for act
+ok   three calls settled at their cost  (calls in the ledger: 3; 2558 characters compared)
+ok   a parse retry  (calls in the ledger: 2; 1806 characters compared)
+ok   a model that declines  (calls in the ledger: 1; 1357 characters compared)
+ok   a request with no bound  (calls in the ledger: 0; 1056 characters compared)
+ok   a session's limit  (calls in the ledger: 1; 1878 characters compared)
+ok   a second call that no longer fits  (calls in the ledger: 1; 1529 characters compared)
+ok   a limit met early by calls at once  (calls in the ledger: 2; 2645 characters compared)
+ok   eighteen calls a minute, two people  (calls in the ledger: 19; 12542 characters compared)
+ok   a transport error, logged at a cost  (calls in the ledger: 3; 2988 characters compared)
+ok   a transport error, not in the log  (calls in the ledger: 3; 3059 characters compared)
+ok   a busy gateway  (calls in the ledger: 3; 2953 characters compared)
+ok   an answer without usage  (calls in the ledger: 3; 3012 characters compared)
+ok   another model served  (calls in the ledger: 3; 3093 characters compared)
+ok   more used than was reserved  (calls in the ledger: 3; 3115 characters compared)
+ok   a cost that differs in the log  (calls in the ledger: 4; 3543 characters compared)
+ok   a call logged twice  (calls in the ledger: 4; 3543 characters compared)
+ok   a call nobody reserved  (calls in the ledger: 5; 3809 characters compared)
+ok   a shutdown while a call is under way  (calls in the ledger: 1; 1674 characters compared)
+ok   a session that runs out of time  (calls in the ledger: 1; 1724 characters compared)
+ok   a benchmark session  (calls in the ledger: 2; 1953 characters compared)
+     20 cases, 0 different; 64 calls in all
+
+20 checks passed, 0 failed

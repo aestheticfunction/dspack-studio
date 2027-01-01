@@ -1,0 +1,18 @@
+# The candidate's evidence folder at 03b52857: its own manifest, verified here
+./README.md: OK
+./after-script.txt: OK
+./after-worker.txt: OK
+./before-script.txt: OK
+./before-worker.txt: OK
+./before.mjs: OK
+./controls.txt: OK
+./local-verification.txt: OK
+./rollback.mjs: OK
+./rollback.txt: OK
+./session-before.txt: OK
+./session.mjs: OK
+./session.txt: OK
+./spending.mjs: OK
+./spending.txt: OK
+
+files in the folder: 16 (the manifest and the 15 it names)

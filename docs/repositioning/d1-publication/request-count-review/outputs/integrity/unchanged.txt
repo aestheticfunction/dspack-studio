@@ -1,0 +1,48 @@
+# the ledger's methods
+the same   pilot/ledger.mjs  async reserve(  12a92e3571c5 12a92e3571c5  (27 lines)
+the same   pilot/ledger.mjs  async settle(  5825d591f740 5825d591f740  (18 lines)
+the same   pilot/ledger.mjs  async hold(  e6053f064475 e6053f064475  (3 lines)
+the same   pilot/ledger.mjs  async open(  d875d0f51e58 d875d0f51e58  (34 lines)
+the same   pilot/ledger.mjs  async close(  5414254883b2 5414254883b2  (10 lines)
+the same   pilot/ledger.mjs  async revoke(  d806fe19a904 d806fe19a904  (12 lines)
+the same   pilot/ledger.mjs  async end(  fbd39576a12b fbd39576a12b  (8 lines)
+the same   pilot/ledger.mjs  over(now, purpose)  70475e7ddd7e 70475e7ddd7e  (6 lines)
+the same   pilot/ledger.mjs  shutdown()  260fac6a1f42 260fac6a1f42  (3 lines)
+the same   pilot/ledger.mjs  shutDown(at)  436bc5e5a25f 436bc5e5a25f  (3 lines)
+the same   pilot/ledger.mjs  endOpen(now, by  472992e2bdf0 472992e2bdf0  (3 lines)
+the same   pilot/ledger.mjs  async digest(  2e55162d4178 2e55162d4178  (4 lines)
+the same   pilot/ledger.mjs  async watch()  751e8f9e2e6c 751e8f9e2e6c  (3 lines)
+the same   pilot/ledger.mjs  async alarm()  6089717136ed 6089717136ed  (4 lines)
+the same   pilot/ledger.mjs  atomically(decide)  fa4ca566ef9f fa4ca566ef9f  (3 lines)
+DIFFERENT  pilot/ledger.mjs  tend(now, worker)  708867bb9227 03643883ae2d
+DIFFERENT  pilot/ledger.mjs  stopped(now)  aa027124aeec 7439409a2fbd
+DIFFERENT  pilot/ledger.mjs  standing(person, now, version)  29a88f7c9f27 2393f74c0a12
+DIFFERENT  pilot/ledger.mjs  async may(  1a8a6bb3d01b 8bae5cc90688
+DIFFERENT  pilot/ledger.mjs  async reconcile(  3dfe6210f0fa 70e005acd041
+DIFFERENT  pilot/ledger.mjs  async status()  bd7bdd5bad1d 8aa90f6e2b2c
+# the Worker's functions
+the same   pilot/worker.mjs  function meteredAi(  7fcbcee2ed45 7fcbcee2ed45  (42 lines)
+the same   pilot/worker.mjs  function reportOf(  eea849a135cc eea849a135cc  (7 lines)
+the same   pilot/worker.mjs  function versionOf(  e2bb58e4fe9a e2bb58e4fe9a  (4 lines)
+the same   pilot/worker.mjs  async function models(  5e08cedf2cd3 5e08cedf2cd3  (6 lines)
+the same   pilot/worker.mjs  export async function pilotFetch(  b361c628d388 b361c628d388  (22 lines)
+DIFFERENT  pilot/worker.mjs  async function propose(  25231a1c08c9 75b05e9651c9
+# whole files
+the same   pilot/cost.mjs  830090250a32 830090250a32
+the same   pilot/access.mjs  46dd6dfdcf5d 46dd6dfdcf5d
+the same   pilot/operator.mjs  9ea0a89df4d8 9ea0a89df4d8
+the same   pilot/index.mjs  14bc876b3faa 14bc876b3faa
+the same   propose.mjs  6fbe038a4736 6fbe038a4736
+the same   index.mjs  5a44da442eac 5a44da442eac
+the same   blocks-beta.mjs  9f85f19d7198 9f85f19d7198
+the same   operator-log.mjs  55da6aa33412 55da6aa33412
+DIFFERENT  pilot/config.mjs  9e93b9fe73d1 0de19885f4d4
+DIFFERENT  pilot/refusals.mjs  e013479daed8 c78aaa6906c8
+# pilot/config.mjs: lines only in the candidate
+  + /** The stop rule (A6-DECISIONS.md, P-7): over at least so many requests in a session, one busy or refused in so many pauses the pilot. */
+  + export const STOP_RULE = Object.freeze({ requests: 20, oneIn: 10 });
+# pilot/config.mjs: lines only at 725d84a6
+# pilot/refusals.mjs: lines only in the candidate
+  +   paused: { status: 503, message: `Hosted AI is paused while earlier requests are checked. Tell your facilitator. ${ELSE}` },
+# pilot/refusals.mjs: lines only at 725d84a6
+  -   paused: { status: 503, message: `Hosted AI is paused while the cost of an earlier request is checked. Tell your facilitator. ${ELSE}` },

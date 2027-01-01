@@ -1,0 +1,135 @@
+# the stop rule, through the shipped Worker (two instances, one ledger)
+
+## 1. Nineteen requests, five refused: under the minimum, no pause
+ok   P1's count  [[19,5,false,0]]
+ok   not paused, no finding  [{"paused":false,"findings":[]}]
+ok   the next minute, P2 is answered  [200]
+
+## 2. The twentieth request with two refused in all: answered, then everyone is paused, on both instances
+ok   at nineteen  [[19,2,false,0]]
+ok   the twentieth is answered  [200]
+ok   P1's count  [[20,2,true,0]]
+ok   P2's count is its own  [[1,0,false,0]]
+ok   paused, one finding  [{"paused":true,"findings":["stop-rule:P1"]}]
+ok   P1 and P2, through a and through b  [["paused","paused","paused","paused"]]
+ok   the page is told  [paused]
+ok   no call was made for them  [19]
+ok   the sentence is true of this pause  [Hosted AI is paused while earlier requests are checked. Tell your facilitator. Examples and local models still work.]
+
+## 3. Twenty with one refused, then a refused twenty-first: two in twenty-one is under one in ten
+ok   twenty, one refused  [[20,1,false,0]]
+ok   twenty-one, two refused  [[21,2,false,0]]
+ok   not paused  [{"paused":false,"findings":[]}]
+
+## 4. Whole numbers, away from twenty: 29 with 2 is not, 30 with 3 is
+ok   twenty-nine, two refused  [[[29,2,false,0],false]]
+ok   thirty, three refused  [[[30,3,true,0],{"paused":true,"findings":["stop-rule:P1"]}]]
+
+## 5. Ten requests at once, five through each instance, are ten
+ok   all ten are with the provider at once  [10]
+ok   ten are written down, none counted yet  [[10,[0,0,false,0]]]
+ok   all answered  [[200,200,200,200,200,200,200,200,200,200]]
+ok   ten counted, none left written down  [[[10,0,false,0],0]]
+
+## 6. Two at once, either of which crosses the threshold: one finding
+ok   at nineteen, three refused  [[19,3,false,0]]
+ok   both answered  [[200,200]]
+ok   count, and exactly one finding  [[[21,3,true,0],{"paused":true,"findings":["stop-rule:P1"]},1]]
+
+## 7. What is not a request
+ok   no session  [no-session]
+ok   not signed in  [401]
+ok   another person without a session  [no-session]
+ok   not POST  [405]
+ok   seven malformed requests are refused  [[400,400,400,400,400,400,400]]
+ok   none of it is counted, and nothing stays written down  [[[0,0,false,0],0]]
+ok   no call was made  [0]
+ok   closed  [session-closed]
+ok   revoked  [revoked]
+ok   still one  [[1,0,false,0]]
+ok   three presses on a used-up session budget  [["session-budget","session-budget","session-budget"]]
+ok   not counted  [[1,0,false,0]]
+ok   a first call made, the second no longer fits  [["session-budget",1]]
+ok   not counted either, and nothing left written down  [[[0,0,false,0],0]]
+
+## 8. Presses while paused: one for each pause and session; the next pause is another
+ok   pause 1: a call fails, which pauses everyone  [provider-unavailable]
+ok   five presses, through both instances  [["paused","paused","paused","paused","paused"]]
+ok   P1: the failed one and one refusal  [[2,1,false,0]]
+ok   P2: loading the page is nothing  [[0,0,false,0]]
+ok   P2 presses twice  [["paused","paused"]]
+ok   P2: one  [[1,1,false,0]]
+ok   the operator reconciles  [false]
+ok   pause 2: a call fails, which pauses everyone  [provider-unavailable]
+ok   five presses, through both instances  [["paused","paused","paused","paused","paused"]]
+ok   P1: the failed one and one refusal  [[4,2,false,0]]
+ok   P2: loading the page is nothing  [[1,1,false,0]]
+ok   P2 presses twice  [["paused","paused"]]
+ok   P2: one  [[2,2,false,0]]
+ok   the operator reconciles  [false]
+
+## 9. One request is one: a parse retry, a repair, a declined request
+ok   prose twice: one request, two calls  [[502,2,[1,0,false,0]]]
+ok   a repair is a request  [[200,[2,0,false,0]]]
+ok   declined by the model is a request, and not a refusal  [["declined",[3,0,false,0]]]
+
+## 10. The gateway's busy answer is busy, and pauses by itself as before
+ok   busy  [["busy",[1,1,false,0]]]
+ok   paused by its unclear call, with no finding  [[{"paused":true,"findings":[]},1]]
+
+## 11. Only the operator resumes, by the finding's full name; then the count is zero
+ok   a participant cannot reconcile  [404]
+ok   naming [] clears nothing  [["stop-rule:P1"]]
+ok   naming ["all"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["stop-rule"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["stop-rule:"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["stop-rule:P2"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["uncounted:P1"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["STOP-RULE:P1"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["stop-rule:P1 "] clears nothing  [["stop-rule:P1"]]
+ok   naming ["%"] clears nothing  [["stop-rule:P1"]]
+ok   naming ["stop-rule:%"] clears nothing  [["stop-rule:P1"]]
+ok   its name clears it  [{"matched":0,"resolved":0,"waiting":0,"findings":[],"paused":false}]
+ok   the count starts again  [[0,0,false,0]]
+ok   what it had come to is in the operator's acts  [[{"finding":"stop-rule","code":"P1","counts":[{"session":1,"requests":21,"refused":3}]}]]
+ok   generation goes on  [[[1,0,false,0],{"paused":false,"findings":[]}]]
+
+## 12. Closing does not clear it; no session opens until it is named
+ok   open again  [{"refused":"paused"}]
+ok   the shutdown  [string]
+ok   after a shutdown and a new version, for either person  [[{"refused":"paused"},{"refused":"paused"}]]
+ok   named  [false]
+ok   then a session opens, at zero  [[200,[0,0,false,0]]]
+
+## 13. The counts and the finding survive a restart, a deployment that is off, and a rollback
+ok   after a deployment, at nineteen  [[19,2,false,0]]
+ok   a new version  [[[20,2,true,0],{"paused":true,"findings":["stop-rule:P1"]}]]
+ok   a version that is off  [[[20,2,true,0],{"paused":true,"findings":["stop-rule:P1"]}]]
+ok   a rollback  [[[20,2,true,0],{"paused":true,"findings":["stop-rule:P1"]}]]
+
+## 14. A request belongs to the session it arrived in, also when that session ends and a new one opens before it is counted
+ok   its call is settled, and it is still written down  [1]
+ok   its call is matched  [1]
+ok   a new session for the same person opens meanwhile  [P1]
+ok   answered  [200]
+ok   counted to the session it arrived in, not the new one  [[[1,0,false,0],[0,0,false,0]]]
+
+## 15. Requests under way at the pause finish at their cost and are counted; their second call is refused
+ok   the twentieth is answered, and that pauses  [[200,{"paused":true,"findings":["stop-rule:P1"]}]]
+ok   two with prose: their one call is reported, the second refused  [[[503,"paused",1],[503,"paused",1]]]
+ok   the last, already with the provider, is answered  [200]
+ok   each is a request; this pause is one refusal  [[23,3,true,0]]
+ok   a press now adds nothing  [["paused",[23,3,true,0]]]
+ok   nothing unclear, four calls, all settled at their cost  [[[],4,80850000]]
+
+## 16. One participant alone: twenty-two at once, as the changed test sent them before
+ok   eighteen answered, four over the minute's limit  [[18,4,18]]
+ok   that is 4 in 22: paused  [[[22,4,true,0],{"paused":true,"findings":["stop-rule:P1"]}]]
+ok   the next minute's request, which the earlier test expected to be answered  [["paused",18]]
+ok   the eighteen cost what they cost, the refused nothing  [66150000]
+
+## 17. A benchmark session is counted and shown, and not paused by the rule
+ok   counted, the rule shown as met, nothing paused  [[[23,5,true,0],{"paused":false,"findings":[]}]]
+ok   and it goes on  [[true,[24,5,true,0]]]
+
+98 checks passed, 0 failed

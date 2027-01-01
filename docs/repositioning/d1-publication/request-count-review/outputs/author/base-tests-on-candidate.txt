@@ -1,0 +1,103 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/425751300576/scratchpad/cand/apps/composer
+
+ ❯ worker/pilot/test/pilot.base.test.mjs (67 tests | 1 failed) 32447ms
+   ✓ H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called 300ms
+   ✓ H-1: only a person Access vouches for > authorization: a verified person with no session is refused 136ms
+   ✓ H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted 242ms
+   ✓ H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing 136ms
+   ✓ H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act 136ms
+   ✓ H-2: on only until a time > expiry: the switch without an exact, near, future end time is off  879ms
+   ✓ H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner 176ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it  537ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again 293ms
+   ✓ revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back  382ms
+   ✓ revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself  2868ms
+   ✓ revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself  918ms
+   ✓ revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback 285ms
+   ✓ revocation and rollback: what ended stays ended > revocation: ending the pilot is final 261ms
+   ✓ revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session 282ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing the ledger holds when the version that was on is restored inside its window  579ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it needs no other version: the one that is on is off from then 145ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it covers the version it is asked on, also where Cloudflare's clock runs ahead of the ledger's 196ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing one session by its code shuts nothing else down 157ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: only a version uploaded after it counts; one uploaded at that very moment does not  542ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open  3077ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded  489ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off  2893ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it  404ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse  874ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a request still running on a version from before it reserves nothing, though it was let in  375ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: no new call is reserved, and one already sent is still settled at its cost 217ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation  393ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself  760ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: Cloudflare's own kind of version-metadata binding is read by the Worker and by the ledger 157ms
+   ✓ H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not 143ms
+   ✓ H-4: every limit, before the call > session budget: also bounds one person's day, across sessions 162ms
+   ✓ H-4: every limit, before the call > participant budget: over all their sessions 149ms
+   ✓ H-4: every limit, before the call > day budget: everyone's, and it starts again the next day  310ms
+   ✓ H-4: every limit, before the call > total budget: everyone's, for the whole pilot 154ms
+   ✓ H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit  501ms
+   × H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing 239ms
+     → expected 503 to be 200 // Object.is equality
+   ✓ H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent 135ms
+   ✓ H-4: every limit, before the call > a request that is not text alone has no bound, and is refused 133ms
+   ✓ H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone 153ms
+   ✓ H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit  304ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart 272ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart 274ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart 272ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart 282ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart 269ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart 269ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart 277ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart 271ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart 279ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart 269ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing  1654ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held  1445ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed  338ms
+   ✓ provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again 143ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens 148ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named  1868ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none  461ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost 152ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding 149ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one  479ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees 159ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another 169ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row  632ms
+   ✓ what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged 165ms
+   ✓ what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log 147ms
+   ✓ what is sent, and what is kept > H-5: the page is told what this person can use, and why not 129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  worker/pilot/test/pilot.base.test.mjs > H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ worker/pilot/test/pilot.base.test.mjs:570:40
+    568|     expect(p.provider.calls).toHaveLength(18);
+    569|     await p.advance(61_000);
+    570|     expect((await p.propose()).status).toBe(200);
+       |                                        ^
+    571|   });
+    572| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 66 passed (67)
+   Start at  04:25:45
+   Duration  33.04s (transform 70ms, setup 0ms, collect 439ms, tests 32.45s, environment 0ms, prepare 34ms)
+
+undefined
+/tmp/claude-0/s/425751300576/scratchpad/cand/apps/composer:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run worker/pilot/test/pilot.base.test.mjs

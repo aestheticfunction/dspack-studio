@@ -1,0 +1,70 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/425751300576/scratchpad/cand/apps/composer
+
+ ✓ worker/propose.test.mjs (65 tests) 593ms
+ ✓ worker/operator-log.test.mjs (37 tests) 94ms
+ ✓ worker/blocks-beta.test.mjs (46 tests) 41ms
+ ✓ lib/hosted-ai-safety.test.mjs (28 tests) 92ms
+ ✓ worker/pilot/test/cost.test.mjs (24 tests) 11ms
+ ✓ lib/pilot-deploy.test.mjs (76 tests) 2669ms
+   ✓ the operator's commands, against the pilot's Worker itself > close shuts hosted AI down and reads it back; close with a code does not; and what was on is not on again  413ms
+   ✓ the operator's commands, against the pilot's Worker itself > the stop rule: status shows each session's count, and only its finding's name resumes it  371ms
+   ✓ the operator's commands, against the pilot's Worker itself > watch: a pilot that is paused stays so, whatever watch has seen; and a status that never comes is one that cannot be read  475ms
+(node:25002) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ worker/pilot/test/pilot.test.mjs (99 tests) 47682ms
+   ✓ H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called  396ms
+   ✓ H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted  309ms
+   ✓ H-2: on only until a time > expiry: the switch without an exact, near, future end time is off  1005ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it  523ms
+   ✓ revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back  368ms
+   ✓ revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself  2856ms
+   ✓ revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself  1017ms
+   ✓ revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback  300ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing the ledger holds when the version that was on is restored inside its window  588ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: only a version uploaded after it counts; one uploaded at that very moment does not  531ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open  3096ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded  496ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off  2867ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it  415ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse  881ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a request still running on a version from before it reserves nothing, though it was let in  360ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation  394ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself  743ms
+   ✓ H-4: every limit, before the call > day budget: everyone's, and it starts again the next day  317ms
+   ✓ H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit  571ms
+   ✓ H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit  304ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing  1655ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held  1454ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed  341ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the twentieth request, two refused in all, is answered, and then generation is paused for everyone  347ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: two refused in twenty-one are less than one in ten  339ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: two requests, either of which would cross the threshold, make one finding  329ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: whoever has no open session, and a request that is malformed  327ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a session-budget used up, which is a limit working  342ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a participant-budget used up, which is a limit working  334ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a day-budget used up, which is a limit working  312ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: only the operator resumes it, by its name; then the count starts again from zero  334ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: closing does not clear it: no session opens until the operator has named it  445ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: the counts and the finding survive a restart, a deployment and a rollback  799ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: a version without the count stays paused by the finding, and cannot clear it  526ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a request belongs to the session it arrived in, also when that one ends first and another is open  1856ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: requests under way at the pause finish, at their cost, and are counted; their second call is refused  495ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a count that cannot be written changes no answer, and the next request is refused  451ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a refusal whose count cannot be written is the same refusal  345ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that does not reach the ledger changes no answer, and that Worker lets nothing more through  432ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: with nobody asking, the ledger finds it by itself  2760ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a Worker that died with its request leaves its call unclear and the request uncounted; one reconciliation settles both  329ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: what was lost can reach the threshold, and that is another finding  513ms
+   ✓ the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a ledger that cannot keep its counts lets nothing through, and still records a shutdown  504ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named  1806ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none  459ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one  460ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row  610ms
+
+ Test Files  7 passed (7)
+      Tests  375 passed (375)
+   Start at  04:01:02
+   Duration  48.56s (transform 452ms, setup 0ms, collect 2.25s, tests 51.18s, environment 1ms, prepare 337ms)
+
+exit 0

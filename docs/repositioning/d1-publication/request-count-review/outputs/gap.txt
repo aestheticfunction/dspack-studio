@@ -1,0 +1,77 @@
+# a lost count across two instances of the Worker: what passes before the ledger knows
+
+## 1. Instance b cannot tell the ledger: the answer, and what each instance does next
+ok   the person's answer is the same, byte for byte but for its duration  [[200,{"json":{"root":{"component":"Text","id":"t"}},"raw":"{\"root\":{\"component\":\"Text\",\"id\":\"t\"}}","model":"claude-haiku-4-5-20251001","usage":{"inputTokens":1000,"outputTokens":500},"calls":[{"inputTokens":1000,"outputTokens":500,"model":"claude-haiku-4-5-20251001","outcome":"ok"}]}]]
+ok   b asked, reserved, settled, and failed to tell  [["may","asked","reserve","settle","answered"]]
+ok   the ledger still holds it as under way, due two minutes after it was asked  [[120004]]
+ok   the ledger knows nothing yet  [[{"paused":false,"findings":[]},[1,0,false,0]]]
+ok   b refuses both people at once  [["paused","paused","paused"]]
+ok   b tried to tell again each time, and asked the ledger nothing else  [["answered","answered","answered"]]
+ok   no call was made for them, and they are not counted  [[2,[1,0,false,0],[0,0,false,0]]]
+ok   THE GAP: through instance a, both people still generate  [[200,200]]
+ok   their requests are written down and counted  [[[2,0,false,0],[1,0,false,0]]]
+ok   1.5 s before its time: still generating through a  [[200,false]]
+ok   at its time, with no help from b: refused through a, for everyone  [["paused","paused"]]
+ok   the operator sees why  [[{"paused":true,"findings":["uncounted:P1"]},1]]
+ok   naming it counts the lost one as one more request, refused  [[false,[4,2,false,0]]]
+     P1: two made, the press at the pause, and the lost one taken as refused = 4 requests, 2 refused
+ok   b still cannot tell, and still refuses; a goes on  [["paused",200]]
+ok   once b reaches the ledger again, it goes on by itself; the late word counts nothing twice  [[200,[6,2,false,0]]]
+
+## 2. The most that can start in the gap, under the 18 calls a minute
+ok   the minute's limit holds in the gap: an eighteenth after the lost one is refused  [["rate-limited"]]
+ok   and again in the second minute  [["rate-limited"]]
+ok   half a second before the lost request's time: the limit, not yet the pause  [["rate-limited"]]
+ok   at its time: paused  [["paused"]]
+ok   calls started from the lost request to the pause, its own included  [[36,35]]
+ok   every one of them reserved and settled at its cost; nothing unclear  [[132300000,0,0]]
+ok   the others were counted throughout  [[[20,3,true,0],[19,1,false,0]]]
+     the gap lasted 120008 ms by the ledger's clock
+ok   findings  [["stop-rule:P2","uncounted:P1"]]
+     P2's own refusals in the gap reached the stop rule as well: the count of the others keeps working while one is lost
+
+## 3. Every spending limit still binds inside the gap
+ok   a session's budget  [[200,"session-budget","session-budget"]]
+ok   a call whose cost is not proven  [provider-unavailable]
+ok   pauses everyone at once, as before  [[["paused","paused"],1]]
+
+## 4. A passing fault heals by itself: b tells with its next request, and nothing is lost
+ok   first request, not told  [[200,[0,0,false,0],1]]
+ok   second request through b: told first, then let in  [[200,["answered","may","asked","reserve","settle","answered"]]]
+ok   both counted, nothing written down, no finding  [[[2,0,false,0],0,{"paused":false,"findings":[]}]]
+ok   nor later  [{"paused":false,"findings":[]}]
+
+## 5. The ledger counted, and b never heard so: counted once
+ok   first request  [[200,[1,0,false,0]]]
+ok   second: b tells again what the ledger already has  [[200,[2,0,false,0]]]
+ok   no finding later  [{"paused":false,"findings":[]}]
+
+## 6. Found late, then told late: the finding stands until named, and the request is counted once, as answered
+ok   the ledger finds it  [{"paused":true,"findings":["uncounted:P1"]}]
+ok   b's next request tells, and meets the pause  [["paused",[2,1,false,0]]]
+ok   naming it adds nothing more, because nothing is lost any longer  [[false,[2,1,false,0]]]
+ok   the act records that none was lost  [{"finding":"uncounted","code":"P1","lost":0}]
+
+## 7. Two lost at once in one instance are both told later
+ok   both answered  [[200,200]]
+ok   neither counted  [[[0,0,false,0],2]]
+ok   the next request tells both  [[200,[3,0,false,0],0]]
+
+## 8. The Worker dies with its request: the unclear call pauses first, as before; the lost count follows
+ok   70 s later others still generate: the tolerance the ledger already had for a call  [[200,{"paused":false,"findings":[]}]]
+ok   after 75 s its call is unclear, and that pauses everyone  [["paused",["reserved"],[]]]
+ok   after two minutes its count is lost as well  [{"paused":true,"findings":["uncounted:P1"]}]
+ok   one reconciliation, naming it, settles both  [{"matched":1,"resolved":1,"waiting":0,"findings":[],"paused":false}]
+ok   counted as one request, refused  [[1,1,false,0]]
+
+## 9. Where b cannot reach the ledger before anything is sent, nothing is sent
+ok   may unreached: an error, and no call  [[500,"probe: the ledger was not reached",0]]
+ok   asked unreached: an error, and no call  [[500,"probe: the ledger was not reached",0]]
+ok   reserve unreached: an error, and no call  [[502,"provider-unavailable",0]]
+ok     its request was written down and is crossed off as failed: a request, not a refusal  [[[1,0,false,0],0]]
+
+## 10. With nobody asking, the ledger's own look finds it (its alarm, once a minute, unshortened)
+ok   the finding appears with no request and no status asked  [60001 ms of real time; findings read straight from the ledger's table]
+ok   it is the lost count  [["uncounted:P1"]]
+
+51 checks passed, 0 failed
