@@ -7,7 +7,9 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { REFUSALS, refusal } from "../apps/composer/worker/pilot/refusals.mjs";
 import { expect, test } from "./a2ui-version";
 import { openNew } from "./v5";
@@ -19,26 +21,40 @@ const EXPENSE = "a form to submit an expense report for approval";
 const HAIKU = { available: true, model: "anthropic/claude-haiku-4.5", label: "Claude Haiku 4.5", until: Date.now() + 3_600_000 };
 const refuse = (code: Code) => ({ status: REFUSALS[code].status, body: { ...refusal(code), calls: [] } });
 
-/** The pilot's Worker: `hosted` is its answer for this person, `reply` what a request to generate gets. */
-async function pilot(page: Page, hosted: object, reply: () => { status: number; body?: object; location?: string } = () => refuse("no-session")) {
+type Reply = (posted: string) => { status: number; body?: object; location?: string };
+type Site = { reply?: Reply; size?: { width: number; height: number }; tour?: boolean; providers?: object };
+
+/** The page against `/api/models` answering `answer`. Returns what was posted to `/api/propose`. */
+async function site(page: Page, answer: object, { reply = () => refuse("no-session"), size = { width: 1440, height: 900 }, tour = false, providers }: Site = {}) {
   const asked: string[] = [];
   await page.route("**/api/**", (route) => route.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
-  await page.route("**/api/models", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ models: (hosted as { available: boolean }).available ? ["scripted", "hosted-ai"] : ["scripted"], hosted }) }));
+  await page.route("**/api/models", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(answer) }));
   await page.route("**/api/propose", (route) => {
-    asked.push(route.request().postData() ?? "");
-    const { status, body, location } = reply();
+    const posted = route.request().postData() ?? "";
+    asked.push(posted);
+    const { status, body, location } = reply(posted);
     return route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body ?? {}), ...(location ? { headers: { location } } : {}) });
   });
-  await page.addInitScript(() => localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } })));
-  await page.setViewportSize({ width: 1440, height: 900 });
+  if (!tour) await page.addInitScript(() => localStorage.setItem("composer.experimental.workspace.onboarding", JSON.stringify({ schema: "composer.experimental.workspace/onboarding", version: 1, data: { dismissed: true } })));
+  if (providers) await page.addInitScript((p) => localStorage.setItem("composer.providers.v1", JSON.stringify(p)), providers);
+  await page.setViewportSize(size);
   await page.goto("/");
   await expect(page.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+  return asked;
+}
+async function project(page: Page) {
   await page.getByTestId("new-project-open").click();
   await page.getByTestId("new-project-name").fill("Pilot");
   await page.getByTestId("new-source-shadcn").click();
   await page.getByTestId("new-project-create").click();
   await buildIsOpen(page);
+}
+/** The pilot Worker's answer: `hosted` is what it says for this person. */
+const answerFor = (hosted: object) => ({ models: (hosted as { available: boolean }).available ? ["scripted", "hosted-ai"] : ["scripted"], hosted });
+/** The pilot's Worker: `hosted` is its answer for this person, `reply` what a request to generate gets. */
+async function pilot(page: Page, hosted: object, reply?: Reply) {
+  const asked = await site(page, answerFor(hosted), reply ? { reply } : {});
+  await project(page);
   return asked;
 }
 async function ask(page: Page) {
@@ -103,4 +119,257 @@ test("a sign-in that ended says to reload, not that the model failed", async ({ 
   await pilot(page, HAIKU, () => ({ status: 302, location: "https://synthetic-team.cloudflareaccess.com/cdn-cgi/access/login" }));
   await ask(page);
   await expect(page.getByTestId("bw-draft-unavailable")).toContainText("Your sign-in has expired. Keep any draft you want, then reload this page to sign in again.");
+});
+
+/*
+ * H3: the page says what is saved, what is sent, and to whom (docs/repositioning/d1-publication/functional/DISCLOSURES.md).
+ * One artifact serves the public site and the pilot, so each test gives the page one of their answers.
+ */
+/** The public Worker's answer with hosted AI off: no `hosted` part. */
+const PUBLIC = { models: ["scripted"] };
+const SENT = ["your request", "your design system’s rules and components", "example screens for the same purpose, including ones you have kept, with their requests", "that screen and the request that made it"];
+const KEEPS = "This pilot’s servers don’t keep what you write or what comes back.";
+const VISITS = "Cloudflare measures visits to this site.";
+const AXE = ["wcag2a", "wcag2aa", "wcag22aa"];
+const violations = async (page: Page, include?: string) => {
+  const axe = new AxeBuilder({ page }).withTags(AXE);
+  return (await (include ? axe.include(include) : axe).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+};
+/** `first` comes before `then` in the document, which is the order a screen reader reads them in. */
+const before = (page: Page, first: string, then: string) =>
+  page.evaluate(([a, b]) => !!(document.querySelector(`[data-testid="${a}"]`)!.compareDocumentPosition(document.querySelector(`[data-testid="${b}"]`)!) & Node.DOCUMENT_POSITION_FOLLOWING), [first, then] as const);
+
+test("H3, in a session: New screen and New journey say what is sent, before the first press, with nothing to open", async ({ page }) => {
+  const asked = await pilot(page, HAIKU);
+  for (const [kind, box, press] of [["screen", "build-prompt", "build-run"], ["journey", "build-flow-goal", "flow-plan-run"]] as const) {
+    await openNew(page, kind);
+    const line = page.getByTestId("new-sends");
+    await expect(line).toBeVisible();
+    await expect(line).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+    for (const part of SENT) await expect(line).toContainText(part);
+    await expect(line).toContainText("The checks run in this browser.");
+    // Nothing was opened for it, and it is read before the button: in the document, and with the box that takes focus,
+    // where Enter presses the button. What the pilot keeps stands under the button, and is said with the box too.
+    await expect(page.getByTestId("pilot-kept")).toBeVisible();
+    await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+    if (kind === "screen") await expect(page.getByTestId("build-options-wrap")).not.toHaveAttribute("open", "");
+    expect(await before(page, "new-sends", press)).toBe(true);
+    expect(await before(page, press, "pilot-kept")).toBe(true);
+    await expect(page.getByTestId(box)).toHaveAccessibleDescription(/It is sent your request.*This pilot’s servers/s);
+    expect(await violations(page, '[data-testid="build-new-dialog"]')).toEqual([]);
+    await page.getByTestId("build-new-cancel").click();
+  }
+  expect(asked).toEqual([]);
+});
+
+test("H3, in a session: Settings says what is sent, with the pilot's line under it, and that visits are measured", async ({ page }) => {
+  await pilot(page, HAIKU);
+  await page.getByTestId("nav-settings").click();
+  const sends = page.getByTestId("hosted-sends");
+  await expect(sends).toContainText("Claude Haiku 4.5 drafts on its provider’s servers.");
+  for (const part of SENT) await expect(sends).toContainText(part);
+  await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+  await expect(page.getByTestId("pilot-kept")).toContainText("saved in your project, in this browser");
+  await expect(page.getByTestId("pilot-kept")).toContainText("your email address and sign-ins");
+  await expect(page.getByTestId("pilot-kept")).toContainText("we can’t check that");
+  expect(await before(page, "hosted-sends", "pilot-kept")).toBe(true);
+  await expect(page.getByTestId("page-visits")).toHaveText(VISITS);
+  expect(await violations(page)).toEqual([]);
+});
+
+test("H3, without a session: the pilot's line is still there, and no model is named that the endpoint did not name", async ({ page }) => {
+  await pilot(page, { available: false, ...refusal("no-session") });
+  await openNew(page, "screen");
+  // Nothing is sent from here: no model is in use.
+  await expect(page.getByTestId("new-sends")).toHaveCount(0);
+  await page.getByTestId("availability-settings").click();
+  await expect(page.getByTestId("pilot-kept")).toContainText(KEEPS);
+  await expect(page.getByTestId("hosted-sends")).toContainText("The hosted model drafts on its provider’s servers.");
+  await expect(page.getByTestId("hosted-sends")).not.toContainText("Haiku");
+});
+
+test("H3, no `hosted` part, as on the public site with hosted AI on: what is sent, and nothing of the pilot", async ({ page }) => {
+  await site(page, { models: ["scripted", "hosted-ai"] });
+  await project(page);
+  await openNew(page, "screen");
+  await expect(page.getByTestId("new-sends")).toContainText("drafts on its provider’s servers.");
+  await expect(page.getByTestId("new-sends")).not.toContainText("pilot");
+  await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+  await page.getByTestId("build-new-cancel").click();
+  await page.getByTestId("nav-settings").click();
+  await expect(page.getByTestId("hosted-sends")).toContainText("drafts on its provider’s servers.");
+  await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("don’t keep");
+});
+
+test("H3, public, with no model: the start page and Settings are true, and nothing is said of what hosted AI keeps", async ({ page }) => {
+  await site(page, PUBLIC);
+  await expect(page.locator(".ph-hero__note")).toHaveText("Your projects are saved in this browser. Nothing to install.");
+  await project(page);
+  await openNew(page, "screen");
+  await expect(page.getByTestId("new-sends")).toHaveCount(0);
+  // Control: the scripted model's words are as before, under Options.
+  await page.getByTestId("build-settings").click();
+  await expect(page.getByTestId("build-privacy")).toHaveText("Example replay. No model is called, and nothing leaves this machine.");
+  await page.getByTestId("build-new-cancel").click();
+  await openNew(page, "journey");
+  await expect(page.getByTestId("new-sends")).toHaveCount(0);
+  await page.getByTestId("build-new-cancel").click();
+  await page.getByTestId("nav-settings").click();
+  await expect(page.getByTestId("hosted-availability")).toHaveText("Unavailable");
+  await expect(page.getByTestId("hosted-sends")).toHaveText("Not available here, so nothing is sent to it.");
+  await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+  const main = page.locator("main");
+  for (const said of ["don’t keep", "drafts on its provider’s servers", "the provider not to keep", "nothing to set up"]) await expect(main).not.toContainText(said);
+  await expect(page.getByTestId("page-visits")).toHaveText(VISITS);
+  expect(await violations(page)).toEqual([]);
+});
+
+for (const [where, baseUrl] of [["on this computer", "http://localhost:11434"], ["on another computer", "http://192.168.1.20:11434"]] as const) {
+  test(`H3, Ollama at an address ${where}: New screen and Settings say where it goes, and on what condition it stays`, async ({ page }) => {
+    await site(page, PUBLIC, { providers: { ollama: { baseUrl, model: "qwen3:30b" }, openai: null, active: "ollama:qwen3:30b" } });
+    await project(page);
+    await openNew(page, "screen");
+    const line = page.getByTestId("new-sends");
+    await expect(line).toContainText("through the local agent to the address in Settings");
+    await expect(line).toContainText("If the model there runs on this computer, what you send stays on it.");
+    await expect(line).not.toContainText("nothing leaves");
+    await expect(page.getByTestId("pilot-kept")).toHaveCount(0);
+    await page.getByTestId("build-new-cancel").click();
+    await page.getByTestId("nav-settings").click();
+    await expect(page.getByTestId("ollama-url")).toHaveValue(baseUrl);
+    const settings = page.getByTestId("local-sends");
+    await expect(settings).toContainText("through the local agent to the address set below");
+    for (const part of SENT) await expect(settings).toContainText(part);
+    await expect(settings).toContainText("If the model there runs on this computer, what you send stays on it.");
+    for (const said of ["on your own machine", "holds the endpoint", "never stores", "nothing leaves"]) await expect(page.locator("main")).not.toContainText(said);
+  });
+}
+
+test("H3, the OpenAI-compatible key: passed to the agent and not saved in this browser, as the page says", async ({ page }) => {
+  const KEY = "sk-h3-not-a-real-key";
+  const toAgent: string[] = [];
+  const elsewhere: string[] = [];
+  await page.route(/^http:\/\/localhost:8787/, (route) => {
+    const path = new URL(route.request().url()).pathname;
+    toAgent.push(route.request().postData() ?? "");
+    const body = path === "/provider/test" ? { ok: true, models: ["fixture-model"] } : path === "/models" ? { models: ["scripted"] } : { ok: true };
+    return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
+  });
+  page.on("request", (r) => {
+    if (!r.url().startsWith("http://localhost:8787") && `${r.url()} ${JSON.stringify(r.headers())} ${r.postData() ?? ""}`.includes(KEY)) elsewhere.push(r.url());
+  });
+  await site(page, PUBLIC);
+  await page.getByTestId("nav-settings").click();
+  await expect(page.getByTestId("agent-status")).toHaveText("Agent connected");
+  await expect(page.getByTestId("openai-key")).toHaveAttribute("placeholder", "sk-… (not saved in this browser)");
+  await expect(page.getByTestId("local-saved")).toContainText("A key you type is held in this page’s memory, passed to the agent and not saved.");
+  await page.getByTestId("openai-key").fill(KEY);
+  await page.getByTestId("openai-test").click();
+  await page.getByTestId("openai-model-fixture-model").click();
+  await expect(page.getByTestId("active-provider")).toContainText("fixture-model");
+  expect(toAgent.join("\n")).toContain(KEY);
+  expect(elsewhere).toEqual([]);
+  const stored = await page.evaluate(async () => {
+    const out = [JSON.stringify(localStorage), JSON.stringify(sessionStorage), document.cookie];
+    for (const { name } of await indexedDB.databases()) {
+      const db = await new Promise<IDBDatabase>((done) => { const open = indexedDB.open(name!); open.onsuccess = () => done(open.result); });
+      for (const store of db.objectStoreNames) out.push(await new Promise<string>((done) => { const all = db.transaction(store).objectStore(store).getAll(); all.onsuccess = () => done(JSON.stringify(all.result)); }));
+      db.close();
+    }
+    return out.join("\n");
+  });
+  expect(stored).toContain("fixture-model"); // What was stored was read: the address and the model are there.
+  expect(stored).not.toContain(KEY);
+  await page.reload();
+  await page.getByTestId("nav-settings").click();
+  await expect(page.getByTestId("openai-key")).toHaveValue("");
+});
+
+/** The words say kept screens and their requests are sent. This holds them to what is actually posted. */
+test("H3, what is sent: a kept screen and its request go with the next request for the same purpose, and a change takes the screen", async ({ page }) => {
+  const surface = JSON.parse(JSON.stringify(contract.examples.find((e) => e.id === "ex.expense-report-form")!.surface).replace('"Merchant"', '"Merchant KEPT-SCREEN-MARK"'));
+  const call = { inputTokens: 1000, outputTokens: 500, durationMs: 5, outcome: "ok", model: "claude-haiku-4-5" };
+  const ok = (json: unknown) => ({ status: 200, body: { json, raw: "", model: "claude-haiku-4-5", usage: null, calls: [call] } });
+  const asked = await pilot(page, HAIKU, (posted) => ok("$defs" in (JSON.parse(posted).jsonSchema ?? {}) ? surface : { intent: "structured-input", restated: "An expense report form.", feasible: true, reason: "it fits" }));
+  type Posted = { system: string; messages: Array<{ role: string; content: string }>; jsonSchema: Record<string, unknown> };
+  const drafts = () => asked.map((p) => JSON.parse(p) as Posted).filter((p) => "$defs" in p.jsonSchema);
+  const request = async (words: string, turn: number) => {
+    await openNew(page, "screen");
+    await page.getByTestId("build-prompt").fill(words);
+    await page.getByTestId("build-run").click();
+    await expect(page.getByTestId(`build-accept-${turn}`)).toBeVisible();
+  };
+  await request("FIRST-REQUEST expense report", 1);
+  expect(JSON.stringify(drafts()[0])).not.toContain("KEPT-SCREEN-MARK");
+  await page.getByTestId("build-accept-1").click();
+  await expect(page.getByTestId("toast")).toBeVisible();
+  await request("SECOND-REQUEST expense report", 2);
+  const second = drafts()[1]!;
+  expect(second.messages).toContainEqual({ role: "user", content: "FIRST-REQUEST expense report" });
+  expect(second.messages.some((m) => m.role === "assistant" && m.content.includes("KEPT-SCREEN-MARK"))).toBe(true);
+  expect(second.system).toContain("## Component vocabulary");
+  expect(second.system).toContain("## Governance rules in effect");
+  expect(asked.some((p) => p.includes("SECOND-REQUEST expense report"))).toBe(true);
+  await page.getByTestId("bw-change-prompt").fill("CHANGE-REQUEST shorter title");
+  await page.getByTestId("build-refine").click();
+  await expect.poll(() => drafts().length).toBe(3);
+  const changed = drafts()[2]!.messages.map((m) => `${m.role}: ${m.content}`);
+  expect(changed.at(-1)).toBe("user: CHANGE-REQUEST shorter title");
+  expect(changed.at(-2)).toContain("assistant: ");
+  expect(changed.at(-2)).toContain("KEPT-SCREEN-MARK");
+  expect(changed.at(-3)).toBe("user: SECOND-REQUEST expense report");
+});
+
+// 844 is the screen of a 390 px phone; 667 is about what its browser leaves of it.
+for (const height of [844, 667]) {
+  for (const tour of [false, true]) {
+    test(`H3, 390 by ${height} px${tour ? ", on a first run with the guided card" : ""}: the line is read before a button that is still in view`, async ({ page }) => {
+      await site(page, answerFor(HAIKU), { size: { width: 390, height }, tour });
+      await project(page);
+      for (const [kind, press] of [["screen", "build-run"], ["journey", "flow-plan-run"]] as const) {
+        // The guided first build opens New… itself, with its card and a request written: the fullest the dialog is.
+        if (tour && kind === "screen") await page.getByTestId("build-tour-start").click();
+        else await openNew(page, kind);
+        if (tour && kind === "screen") await expect(page.getByTestId("build-tour")).toBeVisible();
+        await expect(page.getByTestId("new-sends")).toBeInViewport({ ratio: 1 });
+        await expect(page.getByTestId(press)).toBeInViewport({ ratio: 1 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+        expect(await violations(page, '[data-testid="build-new-dialog"]')).toEqual([]);
+        await page.getByTestId("build-new-cancel").click();
+      }
+    });
+  }
+}
+
+/*
+ * The build, not the source: every file of the redesigned artifact is read for the sentences that were replaced. The
+ * default artifact, which the public site serves today, is the control: it still holds its own, and none of the new.
+ */
+const REPLACED_IN_BOTH = [
+  "Managed Claude through the governed AI Gateway", "Run models on your own machine", "it holds the endpoint and any key", "stores a secret",
+  "stays in memory; sent only to the agent", "no API key in your browser", "nothing leaves your machine", "never in the browser",
+  "provider keys stay on your machine", "nothing is uploaded",
+];
+const REPLACED = [...REPLACED_IN_BOTH, "Everything stays in this browser", "No account, nothing to install", "nothing to set up"];
+const NEW_WORDS = ["on its provider", "Cloudflare measures visits", "This pilot", "you have kept", "Your projects are saved in this browser"];
+const artifact = (dir: string) => fileURLToPath(new URL(`../apps/composer/${dir}`, import.meta.url));
+const built = (dir: string) =>
+  readdirSync(artifact(dir), { recursive: true, withFileTypes: true })
+    .filter((f) => f.isFile() && /\.(js|html|txt|css|json)$/.test(f.name))
+    .map((f) => readFileSync(join(f.parentPath, f.name), "utf8").replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16))))
+    .join("\n");
+
+test("H3: the redesigned artifact holds none of the replaced sentences", () => {
+  const all = built("out-experimental");
+  expect(all).toContain("Design the screens your agents show people."); // The files were read.
+  expect(REPLACED.filter((said) => all.includes(said))).toEqual([]);
+});
+
+test("H3, control: the default artifact still holds its own words, and none of the new ones", () => {
+  // CI builds it before this suite. Without it here, build it: pnpm --filter composer build.
+  test.skip(!process.env.CI && !existsSync(artifact("out")), "apps/composer/out is not built");
+  const all = built("out");
+  expect(REPLACED_IN_BOTH.filter((said) => !all.includes(said))).toEqual([]);
+  expect(NEW_WORDS.filter((said) => all.includes(said))).toEqual([]);
 });

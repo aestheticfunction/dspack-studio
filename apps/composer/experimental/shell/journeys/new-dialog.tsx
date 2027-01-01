@@ -4,6 +4,9 @@
  * V6b: New… (docs/repositioning/d1-publication/v6/V6.0.md, section 3.4; criteria 4 and 29). Build's list opens it.
  *
  * - **A screen / A journey**, as radios; the request box under them, with the model and Options.
+ * - **A model that is sent words** (H3): what it is sent, and where, stands between the box and the button, in both
+ *   kinds. On the pilot, what is kept stands under the button: both above it, the button left a 390 px phone's view
+ *   on a first run. Both describe the box, where Enter presses the button, so both are said before it is reached.
  * - **With a model,** Build makes a draft and closes the dialog. **With no model,** Build opens the closest example as an
  *   example, or, when none is close, says so here and opens nothing (section 4). The no-model sentence says which.
  * - The design system's **examples** are below the box, and a journey's **outlines** below the journey's box. Choosing one
@@ -15,6 +18,7 @@
 import { useEffect, useId, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { intentLabel } from "@dspack-studio/composer-core";
+import { pilotKeeps } from "../../../app/disclosure";
 import { hostedLabel, useHostedAccess } from "../../../app/hosted-access";
 import { useComposer } from "../../../app/state";
 import { providerCopy } from "../../../app/views/build-view";
@@ -113,6 +117,22 @@ export function NewDialog(props: NewDialogProps) {
   const purpose = (id: string) => intentLabel((contract ?? {}) as Record<string, unknown>, id);
   const title = kind === "screen" ? "New screen" : "New journey";
 
+  const hosted = useHostedAccess();
+  // Every model but the example replay is sent the designer's words (H3).
+  const sendsWords = activeModel !== "" && activeModel !== "scripted";
+  const pilotsWords = activeModel === "hosted-ai" && !!hosted;
+  const described = sendsWords ? `${ids}-sends${pilotsWords ? ` ${ids}-kept` : ""}` : undefined;
+  const sends = sendsWords && (
+    <p className="bw-new__sends" id={`${ids}-sends`} data-testid="new-sends">
+      {providerCopy(activeModel)}
+    </p>
+  );
+  const keeps = pilotsWords && (
+    <p className="bw-new__kept" id={`${ids}-kept`} data-testid="pilot-kept">
+      {pilotKeeps(mode === "agent")}
+    </p>
+  );
+
   const options = (
     <details className="bw-options" ref={optionsRef} data-testid="build-options-wrap">
       <summary className="bw-options__summary" data-testid="build-settings">
@@ -147,9 +167,11 @@ export function NewDialog(props: NewDialogProps) {
             <span className="bw-hint">Keeping the draft also puts it into that step. You can change this on the draft.</span>
           </label>
         )}
-        <p className="bw-hint" data-testid="build-privacy">
-          <strong>{modelLabel(activeModel)}.</strong> {activeModel === "scripted" ? "No model is called, and nothing leaves this machine." : providerCopy(activeModel).replace("Claude Haiku", hostedLabel())}
-        </p>
+        {!sendsWords && (
+          <p className="bw-hint" data-testid="build-privacy">
+            <strong>{modelLabel(activeModel)}.</strong> {activeModel === "scripted" ? "No model is called, and nothing leaves this machine." : providerCopy(activeModel)}
+          </p>
+        )}
         {mode !== "agent" && (
           <p className="bw-hint" data-testid="build-hosted-note">
             This project runs in your browser, with nothing to install: the checks and the rendering happen here.
@@ -176,7 +198,6 @@ export function NewDialog(props: NewDialogProps) {
     ) : null;
 
   // W2: with a model there and Example replay chosen, say that, and that the model menu above undoes it.
-  const hosted = useHostedAccess();
   const replayChosen = activeModel === "scripted" && selectableModels.some((m) => m !== "scripted");
   const noModel = !makesDrafts ? (
     replayChosen ? (
@@ -232,8 +253,10 @@ export function NewDialog(props: NewDialogProps) {
                 }}
                 placeholder="Say what the screen is for, in your own words"
                 aria-label="Describe the screen"
+                aria-describedby={described}
                 data-testid="build-prompt"
               />
+              {sends}
               <div className="bw-compose__bar">
                 {modelPicker}
                 <span className="bw-spacer" />
@@ -263,6 +286,7 @@ export function NewDialog(props: NewDialogProps) {
                 </p>
               )}
               {noModel}
+              {keeps}
               {options}
             </div>
             {props.examples.length > 0 && (
@@ -289,7 +313,8 @@ export function NewDialog(props: NewDialogProps) {
         ) : (
           <>
             <div className="bw-compose">
-              <textarea ref={goalRef} className="bw-prompt" rows={3} value={goal} onChange={(e) => onGoal(e.target.value)} placeholder="Compare the plans, sign up, then book a call" aria-label="Describe the journey, step by step" data-testid="build-flow-goal" />
+              <textarea ref={goalRef} className="bw-prompt" rows={3} value={goal} onChange={(e) => onGoal(e.target.value)} placeholder="Compare the plans, sign up, then book a call" aria-label="Describe the journey, step by step" aria-describedby={described} data-testid="build-flow-goal" />
+              {sends}
               <div className="bw-compose__bar">
                 {modelPicker}
                 <span className="bw-spacer" />
@@ -301,6 +326,7 @@ export function NewDialog(props: NewDialogProps) {
                 You edit the outline before anything is made.{" "}
                 {makesDrafts ? "Then each step is drafted, one at a time." : `With no model, each step is given the ${system} example closest to it, or waits.`}
               </p>
+              {keeps}
             </div>
             {props.journeys.length > 0 && (
               <section className="bw-new__section" aria-labelledby={`${ids}-jr`}>

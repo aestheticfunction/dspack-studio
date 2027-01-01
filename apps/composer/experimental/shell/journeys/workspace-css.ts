@@ -393,6 +393,8 @@ export const WORKSPACE_CSS = `
 .bw-compose > :is(.bw-new__note, .bw-new__nomodel, .bw-options) { margin-inline: 14px; }
 .bw-compose > .bw-options { margin-bottom: 4px; }
 .bw-compose > .bw-new__note--none { margin-bottom: 8px; }
+.bw-new__sends { margin: 4px 14px 2px; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-new__kept { margin: 0 14px 8px; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
 
 .bw-new__section { display: grid; gap: 8px; min-width: 0; }
 .bw-new__h { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
