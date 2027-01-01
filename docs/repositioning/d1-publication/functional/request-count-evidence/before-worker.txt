@@ -1,0 +1,805 @@
+
+ RUN  v3.2.7 /home/user/dspack-studio/apps/composer
+
+ ✓ worker/pilot/test/cost.test.mjs > what a call can cost > prices: the providers' list prices with 5% on credits, for each listed model 1ms
+ ✓ worker/pilot/test/cost.test.mjs > what a call can cost > prices: Haiku 5.5 costs five times as much, input and output, one token past its price step, and the bound sees the step coming 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what a call can cost > bound: every byte the model reads is at most a token, with framing for the call and each message 1ms
+ ✓ worker/pilot/test/cost.test.mjs > what a call can cost > bound: never past the context window, and none for a model not listed or for anything but text 3ms
+ ✓ worker/pilot/test/cost.test.mjs > what a call can cost > bound: thinking is output, and is inside the max_tokens reserved for 1ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > usage-missing: { usage: undefined } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > usage-missing: { usage: { input_tokens: 10 } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > usage-missing: { usage: { input_tokens: 10.5, output_tokens: 1 } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > usage-missing: { usage: { input_tokens: '10', output_tokens: 1 } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > usage-missing: { usage: { input_tokens: +0, output_tokens: 1 } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > model-not-named: { model: '' } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > other-model: { model: 'claude-haiku-4-5-fast' } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > other-model: { model: 'anthropic/claude-haiku-5.5' } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > over-bound: { usage: { input_tokens: 5001, output_tokens: 1 } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > other-billing: { usage: { input_tokens: 10, output_tokens: 1, cache_read_input_tokens: 5 } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > other-billing: { usage: { input_tokens: 10, output_tokens: 1, server_tool_use: { web_search_requests: 1 } } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > other-billing: { usage: { input_tokens: 10, output_tokens: 1, service_tier: 'priority' } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > other-billing: { usage: { input_tokens: 10, output_tokens: 1, inference_geo: 'us' } } 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > a plain, complete report settles, with the zeroes a provider writes beside it 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what an answer proves > the gateway's list price, with the fee, is the ledger's figure to within a rounding 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what configuration may choose > the switch: on only with an exact UTC end time, ahead, by at most three hours 1ms
+ ✓ worker/pilot/test/cost.test.mjs > what configuration may choose > the model and the gateway: only from the closed lists, and never the shared gateway 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what configuration may choose > the budgets are the owner's (D-5, D-8), and a pilot session can use the baseline only (D-6) 0ms
+ ✓ worker/pilot/test/cost.test.mjs > what configuration may choose > H-5: each refusal has its own words 0ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called 367ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: a verified person with no session is refused 163ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted 287ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing 173ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act 166ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-2: on only until a time > expiry: the switch without an exact, near, future end time is off 1049ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner 205ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it 568ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again 321ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back 407ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself 2906ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself 991ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback 335ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > revocation: ending the pilot is final 293ms
+ ✓ worker/pilot/test/pilot.test.mjs > revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session 312ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: closing the ledger holds when the version that was on is restored inside its window 659ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: it needs no other version: the one that is on is off from then 158ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: it covers the version it is asked on, also where Cloudflare's clock runs ahead of the ledger's 199ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: closing one session by its code shuts nothing else down 183ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: only a version uploaded after it counts; one uploaded at that very moment does not 566ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open 3446ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded 564ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off 2921ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it 548ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse 968ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: a request still running on a version from before it reserves nothing, though it was let in 492ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: no new call is reserved, and one already sent is still settled at its cost 229ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation 414ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself 811ms
+ ✓ worker/pilot/test/pilot.test.mjs > shutdown: what was shut down stays so, whatever version comes back > shutdown: Cloudflare's own kind of version-metadata binding is read by the Worker and by the ledger 183ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not 171ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > session budget: also bounds one person's day, across sessions 173ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > participant budget: over all their sessions 173ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > day budget: everyone's, and it starts again the next day 315ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > total budget: everyone's, for the whole pilot 161ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit 582ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing 279ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent 152ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > a request that is not text alone has no bound, and is refused 158ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone 175ms
+ ✓ worker/pilot/test/pilot.test.mjs > H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit 348ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart 310ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart 317ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart 314ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart 312ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart 304ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart 311ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart 302ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart 313ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart 313ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart 304ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing 1664ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held 1469ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed 374ms
+ ✓ worker/pilot/test/pilot.test.mjs > provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again 169ms
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: nineteen requests, five of them refused, do not pause 258ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 5, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the twentieth request, two refused in all, is answered, and then generation is paused for everyone 254ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a refused request can be the one that pauses it 263ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 20, 2, true ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: two refused in twenty-one are less than one in ten 257ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 20, 1, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: ten requests sent together are ten 266ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 10, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: two requests, either of which would cross the threshold, make one finding 268ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 3, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: whoever has no open session, and a request that is malformed 187ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ +0, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a session-budget used up, which is a limit working 164ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a participant-budget used up, which is a limit working 173ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a day-budget used up, which is a limit working 172ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a pilot-budget used up, which is a limit working 164ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: five presses while it is paused are one, and the next pause is another one 174ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 2, 1, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a parse retry is inside its one request; a repair, and pressing again, are others 156ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the gateway's busy answer counts as busy 166ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, 1, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: only the operator resumes it, by its name; then the count starts again from zero 264ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: closing does not clear it: no session opens until the operator has named it 252ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: the counts and the finding survive a restart, a deployment and a rollback 263ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: a version without the count stays paused by the finding, and cannot clear it 249ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a request belongs to the session it arrived in, also when that one ends first and another is open 204ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: requests under way at the pause finish, at their cost, and are counted; their second call is refused 257ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a benchmark session is counted and shown, and never paused by it 250ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 23, 5, true ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: what the person reads is true of every pause 10ms
+   → expected 'Hosted AI is paused while the cost of…' to be 'Hosted AI is paused while earlier req…' // Object.is equality
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a count that cannot be written changes no answer, and the next request is refused 165ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a refusal whose count cannot be written is the same refusal 279ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that does not reach the ledger changes no answer, and that Worker lets nothing more through 158ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: with nobody asking, the ledger finds it by itself 6ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a Worker that died with its request leaves its call unclear and the request uncounted; one reconciliation settles both 366ms
+   → expected { now: 1798765041194, on: true, …(14) } to match object { paused: true, …(2) }
+(22 matching properties omitted from actual)
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that the ledger wrote, though the Worker never heard so, is counted once 5ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a request that cannot be written down first is not sent at all 13ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT INTO unanswered 
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: what was lost can reach the threshold, and that is another finding 250ms
+   → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a ledger that cannot keep its counts lets nothing through, and still records a shutdown 160ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 
+ × worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: in a benchmark session it is shown, and pauses nothing 11ms
+   → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens 165ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named 1972ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none 543ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost 169ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding 164ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one 525ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees 189ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another 174ms
+ ✓ worker/pilot/test/pilot.test.mjs > reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row 698ms
+ ✓ worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged 180ms
+(node:9155) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ × worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log 187ms
+   → expected undefined to deeply equal [ { session: 1, requests: 2, …(3) } ]
+ ✓ worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > H-5: the page is told what this person can use, and why not 145ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: nineteen requests, five of them refused, do not pause
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 5, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   5,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:754:27
+    752|     await made(14);
+    753|     await limited(5);
+    754|     expect(await count()).toEqual([19, 5, false]);
+       |                           ^
+    755|     expect(await p.status()).toMatchObject(GOES_ON);
+    756|     await nextMinute();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the twentieth request, two refused in all, is answered, and then generation is paused for everyone
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:761:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a refused request can be the one that pauses it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 20, 2, true ]
+
+- Expected
++ Received
+
+  [
+-   20,
+-   2,
+-   true,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:776:27
+    774|     await made(18);
+    775|     await limited(2);
+    776|     expect(await count()).toEqual([20, 2, true]);
+       |                           ^
+    777|     expect(await p.status()).toMatchObject(STOP);
+    778|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: two refused in twenty-one are less than one in ten
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 20, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   20,
+-   1,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:786:27
+    784|     await nextMinute();
+    785|     await made(1);
+    786|     expect(await count()).toEqual([20, 1, false]);
+       |                           ^
+    787|     await made(17, TWO);
+    788|     await limited(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: ten requests sent together are ten
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 10, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   10,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:801:27
+    799|     release();
+    800|     expect((await sent).map((r) => r.status)).toEqual(Array(10).fill(2…
+    801|     expect(await count()).toEqual([10, 0, false]);
+       |                           ^
+    802|   });
+    803| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: two requests, either of which would cross the threshold, make one finding
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 3, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   3,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:805:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: whoever has no open session, and a request that is malformed
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ +0, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:829:27
+    827|     // Loading the page asks what is there. It is no request.
+    828|     await p.models();
+    829|     expect(await count()).toEqual([0, 0, false]);
+       |                           ^
+    830|     await made(1);
+    831|     for (const [end, code] of [[() => p.act("close", { code: "P1" }), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a session-budget used up, which is a limit working
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a participant-budget used up, which is a limit working
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a day-budget used up, which is a limit working
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a pilot-budget used up, which is a limit working
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:849:27
+    847|     await made(1);
+    848|     for (let i = 0; i < 3; i++) refusedWith(await p.propose(), code, 4…
+    849|     expect(await count()).toEqual([1, 0, false]);
+       |                           ^
+    850|     await p.stop();
+    851|     // Also where only the second call of a request no longer fits.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: five presses while it is paused are one, and the next pause is another one
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 2, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   1,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:868:29
+    866|       for (let i = 0; i < 5; i++) refusedWith(await p.propose(), "paus…
+    867|       // One that failed, and one refused, for each pause. The other p…
+    868|       expect(await count()).toEqual([2 * pause, pause, false]);
+       |                             ^
+    869|       await p.models(TWO);
+    870|       expect(await count("P2")).toEqual([pause - 1, pause - 1, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a parse retry is inside its one request; a repair, and pressing again, are others
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:883:27
+    881|     const res = await p.propose();
+    882|     expect([res.status, res.json.calls.length]).toEqual([502, 2]);
+    883|     expect(await count()).toEqual([1, 0, false]);
+       |                           ^
+    884|     p.provider.reply = () => ({ result: answer() });
+    885|     const user = REQUEST.messages[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the gateway's busy answer counts as busy
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:898:27
+    896|     p.provider.reply = () => ({ reject: { message: "Too Many Requests"…
+    897|     expect((await p.propose()).json.error).toBe("busy");
+    898|     expect(await count()).toEqual([1, 1, false]);
+       |                           ^
+    899|   });
+    900| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: only the operator resumes it, by its name; then the count starts again from zero
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:902:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: closing does not clear it: no session opens until the operator has named it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:918:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: the counts and the finding survive a restart, a deployment and a rollback
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:932:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: a version without the count stays paused by the finding, and cannot clear it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:945:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a request belongs to the session it arrived in, also when that one ends first and another is open
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:971:27
+    969|     release();
+    970|     expect((await sent).status).toBe(200);
+    971|     expect(await count()).toEqual([1, 0, false]);
+       |                           ^
+    972|     // The ledger hears of the answer only after the person's next ses…
+    973|     await accept();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: requests under way at the pause finish, at their cost, and are counted; their second call is refused
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:984:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a benchmark session is counted and shown, and never paused by it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 23, 5, true ]
+
+- Expected
++ Received
+
+  [
+-   23,
+-   5,
+-   true,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.test.mjs:1019:31
+    1017|     await made(18, OPERATOR);
+    1018|     await limited(5, OPERATOR);
+    1019|     expect(await count("A1")).toEqual([23, 5, true]);
+       |                               ^
+    1020|     expect(await p.status()).toMatchObject(GOES_ON);
+    1021|     await nextMinute();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: what the person reads is true of every pause
+AssertionError: expected 'Hosted AI is paused while the cost of…' to be 'Hosted AI is paused while earlier req…' // Object.is equality
+
+Expected: "Hosted AI is paused while earlier requests are checked. Tell your facilitator. Examples and local models still work."
+Received: "Hosted AI is paused while the cost of an earlier request is checked. Tell your facilitator. Examples and local models still work."
+
+ ❯ worker/pilot/test/pilot.test.mjs:1028:39
+    1026|   it("stop rule: what the person reads is true of every pause", async …
+    1027|     const { refusal } = await pure();
+    1028|     expect(refusal("paused").message).toBe("Hosted AI is paused while …
+       |                                       ^
+    1029|   });
+    1030| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a count that cannot be written changes no answer, and the next request is refused
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a refusal whose count cannot be written is the same refusal
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: in a benchmark session it is shown, and pauses nothing
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errors: [ { detail: { stack: 'Error: an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts \n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', message: 'an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts ', constructor: 'Function<Error>', name: 'Error', toString: 'Function<toString>' }, id: '', location: { column: 58, file: 'worker/pilot/test/harness.mjs', length: +0, line: 39, lineText: '          if (contents.split(edit[1]).length !== 2) throw new Error(`an edit must match once: ${edit[0]}: ${edit[1]}`);\n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', namespace: 'file', suggestion: '' }, notes: [ { location: { column: 8, file: 'worker/pilot/test/harness.mjs', length: 6, line: 36, lineText: '      b.onLoad({ filter: /worker[\\/].*\.mjs$/ }, ({ path }) => {\n    at setup (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:36:9)\n    at handlePlugins (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1422:21)\n    at buildOrContextImpl (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1135:5)\n    at Object.buildOrContext (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:961:5)\n    at /home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2316:15\n    at new Promise (<anonymous>)\n    at Object.build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2315:25)\n    at build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2166:51)\n    at bundle (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:46:26)', namespace: 'file', suggestion: '' }, text: 'This error came from the "onLoad" callback registered here:' }, { location: { column: 28, file: 'worker/pilot/index.mjs', length: 14, line: 4, lineText: 'export { PilotLedger } from "./ledger.mjs";', namespace: '', suggestion: '' }, text: 'The plugin "edits" was triggered by this import' } ], pluginName: 'edits', text: 'an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts ' } ], warnings: [] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that does not reach the ledger changes no answer, and that Worker lets nothing more through
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: with nobody asking, the ledger finds it by itself
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that the ledger wrote, though the Worker never heard so, is counted once
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errors: [ { detail: { stack: 'Error: an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);\n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', message: 'an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);', constructor: 'Function<Error>', name: 'Error', toString: 'Function<toString>' }, id: '', location: { column: 58, file: 'worker/pilot/test/harness.mjs', length: +0, line: 39, lineText: '          if (contents.split(edit[1]).length !== 2) throw new Error(`an edit must match once: ${edit[0]}: ${edit[1]}`);\n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', namespace: 'file', suggestion: '' }, notes: [ { location: { column: 8, file: 'worker/pilot/test/harness.mjs', length: 6, line: 36, lineText: '      b.onLoad({ filter: /worker[\\/].*\.mjs$/ }, ({ path }) => {\n    at setup (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:36:9)\n    at handlePlugins (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1422:21)\n    at buildOrContextImpl (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1135:5)\n    at Object.buildOrContext (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:961:5)\n    at /home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2316:15\n    at new Promise (<anonymous>)\n    at Object.build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2315:25)\n    at build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2166:51)\n    at bundle (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:46:26)', namespace: 'file', suggestion: '' }, text: 'This error came from the "onLoad" callback registered here:' }, { location: { column: 27, file: 'worker/pilot/index.mjs', length: 14, line: 2, lineText: 'import { pilotFetch } from "./worker.mjs";', namespace: '', suggestion: '' }, text: 'The plugin "edits" was triggered by this import' } ], pluginName: 'edits', text: 'an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);' } ], warnings: [] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a Worker that died with its request leaves its call unclear and the request uncounted; one reconciliation settles both
+AssertionError: expected { now: 1798765041194, on: true, …(14) } to match object { paused: true, …(2) }
+(22 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,9 +1,7 @@
+  {
+-   "findings": [
+-     "uncounted:P1",
+-   ],
++   "findings": [],
+    "paused": true,
+    "unclear": [
+      {
+        "state": "reserved",
+      },
+
+ ❯ worker/pilot/test/pilot.test.mjs:1117:30
+    1115|     p.provider.reply = () => ({ result: answer() });
+    1116|     await p.advance(ITS_TIME);
+    1117|     expect(await p.status()).toMatchObject({ ...LOST, unclear: [{ stat…
+       |                              ^
+    1118|     expect(await accept("uncounted:P1")).toEqual({ matched: 0, resolve…
+    1119|     expect(await count()).toEqual([1, 1, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a request that cannot be written down first is not sent at all
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT INTO unanswered 
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errors: [ { detail: { stack: 'Error: an edit must match once: ledger.mjs: INSERT INTO unanswered \n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', message: 'an edit must match once: ledger.mjs: INSERT INTO unanswered ', constructor: 'Function<Error>', name: 'Error', toString: 'Function<toString>' }, id: '', location: { column: 58, file: 'worker/pilot/test/harness.mjs', length: +0, line: 39, lineText: '          if (contents.split(edit[1]).length !== 2) throw new Error(`an edit must match once: ${edit[0]}: ${edit[1]}`);\n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', namespace: 'file', suggestion: '' }, notes: [ { location: { column: 8, file: 'worker/pilot/test/harness.mjs', length: 6, line: 36, lineText: '      b.onLoad({ filter: /worker[\\/].*\.mjs$/ }, ({ path }) => {\n    at setup (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:36:9)\n    at handlePlugins (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1422:21)\n    at buildOrContextImpl (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1135:5)\n    at Object.buildOrContext (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:961:5)\n    at /home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2316:15\n    at new Promise (<anonymous>)\n    at Object.build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2315:25)\n    at build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2166:51)\n    at bundle (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:46:26)', namespace: 'file', suggestion: '' }, text: 'This error came from the "onLoad" callback registered here:' }, { location: { column: 28, file: 'worker/pilot/index.mjs', length: 14, line: 4, lineText: 'export { PilotLedger } from "./ledger.mjs";', namespace: '', suggestion: '' }, text: 'The plugin "edits" was triggered by this import' } ], pluginName: 'edits', text: 'an edit must match once: ledger.mjs: INSERT INTO unanswered ' } ], warnings: [] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: what was lost can reach the threshold, and that is another finding
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.test.mjs:1146:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a ledger that cannot keep its counts lets nothing through, and still records a shutdown
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errors: [ { detail: { stack: 'Error: an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 \n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', message: 'an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 ', constructor: 'Function<Error>', name: 'Error', toString: 'Function<toString>' }, id: '', location: { column: 58, file: 'worker/pilot/test/harness.mjs', length: +0, line: 39, lineText: '          if (contents.split(edit[1]).length !== 2) throw new Error(`an edit must match once: ${edit[0]}: ${edit[1]}`);\n    at /home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:39:59\n    at requestCallbacks.on-load (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1548:28)\n    at handleRequest (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:909:17)\n    at handleIncomingPacket (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:934:7)\n    at Socket.readFromStdout (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7)\n    at Socket.emit (node:events:519:28)\n    at addChunk (node:internal/streams/readable:561:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n    at Socket.Readable.push (node:internal/streams/readable:392:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)', namespace: 'file', suggestion: '' }, notes: [ { location: { column: 8, file: 'worker/pilot/test/harness.mjs', length: 6, line: 36, lineText: '      b.onLoad({ filter: /worker[\\/].*\.mjs$/ }, ({ path }) => {\n    at setup (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:36:9)\n    at handlePlugins (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1422:21)\n    at buildOrContextImpl (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1135:5)\n    at Object.buildOrContext (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:961:5)\n    at /home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2316:15\n    at new Promise (<anonymous>)\n    at Object.build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2315:25)\n    at build (/home/user/dspack-studio/node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:2166:51)\n    at bundle (/home/user/dspack-studio/apps/composer/worker/pilot/test/harness.mjs:46:26)', namespace: 'file', suggestion: '' }, text: 'This error came from the "onLoad" callback registered here:' }, { location: { column: 28, file: 'worker/pilot/index.mjs', length: 14, line: 4, lineText: 'export { PilotLedger } from "./ledger.mjs";', namespace: '', suggestion: '' }, text: 'The plugin "edits" was triggered by this import' } ], pluginName: 'edits', text: 'an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 ' } ], warnings: [] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/33]⎯
+
+ FAIL  worker/pilot/test/pilot.test.mjs > what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log
+AssertionError: expected undefined to deeply equal [ { session: 1, requests: 2, …(3) } ]
+
+- Expected: 
+[
+  {
+    "met": 0,
+    "paused": 0,
+    "refused": 0,
+    "requests": 2,
+    "session": 1,
+  },
+]
+
++ Received: 
+undefined
+
+ ❯ worker/pilot/test/pilot.test.mjs:1380:25
+    1378|     for (const who of [ONE, TWO]) await p.propose(who, { ...REQUEST, s…
+    1379|     const rows = tables();
+    1380|     expect(rows.counts).toEqual([{ session: 1, requests: 2, refused: 0…
+       |                         ^
+    1381|     expect(rows.unanswered).toEqual([]);
+    1382|     for (const mark of [ONE, TWO, "example.test", "MARK-"]) expect(JSO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  33 failed | 90 passed (123)
+   Start at  00:54:43
+   Duration  42.26s (transform 153ms, setup 0ms, collect 973ms, tests 41.56s, environment 0ms, prepare 109ms)
+

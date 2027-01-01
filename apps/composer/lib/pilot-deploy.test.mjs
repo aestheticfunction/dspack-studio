@@ -357,6 +357,105 @@ describe("the operator's commands, against the pilot's Worker itself", () => {
     expect((await p.propose()).status).toBe(200);
   });
 
+  /** One request of twenty refused by the minute's limit, and one more would pause it: eighteen made, one refused. */
+  const nearly = async (at) => {
+    await at.run("open", "--email", ONE, "--code", "P1", "--minutes", "60");
+    const sent = await Promise.all(Array.from({ length: 19 }, () => p.propose()));
+    expect(sent.map((r) => r.status).sort()).toEqual([...Array(18).fill(200), 429]);
+  };
+
+  it("the stop rule: status shows each session's count, and only its finding's name resumes it", async () => {
+    p = await startPilot();
+    const at = desk(() => p.provider.calls.map((call) => raw(call)));
+    const shown = async () => (expect(await at.run("status")).toBe(0), JSON.parse(at.out.at(-1)));
+    await nearly(at);
+    expect((await shown()).sessions).toMatchObject([{ code: "P1", requests: 19, refused: 1, stopRule: false, uncounted: 0 }]);
+    expect((await p.propose()).status).toBe(429);
+    expect(await shown()).toMatchObject({ paused: true, findings: ["stop-rule:P1"], sessions: [{ requests: 20, refused: 2, stopRule: true }] });
+    expect(await at.run("reconcile")).toBe(1);
+    expect((await p.propose()).json.error).toBe("paused");
+    expect(await at.run("reconcile", "--accept", "stop-rule:P1")).toBe(0);
+    await p.advance(61_000);
+    expect((await p.propose()).status).toBe(200);
+    expect((await shown()).sessions).toMatchObject([{ requests: 1, refused: 0, stopRule: false }]);
+  });
+
+  it("watch: reads the status every 15 seconds, says when generation pauses or cannot be read, goes on, and resumes nothing", async () => {
+    p = await startPilot();
+    const at = desk(() => []);
+    await nearly(at);
+    const asked = [];
+    const out = [];
+    let answer = (url, init) => p.request(new URL(url).pathname, { method: init.method, headers: { "content-type": "application/json", "x-composer-pilot": "operator" }, body: init.body, as: OPERATOR }).then((r) => new Response(r.text, { status: r.status }));
+    const fetchImpl = (url, init) => (asked.push(new URL(url).pathname), answer(url, init));
+    let signedIn = () => "t";
+    const reads = answer;
+    const steps = [
+      async () => expect(out.splice(0).join("\n")).toMatch(/P1: 19 requests, 1 busy or refused/),
+      // Nothing has changed: nothing is said.
+      async () => (expect(out.splice(0)).toEqual([]), expect((await p.propose()).status).toBe(429)),
+      async () => {
+        const said = out.splice(0).join("\n");
+        expect(said).toMatch(/P1: 20 requests, 2 busy or refused/);
+        expect(said).toMatch(/\u0007.*PAUSED.*stop-rule:P1.*reconcile --accept/);
+      },
+      async () => (expect(out.splice(0)).toEqual([]), (answer = () => Promise.reject(new TypeError("fetch failed")))),
+      async () => (expect(out.splice(0).join("\n")).toMatch(/\u0007.*CANNOT BE READ.*fetch failed/), (answer = async () => new Response("<html>", { status: 502 }))),
+      async () => {
+        expect(out.splice(0).join("\n")).toMatch(/\u0007.*CANNOT BE READ.*502/);
+        answer = reads;
+        signedIn = () => {
+          throw new Error("no sign-in");
+        };
+      },
+      async () => (expect(out.splice(0).join("\n")).toMatch(/\u0007.*CANNOT BE READ.*no sign-in/), (signedIn = () => "t")),
+      // It can be read again, and is still paused: that is said again, since nobody knew.
+      async () => (expect(out.splice(0).join("\n")).toMatch(/\u0007.*PAUSED/), expect(await at.run("reconcile", "--accept", "stop-rule:P1")).toBe(0), at.out.splice(0)),
+      async () => expect(out.splice(0).join("\n")).toMatch(/no longer paused/),
+    ];
+    const waits = [];
+    const wait = async (ms) => {
+      waits.push(ms);
+      await steps.shift()();
+      return steps.length > 0;
+    };
+    let first = true;
+    const ended = run(["watch"], { fetchImpl, accessToken: () => (first ? ((first = false), "t") : signedIn()), log: (line) => out.push(line), wait });
+    expect(await ended.catch((error) => `it ended by itself: ${error}`)).toBe(0);
+    expect(steps).toEqual([]);
+    expect(new Set(waits)).toEqual(new Set([15_000]));
+    expect(new Set(asked)).toEqual(new Set(["/api/pilot/status"]));
+  });
+
+  it("watch: a pilot that is paused stays so, whatever watch has seen; and a status that never comes is one that cannot be read", async () => {
+    p = await startPilot();
+    const at = desk(() => []);
+    await nearly(at);
+    await p.propose();
+    const out = [];
+    let left = 3;
+    // The second reading is never answered.
+    const fetchImpl = async (url, init) => {
+      if (left === 2) return new Promise((_, reject) => init.signal?.addEventListener("abort", () => reject(init.signal.reason)));
+      const res = await p.request(new URL(url).pathname, { method: init.method, headers: { "content-type": "application/json", "x-composer-pilot": "operator" }, body: init.body, as: OPERATOR });
+      return new Response(res.text, { status: res.status });
+    };
+    const watching = run(["watch"], { fetchImpl, accessToken: () => "t", log: (line) => out.push(line), wait: async () => (left -= 1) > 0, every: 200 });
+    expect(await Promise.race([watching, new Promise((r) => setTimeout(() => r("still waiting"), 3000))])).toBe(0);
+    expect(out.filter((line) => /PAUSED/.test(line))).toHaveLength(2);
+    expect(out.filter((line) => /CANNOT BE READ/.test(line))).toHaveLength(1);
+    expect(await p.status()).toMatchObject({ paused: true, findings: ["stop-rule:P1"] });
+    expect((await p.propose()).json.error).toBe("paused");
+  });
+
+  it("watch: a Worker that does not count yet is said to be one, so that the tally sheet stays in use", async () => {
+    const out = [];
+    const fetchImpl = async () => new Response(JSON.stringify({ paused: false, findings: [], unclear: [], sessions: [{ code: "P1", state: "open", usd: 0, calls: 0 }] }));
+    let left = 2;
+    await run(["watch"], { fetchImpl, accessToken: () => "t", log: (line) => out.push(line), wait: async () => (left -= 1) > 0 });
+    expect(out).toEqual([expect.stringMatching(/P1: this version of the Worker does not count requests\. Use the tally sheet\.$/)]);
+  });
+
   it("someone else's sign-in, and a refusal, are errors", async () => {
     p = await startPilot();
     await expect(desk(() => [], { as: ONE }).run("status")).rejects.toThrow(/status was refused: not-found/);

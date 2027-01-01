@@ -71,6 +71,9 @@ export const PURPOSES = Object.freeze({
 /** Provider calls the pilot starts in any minute: under the gateway's own 20, so that a 429 from it is not routine. */
 export const CALLS_PER_MINUTE = 18;
 
+/** The stop rule (A6-DECISIONS.md, P-7): over at least so many requests in a session, one busy or refused in so many pauses the pilot. */
+export const STOP_RULE = Object.freeze({ requests: 20, oneIn: 10 });
+
 const own = (object, key) => typeof key === "string" && Object.hasOwn(object, key);
 export const modelFor = (id) => (own(MODELS, id) ? MODELS[id] : undefined);
 export const purposeFor = (id) => (own(PURPOSES, id) ? PURPOSES[id] : undefined);

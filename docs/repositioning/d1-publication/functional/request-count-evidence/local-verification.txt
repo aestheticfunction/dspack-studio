@@ -1,0 +1,45 @@
+Local verification, 1 January 2027, on the final sources. Node v22.24.0, pnpm 10.25.0.
+
+The sources and tests it was made on (sha256):
+78a2398a022d9632b9fc0d9478838530e6aef847333ce1ed0ba1867c12483248  apps/composer/lib/pilot-deploy.test.mjs
+a7c1eeee27184f668576bdb6210a3a55b669777510ed6fbbaa055bf2e860aaa7  apps/composer/scripts/pilot-operator.mjs
+0de19885f4d40b12f6c2250f8bfc8427de0d2ef585cec1cf12969b50b59b2c7d  apps/composer/worker/pilot/config.mjs
+c9921108ac23a363149fd32fcdf99f330b3c53607edd9675bafd2ba6117cff32  apps/composer/worker/pilot/ledger.mjs
+c78aaa6906c80eb0f1ef448f88ed7b8f24e226a31266822b4ac5b7d1c22e1bb7  apps/composer/worker/pilot/refusals.mjs
+267c7ce650d52de5c8d60f9219fa57d56c609ae10c40dd20614bbb884c90860b  apps/composer/worker/pilot/test/controls.mjs
+6131e015110885237e6717f1feb4ea472f0bde7f3b0bc1f95245f2c0aad8ddf2  apps/composer/worker/pilot/test/pilot.test.mjs
+30279f5e89d19a3fb03de44fc0575a77e7f177f3973cac1057d6ddf50223fa15  apps/composer/worker/pilot/worker.mjs
+
+pnpm test (every workspace): exit 0
+packages/a2ui-versions: Tests  2 passed (2)
+packages/contracts: Tests  2 passed (2)
+packages/agui-bridge: Tests  10 passed (10)
+packages/a2ui-ingest: Tests  24 passed (24)
+packages/composer-core: Tests  1104 passed (1104)
+packages/replay: Tests  25 passed (25)
+packages/wireframe-renderers: Tests  11 passed (11)
+packages/shadcn-renderers: Tests  107 passed (107)
+packages/worker-runtime: Tests  19 passed (19)
+packages/block-bench: Tests  422 passed (422)
+apps/authority: Tests  421 passed | 3 skipped (424)
+packages/scenarios: Tests  5 passed (5)
+packages/shadcn-form-renderers: Tests  37 passed (37)
+apps/composer-runner: Tests  35 passed (35)
+apps/web: Tests  6 passed (6)
+apps/agent: Tests  66 passed (66)
+apps/composer: Tests  2712 passed | 4 skipped (2716)
+
+pnpm -r typecheck: exit 0
+
+The pilot's deployment by the pinned tool against its stand-in (PILOT_DEPLOY_RUN=1, lib/pilot-deploy-run.test.mjs): exit 0
+      Tests  4 passed (4)
+
+The page that shows the pilot's refusals (build:experimental, then e2e/composer-a7-hosted.spec.ts; the browser is this machine's, build 1243 and not 1228):
+12 passed (18.9s)
+
+The 91 tests of worker/pilot before the change: 91 passed, 35.03 s. With it: Tests  123 passed (123), 53.59s.
+
+The functions of the ledger, by their text, against 725d84a6:
+  the same: constructor all one fact setFact note atomically digest endOpen shutdown shutDown over reserve settle hold open close revoke end watch alarm
+  changed:  tend stopped standing may reconcile status
+  new:      find count tendCounts record acceptCounts asked answered
