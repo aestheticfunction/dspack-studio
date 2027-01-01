@@ -17,6 +17,7 @@ Made on 1 January 2027 in a cloud session, on a branch from `main` at `725d84a6`
 | `unshown-path.txt`, `tools/unshown-path.cjs` | The way past the sending line that the outline editor was, as found |
 | `follow-ups.txt`, `follow-ups-after.txt`, `tools/follow-ups.cjs` | Where Try again and Change it send after a switch of provider, before and after the words |
 | `follow-up-destinations-before.txt` | The same destinations the tests assert, on the app before the words |
-| `ci/` | Both CI runs; the first's cause and the test correction: before, after and controls |
+| `ci/` | The CI runs; the first's cause and the test correction: before, after and controls |
+| `fail-first/review-probe-before.txt`, `fail-first/agent-address-before.txt`, `control/agent-address-never-saved.txt`, `r1/` | The independent review's finding R-1: reproduced, failing first, the control, and the review's probes after the correction |
 
 The screenshots are the built redesigned artifact served from this machine, with `/api/models` answering as each site's Worker does. They are not the live sites.

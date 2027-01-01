@@ -1,0 +1,19 @@
+What was run here on the R-1 correction, 9ebe1c97, with main a59efe3f, before the one push.
+
+== Unit tests, every workspace (pnpm test): exit 0
+apps/agent test: Test Files 4 passed (4)
+apps/agent test: Tests 66 passed (66)
+apps/composer test: Test Files 131 passed | 1 skipped (132)
+apps/composer test: Tests 2741 passed | 4 skipped (2745)
+== Type checks (pnpm -r typecheck): exit 0
+
+== The real agent, redesigned and local-only builds (playwright.composer-agent-experimental.config.ts): 18 passed (1.8m) 
+== Redesigned specs that show the words, Settings or a local model, both A2UI versions: 472 passed (13.0m) 
+   a7-hosted v4 a3-conversion a5-agents appearance beta blocks-receipts blocks c5 d13a playground renderer-fidelity
+   tasks v1-bar v2-stage v41 v6b v6c v6d v6e v5-journeys
+== Local-only suite: 97 passed (9.5m) 
+== Isolation of the local-only artifact: exit 0
+== Exhibit suite: 4 skipped  111 passed (1.7m) 
+
+Not run here on this code: the other redesigned specs. The CI run has them. The default build is unchanged
+(artifacts/default-main-vs-candidate-r1.txt), so the suites that build it alone were not rerun here.

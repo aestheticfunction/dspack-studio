@@ -1,6 +1,6 @@
 # H3: the page says what is saved, what is sent, and to whom
 
-1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). Of two CI runs, the first failed on an intermittent test inherited from `main`, since corrected; the second passed (section 13). The two ways past the sending line that were found afterwards, in the outline editor (section 12) and in a draft's Try again and Change it (section 15), are corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
+1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). An [independent review](https://github.com/aestheticfunction/dspack-studio/blob/659d9c30a34066e4f96fe02b9ed9b261561c9fd5/docs/repositioning/d1-publication/h3-disclosures-review/REVIEW.md) of `0b9917fd` returned **REVISE** for one defect, R-1, corrected since (section 17); **a focused re-review of it is still to come.** Of the three CI runs before that correction, the first failed on an intermittent test inherited from `main`, since corrected, and the other two passed (section 13). The two ways past the sending line that were found afterwards, in the outline editor (section 12) and in a draft's Try again and Change it (section 15), are corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
 
 ## 1. One thing the facts did not hold
 
@@ -24,6 +24,8 @@ A journey's outline sends less. A hosted model is sent the goal and the design s
 | Settings, where hosted AI is not offered | Not available here, so nothing is sent to it. |
 | New…, with a local or own model | To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. |
 | … Ollama adds | If the model there runs on this computer, what you send stays on it. |
+| … an Ollama model with no address saved in Settings (section 17) | “to the address in Settings” becomes “to Ollama at the agent’s own address, which may not be the one in Settings”, in New…, the outline editor and beside a draft |
+| Settings, local, with no Ollama address saved | … through the local agent to the address saved for its provider, … No Ollama address is saved, so an Ollama model is reached at the agent’s own address, which may not be the one shown below. *Then the Ollama sentence.* |
 | … OpenAI-compatible adds | The key you enter is passed to the agent and not saved in this browser. |
 | Settings, local | Use a model you run yourself, or your own provider, through the local agent on this computer. *Then the local words above, “to the address set below”, and the Ollama sentence.* The address and the model you choose are saved in this browser. A key you type is held in this page’s memory, passed to the agent and not saved. |
 | The key’s placeholder | sk-… (not saved in this browser) |
@@ -188,9 +190,11 @@ At 390 × 667 the notice that a project was opened stands over the foot of the s
 
 **Run [53083672919](https://github.com/aestheticfunction/dspack-studio/actions/runs/53083672919), on `657c911b`, attempt 1: passed.** Every suite ran: the redesigned one 2,333 passed and 5 skipped, smoke 294, agent 91, local-only 97 and 10, exhibit 111 and 4 skipped. It tested that commit merged into `main` at `725d84a6`, **before H4 merged**. Kept: [the run](disclosures-evidence/ci/run-53083672919.txt) and [the test job's log](disclosures-evidence/ci/run-53083672919-job-164379013110.txt).
 
+**Run [53157041748](https://github.com/aestheticfunction/dspack-studio/actions/runs/53157041748), on `0b9917fd`, attempt 1: passed.** It tested that commit merged into `main` at `a59efe3f`, H4 included: the redesigned suite 2,365 passed and 5 skipped, smoke 294, agent 91, local-only 97 and 10, exhibit 111 and 4 skipped, Composer's unit tests 2,739 and 4 skipped. Kept: [the run](disclosures-evidence/ci/run-53157041748.txt) and [the test job's log](disclosures-evidence/ci/run-53157041748-job-164608897119.txt). It did not see R-1.
+
 ## 14. Carried forward: a release correction in `state.tsx`
 
-The notice shown when a local model is chosen and the agent is not running says: “This model **runs on your machine** through the local agent, which isn’t running.” It is not so for a model at another address, or an Ollama cloud model. **To be corrected before release, together with SW-1**, which changes that file (the line is 1606 on `main` and 1715 on its branch, its words unchanged). Proposed, for redesigned builds only, so that the public site's present artifact stays as it is: “This model is reached through the local agent, which isn’t running.”, with the rest of the notice unchanged. The file is not edited here.
+The notice shown when a local model is chosen and the agent is not running says: “This model **runs on your machine** through the local agent, which isn’t running.” It is not so for a model at another address, or an Ollama cloud model. **To be corrected before release, together with SW-1** (on 1 January SW-1 reported the correction made, in these words, committed and not pushed; not seen here), which changes that file (the line is 1606 on `main` and 1715 on its branch, its words unchanged). Proposed, for redesigned builds only, so that the public site's present artifact stays as it is: “This model is reached through the local agent, which isn’t running.”, with the rest of the notice unchanged. The file is not edited here.
 
 ## 15. Try again and Change it
 
@@ -234,8 +238,34 @@ Screens: [desktop](disclosures-evidence/shots/follow-up-1440x900.png), [short wi
 |---|---|
 | `main` incorporated | `a59efe3f` (H4, pull request 209), merged in `b3fc572b`; no rebase, no conflict |
 | H4's implementation | Unchanged: `apps/composer/worker` is `main`'s tree (`786733ef`) |
-| Candidate code | `9fe8c721`. Trees: `apps` `76dc3fdb`, `packages` `46505b61`, `e2e` `c41eb67a`. Commits after it change documents only |
-| Difference from `main` outside documents | This change's files alone: the words and their places in `apps/composer`, and the two specs |
+| Candidate code | `9ebe1c97`, with R-1 corrected (section 17). Trees: `apps` `02970b40`, `packages` `46505b61`, `e2e` `487e732c`. Commits after it change documents only |
+| Difference from `main` outside documents | This change's files alone: the words and their places in `apps/composer`, three specs (one new), and one entry in the real-agent test configuration |
 | SW-1 (pull request 211, at `9459ea2a`) | A trial merge with the candidate is clean, though both change `workspace.tsx` and `workspace-css.ts`. It was not built or tested |
-| Default artifact against `main`'s | 26 files identical; the rest differ only in the build id, render key, chunk names and local variable names; **0 unexplained** ([the comparison](disclosures-evidence/artifacts/default-main-vs-candidate-follow-up.txt)) |
-| Run here before the push | Unit tests and type checks; the 38 redesigned specs that can show a draft, at both versions (all but the two discard-question tests, fixed and rerun with the specs that open the question); local-only 97, real-agent 10, exhibit 111 (4 skipped). The other redesigned specs were left to CI ([local/](disclosures-evidence/local/verification-3.txt)) |
+| Default artifact against `main`'s | 27 files identical; the other three differ only in the build id, render key and chunk names; **0 unexplained** ([the comparison](disclosures-evidence/artifacts/default-main-vs-candidate-r1.txt)) |
+| Run here before this push | Unit tests and type checks; the real-agent suite, 18; 472 of the redesigned specs at both versions; local-only 97; exhibit 111 (4 skipped). All pass. The other redesigned specs were left to CI ([local/](disclosures-evidence/local/verification-4.txt)) |
+
+## 17. R-1: the agent's own address, called the address in Settings
+
+The independent review's one blocking finding ([REVIEW.md](https://github.com/aestheticfunction/dspack-studio/blob/659d9c30a34066e4f96fe02b9ed9b261561c9fd5/docs/repositioning/d1-publication/h3-disclosures-review/REVIEW.md), section 2, on branch `claude/kind-edison-6nvtge`, left as it is). The owner accepted the REVISE disposition and authorized this bounded correction.
+
+**The defect.** The agent lists the Ollama models found at its own address, so one can be chosen with nothing set up in Settings. No address then goes with the request (`state.tsx`, `providerConfig`), and the agent uses `OLLAMA_URL`, or `localhost:11434`. The page said “to the address in Settings”, and Settings shows `http://localhost:11434` there, a default and not a saved address. Section 15 had this route wrong too: it treated a chosen local model as always having its address in Settings.
+
+**Reproduced first,** with the review's own probe and the real agent: 8 sentences false ([review-probe-before.txt](disclosures-evidence/fail-first/review-probe-before.txt)).
+
+**The correction is to words.** An Ollama address is “in Settings” only when one is saved (`ollamaSaved`: none, or a blank one, sends none). Otherwise New screen, New journey, the outline editor, Try again and Change it use the agent-address words that Try again already had for one route, and Settings' paragraph says no address is saved. The saved address is read from `configuredProviders`, which the page was already given. Which model is used, where a request goes, the agent and `state.tsx` are unchanged. The condition “If the model there runs on this computer …” stays, as the review found it right: it states a condition and claims nothing of where the model is.
+
+| | |
+|---|---|
+| Failing first | A new spec, `composer-h3-agent-address.spec.ts`: the built page against the real agent, every model server a stub. No address saved with `OLLAMA_URL` on another address, the local default, and a blank saved address: 6 fail at every place, at both A2UI versions; the 2 cases with a saved address pass ([agent-address-before.txt](disclosures-evidence/fail-first/agent-address-before.txt)) |
+| After | 8 of 8. Each checks the words at the outline editor, New journey, New screen, Try again, Change it and Settings, and that each request reached the expected server. “Draft this screen…” and the guided build open New… |
+| Control | Every address counted as unsaved: the 2 saved-address cases fail ([agent-address-never-saved.txt](disclosures-evidence/control/agent-address-never-saved.txt)) |
+| The review's probes, after | `real-agent.cjs` with `OLLAMA_URL` set and unset: every sentence true. `folder.cjs`: 9 of 9. `routing.test.ts`, its words given the saved flag: 364 combinations, no disagreement, where the review counted 44 ([review-probes-after.txt](disclosures-evidence/r1/review-probes-after.txt)) |
+| The default build | A new parameter to `providerCopy`, and then a new read in the Build page, each changed its compiled code though no string. Both were undone; the helper and a small component give the redesigned interface its words, and the comparison finds nothing but generated names |
+| In CI | The spec is added to the real-agent configuration that CI already runs; about a minute |
+
+The spec runs in one configuration only, so its A2UI 1.0 cases set the version's session key themselves. It passes each test's requests for `localhost:8787` on to an agent of its own, which lets each set its own `OLLAMA_URL`.
+
+**Examined and left:** an OpenAI-compatible provider saved with a blank address goes to the agent's built-in `http://localhost:1234/v1`, which is what that field shows as its placeholder. It does not depend on the agent's environment.
+
+The reading's four Settings screenshots were retaken. The other screenshots are unchanged by this.
+
