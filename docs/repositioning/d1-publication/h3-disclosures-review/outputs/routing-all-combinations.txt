@@ -1,0 +1,9 @@
+364 combinations compared; disagreements by kind:
+  44 x  says: ollama <m> at settings  BUT  ollama <m> at agent-default
+      e.g. {"own":"hosted-ai","chosen":"ollama:a","gone":true,"folder":false,"ollamaSetUpInSettings":false}
+
+--
+      Tests  1 passed (1)
+   Start at  18:47:55
+   Duration  1.15s (transform 483ms, setup 0ms, collect 997ms, tests 3ms, environment 0ms, prepare 34ms)
+

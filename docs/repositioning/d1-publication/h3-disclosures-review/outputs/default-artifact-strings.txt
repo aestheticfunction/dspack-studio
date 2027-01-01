@@ -1,0 +1,8 @@
+literals: main 60598, candidate 60598; 20920 and 20920 distinct; differing: 0
+  in the candidate's default artifact: "on its provider": false
+  in the candidate's default artifact: "Cloudflare measures visits": false
+  in the candidate's default artifact: "This pilot": false
+  in the candidate's default artifact: "you have kept": false
+  in the candidate's default artifact: "Your projects are saved in this browser": false
+  in the candidate's default artifact: "agent’s own address": false
+  in the candidate's default artifact: "Try again and Change it": false
