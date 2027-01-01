@@ -452,6 +452,8 @@ export const WORKSPACE_CSS = `
 /* B4: the toast is said here, above the bar's buttons, while there is one; empty, it takes no room. */
 .bw-keep__toast { max-width: var(--bw-board, 760px); margin: 0 auto; }
 .bw-keep__toast:empty { display: none; }
+.bw-keep__sends { max-width: var(--bw-board, 760px); margin: 0 auto; padding-top: 8px; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-change__sends { margin: 0; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
 .bw-keep-bar__wait { font-size: 13px; color: var(--fg-dim); }
 .bw-keep-bar { max-width: var(--bw-board, 760px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 max(10px, env(safe-area-inset-bottom, 0px)); }
 .bw-keep-bar__text { margin: 0; min-width: 0; flex: 1 1 200px; font-size: 13px; line-height: 1.45; color: var(--fg-body); }

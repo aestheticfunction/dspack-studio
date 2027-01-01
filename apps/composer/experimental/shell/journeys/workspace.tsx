@@ -30,7 +30,8 @@ import { byOfferOrder, journeyPlan, journeyStarters, type JourneyStarter } from 
 import { mintStepId, nextFlowId, type StepBinding } from "../../../app/flows";
 import { planFlow } from "../../../app/planning";
 import { useComposer, type BuildTurn } from "../../../app/state";
-import { BuildView } from "../../../app/views/build-view";
+import { followSends, followUpModel, followUpTo } from "../../../app/disclosure";
+import { BuildView, providerCopy } from "../../../app/views/build-view";
 import { useLayout, useModalSheet, usePageTop, useSheetEscape, useTallEnough } from "../../workspace/frame";
 import { Artboard, ScreenLine } from "./artboard";
 import { OLDER_PAGES, takeOlderReturn } from "../places";
@@ -120,6 +121,8 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const projectId = activeProject?.id ?? null;
   const layout = useLayout();
   const tall = useTallEnough();
+  // The Keep bar no longer sticks at this height (workspace-css.ts), so what it says may be out of sight.
+  const shortWindow = useMedia("(max-height: 600px)");
   const [frameRef, top] = usePageTop<HTMLDivElement>(120);
   const screens = useScreens();
   const registryId = useRegistryId();
@@ -547,6 +550,14 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   const tryOf = (t: BuildTurn): number | null => attempts[t.id]?.n ?? (Object.values(attempts).some((a) => a.root === t.id) ? 1 : null);
   const retryingOf = new Set(retries.values());
 
+  // The model a draft's Try again and Change it use, and what is said beside them about where that sends (H3).
+  const followModel = (turn: BuildTurn) => followUpModel(turn.modelRef, selectableModels, activeModel);
+  const canChange = (turn: BuildTurn) => canRefineTurn(turn.progress) && !isDiscarded(turn) && !turn.accepted;
+  const followWords = (turn: BuildTurn) => {
+    const to = followUpTo(followModel(turn), activeModel, composerMode === "agent");
+    return to && followSends(to, canChange(turn), providerCopy);
+  };
+
   // Try again repeats what made the draft: a change, against the draft it was made from (with that draft's request and
   // screen, as the change was first asked); a request, as it was asked.
   const tryAgain = (turn: BuildTurn) => {
@@ -564,7 +575,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
     const root = attempts[turn.id]?.root ?? turn.id;
     const n = 1 + Math.max(1, ...Object.values(attempts).filter((a) => a.root === root).map((a) => a.n));
     pendingRetry.current = { old: turn.id, root, n, mark: focusLater.mark(), name: nameOf(turn) };
-    const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
+    const modelRef = followModel(turn);
     const run = source
       ? runBuild({ goal: turn.prompt, modelRef, refine: source.id })
       : // R5: a first request is tried again with the plan it was made with, so it is not planned (or read) anew.
@@ -578,8 +589,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
   // new draft; the one it came from stays as it is until kept or discarded.
   const askChange = (turn: BuildTurn, instruction: string) => {
     if (buildBusy || !canRefineTurn(turn.progress)) return;
-    const modelRef = selectableModels.includes(turn.modelRef) ? turn.modelRef : activeModel;
-    void runBuild({ goal: instruction, modelRef, refine: turn.id });
+    void runBuild({ goal: instruction, modelRef: followModel(turn), refine: turn.id });
   };
 
   const keep = async (turn: BuildTurn) => {
@@ -1130,6 +1140,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           ready={ready.get(draft.id) ?? null}
           onShowReady={showReady}
           keeping={keeping === draft.id}
+          sends={followWords(draft)}
           onTryAgain={() => tryAgain(draft)}
           onDiscard={() => discardDraft(draft)}
           onKeep={() => void keep(draft)}
@@ -1237,7 +1248,9 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           onInto={(key) => setInto((m) => ({ ...m, [draft.id]: key }))}
           exampleId={exampleIds[draft.id] ?? ""}
           onExampleId={(id) => setExampleIds((m) => ({ ...m, [draft.id]: id }))}
-          canChange={canRefineTurn(draft.progress) && !isDiscarded(draft) && !draft.accepted}
+          canChange={canChange(draft)}
+          sends={followWords(draft)}
+          sendsHere={narrow || shortWindow}
           attempt={tryOf(draft)}
           changedFrom={changedFrom(draft)}
           changing={buildBusy}
@@ -1534,17 +1547,18 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
 }
 
 /** A phone's width, where the walkthrough's label is short. */
-function usePhone(): boolean {
-  const query = "(max-width: 480px)";
-  const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+const usePhone = (): boolean => useMedia("(max-width: 480px)");
+
+function useMedia(query: string): boolean {
+  const [matches, setMatches] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
   useEffect(() => {
     const q = window.matchMedia(query);
-    const update = () => setPhone(q.matches);
+    const update = () => setMatches(q.matches);
     update();
     q.addEventListener("change", update);
     return () => q.removeEventListener("change", update);
-  }, []);
-  return phone;
+  }, [query]);
+  return matches;
 }
 
 /** A panel's toggle. B1: in a compact journey toolbar the list's toggle is the name block's opener (`className`), named

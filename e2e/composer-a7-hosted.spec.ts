@@ -351,13 +351,14 @@ const pending = async (page: Page) => {
   await page.getByTestId("bw-outline-item").click();
   await expect(page.getByTestId("flow-plan-editor")).toBeVisible();
 };
-/** On screen in full, and on top where it stands: a bar over it would leave it in the viewport and not readable. */
+/** On screen in full, and on top where it stands: a bar over it would leave it in the viewport and not readable.
+ *  Under one pixel past the foot is allowed: a scroll lands on a whole pixel, and what it brings there need not. */
 const readable = (page: Page, id: string) =>
   page.evaluate((testId) => {
     const el = document.querySelector(`[data-testid="${testId}"]`);
     if (!el) return false;
     const r = el.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) return false;
+    if (r.top < 0 || Math.floor(r.bottom) > innerHeight || r.left < 0 || r.right > innerWidth) return false;
     const at = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3]] as const;
     return at.every(([x, y]) => el.contains(document.elementFromPoint(x, y)));
   }, id);
@@ -464,6 +465,224 @@ test("H3: a provider switched while an outline waits changes what the editor say
   await choose("hosted-ai");
   await expect(page.getByTestId("outline-sends")).toContainText("drafts on its provider’s servers.");
   expect(asked).toEqual([]);
+});
+
+/*
+ * A draft's "Try again" and "Change it". They use the draft's own model while it is offered, else the one chosen now
+ * (workspace.tsx); and the local agent takes the provider of the model chosen now before the draft's (state.tsx
+ * `runBuild`; apps/agent/src/project.ts). So the words are held to what is then posted, not to what is chosen.
+ */
+const SURFACE = contract.examples.find((e) => e.id === "ex.expense-report-form")!.surface;
+const CALL = { inputTokens: 1000, outputTokens: 500, durationMs: 5, outcome: "ok", model: "claude-haiku-4-5" };
+/** The hosted model, stubbed: a plan, then a screen that passes. */
+const passes: Reply = (posted) => {
+  const { jsonSchema } = JSON.parse(posted) as { jsonSchema?: object };
+  const json = "$defs" in (jsonSchema ?? {}) ? SURFACE : { intent: "structured-input", restated: "An expense report form.", feasible: true, reason: "it fits" };
+  return { status: 200, body: { json, raw: "", model: "claude-haiku-4-5", usage: null, calls: [CALL] } };
+};
+type Drafted = { modelRef: string; provider?: { kind: string; model: string } };
+/** The local agent, stubbed: what each request to draft carried. Each answer is a draft that passes. */
+async function agent(page: Page) {
+  const drafted: Drafted[] = [];
+  const gates = ["S1", "S2", "S3"].map((gate) => ({ gate, status: "PASS" }));
+  const run = [
+    { type: "RUN_STARTED", threadId: "t", runId: "r" },
+    { type: "STEP_STARTED", stepName: "attempt-0" },
+    { type: "CUSTOM", name: "dspack.gates", value: { index: 0, gates } },
+    { type: "STEP_FINISHED", stepName: "attempt-0" },
+    { type: "CUSTOM", name: "dspack.emit", value: { validations: [], warnings: [] } },
+    { type: "CUSTOM", name: "dspack.audit", value: { outcome: "passed", exitCode: 0, report: { attempts: [{ index: 0, gates, surface: SURFACE }] } } },
+    { type: "RUN_FINISHED", threadId: "t", runId: "r" },
+  ];
+  await page.route(/^http:\/\/localhost:8787/, (route) => {
+    const path = new URL(route.request().url()).pathname;
+    const headers = { "access-control-allow-origin": "*" };
+    if (path === "/generate") {
+      drafted.push((route.request().postDataJSON() as { forwardedProps: Drafted }).forwardedProps);
+      return route.fulfill({ status: 200, contentType: "text/event-stream", headers, body: run.map((e) => `data: ${JSON.stringify(e)}\n\n`).join("") });
+    }
+    const body = path === "/provider/test" ? { ok: true, models: ["model-a", "model-b"] } : path === "/models" ? { models: ["scripted"] } : { ok: true };
+    return route.fulfill({ status: 200, contentType: "application/json", headers, body: JSON.stringify(body) });
+  });
+  return drafted;
+}
+
+const QWEN = { baseUrl: "http://192.168.1.20:11434", model: "qwen3:30b" };
+const LM = (model: string) => ({ baseUrl: "http://localhost:1234/v1", model });
+const choose = async (page: Page, model: string) => {
+  await openNew(page, "screen");
+  await page.getByTestId("build-model").selectOption(model);
+  await page.getByTestId("build-new-cancel").click();
+};
+const reopen = async (page: Page) => {
+  await page.getByTestId("nav-settings").click();
+  await expect(page.getByTestId("page-visits")).toBeVisible();
+  await page.getByTestId("nav-build").click();
+  await page.getByTestId("bw-unkept-1").click();
+  await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "passed");
+};
+const withInspector = async (page: Page) => {
+  if (!(await page.getByTestId("bw-change-prompt").isVisible())) await page.getByTestId("bw-toggle-inspector").click();
+  await expect(page.getByTestId("bw-change-prompt")).toBeVisible();
+};
+
+const HOSTED_WORDS = ["Try again and Change it: Claude Haiku 4.5 drafts on its provider’s servers.", ...SENT, "that screen and the request that made it"];
+const FOLLOW_UPS: Array<{ name: string; providers: object; then?: (page: Page) => Promise<void>; says: string[]; not: string[]; goes: string }> = [
+  {
+    name: "a hosted draft, reopened with nothing switched",
+    providers: { ollama: QWEN, openai: null, active: "hosted-ai" },
+    says: HOSTED_WORDS,
+    not: ["local agent"],
+    goes: "hosted",
+  },
+  {
+    name: "a hosted draft after Example replay is chosen",
+    providers: { ollama: QWEN, openai: null, active: "hosted-ai" },
+    then: (page) => choose(page, "scripted"),
+    says: HOSTED_WORDS,
+    not: ["local agent", "nothing leaves"],
+    goes: "hosted",
+  },
+  {
+    name: "a hosted draft after a local model is chosen",
+    providers: { ollama: QWEN, openai: null, active: "hosted-ai" },
+    then: (page) => choose(page, "ollama:qwen3:30b"),
+    says: HOSTED_WORDS,
+    not: ["local agent"],
+    goes: "hosted",
+  },
+  {
+    name: "a local draft whose provider is no longer offered, with Hosted chosen",
+    providers: { ollama: null, openai: LM("model-a"), active: "openai:model-a" },
+    then: async (page) => {
+      await page.getByTestId("nav-settings").click();
+      await page.getByTestId("openai-test").click();
+      await page.getByTestId("openai-model-model-b").click();
+      await page.getByTestId("provider-use-hosted").click();
+      await page.getByTestId("nav-build").click();
+    },
+    says: HOSTED_WORDS,
+    not: ["local agent", "model-a"],
+    goes: "hosted",
+  },
+  {
+    name: "a local draft, reopened with nothing switched",
+    providers: { ollama: QWEN, openai: null, active: "ollama:qwen3:30b" },
+    says: ["Try again and Change it use qwen3:30b.", "through the local agent to the address in Settings", "If the model there runs on this computer, what you send stays on it."],
+    not: ["provider’s servers", "agent’s own address"],
+    goes: "ollama qwen3:30b, with its settings",
+  },
+  {
+    name: "a local draft with another local model chosen",
+    providers: { ollama: QWEN, openai: LM("model-b"), active: "ollama:qwen3:30b" },
+    then: (page) => choose(page, "openai:model-b"),
+    says: ["Try again and Change it use model-b.", "through the local agent to the address in Settings", "The key you enter is passed to the agent and not saved in this browser."],
+    not: ["qwen3", "provider’s servers"],
+    goes: "openai model-b, with its settings",
+  },
+  {
+    name: "a local Ollama draft with Hosted chosen",
+    providers: { ollama: QWEN, openai: null, active: "ollama:qwen3:30b" },
+    then: (page) => choose(page, "hosted-ai"),
+    says: ["Try again and Change it use qwen3:30b.", "through the local agent to Ollama at the agent’s own address, which may not be the one in Settings"],
+    not: ["to the address in Settings", "provider’s servers"],
+    goes: "ollama:qwen3:30b, no settings",
+  },
+  {
+    name: "a local OpenAI-compatible draft with Hosted chosen",
+    providers: { ollama: null, openai: LM("model-a"), active: "openai:model-a" },
+    then: (page) => choose(page, "hosted-ai"),
+    says: ["Try again and Change it use model-a, which is not the model chosen now, so nothing is sent to a model."],
+    not: ["goes through", "provider’s servers"],
+    goes: "openai:model-a, no settings",
+  },
+];
+
+for (const followUp of FOLLOW_UPS) {
+  for (const control of ["Try again", "Change it"] as const) {
+    test(`H3, ${control} on ${followUp.name}: the words beside it say where it then goes`, async ({ page }) => {
+      const drafted = await agent(page);
+      const asked = await site(page, answerFor(HAIKU), { reply: passes, providers: followUp.providers });
+      await project(page);
+      await ask(page);
+      await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "passed");
+      await followUp.then?.(page);
+      await reopen(page);
+      await withInspector(page);
+      const line = page.getByTestId("follow-sends");
+      for (const said of followUp.says) await expect(line).toContainText(said);
+      for (const said of followUp.not) await expect(line).not.toContainText(said);
+      // One shared block on a wide window: both controls are described by it, and the Inspector has no copy.
+      await expect(page.getByTestId("change-sends")).toHaveCount(0);
+      const words = (await line.innerText()).trim();
+      await expect(page.getByTestId("bw-try-again")).toHaveAccessibleDescription(words);
+      await expect(page.getByTestId("build-refine")).toHaveAccessibleDescription(words);
+
+      const was = { hosted: asked.length, local: drafted.length };
+      if (control === "Try again") await page.getByTestId("bw-try-again").click();
+      else {
+        await page.getByTestId("bw-change-prompt").fill("make the title shorter");
+        await page.getByTestId("build-refine").click();
+      }
+      const went = () => [
+        ...(asked.length > was.hosted ? ["hosted"] : []),
+        ...drafted.slice(was.local).map((d) => (d.provider ? `${d.provider.kind} ${d.provider.model}, with its settings` : `${d.modelRef}, no settings`)),
+      ];
+      await expect.poll(went).toEqual([followUp.goes]);
+      await expect(page.getByTestId("bw-unkept-2")).toBeVisible();
+      expect(went()).toEqual([followUp.goes]);
+    });
+  }
+}
+
+for (const version of ["0.9.1", "1.0"]) {
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 667 }, { width: 1440, height: 560 }]) {
+    test(`H3, A2UI ${version}, ${size.width} by ${size.height} px: where a draft's Try again and Change it send is read before either`, async ({ page }) => {
+      if (version !== "0.9.1") await page.addInitScript(([key, v]) => sessionStorage.setItem(key, v), [A2UI_VERSION_KEY, version] as const);
+      const asked = await site(page, answerFor(HAIKU), { reply: passes });
+      await project(page);
+      await ask(page);
+      await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "passed");
+      await page.setViewportSize(size);
+      const covers = size.width < 900 || size.height <= 600; // the bar is covered by the Inspector, or not stuck on screen
+      const line = page.getByTestId("follow-sends");
+      for (const said of HOSTED_WORDS) await expect(line).toContainText(said);
+      await expect(page.getByTestId("toast")).toHaveCount(0, { timeout: 15_000 });
+      expect(await before(page, "follow-sends", "bw-try-again")).toBe(true);
+      const again = page.getByTestId("bw-try-again");
+      await expect(again).toHaveAccessibleDescription(/It is sent your request/);
+      await again.evaluate((el) => el.scrollIntoView({ block: "end" }));
+      expect(await readable(page, "follow-sends")).toBe(true);
+      expect(await readable(page, "bw-try-again")).toBe(true);
+      expect(await violations(page, '[data-testid="build-turn-1"] [data-testid="bw-keep"]')).toEqual([]);
+
+      await withInspector(page);
+      const change = page.getByTestId("build-refine");
+      await page.getByTestId("bw-change-prompt").fill("make the title shorter");
+      await change.evaluate((el) => el.scrollIntoView({ block: "end" }));
+      const shown = covers ? "change-sends" : "follow-sends";
+      await expect(page.getByTestId("change-sends")).toHaveCount(covers ? 1 : 0);
+      for (const said of HOSTED_WORDS) await expect(page.getByTestId(shown)).toContainText(said);
+      expect(await before(page, shown, "build-refine")).toBe(true);
+      expect(await readable(page, shown)).toBe(true);
+      expect(await readable(page, "build-refine")).toBe(true);
+      await expect(change).toHaveAccessibleDescription(/It is sent your request/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+      expect(await violations(page, '[data-testid="bw-inspector"]')).toEqual([]);
+      // Reading and typing sent nothing: the two requests are the draft's own plan and screen.
+      expect(asked).toHaveLength(2);
+    });
+  }
+}
+
+test("H3: a draft with nothing to change says where Try again sends, and names no other control", async ({ page }) => {
+  await site(page, answerFor(HAIKU), { reply: () => ({ status: 500, body: { error: "stub", calls: [] } }) });
+  await project(page);
+  await ask(page);
+  await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "unavailable");
+  await expect(page.getByTestId("follow-sends")).toContainText("Try again: Claude Haiku 4.5 drafts on its provider’s servers.");
+  await expect(page.getByTestId("follow-sends")).not.toContainText("Change it:");
+  await expect(page.getByTestId("bw-try-again")).toHaveAccessibleDescription(/It is sent your request/);
 });
 
 /*

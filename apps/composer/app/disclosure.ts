@@ -14,6 +14,8 @@
  * - kept by the pilot: no text (worker/pilot/worker.mjs, ledger.mjs); under a code, each session's times, its calls and
  *   their costs, and how many requests it made and how many were refused (ledger.mjs: `sessions`, `calls`, `counts`).
  */
+import { isLocalRef, modelOf } from "./providers";
+
 /** What goes with a request to draft, wherever the model is. */
 const WITH_IT = "your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests";
 
@@ -42,3 +44,36 @@ export const PAGE_VISITS = "Cloudflare measures visits to this site.";
 /* The two pages for a repository opened through the local agent, where hosted AI and other addresses can be used too. */
 export const CONNECT_LEAD = "The local agent runs on your machine and bridges Composer to your real files: your edits are written to them. Drafting with a model sends it your request and your design system.";
 export const REPOSITORY_STEPS_HERE = "These steps run on your machine.";
+
+/*
+ * A draft's "Try again" and "Change it" do not simply use the model chosen now. Where they go is decided twice:
+ * workspace.tsx uses the draft's own model while it is offered, else the one chosen (`followUpModel`); then, for a model
+ * reached through the local agent, the provider of the model chosen now goes with the request and the agent takes it
+ * first (state.tsx `runBuild`; apps/agent/src/project.ts). e2e/composer-a7-hosted.spec.ts holds this to what is posted.
+ */
+export const followUpModel = (own: string, offered: readonly string[], chosen: string): string => (offered.includes(own) ? own : chosen);
+
+/** `model`: said in that model's own words. `agent-ollama`: no settings go with it. `nowhere`: no model is reached. */
+export type FollowUpTo = { to: "model" | "agent-ollama" | "nowhere"; ref: string };
+
+/** `uses`: what `followUpModel` gave. `folder`: a project on the local agent. Null: nothing is sent (a replay). */
+export function followUpTo(uses: string, chosen: string, folder: boolean): FollowUpTo | null {
+  if (uses === "hosted-ai") return { to: "model", ref: uses };
+  if (!folder && !isLocalRef(uses)) return null;
+  if (isLocalRef(chosen)) return { to: "model", ref: chosen };
+  if (uses === "scripted") return null;
+  if (uses.startsWith("ollama:")) return { to: "agent-ollama", ref: uses };
+  if (uses.startsWith("openai:")) return { to: "nowhere", ref: uses };
+  return { to: "model", ref: uses };
+}
+
+export const AGENT_OLLAMA = "Ollama at the agent’s own address, which may not be the one in Settings";
+
+/** `change`: "Change it" is offered too. `wordsFor`: a model's own words, as Build reads them (`providerCopy`). */
+export function followSends({ to, ref }: FollowUpTo, change: boolean, wordsFor: (ref: string) => string): string {
+  const controls = change ? "Try again and Change it" : "Try again";
+  const named = `${controls} ${change ? "use" : "uses"} ${modelOf(ref)}`;
+  if (to === "nowhere") return `${named}, which is not the model chosen now, so nothing is sent to a model.`;
+  if (to === "agent-ollama") return `${named}. ${localSends(AGENT_OLLAMA)} ${LOCAL_STAYS}`;
+  return isLocalRef(ref) ? `${named}. ${wordsFor(ref)}` : `${controls}: ${wordsFor(ref)}`;
+}

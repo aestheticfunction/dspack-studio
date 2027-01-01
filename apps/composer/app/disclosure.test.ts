@@ -93,3 +93,47 @@ describe("H3: the other words", () => {
     for (const said of all) expect(said).not.toMatch(NOT_WRITTEN);
   });
 });
+
+describe("H3: where a draft's Try again and Change it go", () => {
+  const words_ = (ref: string) => `<${ref}>`;
+  it("uses the draft's own model while it is offered, else the one chosen now", async () => {
+    const { followUpModel } = await words();
+    expect(followUpModel("hosted-ai", ["scripted", "hosted-ai"], "scripted")).toBe("hosted-ai");
+    expect(followUpModel("openai:a", ["hosted-ai", "openai:b"], "hosted-ai")).toBe("hosted-ai");
+  });
+  it.each([
+    // uses, chosen, folder, where
+    ["hosted-ai", "scripted", false, { to: "model", ref: "hosted-ai" }],
+    ["hosted-ai", "ollama:q", false, { to: "model", ref: "hosted-ai" }],
+    ["hosted-ai", "openai:b", true, { to: "model", ref: "hosted-ai" }],
+    ["ollama:q", "ollama:q", false, { to: "model", ref: "ollama:q" }],
+    // The agent takes the provider of the model chosen now before the draft's own.
+    ["ollama:q", "openai:b", false, { to: "model", ref: "openai:b" }],
+    ["openai:a", "ollama:q", true, { to: "model", ref: "ollama:q" }],
+    ["ollama:q", "hosted-ai", false, { to: "agent-ollama", ref: "ollama:q" }],
+    ["ollama:q", "scripted", true, { to: "agent-ollama", ref: "ollama:q" }],
+    ["openai:a", "hosted-ai", false, { to: "nowhere", ref: "openai:a" }],
+    // An example replay: in the browser it sends nothing; on a folder project the chosen local model is sent it.
+    ["scripted", "ollama:q", false, null],
+    ["scripted", "ollama:q", true, { to: "model", ref: "ollama:q" }],
+    ["scripted", "scripted", true, null],
+    ["anthropic:c", "hosted-ai", true, { to: "model", ref: "anthropic:c" }],
+    ["anthropic:c", "hosted-ai", false, null],
+  ] as const)("uses %s with %s chosen (folder: %s)", async (uses, chosen, folder, where) => {
+    const { followUpTo } = await words();
+    expect(followUpTo(uses, chosen, folder)).toEqual(where);
+  });
+  it("names both controls, or only Try again, and the model where its words do not", async () => {
+    const { followSends, AGENT_OLLAMA, LOCAL_STAYS } = await words();
+    expect(followSends({ to: "model", ref: "hosted-ai" }, true, words_)).toBe("Try again and Change it: <hosted-ai>");
+    expect(followSends({ to: "model", ref: "hosted-ai" }, false, words_)).toBe("Try again: <hosted-ai>");
+    expect(followSends({ to: "model", ref: "openai:b" }, true, words_)).toBe("Try again and Change it use b. <openai:b>");
+    expect(followSends({ to: "model", ref: "ollama:q:7b" }, false, words_)).toBe("Try again uses q:7b. <ollama:q:7b>");
+    const agent = followSends({ to: "agent-ollama", ref: "ollama:q" }, true, words_);
+    expect(agent).toContain(AGENT_OLLAMA);
+    expect(agent).toContain(LOCAL_STAYS);
+    for (const part of SENT) expect(agent).toContain(part);
+    expect(followSends({ to: "nowhere", ref: "openai:a" }, false, words_)).toBe("Try again uses a, which is not the model chosen now, so nothing is sent to a model.");
+    for (const said of [agent, AGENT_OLLAMA]) expect(said).not.toMatch(NOT_WRITTEN);
+  });
+});
