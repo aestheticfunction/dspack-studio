@@ -1,6 +1,6 @@
 # H3: the page says what is saved, what is sent, and to whom
 
-1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). The first CI run failed on an intermittent test inherited from `main`, since corrected (section 13). **One generation action can be reached without the sending line** (section 12). Evidence: [disclosures-evidence/](disclosures-evidence/).
+1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). Of two CI runs, the first failed on an intermittent test inherited from `main`, since corrected; the second passed (section 13). The outline editor's way past the sending line is corrected (section 12). **Try again and Change it can still send without it** (section 15): reported, not corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
 
 ## 1. One thing the facts did not hold
 
@@ -16,7 +16,8 @@ A journey's outline sends less. A hosted model is sent the goal and the design s
 |---|---|
 | Start page | Your projects are saved in this browser. Nothing to install. |
 | New screen and New journey, with a hosted model; between the box and the button. The same in Settings | *{Model}* drafts on its provider’s servers. It is sent your request, your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, it is also sent that screen and the request that made it. The checks run in this browser. |
-| **The pilot only:** under the button there; under the words above in Settings | This pilot’s servers don’t keep what you write or what comes back. What you keep is saved in your project, in this browser. Under a code, the pilot keeps your session’s times, counts and costs. Cloudflare keeps the time, model, size and cost of each call to the model, and your email address and sign-ins. We ask the provider not to keep your text, but we can’t check that. |
+| **The pilot only:** under the button there; under the words above in Settings | This pilot’s servers don’t keep what you write or what comes back. What you keep is saved in your project, in this browser. Under a code, the pilot keeps your session’s times, request and refusal counts, and costs. Cloudflare keeps the time, model, size and cost of each call to the model, and your email address and sign-ins. We ask the provider not to keep your text, but we can’t check that. |
+| The outline editor, above “Create the journey and draft its steps” | The words for the model in use, as in New…; on the pilot, its paragraph under the button |
 | Settings, where hosted AI is not offered | Not available here, so nothing is sent to it. |
 | New…, with a local or own model | To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. |
 | … Ollama adds | If the model there runs on this computer, what you send stays on it. |
@@ -36,7 +37,7 @@ Example replay's words are unchanged. The words are in one place, `apps/composer
 | Request, rules, and for a change the screen | Adds example screens, including kept ones, with their requests | Section 1 |
 | “drafts the screen” | “drafts” | The same words stand in New journey |
 | “If that address is this computer, nothing leaves it.” | “If the model there runs on this computer, what you send stays on it.” | An Ollama `-cloud` model is called at an address on this computer and runs on ollama.com ([Ollama's documentation](https://docs.ollama.com/cloud)) |
-| Nothing of the pilot's own record | “Under a code, the pilot keeps your session’s times, counts and costs.” | The ledger keeps it. Without it the paragraph reads as if the pilot keeps nothing |
+| Nothing of the pilot's own record | “Under a code, the pilot keeps your session’s times, request and refusal counts, and costs.” | The ledger keeps it. Without it the paragraph reads as if the pilot keeps nothing |
 | “each request” | “each call to the model” | A draft is two calls or more, and on this page a “request” is what the person typed |
 | “your sign-in” | “your email address and sign-ins” | That is what is kept |
 | “in your project, in this browser” | For a project opened from a folder: “your project’s folder, on this computer” | Such a project is not kept in the browser |
@@ -71,8 +72,8 @@ Example replay's words are unchanged. The words are in one place, `apps/composer
 | The pilot's Worker, ledger and gateway keep none of that text | The pilot's paragraph, first sentence |
 | The gateway asks the provider to keep nothing; whether it complies can't be checked | “We ask the provider not to keep your text, but we can’t check that.” |
 | Cloudflare keeps the time, model, size and cost of each paid call | The pilot's paragraph |
-| The ledger keeps, under a code, when a session was open and what it cost | “times, counts and costs”. It also holds each call's model and token counts, which Cloudflare's sentence names, and a salted digest of the address, by which it knows a person again: not named |
-| After H4, also how many requests it made and how many were refused | “counts” is true before H4 and after it; **refusals are not named.** H4 (pull request 209, open) adds the two counts for each session, and no text. Whether to name them is to be decided |
+| The ledger keeps, under a code, when a session was open and what it cost | “times … and costs”. It also holds each call's model and token counts, which Cloudflare's sentence names, and a salted digest of the address, by which it knows a person again: not named |
+| After H4, also how many requests it made and how many were refused | “request and refusal counts”, at the owner's preference. H4 merged as `a59efe3f`; it keeps both counts for each session, and no text. “Refused” there includes a request the model was too busy to answer |
 | The sign-in keeps the person's address and sign-ins | “your email address and sign-ins” |
 | Web Analytics is on for the zone; the public page carries its tag; the pilot's is inferred | “Cloudflare measures visits to this site.” **The pilot's tag has not been seen** (section 9) |
 
@@ -117,7 +118,7 @@ The reader's page is [disclosures-evidence/reading.md](disclosures-evidence/read
 - No screen reader, no real device and no live site. The screenshots are the built artifact served locally, with `/api/models` answering as each site's Worker does.
 - gstack, pstack and tstack were not read in this session.
 - Nothing at Cloudflare was read or changed. The pilot's settings are as the table of facts gives them (31 December).
-- A refusal code that the page does not know hides the pilot's paragraph, as it already hides the message (`hosted-access.ts`, `SAID`). The only one today is `invalid-request`, which `/api/models` does not give. H4 at `03b52857` adds none; it changes no file that this changes, and a trial merge was clean. SW-1 (pull request 211, at `9459ea2a`) also changes `workspace-css.ts` and `projects-home.tsx`; a trial merge was clean.
+- A refusal code that the page does not know hides the pilot's paragraph, as it already hides the message (`hosted-access.ts`, `SAID`). The only one today is `invalid-request`, which `/api/models` does not give. H4, as merged, adds none. SW-1 (pull request 211, at `9459ea2a`) also changes `workspace-css.ts` and `projects-home.tsx`; a trial merge with it was clean before the outline correction and has not been repeated with it.
 
 ## 10. For the independent reviewer
 
@@ -144,15 +145,26 @@ The owner accepted, with the authorization for the test correction:
 | The hosted-model fallback | “The hosted model”, where the endpoint names none |
 | The additional privacy corrections | The connect-a-project page's two sentences and the Repository page's one (section 4) |
 
-The acceptance does not name the sentence that kept screens are sent (section 1) or the pilot's sentence about its own record (section 3). They stand as proposed, for independent acceptance.
+Accepted with the authorization for the outline correction, the same day:
+
+| Accepted | What it is |
+|---|---|
+| The kept-screen disclosure | That example screens, including kept ones, are sent with their requests (section 1) |
+| The pilot-record paragraph | The pilot's sentence about its own record, preferring “request and refusal counts” if the layout permits. It does: the paragraph stands under the button, and the button's place is unchanged |
 
 ## 12. Is the sending line read before the generation action?
 
-**From New…, yes.** Before anything is pressed, the line is wholly on screen and above the button in all 24 cases measured: pilot and local model, New screen and New journey, 1440 × 900, 390 × 844 and 390 × 667, with and without the first-run card ([sent-before-press.txt](disclosures-evidence/sent-before-press.txt)). The hosted page tests pass, 27 of 27.
+**From New… and in the outline editor, yes.** In New… the line is wholly on screen above the button in all 24 cases measured, before anything is pressed ([sent-before-press.txt](disclosures-evidence/sent-before-press.txt)).
 
-**On one path it is never shown.** On the Build page itself, a ready-made journey outline opens without New…, and **“Create the journey and draft its steps”** sends from there: each step's sentence, which can be edited first, with the design system, and kept screens of the same purpose. Demonstrated: [unshown-path.txt](disclosures-evidence/unshown-path.txt). Drafts made that way then offer “Try again” and “Change it”, which send too. This was missed when the line was placed. **It is not corrected here:** the authorization keeps the application unchanged. A correction would show the same words above that button, in `journeys/outline.tsx`, which SW-1 does not change.
+**The way past it, found and corrected.** On the Build page a ready-made journey outline opens without New…, and “Create the journey and draft its steps” sends from there: each step's sentence, with the design system and kept screens of the same purpose ([unshown-path.txt](disclosures-evidence/unshown-path.txt), taken at `657c911b`). The words now stand above that button and describe it, so a screen reader is given them with it; on the pilot what is kept stands under it. They appear only where pressing would send: a model that is sent words, and a step left to draft. Change the model while the outline waits and the words change with it.
 
-Elsewhere, “Try again” and “Change it” have no line beside them either. They use the model that made the draft, so the line stood before the press that asked for it; an example replay sends nothing. An outline reached through New journey was preceded by the line, unless the model is changed between the two.
+| | |
+|---|---|
+| Failing first | The six new tests all fail on the editor as it was ([outline-bypass-before.txt](disclosures-evidence/fail-first/outline-bypass-before.txt)) |
+| A2UI 0.9.1 and 1.0, at 1440 × 900 and 390 × 667 | Before the button in the document; said with it; whole and uncovered on screen with the button at the foot and with it focused; no axe violation. Nothing under `journeys/` reads the A2UI version |
+| Every way to a first generation | New… from the list, from the Build page's two buttons and from the guided build; “Outline the journey”; each way into the outline editor (a ready-made outline, one chosen in New journey, one returned to from the list); a waiting step's “Draft this screen…”, which opens New… |
+
+At 390 × 667 the notice that a project was opened stands over the foot of the screen for a few seconds, as it did before this; it covers the button, not the words.
 
 ## 13. The first CI run, and the one test correction
 
@@ -171,7 +183,34 @@ Elsewhere, “Try again” and “Change it” have no line beside them either. 
 
 `forced-order.cjs` beside them sets the order: it runs a copy of the spec in which only the order the page reads is changed, and removes it.
 
+**Run [53083672919](https://github.com/aestheticfunction/dspack-studio/actions/runs/53083672919), on `657c911b`, attempt 1: passed.** Every suite ran: the redesigned one 2,333 passed and 5 skipped, smoke 294, agent 91, local-only 97 and 10, exhibit 111 and 4 skipped. It tested that commit merged into `main` at `725d84a6`, **before H4 merged**. Kept: [the run](disclosures-evidence/ci/run-53083672919.txt) and [the test job's log](disclosures-evidence/ci/run-53083672919-job-164379013110.txt).
+
 ## 14. Carried forward: a release correction in `state.tsx`
 
 The notice shown when a local model is chosen and the agent is not running says: “This model **runs on your machine** through the local agent, which isn’t running.” It is not so for a model at another address, or an Ollama cloud model. **To be corrected before release, together with SW-1**, which changes that file (the line is 1606 on `main` and 1715 on its branch, its words unchanged). Proposed, for redesigned builds only, so that the public site's present artifact stays as it is: “This model is reached through the local agent, which isn’t running.”, with the rest of the notice unchanged. The file is not edited here.
+
+## 15. Try again and Change it: a further way past, reported and not corrected
+
+Found while checking them, as asked, and **reported to the owner before the push.** A draft's “Try again” and “Change it” use the model that made the draft, whatever is chosen now, and nothing beside them says where they send ([follow-ups.txt](disclosures-evidence/follow-ups.txt), model and agent stubbed):
+
+| A draft made with the hosted model, then | The page says of the chosen model | What the two controls do |
+|---|---|---|
+| Reopened, nothing switched | | Send to the hosted model, whose words stood when the draft was asked for |
+| **Example replay chosen** | “No model is called, and nothing leaves this machine.” | **Send to the hosted model** |
+| **A local model chosen** | Goes through the local agent to the address in Settings | **Send to the hosted model** |
+
+And where the draft's own model is no longer offered, because a local provider was set up anew, they use the model chosen now: a draft asked of a local model was sent to the hosted one after Hosted was chosen. That model's words had stood in Settings.
+
+Without a switch there is no way past the line. With one, what the page last said about sending is not what happens. A correction in the same manner would stand the words for the model that will be used beside the two controls (`journeys/draft.tsx`). Changing which model they use would be a change of behaviour, not of words.
+
+## 16. The combined candidate
+
+| | |
+|---|---|
+| `main` incorporated | `a59efe3f` (H4, pull request 209), merged in `b3fc572b`; no rebase, no conflict |
+| H4's implementation | Unchanged: `apps/composer/worker` is `main`'s tree (`786733ef`) |
+| Candidate code | `1056ae75`. Trees: `apps` `8f4c38c1`, `packages` `46505b61`, `e2e` `bb5e176e`. Commits after it change documents only |
+| Difference from `main` outside documents | This change's files alone: the words and their places in `apps/composer`, and the two specs |
+| Default artifact against `main`'s | 26 files identical; the rest differ only in the build id, render key, chunk names and local variable names; **0 unexplained** ([the comparison](disclosures-evidence/artifacts/default-main-vs-candidate-1056ae75.txt)) |
+| Run here before the push | Every workspace's unit tests and type checks; the affected page specs, 887 at A2UI 0.9.1, 459 at 1.0 (2 skipped), local-only 97, real-agent 10; the exhibit suite, 111 (4 skipped). All pass ([local/](disclosures-evidence/local/verification-2.txt)) |
 
