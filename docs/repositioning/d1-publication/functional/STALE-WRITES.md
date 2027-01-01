@@ -1,7 +1,7 @@
 # SW-1: a tab never overwrites what another tab saved
 
 1 January 2027. From the owner's assignment of 31 December 2026, and two decisions of 1 January 2027 (sections 5 and 7). **CI's first run on it failed, on
-two defects of this increment; both are corrected, as the owner authorized the same day (section 11).** Base: `main` at `725d84a6`. Evidence: [stale-writes-evidence/](stale-writes-evidence/). What it ends: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md), whose
+two defects of this increment; both are corrected, and so is a third that checking them found, as the owner authorized the same day (section 11).** Base: `main` at `725d84a6`. Evidence: [stale-writes-evidence/](stale-writes-evidence/). What it ends: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md), whose
 correction is proposed in section 10.
 
 > **The rule.** A page writes a stored record only if that record is still what this page last read or last successfully wrote. Otherwise it writes
@@ -53,7 +53,7 @@ after another, each from what the one before it stored: edits, drafts, approvals
 Build (`afterOwn`, `page-writes.ts`). Before this, such an overlap lost the earlier change without a word.
 
 **That covers every change of a project. It did not cover Save a copy, which compares too**, and CI found it: a page that had just made a project was told that
-another tab had changed it. That is corrected. **A narrower form of it remains**, just after an existing project is opened: section 11.
+another tab had changed it. The same could happen just after an existing project was opened. Both are corrected: section 11.
 
 ## 4. The list of projects
 
@@ -200,7 +200,6 @@ audit (`experimental-guard.test.mjs`), which lets application code reach the exp
 - **A tab still showing the old public interface when the new one goes live. This is open, and has to be settled for the public promotion.** It compares
   nothing and takes no lock, so it can overwrite what a new tab saved, and drop a project from the list. Within a second of its own write a new tab says so.
   Later it finds out at its next edit, which is refused. Nothing in this increment, its corrections included, changes that.
-- **Save a copy within about a third of a second of opening an existing project** can still say, wrongly, that another tab changed it: section 11.
 - **Repository projects** through the local agent, and **view settings** (selection, panel, last view, appearance, provider), which stay
   last-writer-wins: outside the assignment. In a project another tab removed, choosing what to
   view, running checks, or approving an already final version for the other A2UI version can still leave a small record behind. None of it is shown anywhere.
@@ -220,7 +219,7 @@ Sample.** Discarding a packaged draft wrote the page's own copy of the approved 
    no longer what keeps the work."
 4. Section 6's requirement is met by this record **except for** what sections 5 and 9 here leave, which the owner accepted or has still to check on real devices.
 
-## 11. CI's first run failed, and the two corrections
+## 11. CI's first run failed, and the three corrections
 
 CI run [53082826924](https://github.com/aestheticfunction/dspack-studio/actions/runs/53082826924) on `9459ea2a`: 2,378 experimental page tests passed, **2 failed**, 5 were skipped, and the four
 steps after them did not run. It was not rerun. Both failures were defects of this increment, and neither happens on `main`. Nothing was lost in either. The log, GitHub's answers and the diagnosis:
@@ -231,7 +230,7 @@ steps after them did not run. It was not rerun. Both failures were defects of th
 | **1** | Just after a project was made, Save a copy said "This project changed in another tab", in the only tab there was, and handed over nothing until it was pressed again | Making a project wrote its entry. Opening it then wrote the time it was opened, and had to wait until this page's own turn on the list had ended, some 0.35 s later. Save a copy compares that entry | `app/project-list.ts`: a project this page has just made is not written again when it opens. Its entry already holds that time |
 | **2** | After a removal by keyboard, the focus could be lost instead of going to **New project** | A removal now waits its turn, so the page closed the dialog after that, and asked for the focus one frame later. On a slow page the dialog was still open then, and kept it | `experimental/shell/projects-home.tsx`: the dialog's closing is drawn at once, as a restore's controls already are (`settleFocus`), and the focus is moved after it |
 
-Nine lines added and two removed, in two files. Neither touches a comparison, the list's lock, what the confirmation asks, or a word on the page.
+These two are nine lines added and two removed, in two files. Neither touches a comparison, the list's lock, what the confirmation asks, or a word on the page.
 
 **Both new tests fail on the candidate that CI refused and pass on the corrected one, at both A2UI versions.** "L8" makes a project and presses Save a copy once. "L9" removes a
 project by Enter and by Space, the only one and one of three, on a page whose drawing is held back 120 ms; that makes every run like the slow ones, so it does not depend on luck. A unit test
@@ -250,29 +249,36 @@ suite, 1,464 at 0.9.1 and 926 at 1.0, none failed**, with the 5 skipped that CI 
 22 protections in the modules were taken out again one by one: each is still caught, and so is the first correction. The nine in the page were not, as nothing they take out has changed. The
 public site's artifact is as section 8 has it: 24 files byte for byte, every application chunk among them, and the rest different only in what each build generates.
 
-### What the first correction does not cover
+### The third: a project that was only opened has not changed
 
-**Found while checking it, and not corrected, because it needs a third file.** Opening an *existing* project also writes when it was opened. That takes a few milliseconds, or up to about 0.35 s just
-after this page made, renamed, duplicated or removed a project, or longer while another tab holds the list. If Save a copy has read the project in between, it says "This project changed
-in another tab", and has to be pressed again. Driven by a script as fast as a page goes, it happens every time; on `main`, never. By hand it takes opening a project and choosing two more controls within that
-time, so it is unlikely. Nothing is lost. **It is still one tab told that another changed something, which the assignment rules out.**
+**Found while checking the first.** Opening an *existing* project also writes when it was opened. That takes a few milliseconds, or up to about 0.35 s just after this page made, renamed, duplicated or
+removed a project, or longer while another tab holds the list. If Save a copy had read the project in between, it said "This project changed in another tab", and had to be pressed again. Driven by a
+script as fast as a page goes, it happened every time; on `main`, never ([not-covered.txt](stale-writes-evidence/corrections/not-covered.txt)). By hand it was unlikely, and nothing was lost, but one tab was
+told that another changed something. It needed a third file, so the work stopped and asked; the owner approved it on 1 January 2027.
 
-The smallest correction is in `experimental/portability/save-copy.ts`: when a project was last opened is not in the copy, so it need not be compared
-([not-applied-save-copy.diff](stale-writes-evidence/corrections/not-applied-save-copy.diff), one line and its comment). In a scratch build it ended all four cases at both A2UI versions; the restore and save folder's 523 unit
-tests and the 109 page tests nearest it passed. It would also end the same words when another tab only *opened* the project, which `main` says today. **It awaits the owner's decision.**
+**The correction**, in `experimental/portability/save-copy.ts`: when a project was last opened is not in the copy, so it is not compared. One line ([save-copy.diff](stale-writes-evidence/corrections/save-copy.diff)). It also ends
+the same words when another tab only *opened* the project, which `main` says today.
 
-## 12. `main` has moved
-
-Looked at on 1 January 2027, before anything was pushed. The owner asked to stop here if it had.
-
-| | State | What it means for this increment |
+| Before and after, at both A2UI versions ([opened-only.txt](stale-writes-evidence/corrections/opened-only.txt)) | Before | After |
 |---|---|---|
-| **H4**, pull request 209 | **On `main`** since 05:52 UTC (`a59efe3f`), after CI's first run on this increment | No file in common, and a trial merge is clean. It changes the pilot's Worker, its operator script and one refusal's wording, which two tests import and do not copy. Nothing a page of either build runs. With it applied in a scratch copy, Composer's 2,759 unit tests and its type check pass. No page test was run on the two together |
-| **H3**, pull request 210 | Open, a draft, at `657c911b`; its CI passed | Two files in common: `projects-home.tsx` (its sentence, and this increment's handlers) and `workspace-css.ts` (two rules added beside this increment's). A trial merge is clean. It changes what the page says, so whichever of the two is merged second needs a page run on both |
+| L10: an existing project opened right after this tab renamed another; the copy is prepared before the time of opening is recorded | The false words, and no copy | The copy, at the first press |
+| L10: the project is opened in another tab while Save a copy is ready | The false words, and no copy | The copy, at the first press |
+| **L11: a journey, a screen and a composition changed in another tab** while Save a copy is ready | Nothing is handed over, it is said, and the next press has the change | **The same** |
 
-- **A push is already a run on both.** GitHub tests a pull request merged with `main` as it is at that moment. So CI on this branch now would test this increment with H4, whether or not `main` is brought
-  in first.
-- **A test on `main` fails by chance.** `usefulness-sheet.spec.ts` can take a screen's own spinner for the sheet's status: about one draw in six, and a CI run draws twice, so some three runs in ten (calculated).
-  It has nothing to do with this increment. H3's branch corrects it. Until that is merged, a CI run here can fail for that alone.
+A unit test goes through the rest: the project's name, description, source, time of change and identity, and each of its nine records. A change of any one of them is still a change; the time of opening alone is not, and
+the copy is the same byte for byte.
 
-**The corrected candidate is committed and not pushed.** Nothing is merged, deployed or activated.
+## 12. Integrated with H3 and H4
+
+**Waiting for H3 (pull request 210) to be accepted, merged and verified on `main`.** What is settled meanwhile:
+
+- **H4** (pull request 209, on `main` as `a59efe3f`) has no file in common with this increment.
+- **A notice corrected for H3.** With a local model chosen and the agent not running, the page said "This model runs on your machine through the local agent". Where the agent runs is known, and where the model runs is
+  not. H3 carried this forward as a release correction, to be made here because this increment changes that file (DISCLOSURES.md, section 14), and gave the words: "This model **is reached** through the local agent, which
+  isn’t running." The rest of the notice is unchanged, the public site keeps its own, and no provider behaves differently. Two tests, for Ollama at another computer's address and for an OpenAI-compatible provider, fail without
+  it and pass with it; they also hold that nothing is asked of any other provider ([notice.txt](stale-writes-evidence/corrections/notice.txt)).
+- **A clash that a clean merge hid.** In a trial merge with H3 at `657c911b`, six of H3's unit tests failed: they load `state.tsx` as the redesigned interface does, and it took this increment's modules by `require` as the file loaded,
+  which finds no TypeScript in a unit test. H3's tests are right and unchanged. `state.tsx` now takes the modules where it uses them. An ordinary import was tried first and left some of these modules in the public site's artifact,
+  so it was not kept.
+
+**The integrated candidate, and what was run on it, are added here once H3 is on `main`.**
