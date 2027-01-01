@@ -1,0 +1,54 @@
+The first round of the same three measurements, on the same machine and day, copied from the session's own output. The second round is in
+turns.txt, margin.txt and delay.txt. The figures given to the owner on 1 January 2027 are this round's.
+
+== turns.mjs (here with "hold:25" and "hold:100" too)
+== chromium 159.0.8154.112
+{"record":200,"way":"plain","turns":2100,"lost":124,"ms":399}
+{"record":200,"way":"hold:25","turns":114,"lost":0,"ms":2953}
+{"record":200,"way":"hold:100","turns":27,"lost":0,"ms":2734}
+{"record":200,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":1,"longest wait ms":4.3,"ms":881}
+{"record":20000,"way":"plain","turns":2100,"lost":468,"ms":491}
+{"record":20000,"way":"hold:25","turns":114,"lost":0,"ms":2952}
+{"record":20000,"way":"hold:100","turns":27,"lost":0,"ms":2730}
+{"record":20000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":984}
+{"record":200000,"way":"plain","turns":2100,"lost":1398,"ms":1655}
+{"record":200000,"way":"hold:25","turns":114,"lost":0,"ms":2985}
+{"record":200000,"way":"hold:100","turns":27,"lost":0,"ms":2742}
+{"record":200000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":1790,"longest wait ms":10.9,"ms":9405}
+== chromium_headless_shell 159.0.8154.112
+{"record":200,"way":"plain","turns":2100,"lost":0,"ms":326}
+{"record":200,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":726}
+{"record":20000,"way":"plain","turns":2100,"lost":0,"ms":476}
+{"record":20000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":951}
+{"record":200000,"way":"plain","turns":2100,"lost":0,"ms":3568}
+{"record":200000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":4004}
+(the headless shell's "hold" rows: 0 lost in every one)
+
+== margin.mjs, while a page suite ran beside it with four workers
+Chromium 159.0.8154.112; load average 5.3 on 4 cores
+{"record":2000,"kept after writing, ms":0,"turns":3872,"lost":991}
+{"record":2000,"kept after writing, ms":2,"turns":3004,"lost":37}
+{"record":2000,"kept after writing, ms":5,"turns":1500,"lost":1}
+{"record":2000,"kept after writing, ms":15,"turns":554,"lost":0}
+{"record":2000,"kept after writing, ms":30,"turns":288,"lost":0}
+{"record":2000,"kept after writing, ms":125,"turns":74,"lost":0}
+{"record":20000,"kept after writing, ms":0,"turns":1864,"lost":601}
+{"record":20000,"kept after writing, ms":2,"turns":3063,"lost":26}
+{"record":20000,"kept after writing, ms":5,"turns":1515,"lost":0}
+{"record":20000,"kept after writing, ms":15,"turns":555,"lost":0}
+{"record":20000,"kept after writing, ms":30,"turns":288,"lost":0}
+{"record":20000,"kept after writing, ms":125,"turns":74,"lost":0}
+
+== delay.mjs
+== idle
+{"size":100,"ms until the other page reads it":{"p50":"0.30","p90":"0.40","p99":"9.40","max":"10.30"}}
+{"size":2000,"ms until the other page reads it":{"p50":"0.10","p90":"0.30","p99":"4.60","max":"4.80"}}
+{"size":20000,"ms until the other page reads it":{"p50":"0.30","p90":"0.50","p99":"5.60","max":"10.20"}}
+{"size":100000,"ms until the other page reads it":{"p50":"1.10","p90":"1.50","p99":"9.00","max":"11.00"}}
+{"size":500000,"ms until the other page reads it":{"p50":"6.30","p90":"7.30","p99":"16.70","max":"29.20"}}
+== four busy processes beside it
+{"size":100,"ms until the other page reads it":{"p50":"0.10","p90":"1.10","p99":"5.40","max":"8.10"}}
+{"size":2000,"ms until the other page reads it":{"p50":"0.40","p90":"3.80","p99":"10.60","max":"12.20"}}
+{"size":20000,"ms until the other page reads it":{"p50":"0.50","p90":"3.40","p99":"9.00","max":"12.70"}}
+{"size":100000,"ms until the other page reads it":{"p50":"1.20","p90":"5.30","p99":"9.90","max":"10.20"}}
+{"size":500000,"ms until the other page reads it":{"p50":"9.50","p90":"14.10","p99":"27.40","max":"35.60"}}

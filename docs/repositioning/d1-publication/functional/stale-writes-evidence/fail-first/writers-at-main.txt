@@ -1,0 +1,140 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/059211114215/scratchpad/base/apps/composer
+
+stderr | experimental/workspace/zz-stale-writers-at-main.test.ts
+Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+
+ ❯ experimental/workspace/zz-stale-writers-at-main.test.ts (20 tests | 16 failed) 3115ms
+   × every writer of a composition, from a tab that is out of date > createDraft: another tab edited a different draft: refused, in words, and nothing is written 37ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > createDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 9ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > editDraft: another tab edited a different draft: refused, in words, and nothing is written 30ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > editDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 10ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > discardDraftVersion: another tab edited a different draft: refused, in words, and nothing is written 19ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > discardDraftVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 7ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > promoteBlockDraft: another tab edited a different draft: refused, in words, and nothing is written 33ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > promoteBlockDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 11ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > approveVersion: another tab edited a different draft: refused, in words, and nothing is written 323ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > approveVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 286ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > createComposition: another tab edited a different draft: refused, in words, and nothing is written 37ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > createComposition: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 9ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > storeConversion: another tab edited a different draft: refused, in words, and nothing is written 19ms
+     → expected 'written' to match /changed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > storeConversion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left 10ms
+     → expected 'written' to match /removed in another tab or window afte…/
+   × every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record does not change 284ms
+     → expected 'stored' to match /changed in another tab or window afte…/
+   ✓ every writer of a composition, from a tab that is out of date > an approval keeps a version another tab approved, as before, when that changed no draft this page holds 269ms
+   × an approval's own last check is awaited > a version another tab approves in that moment is neither dropped nor approved over: refused, and nothing is written 256ms
+     → expected 'approved' to match /changed in another tab or window afte…/
+   ✓ one tab is never refused > every writer, one after another, each from what the one before it left  398ms
+   ✓ one tab is never refused > a page whose own write of the drafts failed is not told that another tab changed them, and saves again when it can 241ms
+   ✓ one tab is never refused > a page whose own write of the versions failed is not told that another tab changed them, and saves again when it can  358ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > createDraft: another tab edited a different draft: refused, in words, and nothing is written
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > editDraft: another tab edited a different draft: refused, in words, and nothing is written
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > discardDraftVersion: another tab edited a different draft: refused, in words, and nothing is written
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > promoteBlockDraft: another tab edited a different draft: refused, in words, and nothing is written
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > approveVersion: another tab edited a different draft: refused, in words, and nothing is written
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > createComposition: another tab edited a different draft: refused, in words, and nothing is written
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > storeConversion: another tab edited a different draft: refused, in words, and nothing is written
+AssertionError: expected 'written' to match /changed in another tab or window afte…/
+
+- Expected: 
+/changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+
++ Received: 
+"written"
+
+ ❯ experimental/workspace/zz-stale-writers-at-main.test.ts:111:43
+    109|       const before = snapshot(m);
+    110|       const r = await w.run(m, stale);
+    111|       expect(r.ok ? "written" : r.reason).toMatch(CHANGED);
+       |                                           ^
+    112|       expect(r.ok ? "" : r.reason).toMatch(w.says);
+    113|       expect(snapshot(m)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > createDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > editDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > discardDraftVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > promoteBlockDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > approveVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > createComposition: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > storeConversion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+AssertionError: expected 'written' to match /removed in another tab or window afte…/
+
+- Expected: 
+/removed in another tab or window after this page loaded\. Reload the page to see what is saved/
+
++ Received: 
+"written"
+
+ ❯ experimental/workspace/zz-stale-writers-at-main.test.ts:127:43
+    125|       const before = snapshot(m);
+    126|       const r = await w.run(m, open);
+    127|       expect(r.ok ? "written" : r.reason).toMatch(REMOVED);
+       |                                           ^
+    128|       expect(snapshot(m)).toBe(before);
+    129|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record does not change
+AssertionError: expected 'stored' to match /changed in another tab or window afte…/
+
+- Expected: 
+/changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+
++ Received: 
+"stored"
+
+ ❯ experimental/workspace/zz-stale-writers-at-main.test.ts:148:46
+    146|     const before = snapshot(m);
+    147|     const late = await editDraft(tabs[1], draft.id, draft.version, nam…
+    148|     expect(late.ok ? "stored" : late.reason).toMatch(CHANGED);
+       |                                              ^
+    149|     // P1 of the two cases that began this: a packaged draft withdrawn…
+    150|     if (other) expect(await discardDraftVersion(tabs[1], other.id, oth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  experimental/workspace/zz-stale-writers-at-main.test.ts > an approval's own last check is awaited > a version another tab approves in that moment is neither dropped nor approved over: refused, and nothing is written
+AssertionError: expected 'approved' to match /changed in another tab or window afte…/
+
+- Expected: 
+/changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+
++ Received: 
+"approved"
+
+ ❯ experimental/workspace/zz-stale-writers-at-main.test.ts:188:42
+    186|     const check = await checkVersion(governor, mine.library.get(ids.be…
+    187|     const r = await approveVersion(mine, governor, ids.beta, 1, check,…
+    188|     expect(r.ok ? "approved" : r.reason).toMatch(CHANGED);
+       |                                          ^
+    189|     expect(readRecord("versions", store).value.approved.map((c) => c.i…
+    190|     expect(readRecord("drafts", store).value.drafts.map((d) => d.id)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 4 passed (20)
+   Start at  01:37:27
+   Duration  4.99s (transform 936ms, setup 0ms, collect 1.63s, tests 3.12s, environment 0ms, prepare 71ms)
+

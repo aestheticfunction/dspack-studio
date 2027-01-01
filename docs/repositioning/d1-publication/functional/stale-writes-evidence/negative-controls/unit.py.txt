@@ -1,0 +1,45 @@
+import subprocess,re,os
+R='/tmp/claude-0/s/059211114215/scratchpad/mut/apps/composer/'
+A='experimental/workspace/authoring.ts'; PW='app/page-writes.ts'; PL='app/project-list.ts'; WL='app/web-locks.ts'
+M=[
+ ('createDraft: its comparison',A,'  if (stale) return { ok: false, reason: `${stale}. No draft was made` };\n',''),
+ ('editDraft: its comparison',A,'  if (stale) return { ok: false, reason: `${stale}. This change was not saved` };\n',''),
+ ('discardDraftVersion: its comparison',A,'  if (elsewhere) return { ok: false, reason: `${elsewhere}. The draft was not discarded` };\n',''),
+ ('promoteBlockDraft: its comparison',A,'  if (elsewhere) return { ok: false, reason: `${elsewhere}. Nothing was made` };\n',''),
+ ('approveVersion: its comparison of the drafts',A,'  if (stale) return { ok: false, reason: stale };\n',''),
+ ('approveVersion: its second look at the versions',A,'if (store && storedText("versions", store) !== versionsText) return','if (false as boolean) return'),
+ ('createComposition: its comparison','experimental/workspace/new-composition.ts','  if (stale) return { ok: false, reason: `${stale}. No composition was made` };\n',''),
+ ('storeConversion: its comparison','experimental/workspace/conversion.ts','  if (stale) return { ok: false, reason: `the draft was not made: ${stale}` };\n',''),
+ ('the approved versions are compared too',A,'records: readonly Authored[] = ["drafts", "versions"]','records: readonly Authored[] = ["drafts"]'),
+ ('a removed project: compositions',A,'  return typeof listed === "function" && listed() === false ? REMOVED_ELSEWHERE.replace(/^T/, "t") : null;','  return typeof listed === "function" && false ? REMOVED_ELSEWHERE.replace(/^T/, "t") : null;'),
+ ('a removed project: journeys and screens',PW,'  if (isListed(project) === false) return','  if (false as boolean) return'),
+ ('journeys and screens: the comparison',PW,'  if (now === undefined || !held.has(key) || now === held.get(key)) return null;','  if (now !== "\\0") return null;'),
+ ('a failed write is not taken for a write (compares with what is stored, not with what the page holds)',A,'  return written.ok && store && read ?','  return store && read && !written.ok ? { ...loaded, stored: { ...loaded.stored, read: { ...read, [kind]: "what this page holds" } } } : store && read ?'),
+ ('the list: its lock',PL,'  if (locks) {\n    try {\n      await locks.exclusive','  if (locks && (false as boolean)) {\n    try {\n      await locks.exclusive'),
+ ('the list: the lock for an opening',PL,'holding ? stamp(id) : await whenFree(() => stamp(id), () => mine === opening)','stamp(id)'),
+ ('the list: the name this page shows',PL,'(entry.name !== shown && entry.name !== name ? null :','((false as boolean) ? null :'),
+ ('the list: a lock that is never given',PL,', { giveUpAfter: WAIT_MS }',''),
+ ('the list: the lock kept a little after the work',WL,'        if (lock !== null) await settle();\n',''),
+ ('the list: a hold of its own is not waited for',PL,'  const r = holding ? stamp(id) : await','  const r = (false as boolean) ? stamp(id) : await'),
+ ('the list: entries it does not recognize are kept','app/project-registry.ts','  if (!Array.isArray(all)) return { ok: false, code: "unreadable", reason: "the project list is not a list" };\n  const at','  if (!Array.isArray(all)) return { ok: false, code: "unreadable", reason: "the project list is not a list" };\n  all = all.filter(holdable);\n  if (!Array.isArray(all)) return { ok: false, code: "unreadable", reason: "" };\n  const at'),
+ ('the same moment: a lost project is said',PL,'  stillKept(`list:${project.id}`, "", () => isListed(project.id) !== false, lostFromList(project.name, was));\n',''),
+ ('the same moment: a replaced write is said',PW,'    if (!l.stands()) {','    if ((false as boolean) && !l.stands()) {'),
+]
+def run():
+    r=subprocess.run(['pnpm','exec','vitest','run','experimental/workspace/stale-writes.test.ts','--testTimeout','4000'],cwd=R,capture_output=True,text=True,timeout=160)
+    o=r.stdout+r.stderr
+    f=[re.sub(r'\s+\d+ms$','',re.sub(r'\x1b\[[0-9;]*m','',l)).strip()[2:] for l in o.split('\n') if re.search(r'^\s*(\x1b\[[0-9;]*m)*\s*×',l)]
+    t=re.findall(r'\n\s+Tests\s+(.*)',re.sub(r'\x1b\[[0-9;]*m','',o))
+    return f,(t[-1] if t else o[-400:])
+f,t=run(); print('as it is:',t)
+for name,file,a,b in M:
+    p=R+file; s=open(p).read()
+    if s.count(a)!=1: print('!!',name,'found',s.count(a)); continue
+    open(p,'w').write(s.replace(a,b))
+    try:
+        f,t=run()
+    finally: open(p,'w').write(s)
+    print(f'\nOUT: {name}\n  {t}'); 
+    for x in f[:6]: print('   fails:',x[:200])
+    if len(f)>6: print('   and',len(f)-6,'more')
+    if not f: print('   !! NOTHING FAILS')
