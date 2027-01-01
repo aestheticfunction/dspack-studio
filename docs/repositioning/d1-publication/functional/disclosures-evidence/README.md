@@ -1,6 +1,6 @@
 # Evidence for [DISCLOSURES.md](../DISCLOSURES.md)
 
-Made on 1 January 2027 in a cloud session, on a branch from `main` at `725d84a6`. Nothing here read or changed Cloudflare, and no model was called.
+Made on 1 January 2027 in a cloud session, on a branch from `main` at `725d84a6`. Nothing here read or changed Cloudflare, and no model was called. `ci/`, `sent-before-press` and `unshown-path` were added after the first CI run.
 
 | | |
 |---|---|
@@ -13,5 +13,8 @@ Made on 1 January 2027 in a cloud session, on a branch from `main` at `725d84a6`
 | `local/` | What was run here before the one CI run |
 | `button-in-view-main.txt`, `button-in-view-candidate.txt`, `tools/button-in-view.cjs` | Where each dialog's button ends on a 390 px phone |
 | `reading.md`, `shots/`, `tools/shots.cjs` | The designer's reading: the four questions and the four places, both sites, two widths |
+| `sent-before-press.txt`, `tools/sent-before-press.cjs` | The sending line against the button, before anything is pressed |
+| `unshown-path.txt`, `tools/unshown-path.cjs` | The one path to a generation that shows no sending line |
+| `ci/` | The first CI run's failure, its cause, and the test correction: before, after and controls |
 
 The screenshots are the built redesigned artifact served from this machine, with `/api/models` answering as each site's Worker does. They are not the live sites.

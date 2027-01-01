@@ -1,0 +1,4 @@
+# From the data of a sheet made from the free stub (no model): the screens that hold a Spinner, which has role=status.
+screens: 24; holding a Spinner: 2
+  sorted position 11: H0/1/S4 (the screen)
+  sorted position 23: H1/1/S4 (the screen)

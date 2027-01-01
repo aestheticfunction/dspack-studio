@@ -1,4 +1,4 @@
-4c9052c4ffe11cc4d4dcce4c8647c2b821959b5804cded66b446447de021c254  ./README.md
+6790402e0558215537b51e10445aef8ddbaea147b5992694196f9a1581080761  ./README.md
 56cb5731ad521470937a55fbee5e9750c14b12f157a921c30db6b88b93faad46  ./artifacts/compare-artifacts.py
 a5cef8da60f34301a1611269f6083b241cdfb128c7c2cbb6db4a2b202e83c5ab  ./artifacts/default-control-changed-string.txt
 cad7e36ac37923fca1e4d22e7c8cea0064f2f2380d9b40b69d1d0427b5e59520  ./artifacts/default-main-vs-candidate.txt
@@ -6,12 +6,23 @@ cad7e36ac37923fca1e4d22e7c8cea0064f2f2380d9b40b69d1d0427b5e59520  ./artifacts/de
 fa3ef1b0ef002e333a8fb434a0210ec4b83785761e5421c4b673710d3fb5db5e  ./artifacts/same-but-for-local-names.cjs
 f0e49cf796fef3575f52125a421bba96da715383d3962d1ec08b4f20e12e5c3a  ./button-in-view-candidate.txt
 27fd42158bd9a79202031745b320400426af345a52290065365a2895abc3caf0  ./button-in-view-main.txt
+8110d9267b735ec5d3d54d67e2eeab062b3ded8496b84bb347283952f1d29d24  ./ci/controls.py
+aa5dfa1ed8cc7840ae62c6cfaa0ed78da7f790bfbcad69765590cb3e1a80216b  ./ci/controls.txt
+f4ce003e829a4f07803947dbbc507bc11087958b7dd74cf0b275859b6014a73a  ./ci/forced-order.cjs
+2c1abe77c1b3b1a0b32eb9ac276886a4bf284ba6eb3e63b5dc60523848ce48e7  ./ci/matrix-corrected.txt
+21806051d689b1b7b9a85e20038e2be479d2f19dba31bb87b6a127304c3cdc90  ./ci/matrix-original.txt
+097256a50d8740f5258b4ec2072a9efe2b21a7a41295aef58298e386752d91a5  ./ci/run-53077533406-job-164359336111.txt
+bc439ff5fe6509ef302bf3f96ce4d37ebed4d71e7671ceee8e811a3ed0be693d  ./ci/run-53077533406.txt
+bc7293e6876e02f7318eea9389f4af3972da1b7e181553ead2de8a0787ec93e6  ./ci/sheet-inputs.cjs
+1345b26fed6e5393b643953f4bb0978d0ddf95c53ee7ecd5a5ff1d008667ed91  ./ci/sheet-inputs.txt
+bb90b4e46afebb7f0c375e27dd81af7130629fed0c6a9400699d1daeb6fc91fa  ./ci/spinner-screens.txt
 ca8e1eeda70557b2c88fd346443086381b6d5e7795f4a693f2607b280cf68e08  ./control/pilot-line-unconditional-run.txt
 f40123f56902155dabb2df9fb856b933640157c49c5d22631d0f736562eda454  ./control/pilot-line-unconditional.txt
 b6e22f4c1237441cff0923c60cb3340b3fdd1796a30f178318cfa5f196774b89  ./fail-first/pages-on-main.txt
 3e2fe1699a60a6cf82d25c6383fe412f40f51ea94216eee5e9e0341a28b68b14  ./fail-first/unit-on-main.txt
 d4d2b79856828683dcfa217e42039fb81c45f137eb6e7957700236131110c5eb  ./local/verification.txt
 d5119257c98ad448d85fb45b13b4aac2800c87b223b32ca399feb194b94f81a8  ./reading.md
+97b57abf8d4801d145e69dea31b257fc6dc88a0406b8c2dc3164b47ab423189a  ./sent-before-press.txt
 564517553305dbe01540e2a846db13c71676eacbf4ef4f2a6a9f7698cb58d498  ./shots/pilot-390-1-start.png
 6de2765526ecd24eb310fdb0d17fa8f4925bc065376bad29b2e6672a0bbf9fd8  ./shots/pilot-390-2-new-screen.png
 6cbf8ab56dbccc57d803642a40f74d2cb86f66dfd5d53f6dc834f623571df7a6  ./shots/pilot-390-3-new-journey.png
@@ -29,4 +40,7 @@ f1de3d1ee812330fde31b213f614ec25d6707cd9a303ed7a2286bcde613dcb84  ./shots/public
 972cc5b34fbe582c43ba5adca9134b95116dec72990c9e5c6b74d19d10cff149  ./shots/public-desktop-3-new-journey.png
 8d8d2564ce80e569c7bf57d0e891e0fa98bd4e62df0464b3598706dbacf7b7a4  ./shots/public-desktop-4-settings.png
 7923c09e52f973fcd9478fd45be5798625d7a04c6cf0e7b72c179e26fdff25e9  ./tools/button-in-view.cjs
+919d792ecbcc027e89da12eced04425998390e7e0c1efaaa7d05ecf13135b067  ./tools/sent-before-press.cjs
 b6b2878764cfe0b3e280181264b1c1bb9bbedb8e719aa9947bb063bb653cd7d0  ./tools/shots.cjs
+33aecde457c8b264e2b3cb6509b7cded021c204685ccba73298d86bb617caf60  ./tools/unshown-path.cjs
+7a241160acc7deaa6899ac70bf4a4bed4acd7a4ce96fcd514d89c73cfa6492c9  ./unshown-path.txt

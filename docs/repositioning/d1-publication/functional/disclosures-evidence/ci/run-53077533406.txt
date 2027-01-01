@@ -1,0 +1,58 @@
+run 53077533406, workflow ci, event pull_request, attempt 1
+head a07810ed491b951473cf5db07e6beb1aa541a646
+status completed, conclusion failure
+started 2027-01-01T02:43:04Z, updated 2027-01-01T02:50:28Z
+https://github.com/aestheticfunction/dspack-studio/actions/runs/53077533406
+
+job 164359335873 protocol-p0: success (2027-01-01T02:43:07Z to 2027-01-01T02:48:49Z)
+  step 1 success: Set up job
+  step 2 success: Run actions/checkout@v4
+  step 3 success: Run pnpm/action-setup@v4
+  step 4 success: Run actions/setup-node@v4
+  step 5 success: Run actions/setup-python@v5
+  step 6 success: Frozen-lockfile install
+  step 7 success: Pinned upstream A2UI and validators (outside the workspace)
+  step 8 success: Conformance against the recorded baseline (reports, never fails the build)
+  step 9 success: S3 transcripts through the official validators (fails on a failed result or control)
+  step 15 success: Post Run actions/setup-python@v5
+  step 16 success: Post Run actions/setup-node@v4
+  step 17 success: Post Run pnpm/action-setup@v4
+  step 18 success: Post Run actions/checkout@v4
+  step 19 success: Complete job
+
+job 164359336111 test: failure (2027-01-01T02:43:07Z to 2027-01-01T02:50:27Z)
+  step 1 success: Set up job
+  step 2 success: Run actions/checkout@v4
+  step 3 success: Run pnpm/action-setup@v4
+  step 4 success: Run actions/setup-node@v4
+  step 5 success: Frozen-lockfile install
+  step 6 success: Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces
+  step 7 success: Contract copies match the authoritative dspack main (sync check)
+  step 8 success: Astryx vocabulary drift check (report-only, local CLI)
+  step 9 success: Unit tests
+  step 10 success: Deploy tool rehearsal (the pilot's configuration against a local stand-in; deploys nothing)
+  step 11 success: Type checks
+  step 12 success: Static export (the deploy artifact)
+  step 13 success: Cache Playwright browsers
+  step 14 success: Install Playwright chromium
+  step 15 success: S3 interop (the independent agent against the local authority)
+  step 16 failure: Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)
+  step 17 skipped: Composer static export (the agent-mode suite's artifact)
+  step 18 skipped: Playwright (composer hosted/demo — Build loop, surface authoring, flows, governance, hygiene)
+  step 19 skipped: Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)
+  step 20 skipped: Composer experimental export (interface blocks; the beta's artifact, never production's)
+  step 21 skipped: Playwright (composer experimental — interface blocks behind the build flag)
+  step 22 skipped: Composer local-only export (the local demonstration's artifact, never deployed)
+  step 23 skipped: Isolation (the local-only artifact carries the connected workspace; the deployable one does not)
+  step 24 skipped: Playwright (the local demonstration — the connected workspace against the local runner)
+  step 25 skipped: Playwright (composer experimental and local-only builds against the real local agent)
+  step 26 success: Upload what the failing page tests wrote
+  step 49 skipped: Post Cache Playwright browsers
+  step 50 skipped: Post Run actions/setup-node@v4
+  step 51 success: Post Run pnpm/action-setup@v4
+  step 52 success: Post Run actions/checkout@v4
+  step 53 success: Complete job
+
+job 164359337966 production-hosted-ai-off: skipped (2027-01-01T02:43:05Z to 2027-01-01T02:43:05Z)
+
+The failed test's page snapshot (artifact playwright-test-results, 5,550 bytes) could not be downloaded: the session's network settings refuse the host. GitHub keeps it until 2027-01-08.

@@ -1,6 +1,6 @@
 # H3: the page says what is saved, what is sent, and to whom
 
-1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). Evidence: [disclosures-evidence/](disclosures-evidence/).
+1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). The first CI run failed on an intermittent test inherited from `main`, since corrected (section 13). **One generation action can be reached without the sending line** (section 12). Evidence: [disclosures-evidence/](disclosures-evidence/).
 
 ## 1. One thing the facts did not hold
 
@@ -57,7 +57,7 @@ Example replay's words are unchanged. The words are in one place, `apps/composer
 
 **Reported, not changed:**
 
-- A notice in `state.tsx`: “This model runs on your machine through the local agent, which isn’t running.” Not so for an address elsewhere, or an Ollama cloud model. The file is outside this change.
+- A notice in `state.tsx` about a local model. Carried forward as a release correction (section 14).
 - **“This device only”** (application bar, project panel, sample card). True of where the project is saved. Beside hosted AI it can be read as “nothing leaves”. The reading asks about it.
 - “Local”, in “Local: *model*” and “Local AI & your own provider”, names the way through the local agent, not where the model runs.
 - Example replay's “nothing leaves this machine”, kept as instructed: true of the request; the visit is measured all the same.
@@ -117,7 +117,7 @@ The reader's page is [disclosures-evidence/reading.md](disclosures-evidence/read
 - No screen reader, no real device and no live site. The screenshots are the built artifact served locally, with `/api/models` answering as each site's Worker does.
 - gstack, pstack and tstack were not read in this session.
 - Nothing at Cloudflare was read or changed. The pilot's settings are as the table of facts gives them (31 December).
-- A refusal code that the page does not know hides the pilot's paragraph, as it already hides the message (`hosted-access.ts`, `SAID`). The only one today is `invalid-request`, which `/api/models` does not give. H4 at `03b52857` adds none; it changes no file that this changes, and a trial merge was clean.
+- A refusal code that the page does not know hides the pilot's paragraph, as it already hides the message (`hosted-access.ts`, `SAID`). The only one today is `invalid-request`, which `/api/models` does not give. H4 at `03b52857` adds none; it changes no file that this changes, and a trial merge was clean. SW-1 (pull request 211, at `9459ea2a`) also changes `workspace-css.ts` and `projects-home.tsx`; a trial merge was clean.
 
 ## 10. For the independent reviewer
 
@@ -132,3 +132,46 @@ python3 -I docs/repositioning/d1-publication/functional/disclosures-evidence/art
 ```
 
 Worth attacking: whether anything else is sent that the words leave out (the e2e test reads one path); whether the local-name comparison could pass a real change; whether “the model there runs on this computer” can still be untrue; and whether a designer reads “This device only” against the words.
+
+## 11. Accepted by the owner, 1 January 2027
+
+The owner accepted, with the authorization for the test correction:
+
+| Accepted | What it is |
+|---|---|
+| The revised disclosure layout | What is sent stands above the button; what the pilot keeps, directly under it (section 6) |
+| The Ollama wording | “If the model there runs on this computer, what you send stays on it.” |
+| The hosted-model fallback | “The hosted model”, where the endpoint names none |
+| The additional privacy corrections | The connect-a-project page's two sentences and the Repository page's one (section 4) |
+
+The acceptance does not name the sentence that kept screens are sent (section 1) or the pilot's sentence about its own record (section 3). They stand as proposed, for independent acceptance.
+
+## 12. Is the sending line read before the generation action?
+
+**From New…, yes.** Before anything is pressed, the line is wholly on screen and above the button in all 24 cases measured: pilot and local model, New screen and New journey, 1440 × 900, 390 × 844 and 390 × 667, with and without the first-run card ([sent-before-press.txt](disclosures-evidence/sent-before-press.txt)). The hosted page tests pass, 27 of 27.
+
+**On one path it is never shown.** On the Build page itself, a ready-made journey outline opens without New…, and **“Create the journey and draft its steps”** sends from there: each step's sentence, which can be edited first, with the design system, and kept screens of the same purpose. Demonstrated: [unshown-path.txt](disclosures-evidence/unshown-path.txt). Drafts made that way then offer “Try again” and “Change it”, which send too. This was missed when the line was placed. **It is not corrected here:** the authorization keeps the application unchanged. A correction would show the same words above that button, in `journeys/outline.tsx`, which SW-1 does not change.
+
+Elsewhere, “Try again” and “Change it” have no line beside them either. They use the model that made the draft, so the line stood before the press that asked for it; an example replay sends nothing. An outline reached through New journey was preceded by the line, unless the model is changed between the two.
+
+## 13. The first CI run, and the one test correction
+
+**Run [53077533406](https://github.com/aestheticfunction/dspack-studio/actions/runs/53077533406), on `a07810ed`, attempt 1: failed.** In the exhibit suite 110 tests passed, 1 failed and 4 were skipped. Every later step was skipped, so **that run never built or page-tested Composer**. `protocol-p0` passed. Kept: [the run](disclosures-evidence/ci/run-53077533406.txt) and [the failed job's log](disclosures-evidence/ci/run-53077533406-job-164359336111.txt).
+
+**The cause is inherited from `main`.** `e2e/usefulness-sheet.spec.ts`, which arrived with the sheet in `b71cdac9` (29 December), read the sheet's message with `getByRole("status")`. Two of the sheet's 24 screens (H0/1/S4 and H1/1/S4) draw a spinner, which has that role ([spinner-screens.txt](disclosures-evidence/ci/spinner-screens.txt)). The order is drawn anew for every sheet, and the spec reads the message on the third screen and on the last: with a spinner screen in either place the locator matches two. By that, one run of the spec fails about 16% of the time (1 − 22/24 × 21/23), and CI runs it twice. The spec, the sheet and the harness are the same on `main`, and no file that had changed here is in the sheet's bundle ([sheet-inputs.txt](disclosures-evidence/ci/sheet-inputs.txt)).
+
+**The correction is to the test alone:** both places now read the status in the sheet's own header. The two expected texts, the timeouts and the absence of retries are unchanged.
+
+| | Result |
+|---|---|
+| `main`'s spec, each of the 24 screens standing third and last | 4 fail, the two spinner screens in both places, with CI's error; 44 pass ([matrix-original.txt](disclosures-evidence/ci/matrix-original.txt)) |
+| The corrected spec, the same 48 orders | 48 pass ([matrix-corrected.txt](disclosures-evidence/ci/matrix-corrected.txt)) |
+| The sheet's message broken six ways: absent or wrong, half done or complete, or not a status | Each fails all 6 of its runs, spinner screens among them ([controls.txt](disclosures-evidence/ci/controls.txt)) |
+| The exhibit suite, and the spec under the redesigned config | 111 pass, 4 skipped; 2 pass |
+
+`forced-order.cjs` beside them sets the order: it runs a copy of the spec in which only the order the page reads is changed, and removes it.
+
+## 14. Carried forward: a release correction in `state.tsx`
+
+The notice shown when a local model is chosen and the agent is not running says: “This model **runs on your machine** through the local agent, which isn’t running.” It is not so for a model at another address, or an Ollama cloud model. **To be corrected before release, together with SW-1**, which changes that file (the line is 1606 on `main` and 1715 on its branch, its words unchanged). Proposed, for redesigned builds only, so that the public site's present artifact stays as it is: “This model is reached through the local agent, which isn’t running.”, with the rest of the notice unchanged. The file is not edited here.
+
