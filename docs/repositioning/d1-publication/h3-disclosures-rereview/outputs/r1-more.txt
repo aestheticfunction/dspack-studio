@@ -1,0 +1,38 @@
+== A folder project, nothing saved, OLLAMA_URL elsewhere
+TRUE    New journey: says the agent's own
+TRUE    New screen: says the agent's own; went to agent's own (another computer)
+TRUE    Try again: says the agent's own; went to agent's own (another computer)
+TRUE    Change it: says the agent's own; went to agent's own (another computer)
+TRUE    Settings (field: http://localhost:11434): no address saved; the agent's own
+== A folder project, an address saved
+TRUE    New journey: says Settings
+TRUE    New screen: says Settings; went to saved, on this computer
+TRUE    Try again: says Settings; went to saved, on this computer
+TRUE    Change it: says Settings; went to saved, on this computer
+TRUE    Settings (field: http://localhost:18435): the address set below
+== A browser project: nothing saved, then typed, then saved while the draft is open
+TRUE    New journey: says the agent's own
+TRUE    New screen: says the agent's own; went to agent's own (another computer)
+TRUE    Try again: says the agent's own; went to agent's own (another computer)
+TRUE    Change it: says the agent's own; went to agent's own (another computer)
+TRUE    Settings (field: http://localhost:11434): no address saved; the agent's own
+TRUE    typed and tested, not saved: Settings still says none is saved
+TRUE    Try again: says the agent's own; went to agent's own (another computer)
+TRUE    Change it: says the agent's own; went to agent's own (another computer)
+TRUE    Settings (field: http://localhost:18435): the address set below
+   (saved now)
+TRUE    Try again: says Settings; went to saved, on this computer
+TRUE    Change it: says Settings; went to saved, on this computer
+== A saved address on another computer, the agent's default local
+TRUE    New journey: says Settings
+TRUE    New screen: says Settings; went to saved, on another computer
+TRUE    Try again: says Settings; went to saved, on another computer
+TRUE    Change it: says Settings; went to saved, on another computer
+TRUE    Settings (field: http://192.0.2.2:18437): the address set below
+== Nothing saved, the agent's default local
+TRUE    New journey: says the agent's own
+TRUE    New screen: says the agent's own; went to localhost:11434
+TRUE    Try again: says the agent's own; went to localhost:11434
+TRUE    Change it: says the agent's own; went to localhost:11434
+TRUE    Settings (field: http://localhost:11434): no address saved; the agent's own
+0 false

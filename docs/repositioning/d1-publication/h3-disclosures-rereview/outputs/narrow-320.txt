@@ -1,0 +1,3 @@
+Ollama, an address saved: words whole true; button 44 px tall, 8 px to spare, can be pressed where it is: true; by keyboard: focus on build-run, 8 px to spare, words whole true; sent before a press: 0
+Ollama, none saved: words whole true; button 44 px tall, -10 px to spare, can be pressed where it is: true; by keyboard: focus on build-run, 1 px to spare, words whole true; sent before a press: 0
+the pilot's hosted model: words whole true; button 44 px tall, -27 px to spare, can be pressed where it is: false; by keyboard: focus on build-run, 1 px to spare, words whole true; sent before a press: 0

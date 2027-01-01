@@ -1,0 +1,20 @@
+8c8
+< import { followSends, followUpModel, followUpTo } from "../disclosure";
+---
+> import { composerCopy, followSends, followUpModel, followUpTo, ollamaSaved } from "../disclosure";
+30c30
+< function claim(own: string, offered: string[], chosen: string, folder: boolean): string {
+---
+> function claim(own: string, offered: string[], chosen: string, folder: boolean, stored: Stored): string {
+33c33
+<   const said = followSends(to, true, providerCopy);
+---
+>   const said = followSends(to, true, (r) => composerCopy(r, ollamaSaved({ ollama: stored.ollama === null ? null : { baseUrl: stored.ollama } }), providerCopy(r)));
+47c47
+<     for (const stored of [{ ollama: "u", openai: "u" }, { ollama: null, openai: "u" }]) {
+---
+>     for (const stored of [{ ollama: "u", openai: "u" }, { ollama: null, openai: "u" }, { ollama: "", openai: "u" }]) {
+51c51
+<       const [is, says] = [route(own, offered, chosen, folder, stored), claim(own, offered, chosen, folder)];
+---
+>       const [is, says] = [route(own, offered, chosen, folder, stored), claim(own, offered, chosen, folder, stored)];

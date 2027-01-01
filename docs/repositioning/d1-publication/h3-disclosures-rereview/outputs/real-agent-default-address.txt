@@ -1,0 +1,83 @@
+
+== no local provider was ever set up in Settings; the model is then chosen in New…'s own menu ==
+   New… offers: Example replay | Local: found-model
+
+TRUE  New screen, Draft it
+   the page says:   To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  Try again on that draft
+   the page says:   Try again and Change it use found-model. To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  Change it on that draft
+   the page says:   Try again and Change it use found-model. To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  A ready-made outline, Create the journey and draft its steps
+   the page says:   To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: false
+
+== Ollama was set up in Settings, at localhost; the model is then chosen in New…'s own menu ==
+   New… offers: Example replay | Local: found-model | Local: home-model
+
+TRUE  New screen, Draft it
+   the page says:   To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  Try again on that draft
+   the page says:   Try again and Change it use found-model. To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  Change it on that draft
+   the page says:   Try again and Change it use found-model. To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  A ready-made outline, Create the journey and draft its steps
+   the page says:   To draft, your request goes through the local agent to the address in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  http://localhost:11434
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: false
+
+== Ollama was set up in Settings with the address left blank (the agent then tries its own); the model is then chosen in New…'s own menu ==
+   New… offers: Example replay | Local: found-model
+
+TRUE  New screen, Draft it
+   the page says:   To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  Try again on that draft
+   the page says:   Try again and Change it use found-model. To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  Change it on that draft
+   the page says:   Try again and Change it use found-model. To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: true
+
+TRUE  A ready-made outline, Create the journey and draft its steps
+   the page says:   To draft, your request goes through the local agent to Ollama at the agent’s own address, which may not be the one in Settings, with your design system’s rules and components, and example screens for the same purpose, including ones you have kept, with their requests. When you change a screen, that screen and the request that made it go too. If the model there runs on this computer, what you send stays on it.
+   Settings shows:  
+   it went to:      http://127.0.0.1:11434 (this computer, :11434), found-model
+   the request was in it: false
+
+every sentence was true

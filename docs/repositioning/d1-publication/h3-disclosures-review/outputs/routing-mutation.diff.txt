@@ -1,0 +1,22 @@
+diff --git a/apps/composer/app/state.tsx b/apps/composer/app/state.tsx
+index d33cbd09..d14cb93d 100644
+--- a/apps/composer/app/state.tsx
++++ b/apps/composer/app/state.tsx
+@@ -1783,7 +1783,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
+         modelRef: input.modelRef,
+         // A configured LOCAL provider (Ollama/OpenAI-compatible) rides along so
+         // the agent runs the request against your own model.
+-        ...(providerConfig ? { provider: providerConfig } : {}),
++        ...(providerConfig && input.modelRef === activeModel ? { provider: providerConfig } : {}),
+         ...(prior ? { conversation: refinementConversation(prior.prompt, prior.progress.surface) } : {}),
+       };
+       // Route by PROVIDER first, so the invariant holds wherever a ref is
+@@ -1855,7 +1855,7 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
+       // in this closure): the Phase C driver sequences on it.
+       return final.outcome === "passed" ? "passed" : "failed";
+     },
+-    [mode, projectPath, buildBusy, buildTurns, contract, profile, providerConfig, agentUp, experimental, exampleProject, activeProjectId],
++    [activeModel, mode, projectPath, buildBusy, buildTurns, contract, profile, providerConfig, agentUp, experimental, exampleProject, activeProjectId],
+   );
+ 
+   /**

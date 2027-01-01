@@ -1,0 +1,28 @@
+TRUE  a draft of hosted-ai, then hosted-ai chosen
+      first press: says the hosted model; went to the hosted model
+      Try again:   says the hosted model; went to the hosted model
+TRUE  a draft of hosted-ai, then ollama:a chosen
+      first press: says the hosted model; went to the hosted model
+      Try again:   says the hosted model; went to the hosted model
+TRUE  a draft of ollama:a, then ollama:a chosen
+      first press: says Ollama at the address in Settings; went to Ollama at the address in Settings, model a
+      Try again:   says Ollama at the address in Settings, a; went to Ollama at the address in Settings, model a
+TRUE  a draft of ollama:a, then hosted-ai chosen
+      first press: says Ollama at the address in Settings; went to Ollama at the address in Settings, model a
+      Try again:   says Ollama at the agent's own address, a; went to Ollama at the agent's own address, model a
+TRUE  a draft of ollama:a, then scripted chosen
+      first press: says Ollama at the address in Settings; went to Ollama at the address in Settings, model a
+      Try again:   says Ollama at the agent's own address, a; went to Ollama at the agent's own address, model a
+TRUE  a draft of ollama:a, then openai:m chosen
+      first press: says Ollama at the address in Settings; went to Ollama at the address in Settings, model a
+      Try again:   says OpenAI-compatible at the address in Settings, m; went to OpenAI-compatible at the address in Settings, model m
+TRUE  a draft of openai:m, then openai:m chosen
+      first press: says OpenAI-compatible at the address in Settings; went to OpenAI-compatible at the address in Settings, model m
+      Try again:   says OpenAI-compatible at the address in Settings, m; went to OpenAI-compatible at the address in Settings, model m
+TRUE  a draft of openai:m, then hosted-ai chosen
+      first press: says OpenAI-compatible at the address in Settings; went to OpenAI-compatible at the address in Settings, model m
+      Try again:   says no model, m; went to no model
+TRUE  a draft of openai:m, then ollama:a chosen
+      first press: says OpenAI-compatible at the address in Settings; went to OpenAI-compatible at the address in Settings, model m
+      Try again:   says Ollama at the address in Settings, a; went to Ollama at the address in Settings, model a
+0 false
