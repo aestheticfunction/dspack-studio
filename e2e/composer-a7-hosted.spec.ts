@@ -654,6 +654,9 @@ for (const version of ["0.9.1", "1.0"]) {
       await again.evaluate((el) => el.scrollIntoView({ block: "end" }));
       expect(await readable(page, "follow-sends")).toBe(true);
       expect(await readable(page, "bw-try-again")).toBe(true);
+      // Where the words leave no room for a stuck bar, on a phone this short or a short window, it stays under the screen.
+      const loose = size.width < 900 || size.height <= 600;
+      expect(await page.getByTestId("bw-keep").evaluate((el) => getComputedStyle(el).position)).toBe(loose ? "static" : "sticky");
       expect(await violations(page, '[data-testid="build-turn-1"] [data-testid="bw-keep"]')).toEqual([]);
 
       await withInspector(page);
@@ -715,4 +718,31 @@ test("H3, control: the default artifact still holds its own words, and none of t
   const all = built("out");
   expect(REPLACED_IN_BOTH.filter((said) => !all.includes(said))).toEqual([]);
   expect(NEW_WORDS.filter((said) => all.includes(said))).toEqual([]);
+});
+
+test("H3: the sending words never leave a narrow window's Keep bar over a focused control", async ({ page }) => {
+  await site(page, answerFor(HAIKU), { reply: passes });
+  await project(page);
+  await ask(page);
+  await expect(page.getByTestId("build-turn-1")).toHaveAttribute("data-state", "passed");
+  const keep = page.getByTestId("bw-keep");
+  const position = () => keep.evaluate((el) => getComputedStyle(el).position);
+  // A tall phone has room: the bar stays stuck, words and buttons in view.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(position).toBe("sticky");
+  await expect(page.getByTestId("bw-try-again")).toBeInViewport({ ratio: 1 });
+  // A tall 320 px screen (400% zoom of 1280 wide) has none.
+  await page.setViewportSize({ width: 320, height: 720 });
+  await expect.poll(position).toBe("static");
+  const controls = page.getByTestId("build-canvas-1").locator("input, textarea, button, [role=radio], [role=checkbox]");
+  expect(await controls.count()).toBeGreaterThan(3);
+  for (const control of await controls.all()) {
+    await control.focus();
+    const seen = await control.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, Math.max(0, Math.min(innerHeight - 1, r.top + r.height / 2)));
+      return !hit?.closest('[data-testid="bw-keep"]');
+    });
+    expect(seen).toBe(true);
+  }
 });

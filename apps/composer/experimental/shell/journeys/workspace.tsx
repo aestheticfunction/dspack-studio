@@ -1141,6 +1141,7 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
           onShowReady={showReady}
           keeping={keeping === draft.id}
           sends={followWords(draft)}
+          narrow={narrow}
           onTryAgain={() => tryAgain(draft)}
           onDiscard={() => discardDraft(draft)}
           onKeep={() => void keep(draft)}

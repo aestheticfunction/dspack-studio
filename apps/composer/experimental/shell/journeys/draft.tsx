@@ -169,6 +169,8 @@ export interface DraftStageProps {
   keeping: boolean;
   /** H3: where Try again (and Change it) send, said above the bar; null where they send nothing. */
   sends: string | null;
+  /** A narrow window, where those words can leave the bar no room to stick. */
+  narrow: boolean;
   onTryAgain: () => void;
   onDiscard: () => void;
   onKeep: () => void;
@@ -200,15 +202,24 @@ export function DraftStage(props: DraftStageProps) {
     const el = keepRef.current;
     const root = document.documentElement;
     if (!el) return;
-    const set = () => root.style.setProperty("--v6-keep-bar", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    const set = () => {
+      root.style.setProperty("--v6-keep-bar", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+      // H3: words and bar over 30% of a narrow window covered focused controls whole (SC 2.4.11), so there the bar stays
+      // under the screen, as on a short window (workspace-css.ts). A toast docked in it does not count.
+      const tallOf = (part: string) => el.querySelector(part)?.getBoundingClientRect().height ?? 0;
+      const words = tallOf(".bw-keep__sends");
+      el.toggleAttribute("data-loose", props.narrow && words > 0 && words + tallOf(".bw-keep-bar") > window.innerHeight * 0.3);
+    };
     set();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
     observer?.observe(el);
+    window.addEventListener("resize", set);
     return () => {
       observer?.disconnect();
+      window.removeEventListener("resize", set);
       root.style.removeProperty("--v6-keep-bar");
     };
-  }, [hasBar]);
+  }, [hasBar, props.narrow]);
   // B4: a toast is said here, in the Keep bar, above its buttons, while the bar is on screen: it covers nothing.
   const dockRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
