@@ -11,11 +11,14 @@
  *   a call      reserved -> settled             the provider's report proves its cost
  *                        -> held                it does not: the reservation stands and all generation stops
  *               held, or reserved past its time -> resolved, only by reconcile()
+ *   a request   asked -> answered               counted to its session, which the stop rule then judges (count)
+ *                     -> uncounted              its count was lost, or its time has passed: all generation stops
  *
+ * What the stop rule or a lost count finds is a finding like any other: only reconcile() clears it, by its name.
  * It stores no address, no request and no answer. A person is a salted digest and the code the operator gave them.
  */
 import { DurableObject } from "cloudflare:workers";
-import { CALLS_PER_MINUTE, DAY_MS, MAX_WINDOW_MS, MODELS, PURPOSES, hostedTarget, hostedWindow, modelFor, purposeFor, uploadedAt } from "./config.mjs";
+import { CALLS_PER_MINUTE, DAY_MS, MAX_WINDOW_MS, MODELS, PURPOSES, STOP_RULE, hostedTarget, hostedWindow, modelFor, purposeFor, uploadedAt } from "./config.mjs";
 import { billed, boundNanos, loggedNanos, priceNanos } from "./cost.mjs";
 
 const SCHEMA = `
@@ -29,6 +32,8 @@ CREATE TABLE IF NOT EXISTS calls (
   input_bound INTEGER, reserved_nanos INTEGER NOT NULL, nanos INTEGER NOT NULL, input_tokens INTEGER, output_tokens INTEGER, served TEXT,
   reserved_at INTEGER NOT NULL, lapses_at INTEGER, done_at INTEGER, checked_at INTEGER, log TEXT);
 CREATE TABLE IF NOT EXISTS findings (key TEXT PRIMARY KEY, nanos INTEGER, log TEXT, day TEXT, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS counts (session INTEGER PRIMARY KEY, requests INTEGER NOT NULL, refused INTEGER NOT NULL, paused INTEGER NOT NULL, met INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS unanswered (id INTEGER PRIMARY KEY AUTOINCREMENT, session INTEGER NOT NULL, due INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS acts (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, act TEXT NOT NULL, detail TEXT NOT NULL);
 CREATE TRIGGER IF NOT EXISTS session_ended_is_final BEFORE UPDATE ON sessions WHEN OLD.state <> 'open' BEGIN SELECT RAISE(ABORT, 'an ended session stays ended'); END;
 CREATE TRIGGER IF NOT EXISTS session_is_kept BEFORE DELETE ON sessions BEGIN SELECT RAISE(ABORT, 'sessions are kept'); END;
@@ -59,6 +64,12 @@ const DEAREST_NANOS = Math.max(...Object.keys(MODELS).map((id) => boundNanos(id,
 /** Holds that are not merely unclear: something happened that the pilot's terms exclude. Clearing one is an explicit act. */
 const BREACHES = ["other-model", "over-bound", "other-billing"];
 const HOLDS = ["provider-error", "timeout", "usage-missing", "model-not-named", ...BREACHES];
+/** The calls one request can make: callModel's own, and its one retry. */
+const CALLS_PER_REQUEST = 2;
+/** The answers the stop rule counts as busy or refused. What is not known is taken for one, as an unclear call is for its whole cost. */
+const REFUSED = ["busy", "rate-limited", "paused", "uncounted"];
+/** The answers it does not count at all: a malformed request, and a budget used up, which is a limit working (P-8). */
+const NOT_COUNTED = ["invalid-request", "session-budget", "participant-budget", "day-budget", "pilot-budget"];
 
 const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 const iso = (ms) => (ms ? new Date(ms).toISOString() : null);
@@ -127,6 +138,7 @@ export class PilotLedger extends DurableObject {
     if (off.length > 0 && this.one("SELECT 1 AS yes FROM sessions WHERE state = 'open' LIMIT 1")) this.shutDown(Math.max(...off.map((v) => v.uploaded ?? now)));
     const counts = off.length === 0 && versions.every((v) => v.uploaded > this.shutdown());
     if (!counts) this.endOpen(now, "switch-off");
+    this.tendCounts(now);
     return { on: off.length === 0, counts, uploaded: own.uploaded };
   }
 
@@ -138,9 +150,9 @@ export class PilotLedger extends DurableObject {
     return Boolean(first) && now >= first + days * DAY_MS;
   }
 
-  /** Whether a call's cost is unknown or disagrees with the gateway's: nothing more is spent until it is settled. */
+  /** Whether a call's cost is unknown or disagrees with the gateway's, or the stop rule or a lost count was found: nothing more is spent until it is settled. */
   stopped(now) {
-    return this.one("SELECT 1 AS yes FROM findings LIMIT 1") !== undefined || this.one("SELECT 1 AS yes FROM calls WHERE state = 'held' OR (state = 'reserved' AND lapses_at <= ?) LIMIT 1", now) !== undefined;
+    return this.uncountable || this.one("SELECT 1 AS yes FROM findings LIMIT 1") !== undefined || this.one("SELECT 1 AS yes FROM calls WHERE state = 'held' OR (state = 'reserved' AND lapses_at <= ?) LIMIT 1", now) !== undefined;
   }
 
   standing(person, now, version) {
@@ -153,18 +165,121 @@ export class PilotLedger extends DurableObject {
     if (this.over(now, session.purpose)) return { refused: "pilot-ended" };
     if (session.state !== "open") return { refused: session.state === "expired" ? "session-expired" : "session-closed" };
     if (session.model !== hostedTarget(this.env).model) return { refused: "unavailable" };
-    if (this.stopped(now)) return { refused: "paused" };
+    if (this.stopped(now)) return { refused: "paused", session };
     return { session };
   }
 
-  // --- For a participant's request ---
-  /** Whether this person may generate now, and until when; decides nothing about money. */
-  async may({ who, version }) {
-    const person = await this.digest(who);
-    return this.atomically((now) => {
-      const { refused, session } = this.standing(person, now, version);
-      return refused ? { refused } : { model: session.model, until: session.expires_at };
+  // --- The stop rule: how each session's requests were answered ---
+  /** A finding about one session, by its person's code. One that stands is not found twice. */
+  find(now, finding, session) {
+    const { code } = this.one("SELECT p.code FROM sessions s JOIN people p ON p.person = s.person WHERE s.id = ?", session);
+    this.sql.exec("INSERT INTO findings (key, at) VALUES (?, ?) ON CONFLICT (key) DO NOTHING", `${finding}:${code}`, now);
+  }
+
+  /**
+   * Counts one answer, and judges the rule by it. A pause counts once for each session: whoever presses again meets the
+   * same one (`atDoor`), and is no new request. One that was already under way is a request all the same.
+   *
+   * The rule pauses pilot sessions alone. A benchmark is counted and shown: a pause halfway would leave a paid stage incomplete.
+   */
+  count(now, session, answer, { atDoor = false } = {}) {
+    const had = this.one("SELECT * FROM counts WHERE session = ?", session) ?? { requests: 0, refused: 0, paused: 0, met: 0 };
+    const again = answer === "paused" && had.paused === 1;
+    if (NOT_COUNTED.includes(answer) || (again && atDoor)) return;
+    const requests = had.requests + 1;
+    const refused = had.refused + (REFUSED.includes(answer) && !again ? 1 : 0);
+    const met = requests >= STOP_RULE.requests && refused * STOP_RULE.oneIn >= requests;
+    this.sql.exec("INSERT OR REPLACE INTO counts (session, requests, refused, paused, met) VALUES (?, ?, ?, ?, ?)", session, requests, refused, answer === "paused" ? 1 : had.paused, met ? 1 : had.met);
+    if (met && this.one("SELECT purpose FROM sessions WHERE id = ?", session).purpose === "pilot") this.find(now, "stop-rule", session);
+  }
+
+  /**
+   * What the counts need to know of the time. A request never counted stops generation: its count was lost, or its
+   * Worker died. A benchmark's is only shown. And once generation goes on, the next pause is another one.
+   *
+   * It runs beside what ends sessions and records a shutdown, so a failure here undoes none of that. It stops generation.
+   */
+  tendCounts(now) {
+    this.uncountable = false;
+    try {
+      for (const { session } of this.all("SELECT DISTINCT u.session FROM unanswered u JOIN sessions s ON s.id = u.session WHERE u.due <= ? AND s.purpose = 'pilot'", now)) this.find(now, "uncounted", session);
+      if (!this.stopped(now)) this.sql.exec("UPDATE counts SET paused = 0 WHERE paused = 1");
+    } catch {
+      this.uncountable = true;
+    }
+  }
+
+  /** Writes what the count needs. Where that fails, the finding says so, and nothing more is generated. */
+  record(session, write) {
+    try {
+      return this.atomically(write);
+    } catch {
+      this.atomically((now) => this.find(now, "uncounted", session));
+    }
+  }
+
+  /** Clears the findings of the counts that are named, of those that stand now. */
+  acceptCounts(now, accept) {
+    const named = this.all("SELECT key FROM findings").filter(({ key }) => accept.includes(key)).map(({ key }) => key.split(":"));
+    const OF = "JOIN sessions s ON s.id = x.session JOIN people p ON p.person = s.person WHERE s.purpose = 'pilot' AND p.code = ?";
+    const clear = (finding, accepted) => {
+      for (const [, code] of named.filter(([name]) => name === finding)) {
+        this.sql.exec("DELETE FROM findings WHERE key = ?", `${finding}:${code}`);
+        this.note(now, "accept", { finding, code, ...accepted(code) });
+      }
+    };
+    // Each that was lost is counted at the worst it can have been. That can itself reach the threshold.
+    clear("uncounted", (code) => {
+      const lost = this.all(`SELECT x.* FROM unanswered x ${OF} AND x.due <= ?`, code, now);
+      for (const { id, session } of lost) {
+        this.sql.exec("DELETE FROM unanswered WHERE id = ?", id);
+        this.count(now, session, "uncounted");
+      }
+      return { lost: lost.length };
     });
+    // The count starts again from zero. What it had come to stays in the operator's acts.
+    clear("stop-rule", (code) => {
+      const over = this.all(`SELECT x.session, x.requests, x.refused FROM counts x ${OF} AND x.met = 1`, code);
+      for (const { session } of over) this.sql.exec("DELETE FROM counts WHERE session = ?", session);
+      return { counts: over };
+    });
+  }
+
+  // --- For a participant's request ---
+  /** Whether this person may generate now, and until when; decides nothing about money. `asking`: for a request, which is counted. */
+  async may({ who, version, asking }) {
+    const person = await this.digest(who);
+    const { refused, session } = this.atomically((now) => this.standing(person, now, version));
+    if (refused === "paused" && asking) this.record(session.id, (now) => this.count(now, session.id, "paused", { atDoor: true }));
+    return refused ? { refused } : { model: session.model, until: session.expires_at, session: session.id };
+  }
+
+  /**
+   * Writes a request down before anything is sent for it, so that one whose count is lost is known. It belongs to the
+   * session it arrived in. Without an id it was not written down, and must not go on.
+   */
+  async asked({ session }) {
+    const id = this.record(session, (now) => {
+      const { model } = this.one("SELECT model FROM sessions WHERE id = ?", session);
+      return this.one("INSERT INTO unanswered (session, due) VALUES (?, ?) RETURNING id", session, now + CALLS_PER_REQUEST * modelFor(model).timeoutMs + LAPSE_GRACE_MS).id;
+    });
+    return { id };
+  }
+
+  /** Counts a request once it has its answer, and once only, however often the Worker says so. */
+  async answered({ id, answer }) {
+    try {
+      this.atomically((now) => {
+        const asked = this.one("DELETE FROM unanswered WHERE id = ? RETURNING session", id);
+        if (asked) this.count(now, asked.session, answer);
+      });
+    } catch {
+      // Nothing of it was written: it is uncounted from now on, and not only when its time has passed.
+      this.atomically((now) => {
+        this.sql.exec("UPDATE unanswered SET due = ? WHERE id = ?", now, id);
+        this.tendCounts(now);
+      });
+    }
   }
 
   /** Reserves the most one call can cost, or says which rule refuses it. Nothing is sent before this returns an id. */
@@ -366,6 +481,8 @@ export class PilotLedger extends DurableObject {
         this.note(now, "accept", { finding: "unrecorded", log: f.log });
         tally.resolved += 1;
       }
+      this.acceptCounts(now, accept);
+      this.tendCounts(now);
       this.setFact("reconciled", String(now));
       const findings = this.all("SELECT key FROM findings ORDER BY key").map((f) => f.key);
       this.note(now, "reconcile", { entries: entries.length, ...tally, findings: findings.length });
@@ -386,7 +503,7 @@ export class PilotLedger extends DurableObject {
         findings: this.all("SELECT key FROM findings ORDER BY key").map((f) => f.key),
         unclear: this.all("SELECT id, why, state, nanos / 1e9 AS usd FROM calls WHERE state = 'held' OR (state = 'reserved' AND lapses_at <= ?)", now),
         unchecked: unchecked.n, logsSince: Math.max(0, since),
-        sessions: this.all("SELECT p.code, s.purpose, s.model, s.state, s.ended_by AS endedBy, s.opened_at AS openedAt, s.expires_at AS expiresAt, s.limit_nanos / 1e9 AS limitUsd, COALESCE((SELECT SUM(nanos) FROM calls WHERE session = s.id), 0) / 1e9 AS usd, (SELECT COUNT(*) FROM calls WHERE session = s.id) AS calls FROM sessions s JOIN people p ON p.person = s.person ORDER BY s.id"),
+        sessions: this.all("SELECT p.code, s.purpose, s.model, s.state, s.ended_by AS endedBy, s.opened_at AS openedAt, s.expires_at AS expiresAt, s.limit_nanos / 1e9 AS limitUsd, COALESCE((SELECT SUM(nanos) FROM calls WHERE session = s.id), 0) / 1e9 AS usd, (SELECT COUNT(*) FROM calls WHERE session = s.id) AS calls, COALESCE(c.requests, 0) AS requests, COALESCE(c.refused, 0) AS refused, COALESCE(c.met, 0) AS stopRule, (SELECT COUNT(*) FROM unanswered WHERE session = s.id AND due <= ?) AS uncounted FROM sessions s JOIN people p ON p.person = s.person LEFT JOIN counts c ON c.session = s.id ORDER BY s.id", now).map((s) => ({ ...s, stopRule: s.stopRule === 1 })),
         spent: Object.fromEntries(Object.entries(PURPOSES).map(([id, p]) => [id, { totalUsd: spend(id), ofUsd: p.total / 1e9, todayUsd: spend(id, "day = ?", utcDay(now)), dayUsd: p.day / 1e9 }])),
         revoked: this.all("SELECT code FROM people WHERE revoked_at IS NOT NULL").map((p) => p.code),
       };

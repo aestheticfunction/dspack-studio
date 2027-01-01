@@ -1,0 +1,38 @@
+The Worker with the count
+  1  a screen                           200 a proposal            provider calls: 1
+  2  a screen                           200 a proposal            provider calls: 1
+  3  prose, twice                       502 provider-unavailable  provider calls: 2
+  4  the model declines                 502 declined              provider calls: 1
+  5  no message in it                   400 invalid-request       provider calls: 0
+  6  a repair                           200 a proposal            provider calls: 1
+     (P2 makes twelve requests, so that the minute's eighteen calls are made)
+  7  one too many this minute           429 rate-limited          provider calls: 0
+  8  pressed again                      429 rate-limited          provider calls: 0
+     ---- A. status: paused false, findings [], P1 {"requests":7,"refused":2,"stopRule":false}
+     (the next minute)
+  9  the connection fails               502 provider-unavailable  provider calls: 1
+ 10  pressed while paused               503 paused                provider calls: 0
+ 11  pressed while paused               503 paused                provider calls: 0
+ 12  pressed while paused               503 paused                provider calls: 0
+     ---- B. status: paused true, findings [], P1 {"requests":9,"refused":3,"stopRule":false}
+     (the operator reconciles; nothing is named)
+ 13  a screen                           200 a proposal            provider calls: 1
+ 14  a screen                           200 a proposal            provider calls: 1
+ 15  a screen                           200 a proposal            provider calls: 1
+ 16  a screen                           200 a proposal            provider calls: 1
+ 17  a screen                           200 a proposal            provider calls: 1
+ 18  a screen                           200 a proposal            provider calls: 1
+ 19  a screen                           200 a proposal            provider calls: 1
+ 20  a screen                           200 a proposal            provider calls: 1
+ 21  a screen                           200 a proposal            provider calls: 1
+     ---- C. status: paused false, findings [], P1 {"requests":18,"refused":3,"stopRule":false}
+ 22  a screen                           200 a proposal            provider calls: 1
+ 23  a screen                           200 a proposal            provider calls: 1
+     ---- D. status: paused true, findings [stop-rule:P1], P1 {"requests":20,"refused":3,"stopRule":true}
+ 24  pressed while paused               503 paused                provider calls: 0
+ 25  pressed while paused               503 paused                provider calls: 0
+     ---- E. status: paused true, findings [stop-rule:P1], P1 {"requests":21,"refused":4,"stopRule":true}
+     (the operator names stop-rule:P1)
+ 26  a screen                           200 a proposal            provider calls: 1
+ 27  a screen                           200 a proposal            provider calls: 1
+     ---- F. status: paused false, findings [], P1 {"requests":2,"refused":0,"stopRule":false}

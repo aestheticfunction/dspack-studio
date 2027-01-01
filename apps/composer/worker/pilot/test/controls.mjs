@@ -2,17 +2,25 @@
 /**
  * The negative controls. Each removes or inverts the one line that enforces a rule, runs the tests named for that rule,
  * and must see an assertion fail. A control that passes means the rule is not tested. Nothing is written to the tree:
- * the change is made to the bundle (harness.mjs, PILOT_CONTROL).
+ * the change is made to the bundle (harness.mjs, PILOT_CONTROL), or to the operator's script as the tests load it.
  *
  *   node apps/composer/worker/pilot/test/controls.mjs [name...]
  */
 import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const COMPOSER = fileURLToPath(new URL("../../../", import.meta.url));
 const R = "worker/pilot/test/pilot.test.mjs";
 const C = "worker/pilot/test/cost.test.mjs";
+const S = "lib/pilot-deploy.test.mjs";
+/** The operator's script is not in the Worker's bundle: its edits are made as the tests load it. */
+const SCRIPT = "pilot-operator.mjs";
 const NEVER = "false && ";
+const BUDGETS = ["session-budget", "participant-budget", "day-budget", "pilot-budget"];
+const listed = (codes) => codes.map((code) => `"${code}"`).join(", ");
 
 /** [name, test file, test name, [file, from, to]...] */
 const CONTROLS = [
@@ -108,19 +116,93 @@ const CONTROLS = [
   ["reconciliation: another model costs what this one would", R, "reconciliation: what is accepted", ["ledger.mjs", "Math.max(most, DEAREST_NANOS)", "most"]],
   ["reconciliation: a call past its bound counts at its bound", R, "reconciliation: what is accepted", ["ledger.mjs", 'hold === "over-bound" ?', "false ?"]],
   ["reconciliation: a session opens over unchecked ones", R, "reconciliation: calls that agree", ["ledger.mjs", 'return { refused: "unreconciled" };', "{}"]],
+  // The stop rule
+  ["stop rule: it applies from the first request on", R, "stop rule: nineteen requests", ["ledger.mjs", "requests >= STOP_RULE.requests && ", ""]],
+  ["stop rule: more than one in ten, and not one in ten", R, "stop rule: the twentieth request", ["ledger.mjs", "refused * STOP_RULE.oneIn >= requests", "refused * STOP_RULE.oneIn > requests"]],
+  ["stop rule: the share is rounded", R, "stop rule: two refused in twenty-one", ["ledger.mjs", "refused * STOP_RULE.oneIn >= requests", "Math.round((refused * 100) / requests) >= 10"]],
+  ["stop rule: it is only shown", R, "stop rule: the twentieth request", ["ledger.mjs", "if (met && this.one(", "if (false && this.one("]],
+  ["stop rule: the status does not say that it applies", R, "stop rule: the twentieth request", ["ledger.mjs", "stopRule: s.stopRule === 1", "stopRule: false"]],
+  ["stop rule: the minute's limit is no refusal", R, "stop rule: a refused request can be", ["ledger.mjs", '"busy", "rate-limited", "paused"', '"busy", "paused"']],
+  ["stop rule: a busy gateway is not busy", R, "stop rule: the gateway's busy answer", ["ledger.mjs", '"busy", "rate-limited", "paused"', '"rate-limited", "paused"']],
+  ["stop rule: a pause is no refusal", R, "stop rule: five presses", ["ledger.mjs", '"busy", "rate-limited", "paused"', '"busy", "rate-limited"']],
+  ["stop rule: every press while paused is a refusal", R, "stop rule: five presses", ["ledger.mjs", 'const again = answer === "paused" && had.paused === 1;', "const again = false;"]],
+  ["stop rule: every press while paused is a request", R, "stop rule: five presses", ["ledger.mjs", " || (again && atDoor)", ""]],
+  ["stop rule: every pause is the first one", R, "stop rule: five presses", ["ledger.mjs", 'if (!this.stopped(now)) this.sql.exec("UPDATE counts SET paused = 0 WHERE paused = 1");', ""]],
+  ["stop rule: loading the page is a request", R, "stop rule: five presses", ["ledger.mjs", 'if (refused === "paused" && asking)', 'if (refused === "paused")']],
+  ...BUDGETS.map((code) => [`stop rule: a ${code} used up is counted`, R, `stop rule, not counted: a ${code}`, ["ledger.mjs", `"invalid-request", ${listed(BUDGETS)}];`, `"invalid-request", ${listed(BUDGETS.filter((c) => c !== code))}];`]]),
+  ["stop rule: a malformed request is counted", R, "stop rule, not counted: whoever", ["ledger.mjs", 'const NOT_COUNTED = ["invalid-request", ', "const NOT_COUNTED = ["]],
+  ["stop rule: whoever's session has ended is counted", R, "stop rule, not counted: whoever", ["ledger.mjs", 'if (refused === "paused" && asking) this.record(session.id, (now) => this.count(now, session.id, "paused", { atDoor: true }));', 'const of = this.one("SELECT id FROM sessions WHERE person = ? ORDER BY id DESC LIMIT 1", person);\n    if (refused && asking && of) this.record(of.id, (now) => this.count(now, of.id, refused, { atDoor: true }));']],
+  ["stop rule: every call is a request", R, "stop rule: a parse retry", ["ledger.mjs", "      return { settled: true };", '      this.count(now, call.session, "made");\n      return { settled: true };']],
+  ["stop rule: counted from what was read before", R, "stop rule, at once: ten", ["ledger.mjs", 'const had = this.one("SELECT * FROM counts', 'const had = (this.before ??= {})[session] ??= this.one("SELECT * FROM counts']],
+  ["stop rule: each crossing is another finding", R, "stop rule, at once: two", ["ledger.mjs", 'ON CONFLICT (key) DO NOTHING", `${finding}:${code}`', 'ON CONFLICT (key) DO NOTHING", `${finding}:${code}:${crypto.randomUUID()}`']],
+  ["stop rule: a benchmark is paused too", R, "stop rule: a benchmark session", ["ledger.mjs", '.purpose === "pilot") this.find(', ".purpose) this.find("]],
+  ["stop rule: reconciling clears it unnamed", R, "stop rule: only the operator resumes", ["ledger.mjs", ".filter(({ key }) => accept.includes(key)).map(", ".map("]],
+  ["stop rule: any name clears it", R, "stop rule: only the operator resumes", ["ledger.mjs", ".filter(({ key }) => accept.includes(key)).map(", ".filter(() => accept.length > 0).map("]],
+  ["stop rule: once accepted, the old count goes on", R, "stop rule: only the operator resumes", ["ledger.mjs", 'for (const { session } of over) this.sql.exec("DELETE FROM counts WHERE session = ?", session);', ""]],
+  ["stop rule: closing clears it", R, "stop rule: closing does not", ["ledger.mjs", '      const open = this.all("SELECT p.code, s.person', '      this.sql.exec("DELETE FROM findings WHERE key LIKE \'stop-rule:%\'");\n      const open = this.all("SELECT p.code, s.person']],
+  ["stop rule: a session opens all the same", R, "stop rule: closing does not", ["ledger.mjs", '      if (this.stopped(now)) return { refused: "paused" };\n', ""]],
+  ["stop rule: the counts are kept in memory", R, "stop rule, kept: the counts", ["ledger.mjs", "    this.sql.exec(SCHEMA);", '    this.sql.exec(SCHEMA);\n    this.sql.exec("DELETE FROM counts");']],
+  ["stop rule: the finding is kept in memory", R, "stop rule, kept: a version without", ["ledger.mjs", "    this.sql.exec(SCHEMA);", '    this.sql.exec(SCHEMA);\n    this.sql.exec("DELETE FROM findings");']],
+  ["stop rule: a request belongs to the session open when it is answered", R, "stop rule: a request belongs", ["ledger.mjs", "if (asked) this.count(now, asked.session, answer);", 'if (asked) this.count(now, this.one("SELECT MAX(id) AS id FROM sessions").id, answer);']],
+  ["stop rule: what was under way at the pause is not counted", R, "stop rule: requests under way", ["ledger.mjs", " || (again && atDoor)", " || again"]],
+  ["stop rule: what was under way at the pause makes its second call", R, "stop rule: requests under way", ["ledger.mjs", "      if (refused) return { refused };\n      if (model", '      if (refused && refused !== "paused") return { refused };\n      if (model']],
+  ["stop rule: the person is told of a cost that is being checked", R, "stop rule: what the person reads", ["refusals.mjs", "while earlier requests are checked", "while the cost of an earlier request is checked"]],
+  // A count that is lost
+  ["count lost: after a failed write, the next request is let through", R, "count lost: a count that cannot be written", ["ledger.mjs", '        this.sql.exec("UPDATE unanswered SET due = ? WHERE id = ?", now, id);\n        this.tendCounts(now);\n', ""]],
+  ["count lost: the failed write is the person's answer", R, "count lost: one that does not reach", ["worker.mjs", "    untold.add(counted);", '    untold.add(counted);\n    throw new Error("not counted");']],
+  ["count lost: the Worker that could not tell goes on", R, "count lost: one that does not reach", ["worker.mjs", 'if (untold.size > 0) return refused("paused");', ""]],
+  ["count lost: a request never counted is never found", R, "count lost: one that does not reach", ["ledger.mjs", "WHERE u.due <= ? AND", "WHERE u.due <= ? - 1e12 AND"]],
+  ["count lost: it is found only when somebody asks", R, "count lost: with nobody asking", ["ledger.mjs", "this.atomically((now) => this.tend(now));\n    await this.watch();", "await this.watch();"]],
+  ["count lost: told twice, it is counted twice", R, "count lost: one that the ledger wrote", ["ledger.mjs", "if (asked) this.count(now, asked.session, answer);", 'this.count(now, (asked ?? this.one("SELECT MAX(id) AS session FROM sessions")).session, answer);']],
+  ["count lost: a request goes on without being written down", R, "count lost: a request that cannot be written", ["worker.mjs", '  if (!id) return refused("paused");\n', ""], ["ledger.mjs", '      this.atomically((now) => this.find(now, "uncounted", session));', ""]],
+  ["count lost: one that could not be written down is not shown", R, "count lost: a request that cannot be written", ["ledger.mjs", '      this.atomically((now) => this.find(now, "uncounted", session));', ""]],
+  ["count lost: what is not known was no refusal", R, "count lost: a count that cannot be written", ["ledger.mjs", '"paused", "uncounted"];', '"paused"];']],
+  ["count lost: naming it does not settle it", R, "count lost: a count that cannot be written", ["ledger.mjs", '        this.sql.exec("DELETE FROM unanswered WHERE id = ?", id);\n', ""]],
+  ["count lost: a name given in advance clears what comes of it", R, "count lost: what was lost can reach", ["ledger.mjs", 'this.all("SELECT key FROM findings").filter(({ key }) => accept.includes(key)).map(({ key }) => key.split(":"))', 'accept.map((key) => key.split(":"))']],
+  ["count lost: a benchmark is paused by it", R, "count lost: in a benchmark", ["ledger.mjs", "WHERE u.due <= ? AND s.purpose = 'pilot'\", now)", "WHERE u.due <= ?\", now)"]],
+  ["count lost: a benchmark's is not shown", R, "count lost: in a benchmark", ["ledger.mjs", "(SELECT COUNT(*) FROM unanswered WHERE session = s.id AND due <= ?) AS uncounted", "(SELECT 0 WHERE ? > 0) AS uncounted"]],
+  ["count lost: a ledger that cannot keep its counts goes on", R, "count lost: a ledger that cannot keep", ["ledger.mjs", "return this.uncountable || this.one(", "return this.one("]],
+  ["count lost: it takes the shutdown with it", R, "count lost: a ledger that cannot keep", ["ledger.mjs", "      this.uncountable = true;", '      this.uncountable = true;\n      throw new Error("the counts cannot be kept");']],
+  // The operator's watch
+  ["watch: a Worker that does not count yet is taken for one that does", S, "watch: a Worker that does not count", [SCRIPT, 's.requests === undefined ? "this', 'false ? "this']],
+  ["watch: it reads once a minute", S, "watch: reads the status", [SCRIPT, "WATCH_EVERY_MS = 15_000", "WATCH_EVERY_MS = 60_000"]],
+  ["watch: a pause is not said", S, "watch: reads the status", [SCRIPT, "if (now !== pause && paused) {", "if (false) {"]],
+  ["watch: a pause is said at every reading", S, "watch: reads the status", [SCRIPT, "if (now !== pause && paused) {", "if (paused) {"]],
+  ["watch: a status that cannot be read is not said", S, "watch: reads the status", [SCRIPT, "      alarm(`THE STATUS", "      void (`THE STATUS"]],
+  ["watch: a status that cannot be read ends it", S, "watch: reads the status", [SCRIPT, '      pause = "";\n', "      throw error;\n"]],
+  ["watch: after one, a pause that still stands is not said", S, "watch: reads the status", [SCRIPT, '      pause = "";\n', ""]],
+  ["watch: it signs in once, and never again", S, "watch: reads the status", [SCRIPT, "{ token: accessToken(), signal:", "{ signal:"]],
+  ["watch: it waits for a status for ever", S, "watch: a pilot that is paused", [SCRIPT, ", signal: AbortSignal.timeout(every) }", " }"]],
+  ["watch: it resumes what it sees paused", S, "watch: a pilot that is paused", [SCRIPT, "read: () => ask(\"status\", {}, {", "read: () => ask(\"reconcile\", { entries: [], accept: [\"stop-rule:P1\"] }).then(() => 0, () => 0) && ask(\"status\", {}, {"]],
   // What is kept
+  ["privacy: each request and its time are kept", R, "no address, request or answer", ["ledger.mjs", '"DELETE FROM unanswered WHERE id = ? RETURNING session"', '"SELECT session FROM unanswered WHERE id = ?"']],
   ["privacy: the address is stored", R, "no address, request or answer", ["ledger.mjs", 'this.note(now, "open", { code,', 'this.note(now, "open", { who, code,']],
   ["privacy: a request is logged", R, "no address, request or answer", ["worker.mjs", "  const ai = meteredAi(env, { who, ...target });", "  const ai = meteredAi(env, { who, ...target });\n  console.log(JSON.stringify(read.request));"]],
   ["isolation: the shared gateway is allowed", C, "never the shared gateway", ["config.mjs", 'Object.freeze(["composer-pilot-a"])', 'Object.freeze(["composer-pilot-a", "ds-ai-gateway"])']],
 ];
 
+/** A configuration, outside the tree, whose one plugin makes the script's edits. */
+const loading = (edits) => `export default { root: ${JSON.stringify(COMPOSER)}, plugins: [{ name: "edits", enforce: "pre", transform(code, id) {
+  if (!id.split("?")[0].endsWith("/${SCRIPT}")) return;
+  for (const [, from, to] of ${JSON.stringify(edits)}) {
+    if (code.split(from).length !== 2) throw new Error("an edit must match once: " + from);
+    code = code.replace(from, () => to);
+  }
+  return { code, map: null };
+} }] };`;
+
 function run([name, file, test, ...edits]) {
   return new Promise((resolve) => {
-    const child = spawn("npx", ["vitest", "run", file, "-t", test, "--reporter=verbose"], { cwd: COMPOSER, env: { ...process.env, PILOT_CONTROL: JSON.stringify(edits), NO_COLOR: "1" } });
+    const script = edits.filter(([at]) => at === SCRIPT);
+    const dir = mkdtempSync(join(tmpdir(), "control-"));
+    if (script.length > 0) writeFileSync(join(dir, "vitest.config.mjs"), loading(script));
+    const config = script.length > 0 ? ["--config", join(dir, "vitest.config.mjs")] : [];
+    const child = spawn("npx", ["vitest", "run", file, "-t", test, "--reporter=verbose", ...config], { cwd: COMPOSER, env: { ...process.env, PILOT_CONTROL: JSON.stringify(edits.filter(([at]) => at !== SCRIPT)), NO_COLOR: "1" } });
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));
     child.on("close", (code) => {
+      rmSync(dir, { recursive: true, force: true });
       const failure = out.match(/^(AssertionError|Error|TypeError): .*$/m)?.[0] ?? "";
       // Failing for its own reason: an assertion, never an edit that did not apply or a file that did not build.
       const caught = code !== 0 && failure.startsWith("AssertionError") && !/must match once|does not contain|Build failed/.test(out);
