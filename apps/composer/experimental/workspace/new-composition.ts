@@ -11,7 +11,7 @@
  */
 import { createLibrary, versionKey, type CompositionDefinition } from "@dspack-studio/composer-core/compositions";
 import { wireframeFallbackNames } from "./registries";
-import { exampleId, staleDrafts } from "./authoring";
+import { exampleId, kept, staleDrafts, wroteRecord } from "./authoring";
 import { draftsToStore, takenIds, validated, type Binding, type LoadedLibrary } from "./runtime";
 import { writeRecord, type KeyValueStore } from "./storage";
 import { contractNames, paletteFor, type PaletteId } from "./template-editing";
@@ -123,10 +123,11 @@ export async function createComposition(
   const stale = staleDrafts(loaded, draftsToStore(loaded, drafts), store);
   if (stale) return { ok: false, reason: `${stale}. No composition was made` };
   const written = writeRecord("drafts", { drafts: draftsToStore(loaded, drafts).map((d) => structuredClone(d)) }, store);
+  const now = wroteRecord(loaded, "drafts", written, store);
   const origin = new Map(loaded.origin).set(versionKey(composition.id, composition.version), "device");
   return {
     ok: true,
-    loaded: { ...loaded, library, origin, stored: { ...loaded.stored, drafts } },
+    loaded: kept({ ...now, library, origin, stored: { ...now.stored, drafts } }, store),
     id: composition.id,
     ...(written.ok ? {} : { warning: `The new composition is kept for this session only: ${written.reason}.` }),
   };

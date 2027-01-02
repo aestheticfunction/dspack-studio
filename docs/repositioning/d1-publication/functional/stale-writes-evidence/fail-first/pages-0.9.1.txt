@@ -1,0 +1,684 @@
+
+Running 31 tests using 4 workers
+
+  ✘   2 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 rename: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive (3.6s)
+  ✘   1 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 duplicate: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive (3.8s)
+  ✘   3 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 open: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive (4.0s)
+  ✘   4 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 create: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive (4.1s)
+  ✘   5 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 remove: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive (4.1s)
+  ✘   8 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:129:3 › SW-1: the list of projects › L3: an entry this build does not recognize survives every change of the list, as it was (3.9s)
+  ✘   6 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:102:3 › SW-1: the list of projects › L2: two tabs make a project at the same moment: both are in the list (10.1s)
+  ✘   9 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:164:3 › SW-1: the list of projects › L4: a list that cannot be written is said: nothing is said to be made, renamed, duplicated or removed (7.2s)
+  ✘  11 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:213:5 › SW-1: the list of projects › L6, a browser that has none: projects are made, opened, renamed, duplicated and removed; a change lost at the same moment is said (8.7s)
+  ✓   7 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:117:3 › SW-1: the list of projects › L2, over and over: two tabs rename, as fast as they can, and no change is lost (19.1s)
+  ✘  12 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:213:5 › SW-1: the list of projects › L6, a browser that refuses them: projects are made, opened, renamed, duplicated and removed; a change lost at the same moment is said (8.8s)
+  ✘  10 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:196:3 › SW-1: the list of projects › L5: a project renamed, or removed, in another tab is not renamed from a page that is out of date (18.3s)
+  ✘  15 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:282:3 › SW-1: two tabs save at the same moment › M1, compositions: a different draft edited in each: one change is kept, and the tab whose change was not says so (8.7s)
+  ✘  13 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:261:3 › SW-1: two tabs save at the same moment › M1, journeys: one change is kept, the tab whose change was not says so, and its next edit is refused (11.1s)
+  ✘  16 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:303:3 › SW-1: two tabs save at the same moment › M2: a draft approved in one tab and edited in the other: the approval stands, and the edit is not left looking saved (9.2s)
+  ✘  17 [v0.9.1] › e2e/composer-stale-writes.spec.ts:42:3 › SW-1: another tab's saved work is never put back › S1: a different composition edited in each tab: the second is refused, and the first tab's work is intact (9.1s)
+  ✘  18 [v0.9.1] › e2e/composer-stale-writes.spec.ts:76:3 › SW-1: another tab's saved work is never put back › S2: one draft in both tabs; one approves it, the other edits late: refused, and no draft beside the approved version (9.0s)
+  ✘  19 [v0.9.1] › e2e/composer-stale-writes.spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not move (7.6s)
+  ✘  14 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:245:3 › SW-1: the list of projects › L7: the list's lock is never given: the page says that nothing was made, and is not left waiting (21.8s)
+  ✘  20 [v0.9.1] › e2e/composer-stale-writes.spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: each is refused, and never said to be kept (8.9s)
+  ✘  21 [v0.9.1] › e2e/composer-stale-writes.spec.ts:173:3 › SW-1: another tab's saved work is never put back › S4, into a journey that changed in another tab: a draft is not said to be in it (8.7s)
+  ✘  23 [v0.9.1] › e2e/composer-stale-writes.spec.ts:259:3 › SW-1: another tab's saved work is never put back › S5, a block: a draft made from a block in a tab that is out of date is refused (8.6s)
+  ✘  22 [v0.9.1] › e2e/composer-stale-writes.spec.ts:200:3 › SW-1: another tab's saved work is never put back › S5: every action on compositions, one after another, from a tab that is out of date (10.0s)
+  ✓  27 [v0.9.1] › e2e/composer-stale-writes.spec.ts:390:3 › SW-1: one tab is never refused (controls: these passed before too) › C1: one tab, two compositions, edits to each (CS5), while a second tab only looks (5.9s)
+  ✘  25 [v0.9.1] › e2e/composer-stale-writes.spec.ts:301:3 › SW-1: another tab's saved work is never put back › S7: a project removed in one tab, then an edit of each kind in the other: refused, and no record is left behind (8.5s)
+  ✘  24 [v0.9.1] › e2e/composer-stale-writes.spec.ts:275:3 › SW-1: another tab's saved work is never put back › S6: the Sample: a version approved in one tab survives a packaged draft discarded in the other (9.2s)
+  ✓  29 [v0.9.1] › e2e/composer-stale-writes.spec.ts:438:3 › SW-1: one tab is never refused (controls: these passed before too) › C3: one tab, fast edits to journeys, all stored, in order (2.1s)
+  ✓  30 [v0.9.1] › e2e/composer-stale-writes.spec.ts:454:3 › SW-1: one tab is never refused (controls: these passed before too) › C4: a page whose own write failed is not told that another tab changed something, and saves again when it can (3.3s)
+  ✓  28 [v0.9.1] › e2e/composer-stale-writes.spec.ts:410:3 › SW-1: one tab is never refused (controls: these passed before too) › C2: one tab, edits made faster than they are stored (CS4), and a new composition begun before the last is stored (4.6s)
+  ✓  31 [v0.9.1] › e2e/composer-stale-writes.spec.ts:494:3 › SW-1: one tab is never refused (controls: these passed before too) › C5: a screen converted in Build, then the draft edited in Compositions, in the same tab (3.6s)
+  ✘  26 [v0.9.1] › e2e/composer-stale-writes.spec.ts:338:3 › SW-1: another tab's saved work is never put back › S8: the Back button: a page the browser had kept is out of date, and its edit is refused (35.9s)
+
+
+  1) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 create: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+
+    Error: nothing writes the list while another tab holds its lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"0af9c1da-a297-4506-9ec5-4457855d88f2\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036386,\"updatedAt\":1798774036386,\"lastOpenedAt\":1798774036387},{\"id\":\"2082d595-95f8-4b81-bc20-16f639a32a97\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035880,\"updatedAt\":1798774035880,\"lastOpenedAt\":1798774035880},{\"id\":\"b6ca66f7-9d90-4280-8aae-9ed0c716394e\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035182,\"updatedAt\":1798774035182,\"lastOpenedAt\":1798774035183}]"
+    Received: "[{\"id\":\"a396b58d-6711-4985-9450-5cbf41ddeea6\",\"name\":\"Made in this tab\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774037346,\"updatedAt\":1798774037346,\"lastOpenedAt\":1798774037346},{\"id\":\"0af9c1da-a297-4506-9ec5-4457855d88f2\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036386,\"updatedAt\":1798774036386,\"lastOpenedAt\":1798774037272},{\"id\":\"2082d595-95f8-4b81-bc20-16f639a32a97\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035880,\"updatedAt\":1798774035880,\"lastOpenedAt\":1798774035880},{\"id\":\"b6ca66f7-9d90-4280-8aae-9ed0c716394e\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035182,\"updatedAt\":1798774035182,\"lastOpenedAt\":1798774035183}]"
+
+      85 |       if (what === "remove") await remove(page, two);
+      86 |       await page.waitForTimeout(400);
+    > 87 |       expect(await page.evaluate((k) => localStorage.getItem(k), PROJECTS_KEY), "nothing writes the list while another tab holds its lock").toBe(before);
+         |                                                                                                                                             ^
+      88 |       // The other tab writes, and keeps the lock a little longer, as every holder in this build does (web-locks.ts). Let go at
+      89 |       // once, this test lost that tab's project once in some dozens of runs: what the record's section 5 measures.
+      90 |       await addElsewhere(third, "Made in the other tab");
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:87:141
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-ae8cb--both-tabs-projects-survive-v0-9-1/error-context.md
+
+  2) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 rename: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+
+    Error: nothing writes the list while another tab holds its lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"a60d5275-37bb-4aa9-b387-e608bdea92ae\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036326,\"updatedAt\":1798774036326,\"lastOpenedAt\":1798774036327},{\"id\":\"4d42f079-cb2e-4184-afe0-1c1e5cfec7b4\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035836,\"updatedAt\":1798774035836,\"lastOpenedAt\":1798774035836},{\"id\":\"860e2f85-8411-4195-8370-ca398754d64a\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035168,\"updatedAt\":1798774035168,\"lastOpenedAt\":1798774035169}]"
+    Received: "[{\"id\":\"a60d5275-37bb-4aa9-b387-e608bdea92ae\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036326,\"updatedAt\":1798774036326,\"lastOpenedAt\":1798774037240},{\"id\":\"4d42f079-cb2e-4184-afe0-1c1e5cfec7b4\",\"name\":\"Two, renamed\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035836,\"updatedAt\":1798774037005,\"lastOpenedAt\":1798774035836},{\"id\":\"860e2f85-8411-4195-8370-ca398754d64a\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035168,\"updatedAt\":1798774035168,\"lastOpenedAt\":1798774035169}]"
+
+      85 |       if (what === "remove") await remove(page, two);
+      86 |       await page.waitForTimeout(400);
+    > 87 |       expect(await page.evaluate((k) => localStorage.getItem(k), PROJECTS_KEY), "nothing writes the list while another tab holds its lock").toBe(before);
+         |                                                                                                                                             ^
+      88 |       // The other tab writes, and keeps the lock a little longer, as every holder in this build does (web-locks.ts). Let go at
+      89 |       // once, this test lost that tab's project once in some dozens of runs: what the record's section 5 measures.
+      90 |       await addElsewhere(third, "Made in the other tab");
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:87:141
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-a20d6--both-tabs-projects-survive-v0-9-1/error-context.md
+
+  3) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 open: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+
+    Error: nothing writes the list while another tab holds its lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"9b73550f-45b2-45ec-a5f4-7e37ff9453df\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036366,\"updatedAt\":1798774036366,\"lastOpenedAt\":1798774036366},{\"id\":\"bc1092cf-3c14-4629-aa9a-d4231c41e2fb\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035868,\"updatedAt\":1798774035868,\"lastOpenedAt\":1798774035868},{\"id\":\"d3b96e76-991d-4626-bf0a-5a95f49beaf4\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035203,\"updatedAt\":1798774035203,\"lastOpenedAt\":1798774035203}]"
+    Received: "[{\"id\":\"9b73550f-45b2-45ec-a5f4-7e37ff9453df\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036366,\"updatedAt\":1798774036366,\"lastOpenedAt\":1798774036366},{\"id\":\"bc1092cf-3c14-4629-aa9a-d4231c41e2fb\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035868,\"updatedAt\":1798774035868,\"lastOpenedAt\":1798774037248},{\"id\":\"d3b96e76-991d-4626-bf0a-5a95f49beaf4\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035203,\"updatedAt\":1798774035203,\"lastOpenedAt\":1798774035203}]"
+
+      85 |       if (what === "remove") await remove(page, two);
+      86 |       await page.waitForTimeout(400);
+    > 87 |       expect(await page.evaluate((k) => localStorage.getItem(k), PROJECTS_KEY), "nothing writes the list while another tab holds its lock").toBe(before);
+         |                                                                                                                                             ^
+      88 |       // The other tab writes, and keeps the lock a little longer, as every holder in this build does (web-locks.ts). Let go at
+      89 |       // once, this test lost that tab's project once in some dozens of runs: what the record's section 5 measures.
+      90 |       await addElsewhere(third, "Made in the other tab");
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:87:141
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-03c6b--both-tabs-projects-survive-v0-9-1/error-context.md
+
+  4) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 duplicate: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+
+    Error: nothing writes the list while another tab holds its lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"67b8cd3e-0f98-45c8-b272-ab691e5b906a\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036438,\"updatedAt\":1798774036438,\"lastOpenedAt\":1798774036438},{\"id\":\"ae91bade-76b2-4285-a375-5aab43dfa2eb\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035903,\"updatedAt\":1798774035903,\"lastOpenedAt\":1798774035905},{\"id\":\"5282d85f-92a3-4ad8-8d4f-a767c1ecb959\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035184,\"updatedAt\":1798774035184,\"lastOpenedAt\":1798774035185}]"
+    Received: "[{\"id\":\"266200c1-0e55-4d07-8e1b-8aed312d69f2\",\"name\":\"Two copy\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774037310,\"updatedAt\":1798774037310,\"lastOpenedAt\":1798774037310},{\"id\":\"67b8cd3e-0f98-45c8-b272-ab691e5b906a\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774036438,\"updatedAt\":1798774036438,\"lastOpenedAt\":1798774037265},{\"id\":\"ae91bade-76b2-4285-a375-5aab43dfa2eb\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035903,\"updatedAt\":1798774035903,\"lastOpenedAt\":1798774035905},{\"id\":\"5282d85f-92a3-4ad8-8d4f-a767c1ecb959\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774035184,\"updatedAt\":1798774035184,\"lastOpenedAt\":1798774035185}]"
+
+      85 |       if (what === "remove") await remove(page, two);
+      86 |       await page.waitForTimeout(400);
+    > 87 |       expect(await page.evaluate((k) => localStorage.getItem(k), PROJECTS_KEY), "nothing writes the list while another tab holds its lock").toBe(before);
+         |                                                                                                                                             ^
+      88 |       // The other tab writes, and keeps the lock a little longer, as every holder in this build does (web-locks.ts). Let go at
+      89 |       // once, this test lost that tab's project once in some dozens of runs: what the record's section 5 measures.
+      90 |       await addElsewhere(third, "Made in the other tab");
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:87:141
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-16d29--both-tabs-projects-survive-v0-9-1/error-context.md
+
+  5) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 remove: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+
+    Error: nothing writes the list while another tab holds its lock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[{\"id\":\"2deec116-eaf9-4324-963d-a810d15e7a4f\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774040604,\"updatedAt\":1798774040604,\"lastOpenedAt\":1798774040604},{\"id\":\"c1b33f0e-faf8-4187-8285-49b2d1cd789b\",\"name\":\"Two\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774040088,\"updatedAt\":1798774040088,\"lastOpenedAt\":1798774040088},{\"id\":\"54dbd3fd-9419-4507-b984-49fcb3d0f332\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774039384,\"updatedAt\":1798774039384,\"lastOpenedAt\":1798774039385}]"
+    Received: "[{\"id\":\"2deec116-eaf9-4324-963d-a810d15e7a4f\",\"name\":\"Three\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774040604,\"updatedAt\":1798774040604,\"lastOpenedAt\":1798774041469},{\"id\":\"54dbd3fd-9419-4507-b984-49fcb3d0f332\",\"name\":\"One\",\"description\":\"\",\"source\":{\"kind\":\"reference\",\"referenceId\":\"shadcn\"},\"createdAt\":1798774039384,\"updatedAt\":1798774039384,\"lastOpenedAt\":1798774039385}]"
+
+      85 |       if (what === "remove") await remove(page, two);
+      86 |       await page.waitForTimeout(400);
+    > 87 |       expect(await page.evaluate((k) => localStorage.getItem(k), PROJECTS_KEY), "nothing writes the list while another tab holds its lock").toBe(before);
+         |                                                                                                                                             ^
+      88 |       // The other tab writes, and keeps the lock a little longer, as every holder in this build does (web-locks.ts). Let go at
+      89 |       // once, this test lost that tab's project once in some dozens of runs: what the record's section 5 measures.
+      90 |       await addElsewhere(third, "Made in the other tab");
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:87:141
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-11959--both-tabs-projects-survive-v0-9-1/error-context.md
+
+  6) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:102:3 › SW-1: the list of projects › L2: two tabs make a project at the same moment: both are in the list 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+    -   "Made in tab A",
+        "Made in tab B",
+        "One",
+        "Three",
+        "Two",
+      ]
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      110 |       await page.waitForTimeout(500);
+      111 |     });
+    > 112 |     await expect.poll(async () => (await names(page)).sort()).toEqual(["Made in tab A", "Made in tab B", "One", "Three", "Two"]);
+          |                                                               ^
+      113 |     for (const p of [page, b]) await expect(p.getByTestId("build-frame")).toBeVisible();
+      114 |     await listIdle(page);
+      115 |   });
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:112:63
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-01821-moment-both-are-in-the-list-v0-9-1/error-context.md
+
+  7) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:129:3 › SW-1: the list of projects › L3: an entry this build does not recognize survives every change of the list, as it was 
+
+    Error: an opening (the reload): the entry is as it was
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"id": "from-a-later-build", "members": ["a", "b"], "name": "From a later build", "source": {"kind": "shared", "where": "elsewhere"}}
+    Received: undefined
+
+      143 |     const survives = async (what: string) => {
+      144 |       const all = await list(page);
+    > 145 |       expect(all.find((p) => p.id === strange.id), `${what}: the entry is as it was`).toEqual(strange);
+          |                                                                                       ^
+      146 |       expect(all.find((p) => p.id === extra)?.fromALaterBuild, `${what}: so is what another entry holds beside what this build knows`).toEqual({ kept: true });
+      147 |     };
+      148 |     await toProjects(page);
+        at survives (/home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:145:87)
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:149:5
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-d10b6-hange-of-the-list-as-it-was-v0-9-1/error-context.md
+
+  8) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:164:3 › SW-1: the list of projects › L4: a list that cannot be written is said: nothing is said to be made, renamed, duplicated or removed 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /“Not made” was not created/
+    Received string:  " | That project could not be found. Dismiss"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      176 |     await page.evaluate(() => void ((window as unknown as { __full?: boolean }).__full = true));
+      177 |     await create(page, "Not made");
+    > 178 |     await expect.poll(() => said(page)).toMatch(/“Not made” was not created/);
+          |                                         ^
+      179 |     await unchanged();
+      180 |     await expect(page.getByTestId("projects-home")).toBeVisible();
+      181 |     await rename(page, two, "Not renamed");
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:178:41
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-c0c65-named-duplicated-or-removed-v0-9-1/error-context.md
+
+  9) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:196:3 › SW-1: the list of projects › L5: a project renamed, or removed, in another tab is not renamed from a page that is out of date 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /“One” was not renamed: .*changed in another tab or window.*Reload the page/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:206:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-d1f7f--a-page-that-is-out-of-date-v0-9-1/error-context.md
+
+  10) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:213:5 › SW-1: the list of projects › L6, a browser that has none: projects are made, opened, renamed, duplicated and removed; a change lost at the same moment is said 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /at the same moment.*may not be (kept|saved)|at the same moment.*not in the list/
+    Received string:  "Opened “Made in tab A” Project details | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      238 |       await expect.poll(() => names(page)).toContain("Made in tab B");
+      239 |       expect(await names(page), "tab B's list, written from before tab A's").not.toContain("Made in tab A");
+    > 240 |       await expect.poll(() => said(page)).toMatch(SAME_MOMENT);
+          |                                           ^
+      241 |       expect(await said(b)).not.toMatch(SAME_MOMENT);
+      242 |     });
+      243 |   }
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:240:43
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-093ee--at-the-same-moment-is-said-v0-9-1/error-context.md
+
+  11) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:213:5 › SW-1: the list of projects › L6, a browser that refuses them: projects are made, opened, renamed, duplicated and removed; a change lost at the same moment is said 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /at the same moment.*may not be (kept|saved)|at the same moment.*not in the list/
+    Received string:  "Opened “Made in tab A” Project details | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      238 |       await expect.poll(() => names(page)).toContain("Made in tab B");
+      239 |       expect(await names(page), "tab B's list, written from before tab A's").not.toContain("Made in tab A");
+    > 240 |       await expect.poll(() => said(page)).toMatch(SAME_MOMENT);
+          |                                           ^
+      241 |       expect(await said(b)).not.toMatch(SAME_MOMENT);
+      242 |     });
+      243 |   }
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:240:43
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-7f1c5--at-the-same-moment-is-said-v0-9-1/error-context.md
+
+  12) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:245:3 › SW-1: the list of projects › L7: the list's lock is never given: the page says that nothing was made, and is not left waiting 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /“Waiting” was not created: another tab or window/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 20000ms exceeded while waiting on the predicate
+
+      249 |     await holdList(third);
+      250 |     await create(page, "Waiting");
+    > 251 |     await expect.poll(() => said(page), { timeout: 20_000 }).toMatch(/“Waiting” was not created: another tab or window/);
+          |                                                              ^
+      252 |     await freeList(third);
+      253 |     await page.waitForTimeout(500);
+      254 |     expect((await names(page)).sort(), "nor is it made later").toEqual(["One", "Three", "Two"]);
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:251:62
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-70c51-ade-and-is-not-left-waiting-v0-9-1/error-context.md
+
+  13) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:261:3 › SW-1: two tabs save at the same moment › M1, journeys: one change is kept, the tab whose change was not says so, and its next edit is refused 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /at the same moment.*may not be (kept|saved)|at the same moment.*not in the list/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:273:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-cfdbc-nd-its-next-edit-is-refused-v0-9-1/error-context.md
+
+  14) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:282:3 › SW-1: two tabs save at the same moment › M1, compositions: a different draft edited in each: one change is kept, and the tab whose change was not says so 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /at the same moment.*may not be (kept|saved)|at the same moment.*not in the list/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:299:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-5431b-hose-change-was-not-says-so-v0-9-1/error-context.md
+
+  15) [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:303:3 › SW-1: two tabs save at the same moment › M2: a draft approved in one tab and edited in the other: the approval stands, and the edit is not left looking saved 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /at the same moment.*may not be (kept|saved)|at the same moment.*not in the list/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes-list.spec.ts:319:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-list-d6ba5-t-is-not-left-looking-saved-v0-9-1/error-context.md
+
+  16) [v0.9.1] › e2e/composer-stale-writes.spec.ts:42:3 › SW-1: another tab's saved work is never put back › S1: a different composition edited in each tab: the second is refused, and the first tab's work is intact 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:58:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-7af2e--first-tab-s-work-is-intact-v0-9-1/error-context.md
+
+  17) [v0.9.1] › e2e/composer-stale-writes.spec.ts:76:3 › SW-1: another tab's saved work is never put back › S2: one draft in both tabs; one approves it, the other edits late: refused, and no draft beside the approved version 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:92:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-758f2-beside-the-approved-version-v0-9-1/error-context.md
+
+  18) [v0.9.1] › e2e/composer-stale-writes.spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not move 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  "Opened “SW journeys” Project details | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at isRefused (/home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:110:13)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:117:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-00e6d-the-selection-does-not-move-v0-9-1/error-context.md
+
+  19) [v0.9.1] › e2e/composer-stale-writes.spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: each is refused, and never said to be kept 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:152:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-3520e-d-and-never-said-to-be-kept-v0-9-1/error-context.md
+
+  20) [v0.9.1] › e2e/composer-stale-writes.spec.ts:173:3 › SW-1: another tab's saved work is never put back › S4, into a journey that changed in another tab: a draft is not said to be in it 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  "Kept “Expense report with a date and an amount”, now step “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:187:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-bbbb2-aft-is-not-said-to-be-in-it-v0-9-1/error-context.md
+
+  21) [v0.9.1] › e2e/composer-stale-writes.spec.ts:200:3 › SW-1: another tab's saved work is never put back › S5: every action on compositions, one after another, from a tab that is out of date 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  "Approved on this device for A2UI 0.9.1: v1 can’t change now. Nothing is published. | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:227:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-e40c8-m-a-tab-that-is-out-of-date-v0-9-1/error-context.md
+
+  22) [v0.9.1] › e2e/composer-stale-writes.spec.ts:259:3 › SW-1: another tab's saved work is never put back › S5, a block: a draft made from a block in a tab that is out of date is refused 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  ""
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:270:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-b6021-t-is-out-of-date-is-refused-v0-9-1/error-context.md
+
+  23) [v0.9.1] › e2e/composer-stale-writes.spec.ts:275:3 › SW-1: another tab's saved work is never put back › S6: the Sample: a version approved in one tab survives a packaged draft discarded in the other 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /changed in another tab or window after this page loaded\. Reload the page to see what is saved/
+    Received string:  "Draft v1 discarded. The approved versions are unchanged. | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:297:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-fe6a6-raft-discarded-in-the-other-v0-9-1/error-context.md
+
+  24) [v0.9.1] › e2e/composer-stale-writes.spec.ts:301:3 › SW-1: another tab's saved work is never put back › S7: a project removed in one tab, then an edit of each kind in the other: refused, and no record is left behind 
+
+    Error: the page says another tab changed it, that this was not saved, and to reload
+
+    the page says another tab changed it, that this was not saved, and to reload
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /removed in another tab or window after this page loaded\. Reload the page/
+    Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at stale-writes.ts:38
+
+      36 | export const said = async (page: Page) =>
+      37 |   (await page.locator('[data-testid="notice"], [data-testid="toast"], [data-testid="authoring-notice"], [data-testid="import-error"], [role="alert"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ");
+    > 38 | export const refused = (page: Page, how: RegExp = CHANGED) => expect.poll(() => said(page), { message: "the page says another tab changed it, that this was not saved, and to reload" }).toMatch(how);
+         |                                                                                                                                                                                          ^
+      39 |
+      40 | /** Dismisses every notice, so that what is said next is said of what is done next. */
+      41 | export async function dismissAll(page: Page) {
+        at refused (/home/user/dspack-studio/e2e/stale-writes.ts:38:186)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:319:11
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-ee0cf-nd-no-record-is-left-behind-v0-9-1/error-context.md
+
+  25) [v0.9.1] › e2e/composer-stale-writes.spec.ts:338:3 › SW-1: another tab's saved work is never put back › S8: the Back button: a page the browser had kept is out of date, and its edit is refused 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      354 |       };
+      355 |       const q = (t: string) => `document.querySelector('[data-testid="${t}"]')`;
+    > 356 |       const until = (x: string) => expect.poll(() => ev(x).catch(() => false), { timeout: 30_000 }).toBe(true);
+          |                                                                                                     ^
+      357 |       const rename = (to: string) =>
+      358 |         ev(`(() => { const i = ${q("bw-journey-name")}; i.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, ${JSON.stringify(to)}); i.dispatchEvent(new Event("input", { bubbles: true })); i.blur(); return true; })()`);
+      359 |       const stored = () => ev(`localStorage.getItem("composer.project.flows.${id}")`) as Promise<string>;
+        at until (/home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:356:101)
+        at /home/user/dspack-studio/e2e/composer-stale-writes.spec.ts:379:13
+
+    Error Context: ../../../tmp/claude-0/s/059211114215/scratchpad/results-3415/composer-stale-writes-SW-1-9d6f6-ate-and-its-edit-is-refused-v0-9-1/error-context.md
+
+  25 failed
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 create: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 rename: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 open: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 duplicate: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:74:5 › SW-1: the list of projects › L1 remove: due while another tab holds the list's lock, it waits its turn, and both tabs' projects survive 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:102:3 › SW-1: the list of projects › L2: two tabs make a project at the same moment: both are in the list 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:129:3 › SW-1: the list of projects › L3: an entry this build does not recognize survives every change of the list, as it was 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:164:3 › SW-1: the list of projects › L4: a list that cannot be written is said: nothing is said to be made, renamed, duplicated or removed 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:196:3 › SW-1: the list of projects › L5: a project renamed, or removed, in another tab is not renamed from a page that is out of date 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:213:5 › SW-1: the list of projects › L6, a browser that has none: projects are made, opened, renamed, duplicated and removed; a change lost at the same moment is said 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:213:5 › SW-1: the list of projects › L6, a browser that refuses them: projects are made, opened, renamed, duplicated and removed; a change lost at the same moment is said 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:245:3 › SW-1: the list of projects › L7: the list's lock is never given: the page says that nothing was made, and is not left waiting 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:261:3 › SW-1: two tabs save at the same moment › M1, journeys: one change is kept, the tab whose change was not says so, and its next edit is refused 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:282:3 › SW-1: two tabs save at the same moment › M1, compositions: a different draft edited in each: one change is kept, and the tab whose change was not says so 
+    [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:303:3 › SW-1: two tabs save at the same moment › M2: a draft approved in one tab and edited in the other: the approval stands, and the edit is not left looking saved 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:42:3 › SW-1: another tab's saved work is never put back › S1: a different composition edited in each tab: the second is refused, and the first tab's work is intact 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:76:3 › SW-1: another tab's saved work is never put back › S2: one draft in both tabs; one approves it, the other edits late: refused, and no draft beside the approved version 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not move 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: each is refused, and never said to be kept 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:173:3 › SW-1: another tab's saved work is never put back › S4, into a journey that changed in another tab: a draft is not said to be in it 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:200:3 › SW-1: another tab's saved work is never put back › S5: every action on compositions, one after another, from a tab that is out of date 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:259:3 › SW-1: another tab's saved work is never put back › S5, a block: a draft made from a block in a tab that is out of date is refused 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:275:3 › SW-1: another tab's saved work is never put back › S6: the Sample: a version approved in one tab survives a packaged draft discarded in the other 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:301:3 › SW-1: another tab's saved work is never put back › S7: a project removed in one tab, then an edit of each kind in the other: refused, and no record is left behind 
+    [v0.9.1] › e2e/composer-stale-writes.spec.ts:338:3 › SW-1: another tab's saved work is never put back › S8: the Back button: a page the browser had kept is out of date, and its edit is refused 
+  6 passed (1.5m)

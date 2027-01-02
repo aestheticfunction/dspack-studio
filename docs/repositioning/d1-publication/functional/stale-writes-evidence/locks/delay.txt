@@ -1,0 +1,14 @@
+== nothing else running
+browser 159.0.8154.112
+{"size":100,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"0.20","p90":"0.40","p99":"5.10","max":"10.90"}}
+{"size":2000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"0.20","p90":"0.40","p99":"6.90","max":"9.10"}}
+{"size":20000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"0.30","p90":"0.50","p99":"5.60","max":"6.70"}}
+{"size":100000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"1.10","p90":"1.70","p99":"8.80","max":"10.00"}}
+{"size":500000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"6.30","p90":"7.30","p99":"15.80","max":"17.20"}}
+== four busy processes beside it
+browser 159.0.8154.112
+{"size":100,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"0.30","p90":"2.10","p99":"8.80","max":"20.90"}}
+{"size":2000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"0.30","p90":"2.50","p99":"7.10","max":"12.30"}}
+{"size":20000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"0.40","p90":"3.00","p99":"5.70","max":"11.00"}}
+{"size":100000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"1.10","p90":"5.30","p99":"16.50","max":"20.20"}}
+{"size":500000,"renderers":3,"seen":200,"ms until the other page reads it":{"p50":"9.40","p90":"13.10","p99":"20.30","max":"24.80"}}

@@ -120,7 +120,8 @@ function ScreenInspector({ screen, screens, titleId, onChoose, onNavigate, onRem
   const remove = async (byKey: boolean) => {
     if (!contract) return "Not removed: the project is not ready.";
     const outcome = await saveContract({ ...contract, examples: ((contract.examples ?? []) as Array<{ id: string }>).filter((e) => e.id !== screen.id) }, { label: `Remove “${screen.name}”` });
-    if (!outcome.saved) return `“${screen.name}” is not removed: it could not be saved.`;
+    // SW-1: refused, because another tab changed the screens: why, and what to do, is said here too.
+    if (!outcome.saved) return `“${screen.name}” is not removed: ${outcome.reason === "refused" ? outcome.messages.join(" ") : "it could not be saved."}`;
     onRemoved(byKey);
     return `“${screen.name}” is removed.`;
   };
@@ -290,11 +291,13 @@ function JourneyInspector({ journey, at, titleId, screens, registryId, onChoose,
     question.drop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [journey.id, step?.id]);
-  const saveStep = async (patch: Partial<FlowStep>) => {
-    if (!step) return;
+  /** Whether it was saved (SW-1). Not saved, a notice says why, and the field says so beside what was typed in it. */
+  const saveStep = async (patch: Partial<FlowStep>): Promise<boolean> => {
+    if (!step) return false;
+    if (!(await saveFlows(patchStep(flows, journey.id, step.id, patch))).saved) return false;
     // V6b: a step whose screen is chosen again no longer shows a suggestion.
     if (patch.surfaceId !== undefined) unmarkSuggested(activeProject?.id, journey.id, step.id);
-    await saveFlows(patchStep(flows, journey.id, step.id, patch));
+    return true;
   };
   return (
     <>
@@ -356,7 +359,7 @@ function StepFields({
   titleId: string;
   screens: Screens;
   registryId: string | undefined;
-  onSave: (patch: Partial<FlowStep>) => Promise<void>;
+  onSave: (patch: Partial<FlowStep>) => Promise<boolean>;
   onChoose: (s: Selection) => void;
   onBuildForStep?: (flowId: string, stepId: string, sentence: string) => void;
   onMove: (delta: -1 | 1) => Promise<boolean>;
@@ -374,14 +377,17 @@ function StepFields({
   const [sentence, setSentence] = useState(step.description ?? "");
   const [picking, setPicking] = useState(false);
   const chooseButton = useRef<HTMLButtonElement>(null);
-  const commitTitle = () => {
+  // SW-1: what was typed and not saved stays in its field, which says so, until it is saved or is what it was.
+  const [unsaved, setUnsaved] = useState({ title: false, sentence: false });
+  const commitTitle = async () => {
     const next = title.trim() || screen?.name || step.title;
-    if (next !== step.title) void onSave({ title: next });
+    const saved = next === step.title || (await onSave({ title: next }));
+    setUnsaved((u) => ({ ...u, title: !saved }));
   };
-  const commitSentence = () => {
+  const commitSentence = async () => {
     const next = sentence.trim().slice(0, 240);
-    if (next === (step.description ?? "")) return;
-    void onSave({ description: next || undefined });
+    const saved = next === (step.description ?? "") || (await onSave({ description: next || undefined }));
+    setUnsaved((u) => ({ ...u, sentence: !saved }));
   };
   const uses = screen ? usedIn(flows, screen.id) : [];
   const stepSentence = step.description?.trim() || step.title;
@@ -399,22 +405,23 @@ function StepFields({
         {screen ? `${screen.name} · ` : ""}in “{journey.name}”
       </p>
       <label className="bw-field">
-        <span className="bw-label">Title</span>
+        <span className="bw-label">Title{unsaved.title && NOT_SAVED}</span>
         <input
           className="bw-input"
           value={title}
           placeholder={screen ? "Same as its screen" : "What this step is called"}
+          aria-invalid={unsaved.title || undefined}
           onChange={(e) => setTitle(e.target.value)}
-          onBlur={commitTitle}
+          onBlur={() => void commitTitle()}
           onKeyDown={(e) => {
-            if (e.key === "Enter") commitTitle();
+            if (e.key === "Enter") void commitTitle();
           }}
           data-testid="bw-step-title"
         />
       </label>
       <label className="bw-field">
-        <span className="bw-label">What happens here</span>
-        <textarea className="bw-input bw-input--area" rows={3} maxLength={240} value={sentence} placeholder="One sentence: what this step is for" onChange={(e) => setSentence(e.target.value)} onBlur={commitSentence} data-testid="bw-step-sentence" />
+        <span className="bw-label">What happens here{unsaved.sentence && NOT_SAVED}</span>
+        <textarea className="bw-input bw-input--area" rows={3} maxLength={240} value={sentence} placeholder="One sentence: what this step is for" aria-invalid={unsaved.sentence || undefined} onChange={(e) => setSentence(e.target.value)} onBlur={() => void commitSentence()} data-testid="bw-step-sentence" />
       </label>
 
       <section className="bw-field-group" aria-labelledby={`${titleId}-screen`}>
@@ -614,15 +621,28 @@ function StepPosition({
   );
 }
 
+/**
+ * SW-1: in the label of a field whose text was typed and not saved; the notice has said why. In the label, so that nothing
+ * below moves as the field is left, under the very press that leaves it.
+ */
+const NOT_SAVED = (
+  <span className="bw-not-saved" data-testid="bw-not-saved">
+    {" "}
+    · not saved
+  </span>
+);
+
 function JourneyName({ journey }: { journey: Flow }) {
   const { flows, saveFlows } = useComposer();
   const [name, setName] = useState(journey.name);
   const [taken, setTaken] = useState(false);
+  const [unsaved, setUnsaved] = useState(false);
   const commit = async () => {
     const next = name.trim();
     if (!next || next === journey.name) {
       setName(journey.name);
       setTaken(false);
+      setUnsaved(false);
       return;
     }
     if (journeyNameTaken(next, flows, journey.id)) {
@@ -630,16 +650,16 @@ function JourneyName({ journey }: { journey: Flow }) {
       return;
     }
     setTaken(false);
-    await saveFlows(flows.map((f) => (f.id === journey.id ? { ...f, name: next } : f)));
+    setUnsaved(!(await saveFlows(flows.map((f) => (f.id === journey.id ? { ...f, name: next } : f)))).saved);
   };
   return (
     <section className="bw-field-group bw-field-group--journey" aria-label="Journey">
       <label className="bw-field">
-        <span className="bw-label">Journey name</span>
+        <span className="bw-label">Journey name{unsaved && !taken && NOT_SAVED}</span>
         <input
           className="bw-input"
           value={name}
-          aria-invalid={taken || undefined}
+          aria-invalid={taken || unsaved || undefined}
           aria-describedby={taken ? "bw-journey-name-error" : undefined}
           onChange={(e) => {
             setName(e.target.value);
@@ -652,6 +672,7 @@ function JourneyName({ journey }: { journey: Flow }) {
               e.preventDefault();
               setName(journey.name);
               setTaken(false);
+              setUnsaved(false);
             }
           }}
           data-testid="bw-journey-name"

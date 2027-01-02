@@ -1,0 +1,15 @@
+The notice for a local model with the agent not running (two tests in composer-a7-hosted.spec.ts), without the change: they fail
+  ✘  1 [v0.9.1] › e2e/composer-a7-hosted.spec.ts:254:3 › H3, Ollama at another computer's address, with the agent not running: the notice says how the model is reached, not where it runs, and nothing is asked of an
+  ✘  2 [v0.9.1] › e2e/composer-a7-hosted.spec.ts:254:3 › H3, an OpenAI-compatible provider, with the agent not running: the notice says how the model is reached, not where it runs, and nothing is asked of anyone (6
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+      - waiting for getByText('This model is reached through the local agent, which isn’t running.').first()
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+      - waiting for getByText('This model is reached through the local agent, which isn’t running.').first()
+  2 failed
+
+With it, on a trial merge with main (a59efe3f) and H3 (657c911b): they pass
+  ✓  1 [v0.9.1] › e2e/composer-a7-hosted.spec.ts:254:3 › H3, Ollama at another computer's address, with the agent not running: the notice says how the model is reached, not where it runs, and nothing is asked of an
+  ✓  2 [v0.9.1] › e2e/composer-a7-hosted.spec.ts:254:3 › H3, an OpenAI-compatible provider, with the agent not running: the notice says how the model is reached, not where it runs, and nothing is asked of anyone (1
+  2 passed (3.6s)

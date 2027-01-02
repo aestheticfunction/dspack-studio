@@ -1,0 +1,57 @@
+stamped: when the time of opening was written, ms after Open was pressed; ready: when Save a copy had read the project; changed: it then said that another tab changed it
+== main, 725d84a6, v0.9.1
+after nothing {"stamped":100,"ready":120,"changed":false,"stillOpen":false}
+after a rename {"stamped":116,"ready":135,"changed":false,"stillOpen":false}
+after a duplicate {"stamped":90,"ready":107,"changed":false,"stillOpen":false}
+after a removal {"stamped":101,"ready":122,"changed":false,"stillOpen":false}
+after another tab only opened it {"changed":true}
+  5 passed (18.5s)
+== the candidate CI refused, 9459ea2a, v0.9.1
+after nothing {"stamped":139,"ready":139,"changed":true,"stillOpen":true}
+after a rename {"stamped":341,"ready":131,"changed":true,"stillOpen":true}
+after a duplicate {"stamped":358,"ready":136,"changed":true,"stillOpen":true}
+after a removal {"stamped":312,"ready":124,"changed":true,"stillOpen":true}
+after another tab only opened it {"changed":true}
+  5 passed (18.7s)
+== the corrected candidate, v0.9.1
+after nothing {"stamped":113,"ready":113,"changed":true,"stillOpen":true}
+after a rename {"stamped":332,"ready":125,"changed":true,"stillOpen":true}
+after a duplicate {"stamped":417,"ready":204,"changed":true,"stillOpen":true}
+after a removal {"stamped":316,"ready":129,"changed":true,"stillOpen":true}
+after another tab only opened it {"changed":true}
+  5 passed (18.8s)
+== the corrected candidate and not-applied-save-copy.diff, v0.9.1
+after nothing {"stamped":123,"ready":123,"changed":false,"stillOpen":false}
+after a rename {"stamped":334,"ready":126,"changed":false,"stillOpen":false}
+after a duplicate {"stamped":351,"ready":142,"changed":false,"stillOpen":false}
+after a removal {"stamped":323,"ready":136,"changed":false,"stillOpen":false}
+after another tab only opened it {"changed":false}
+  5 passed (18.7s)
+== main, 725d84a6, v1.0
+after nothing {"stamped":113,"ready":132,"changed":false,"stillOpen":false}
+after a rename {"stamped":110,"ready":127,"changed":false,"stillOpen":false}
+after a duplicate {"stamped":106,"ready":125,"changed":false,"stillOpen":false}
+after a removal {"stamped":112,"ready":136,"changed":false,"stillOpen":false}
+after another tab only opened it {"changed":true}
+  5 passed (22.3s)
+== the candidate CI refused, 9459ea2a, v1.0
+after nothing {"stamped":153,"ready":152,"changed":true,"stillOpen":true}
+after a rename {"stamped":334,"ready":125,"changed":true,"stillOpen":true}
+after a duplicate {"stamped":327,"ready":113,"changed":true,"stillOpen":true}
+after a removal {"stamped":319,"ready":132,"changed":true,"stillOpen":true}
+after another tab only opened it {"changed":true}
+  5 passed (22.9s)
+== the corrected candidate, v1.0
+after nothing {"stamped":146,"ready":146,"changed":true,"stillOpen":true}
+after a rename {"stamped":352,"ready":139,"changed":true,"stillOpen":true}
+after a duplicate {"stamped":331,"ready":117,"changed":true,"stillOpen":true}
+after a removal {"stamped":325,"ready":138,"changed":true,"stillOpen":true}
+after another tab only opened it {"changed":true}
+  5 passed (22.2s)
+== the corrected candidate and not-applied-save-copy.diff, v1.0
+after nothing {"stamped":224,"ready":225,"changed":false,"stillOpen":false}
+after a rename {"stamped":339,"ready":126,"changed":false,"stillOpen":false}
+after a duplicate {"stamped":338,"ready":126,"changed":false,"stillOpen":false}
+after a removal {"stamped":320,"ready":129,"changed":false,"stillOpen":false}
+after another tab only opened it {"changed":false}
+  5 passed (21.9s)

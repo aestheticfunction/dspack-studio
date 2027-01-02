@@ -170,15 +170,17 @@ describe("3. exact definition identity", () => {
     const governor = await governorFor();
     const tabA = await loadLibrary(store);
     const tabB = await loadLibrary(store);
-    const approve = async (loaded: Awaited<ReturnType<typeof loadLibrary>>, title: string) => {
-      const e = await editDraft(loaded, "hotel-results", 2, (d) => void (d.scenarios[0]!.title = title), store);
-      if (!e.ok) throw new Error(e.reason);
-      const draft = e.loaded.library.get("hotel-results", 2)!;
-      return approveVersion(e.loaded, governor, "hotel-results", 2, await checkVersion(governor, draft, store), store);
-    };
-    const first = await approve(tabA, "Approved in tab A");
+    const rename = (loaded: Awaited<ReturnType<typeof loadLibrary>>, title: string) => editDraft(loaded, "hotel-results", 2, (d) => void (d.scenarios[0]!.title = title), store);
+    const approve = async (loaded: Awaited<ReturnType<typeof loadLibrary>>) => approveVersion(loaded, governor, "hotel-results", 2, await checkVersion(governor, loaded.library.get("hotel-results", 2)!, store), store);
+    const edited = await rename(tabA, "Approved in tab A");
+    if (!edited.ok) throw new Error(edited.reason);
+    const first = await approve(edited.loaded);
     expect(first.ok).toBe(true);
-    const second = await approve(tabB, "Approved in tab B");
+    // SW-1 (STALE-WRITES.md, section 7; the owner's decision of 1 January 2027): tab B edited the draft here, beside the version
+    // tab A had approved. That edit is refused now; the definition it approves is the draft as it loaded it, which differs
+    // from tab A's as its edited one did.
+    expect(await rename(tabB, "Approved in tab B")).toMatchObject({ ok: false, reason: expect.stringContaining("changed in another tab or window") });
+    const second = await approve(tabB);
     expect(second).toEqual({ ok: false, reason: expect.stringContaining("another tab approved a different v2") });
     const reloaded = await loadLibrary(store);
     expect(reloaded.library.get("hotel-results", 2)!.scenarios[0]!.title).toBe("Approved in tab A");

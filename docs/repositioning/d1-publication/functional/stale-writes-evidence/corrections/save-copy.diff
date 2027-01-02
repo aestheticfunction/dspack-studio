@@ -1,0 +1,14 @@
+diff --git a/apps/composer/experimental/portability/save-copy.ts b/apps/composer/experimental/portability/save-copy.ts
+index d61f9361..4fd4cf45 100644
+--- a/apps/composer/experimental/portability/save-copy.ts
++++ b/apps/composer/experimental/portability/save-copy.ts
+@@ -101,7 +101,8 @@ const contextOf = (id: string) => ({ kind: "project" as const, id, name: "", ref
+ export function inputsOf(id: string, base: Base): string {
+   const entry = entryOf(base, id);
+   return JSON.stringify([
+-    entry === "unreadable" ? "<unreadable>" : JSON.stringify(entry),
++    // When it was last opened is not part of a copy: a project that was only opened, here or in another tab, has not changed.
++    entry === "unreadable" ? "<unreadable>" : JSON.stringify(entry && { ...entry, lastOpenedAt: undefined }),
+     ...["vocab", "examples", "flows", "blocks"].map((k) => read(base, `composer.project.${k}.${id}`)),
+     ...["versions", "drafts", "promotions", "conversions", "restore"].map((k) => read(base, `${NAMESPACE}project.${id}.${k}`)),
+   ]);

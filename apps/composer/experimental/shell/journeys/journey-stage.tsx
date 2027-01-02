@@ -245,10 +245,11 @@ export function JourneyStage({ journey, at, onSelectStep, screens, registryId, s
   }
 
   const { step, screen, state, own, name, sentence } = view;
-  const save = (surfaceId: string) => {
+  const save = async (surfaceId: string) => {
+    // SW-1: not saved, and a notice says why: the step keeps its screen, and its suggestion if that is what it was.
+    if (!(await saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }))).saved) return;
     // V6b: a step whose screen is chosen again no longer shows a suggestion.
     unmarkSuggested(activeProject?.id, journey.id, step.id);
-    void saveFlows(patchStep(flows, journey.id, step.id, { surfaceId }));
   };
   const refocus = () => focusLater(() => chooseButton.current, { frames: 1 });
   const label = `Steps of “${journey.name}”`;

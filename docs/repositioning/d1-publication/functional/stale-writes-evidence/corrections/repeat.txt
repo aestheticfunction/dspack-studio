@@ -1,0 +1,44 @@
+The affected interactions, as they were when the defects were found: four pages at once, each test four times over (repeat.spec.ts.txt).
+A: writes of a new project's entry after the first. B: what Save a copy said, begun at once after the project was made. C: where the focus was after each of 12 removals by Enter.
+slow: how many times the processor was slowed. The first number on each line is how many runs gave that answer. "passed" says only that the script ran: it prints and asserts nothing about A to C.
+
+== original candidate, v0.9.1
+      1   20 passed (58.4s)
+      1 A later writes, ms: [ 476 ]
+      1 A later writes, ms: [ 497 ]
+      1 A later writes, ms: [ 500 ]
+      1 A later writes, ms: [ 509 ]
+      4 B slow=1 changed=true stillOpen=true
+      4 B slow=6 changed=true stillOpen=true
+      4 C slow=1 {"new-project-open":12}
+      1 C slow=6 {"BODY":5,"new-project-open":7}
+      1 C slow=6 {"BODY":6,"new-project-open":6}
+      2 C slow=6 {"BODY":7,"new-project-open":5}
+== original candidate, v1.0
+      1   20 passed (1.0m)
+      1 A later writes, ms: [ 451 ]
+      1 A later writes, ms: [ 470 ]
+      1 A later writes, ms: [ 476 ]
+      1 A later writes, ms: [ 502 ]
+      4 B slow=1 changed=true stillOpen=true
+      4 B slow=6 changed=true stillOpen=true
+      1 C slow=1 {"BODY":1,"new-project-open":11}
+      3 C slow=1 {"new-project-open":12}
+      1 C slow=6 {"BODY":5,"new-project-open":7}
+      1 C slow=6 {"BODY":6,"new-project-open":6}
+      1 C slow=6 {"BODY":7,"new-project-open":5}
+      1 C slow=6 {"new-project-open":4,"BODY":8}
+== corrected candidate, v0.9.1
+      1   20 passed (58.7s)
+      4 A later writes, ms: []
+      4 B slow=1 changed=false stillOpen=false
+      4 B slow=6 changed=false stillOpen=false
+      4 C slow=1 {"new-project-open":12}
+      4 C slow=6 {"new-project-open":12}
+== corrected candidate, v1.0
+      1   20 passed (1.0m)
+      4 A later writes, ms: []
+      4 B slow=1 changed=false stillOpen=false
+      4 B slow=6 changed=false stillOpen=false
+      4 C slow=1 {"new-project-open":12}
+      4 C slow=6 {"new-project-open":12}

@@ -212,4 +212,37 @@ describe("A6.3b: the preview describes the bytes, as the project is now (A6.3-D8
     m.store.setItem(`composer.project.blocks.${id}`, "{}");
     expect(inputsOf(id, base)).not.toBe(again);
   });
+
+  // SW-1 (STALE-WRITES.md, section 11): opening a project writes when it was opened into its entry, a moment after the page shows it.
+  it("when the project was last opened is no change of it, and not in the copy; everything a copy is made from still is", async () => {
+    const id = await madeHere("shadcn");
+    const set = (change: Json) => m.store.setItem(REGISTRY, JSON.stringify(JSON.parse(m.store.getItem(REGISTRY)!).map((e: Json) => ({ ...e, ...change }))));
+    const before = inputsOf(id, base);
+    const copy = ready(await prepareCopy(id, deps())).text;
+    set({ lastOpenedAt: 99 });
+    expect(inputsOf(id, base), "only opened").toBe(before);
+    expect(ready(await prepareCopy(id, deps())).text, "the copy is the same, byte for byte").toBe(copy);
+    // Opened again at every look: still no reason to call the project unsettled.
+    let n = 100;
+    hook = (k) => void (k === `composer.project.flows.${id}` && set({ lastOpenedAt: ++n }));
+    expect(ready(await prepareCopy(id, deps())).inputs).toBe(before);
+    expect(n).toBeGreaterThan(100);
+    hook = () => {};
+
+    const list = m.store.getItem(REGISTRY)!;
+    for (const change of [{ name: "Renamed" }, { description: "Another description." }, { source: { kind: "reference", referenceId: "astryx" } }, { updatedAt: 2 }, { id: "another" }]) {
+      set({ ...change, lastOpenedAt: 99 });
+      expect(inputsOf(id, base), `its entry's ${Object.keys(change)[0]}`).not.toBe(before);
+      m.store.setItem(REGISTRY, list);
+    }
+    const keys = [...["vocab", "examples", "flows", "blocks"].map((k) => `composer.project.${k}.${id}`), ...["versions", "drafts", "promotions", "conversions", "restore"].map((k) => `${NAMESPACE}project.${id}.${k}`)];
+    for (const key of keys) {
+      const was = m.store.getItem(key);
+      m.store.setItem(key, `${was ?? ""} `);
+      expect(inputsOf(id, base), key).not.toBe(before);
+      if (was === null) m.store.removeItem(key);
+      else m.store.setItem(key, was);
+      expect(inputsOf(id, base), `${key}, as it was`).toBe(before);
+    }
+  });
 });

@@ -1,0 +1,33 @@
+# Each page-level comparison taken out, one at a time, in a scratch copy: built, and its own page test run. Sequential: one build each.
+import subprocess,re,sys
+S='/tmp/claude-0/s/059211114215/scratchpad'; R=S+'/mut/apps/composer/'
+st='app/state.tsx'; E='process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"'
+M=[
+ ('journeys: the comparison in saveFlows',st,'const refused = pageWrites!.refusal(activeProjectId, "journeys");','const refused = null as string | null;','S3|S7|S8'),
+ ('screens: the comparison in saveContract',st,'const refused = pageWrites!.refusal(activeProjectId, "screens");','const refused = null as string | null;','S4: screens|S7'),
+ ('Keep: the answer of the save',st,f'if ({E} && !stored.saved) {{',f'if ({E} && (false as boolean) && !stored.saved) {{','S4: screens'),
+ ('a step added, moved or removed: the selection waits for the answer','experimental/shell/journeys/edits.ts','if (!refused) onSelectStep(at);','onSelectStep(at);','S3'),
+ ('Keep into a new step: the answer of the step','experimental/shell/journeys/workspace.tsx','else if (saved.reason === "refused" && composerMode !== "agent") {','else if ((false as boolean) && saved.reason === "refused" && composerMode !== "agent") {','S4, into'),
+ ('opening a project: what is stored is what this page reads',st,'pageWrites!.reading(p.id);','','S3|S4: screens|S8'),
+ ('one change at a time in this page','app/page-writes.ts','  const run = (lanes.get(context) ?? Promise.resolve()).then(work);','  const run = Promise.resolve().then(work);','C2'),
+ ('the same moment: compositions','experimental/workspace/authoring.ts','  if (store && read) stillKept(','  if ((false as boolean) && store && read) stillKept(','M1, compositions|M2'),
+ ('the same moment: journeys','app/page-writes.ts','  stillKept(`${kind}:${project}`,','  if (false as boolean) stillKept(`${kind}:${project}`,','M1, journeys'),
+]
+only=sys.argv[1:] 
+for i,(name,file,a,b,g) in enumerate(M):
+    if only and str(i) not in only: continue
+    p=R+file; s=open(p).read()
+    if s.count(a)!=1: print('!!',name,s.count(a),flush=True); continue
+    open(p,'w').write(s.replace(a,b))
+    try:
+        r=subprocess.run('pnpm --filter composer build:experimental',shell=True,cwd=S+'/mut',capture_output=True,text=True)
+        if r.returncode: print('!! build',name,(r.stdout+r.stderr)[-600:]); continue
+        r=subprocess.run(f'{S}/pw.sh {S}/mut 3441 v0.9.1 composer-stale-writes -g "{g}"',shell=True,capture_output=True,text=True,env={**__import__("os").environ,'SW_WORKERS':'2'})
+    finally: open(p,'w').write(s)
+    o=r.stdout
+    print(f'\nOUT: {name}   (tests asked: {g})')
+    for l in o.split('\n'):
+        if re.search(r'^\s+[✓✘]',l): print('  ',re.sub(r'\[v0.9.1\] › e2e/composer-stale-writes','…',l.strip())[:170])
+    m=re.findall(r'^\s+(?:Error|TimeoutError): .*|^\s+Received.*',o,re.M)
+    for x in m[:4]: print('      ',x.strip()[:220])
+    sys.stdout.flush()

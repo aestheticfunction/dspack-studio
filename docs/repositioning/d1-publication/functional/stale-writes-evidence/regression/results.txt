@@ -1,0 +1,54 @@
+What was run in this session's container on 1 January 2027, with the runners' own counts. CI runs the whole suite on the candidate.
+
+== On the final candidate (the three modules in app/)
+Unit tests, every package (pnpm test):
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:  Test Files  25 passed (25)
+packages/block-bench test:       Tests  422 passed (422)
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:  Test Files  131 passed | 1 skipped (132)
+apps/composer test:       Tests  2722 passed | 4 skipped (2726)
+exit 0
+Type checks, every package (pnpm -r typecheck): done, no error
+Experimental page specs nearest the change, A2UI 0.9.1: 556 passed, 0 failed, 0 skipped
+  a6-3b*, recovery-ux, d13a, v4, v41, v5-journeys, v6b*, v6e, v6-close, a1, a3*, a6-1, a6-3a*, a6a, authoring, promotion, example-fields, receipts, l2, library, interaction-readiness, stale-writes*
+The same at A2UI 1.0, those nearest the list and compositions: 148 passed, 0 failed, 0 skipped
+The local demonstration (playwright.composer-local.config.ts): 97 passed, 0 failed, 0 skipped
+The experimental and local builds against the real local agent: 10 passed, 0 failed, 0 skipped
+
+== On the candidate before the three modules moved from experimental/workspace/ to app/ (the same code; only import paths and comments changed)
+Every experimental page spec at A2UI 1.0: 920 passed, 1 failed, 5 skipped  - the one failure is this increment's own L1 create (STALE-WRITES.md, section 6)
+The two new files, three times over, two workers, 0.9.1: 93 passed, 0 failed, 0 skipped
+The two new files, three times over, two workers, 1.0: 93 passed, 0 failed, 0 skipped
+
+== Earlier builds of this branch, at A2UI 0.9.1
+The specs nearest the change: 574 passed, 4 failed, 0 skipped  - the four failures are composer-a6-3a-r1.spec.ts's, which were right (STALE-WRITES.md, section 7); corrected, and run again above
+Every other experimental page spec: 861 passed, 0 failed, 0 skipped

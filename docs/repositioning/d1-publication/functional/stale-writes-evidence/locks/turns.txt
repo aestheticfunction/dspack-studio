@@ -1,0 +1,14 @@
+== chromium 159.0.8154.112
+{"record":200,"way":"plain","turns":2100,"lost":148,"ms":347}
+{"record":200,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":748}
+{"record":20000,"way":"plain","turns":2100,"lost":487,"ms":448}
+{"record":20000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":3,"longest wait ms":4.3,"ms":940}
+{"record":200000,"way":"plain","turns":2100,"lost":1398,"ms":1479}
+{"record":200000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":1889,"longest wait ms":12.6,"ms":9471}
+== chromium_headless_shell 159.0.8154.112
+{"record":200,"way":"plain","turns":2100,"lost":0,"ms":319}
+{"record":200,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":703}
+{"record":20000,"way":"plain","turns":2100,"lost":0,"ms":476}
+{"record":20000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":915}
+{"record":200000,"way":"plain","turns":2100,"lost":0,"ms":3105}
+{"record":200000,"way":"announced","turns":2100,"lost":0,"turns that found their copy behind":0,"longest wait ms":0,"ms":3728}

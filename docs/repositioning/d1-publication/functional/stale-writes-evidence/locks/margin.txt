@@ -1,0 +1,13 @@
+Chromium 159.0.8154.112; load average 4.8 on 4 cores
+{"record":2000,"kept after writing, ms":0,"turns":9015,"lost":747}
+{"record":2000,"kept after writing, ms":2,"turns":3914,"lost":0}
+{"record":2000,"kept after writing, ms":5,"turns":1678,"lost":0}
+{"record":2000,"kept after writing, ms":15,"turns":585,"lost":0}
+{"record":2000,"kept after writing, ms":30,"turns":296,"lost":0}
+{"record":2000,"kept after writing, ms":125,"turns":74,"lost":0}
+{"record":20000,"kept after writing, ms":0,"turns":7343,"lost":1765}
+{"record":20000,"kept after writing, ms":2,"turns":3885,"lost":0}
+{"record":20000,"kept after writing, ms":5,"turns":1690,"lost":0}
+{"record":20000,"kept after writing, ms":15,"turns":583,"lost":0}
+{"record":20000,"kept after writing, ms":30,"turns":296,"lost":0}
+{"record":20000,"kept after writing, ms":125,"turns":74,"lost":0}

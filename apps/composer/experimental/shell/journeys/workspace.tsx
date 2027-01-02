@@ -609,6 +609,12 @@ export function BuildWorkspace({ onNavigate }: { onNavigate: (view: string) => v
         const stepId = mintStepId(name, new Set(flow.steps.map((s) => s.id)));
         const saved = await saveFlows(flows.map((f) => (f.id === flowId ? { ...f, steps: [...f.steps, { id: stepId, title: name, surfaceId: "" }] } : f)));
         if (saved.saved) binding = { flowId, stepId };
+        else if (saved.reason === "refused" && composerMode !== "agent") {
+          // SW-1: the journey changed in another tab, so the step was not added and the notice says so. The draft is not
+          // kept without the place asked for: "Kept" would take that notice's place.
+          setKeeping((k) => (k === turn.id ? null : k));
+          return;
+        }
       }
     } else if (key) {
       const at = key.indexOf("/");

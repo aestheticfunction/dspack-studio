@@ -144,7 +144,8 @@ export function ProjectChip({ name, title, kept, system, agent, exportable, onEx
 
   const rename = () => {
     const next = draft.trim();
-    if (activeProject && next && next !== name) renameProject(activeProject.id, next);
+    // SW-1: with the name this page shows, so another tab's rename since is not replaced. Not renamed, a notice says why.
+    if (activeProject && next && next !== name) void renameProject(activeProject.id, next, name);
     setRenaming(false);
     requestAnimationFrame(() => pop.current?.querySelector<HTMLElement>('[data-testid="project-rename"]')?.focus());
   };

@@ -1,0 +1,84 @@
+
+OUT: journeys: the comparison in saveFlows   (tests asked: S3|S7|S8)
+   ✘  1 ….spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not 
+   ✘  2 ….spec.ts:298:3 › SW-1: another tab's saved work is never put back › S7: a project removed in one tab, then an edit of each kind in the other: refused, and no record
+   ✘  3 ….spec.ts:335:3 › SW-1: another tab's saved work is never put back › S8: the Back button: a page the browser had kept is out of date, and its edit is refused (36.4s)
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  " | Opened “SW journeys” Project details"
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  ""
+
+OUT: screens: the comparison in saveContract   (tests asked: S4: screens|S7)
+   ✘  1 ….spec.ts:298:3 › SW-1: another tab's saved work is never put back › S7: a project removed in one tab, then an edit of each kind in the other: refused, and no record
+   ✘  2 ….spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: e
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+OUT: Keep: the answer of the save   (tests asked: S4: screens)
+   ✘  1 ….spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: e
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+OUT: a step added, moved or removed: the selection waits for the answer   (tests asked: S3)
+   ✘  1 ….spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not 
+       Error: a step added: the selection does not move
+       Received string:    "Step 3 of 3 The project"
+
+OUT: Keep into a new step: the answer of the step   (tests asked: S4, into)
+   ✘  1 ….spec.ts:170:3 › SW-1: another tab's saved work is never put back › S4, into a journey that changed in another tab: a draft is not said to be in it (9.8s)
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+OUT: opening a project: what is stored is what this page reads   (tests asked: S3|S4: screens|S8)
+   ✘  2 ….spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not 
+   ✘  1 ….spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: e
+   ✓  3 ….spec.ts:335:3 › SW-1: another tab's saved work is never put back › S8: the Back button: a page the browser had kept is out of date, and its edit is refused (8.1s)
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Opened “SW journeys” Project details | "
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+OUT: one change at a time in this page   (tests asked: C2)
+   ✘  1 ….spec.ts:407:3 › SW-1: one tab is never refused (controls: these passed before too) › C2: one tab, edits made faster than they are stored (CS4), and a new compositi
+       Error: expect(received).toBe(expected) // Object.is equality
+       Received: 1
+
+OUT: the same moment: compositions   (tests asked: M1, compositions|M2)
+   ✘  1 …-list.spec.ts:282:3 › SW-1: two tabs save at the same moment › M1, compositions: a different draft edited in each: one change is kept, and the tab whose change was 
+   ✘  2 …-list.spec.ts:303:3 › SW-1: two tabs save at the same moment › M2: a draft approved in one tab and edited in the other: the approval stands, and the edit is not lef
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  ""
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  ""
+
+OUT: the same moment: journeys   (tests asked: M1, journeys)
+   ✘  1 …-list.spec.ts:261:3 › SW-1: two tabs save at the same moment › M1, journeys: one change is kept, the tab whose change was not says so, and its next edit is refused 
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  ""
+exit 0
+
+== The three that S4 is asked about, again, after S4 was given a screen kept in the other tab and a copied example
+
+OUT: screens: the comparison in saveContract   (tests asked: S4: screens|S7)
+   ✘  1 ….spec.ts:301:3 › SW-1: another tab's saved work is never put back › S7: a project removed in one tab, then an edit of each kind in the other: refused, and no record
+   ✘  2 ….spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: e
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+OUT: Keep: the answer of the save   (tests asked: S4: screens)
+   ✘  1 ….spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: e
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "
+
+OUT: opening a project: what is stored is what this page reads   (tests asked: S3|S4: screens|S8)
+   ✘  1 ….spec.ts:97:3 › SW-1: another tab's saved work is never put back › S3: journeys from a tab that is out of date: every change is refused, and the selection does not 
+   ✘  2 ….spec.ts:139:3 › SW-1: another tab's saved work is never put back › S4: screens from a tab that is out of date: a draft kept, an example copied, a screen removed: e
+   ✓  3 ….spec.ts:338:3 › SW-1: another tab's saved work is never put back › S8: the Back button: a page the browser had kept is out of date, and its edit is refused (6.4s)
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  " | Opened “SW journeys” Project details"
+       Error: the page says another tab changed it, that this was not saved, and to reload
+       Received string:  "Kept “Expense report with a date and an amount”. It is one of your screens now, and context the next build learns from. | "

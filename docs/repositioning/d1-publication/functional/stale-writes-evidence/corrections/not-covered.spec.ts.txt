@@ -1,0 +1,77 @@
+// What the first correction does not cover (run by hand; part of no suite).
+import type { Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import { newProject, start } from "./v5";
+import { toProjects } from "./a6-3b";
+import { projectAction } from "./workspace";
+
+test.use({ channel: "chromium", actionTimeout: 10_000 });
+
+/** Opens `id`, asks for Save a copy as fast as the page can be driven, and presses Save file `later` ms after it is ready. */
+const openAndSave = (page: Page, id: string, later: number) =>
+  page.evaluate(
+    async ([id, later]) => {
+      const q = (t: string) => document.querySelector<HTMLElement>(`[data-testid="${t}"]`);
+      const until = async (t: string) => {
+        while (!q(t)) await new Promise((r) => setTimeout(r, 1));
+        return q(t)!;
+      };
+      const entry = () => JSON.stringify((JSON.parse(localStorage.getItem("composer.projects.v1")!) as Array<{ id: string }>).find((p) => p.id === id));
+      const t0 = performance.now();
+      const first = entry();
+      q(`project-open-${id}`)!.click();
+      let stamped = -1;
+      const watch = setInterval(() => {
+        if (stamped < 0 && entry() !== first) stamped = Math.round(performance.now() - t0);
+      }, 2);
+      (await until("project-context")).click();
+      (await until("project-export")).click();
+      await until("save-ready");
+      const ready = Math.round(performance.now() - t0);
+      await new Promise((r) => setTimeout(r, later as number));
+      (await until("save-confirm")).click();
+      await new Promise((r) => setTimeout(r, 300));
+      clearInterval(watch);
+      return { stamped, ready, changed: !!q("save-changed"), stillOpen: !!q("save-copy-dialog") };
+    },
+    [id, later] as const,
+  );
+
+for (const before of ["nothing", "a rename", "a duplicate", "a removal"] as const)
+  test(`an existing project opened right after ${before}`, async ({ page }) => {
+    await start(page);
+    const a = await newProject(page, "A");
+    const b = await newProject(page, "B");
+    await toProjects(page);
+    await page.waitForTimeout(600);
+    if (before === "a rename") {
+      await projectAction(page, b, "rename");
+      await page.getByTestId(`project-rename-input-${b}`).fill("B2");
+      await page.getByTestId(`project-rename-input-${b}`).press("Enter");
+    }
+    if (before === "a duplicate") await projectAction(page, b, "duplicate");
+    if (before === "a removal") {
+      await projectAction(page, b, "delete");
+      await page.getByTestId(`project-delete-confirm-${b}`).click();
+      await expect(page.getByTestId("project-remove-dialog")).toHaveCount(0);
+    }
+    console.log("after " + before, JSON.stringify(await openAndSave(page, a, 500)));
+  });
+
+test("another tab only opens the project while Save a copy is ready", async ({ page }) => {
+  await start(page);
+  const a = await newProject(page, "A");
+  await page.waitForTimeout(600);
+  await page.getByTestId("project-context").click();
+  await page.getByTestId("project-export").click();
+  await expect(page.getByTestId("save-ready")).toBeVisible();
+  const other = await page.context().newPage();
+  await start(other);
+  await toProjects(other);
+  await other.getByTestId(`project-open-${a}`).click();
+  await expect(other.getByTestId("project-context")).toBeVisible();
+  await page.waitForTimeout(600);
+  await page.getByTestId("save-confirm").click();
+  await page.waitForTimeout(400);
+  console.log("after another tab only opened it", JSON.stringify({ changed: (await page.getByTestId("save-changed").count()) > 0 }));
+});

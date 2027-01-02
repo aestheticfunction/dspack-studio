@@ -1,0 +1,15 @@
+{
+ "id": 53082826924,
+ "name": "ci",
+ "event": "pull_request",
+ "head_branch": "claude/gifted-einstein-xidy2a",
+ "head_sha": "9459ea2a82a79f26283589c48a39a849f42ce33c",
+ "run_number": 687,
+ "run_attempt": 1,
+ "status": "completed",
+ "conclusion": "failure",
+ "created_at": "2027-01-01T03:33:26Z",
+ "run_started_at": "2027-01-01T03:33:26Z",
+ "updated_at": "2027-01-01T05:46:59Z",
+ "html_url": "https://github.com/aestheticfunction/dspack-studio/actions/runs/53082826924"
+}

@@ -1,0 +1,24 @@
+files: 30 before, 30 after; byte-identical under the same name: 24; changed under the same name: 3; only before: 3; only after: 3
+  changed: 404.html
+  changed: index.html
+  changed: index.txt
+  only before: _next/static/chunks/webpack-c829d99b1564f593.js
+  only before: _next/static/wpxfflQ2RaMFncyxvUo8M/_buildManifest.js
+  only before: _next/static/wpxfflQ2RaMFncyxvUo8M/_ssgManifest.js
+  only after: _next/static/chunks/webpack-5aae1ed209925c04.js
+  only after: _next/static/q64OtOIH2579JPKUOkDfO/_buildManifest.js
+  only after: _next/static/q64OtOIH2579JPKUOkDfO/_ssgManifest.js
+with the build id and hashed names replaced: 26 of 30 identical
+  before 404.html 80c79d902eaff3e8
+  before _next/static/chunks/webpack-<hash>.js c7f4682e43c2df6f
+  before index.html 0ab78674253446f4
+  before index.txt a58b544ae7e5d1bf
+  after  404.html e5b8aac10386f480
+  after  _next/static/chunks/webpack-<hash>.js e583683234eb5a4b
+  after  index.html c02de6a927ecc774
+  after  index.txt 2224d2a9b36a1938
+404.html identical but for the build id, a generated key and the loader's file name: True
+index.html identical but for the build id, a generated key and the loader's file name: True
+index.txt identical but for the build id, a generated key and the loader's file name: True
+webpack loader: 3587 and 3587 bytes; identical but for its one-letter names: True
+check-default-artifact: 30 files clean of 138 markers

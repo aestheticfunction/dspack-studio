@@ -100,6 +100,7 @@ import { RestoreLine, RESTORE_LINE_CSS } from "./restore-line";
 import { CompositionGallery } from "./gallery-view";
 import { promotionIssues, repeatElement, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
+import { afterOwn, onReplaced } from "../../app/page-writes";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
 import { actionDiagnostic } from "./action-diagnostic";
 import { approvedProtocols, approveProtocolChange, browserAuthority, protocolApproval, type Authority, type AuthorityRecord } from "./authority";
@@ -600,7 +601,8 @@ export function LibraryWorkspace({
   const [, setHistoryTick] = useState(0);
   const readyRef = useRef<Ready | null>(null);
   const authorityRef = useRef<Authority | null>(null);
-  const editQueue = useRef<Promise<unknown>>(Promise.resolve());
+  /** SW-1: every change of this context's compositions in this page, one after another (page-writes.ts, `afterOwn`). */
+  const inTurn = <T,>(work: () => Promise<T>): Promise<T> => afterOwn(contextKey(context), work);
   const lastValid = useRef(new Map<string, Instance>());
   const previewSession = useRef(createSessionId());
   const previewCounter = useRef(0);
@@ -669,7 +671,8 @@ export function LibraryWorkspace({
         const onboarding = readRecord("onboarding", store);
         const governor = await governorFor("none", undefined, a2uiVersion, binding);
         // The sample world (D1.1a): the packaged versions, with the reviewed sample versions beside them.
-        let loaded = await loadLibrary(store, { world: "sample", binding });
+        // SW-1: after any change this page began before the workspace was left and has not stored yet.
+        let loaded = await inTurn(() => loadLibrary(store, { world: "sample", binding }));
         // Connected (D1.1b, PD14): the authority's stored versions the device lacks join the Library before any check
         // runs, so each is checked and shown like every other version.
         if (connection) {
@@ -765,6 +768,18 @@ export function LibraryWorkspace({
   }, [layout]);
 
   readyRef.current = ready;
+  // SW-1: another tab's write replaced one of this page's, made at the same moment. In a project the application's own notice
+  // says so; the Sample has none, so it is said here.
+  useEffect(
+    () =>
+      onReplaced(({ where, text }) => {
+        if (!isSample || where !== "compositions:") return false;
+        setNotice({ tone: "bad", text });
+        setAnnounce(text);
+        return true;
+      }),
+    [isSample],
+  );
   useEffect(() => {
     if (!switched || switchFocused.current || !slot || !versionSelect.current) return;
     switchFocused.current = true;
@@ -1089,28 +1104,33 @@ export function LibraryWorkspace({
     if (focus && (layout === "narrow" || (!together && open.library))) setTimeout(() => panels.current.inspector?.focus(), 0);
   };
 
-  const startDraft = async () => {
-    if (!ready || !definition) return;
+  const startDraft = () => inTurn(async () => {
+    const current = readyRef.current ?? ready;
+    if (!current || !definition) return;
+    // Pressed again before the first press's draft was drawn: it is made once.
+    if (current.loaded.library.entry(definition.id)?.draft && !ready?.loaded.library.entry(definition.id)?.draft) return;
     // From the version on screen (D1.1a): a sample version, or an older approved one, is the draft's starting point.
-    const r = await createDraft(ready.loaded, definition.id, deviceStore(), definition.status === "approved" ? definition.version : undefined);
+    const r = await createDraft(current.loaded, definition.id, deviceStore(), definition.status === "approved" ? definition.version : undefined);
     if (!r.ok) return setNotice({ tone: "bad", text: sentence(r.reason) });
     forgetHistory(versionKey(definition.id, r.version));
-    setReady(adopt(ready, r.loaded));
+    const next = adopt(current, r.loaded);
+    readyRef.current = next;
+    setReady(next);
     persist({ ...prefs, version: r.version, scenario: null, state: null, panel: "inspector" });
     setTab("design");
     showInspector();
     setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `Draft v${r.version} created from v${definition.version}. ${staysApproved(definition)}.` });
     setAnnounce(`Draft v${r.version} created. Edit it in the inspector.`);
-  };
+  });
 
   /** Slice D: promote a block into a new draft composition, then open it with its "From a block" section. */
   const promoteNow = (block: BlockDefinition) => promoteWith(block.name, (loaded) => promoteBlockDraft(loaded, block, binding.label, deviceStore()));
   /** D1.3a: an accepted Build surface of this project, promoted the same way, with where it came from recorded. */
   const promoteSurfaceNow = (surface: AcceptedSurface) => promoteWith(surface.name, (loaded) => promoteAcceptedSurface(loaded, surface, deviceStore()));
-  const promoteWith = async (
+  const promoteWith = (
     named: string,
     run: (loaded: LoadedLibrary) => Promise<{ ok: true; loaded: LoadedLibrary; id: string; version: number; warning?: string } | { ok: false; reason: string }>,
-  ): Promise<string | null> => {
+  ): Promise<string | null> => inTurn(async () => {
     const current = readyRef.current ?? ready;
     if (!current) return "The library is not loaded.";
     const r = await run(current.loaded);
@@ -1126,10 +1146,10 @@ export function LibraryWorkspace({
     setAnnounce(`Promoted ${named} to a draft composition.`);
     setTimeout(() => document.getElementById("cl-promotion-section")?.scrollIntoView({ block: "start" }), 120);
     return null;
-  };
+  });
 
   /** D1.3a: a new composition from scratch, in a project (AC51). Stored as a draft and opened like a promotion. */
-  const createNow = async (input: { name: string; purpose: string }): Promise<string | null> => {
+  const createNow = (input: { name: string; purpose: string }): Promise<string | null> => inTurn(async () => {
     const current = readyRef.current ?? ready;
     if (!current) return "The library is not loaded.";
     let made: CompositionDefinition;
@@ -1161,7 +1181,7 @@ export function LibraryWorkspace({
     setNotice(r.warning ? { tone: "warn", text: r.warning } : { tone: "ok", text: `“${made.name}” is a new draft, v1, kept on this device for this project. Add to it with Structure; its checks say what it still needs.` });
     setAnnounce(`Created ${made.name}, draft v1.`);
     return null;
-  };
+  });
 
   const openDraft = (version: number) => {
     persist({ ...prefs, version, state: null });
@@ -1176,7 +1196,7 @@ export function LibraryWorkspace({
     if (!definition || definition.status !== "draft") return Promise.resolve("only a draft can be edited");
 
     const { id, version } = definition;
-    const run = editQueue.current.then(async () => {
+    return inTurn(async () => {
       const current = readyRef.current;
       if (!current) return "not loaded";
       const r = await editDraft(current.loaded, id, version, edit, deviceStore());
@@ -1187,8 +1207,6 @@ export function LibraryWorkspace({
       setNotice(r.warning ? { tone: "warn", text: r.warning } : null);
       return null;
     });
-    editQueue.current = run.catch(() => undefined);
-    return run;
   };
 
   const latestDraft = () => (definition ? readyRef.current?.loaded.library.get(definition.id, definition.version) : undefined);
@@ -1248,9 +1266,10 @@ export function LibraryWorkspace({
     return true;
   };
 
-  const discardNow = async (byKey: boolean) => {
-    if (!ready || !definition) return;
-    const r = await discardDraftVersion(ready.loaded, definition.id, definition.version, deviceStore());
+  const discardNow = (byKey: boolean) => inTurn(async () => {
+    const current = readyRef.current ?? ready;
+    if (!current || !definition) return;
+    const r = await discardDraftVersion(current.loaded, definition.id, definition.version, deviceStore());
     setConfirm(null);
     if (!r.ok) {
       setNotice({ tone: "bad", text: sentence(r.reason) });
@@ -1260,7 +1279,9 @@ export function LibraryWorkspace({
     }
     forgetHistory(key);
     const entry = r.loaded.library.entry(definition.id);
-    setReady(adopt(ready, r.loaded));
+    const next = adopt(current, r.loaded);
+    readyRef.current = next;
+    setReady(next);
     lastValid.current.delete(key);
     persist({ ...prefs, version: entry?.approved?.version ?? entry?.versions[0]?.version ?? null, scenario: null, state: null });
     setTab("design");
@@ -1270,13 +1291,14 @@ export function LibraryWorkspace({
     setAnnounce(said);
     setTimeout(() => focusAfter(canvasHeading.current, byKey), 0);
     return said;
-  };
+  });
 
-  const approveNow = async () => {
-    if (!ready || !definition) return;
-    const governor = ready.governors.get("none")!;
+  const approveNow = () => inTurn(async () => {
+    const current = readyRef.current ?? ready;
+    if (!current || !definition) return;
+    const governor = current.governors.get("none")!;
     const generation = authorityRef.current ? (await authorityRef.current.read()).generation : 0;
-    const r = await approveVersion(ready.loaded, governor, definition.id, definition.version, ready.checks.get("none")?.get(key), deviceStore(), authorityRef.current ?? undefined);
+    const r = await approveVersion(current.loaded, governor, definition.id, definition.version, current.checks.get("none")?.get(key), deviceStore(), authorityRef.current ?? undefined);
     setConfirm(null);
     if (!r.ok) {
       setNotice({ tone: "bad", text: `Not approved: ${r.reason}.` });
@@ -1284,21 +1306,22 @@ export function LibraryWorkspace({
       return `Not approved: ${r.reason}.`;
     }
     forgetHistory(key);
-    const next = adopt(ready, r.loaded);
+    const next = adopt(current, r.loaded);
     const result: VersionCheck = { definition: r.approved, approval: r.approval, scenarios: r.scenarios, previous: { status: "none" } };
     next.hosts.set(key, await hostFor(governor, result));
     next.checks.get("none")!.set(key, result);
     next.approvalGen.set(key, generation);
     next.shas = new Map(next.shas).set(key, r.approval.pins.compositionSha256);
     if (authorityRef.current?.available) next.authority = await authorityRef.current.read();
+    readyRef.current = next;
     setReady({ ...next });
     // The notice names the A2UI version the approval records (R11), and where it was given.
-    const before = ready.loaded.library.entry(definition.id)?.approved?.version;
+    const before = current.loaded.library.entry(definition.id)?.approved?.version;
     setNotice({ tone: r.warning ? "warn" : "ok", text: r.warning ?? `Approved on this device for A2UI ${a2uiVersion}: v${definition.version} can’t change now${before !== undefined ? `, and v${before} stays available` : ""}. Nothing is published.` });
     const said = `Version ${definition.version} approved on this device for A2UI ${a2uiVersion}.`;
     setAnnounce(said);
     return said;
-  };
+  });
 
   /**
    * A6.1 (G1, A6-D2): in an own project, an approval is only what this device's authority records, and whether that
@@ -1487,6 +1510,8 @@ export function LibraryWorkspace({
    * authority's own checks in the A2UI version in view: two calls, and either can stop (connection.ts).
    */
   const sendNow = async (next?: number): Promise<string | void> => {
+    // SW-1: from what this page last stored, once any edit under way is.
+    await inTurn(async () => undefined);
     const current = readyRef.current ?? ready;
     if (!current || !definition || !connection) return;
     // Refused before anything changes: a draft refused here stays a draft (B3), and a version with a write whose

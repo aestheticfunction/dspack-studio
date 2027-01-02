@@ -1,0 +1,256 @@
+[
+ {
+  "name": "protocol-p0",
+  "status": "completed",
+  "conclusion": "success",
+  "started_at": "2027-01-01T03:33:30Z",
+  "completed_at": "2027-01-01T03:38:43Z",
+  "html_url": "https://github.com/aestheticfunction/dspack-studio/actions/runs/53082826924/job/164376328932",
+  "steps": [
+   [
+    1,
+    "success",
+    "Set up job"
+   ],
+   [
+    2,
+    "success",
+    "Run actions/checkout@v4"
+   ],
+   [
+    3,
+    "success",
+    "Run pnpm/action-setup@v4"
+   ],
+   [
+    4,
+    "success",
+    "Run actions/setup-node@v4"
+   ],
+   [
+    5,
+    "success",
+    "Run actions/setup-python@v5"
+   ],
+   [
+    6,
+    "success",
+    "Frozen-lockfile install"
+   ],
+   [
+    7,
+    "success",
+    "Pinned upstream A2UI and validators (outside the workspace)"
+   ],
+   [
+    8,
+    "success",
+    "Conformance against the recorded baseline (reports, never fails the build)"
+   ],
+   [
+    9,
+    "success",
+    "S3 transcripts through the official validators (fails on a failed result or control)"
+   ],
+   [
+    15,
+    "success",
+    "Post Run actions/setup-python@v5"
+   ],
+   [
+    16,
+    "success",
+    "Post Run actions/setup-node@v4"
+   ],
+   [
+    17,
+    "success",
+    "Post Run pnpm/action-setup@v4"
+   ],
+   [
+    18,
+    "success",
+    "Post Run actions/checkout@v4"
+   ],
+   [
+    19,
+    "success",
+    "Complete job"
+   ]
+  ]
+ },
+ {
+  "name": "test",
+  "status": "completed",
+  "conclusion": "failure",
+  "started_at": "2027-01-01T03:33:48Z",
+  "completed_at": "2027-01-01T05:46:58Z",
+  "html_url": "https://github.com/aestheticfunction/dspack-studio/actions/runs/53082826924/job/164376329177",
+  "steps": [
+   [
+    1,
+    "success",
+    "Set up job"
+   ],
+   [
+    2,
+    "success",
+    "Run actions/checkout@v4"
+   ],
+   [
+    3,
+    "success",
+    "Run pnpm/action-setup@v4"
+   ],
+   [
+    4,
+    "success",
+    "Run actions/setup-node@v4"
+   ],
+   [
+    5,
+    "success",
+    "Frozen-lockfile install"
+   ],
+   [
+    6,
+    "success",
+    "Contract gates (A2UI 0.9.1 + 1.0) and scenario surfaces"
+   ],
+   [
+    7,
+    "success",
+    "Contract copies match the authoritative dspack main (sync check)"
+   ],
+   [
+    8,
+    "success",
+    "Astryx vocabulary drift check (report-only, local CLI)"
+   ],
+   [
+    9,
+    "success",
+    "Unit tests"
+   ],
+   [
+    10,
+    "success",
+    "Deploy tool rehearsal (the pilot's configuration against a local stand-in; deploys nothing)"
+   ],
+   [
+    11,
+    "success",
+    "Type checks"
+   ],
+   [
+    12,
+    "success",
+    "Static export (the deploy artifact)"
+   ],
+   [
+    13,
+    "success",
+    "Cache Playwright browsers"
+   ],
+   [
+    14,
+    "success",
+    "Install Playwright chromium"
+   ],
+   [
+    15,
+    "success",
+    "S3 interop (the independent agent against the local authority)"
+   ],
+   [
+    16,
+    "success",
+    "Playwright (replay, live-deterministic, interactive, inspectors, break-it, import/export)"
+   ],
+   [
+    17,
+    "success",
+    "Composer static export (the agent-mode suite's artifact)"
+   ],
+   [
+    18,
+    "success",
+    "Playwright (composer hosted/demo \u2014 Build loop, surface authoring, flows, governance, hygiene)"
+   ],
+   [
+    19,
+    "success",
+    "Playwright (composer agent-mode decisions, provider configuration, browser/agent parity, accessibility)"
+   ],
+   [
+    20,
+    "success",
+    "Composer experimental export (interface blocks; the beta's artifact, never production's)"
+   ],
+   [
+    21,
+    "failure",
+    "Playwright (composer experimental \u2014 interface blocks behind the build flag)"
+   ],
+   [
+    22,
+    "skipped",
+    "Composer local-only export (the local demonstration's artifact, never deployed)"
+   ],
+   [
+    23,
+    "skipped",
+    "Isolation (the local-only artifact carries the connected workspace; the deployable one does not)"
+   ],
+   [
+    24,
+    "skipped",
+    "Playwright (the local demonstration \u2014 the connected workspace against the local runner)"
+   ],
+   [
+    25,
+    "skipped",
+    "Playwright (composer experimental and local-only builds against the real local agent)"
+   ],
+   [
+    26,
+    "success",
+    "Upload what the failing page tests wrote"
+   ],
+   [
+    49,
+    "skipped",
+    "Post Cache Playwright browsers"
+   ],
+   [
+    50,
+    "skipped",
+    "Post Run actions/setup-node@v4"
+   ],
+   [
+    51,
+    "success",
+    "Post Run pnpm/action-setup@v4"
+   ],
+   [
+    52,
+    "success",
+    "Post Run actions/checkout@v4"
+   ],
+   [
+    53,
+    "success",
+    "Complete job"
+   ]
+  ]
+ },
+ {
+  "name": "production-hosted-ai-off",
+  "status": "completed",
+  "conclusion": "skipped",
+  "started_at": "2027-01-01T03:33:27Z",
+  "completed_at": "2027-01-01T03:33:27Z",
+  "html_url": "https://github.com/aestheticfunction/dspack-studio/actions/runs/53082826924/job/164376329952",
+  "steps": []
+ }
+]

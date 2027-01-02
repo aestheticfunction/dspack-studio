@@ -103,6 +103,7 @@ export const WORKSPACE_CSS = `
 .bw-big { font-size: 16px; font-weight: 600; color: var(--fg); margin: 4px 0 2px; overflow-wrap: anywhere; }
 .bw-warn { color: var(--warn); font-size: 14px; line-height: 1.5; margin: 8px 0; }
 .bw-error { color: var(--err); font-size: 13px; margin: 4px 0 0; }
+.bw-not-saved { color: var(--err); }
 /* A3: the conversion dialog's report. Plain lists under plain headings; the dialog itself scrolls. */
 .bw-convert__said { margin: 0 0 8px; color: var(--fg-dim); font-size: 13px; }
 .bw-convert__body { display: grid; gap: 14px; }

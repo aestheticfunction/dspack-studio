@@ -1,0 +1,29 @@
+L10 (a project that was only opened) and L11 (a project another tab did change), on 8845ed7a: L10 fails, L11 passes
+== v0.9.1
+  ✘  1 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press (17.9s)
+  ✘  2 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here (20.6s)
+  ✓  3 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:345:3 › SW-1: one tab, and the list's turn › L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change (21.0s)
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+  2 failed
+  1 passed (1.0m)
+== v1.0
+  ✘  1 [v1.0] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press (17.9s)
+  ✘  2 [v1.0] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here (20.8s)
+  ✓  3 [v1.0] › e2e/composer-stale-writes-list.spec.ts:345:3 › SW-1: one tab, and the list's turn › L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change (21.0s)
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+  2 failed
+  1 passed (1.2m)
+
+The same with the correction in save-copy.ts: all pass
+== v0.9.1
+  ✓  1 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press (3.1s)
+  ✓  2 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here (6.7s)
+  ✓  3 [v0.9.1] › e2e/composer-stale-writes-list.spec.ts:345:3 › SW-1: one tab, and the list's turn › L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change (20.8s)
+  3 passed (31.4s)
+== v1.0
+  ✓  1 [v1.0] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press (3.1s)
+  ✓  2 [v1.0] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here (6.8s)
+  ✓  3 [v1.0] › e2e/composer-stale-writes-list.spec.ts:345:3 › SW-1: one tab, and the list's turn › L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change (20.4s)
+  3 passed (34.0s)
