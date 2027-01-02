@@ -1,0 +1,27 @@
+# The words in a stuck Keep bar covered focused controls (SC 2.4.11), found by composer-blocks-a11y before the
+# push, on the build of be285f71. Alone, one worker. CI had passed this test on 657c911b.
+Running 1 test using 1 worker
+[1/1] [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, max call: WCAG 2.2 AA in the rendered surface
+  1) [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, max call: WCAG 2.2 AA in the rendered surface 
+    Error: 320 x 720: focus
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 5
+    - Array []
+    + Array [
+    +   "Tab 1: the focused DIV is entirely hidden (SC 2.4.11)",
+    +   "Tab 2: the focused DIV is entirely hidden (SC 2.4.11)",
+    +   "Shift+Tab to stop 1: the focused DIV is entirely hidden (SC 2.4.11)",
+    + ]
+      419 |   await page.keyboard.press("Shift+Tab");
+      420 |   expect.soft(await focusIn(page, sel), `${at}: Shift+Tab leaves the canvas before its first stop`).toBe(false);
+    > 421 |   expect.soft(failures, `${at}: focus`).toEqual([]);
+          |                                         ^
+      422 |   await endAtCanvas(page, sel);
+      423 | }
+      424 |
+        at traverse (/home/user/dspack-studio/e2e/composer-blocks-a11y.spec.ts:421:41)
+        at /home/user/dspack-studio/e2e/composer-blocks-a11y.spec.ts:589:9
+    Error Context: ../../../tmp/claude-0/s/533573187237/scratchpad/repro1/composer-blocks-a11y-Astry-2ba58--AA-in-the-rendered-surface-composer-experimental/error-context.md
+  1 failed
+    [composer-experimental] › e2e/composer-blocks-a11y.spec.ts:542:5 › Astryx guide-steps, max call: WCAG 2.2 AA in the rendered surface 

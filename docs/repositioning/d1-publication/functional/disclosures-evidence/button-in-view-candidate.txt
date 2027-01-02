@@ -1,0 +1,9 @@
+# candidate, redesigned artifact
+pilot 390x844 | screen: button bottom 466 of 844 | flow: button bottom 518 of 844
+pilot 390x844 first-run card | screen: button bottom 642 of 844 | flow: button bottom 518 of 844
+pilot 390x667 | screen: button bottom 452 of 667 | flow: button bottom 504 of 667
+pilot 390x667 first-run card | screen: button bottom 628 of 667 | flow: button bottom 504 of 667
+ollama 390x844 | screen: button bottom 484 of 844 | flow: button bottom 484 of 844
+ollama 390x844 first-run card | screen: button bottom 659 of 844 | flow: button bottom 484 of 844
+ollama 390x667 | screen: button bottom 470 of 667 | flow: button bottom 470 of 667
+ollama 390x667 first-run card | screen: button bottom 645 of 667 | flow: button bottom 470 of 667

@@ -65,12 +65,17 @@ node apps/composer/scripts/pilot-operator.mjs close                  # SHUTS HOS
 node apps/composer/scripts/pilot-operator.mjs close --code P1        # one session only; nothing is shut down
 node apps/composer/scripts/pilot-operator.mjs revoke --code P1       # that person, for the whole pilot; or --email ADDRESS
 node apps/composer/scripts/pilot-operator.mjs reconcile              # needs CLOUDFLARE_API_TOKEN (AI Gateway: Read) and CLOUDFLARE_ACCOUNT_ID
+node apps/composer/scripts/pilot-operator.mjs reconcile --accept stop-rule:P1   # clears that one finding (section 5)
+node apps/composer/scripts/pilot-operator.mjs watch                  # reads `status` every 15 seconds, until you stop it
 node apps/composer/scripts/pilot-operator.mjs end --confirm "end the pilot"
 ```
 
 **`close` without a code is the shutdown.** It ends every open session and records the time in the ledger. No version uploaded up to then can
 be on again, whatever its switch says. The script then asks for `status` and exits 0 only if the ledger holds the shutdown, no session is open
 and the Worker's version no longer counts. If it says NOT SHUT DOWN, repeat it, or stop everyone at Access or the gateway (section 6).
+
+**`watch` tells you when generation pauses.** *(Added 1 January 2027. It needs the count to be deployed: section 4.)* Leave it running in a window of its own during a session. It prints each open session's count when that changes. It rings the terminal's bell when
+generation pauses, and every time `status` cannot be read, because then nobody knows; it goes on either way. If your sign-in has run out, sign in again and it goes on by itself. **It changes nothing and resumes nothing.**
 
 A code is a letter and one or two digits. It stands for the person in every record; the ledger keeps a salted digest of their address and
 never the address. `open --limit-usd 2` gives a session less than its 4 USD; nothing gives it more.
@@ -102,7 +107,17 @@ still says `on` (after `close` and before step 2 below, or after a rollback), tu
 
 **During.** `status` shows each session's spending and whether generation is paused. No deploy during a session.
 
-**Tally the refusals by hand** *(decided 30 December 2026)*. The accepted runbook pauses the pilot when busy or refused answers reach **10% over at least 20 requests**. Nothing in the Worker counts them: `status` has no such figure. So the
+**The stop rule counts by itself, once it is deployed** *(built 1 January 2027, [REQUEST-COUNT.md](REQUEST-COUNT.md); decided in [A6-DECISIONS.md](A6-DECISIONS.md), section 57, P-7)*. **Until then the tally sheet below stays in use.** It is deployed when `status` shows `requests` for each session; if it does not, tally by hand. (`watch` says so too.)
+Once it is: start `watch` when the session opens. `status` shows for each session:
+
+| | |
+|---|---|
+| `requests` | Requests answered. One build is several: a plan, a screen, and up to two repairs. A malformed request is not one, nor is one that met a used-up budget |
+| `refused` | Those answered busy, over this minute's limit, or paused. A pause counts once, however often the person presses |
+| `stopRule` | `true` once 1 in 10 was refused, over at least 20 requests. **In a `pilot` session generation is then paused for everyone, and only you can resume it** (section 5). A benchmark session only shows it |
+| `uncounted` | Requests whose count was lost. In a `pilot` session that pauses generation too |
+
+**Tally the refusals by hand, until the count is deployed** *(decided 30 December 2026)*. The accepted runbook pauses the pilot when busy or refused answers reach **10% over at least 20 requests**. Without the count, nothing in the Worker counts them: `status` has no such figure. So the
 facilitator keeps two counts for each session, as it runs: requests made, and requests answered busy or refused. The session's code goes with them, and nothing the person wrote. At 20 requests and more, 1 refused in 10 means: pause.
 ***Rehearsed on 31 December 2026:** without an aid the rule was missed. **Use the [tally sheet](o2-rehearsal-evidence/stop-rule/tally-sheet.html), and fill in the box before the next request.** Result: [O2-REHEARSAL.md](O2-REHEARSAL.md), section 3.*
 **That the rule can be applied from such a tally is verified at the operational rehearsal,** before anyone is invited. The person's remaining budget is also worked out by hand, from `status`.
@@ -138,7 +153,9 @@ Until it is ended, such a version can do little: it needs to be deployed, its en
 
 **Any call whose cost is not proven stops everyone**: a timeout, a provider error, a busy gateway, an answer without complete usage, a Worker
 that died in the middle. Its whole reservation stays counted. This is what the owner asked for, and it will happen in ordinary use. The page
-says that generation is paused and that nothing the person did caused it.
+says that hosted AI is paused while earlier requests are checked, and to tell the facilitator.
+
+**So does the stop rule, and so does a count that was lost** *(once deployed, section 4)*. Both are findings like the others, in the table below. `close` clears neither: until you have named it, no session opens.
 
 `reconcile` reads the gateway's log and compares it, call by call:
 
@@ -155,11 +172,23 @@ says that generation is paused and that nothing the person did caused it.
 | `logged-twice` | One reservation, two calls: the gateway retried |
 | `other-model`, `over-bound`, `other-billing` | Another model served, more was used than the bound allows, or something was billed at another rate |
 | `unrecorded` | A call that nobody reserved: something else is using this gateway |
+| `stop-rule:P1` | In P1's session, 1 request in 10 or more was answered busy or refused, over at least 20. Nothing is wrong with the money |
+| `uncounted:P1` | A request of P1 was answered, or cut off, and could not be counted. The person kept the answer they had |
 
 A finding is cleared only by its full name, after its cause is written down: `reconcile --accept not-logged:<call id>`. A call with two
 findings needs both named in one command. It is then counted at the most it can have cost; where another model or another rate was billed and
 the log shows no cost, that is the dearest call any listed model can make, about 2.37 USD. There is no way to clear all of them at once, and a
 later log does not clear one, except that a row or a cost that was missing may arrive.
+
+**To resume after the stop rule:** `status`, and write down the session's `requests` and `refused`. Find out why so many were refused: most likely several people at once, over 18 calls in a minute. Decide whether to go on or to `close`. To go on: `reconcile --accept stop-rule:P1`. **That session's count then starts again from zero.**
+
+**To resume after a lost count:** `reconcile --accept uncounted:P1`. What is not known is counted as one more request, refused; that can itself reach the stop rule, which is then another finding to name. **If `reconcile` is refused with "500, and no answer from the pilot's Worker", if the finding comes back with the next request, or if `status` says `paused` and lists neither a finding nor an unclear call, this version cannot keep the count. `close`, and do not go on with it.**
+A person who leaves in the middle of an answer can cause both: after about a minute the call is unclear, and after two its request is `uncounted`. So wait the two minutes, then reconcile once, naming it.
+
+**After a rollback to a version without the count:**
+
+- **A finding that stands still stops generation there, and that version cannot clear it:** `reconcile --accept stop-rule:P1` leaves it standing. Go back to a version with the count to clear it.
+- **That version counts nothing.** It cannot be on either, because hosted AI is shut down with `close` before every deployment, and a shutdown covers every version uploaded before it. If a version without the count is ever deployed anew and turned on, use the tally sheet.
 
 **The first paid call is a check in itself.** Whether the AI binding passes the call's id to the gateway's log could not be tested without
 paying. If it does not, the first `reconcile` reports `not-logged` and `unrecorded`, and generation stays stopped. That is the safe result,

@@ -1,0 +1,35 @@
+# The corrected spec against a sheet broken on purpose (then restored). Screens 0, 11 and 23, third and last: 6 tests each; 11 and 23 hold a spinner.
+
+## no message when half done
+exit 1; 6 failed
+   Error: expect(locator).toContainText(expected) failed
+   Expected substring: "are not rated yet"
+   Received string:    ""
+
+## a half-done sheet said to be complete
+exit 1; 6 failed
+   Error: expect(locator).toContainText(expected) failed
+   Expected substring: "are not rated yet"
+   Received string:    "Saved. Every screen is rated."
+
+## no message when complete
+exit 1; 6 failed
+   Error: expect(locator).toHaveText(expected) failed
+   Expected: "Saved. Every screen is rated."
+
+## the wrong message when complete
+exit 1; 6 failed
+   Error: expect(locator).toHaveText(expected) failed
+   Expected: "Saved. Every screen is rated."
+
+## saving says nothing at all
+exit 1; 6 failed
+   Error: expect(locator).toContainText(expected) failed
+   Expected substring: "are not rated yet"
+   Received string:    ""
+
+## the right words, but not as a status
+exit 1; 6 failed
+   Error: element(s) not found
+   Error: expect(locator).toContainText(expected) failed
+   Expected substring: "are not rated yet"

@@ -1,0 +1,25 @@
+ok   pilot, hosted | 1440x900 | New screen | line 264-325, button 333-373
+ok   pilot, hosted | 1440x900 | New journey | line 264-325, button 333-373
+ok   pilot, hosted | 1440x900 first run | New screen | line 368-429, button 437-477
+ok   pilot, hosted | 1440x900 first run | New journey | line 264-325, button 333-373
+ok   pilot, hosted | 390x844 | New screen | line 301-414, button 422-466
+ok   pilot, hosted | 390x844 | New journey | line 301-414, button 474-518
+ok   pilot, hosted | 390x844 first run | New screen | line 477-590, button 598-642
+ok   pilot, hosted | 390x844 first run | New journey | line 301-414, button 474-518
+ok   pilot, hosted | 390x667 | New screen | line 287-400, button 408-452
+ok   pilot, hosted | 390x667 | New journey | line 287-400, button 460-504
+ok   pilot, hosted | 390x667 first run | New screen | line 462-576, button 584-628
+ok   pilot, hosted | 390x667 first run | New journey | line 287-400, button 460-504
+ok   a local model | 1440x900 | New screen | line 264-342, button 350-390
+ok   a local model | 1440x900 | New journey | line 264-342, button 350-390
+ok   a local model | 1440x900 first run | New screen | line 368-446, button 454-494
+ok   a local model | 1440x900 first run | New journey | line 264-342, button 350-390
+ok   a local model | 390x844 | New screen | line 301-432, button 440-484
+ok   a local model | 390x844 | New journey | line 301-432, button 440-484
+ok   a local model | 390x844 first run | New screen | line 477-607, button 615-659
+ok   a local model | 390x844 first run | New journey | line 301-432, button 440-484
+ok   a local model | 390x667 | New screen | line 287-418, button 426-470
+ok   a local model | 390x667 | New journey | line 287-418, button 426-470
+ok   a local model | 390x667 first run | New screen | line 462-593, button 601-645
+ok   a local model | 390x667 first run | New journey | line 287-418, button 426-470
+24 of 24: the line is wholly on screen, above the button, before anything is pressed

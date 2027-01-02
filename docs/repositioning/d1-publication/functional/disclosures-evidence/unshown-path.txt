@@ -1,0 +1,5 @@
+the Build page of a new project: New… open: 0; sending line: 0; the words "is sent" anywhere on the page: 0
+its first ready-made outline, opened: New… open: 0; sending line: 0; the words "is sent" anywhere on the page: 0
+the button there: 1 “Create the journey and draft its steps”; requests posted so far: 0
+after pressing it: requests posted: 1; the first holds the step's sentence: "a dialog for inviting teammates to the workspace"
+after the press: New… open: 0; sending line: 0; the words "is sent" anywhere on the page: 0

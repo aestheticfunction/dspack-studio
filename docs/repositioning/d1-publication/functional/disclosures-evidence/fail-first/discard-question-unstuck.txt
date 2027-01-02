@@ -1,0 +1,35 @@
+# With the words above it, asking about a discard unstuck the Keep bar at 390 x 844 as the question opened.
+# composer-confirmations found it before the push, on the build of de33c858. CI had passed both on 657c911b.
+
+== aff-a.log: the two failures and the totals
+  1) [composer-experimental] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard a draft 390x844 pinched to 2 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is seen 
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 229
+    - Array []
+  2) [composer-experimental] › e2e/composer-confirmations.spec.ts:357:7 › tap 6 › Q4 Discard a draft 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    Error: answered
+    expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: 0
+    Received: 1
+  2 failed
+  932 passed (37.8m)
+
+== aff-b.log: the two failures and the totals
+  1) [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:142:5 › a page pinched larger › Q2 Discard a draft 390x844 pinched to 2 (discard; CSA-AC2, AC12): tapped again and again wherever it is in what is se
+    Error: where a tap acted, reached another control, came closer than 36 px or moved what is seen sideways
+    expect(received).toEqual(expected) // deep equality
+    - Expected  -   1
+    + Received  + 229
+    - Array []
+  2) [composer-experimental-a2ui-1.0] › e2e/composer-confirmations.spec.ts:357:7 › tap 6 › Q4 Discard a draft 390x844 tap 6 times (CSA-AC6, AC9): the acting button acts at once, once, and what follows it is not pressed 
+    Error: answered
+    expect(locator).toHaveCount(expected) failed
+    Locator:  locator('[data-testid="bw-draft-discard-confirm"]')
+    Expected: 0
+    Received: 1
+  2 failed
+  2 skipped
+  470 passed (52.7m)

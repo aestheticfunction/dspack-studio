@@ -167,10 +167,17 @@ export interface DraftStageProps {
   ready: { fresh: number; n: number; replaces: boolean } | null;
   onShowReady: (fresh: number) => void;
   keeping: boolean;
+  /** H3: where Try again (and Change it) send, said above the bar; null where they send nothing. */
+  sends: string | null;
+  /** A narrow window, where those words can leave the bar no room to stick. */
+  narrow: boolean;
   onTryAgain: () => void;
   onDiscard: () => void;
   onKeep: () => void;
 }
+
+/** The id of the Keep bar's words, which Change it is described by as well where they are on screen with it. */
+const followSendsId = (turn: number) => `bw-follow-sends-${turn}`;
 
 export function DraftStage(props: DraftStageProps) {
   const { turn, name, system, registryId, keepable, retrying, tryFailed, keeping } = props;
@@ -195,15 +202,26 @@ export function DraftStage(props: DraftStageProps) {
     const el = keepRef.current;
     const root = document.documentElement;
     if (!el) return;
-    const set = () => root.style.setProperty("--v6-keep-bar", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    const set = () => {
+      root.style.setProperty("--v6-keep-bar", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+      // H3: words and bar over 30% of a narrow window covered focused controls whole (SC 2.4.11), so there the bar stays
+      // under the screen, as on a short window (workspace-css.ts). A toast docked in it does not count. It is decided by
+      // the bar alone: while the bar asks its question it stays where it was, so nothing moves under a finger.
+      const bar = el.querySelector('[data-testid="bw-keep-bar"]');
+      if (!bar) return;
+      const words = el.querySelector(".bw-keep__sends")?.getBoundingClientRect().height ?? 0;
+      el.toggleAttribute("data-loose", props.narrow && words > 0 && words + bar.getBoundingClientRect().height > window.innerHeight * 0.3);
+    };
     set();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
     observer?.observe(el);
+    window.addEventListener("resize", set);
     return () => {
       observer?.disconnect();
+      window.removeEventListener("resize", set);
       root.style.removeProperty("--v6-keep-bar");
     };
-  }, [hasBar]);
+  }, [hasBar, props.narrow]);
   // B4: a toast is said here, in the Keep bar, above its buttons, while the bar is on screen: it covers nothing.
   const dockRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -299,6 +317,13 @@ export function DraftStage(props: DraftStageProps) {
               {tryFailed}
             </p>
           )}
+          {/* On a narrow window the words leave the bar while it asks about discarding: Try again is not offered then, and
+              the Inspector has its own. Kept there they made the question too tall for the window. */}
+          {props.sends && !(props.narrow && question.asked === asks) && (
+            <p className="bw-keep__sends" id={followSendsId(turn.id)} data-testid="follow-sends">
+              {props.sends}
+            </p>
+          )}
           {question.asked === asks ? (
             <Ask
               q={question}
@@ -337,7 +362,7 @@ export function DraftStage(props: DraftStageProps) {
               type="button"
               className={keepable ? "sh-btn sh-btn--quiet" : "sh-btn sh-btn--primary"}
               aria-disabled={retrying || props.waiting || undefined}
-              aria-describedby={props.waiting && !retrying ? `bw-try-wait-${turn.id}` : undefined}
+              aria-describedby={[props.sends && followSendsId(turn.id), props.waiting && !retrying && `bw-try-wait-${turn.id}`].filter(Boolean).join(" ") || undefined}
               onClick={() => !retrying && !props.waiting && props.onTryAgain()}
               data-testid="bw-try-again"
             >
@@ -384,6 +409,10 @@ export interface DraftInspectorProps {
   /** A draft is being made: a change waits. */
   changing: boolean;
   onChange: (instruction: string) => void;
+  /** H3: where Change it sends (the Keep bar's words), and whether they must be shown here too: the Inspector covers
+   *  the bar on a narrow window, and on a short one the bar does not stick. */
+  sends: string | null;
+  sendsHere: boolean;
 }
 
 /** A rule's name from its id, as the Library names rules: "rule.button-carries-text" reads "Button carries text". */
@@ -521,7 +550,15 @@ export function DraftInspector(props: DraftInspectorProps) {
           </label>
         </section>
       )}
-      {props.canChange && <AskForChange titleId={titleId} changing={props.changing} onChange={props.onChange} />}
+      {props.canChange && (
+        <AskForChange
+          titleId={titleId}
+          changing={props.changing}
+          onChange={props.onChange}
+          sends={props.sendsHere ? props.sends : null}
+          sendsId={props.sends ? (props.sendsHere ? `${titleId}-sends` : followSendsId(turn.id)) : undefined}
+        />
+      )}
       {/* Everything a result's Technical details had (V5.0 criterion 6): the replay notice, the checks, the interface
           block, the pipeline, the receipt and its timing; the model, the purpose and why it stopped first. */}
       <TechnicalDetails
@@ -593,7 +630,7 @@ export function DraftInspector(props: DraftInspectorProps) {
  * Ask for a change: words applied to this draft, checked again, as a new draft (V6a's Refine). The draft it came from
  * stays as it is; the new one keeps its name and where Keep would put it.
  */
-function AskForChange({ titleId, changing, onChange }: { titleId: string; changing: boolean; onChange: (instruction: string) => void }) {
+function AskForChange({ titleId, changing, onChange, sends, sendsId }: { titleId: string; changing: boolean; onChange: (instruction: string) => void; sends: string | null; sendsId: string | undefined }) {
   const [text, setText] = useState("");
   const submit = () => {
     if (changing || !text.trim()) return;
@@ -613,7 +650,12 @@ function AskForChange({ titleId, changing, onChange }: { titleId: string; changi
         }}
       >
         <textarea className="bw-input" rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Make the title say Welcome" aria-label="What to change in this draft" data-testid="bw-change-prompt" />
-        <button type="submit" className="sh-btn" aria-disabled={changing || !text.trim() || undefined} data-testid="build-refine">
+        {sends && (
+          <p className="bw-change__sends" id={sendsId} data-testid="change-sends">
+            {sends}
+          </p>
+        )}
+        <button type="submit" className="sh-btn" aria-describedby={sendsId} aria-disabled={changing || !text.trim() || undefined} data-testid="build-refine">
           {changing ? "Drafting…" : "Change it"}
         </button>
       </form>

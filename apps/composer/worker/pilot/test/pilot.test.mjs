@@ -3,8 +3,10 @@
  * provider was not called, so every test that expects one counts the calls. controls.mjs removes each enforcing line in
  * turn and shows the test named for it failing.
  */
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { ANSWER_USD, HOST, HOUR, ONE, OPERATOR, REQUEST, TWO, answer, otherKeys, pilot } from "./harness.mjs";
+import { ANSWER_USD, HOST, HOUR, ONE, OPERATOR, REQUEST, TWO, answer, otherKeys, pilot, pure } from "./harness.mjs";
 
 let p;
 const start = async (options) => (p = await pilot(options));
@@ -15,6 +17,14 @@ const refusedWith = (res, code, status) => {
   expect(res.json.message.length).toBeGreaterThan(20);
 };
 const small = [["config.mjs", "participant: usd(8)", "participant: usd(0.2)"], ["config.mjs", "day: usd(8)", "day: usd(0.3)"], ["config.mjs", "total: usd(30)", "total: usd(0.5)"]];
+/** The ledger's own tables, read from the disk. */
+const tables = () => {
+  const { DatabaseSync } = process.getBuiltinModule("node:sqlite");
+  const file = join(p.dir, readdirSync(p.dir, { recursive: true }).find((f) => /PilotLedger.[0-9a-f]{64}\.sqlite$/.test(f)));
+  const db = new DatabaseSync(file, { readOnly: true });
+  const names = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_cf%' ESCAPE '\\'").all();
+  return Object.fromEntries(names.map(({ name }) => [name, db.prepare(`SELECT * FROM "${name}"`).all().map((row) => ({ ...row }))]));
+};
 /** What the one unclear call still counts for. One of these requests reserves about 0.044 USD. */
 const reservedStill = async () => {
   const { unclear } = await p.status();
@@ -562,7 +572,9 @@ describe("H-4: every limit, before the call", () => {
   it("concurrency: at most eighteen calls start in a minute, and the refused one cost nothing", async () => {
     await start();
     await p.open();
-    const results = await Promise.all(Array.from({ length: 22 }, () => p.propose()));
+    // Two people, so that neither reaches the stop rule's twenty requests.
+    await p.open(TWO);
+    const results = await Promise.all(Array.from({ length: 22 }, (_, i) => p.propose(i % 2 ? ONE : TWO)));
     expect(results.filter((r) => r.status === 200)).toHaveLength(18);
     for (const r of results.filter((x) => x.status !== 200)) refusedWith(r, "rate-limited", 429);
     expect(p.provider.calls).toHaveLength(18);
@@ -686,6 +698,490 @@ describe("provider failure: nothing is assumed to be free", () => {
     expect([res.status, res.json.error, res.json.cause, res.json.calls.length]).toEqual([502, "declined", "unusable-output", 1]);
     expect(p.provider.calls).toHaveLength(1);
     expect((await p.status()).spent.pilot.totalUsd).toBeCloseTo(ANSWER_USD, 9);
+  });
+});
+
+/**
+ * The stop rule (REQUEST-COUNT.md; A6-DECISIONS.md, P-7 and P-8): when busy or refused answers reach 10% over at least
+ * 20 requests in a session, generation pauses until the operator names the finding. The gateway's own busy answer
+ * pauses everyone by itself, so these reach the threshold with the minute's limit, and the test's clock.
+ */
+describe("the stop rule: each session's requests are counted, and the pilot pauses itself", () => {
+  const all = (n, send) => Promise.all(Array.from({ length: n }, send));
+  /** So many requests, each answered with a proposal. */
+  const made = async (n, who = ONE) => expect((await all(n, () => p.propose(who))).map((r) => r.status)).toEqual(Array(n).fill(200));
+  /** So many refused, the minute's eighteen calls having been made. */
+  const limited = async (n, who = ONE) => {
+    for (const r of await all(n, () => p.propose(who))) refusedWith(r, "rate-limited", 429);
+  };
+  const nextMinute = () => p.advance(61_000);
+  /** What `status` says of a session, the person's latest unless another is asked for: requests, busy or refused, whether the rule applies. */
+  const count = async (code = "P1", nth = -1) => {
+    const s = (await p.status()).sessions.filter((x) => x.code === code).at(nth);
+    return [s.requests, s.refused, s.stopRule];
+  };
+  const both = async () => {
+    await start();
+    await p.open();
+    await p.open(TWO);
+  };
+  /** Nineteen requests of the first person, `refused` of them by the minute's limit; then the next minute. */
+  const nineteen = async (refused) => {
+    await both();
+    await made(refused - 1, TWO);
+    await made(19 - refused);
+    await limited(refused);
+    expect(await count()).toEqual([19, refused, false]);
+    await nextMinute();
+  };
+  const STOP = { paused: true, findings: ["stop-rule:P1"] };
+  const GOES_ON = { paused: false, findings: [] };
+  const accept = async (...names) => (await p.act("reconcile", { entries: p.log(), accept: names })).json;
+  const PROSE = { result: answer({ content: [{ type: "text", text: "Here you are:" }] }) };
+  /** The provider's next answers wait for this. */
+  const gate = (reply = () => ({ result: answer() })) => {
+    let release;
+    const open = new Promise((r) => (release = r));
+    p.provider.reply = async (...given) => (await open, reply(...given));
+    return release;
+  };
+
+  it("stop rule: nineteen requests, five of them refused, do not pause", async () => {
+    await both();
+    await made(4, TWO);
+    await made(14);
+    await limited(5);
+    expect(await count()).toEqual([19, 5, false]);
+    expect(await p.status()).toMatchObject(GOES_ON);
+    await nextMinute();
+    expect((await p.propose(TWO)).status).toBe(200);
+  });
+
+  it("stop rule: the twentieth request, two refused in all, is answered, and then generation is paused for everyone", async () => {
+    await nineteen(2);
+    expect((await p.propose()).status).toBe(200);
+    expect(await count()).toEqual([20, 2, true]);
+    expect(await count("P2")).toEqual([1, 0, false]);
+    expect(await p.status()).toMatchObject(STOP);
+    const calls = p.provider.calls.length;
+    for (const who of [ONE, TWO]) refusedWith(await p.propose(who), "paused", 503);
+    expect((await p.models()).json.hosted).toMatchObject({ available: false, error: "paused" });
+    expect(p.provider.calls).toHaveLength(calls);
+  });
+
+  it("stop rule: a refused request can be the one that pauses it", async () => {
+    await both();
+    await made(18);
+    await limited(2);
+    expect(await count()).toEqual([20, 2, true]);
+    expect(await p.status()).toMatchObject(STOP);
+  });
+
+  it("stop rule: two refused in twenty-one are less than one in ten", async () => {
+    await both();
+    await made(18);
+    await limited(1);
+    await nextMinute();
+    await made(1);
+    expect(await count()).toEqual([20, 1, false]);
+    await made(17, TWO);
+    await limited(1);
+    expect(await count()).toEqual([21, 2, false]);
+    expect(await p.status()).toMatchObject(GOES_ON);
+  });
+
+  it("stop rule, at once: ten requests sent together are ten", async () => {
+    await start();
+    await p.open();
+    const release = gate();
+    const sent = all(10, () => p.propose());
+    await expect.poll(() => p.provider.calls.length).toBe(10);
+    release();
+    expect((await sent).map((r) => r.status)).toEqual(Array(10).fill(200));
+    expect(await count()).toEqual([10, 0, false]);
+  });
+
+  it("stop rule, at once: two requests, either of which would cross the threshold, make one finding", async () => {
+    await nineteen(3);
+    const before = p.provider.calls.length;
+    const release = gate();
+    const sent = all(2, () => p.propose());
+    await expect.poll(() => p.provider.calls.length).toBe(before + 2);
+    release();
+    expect((await sent).map((r) => r.status)).toEqual([200, 200]);
+    expect(await count()).toEqual([21, 3, true]);
+    expect(await p.status()).toMatchObject(STOP);
+  });
+
+  it("stop rule, not counted: whoever has no open session, and a request that is malformed", async () => {
+    await start();
+    refusedWith(await p.propose(), "no-session", 403);
+    await p.open();
+    expect((await p.request("/api/propose", { method: "POST", body: REQUEST })).status).toBe(401);
+    refusedWith(await p.propose(TWO), "no-session", 403);
+    expect((await p.propose(ONE, REQUEST, { method: "PUT" })).status).toBe(405);
+    const image = [{ role: "user", content: [{ type: "image", source: {} }] }];
+    for (const [body, options] of [["not json"], [{}], [{ ...REQUEST, maxCalls: 3 }], [REQUEST, { headers: { "content-type": "text/plain" } }], [{ ...REQUEST, messages: [] }], [{ ...REQUEST, messages: image }]]) {
+      expect((await p.propose(ONE, body, options)).status).toBeGreaterThanOrEqual(400);
+    }
+    // Loading the page asks what is there. It is no request.
+    await p.models();
+    expect(await count()).toEqual([0, 0, false]);
+    await made(1);
+    for (const [end, code] of [[() => p.act("close", { code: "P1" }), "session-closed"], [() => p.act("revoke", { code: "P1" }), "revoked"], [() => p.restart({ HOSTED_AI: "off" }), "unavailable"]]) {
+      await end();
+      expect((await p.propose()).json.error).toBe(code);
+    }
+    expect(await count()).toEqual([1, 0, false]);
+    expect(await p.status()).toMatchObject(GOES_ON);
+  });
+
+  it.each([
+    ["session-budget", { limitUsd: 0.046 }, []],
+    ["participant-budget", {}, [["config.mjs", "participant: usd(8)", "participant: usd(0.046)"]]],
+    ["day-budget", {}, [["config.mjs", "day: usd(8)", "day: usd(0.046)"]]],
+    ["pilot-budget", {}, [["config.mjs", "total: usd(30)", "total: usd(0.046)"]]],
+  ])("stop rule, not counted: a %s used up, which is a limit working", async (code, over, edits) => {
+    await start({ edits });
+    await p.open(ONE, over);
+    await made(1);
+    for (let i = 0; i < 3; i++) refusedWith(await p.propose(), code, 403);
+    expect(await count()).toEqual([1, 0, false]);
+    await p.stop();
+    // Also where only the second call of a request no longer fits.
+    await start({ edits: edits.map(([file, from, to]) => [file, from, to.replace("0.046", "0.0455")]) });
+    await p.open(ONE, over.limitUsd ? { limitUsd: 0.0455 } : {});
+    p.provider.reply = () => PROSE;
+    const res = await p.propose();
+    expect([res.json.error, res.json.calls.length]).toEqual([code, 1]);
+    expect(await count()).toEqual([0, 0, false]);
+  });
+
+  it("stop rule: five presses while it is paused are one, and the next pause is another one", async () => {
+    await both();
+    for (const pause of [1, 2]) {
+      p.provider.reply = () => ({ reject: { message: "connection reset" } });
+      expect((await p.propose()).json.error).toBe("provider-unavailable");
+      p.provider.reply = () => ({ result: answer() });
+      for (let i = 0; i < 5; i++) refusedWith(await p.propose(), "paused", 503);
+      // One that failed, and one refused, for each pause. The other person's first press is theirs; loading the page is none.
+      expect(await count()).toEqual([2 * pause, pause, false]);
+      await p.models(TWO);
+      expect(await count("P2")).toEqual([pause - 1, pause - 1, false]);
+      refusedWith(await p.propose(TWO), "paused", 503);
+      expect(await count("P2")).toEqual([pause, pause, false]);
+      expect((await accept()).paused).toBe(false);
+    }
+  });
+
+  it("stop rule: a parse retry is inside its one request; a repair, and pressing again, are others", async () => {
+    await start();
+    await p.open();
+    p.provider.reply = () => PROSE;
+    const res = await p.propose();
+    expect([res.status, res.json.calls.length]).toEqual([502, 2]);
+    expect(await count()).toEqual([1, 0, false]);
+    p.provider.reply = () => ({ result: answer() });
+    const user = REQUEST.messages[0];
+    expect((await p.propose(ONE, { ...REQUEST, messages: [user, { role: "assistant", content: "{}" }, user] })).status).toBe(200);
+    await made(1);
+    p.provider.reply = () => ({ result: answer({ stop_reason: "refusal", content: [] }) });
+    expect((await p.propose()).json.error).toBe("declined");
+    expect(await count()).toEqual([4, 0, false]);
+  });
+
+  it("stop rule: the gateway's busy answer counts as busy", async () => {
+    await start();
+    await p.open();
+    p.provider.reply = () => ({ reject: { message: "Too Many Requests", status: 429 } });
+    expect((await p.propose()).json.error).toBe("busy");
+    expect(await count()).toEqual([1, 1, false]);
+  });
+
+  it("stop rule: only the operator resumes it, by its name; then the count starts again from zero", async () => {
+    await nineteen(2);
+    await made(1);
+    expect((await p.act("reconcile", { entries: p.log(), accept: ["stop-rule:P1"] }, { as: ONE })).status).toBe(404);
+    for (const names of [[], ["all"], ["stop-rule"], ["stop-rule:P2"], ["uncounted:P1"]]) {
+      expect(await accept(...names)).toMatchObject(STOP);
+      refusedWith(await p.propose(), "paused", 503);
+    }
+    expect(await accept("stop-rule:P1")).toMatchObject(GOES_ON);
+    expect(await count()).toEqual([0, 0, false]);
+    await nextMinute();
+    await made(1);
+    expect(await count()).toEqual([1, 0, false]);
+    expect(await p.status()).toMatchObject(GOES_ON);
+  });
+
+  it("stop rule: closing does not clear it: no session opens until the operator has named it", async () => {
+    await nineteen(2);
+    await made(1);
+    expect((await p.act("close", { code: "P1" })).json).toEqual({ closed: ["P1"] });
+    expect((await p.open()).json).toEqual({ refused: "paused" });
+    await p.act("close");
+    await p.restart();
+    await accept();
+    for (const who of [ONE, TWO]) expect((await p.open(who)).json).toEqual({ refused: "paused" });
+    expect(await accept("stop-rule:P1")).toMatchObject(GOES_ON);
+    expect((await p.open()).status).toBe(200);
+    expect(await count()).toEqual([0, 0, false]);
+  });
+
+  it("stop rule, kept: the counts and the finding survive a restart, a deployment and a rollback", async () => {
+    await nineteen(2);
+    const on = p.version;
+    await p.restart({});
+    expect(await count()).toEqual([19, 2, false]);
+    await made(1);
+    for (const next of [() => p.restart({}), () => p.restart({ HOSTED_AI: "off" }), () => p.rollback(on)]) {
+      await next();
+      expect(await count()).toEqual([20, 2, true]);
+      expect(await p.status()).toMatchObject(STOP);
+    }
+  });
+
+  it("stop rule, kept: a version without the count stays paused by the finding, and cannot clear it", async () => {
+    await nineteen(2);
+    await made(1);
+    // As it was before the count: it counts nothing, and knows no such finding. (The very files of that version: REQUEST-COUNT.md.)
+    const without = [
+      ["ledger.mjs", "  count(now, session, answer, { atDoor = false } = {}) {", "  count(now, session, answer, { atDoor = false } = {}) {\n    return;"],
+      ["ledger.mjs", "  acceptCounts(now, accept) {", "  acceptCounts(now, accept) {\n    return;"],
+    ];
+    await p.restart({}, without);
+    refusedWith(await p.propose(), "paused", 503);
+    expect(await accept("stop-rule:P1")).toMatchObject(STOP);
+    refusedWith(await p.propose(), "paused", 503);
+    await p.restart({}, []);
+    expect(await accept("stop-rule:P1")).toMatchObject(GOES_ON);
+    await nextMinute();
+    await made(1);
+  });
+
+  it("stop rule: a request belongs to the session it arrived in, also when that one ends first and another is open", async () => {
+    await start();
+    await p.open();
+    const release = gate();
+    const sent = p.propose();
+    await expect.poll(() => p.provider.calls.length).toBe(1);
+    await p.act("close", { code: "P1" });
+    release();
+    expect((await sent).status).toBe(200);
+    expect(await count()).toEqual([1, 0, false]);
+    // The ledger hears of the answer only after the person's next session has opened.
+    await accept();
+    await p.restart({}, [["worker.mjs", "async function tell(env, counted) {", "async function tell(env, counted) {\n  await new Promise((r) => setTimeout(r, 1500));"]]);
+    expect((await p.open()).status).toBe(200);
+    const late = p.propose();
+    await expect.poll(async () => (await p.status()).sessions.at(-1).calls).toBe(1);
+    await expect.poll(async () => (await p.act("close", { code: "P1" }), await accept(), (await p.open()).status)).toBe(200);
+    expect((await late).status).toBe(200);
+    expect([await count("P1", 0), await count("P1", 1), await count("P1", 2)]).toEqual([[1, 0, false], [1, 0, false], [0, 0, false]]);
+  });
+
+  it("stop rule: requests under way at the pause finish, at their cost, and are counted; their second call is refused", async () => {
+    await nineteen(2);
+    const before = p.provider.calls.length;
+    const releases = [];
+    const replies = [{ result: answer() }, PROSE, PROSE, { result: answer() }];
+    // A call that should never be made would be answered, and seen.
+    p.provider.reply = (_call, n) => (n > before + 4 ? { result: answer() } : new Promise((r) => (releases[n - before - 1] = () => r(replies[n - before - 1]))));
+    const sent = [];
+    for (let i = 0; i < 4; i++) {
+      sent.push(p.propose());
+      await expect.poll(() => releases.length).toBe(i + 1);
+    }
+    releases[0]();
+    expect((await sent[0]).status).toBe(200);
+    expect(await p.status()).toMatchObject(STOP);
+    for (const i of [1, 2]) {
+      releases[i]();
+      const res = await sent[i];
+      expect([res.status, res.json.error, res.json.calls.length]).toEqual([503, "paused", 1]);
+    }
+    releases[3]();
+    expect((await sent[3]).status).toBe(200);
+    // Each is a request. The first answered "paused" is this pause, counted: the next one and a press now add no refusal.
+    expect(await count()).toEqual([23, 3, true]);
+    refusedWith(await p.propose(), "paused", 503);
+    expect(await count()).toEqual([23, 3, true]);
+    const { unclear, spent } = await p.status();
+    expect([unclear, p.provider.calls.length]).toEqual([[], before + 4]);
+    expect(spent.pilot.totalUsd).toBeCloseTo((before + 4) * ANSWER_USD, 9);
+  });
+
+  it("stop rule: a benchmark session is counted and shown, and never paused by it", async () => {
+    await start();
+    await p.open(OPERATOR, { purpose: "benchmark-a" });
+    await made(18, OPERATOR);
+    await limited(5, OPERATOR);
+    expect(await count("A1")).toEqual([23, 5, true]);
+    expect(await p.status()).toMatchObject(GOES_ON);
+    await nextMinute();
+    await made(1, OPERATOR);
+    expect(await count("A1")).toEqual([24, 5, true]);
+  });
+
+  it("stop rule: what the person reads is true of every pause", async () => {
+    const { refusal } = await pure();
+    expect(refusal("paused").message).toBe("Hosted AI is paused while earlier requests are checked. Tell your facilitator. Examples and local models still work.");
+  });
+
+  // --- A count that is lost changes no answer, and lets nothing more through unseen ---
+  const same = ({ status, json, text }) => [status, json ? { ...json, calls: json.calls.map(({ durationMs: _d, ...call }) => call) } : text];
+  const LOST = { paused: true, findings: ["uncounted:P1"] };
+  /** A request's own time: two calls and the grace. */
+  const ITS_TIME = 121_000;
+
+  it("count lost: a count that cannot be written changes no answer, and the next request is refused", async () => {
+    await start();
+    await p.open();
+    const expected = same(await p.propose());
+    await p.restart({}, [["ledger.mjs", "INSERT OR REPLACE INTO counts ", "INSERT OR REPLACE INTO no_such_table "]]);
+    expect(same(await p.propose())).toEqual(expected);
+    const calls = p.provider.calls.length;
+    // Generation asked for after the failed write: refused, for everyone, and the operator is shown why.
+    refusedWith(await p.propose(), "paused", 503);
+    expect(await p.status()).toMatchObject(LOST);
+    expect((await p.open(TWO)).json).toEqual({ refused: "paused" });
+    expect(p.provider.calls).toHaveLength(calls);
+    // A version that cannot write the count cannot be resumed, even by name.
+    expect((await p.act("reconcile", { entries: p.log(), accept: ["uncounted:P1"] })).status).toBeGreaterThanOrEqual(500);
+    refusedWith(await p.propose(), "paused", 503);
+    // It outlasts the version that failed, and only its name clears it. What is not known counts as busy or refused.
+    await p.restart({}, []);
+    refusedWith(await p.propose(), "paused", 503);
+    expect(await accept("stop-rule:P1")).toMatchObject(LOST);
+    expect(await count()).toEqual([2, 1, false]);
+    expect(await accept("uncounted:P1")).toMatchObject(GOES_ON);
+    expect(await count()).toEqual([3, 2, false]);
+    await made(1);
+    await p.advance(ITS_TIME);
+    expect(await p.status()).toMatchObject(GOES_ON);
+  });
+
+  it("count lost: a refusal whose count cannot be written is the same refusal", async () => {
+    await both();
+    await made(18, TWO);
+    await p.restart({}, [["ledger.mjs", "INSERT OR REPLACE INTO counts ", "INSERT OR REPLACE INTO no_such_table "]]);
+    refusedWith(await p.propose(), "rate-limited", 429);
+    refusedWith(await p.propose(TWO), "paused", 503);
+    expect(await p.status()).toMatchObject({ paused: true, findings: ["uncounted:P1", "uncounted:P2"] });
+  });
+
+  it("count lost: one that does not reach the ledger changes no answer, and that Worker lets nothing more through", async () => {
+    await start();
+    await p.open();
+    const expected = same(await p.propose());
+    await p.restart({}, [["worker.mjs", "await ledgerOf(env).answered(counted);", 'throw new Error("the ledger was not reached");']]);
+    expect(same(await p.propose())).toEqual(expected);
+    const calls = p.provider.calls.length;
+    for (let i = 0; i < 2; i++) refusedWith(await p.propose(), "paused", 503);
+    expect(p.provider.calls).toHaveLength(calls);
+    // Another instance cannot know before the request's own time has passed. Then the ledger says so by itself.
+    await p.restart({}, []);
+    await made(1);
+    expect(await p.status()).toMatchObject(GOES_ON);
+    await p.advance(ITS_TIME);
+    refusedWith(await p.propose(), "paused", 503);
+    expect(await p.status()).toMatchObject(LOST);
+    expect(await accept("uncounted:P1")).toMatchObject(GOES_ON);
+    // Two made, this refusal, and the one that was lost.
+    expect(await count()).toEqual([4, 2, false]);
+  });
+
+  it("count lost: with nobody asking, the ledger finds it by itself", async () => {
+    const fast = [["ledger.mjs", "const LOOK_EVERY_MS = MINUTE;", "const LOOK_EVERY_MS = 300;"]];
+    await start({ edits: [...fast, ["worker.mjs", "await ledgerOf(env).answered(counted);", 'throw new Error("the ledger was not reached");']] });
+    await p.open();
+    await made(1);
+    await p.restart({}, fast);
+    await p.advance(ITS_TIME);
+    await p.request("/", { as: ONE });
+    await new Promise((r) => setTimeout(r, 2500));
+    // Cleared by nobody, and found before the clock went back: only the ledger's own look can have written it.
+    await p.advance(-ITS_TIME);
+    expect(await p.status()).toMatchObject(LOST);
+  });
+
+  it("count lost: a Worker that died with its request leaves its call unclear and the request uncounted; one reconciliation settles both", async () => {
+    await start();
+    await p.open();
+    p.provider.reply = () => new Promise(() => {});
+    p.propose().catch(() => {});
+    await expect.poll(() => p.provider.calls.length).toBe(1);
+    await p.restart({});
+    p.provider.reply = () => ({ result: answer() });
+    await p.advance(ITS_TIME);
+    expect(await p.status()).toMatchObject({ ...LOST, unclear: [{ state: "reserved" }] });
+    expect(await accept("uncounted:P1")).toEqual({ matched: 0, resolved: 1, waiting: 0, ...GOES_ON });
+    expect(await count()).toEqual([1, 1, false]);
+    await made(1);
+  });
+
+  it("count lost: one that the ledger wrote, though the Worker never heard so, is counted once", async () => {
+    await start({ edits: [["worker.mjs", "await ledgerOf(env).answered(counted);", 'await ledgerOf(env).answered(counted);\n    if ((globalThis.told = (globalThis.told ?? 0) + 1) === 1) throw new Error("the reply was lost");']] });
+    await p.open();
+    await made(1);
+    await made(1);
+    expect(await count()).toEqual([2, 0, false]);
+    await p.advance(ITS_TIME);
+    expect(await p.status()).toMatchObject(GOES_ON);
+  });
+
+  it("count lost: a request that cannot be written down first is not sent at all", async () => {
+    await start({ edits: [["ledger.mjs", "INSERT INTO unanswered ", "INSERT INTO no_such_table "]] });
+    await p.open();
+    refusedWith(await p.propose(), "paused", 503);
+    expect(p.provider.calls).toHaveLength(0);
+    expect(await p.status()).toMatchObject({ ...LOST, unclear: [], unchecked: 0 });
+    await p.restart({}, []);
+    expect(await accept("uncounted:P1")).toMatchObject(GOES_ON);
+    await made(1);
+    expect(await count()).toEqual([1, 0, false]);
+  });
+
+  it("count lost: what was lost can reach the threshold, and that is another finding", async () => {
+    await nineteen(2);
+    await p.restart({}, [["ledger.mjs", "INSERT OR REPLACE INTO counts ", "INSERT OR REPLACE INTO no_such_table "]]);
+    await made(1);
+    await p.restart({}, []);
+    // Named in advance, a finding that does not stand yet is not cleared by that.
+    expect(await accept("uncounted:P1", "stop-rule:P1")).toMatchObject(STOP);
+    expect(await count()).toEqual([20, 3, true]);
+    expect(await accept("stop-rule:P1")).toMatchObject(GOES_ON);
+  });
+
+  it("count lost: a ledger that cannot keep its counts lets nothing through, and still records a shutdown", async () => {
+    const broken = [["ledger.mjs", '"UPDATE counts SET paused = 0 ', '"UPDATE no_such_table SET paused = 0 ']];
+    await start();
+    const on = p.version;
+    await p.open();
+    await made(1);
+    await p.restart({}, broken);
+    refusedWith(await p.propose(), "paused", 503);
+    expect(await p.status()).toMatchObject({ paused: true });
+    // What is settled about money is kept: the count comes after it, and undoes none of it.
+    expect((await p.act("reconcile", { entries: p.log() })).json).toMatchObject({ matched: 1, paused: true });
+    // The switch seen off with a session open is a shutdown, whatever becomes of the counts.
+    await p.restart({ HOSTED_AI: "off", HOSTED_AI_UNTIL: "" }, broken);
+    refusedWith(await p.propose(), "unavailable", 503);
+    await p.rollback(on);
+    refusedWith(await p.propose(), "session-closed", 403);
+    expect((await p.open()).json).toEqual({ refused: "shut-down" });
+    expect(p.provider.calls).toHaveLength(1);
+  });
+
+  it("count lost: in a benchmark session it is shown, and pauses nothing", async () => {
+    await start({ edits: [["ledger.mjs", "INSERT OR REPLACE INTO counts ", "INSERT OR REPLACE INTO no_such_table "]] });
+    await p.open(OPERATOR, { purpose: "benchmark-a" });
+    await made(1, OPERATOR);
+    await p.restart({}, []);
+    await made(1, OPERATOR);
+    const { sessions, ...now } = await p.status();
+    expect(now).toMatchObject(GOES_ON);
+    expect(sessions[0]).toMatchObject({ requests: 1, refused: 0, uncounted: 1 });
   });
 });
 
@@ -878,6 +1374,12 @@ describe("what is sent, and what is kept", () => {
     expect(kept).toContain("claude-haiku-4-5-20251001");
     for (const mark of [ONE, TWO, OPERATOR, "example.test", "MARK-", (await p.token(ONE)).slice(0, 40)]) expect(kept, mark).not.toContain(mark);
     expect(p.logs).toEqual([]);
+    // Of the requests themselves: one row for each session, of its counts. What was written down while they were answered is gone.
+    for (const who of [ONE, TWO]) await p.propose(who, { ...REQUEST, system: "MARK-SYSTEM", messages: [{ role: "user", content: "MARK-PROMPT" }] });
+    const rows = tables();
+    expect(rows.counts).toEqual([{ session: 1, requests: 2, refused: 0, paused: 0, met: 0 }]);
+    expect(rows.unanswered).toEqual([]);
+    for (const mark of [ONE, TWO, "example.test", "MARK-"]) expect(JSON.stringify(rows), mark).not.toContain(mark);
   });
 
   it("H-5: the page is told what this person can use, and why not", async () => {

@@ -1,0 +1,14 @@
+# main (725d84a6) against the candidate: the default artifact (apps/composer/out)
+main: 30 files, build id icRt7eV1VsIg9KKcI3tkY
+candidate: 30 files, build id OD1vpTjrsj4vMPwwIrdEQ
+the same files, once the build id and chunk hashes are set aside: True
+  renamed: _next/static/chunks/webpack-c829d99b1564f593.js -> _next/static/chunks/webpack-bb6f010eb9d7284c.js
+  differs: 404.html: only in the build id, render key and chunk hashes
+    87 and 87 local bindings renamed in order of declaration
+    the same but for local names
+  differs: _next/static/chunks/webpack.<hash>.js: only in local variable names
+  differs: index.html: only in the build id, render key and chunk hashes
+  differs: index.txt: only in the build id and render key
+byte-identical: 26
+differences not explained: 0
+exit 0

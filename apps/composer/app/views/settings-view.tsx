@@ -7,13 +7,14 @@
  * any OpenAI-compatible server, or Scripted. Local AI is CONFIGURED here — an
  * endpoint, an optional credential, a connection test, model discovery, model
  * choice — but the browser is only a client: it can't reach localhost by
- * itself, so the local agent is the bridge, and it owns the endpoint and any
- * secret. The browser never stores a credential. Provider choice changes only
+ * itself, so the local agent is the bridge. The browser keeps the endpoint and
+ * hands it, and any key, to the agent; it never stores a credential. Provider choice changes only
  * how a proposal is generated; the governance and rendering are identical.
  */
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
 import { hostedLabel, useHostedAccess } from "../hosted-access";
+import { HOSTED_NOT_HERE, HOSTED_UNNAMED, hostedSends, KEY_PLACEHOLDER, LOCAL_LEAD, LOCAL_SAVED, localSettings, ollamaSaved, PAGE_VISITS, pilotKeeps } from "../disclosure";
 import { useComposer } from "../state";
 import { Eyebrow } from "../ui";
 import { agentTestProvider } from "../agent-client";
@@ -34,9 +35,21 @@ const WorkspaceAppearance =
 
 const IDLE: TestState = { status: "idle", models: [] };
 
-/** Hosted AI's description, after why it is not there for this person, or until when it is (A7, H-5). */
+/**
+ * Hosted AI's description, after why it is not there for this person, or until when it is (A7, H-5). The redesigned
+ * words (H3): what it is sent, or that it is not there; and under that, on the pilot, what is kept.
+ */
 function DescriptionWithAccess(props: { className: string; children: ReactNode }) {
   const access = useHostedAccess();
+  const { buildModels, generationAvailability, mode } = useComposer();
+  // Nothing is said of hosted AI until the endpoint has answered: either answer would be a guess.
+  const sends = buildModels.includes("hosted-ai")
+    ? hostedSends(hostedLabel())
+    : access
+      ? hostedSends(HOSTED_UNNAMED)
+      : generationAvailability === "unknown"
+        ? null
+        : HOSTED_NOT_HERE;
   return (
     <>
       {access && (
@@ -46,8 +59,31 @@ function DescriptionWithAccess(props: { className: string; children: ReactNode }
             : access.message}
         </p>
       )}
-      <p {...props} />
+      <p className={props.className} data-testid="hosted-sends">
+        {sends}
+      </p>
+      {access && (
+        <p className={props.className} data-testid="pilot-kept" style={{ marginTop: 6 }}>
+          {pilotKeeps(mode === "agent")}
+        </p>
+      )}
     </>
+  );
+}
+/** H3: one sentence, on both sites. The local demonstration's artifact is served from this computer, unmeasured. */
+function PageVisits() {
+  // Both flags, the first literal: the second is unset outside the local build, and alone it would stay a runtime read
+  // that a default build carries the `process` polyfill for.
+  if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && process.env.NEXT_PUBLIC_COMPOSER_LOCAL_RUNNER === "1") return null;
+  return (
+    <section aria-labelledby="visits-h" style={{ marginTop: "clamp(32px,5vw,52px)" }}>
+      <h2 id="visits-h" className="af-h2" style={{ marginBottom: 6 }}>
+        Page visits
+      </h2>
+      <p className="af-hint" data-testid="page-visits">
+        {PAGE_VISITS}
+      </p>
+    </section>
   );
 }
 /** A default build has the paragraph alone, as before. */
@@ -144,8 +180,9 @@ export function SettingsView() {
               </button>
             </div>
             <HostedDescription className="af-hint">
-              Managed Claude through the governed AI Gateway. No API key ever enters your browser, and the deterministic
-              checks run entirely in this browser. Immediate — nothing to set up.
+              {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1"
+                ? null
+                : "Managed Claude through the governed AI Gateway. No API key ever enters your browser, and the deterministic checks run entirely in this browser. Immediate — nothing to set up."}
             </HostedDescription>
           </article>
 
@@ -160,11 +197,25 @@ export function SettingsView() {
                 {agentUp ? "Agent connected" : "Agent not running"}
               </span>
             </div>
-            <p className="af-hint" style={{ marginBottom: 4 }}>
-              Run models on your own machine. A browser can&rsquo;t reach <code>localhost</code> by itself — the local
-              agent is the bridge, and it holds the endpoint and any key. Configure a provider below; the browser never
-              stores a secret.
-            </p>
+            {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+              <>
+                <p className="af-hint" style={{ marginBottom: 6 }}>
+                  {LOCAL_LEAD}
+                </p>
+                <p className="af-hint" style={{ marginBottom: 6 }} data-testid="local-sends">
+                  {localSettings(ollamaSaved(configuredProviders))}
+                </p>
+                <p className="af-hint" style={{ marginBottom: 4 }} data-testid="local-saved">
+                  {LOCAL_SAVED}
+                </p>
+              </>
+            ) : (
+              <p className="af-hint" style={{ marginBottom: 4 }}>
+                Run models on your own machine. A browser can&rsquo;t reach <code>localhost</code> by itself — the local
+                agent is the bridge, and it holds the endpoint and any key. Configure a provider below; the browser never
+                stores a secret.
+              </p>
+            )}
 
             {!agentUp && (
               <ol style={{ margin: "10px 0 0", paddingLeft: 18, display: "grid", gap: 7 }} data-testid="local-onboarding">
@@ -247,7 +298,7 @@ export function SettingsView() {
                   type="password"
                   value={openaiKey}
                   onChange={(e) => setOpenaiKey(e.target.value)}
-                  placeholder="sk-… (stays in memory; sent only to the agent)"
+                  placeholder={process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? KEY_PLACEHOLDER : "sk-… (stays in memory; sent only to the agent)"}
                   data-testid="openai-key"
                 />
               </div>
@@ -342,7 +393,12 @@ export function SettingsView() {
       </section>
       )}
 
-      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && <ExperimentalSection experimental={experimental} setExperimental={setExperimental} />}
+      {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" && (
+        <>
+          <PageVisits />
+          <ExperimentalSection experimental={experimental} setExperimental={setExperimental} />
+        </>
+      )}
     </div>
   );
 }

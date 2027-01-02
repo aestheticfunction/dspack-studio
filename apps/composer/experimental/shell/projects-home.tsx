@@ -381,7 +381,7 @@ export function ProjectsHome({ onOpen, onConnect, onSample, onPlayground }: { on
               reusable design, and decide which versions an agent may use.
             </p>
             <div className="ph-hero__actions">{actions}</div>
-            <p className="ph-hero__note">Everything stays in this browser. No account, nothing to install.</p>
+            <p className="ph-hero__note">Your projects are saved in this browser. Nothing to install.</p>
           </div>
           <div className="ph-hero__art">
             <Suspense fallback={<div className="ph-art-wait" aria-hidden="true" />}>

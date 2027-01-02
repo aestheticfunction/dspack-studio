@@ -1,0 +1,25 @@
+# Where a draft's Try again and Change it send. Not corrected: reported to the owner before the push.
+
+# Change it
+ A draft made with the hosted model, reopened, nothing switched.
+   Change it: beside the control: nothing about where it sends | sent to: the hosted model
+ A draft made with the hosted model, then Example replay chosen.
+   New… now says: Example replay. No model is called, and nothing leaves this machine.
+   Change it: beside the control: nothing about where it sends | sent to: the hosted model
+ A draft made with the hosted model, then a local model chosen.
+   New… now says: To draft, your request goes through the local agent to the address in …
+   Change it: beside the control: nothing about where it sends | sent to: the hosted model
+
+# Try again
+ A draft made with the hosted model, reopened, nothing switched.
+   Try again: beside the control: nothing about where it sends | sent to: the hosted model
+ A draft made with the hosted model, then Example replay chosen.
+   New… now says: Example replay. No model is called, and nothing leaves this machine.
+   Try again: beside the control: nothing about where it sends | sent to: the hosted model
+ A draft made with the hosted model, then a local model chosen.
+   New… now says: To draft, your request goes through the local agent to the address in …
+   Try again: beside the control: nothing about where it sends | sent to: the hosted model
+
+ A draft asked of the local model-a (the stub fails it, so it offers Try again), then model-b configured and Hosted chosen in Settings.
+   Settings now says: Claude Haiku 4.5 drafts on its provider’s servers. It is sent your req…
+   Try again: beside the control: nothing about where it sends | sent to: the hosted model

@@ -5,7 +5,7 @@
  *   everything            only on the pilot's hostname, and only for a verified person (H-1); assets included
  *   GET  /api/models      what this person can use now, and if not hosted AI, why (H-5)
  *   POST /api/propose     one proposal: the public Worker's own request reading, model call and reply (propose.mjs),
- *                         with every provider call reserved in the ledger first (H-4)
+ *                         with every provider call reserved in the ledger first (H-4), and the request counted (the stop rule)
  *   POST /api/pilot/...   the operator's acts (operator.mjs); nobody else learns that they exist
  *
  * It writes no log line. The browser still runs the whole deterministic pipeline: nothing here judges a proposal.
@@ -99,23 +99,46 @@ function reportOf(raw) {
   }
 }
 
+/** Answers this instance of the Worker could not tell the ledger of. While there is one, it lets nothing more through. */
+const untold = new Set();
+/** Tells the ledger what a request was answered. The person has that answer whether or not this succeeds. */
+async function tell(env, counted) {
+  try {
+    await ledgerOf(env).answered(counted);
+    untold.delete(counted);
+  } catch {
+    untold.add(counted);
+  }
+}
+
 async function propose(request, env, who) {
   if (request.method !== "POST") return refuse(405, { error: "method-not-allowed", message: "This endpoint accepts POST only." });
   const target = hostedTarget(env);
+  for (const counted of untold) await tell(env, counted);
+  if (untold.size > 0) return refused("paused");
   // Asked even when this version is off, so that a session seen with the switch off ends there and then.
-  const { refused: code } = await ledgerOf(env).may({ who, version: versionOf(env) });
+  const { refused: code, session } = await ledgerOf(env).may({ who, version: versionOf(env), asking: true });
   if (code || !target || !env.AI) return refused(code ?? "unavailable");
   const read = await readProposal(request);
   if (read.refused) return read.refused;
+  const { id } = await ledgerOf(env).asked({ session });
+  if (!id) return refused("paused");
 
   const ai = meteredAi(env, { who, ...target });
   let why = "provider-error";
+  // The answer, as the count hears of it.
+  let answer = "made";
   try {
     return written(await callModel({ AI: ai }, target.model, read.request, read.maxCalls, modelFor(target.model).timeoutMs));
   } catch (error) {
     const cause = error?.rejection?.error;
     if (cause?.message === "provider timeout") why = "timeout";
-    if (!(cause instanceof NotSent)) return failed(error);
+    if (!(cause instanceof NotSent)) {
+      const reply = failed(error);
+      answer = reply.status === 503 ? "busy" : "failed";
+      return reply;
+    }
+    answer = cause.code;
     // callModel recorded a call for the one that was never sent: what was really called is what came before it.
     const calls = error.calls.slice(0, -1);
     if (cause.code === "declined") {
@@ -123,7 +146,11 @@ async function propose(request, env, who) {
     }
     return calls.length === 0 ? refused(cause.code) : json(REFUSALS[cause.code].status, { ...refusal(cause.code), usage: usageOf(calls), calls });
   } finally {
-    await ai.finish(why);
+    try {
+      await ai.finish(why);
+    } finally {
+      await tell(env, { id, answer });
+    }
   }
 }
 

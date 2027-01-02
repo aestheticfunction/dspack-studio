@@ -29,6 +29,8 @@ import {
 } from "@dspack-studio/composer-core";
 import { mintStepId, nextFlowId, type StepBinding } from "../flows";
 import { planFlow } from "../planning";
+import { hostedLabel } from "../hosted-access";
+import { composerCopy, hostedSends, localSends, ollamaSaved, ollamaSends, OPENAI_KEY } from "../disclosure";
 import type { BuildTurn, FlowBuildState } from "../state";
 import { SOURCE_NOT_RETAINED, useComposer } from "../state";
 import { blockingFindings, surfaceEntriesById, surfaceTitle } from "../surface-identity";
@@ -69,10 +71,25 @@ const GATE_MEANING: Record<string, string> = {
 /** One-line, honest privacy/provenance note per provider. */
 export function providerCopy(modelRef: string): string {
   if (modelRef === "scripted") return "deterministic, zero model calls — nothing leaves this machine.";
-  if (modelRef === "hosted-ai") return "managed Claude Haiku via the governed AI Gateway (no API key in your browser); every proposal is validated here before you see it.";
-  if (modelRef.startsWith("ollama:")) return "your local Ollama model — nothing leaves your machine.";
-  if (modelRef.startsWith("openai:")) return "your OpenAI-compatible endpoint through the agent — any key stays on your machine, never in the browser.";
+  // The redesigned interface says what is sent, and to whom (H3; disclosure.ts). A default build keeps its words.
+  if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
+    if (modelRef === "hosted-ai") return hostedSends(hostedLabel());
+    // With no address saved, the agent uses its own. `composerCopy` (disclosure.ts) says which it is.
+    if (modelRef.startsWith("ollama:")) return ollamaSends(false);
+    if (modelRef.startsWith("openai:")) return `${localSends("the address in Settings")} ${OPENAI_KEY}`;
+  } else {
+    if (modelRef === "hosted-ai") return "managed Claude Haiku via the governed AI Gateway (no API key in your browser); every proposal is validated here before you see it.";
+    if (modelRef.startsWith("ollama:")) return "your local Ollama model — nothing leaves your machine.";
+    if (modelRef.startsWith("openai:")) return "your OpenAI-compatible endpoint through the agent — any key stays on your machine, never in the browser.";
+  }
   return "keys live in the agent's environment; contract-derived context and your goal go to the provider.";
+}
+
+/** The older page's line in the redesigned interface, where an Ollama address may be saved. Its own component, and given
+ *  the words rather than calling for them, so that a default build's code is what it was. */
+function SavedWords({ model, own }: { model: string; own: string }) {
+  const { configuredProviders } = useComposer();
+  return <>{composerCopy(model, ollamaSaved(configuredProviders), own)}</>;
 }
 
 /** A friendly one-line provider label, e.g. "Local · qwen3:30b". */
@@ -1271,7 +1288,7 @@ export function BuildView({ onNavigate }: { onNavigate?: (view: "surfaces" | "va
           </label>
         )}
         <span data-testid="build-privacy">
-          <code>{activeModel}</code>: {providerCopy(activeModel)}
+          <code>{activeModel}</code>: {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? <SavedWords model={activeModel} own={providerCopy(activeModel)} /> : providerCopy(activeModel)}
         </span>
       </div>
 

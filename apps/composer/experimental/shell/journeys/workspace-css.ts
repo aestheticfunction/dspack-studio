@@ -394,6 +394,8 @@ export const WORKSPACE_CSS = `
 .bw-compose > :is(.bw-new__note, .bw-new__nomodel, .bw-options) { margin-inline: 14px; }
 .bw-compose > .bw-options { margin-bottom: 4px; }
 .bw-compose > .bw-new__note--none { margin-bottom: 8px; }
+.bw-new__sends { margin: 4px 14px 2px; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-new__kept { margin: 0 14px 8px; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
 
 .bw-new__section { display: grid; gap: 8px; min-width: 0; }
 .bw-new__h { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg-dim); text-transform: none; letter-spacing: 0; }
@@ -451,6 +453,9 @@ export const WORKSPACE_CSS = `
 /* B4: the toast is said here, above the bar's buttons, while there is one; empty, it takes no room. */
 .bw-keep__toast { max-width: var(--bw-board, 760px); margin: 0 auto; }
 .bw-keep__toast:empty { display: none; }
+.bw-keep[data-loose] { position: static; }
+.bw-keep__sends { max-width: var(--bw-board, 760px); margin: 0 auto; padding-top: 8px; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-change__sends { margin: 0; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
 .bw-keep-bar__wait { font-size: 13px; color: var(--fg-dim); }
 .bw-keep-bar { max-width: var(--bw-board, 760px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 max(10px, env(safe-area-inset-bottom, 0px)); }
 .bw-keep-bar__text { margin: 0; min-width: 0; flex: 1 1 200px; font-size: 13px; line-height: 1.45; color: var(--fg-body); }
@@ -497,6 +502,9 @@ html:has(.bw[data-frame="flow"] .bw-keep) { scroll-padding-bottom: calc(var(--v6
 .bw-ostep__words { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg); }
 .bw-ostep__wait .bw-hint { margin-top: 2px; }
 .bw-plan__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.bw-plan__sends { margin: 16px 0 0; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
+.bw-plan__sends + .bw-plan__foot { margin-top: 10px; }
+.bw-plan__kept { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg-dim); }
 @media (max-width: 480px) {
   .bw-ostep { grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "fields" "actions" "screen"; }
   .bw-ostep__n { padding-top: 0; }

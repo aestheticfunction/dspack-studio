@@ -13,6 +13,7 @@
  */
 import { useState } from "react";
 import { useComposer } from "../state";
+import { CONNECT_LEAD } from "../disclosure";
 import { agentPickFolder } from "../agent-client";
 import { Eyebrow, relativeTime } from "../ui";
 import type { View } from "../composer";
@@ -62,10 +63,16 @@ export function ProjectView({ onNavigate }: { onNavigate: (v: View) => void }) {
         <h1 className="af-display" style={{ fontSize: "clamp(26px,3.4vw,40px)" }}>
           Build against your own repository
         </h1>
-        <p className="af-lead" style={{ fontSize: 15 }}>
-          The local agent runs on your machine and bridges Composer to your real files. Your components, your edits,
-          and any provider keys stay on your machine &mdash; nothing is uploaded.
-        </p>
+        {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+          <p className="af-lead" style={{ fontSize: 15 }} data-testid="connect-lead">
+            {CONNECT_LEAD}
+          </p>
+        ) : (
+          <p className="af-lead" style={{ fontSize: 15 }}>
+            The local agent runs on your machine and bridges Composer to your real files. Your components, your edits,
+            and any provider keys stay on your machine &mdash; nothing is uploaded.
+          </p>
+        )}
       </header>
 
       <div style={{ marginBottom: 24 }}>
@@ -159,12 +166,20 @@ export function ProjectView({ onNavigate }: { onNavigate: (v: View) => void }) {
               {busy === "connecting" ? "Connecting…" : "Open"}
             </button>
           </div>
-          <p className="af-hint">
-            Browse opens your system&rsquo;s folder chooser through the local agent &mdash; a browser can&rsquo;t open
-            your files directly, so the agent does it on your machine. Or paste the path to the folder holding your{" "}
-            <code>project.json</code>, dspack contract, and mapping profile. The agent reads it in place; nothing is
-            uploaded.
-          </p>
+          {process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1" ? (
+            <p className="af-hint" data-testid="connect-folder-hint">
+              Browse opens your system&rsquo;s folder chooser through the local agent &mdash; a browser can&rsquo;t open
+              your files directly, so the agent does it on your machine. Or paste the path to the folder holding your{" "}
+              <code>project.json</code>, dspack contract, and mapping profile. The agent reads it in place.
+            </p>
+          ) : (
+            <p className="af-hint">
+              Browse opens your system&rsquo;s folder chooser through the local agent &mdash; a browser can&rsquo;t open
+              your files directly, so the agent does it on your machine. Or paste the path to the folder holding your{" "}
+              <code>project.json</code>, dspack contract, and mapping profile. The agent reads it in place; nothing is
+              uploaded.
+            </p>
+          )}
         </div>
 
         <div className="af-btn-row" style={{ marginTop: 8 }}>

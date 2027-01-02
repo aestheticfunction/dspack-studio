@@ -40,6 +40,8 @@ const open = async (page: Page) => {
 };
 const header = (page: Page) => page.getByRole("navigation", { name: "Screens" });
 const rating = (page: Page, name: RegExp) => page.getByRole("group", { name: "Your rating" }).getByRole("radio", { name });
+/** What the sheet itself says after a save: the status in its own header. A screen on the sheet may draw another one. */
+const said = (page: Page) => page.locator("header", { has: header(page) }).getByRole("status");
 
 test("every screen is drawn, and the page says nothing of the model that made it", async ({ page }) => {
   const errors = await open(page);
@@ -92,13 +94,13 @@ test("a rater goes through it, and the harness accepts what it saves", async ({ 
     if (i === 2) {
       // Half done: it can be saved, it is not accepted, and after a reload it goes on where it was.
       const early = await save();
-      await expect(page.getByRole("status")).toContainText("are not rated yet");
+      await expect(said(page)).toContainText("are not rated yet");
       expect(benchmark("--ratings", early)).toMatchObject({ code: 2, text: expect.stringContaining("no code was matched to an arm") });
       await page.reload();
     } else if (i < cases.length - 1) await header(page).getByRole("button", { name: "Next" }).click();
   }
   const file = await save();
-  await expect(page.getByRole("status")).toHaveText("Saved. Every screen is rated.");
+  await expect(said(page)).toHaveText("Saved. Every screen is rated.");
   const answer = benchmark("--ratings", file);
   expect(answer.code).toBe(0);
   expect(answer.text).toContain("SYNTHETIC: NOT A RESULT");
