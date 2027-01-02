@@ -1,0 +1,81 @@
+The page tests as committed, against unchanged main (ad63f44a), its own redesigned build, in Chromium itself, A2UI 1.0.
+
+✘   1 [v1.0] › e2e/composer-external-changes.spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 300 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (21.8s)
+✘   2 [v1.0] › e2e/composer-external-changes.spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 1500 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (22.4s)
+✘   3 [v1.0] › e2e/composer-external-changes.spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 700 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (22.1s)
+✘   5 [v1.0] › e2e/composer-external-changes.spec.ts:121:3 › F-1: a busy tab › E1, compositions, stopped for 1.6 s before it stores: the same (22.6s)
+✘   6 [v1.0] › e2e/composer-external-changes.spec.ts:157:3 › F-1: a tab still showing the old interface › E2: it writes over what the new tab saved; the new tab says so by itself, names it, and says what an old tab does (23.2s)
+✘   4 [v1.0] › e2e/composer-external-changes.spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 3000 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (24.1s)
+✘   7 [v1.0] › e2e/composer-external-changes.spec.ts:175:3 › F-1: a tab still showing the old interface › E2: it changes something the new tab had not touched: changed, and nothing of the designer's called lost (19.4s)
+✘   9 [v1.0] › e2e/composer-external-changes.spec.ts:206:3 › F-1: changed, and not kept, are told apart › E3, screens and compositions: named, each as its own kind (19.7s)
+✘   8 [v1.0] › e2e/composer-external-changes.spec.ts:187:3 › F-1: changed, and not kept, are told apart › E3, journeys: another tab built on this tab's change, then a stale one dropped it (22.3s)
+✘  10 [v1.0] › e2e/composer-external-changes.spec.ts:219:3 › F-1: delayed and missed events › E4, suspended: nothing can be said while the browser has stopped the tab; it is said when the tab runs again (21.5s)
+✘  11 [v1.0] › e2e/composer-external-changes.spec.ts:235:5 › F-1: delayed and missed events › E4, an event that never came: the page looks when it is returned to (visibilitychange) (20.6s)
+✘  12 [v1.0] › e2e/composer-external-changes.spec.ts:235:5 › F-1: delayed and missed events › E4, an event that never came: the page looks when it is returned to (focus) (20.4s)
+✓  15 [v1.0] › e2e/composer-external-changes.spec.ts:298:3 › F-1: nothing is said that is not so › E5, one tab: every kind of edit, opening, renaming, approving and discarding, with the page looking all the while (10.2s)
+✓  16 [v1.0] › e2e/composer-external-changes.spec.ts:331:3 › F-1: nothing is said that is not so › E5, two tabs: the other only opens this project, changes another one, or changes what it shows (6.2s)
+✘  13 [v1.0] › e2e/composer-external-changes.spec.ts:235:5 › F-1: delayed and missed events › E4, an event that never came: the page looks when it is returned to (resume) (22.4s)
+✘  14 [v1.0] › e2e/composer-external-changes.spec.ts:247:3 › F-1: delayed and missed events › E4, the Back button: a page the browser had kept says that it is out of date before anything is edited, though nothing told it (38.2s)
+✘  17 [v1.0] › e2e/composer-external-changes.spec.ts:351:3 › F-1: nothing is said that is not so › E5: another tab's change that was taken back leaves nothing to say (19.5s)
+✘  18 [v1.0] › e2e/composer-external-changes.spec.ts:364:3 › F-1: nothing is done for the designer › E6: what is typed and what is generated stay, nothing is reloaded or written, and a refused edit is still refused (20.7s)
+✘  20 [v1.0] › e2e/composer-external-changes.spec.ts:407:3 › F-1: persistent and accessible › E7: a live region says it; it takes no focus, stays across the application's places and a dismissed notice, and is worked by keyboard (8
+✘  19 [v1.0] › e2e/composer-external-changes.spec.ts:387:3 › F-1: nothing is done for the designer › E6: a reload, by the designer, shows what is saved and ends it; opening the project again does too (18.8s)
+✘  21 [v1.0] › e2e/composer-external-changes.spec.ts:440:5 › F-1: persistent and accessible › E7, 1440 by 900: it fits, and a control reached by keyboard is not behind it (18.4s)
+✘  22 [v1.0] › e2e/composer-external-changes.spec.ts:440:5 › F-1: persistent and accessible › E7, 390 by 844: it fits, and a control reached by keyboard is not behind it (18.3s)
+✘  23 [v1.0] › e2e/composer-external-changes.spec.ts:440:5 › F-1: persistent and accessible › E7, 390 by 667: it fits, and a control reached by keyboard is not behind it (18.0s)
+✘  24 [v1.0] › e2e/composer-external-changes.spec.ts:440:5 › F-1: persistent and accessible › E7, 320 by 720: it fits, and a control reached by keyboard is not behind it (18.1s)
+✘  25 [v1.0] › e2e/composer-external-changes.spec.ts:471:3 › F-1: persistent and accessible › E7: the tab that saved over another's change can put its notice away, and only then (20.6s)
+✘  26 [v1.0] › e2e/composer-external-changes.spec.ts:490:3 › F-1: removed, renamed › E8: removed in another tab: said at once, and not as a change; renamed: the new name is said (18.4s)
+24 failed
+2 passed (3.6m)
+
+What each fails on: the error, what was looked for, and the line of the test.
+
+1 E1, journeys, busy for 300 ms: the tab whose saved change was replaced 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+2 E1, journeys, busy for 700 ms: the tab whose saved change was replaced 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+3 E1, journeys, busy for 1500 ms: the tab whose saved change was replace 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+4 E1, journeys, busy for 3000 ms: the tab whose saved change was replace 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+5 E1, compositions, stopped for 1.6 s before it stores: the same 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+6 E2: it writes over what the new tab saved; the new tab says so by itse 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+7 E2: it changes something the new tab had not touched: changed, and not 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+8 E3, journeys: another tab built on this tab's change, then a stale one 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+9 E3, screens and compositions: named, each as its own kind 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+10 E4, suspended: nothing can be said while the browser has stopped the t 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+11 E4, an event that never came: the page looks when it is returned to (v 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+12 E4, an event that never came: the page looks when it is returned to (f 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+13 E4, an event that never came: the page looks when it is returned to (r 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+14 E4, the Back button: a page the browser had kept says that it is out o 
+      Error: it says that it is out of date, and nothing was edited |  | line 264 const until = (what: string, x: string) => expect.poll(() => ev(x).catch(() => false), { timeout: 30_000, mess
+15 E5: another tab's change that was taken back leaves nothing to say 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+16 E6: what is typed and what is generated stay, nothing is reloaded or w 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+17 E6: a reload, by the designer, shows what is saved and ends it; openin 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+18 E7: a live region says it; it takes no focus, stays across the applica 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change-status') | line 411 await expect(page.getByTestId("external-change-status")).toHaveAttribute("role", "status");
+19 E7, 1440 by 900: it fits, and a control reached by keyboard is not beh 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+20 E7, 390 by 844: it fits, and a control reached by keyboard is not behi 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+21 E7, 390 by 667: it fits, and a control reached by keyboard is not behi 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+22 E7, 320 by 720: it fits, and a control reached by keyboard is not behi 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+23 E7: the tab that saved over another's change can put its notice away,  
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout
+24 E8: removed in another tab: said at once, and not as a change; renamed 
+      Error: expect(locator).toHaveAttribute(expected) failed | getByTestId('external-change') | line 38 const says = (page: Page, state: string) => expect(strip(page)).toHaveAttribute("data-state", state, { timeout

@@ -37,7 +37,8 @@ import { approveProtocolChange, type Authority } from "./authority";
 import { interactionIssues } from "./interaction";
 import type { BlockDefinition } from "@dspack-studio/composer-core/blocks";
 import { approvedToStore, definitionIssues, draftsToStore, ownProject, promotionBlockers, promotionsRead, reconcilePromotions, samePromotion, takenIds, unopenedOf, unreadablePromotions, validated, type LoadedLibrary, type VersionCheck } from "./runtime";
-import { changedElsewhere, REMOVED_ELSEWHERE, stillKept } from "../../app/page-writes";
+import { SAMPLE, wroteHere } from "../../app/external-changes";
+import { changedElsewhere, notReadHere, REMOVED_ELSEWHERE } from "../../app/page-writes";
 import { readRecord, storedText, withApproval, writeRecord, type KeyValueStore, type Promotion, type WriteResult } from "./storage";
 
 type Json = Record<string, any>;
@@ -73,7 +74,12 @@ function changedSince(loaded: LoadedLibrary, store: KeyValueStore | null, record
   if (!store || !read) return null;
   const removed = removedSince(store);
   if (removed) return removed;
-  return records.some((kind) => storedText(kind, store) !== read[kind]) ? changedElsewhere(`${whose(loaded)} compositions`) : null;
+  // F-1: storage that can't be read, now or when this page loaded, is not another tab's change, and is not said to be. Nothing is
+  // written over what could not be compared.
+  const now = records.map((kind) => [storedText(kind, store), read[kind]] as const);
+  if (now.some(([stored]) => stored === undefined)) return "this browser’s storage can’t be read now";
+  if (now.some(([, was]) => was === undefined)) return notReadHere(`${whose(loaded)} compositions`);
+  return now.some(([stored, was]) => stored !== was) ? changedElsewhere(`${whose(loaded)} compositions`) : null;
 }
 
 /** Only a project's own store can say (context.ts); the Sample's is the browser's, and is never removed. */
@@ -89,13 +95,17 @@ export function wroteRecord(loaded: LoadedLibrary, kind: Authored, written: Writ
 }
 
 /**
- * What a writer answers with. For a moment after it, the page looks again (page-writes.ts): another tab that saved within
- * the same few milliseconds passed the same comparison, and the page whose change was replaced says so. Both records are
- * looked at: an edit made while another tab approved that draft is stored, and no longer counts.
+ * What a writer answers with, in the same step as its last write. F-1: what it changed is this page's own from here on, and
+ * the page says so if another tab's write replaces it, for as long as it is open (external-changes.ts).
  */
 export function kept(loaded: LoadedLibrary, store: KeyValueStore | null): LoadedLibrary {
   const read = loaded.stored.read;
-  if (store && read) stillKept(`compositions:${(store as { project?: string }).project ?? ""}`, `${whose(loaded)} compositions`, () => storedText("drafts", store) === read.drafts && storedText("versions", store) === read.versions);
+  if (store && read) {
+    const project = (store as { project?: string }).project ?? SAMPLE;
+    // The versions first: a draft that was finalized leaves the drafts because of them.
+    wroteHere(project, "approved", read.versions);
+    wroteHere(project, "drafts", read.drafts);
+  }
   return loaded;
 }
 

@@ -1,0 +1,33 @@
+# F-1: each connection between the module and the page taken out of a scratch copy, one at a time: built, and its own page test run in Chromium itself.
+import subprocess,re,sys,os
+S='<scratch>'; R=S+'/mut/apps/composer/'
+M=[
+ ('journeys and screens: this page says what it wrote','app/page-writes.ts','  wroteHere(project, kind, held.get(key));\n','','E5, one tab|busy for 1500'),
+ ('compositions: this page says what it wrote','experimental/workspace/authoring.ts','    wroteHere(project, "approved", read.versions);\n    wroteHere(project, "drafts", read.drafts);\n','    void project;\n','E5, one tab|E1, compositions'),
+ ('its own renames and removals','app/project-list.ts','    if (changed.ok && changed.project) renamedHere(id, changed.project.name);\n','','E5, one tab'),
+ ('it hears that another tab wrote','app/external-changes.ts','    if (ours) soon(AFTER_MS);\n','    void ours;\n','busy for 300|E2: it writes'),
+ ('it looks whenever it is returned to (all four at once: on the Back button the browser gives more than one)','app/external-changes.ts','function listen(): void {\n','const look_ = look;\nfunction listen(): void {\n  const look = () => undefined;\n  void look_;\n','Back button|never came'),
+ ('the workspace says what it read','experimental/workspace/runtime.ts','  if (store && read) compositionsRead((store as { project?: string }).project ?? SAMPLE, read);\n','  void [compositionsRead, SAMPLE];\n','E1, compositions'),
+ ('the workspace says that it shows them','experimental/workspace/library.tsx','useEffect(() => compositionsShown(shownProject), [shownProject]);','useEffect(() => void [compositionsShown, shownProject], [shownProject]);','E1, compositions'),
+ ('where compositions are kept','experimental/workspace/context.ts','watchCompositions((project) => {','void watchCompositions;\n((_: unknown) => undefined)((project: string) => {','E3, screens'),
+ ('the bar counts the height of the notice that stays under it','experimental/shell/app-bar.tsx','(sticky ? height : 0) + (stays ? more : 0);','(sticky ? height : 0);','it fits'),
+ ('an alert when the designer\'s own work is concerned','experimental/shell/external-changes.tsx','const urgent = words !== null && words.state !== "changed";','const urgent = false as boolean;','a live region'),
+]
+only=[int(x) for x in sys.argv[1:]]
+for i,(name,file,a,b,g) in enumerate(M):
+    if only and i not in only: continue
+    p=R+file; s=open(p).read()
+    if s.count(a)!=1: print('!!',i,name,s.count(a),flush=True); continue
+    open(p,'w').write(s.replace(a,b))
+    try:
+        r=subprocess.run('pnpm --filter composer build:experimental',shell=True,cwd=S+'/mut',capture_output=True,text=True)
+        if r.returncode: print('!! build',i,name,(r.stdout+r.stderr)[-500:],flush=True); continue
+        r=subprocess.run(f'{S}/pw.sh {S}/mut 3495 v0.9.1 composer-external-changes -g "{g}"',shell=True,capture_output=True,text=True,env={**os.environ,'SW_WORKERS':'3'})
+    finally: open(p,'w').write(s)
+    o=re.sub(r'\x1b\[[0-9;]*m','',r.stdout)
+    print(f'\nOUT {i+1}: {name}   (tests asked: {g})')
+    for l in o.split('\n'):
+        if re.search(r'^\s+[✓✘]',l): print('  ',re.sub(r'\[v0.9.1\] › e2e/composer-external-changes','…',l.strip())[:170])
+    for x in re.findall(r'^\s+(?:Error|TimeoutError): .*|^\s+(?:Received|\+ ).*',o,re.M)[:4]: print('      ',x.strip()[:200])
+    sys.stdout.flush()
+print('done')

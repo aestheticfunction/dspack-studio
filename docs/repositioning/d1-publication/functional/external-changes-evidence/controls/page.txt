@@ -1,0 +1,74 @@
+Each connection between the module and the page taken out of a scratch copy, one at a time: built, and its own page test run in Chromium itself, A2UI 0.9.1.
+5 and 9 were run again after their tests were corrected: as first written, neither test could fail (EXTERNAL-CHANGES.md, section 9).
+
+OUT 1: journeys and screens: this page says what it wrote   (tests asked: E5, one tab|busy for 1500)
+   ✘  1 ….spec.ts:296:3 › F-1: nothing is said that is not so › E5, one tab: every kind of edit, opening, renaming, approving and discarding, with the page looking all the w
+   ✘  2 ….spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 1500 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (2
+       Error: expect(locator).toHaveAttribute(expected) failed
+       Received: "changed"
+       Error: expect(received).toEqual(expected) // deep equality
+       + Received  + 5
+
+OUT 2: compositions: this page says what it wrote   (tests asked: E5, one tab|E1, compositions)
+   ✘  1 ….spec.ts:296:3 › F-1: nothing is said that is not so › E5, one tab: every kind of edit, opening, renaming, approving and discarding, with the page looking all the w
+   ✘  2 ….spec.ts:121:3 › F-1: a busy tab › E1, compositions, stopped for 1.6 s before it stores: the same (22.9s)
+       Error: expect(locator).toHaveAttribute(expected) failed
+       Received: "changed"
+       Error: expect(received).toEqual(expected) // deep equality
+       + Received  + 5
+
+OUT 3: its own renames and removals   (tests asked: E5, one tab)
+   ✘  1 ….spec.ts:296:3 › F-1: nothing is said that is not so › E5, one tab: every kind of edit, opening, renaming, approving and discarding, with the page looking all the w
+       Error: expect(received).toEqual(expected) // deep equality
+       + Received  + 3
+       + Array [
+       +   "Another tab or window changed “F1 alone, renamed”. It is now called “F1 alone, renamed”.Reload this page to see the new name here.What to do",
+
+OUT 4: it hears that another tab wrote   (tests asked: busy for 300|E2: it writes)
+   ✘  1 ….spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 300 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (20
+   ✘  3 ….spec.ts:90:5 › F-1: a busy tab › E1, journeys, busy for 3000 ms: the tab whose saved change was replaced says so by itself, and so does the tab that replaced it (2
+   ✘  2 ….spec.ts:157:3 › F-1: a tab still showing the old interface › E2: it writes over what the new tab saved; the new tab says so by itself, names it, and says what an o
+       Error: expect(locator).toHaveAttribute(expected) failed
+       Error: element(s) not found
+       Error: expect(locator).toHaveAttribute(expected) failed
+       Error: element(s) not found
+
+OUT 5: it looks whenever it is returned to (all four at once: on the Back button the browser gives more than one)   (tests asked: Back button|never came)
+   ✘  1 ….spec.ts:235:5 › F-1: delayed and missed events › E4, an event that never came: the page looks when it is returned to (focus) (21.3s)
+   ✘  3 ….spec.ts:235:5 › F-1: delayed and missed events › E4, an event that never came: the page looks when it is returned to (resume) (21.3s)
+   ✘  2 ….spec.ts:235:5 › F-1: delayed and missed events › E4, an event that never came: the page looks when it is returned to (visibilitychange) (21.7s)
+   ✘  4 ….spec.ts:247:3 › F-1: delayed and missed events › E4, the Back button: a page the browser had kept says that it is out of date before anything is edited, though not
+       Error: expect(locator).toHaveAttribute(expected) failed
+       Error: element(s) not found
+       Error: expect(locator).toHaveAttribute(expected) failed
+       Error: element(s) not found
+
+OUT 6: the workspace says what it read   (tests asked: E1, compositions)
+   ✘  1 ….spec.ts:121:3 › F-1: a busy tab › E1, compositions, stopped for 1.6 s before it stores: the same (14.7s)
+       Error: expect(locator).toContainText(expected) failed
+       Received string:    "If this page still shows your version, this may be the only place that does. Copy what you need before you reload this page, open the project again or leave it.Close or reload you
+
+OUT 7: the workspace says that it shows them   (tests asked: E1, compositions)
+   ✘  1 ….spec.ts:121:3 › F-1: a busy tab › E1, compositions, stopped for 1.6 s before it stores: the same (11.8s)
+       Error: expect(locator).toContainText(expected) failed
+       Received string:    "This page no longer shows your version of it. If you still want your change, make it again.Close or reload your other Composer tabs. One that was opened before Composer was update
+
+OUT 8: where compositions are kept   (tests asked: E3, screens)
+   ✘  1 ….spec.ts:206:3 › F-1: changed, and not kept, are told apart › E3, screens and compositions: named, each as its own kind (10.2s)
+       Error: expect(received).toMatch(expected)
+       Received string:  "Another tab or window changed “F1 kinds”: its screens. This page still shows its screens as they were, and changes you make to them here are not saved until you reload. Copy anythin
+
+OUT 9: the bar counts the height of the notice that stays under it   (tests asked: it fits)
+   ✓  1 ….spec.ts:440:5 › F-1: persistent and accessible › E7, 390 by 844: it fits, and a control reached by keyboard is not behind it (4.4s)
+   ✓  2 ….spec.ts:440:5 › F-1: persistent and accessible › E7, 390 by 667: it fits, and a control reached by keyboard is not behind it (4.6s)
+   ✘  3 ….spec.ts:440:5 › F-1: persistent and accessible › E7, 1440 by 900: it fits, and a control reached by keyboard is not behind it (6.2s)
+   ✓  4 ….spec.ts:440:5 › F-1: persistent and accessible › E7, 320 by 720: it fits, and a control reached by keyboard is not behind it (5.2s)
+       Error: wholly covered while it has the focus
+       + Received  + 5
+       + Array [
+       +   "provider-model-scripted",
+
+OUT 10: an alert when the designer's own work is concerned   (tests asked: a live region)
+   ✘  1 ….spec.ts:405:3 › F-1: persistent and accessible › E7: a live region says it; it takes no focus, stays across the application's places and a dismissed notice, and is
+       Error: expect(locator).toContainText(expected) failed
+       Received string:    ""

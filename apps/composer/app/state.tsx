@@ -1099,8 +1099,8 @@ export function ComposerProvider({ children }: { children: ReactNode }) {
   );
 
   if (process.env.NEXT_PUBLIC_COMPOSER_EXPERIMENTAL === "1") {
-    // SW-1: another tab's write replaced one of this page's, made at the same moment: said, never left looking saved. The
-    // flag is a build-time constant, so a build calls this hook on every render or on none.
+    // SW-1: another tab's write replaced a change this page made to the list of projects: said, never left looking done. (What
+    // another tab changes of the open project is said under the application bar: experimental/shell/external-changes.tsx.) The flag is a build-time constant, so a build calls this hook on every render or on none.
     useEffect(
       () =>
         pageWrites()!.onReplaced(({ text }) => {

@@ -1,0 +1,67 @@
+# F-1: each guard taken out of a scratch copy, one at a time, and what fails of the modules' own tests.
+import subprocess,re,sys
+R='<scratch>/mut/apps/composer/'
+X='app/external-changes.ts'; PW='app/page-writes.ts'; A='experimental/workspace/authoring.ts'; W='experimental/shell/external-words.ts'; PL='app/project-list.ts'
+M=[
+ ('it hears that another tab wrote',X,'    if (ours) soon(AFTER_MS);\n','    void ours;\n'),
+ ('it looks when the page gets the focus',X,'  window.addEventListener("focus", look);\n',''),
+ ('it looks when the page is shown again (the Back button)',X,'  window.addEventListener("pageshow", look);\n',''),
+ ('it looks when the page is no longer hidden',X,'''  document.addEventListener("visibilitychange", () => void (document.visibilityState !== "hidden" && look()));\n''',''),
+ ('it looks when the page runs again after being suspended',X,'  document.addEventListener("resume", look);\n',''),
+ ('this page\'s own writes are its own: journeys and screens',PW,'  wroteHere(project, kind, held.get(key));\n',''),
+ ('as it was before this page changed it: not kept',X,'    if (before.has(is)) return "not-kept";\n',''),
+ ('changed in both: not called lost',X,'    unsure = true;\n','    return "not-kept";\n'),
+ ('changed in both: not called kept',X,'    unsure = true;\n',''),
+ ('fields are compared one by one',X,'    if (before.has(is)) return "not-kept";\n    unsure = true;\n','    void before;\n    return stored.fields.size > 99 ? "kept" : "unsure";\n'),
+ ('added here and gone: not kept',X,'  if (!stored) return "not-kept";\n','  if (!stored) return "kept";\n'),
+ ('removed here and there again: back',X,'  if (!own.now) return stored ? "back" : "kept";\n','  if (!own.now) return "kept";\n'),
+ ('keys in another order are the same content',X,'      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))\n',''),
+ ('taken back by the other tab: nothing left to say',X,'    if (r.flagged && r.flagged.held === r.held) r.flagged = null;\n',''),
+ ('an approval here does not hide what was not read',X,'    if (r.flagged && r.flagged.held === r.held) r.flagged = null;\n','    r.flagged = null;\n'),
+ ('this page says what it replaced',X,'      for (const n of replaced(r, r.seems.text)) known.overwrote.set(at(n), n);\n',''),
+ ('only where it wrote',X,'r.seems = r.written && !r.read','r.seems = !r.read'),
+ ('not before nothing more came',X,'if (!arrived && r.seems && Date.now() >= r.seems.from)','if (!arrived && r.seems)'),
+ ('a later event is the other tab\'s last word',X,'    if (arrived) r.seems = r.written','    if (arrived) r.seems ??= r.written'),
+ ('a change this page had read was not replaced by it',X,' && !r.read.includes(arrived.text)',''),
+ ('this page\'s own part is not called the other tab\'s',X,' && !own?.before.get(f)?.has(a.fields.get(f))',''),
+ ('what this page added is not called the other tab\'s',X,'    if (!a && own?.added) continue;\n',''),
+ ('storage that can\'t be read: nothing is concluded',X,'    if (now === undefined || r.held === undefined) continue;\n',''),
+ ('read again: this page\'s loss stays said',X,'  for (const n of state?.notKept ?? []) if (kinds.includes(n.kind)) known.notKept.set(at(n), n);\n',''),
+ ('made again here: it is no longer said',X,'      known.notKept.delete(`${kind} ${id}`);\n',''),
+ ('a finalized draft put back is not called back',X,' && !(r.kind === "drafts" && finalized?.has(id))',''),
+ ('a draft finalized elsewhere: the edit here is not kept',X,'if (own.now && finalized.has(id)) notKept','if ((false as boolean) && own.now && finalized.has(id)) notKept'),
+ ('removed elsewhere',X,'const removed = known.listed && entry === null;','const removed = false as boolean;'),
+ ('renamed elsewhere',X,'entry.name !== known.name ? entry.name : null','(false as boolean) ? entry.name : null'),
+ ('renamed here is not elsewhere',X,'  if (known) known.name = name;\n',''),
+ ('removed here is not elsewhere',X,'export function removedHere(project: string): void {\n  projects.delete(project);','export function removedHere(project: string): void {\n  void project;'),
+ ('compositions of a project opened before the workspace loaded',X,'      reads(r, textOf(r.key));\n    }\n}\n\n/** The workspace has read','      void r;\n    }\n}\n\n/** The workspace has read'),
+ ('compositions not shown are not called out of date',X,'    if (r.shown) stale.push(r.kind);','    stale.push(r.kind);'),
+ ('copy first, then reload',W,'Copy what you need before you reload this page, open the project again or leave it.','It is not saved.'),
+ ('what can still be so is not put away',W,'const dismissible = change.changed.length === 0 && change.renamed === null;','const dismissible = true;'),
+ ('unreadable drafts name no other tab',A,'  if (now.some(([stored]) => stored === undefined)) return "this browser’s storage can’t be read now";\n',''),
+ ('drafts that were never read name no other tab',A,'  if (now.some(([, was]) => was === undefined)) return notReadHere(`${whose(loaded)} compositions`);\n',''),
+ ('journeys and screens that were never read name no other tab',PW,'  if (held.get(key) === undefined) return `${notReadHere(`This project’s ${kind}`)}. This change was not saved.`;\n',''),
+ ('a late look names no moment',PW,'now > l.until + LATE_MS ? l.late : l.text','l.text'),
+]
+T=['experimental/workspace/external-changes.test.ts','experimental/workspace/stale-writes.test.ts']
+def run():
+    r=subprocess.run(['pnpm','exec','vitest','run',*T,'--testTimeout','4000'],cwd=R,capture_output=True,text=True,timeout=160)
+    o=re.sub(r'\x1b\[[0-9;]*m','',r.stdout+r.stderr)
+    f=[re.sub(r'\s+\d+ms$','',l).strip()[2:] for l in o.split('\n') if re.search(r'^\s*×',l)]
+    t=re.findall(r'\n\s+Tests\s+(.*)',o)
+    return f,(t[-1] if t else o[-300:])
+only=[int(x) for x in sys.argv[1:]]
+if not only: f,t=run(); print('as it is:',t,flush=True)
+bad=0
+for i,(name,file,a,b) in enumerate(M):
+    if only and i not in only: continue
+    p=R+file; s=open(p).read()
+    if s.count(a)!=1: print('!!',i,name,'found',s.count(a),flush=True); bad+=1; continue
+    open(p,'w').write(s.replace(a,b))
+    try: f,t=run()
+    finally: open(p,'w').write(s)
+    print(f'\nOUT {i+1}: {name}\n  {t}',flush=True)
+    for x in f[:5]: print('   fails:',x[:190])
+    if len(f)>5: print('   and',len(f)-5,'more')
+    if not f: print('   !! NOTHING FAILS'); bad+=1
+print('\nnot caught or not applied:',bad)
