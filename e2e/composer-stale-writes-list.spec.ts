@@ -20,7 +20,8 @@
  *       (L8 and L9 are the two defects that CI run 53082826924 found in this increment: section 11 of the record.)
  * - L10 A project that was only opened, late or in another tab, has not changed: Save a copy hands it over at the first press.
  * - L11 A project another tab did change is still not handed over as it was: a journey, a screen, a composition.
- * - M1  The same moment, journeys and compositions: one change is kept, and the tab whose change was not says so.
+ * - M1  The same moment, journeys and compositions: one change is kept, and the tab whose change was not says so. (Since F-1, in
+ *       the notice under the bar, which names the work and stays; and the tab that replaced it says so too.)
  * - M2  The same moment, an approval and an edit of the same draft: the approval stands, and the edit is not said to be kept.
  */
 import type { Page } from "@playwright/test";
@@ -428,9 +429,10 @@ test.describe("SW-1: two tabs save at the same moment", () => {
     });
     await expect.poll(async () => (await storedFlows(page, id)).map((f) => f.name)).toContain("States, from tab B");
     expect((await storedFlows(page, id)).map((f) => f.name), "one of the two is kept").not.toContain("Onboard, from tab A");
-    await refused(page, SAME_MOMENT);
-    expect(await said(page)).toContain("Reload the page");
-    expect(await said(b), "the tab whose change is kept is told nothing").not.toMatch(SAME_MOMENT);
+    await expect(page.getByTestId("external-change")).toHaveAttribute("data-state", "not-kept");
+    await expect(page.getByTestId("external-change")).toContainText("the journey “Onboard, from tab A”");
+    await expect(page.getByTestId("external-change-guide")).toContainText("reload this page");
+    await expect(b.getByTestId("external-change"), "the tab whose change is kept says what it replaced").toHaveAttribute("data-state", "overwrote");
     const saved = await work(b, id);
     await renameJourney(page, "flow.onboard", "Onboard, again");
     await refused(page);
@@ -454,8 +456,9 @@ test.describe("SW-1: two tabs save at the same moment", () => {
     });
     await expect.poll(async () => exampleTitle(await draftsOf(page, id), beta)).toBe("Beta, from tab B");
     expect(exampleTitle(await draftsOf(page, id), alpha)).not.toBe("Alpha, from tab A");
-    await refused(page, SAME_MOMENT);
-    expect(await said(b)).not.toMatch(SAME_MOMENT);
+    await expect(page.getByTestId("external-change")).toHaveAttribute("data-state", "not-kept");
+    await expect(page.getByTestId("external-change")).toContainText("the composition “Alpha”");
+    await expect(b.getByTestId("external-change")).toHaveAttribute("data-state", "overwrote");
   });
 
   test("M2: a draft approved in one tab and edited in the other: the approval stands, and the edit is not left looking saved", async ({ page, context }) => {
@@ -474,7 +477,9 @@ test.describe("SW-1: two tabs save at the same moment", () => {
       await confirmApproval(page);
       await expect.poll(async () => (await approvedOf(page, id)).length).toBe(1);
     });
-    await refused(b, SAME_MOMENT);
+    await expect(b.getByTestId("external-change")).toHaveAttribute("data-state", "not-kept");
+    await expect(b.getByTestId("external-change")).toContainText("the composition “Alpha”");
+    await expect(page.getByTestId("external-change"), "nothing the approving tab did is called lost").toHaveAttribute("data-state", "changed");
     expect((await approvedOf(b, id)).map((c) => `${c.id}@${c.version}`), "the approval stands").toEqual([`${alpha}@1`]);
     await b.reload();
     await expect(b.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");

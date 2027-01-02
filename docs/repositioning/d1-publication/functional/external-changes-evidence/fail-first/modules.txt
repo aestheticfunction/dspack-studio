@@ -1,0 +1,19 @@
+Unit tests of Copilot's two findings about false words, run on main's own modules (ad63f44a).
+
+Storage that can't be read is called another tab's change, for compositions, journeys and screens:
+   × F-1: storage that can't be read is not another tab's change, and is not said to be > a composition's edit: refused, as no comparison can be made; nothing is written, and no other tab is named 29ms
+     → expected { ok: false, …(1) } to deeply equal { ok: false, …(1) }
+   × journeys and screens > F-1, journeys: what could not be read when the project was opened is not written over, and no other tab is blamed for it 1ms
+     → expected 'This project’s journeys changed in an…' to match /^This project’s journeys could not be…/
+   × journeys and screens > F-1, screens: what could not be read when the project was opened is not written over, and no other tab is blamed for it 1ms
+     → expected 'This project’s screens changed in ano…' to match /^This project’s screens could not be …/
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 47 skipped (51)
+
+(A fourth test in that run concerns the late look. It fails there only because the function's arguments changed, so it is shown below as main has it.)
+
+A look that comes a minute late says "at the same moment":
+   × on main: a page that was suspended says 'at the same moment' of a change made a minute later 7ms
+     → expected 'Another tab or window saved this proj…' not to match /at the same moment/
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed (1)

@@ -100,7 +100,8 @@ import { RestoreLine, RESTORE_LINE_CSS } from "./restore-line";
 import { CompositionGallery } from "./gallery-view";
 import { promotionIssues, repeatElement, transitionIssues, uniqueId, type Position } from "@dspack-studio/composer-core/compositions";
 import { definitionDifferences, RULE_LEADS, SAMPLE_NAMES, VERSION_CHANGES } from "./presentation";
-import { afterOwn, onReplaced } from "../../app/page-writes";
+import { compositionsShown, SAMPLE } from "../../app/external-changes";
+import { afterOwn } from "../../app/page-writes";
 import { browserStore, DEFAULT_PREFS, KEYS, readRecord, writeRecord, type LibraryPrefs, type ReadResult } from "./storage";
 import { actionDiagnostic } from "./action-diagnostic";
 import { approvedProtocols, approveProtocolChange, browserAuthority, protocolApproval, type Authority, type AuthorityRecord } from "./authority";
@@ -768,18 +769,10 @@ export function LibraryWorkspace({
   }, [layout]);
 
   readyRef.current = ready;
-  // SW-1: another tab's write replaced one of this page's, made at the same moment. In a project the application's own notice
-  // says so; the Sample has none, so it is said here.
-  useEffect(
-    () =>
-      onReplaced(({ where, text }) => {
-        if (!isSample || where !== "compositions:") return false;
-        setNotice({ tone: "bad", text });
-        setAnnounce(text);
-        return true;
-      }),
-    [isSample],
-  );
+  // F-1: what this workspace loaded is what it shows, until it is left. Another tab's change of it is said under the application bar
+  // (external-changes.tsx), in a project and in the Sample alike.
+  const shownProject = context.kind === "project" ? context.id : SAMPLE;
+  useEffect(() => compositionsShown(shownProject), [shownProject]);
   useEffect(() => {
     if (!switched || switchFocused.current || !slot || !versionSelect.current) return;
     switchFocused.current = true;

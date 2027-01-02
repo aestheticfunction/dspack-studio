@@ -230,11 +230,12 @@ describe("one tab is never refused", () => {
 /* ------------------------------------------------------------------ what needs a browser's window */
 
 let page: Memory;
+/** What is to hear that another tab wrote. (external-changes.ts's own listener reads the event, and has its own test: it is not called here.) */
 let arrives: Array<() => void>;
 beforeEach(() => {
   page = memory();
   arrives = [];
-  vi.stubGlobal("window", { localStorage: page.store, addEventListener: (_: string, f: () => void) => void arrives.push(f), removeEventListener: (_: string, f: () => void) => void (arrives = arrives.filter((x) => x !== f)) });
+  vi.stubGlobal("window", { localStorage: page.store, addEventListener: (_: string, f: () => void) => void (f.length === 0 && arrives.push(f)), removeEventListener: (_: string, f: () => void) => void (arrives = arrives.filter((x) => x !== f)) });
 });
 afterEach(() => {
   // What this test wrote is gone, and nobody is listening: nothing of it is asked about in the next.
@@ -244,6 +245,38 @@ afterEach(() => {
   vi.useRealTimers();
 });
 const KEY = { journeys: `composer.project.flows.${ID}`, screens: `composer.project.examples.${ID}` };
+
+describe("F-1: storage that can't be read is not another tab's change, and is not said to be", () => {
+  /** A store that refuses to read the drafts while `off` is set. */
+  const failing = (m: Memory) => {
+    const state = { off: false };
+    const { getItem } = m.store;
+    m.store.getItem = (k) => {
+      if (state.off && k.endsWith(".drafts")) throw new DOMException("simulated", "SecurityError");
+      return getItem(k);
+    };
+    return state;
+  };
+  it("a composition's edit: refused, as no comparison can be made; nothing is written, and no other tab is named", async () => {
+    const m = memory(seeded.data);
+    const state = failing(m);
+    const loaded = await load(m);
+    const before = snapshot(m);
+    state.off = true;
+    const now = await editDraft(loaded, ids.beta, 1, named("Edited."), storeOf(m));
+    expect(now).toEqual({ ok: false, reason: "this browser’s storage can’t be read now. This change was not saved" });
+    state.off = false;
+    expect((await editDraft(loaded, ids.beta, 1, named("Edited."), storeOf(m))).ok, "readable again, and as this page read it").toBe(true);
+    m.data.clear();
+    for (const [k, v] of seeded.data) m.data.set(k, v);
+    state.off = true;
+    const blind = await load(m);
+    state.off = false;
+    const late = await createDraft(blind, ids.final, storeOf(m));
+    expect(late).toEqual({ ok: false, reason: "this project’s compositions could not be read when this page loaded. Reload the page to see what is saved. No draft was made" });
+    expect(snapshot(m)).toBe(before);
+  });
+});
 
 describe("journeys and screens", () => {
   for (const kind of ["journeys", "screens"] as const) {
@@ -266,6 +299,22 @@ describe("journeys and screens", () => {
     });
   }
 
+  for (const kind of ["journeys", "screens"] as const)
+    it(`F-1, ${kind}: what could not be read when the project was opened is not written over, and no other tab is blamed for it`, () => {
+      page.data.set(LIST, JSON.stringify([entry(ID)]));
+      page.data.set(KEY[kind], "[1]");
+      const { getItem } = page.store;
+      page.store.getItem = (k) => {
+        if (k === KEY[kind]) throw new DOMException("simulated", "SecurityError");
+        return getItem(k);
+      };
+      reading(ID);
+      page.store.getItem = getItem;
+      expect(refusal(ID, kind)).toMatch(new RegExp(`^This project’s ${kind} could not be read when this page loaded\\. Reload the page to see what is saved\\. This change was not saved\\.$`));
+      reading(ID);
+      expect(refusal(ID, kind)).toBeNull();
+    });
+
   it("a project that is no longer listed: refused, though nothing stored changed; a list that cannot be read is not a removal", () => {
     page.data.set(LIST, JSON.stringify([entry(ID)]));
     reading(ID);
@@ -282,8 +331,8 @@ describe("a write that another tab's replaced, made at the same moment", () => {
     const told: string[] = [];
     const stops = [onReplaced(({ where }) => (told.push(`application: ${where}`), true)), onReplaced(({ where }) => (where === "near" ? (told.push("workspace"), true) : false))];
     let stands = true;
-    stillKept("near", "this", () => stands);
-    stillKept("far", "this", () => stands);
+    stillKept("near", () => stands, "at once", "since");
+    stillKept("far", () => stands, "at once", "since");
     arrives.forEach((f) => f());
     expect(told).toEqual([]);
     stands = false;
@@ -297,16 +346,28 @@ describe("a write that another tab's replaced, made at the same moment", () => {
     vi.useFakeTimers();
     const told: string[] = [];
     let stands = true;
-    stillKept("a", "this project’s journeys", () => stands);
+    stillKept("a", () => stands, "at the same moment", "since");
     const stop = onReplaced(({ text }) => (told.push(text), true));
     vi.advanceTimersByTime(1_100);
     stands = false;
     arrives.forEach((f) => f());
     vi.advanceTimersByTime(5_000);
     expect(told).toEqual([]);
-    stillKept("a", "this project’s journeys", () => stands);
+    stillKept("a", () => stands, "at the same moment", "since");
     vi.advanceTimersByTime(1_100);
-    expect(told).toEqual(["Another tab or window saved this project’s journeys at the same moment, so your last change may not be kept. Reload the page to see what is saved."]);
+    expect(told).toEqual(["at the same moment"]);
+    stop();
+  });
+
+  it("F-1: a page that was suspended looks late, and then names no moment", () => {
+    vi.useFakeTimers();
+    const told: string[] = [];
+    stillKept("b", () => false, "at the same moment", "since");
+    const stop = onReplaced(({ text }) => (told.push(text), true));
+    // No timer of the page ran meanwhile: the clock went on, and then the browser said that another tab wrote.
+    vi.setSystemTime(Date.now() + 60_000);
+    arrives.forEach((f) => f());
+    expect(told).toEqual(["since"]);
     stop();
   });
 });
@@ -512,9 +573,9 @@ describe("the list's lock", () => {
 
 describe("the public site's build has none of this", () => {
   const APP = fileURLToPath(new URL("../../app", import.meta.url));
-  const OURS = ["page-writes", "project-list", "web-locks"];
+  const OURS = ["page-writes", "project-list", "web-locks", "external-changes"];
   const sources = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? sources(join(dir, f)) : /\.tsx?$/.test(f) && !/\.test\./.test(f) ? [join(dir, f)] : []));
-  it("application code names these three modules only in the true arm of the literal flag, or in a type; they name one another", () => {
+  it("application code names these four modules only in the true arm of the literal flag, or in a type; they name one another", () => {
     const found: string[] = [];
     for (const path of sources(APP)) {
       const file = relative(APP, path);

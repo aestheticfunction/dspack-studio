@@ -1,0 +1,67 @@
+/**
+ * F-1, how reliable it is: nothing of the application is stopped or replaced. Two tabs of one project in Chromium itself; each pair of saves changes a different
+ * journey. Recorded: whether the first tab's saved change was replaced, and whether and when each tab said so. Run by hand; part of no suite.
+ *
+ * idle   both tabs free, the second saves 0 to 30 ms after the first
+ * busy   the second tab in one long task, its save a real key pressed during it
+ * old    the second tab shows the public site's present interface (apps/composer/out), loaded before the first saved; the first saves more than two seconds before
+ */
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { extname, join } from "node:path";
+import { expect, test } from "./a2ui-version";
+import { anotherTab, openJourney, said as notices, WIDE } from "./stale-writes";
+import { fixtureProject, storedFlows } from "./v5";
+import type { Page } from "@playwright/test";
+test.use({ channel: "chromium", actionTimeout: 15_000 });
+const note = (o: unknown) => appendFileSync(process.env.F1_OUT ?? "/tmp/f1-reliability.jsonl", JSON.stringify(o) + "\n");
+const watch = (p: Page) => p.addInitScript(() => {
+  const w = window as unknown as { __at: Record<string, number> }; w.__at = {};
+  new MutationObserver(() => { const s = document.querySelector('[data-testid="external-change"]')?.getAttribute("data-state"); if (s && !(s in w.__at)) w.__at[s] = performance.timeOrigin + performance.now(); }).observe(document, { childList: true, subtree: true, attributes: true });
+});
+async function fresh(p: Page, journey: string) {
+  await p.reload(); await expect(p.getByTestId("app-bar")).toHaveAttribute("data-settled", "true"); await expect(p.getByTestId(`bw-journey-${journey}`)).toBeVisible(); await openJourney(p, journey);
+}
+const press = (p: Page, at: number) => p.evaluate(async (at) => {
+  const i = document.querySelector('[data-testid="bw-journey-name"]') as HTMLInputElement; i.focus(); const now = () => performance.timeOrigin + performance.now();
+  await new Promise((r) => setTimeout(r, Math.max(0, at - now() - 6))); while (now() < at); i.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); return now();
+}, at);
+const said = (p: Page) => p.evaluate(() => (window as unknown as { __at: Record<string, number> }).__at);
+for (const [mode, values] of [["idle", [0, 1, 2, 4, 8, 30]], ["busy", [300, 1500, 3000]]] as const)
+  for (const v of values)
+    test(`${mode} ${v}`, async ({ page, context }, info) => {
+      info.setTimeout(900_000); await watch(page); await context.addInitScript(() => undefined);
+      const id = await fixtureProject(page, "F1 reliability", WIDE); const b = await context.newPage(); await watch(b); await b.close();
+      const second = await anotherTab(context); await watch(second);
+      for (let t = 0; t < Number(process.env.F1_TRIALS ?? 10); t++) {
+        await Promise.all([fresh(page, "flow.onboard"), fresh(second, "flow.states")]);
+        const [nameA, nameB] = [`A ${mode} ${v} ${t}`, `B ${mode} ${v} ${t}`];
+        await page.getByTestId("bw-journey-name").fill(nameA); await second.getByTestId("bw-journey-name").fill(nameB);
+        let wrote: number;
+        if (mode === "idle") { const at = Date.now() + 400; [, wrote] = await Promise.all([press(page, at), press(second, at + v)]); }
+        else {
+          await second.evaluate((ms) => void setTimeout(() => { const until = performance.now() + ms; while (performance.now() < until); }, 40), v); await new Promise((r) => setTimeout(r, 70));
+          await page.keyboard.press("Enter"); await second.keyboard.press("Enter"); wrote = Date.now();
+        }
+        await page.waitForTimeout(1_500);
+        const stored = (await storedFlows(page, id)).map((f) => f.name); const [a, s] = [await said(page), await said(second)];
+        const same = /at the same moment/; note({ mode, v, t, aNotice: same.test(await notices(page)), bNotice: same.test(await notices(second)), aStored: stored.includes(nameA), bStored: stored.includes(nameB), aSays: Object.keys(a), bSays: Object.keys(s), aAfterMs: a["not-kept"] ? Math.round(a["not-kept"] - wrote) : null, bAfterMs: s["overwrote"] ? Math.round(s["overwrote"] - wrote) : null });
+      }
+    });
+
+const OLD = "/home/user/dspack-studio/apps/composer/out"; const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".txt": "text/plain", ".woff2": "font/woff2" };
+test("old", async ({ page, context }, info) => {
+  info.setTimeout(900_000); await watch(page);
+  const id = await fixtureProject(page, "F1 reliability, old", WIDE);
+  const old = await context.newPage(); await old.setViewportSize(WIDE);
+  await old.route("**/*", (route) => { const { pathname } = new URL(route.request().url()); if (pathname.startsWith("/api/")) return route.fulfill({ status: 503, contentType: "application/json", body: "{}" }); const f = join(OLD, pathname === "/" ? "index.html" : pathname); return existsSync(f) ? route.fulfill({ status: 200, contentType: TYPES[extname(f)] ?? "application/octet-stream", body: readFileSync(f) }) : route.fulfill({ status: 404, body: "" }); });
+  for (let t = 0; t < Number(process.env.F1_TRIALS ?? 10); t++) {
+    await fresh(page, "flow.onboard");
+    await old.goto("/"); await old.getByTestId("nav-preview").click(); await expect(old.getByTestId("preview-flows")).toBeVisible({ timeout: 30_000 });
+    const [nameA, nameB] = [`A old ${t}`, `B old ${t}`];
+    await page.getByTestId("bw-journey-name").fill(nameA); await page.keyboard.press("Enter"); await page.waitForTimeout(2_200);
+    await old.getByTestId("flow-flow.states").click(); await old.getByTestId("flow-edit-flow.states").click(); await old.getByTestId("flow-name").fill(nameB);
+    await old.getByTestId("flow-save").click(); const wrote = Date.now(); await page.waitForTimeout(1_500);
+    const stored = (await storedFlows(page, id)).map((f) => f.name); const a = await said(page);
+    note({ mode: "old", v: 0, t, aNotice: /at the same moment/.test(await notices(page)), aStored: stored.includes(nameA), bStored: stored.includes(nameB), aSays: Object.keys(a), aAfterMs: a["not-kept"] ? Math.round(a["not-kept"] - wrote) : null });
+  }
+});

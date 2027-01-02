@@ -8,19 +8,20 @@
  *   holds: a page whose own write failed holds more than is stored, and no other tab did that.
  * - **Nothing is awaited between the comparison and the write**, and no lock is taken for a project's own records, so a
  *   journey's edit still changes the page, and the store, in the same step.
- * - **Two tabs can still save within the few milliseconds one's write takes to reach the other.** Both comparisons then
- *   pass, and the later write replaces the earlier. That is not prevented here; it is said (`stillKept`): a page looks again
- *   for a moment after each write, and the page whose change was replaced says so.
+ * - **Two tabs can still save at the same moment, which lasts as long as the other tab is busy.** Both comparisons then pass,
+ *   and the later write replaces the earlier. That is not prevented here; it is said, for as long as the page is open
+ *   (F-1, external-changes.ts). The list of projects looks for a moment after each change of its own (`stillKept`).
  *
  * Compositions keep what they read with the library they loaded (runtime.ts, `stored.read`), since the workspace loads it
  * anew each time it opens. Journeys and screens are read once, when the project opens; what was read then is kept here.
  *
  * **Only the experimental build has this module.** state.tsx needs it at once (a journey's edit cannot wait for a chunk), so
  * it takes it with a `require` in the true arm of the literal flag, which a default build folds away with everything it
- * names; project-list.ts and web-locks.ts the same. It is here, beside the stores it guards, and not in the experimental
- * directory, which application code may reach by a guarded `import()` only (lib/experimental-guard.mjs). That these three stay
- * behind the flag is checked in stale-writes.test.ts, and in the built artifact. It imports nothing.
+ * names; project-list.ts, web-locks.ts and external-changes.ts the same. It is here, beside the stores it guards, and not in the experimental
+ * directory, which application code may reach by a guarded `import()` only (lib/experimental-guard.mjs). That these stay
+ * behind the flag is checked in stale-writes.test.ts, and in the built artifact.
  */
+import { opened, wroteHere } from "./external-changes";
 
 /** projects.ts's key for the list of projects. */
 const LIST = "composer.projects.v1";
@@ -54,8 +55,8 @@ function textOf(key: string, from: Readable | null = browser()): string | null |
 /** "… changed in another tab or window after this page loaded. Reload the page to see what is saved": no full stop. */
 export const changedElsewhere = (what: string) => `${what} changed in another tab or window after this page loaded. Reload the page to see what is saved`;
 export const REMOVED_ELSEWHERE = "This project was removed in another tab or window after this page loaded. Reload the page to see what is saved";
-/** What a page says when its write was replaced by another tab's, made at the same moment. */
-const SAME_MOMENT = (what: string) => `Another tab or window saved ${what} at the same moment, so your last change may not be kept. Reload the page to see what is saved.`;
+/** What this page never read, it can't compare with: storage was refused when it opened. No other tab is named for that (F-1). */
+export const notReadHere = (what: string) => `${what} could not be read when this page loaded. Reload the page to see what is saved`;
 
 /* ------------------------------------------------------------------ whether the project is still there */
 
@@ -81,6 +82,7 @@ const held = new Map<string, string | null | undefined>();
 /** The project is being opened: what is stored now is what this page reads. Called before the application reads it. */
 export function reading(project: string): void {
   for (const key of Object.values(KEYS)) held.set(key(project), textOf(key(project)));
+  opened(project);
 }
 
 /** Why this page may not write the project's journeys or screens now, as sentences; null when it may. */
@@ -90,6 +92,7 @@ export function refusal(project: string, kind: OwnKind): string | null {
   const now = textOf(key);
   // Storage that refuses the read refuses the write too, and that is said as it always was.
   if (now === undefined || !held.has(key) || now === held.get(key)) return null;
+  if (held.get(key) === undefined) return `${notReadHere(`This project’s ${kind}`)}. This change was not saved.`;
   return `${changedElsewhere(`This project’s ${kind}`)}. This change was not saved.`;
 }
 
@@ -97,7 +100,7 @@ export function refusal(project: string, kind: OwnKind): string | null {
 export function wrote(project: string, kind: OwnKind): void {
   const key = KEYS[kind](project);
   held.set(key, textOf(key));
-  stillKept(`${kind}:${project}`, `this project’s ${kind}`, () => textOf(key) === held.get(key));
+  wroteHere(project, kind, held.get(key));
 }
 
 /* ------------------------------------------------------------------ one change at a time in this page */
@@ -118,15 +121,19 @@ export function afterOwn<T>(context: string, work: () => Promise<T>): Promise<T>
 /* ------------------------------------------------------------------ the same moment */
 
 /**
+ * For the list of projects only; a project's own records are watched for as long as the page is open (external-changes.ts).
  * How long after its own write a page takes a change by another tab for one made at the same moment. Long beside the time
- * a write takes to reach another tab (at most 36 ms in the measurements kept with the record), and short beside what it
- * takes to load a page, see that write and change something: a tab that did that is not told it overwrote anything.
+ * a write takes to reach another tab that is not busy, and short beside what it takes to load a page, see that write and
+ * change something: a tab that did that is not told it overwrote anything.
  */
 const MOMENT_MS = 1_000;
+/** The look at the end comes this much later than asked at most, in a page that is neither busy nor suspended. */
+const LATE_MS = 250;
 
 interface Look {
   where: string;
   text: string;
+  late: string;
   until: number;
   stands: () => boolean;
 }
@@ -140,20 +147,22 @@ function look(): void {
     if (!l.stands()) {
       looks.delete(l.where);
       // The last to ask is the nearest to what was being edited (the workspace on screen, else the application).
-      for (const told of [...listeners].reverse()) if (told({ where: l.where, text: l.text })) break;
+      // F-1: a page that was suspended or busy looks late, and what it finds then need not have been at the same moment.
+      for (const told of [...listeners].reverse()) if (told({ where: l.where, text: now > l.until + LATE_MS ? l.late : l.text })) break;
     } else if (now >= l.until) looks.delete(l.where);
   }
 }
 
 /**
  * After a write: for a moment, whether what was written is still what is stored. If another tab's write replaced it, those
- * listening are told, once. `where` names one thing this page writes; its next write of it replaces the question.
+ * listening are told, once. `where` names one thing this page writes; its next write of it replaces the question. `late` is
+ * said instead of `text` when the look itself comes late: it names no moment.
  */
-export function stillKept(where: string, what: string, stands: () => boolean, text: string = SAME_MOMENT(what)): void {
+export function stillKept(where: string, stands: () => boolean, text: string, late: string): void {
   if (typeof window === "undefined" || typeof window.addEventListener !== "function") return;
   // Asked again each time; the browser keeps one.
   window.addEventListener("storage", look);
-  looks.set(where, { where, text, until: Date.now() + MOMENT_MS, stands });
+  looks.set(where, { where, text, late, until: Date.now() + MOMENT_MS, stands });
   // The browser says when another tab's write arrives. Asked once more at the end, in case it did not.
   setTimeout(() => {
     look();

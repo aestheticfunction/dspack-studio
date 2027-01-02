@@ -11,6 +11,7 @@
  * there is no migration that could be interrupted, and historical work is never given to whichever project is open.
  * Global records (onboarding, buildIntro, view, appearance, context) are shared by every context.
  */
+import { SAMPLE, watchCompositions } from "../../app/external-changes";
 import { isListed } from "../../app/page-writes";
 import { NAMESPACE, type KeyValueStore } from "./storage";
 
@@ -34,6 +35,12 @@ export const contextKey = (c: WorkspaceContext): string => (c.kind === "sample" 
 
 /** Where a context's per-context records live. */
 export const scopePrefix = (c: WorkspaceContext): string => (c.kind === "sample" ? NAMESPACE : `${NAMESPACE}project.${c.id}.`);
+
+// F-1: where a page looks for another tab's changes to compositions (external-changes.ts), which may not name these keys itself.
+watchCompositions((project) => {
+  const prefix = project === SAMPLE ? NAMESPACE : `${NAMESPACE}project.${project}.`;
+  return { drafts: `${prefix}drafts`, approved: `${prefix}versions` };
+});
 
 /** The device authority's IndexedDB database for a context (authority.ts); the sample keeps the existing one. */
 export const authorityDatabase = (c: WorkspaceContext): string => (c.kind === "sample" ? "composer.experimental.workspace" : `composer.experimental.workspace.project.${c.id}`);

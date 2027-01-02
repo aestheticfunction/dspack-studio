@@ -17,6 +17,7 @@
  */
 import { addProjectEntry, changeProjectEntry, readProjectEntry, removeProjectEntry } from "./project-registry";
 import type { ProjectSource, StoredProject } from "./projects";
+import { removedHere, renamedHere } from "./external-changes";
 import { changedElsewhere, isListed, stillKept } from "./page-writes";
 import { browserLocks, REGISTRY_LOCK } from "./web-locks";
 
@@ -108,12 +109,15 @@ function list(fields: { name: string; description: string; source: ProjectSource
   return added;
 }
 
-const lostFromList = (name: string, was: "created" | "duplicated") => `${quoted(name)} was ${was === "created" ? "created" : "made"}, but another tab or window changed the list of projects at the same moment, and it is not in the list now.`;
+/** What is said of a change that another tab's replaced: at the same moment, or at some time since (page-writes.ts, `stillKept`). */
+const [AT_ONCE, SINCE] = ["changed the list of projects at the same moment", "has changed the list of projects since"] as const;
+const lostFromList = (name: string, was: "created" | "duplicated") => (when: string) => `${quoted(name)} was ${was === "created" ? "created" : "made"}, but another tab or window ${when}, and it is not in the list now.`;
 function added(r: { value: ReturnType<typeof list> } | null, name: string, was: "created" | "duplicated"): ListResult {
   if (!r) return { ok: false, words: `${quoted(name)} was not ${was}: ${BUSY}.` };
   if (!r.value.ok) return { ok: false, words: `${quoted(name)} was not ${was}: ${why(r.value)}.` };
   const { project } = r.value;
-  stillKept(`list:${project.id}`, "", () => isListed(project.id) !== false, lostFromList(project.name, was));
+  const lost = lostFromList(project.name, was);
+  stillKept(`list:${project.id}`, () => isListed(project.id) !== false, lost(AT_ONCE), lost(SINCE));
   return { ok: true, project };
 }
 
@@ -149,12 +153,17 @@ export async function duplicate(id: string, shown: string): Promise<ListResult> 
  */
 export async function rename(id: string, to: string, shown: string): Promise<ListResult> {
   const name = to.trim();
-  const r = await inTurn(() => changeProjectEntry(id, (entry) => (entry.name !== shown && entry.name !== name ? null : { ...entry, name: name || entry.name, updatedAt: Date.now() })));
+  const r = await inTurn(() => {
+    const changed = changeProjectEntry(id, (entry) => (entry.name !== shown && entry.name !== name ? null : { ...entry, name: name || entry.name, updatedAt: Date.now() }));
+    if (changed.ok && changed.project) renamedHere(id, changed.project.name);
+    return changed;
+  });
   const not = (because: string): ListResult => ({ ok: false, words: `${quoted(shown)} was not renamed: ${because}.` });
   if (!r) return not(BUSY);
   if (!r.value.ok) return not(r.value.code === "declined" ? changedElsewhere("its name was") : why(r.value));
   const project = r.value.project!;
-  stillKept(`list:${id}`, "", () => nameNow(id) === project.name, `${quoted(shown)} was renamed, but another tab or window changed the list of projects at the same moment, so its new name may not be kept. Reload the page to see what is saved.`);
+  const lost = (when: string) => `${quoted(shown)} was renamed, but another tab or window ${when}, so its new name may not be kept. Reload the page to see what is saved.`;
+  stillKept(`list:${id}`, () => nameNow(id) === project.name, lost(AT_ONCE), lost(SINCE));
   return { ok: true, project };
 }
 const nameNow = (id: string): string | null => {
@@ -167,12 +176,16 @@ export async function remove(id: string, shown: string): Promise<{ ok: true } | 
   const r = await inTurn(() => {
     const removed = removeProjectEntry(id);
     // Another tab took it off already: what it left here, if anything, goes as it would have.
-    if (removed.ok || removed.code === "absent") dropContent(id);
+    if (removed.ok || removed.code === "absent") {
+      removedHere(id);
+      dropContent(id);
+    }
     return removed;
   });
   if (!r) return { ok: false, words: `${quoted(shown)} was not removed: ${BUSY}.` };
   if (!r.value.ok && r.value.code !== "absent") return { ok: false, words: `${quoted(shown)} was not removed: ${why(r.value)}.` };
-  stillKept(`list:${id}`, "", () => isListed(id) !== true, `${quoted(shown)} was removed, but another tab or window changed the list of projects at the same moment, and it is in the list again. Remove it once more.`);
+  const back = (when: string) => `${quoted(shown)} was removed, but another tab or window ${when}, and it is in the list again. Remove it once more.`;
+  stillKept(`list:${id}`, () => isListed(id) !== true, back(AT_ONCE), back(SINCE));
   return { ok: true };
 }
 

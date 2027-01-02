@@ -1,0 +1,53 @@
+Run in this session's container on 2 January 2027, with the runners' own counts. Chromium 159.0.8154.112.
+
+Unit tests, every package (pnpm test):
+packages/a2ui-versions test:  Test Files  1 passed (1)
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:  Test Files  1 passed (1)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:  Test Files  3 passed (3)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:  Test Files  4 passed (4)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:  Test Files  54 passed (54)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:  Test Files  6 passed (6)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:  Test Files  1 passed (1)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:  Test Files  8 passed (8)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:  Test Files  1 passed (1)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:  Test Files  25 passed (25)
+packages/block-bench test:       Tests  422 passed (422)
+apps/authority test:  Test Files  41 passed (41)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:  Test Files  1 passed (1)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:  Test Files  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:  Test Files  4 passed (4)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:  Test Files  1 passed (1)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:  Test Files  4 passed (4)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:  Test Files  133 passed | 1 skipped (134)
+apps/composer test:       Tests  2827 passed | 4 skipped (2831)
+exit 0
+Type checks, every package (pnpm -r typecheck): done, no error
+
+The whole redesigned page suite (playwright.composer-experimental.config.ts, three workers): 2497 passed, 0 failed, 5 skipped (A2UI 0.9.1: 1542; 1.0: 955)
+  on the build before one correction to app/external-changes.ts: that a page says it saved over another tab's change only once nothing more came for 0.3 s, and two
+  redundant conditions removed.
+After that correction, on the final code:
+  composer-external-changes.spec.ts, composer-stale-writes.spec.ts and composer-stale-writes-list.spec.ts: 65 passed, 0 failed at A2UI 0.9.1, and 65 and 0 at 1.0
+  composer-external-changes.spec.ts and composer-stale-writes-list.spec.ts, each test twice, both A2UI versions at once, with four more processes keeping the
+    processor busy (load about 12 on 4 cores): 100 passed, 0 failed at 0.9.1, and 100 and 0 at 1.0
+  The local demonstration (playwright.composer-local.config.ts): 97 passed, 0 failed
+  The redesigned and local-only builds against the real local agent (playwright.composer-agent-experimental.config.ts): 18 passed, 0 failed
+  The local-only artifact carries the connected workspace, and the deployable one does not: passed
+
+Not run here; CI runs them: the public site's page suites (smoke, and with the local agent), whose artifact is unchanged (default-build.txt); the exhibit's; the deploy tool's
+rehearsal; S3 interoperability.

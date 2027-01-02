@@ -1,0 +1,31 @@
+
+This build
+            trials  first tab's saved change replaced  the first tab says so   after ms (median, most)   the second says it replaced it   after ms   nobody says anything
+idle 0          20         6                                6                       38, 41                   6                          350, 352         0
+idle 1          20        20                               20                       39, 41                  20                          350, 353         0
+idle 2          20        20                               20                       36, 39                  20                          350, 352         0
+idle 4          20        20                               20                       37, 41                  20                          350, 355         0
+idle 8          20         1                                1                       36, 36                   1                          352, 352         0
+idle 30         20         0                                0                            -                   0                                 -         0
+busy 300        20        20                               20                       24, 26                  20                          342, 343         0
+busy 1500       20        20                               20                       24, 25                  20                          343, 348         0
+busy 3000       20        20                               20                       21, 25                  20                          343, 347         0
+old 0          20        20                               20                       27, 28                   -                                 -         0
+
+main, ad63f44a
+            trials  first tab's saved change replaced  the first tab says so   after ms (median, most)   the second says it replaced it   after ms   nobody says anything
+idle 0          10         3                                3                            -                   0                                 -         0
+idle 1          10        10                               10                            -                   0                                 -         0
+idle 2          10        10                               10                            -                   0                                 -         0
+idle 4          10        10                               10                            -                   0                                 -         0
+idle 8          10         1                                1                            -                   0                                 -         0
+idle 30         10         0                                0                            -                   0                                 -         0
+busy 300        10        10                               10                            -                   0                                 -         0
+busy 1500       10        10                                0                            -                   0                                 -        10
+busy 3000       10        10                                0                            -                   0                                 -        10
+old 0          10        10                                0                            -                   -                                 -        10
+
+This build, where the second tab's change is the one not stored, by what the second tab says ("changed": it was refused, and nothing it had saved is missing):
+  idle 0: 14: {'not-kept': 14}  first tab: {'overwrote': 14}
+  idle 8: 19: {'changed': 19}  first tab: {'nothing': 19}
+  idle 30: 20: {'changed': 20}  first tab: {'nothing': 20}

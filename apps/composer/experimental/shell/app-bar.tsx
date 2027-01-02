@@ -30,6 +30,7 @@ import { barModel, type BarDestination, type BarInput } from "./bar-model";
 import { leaveSentence } from "./journeys/model";
 import { atRisk, useDiscardVersion } from "./journeys/unkept";
 import { CHIP_CSS, ProjectChip } from "./project-chip";
+import { ExternalChanges } from "./external-changes";
 import { focusLater } from "./focus-later";
 
 export interface AppBarProps {
@@ -85,7 +86,11 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
     return subscribeSettled(() => setSettled(true));
   }, []);
   const ref = useRef<HTMLElement>(null);
-  useBarFit(ref, view);
+  const strip = useRef<HTMLDivElement>(null);
+  useBarFit(ref, strip, view);
+  // F-1: whose changes in another tab are said: the Sample's while it is shown, else the open project's. An example is not kept.
+  const { activeProject, isExample } = useComposer();
+  const open = model.context === "sample" ? null : activeProject && !isExample ? { id: activeProject.id, name: activeProject.name } : undefined;
   // A destination opens at its own top (V1.11). The bar is sticky, so it can be pressed far down a long page, and the
   // window would otherwise keep that offset and open the next destination part-way down. The reload's restore is not
   // a press, so nothing moves until the bar has settled.
@@ -107,6 +112,7 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
     </button>
   );
   return (
+    <>
     <header className="af-top ab" ref={ref} data-testid="app-bar" data-context={model.context} data-settled={settled ? "true" : "false"} data-rows="1">
       <style>{BAR_CSS + CHIP_CSS}</style>
       <div className="ab__id">
@@ -156,6 +162,8 @@ export function AppBar({ input, onProjects: leave, onNavigate, onSettings, onExp
       </div>
       {onProjects.question}
     </header>
+    <ExternalChanges project={open} strip={strip} />
+    </>
   );
 }
 
@@ -242,7 +250,7 @@ function Glyph({ children }: { children: ReactNode }) {
  * honest (V1.4): the current destination in view, a focused one wholly in view and clear of the edge's fade, and each
  * edge marked only when more lies beyond it.
  */
-function useBarFit(ref: RefObject<HTMLElement | null>, view: string) {
+function useBarFit(ref: RefObject<HTMLElement | null>, strip: RefObject<HTMLDivElement | null>, view: string) {
   useIsoLayoutEffect(() => {
     const bar = ref.current;
     if (!bar) return;
@@ -320,9 +328,16 @@ function useBarFit(ref: RefObject<HTMLElement | null>, view: string) {
       const height = bar.getBoundingClientRect().height;
       const sticky = height <= window.innerHeight / 5;
       bar.dataset.sticky = sticky ? "on" : "off";
+      // F-1: what is said of other tabs stays in view under the bar while the two together leave most of the window.
+      const said = strip.current;
+      const more = said?.dataset.on ? said.getBoundingClientRect().height : 0;
+      const stays = more > 0 && (sticky ? height : 0) + more <= window.innerHeight / 3;
+      if (said) said.dataset.sticky = stays ? "on" : "off";
+      const top = (sticky ? height : 0) + (stays ? more : 0);
       // Focus is kept clear of a sticky bar (WCAG 2.2 SC 2.4.11), and sticky content below it starts under it.
-      root.style.scrollPaddingTop = sticky ? `${Math.round(height) + 8}px` : "";
-      root.style.setProperty("--ab-offset", sticky ? `${Math.round(height)}px` : "0px");
+      root.style.scrollPaddingTop = top > 0 ? `${Math.round(top) + 8}px` : "";
+      root.style.setProperty("--ab-bar", sticky ? `${Math.round(height)}px` : "0px");
+      root.style.setProperty("--ab-offset", `${Math.round(top)}px`);
       reveal(dest?.querySelector<HTMLElement>('[aria-current="page"]') ?? null);
       edges();
       fitting = false;
@@ -337,6 +352,15 @@ function useBarFit(ref: RefObject<HTMLElement | null>, view: string) {
       fit();
     });
     resize.observe(bar);
+    // F-1: what is said of other tabs comes, goes and folds.
+    let lastSaid = 0;
+    const saidResize = new ResizeObserver(() => {
+      const now = strip.current?.getBoundingClientRect().height ?? 0;
+      if (now === lastSaid) return;
+      lastSaid = now;
+      fit();
+    });
+    if (strip.current) saidResize.observe(strip.current);
     const onWindow = () => {
       if (window.innerHeight === lastHeight && bar.clientWidth === lastWidth) return;
       lastWidth = bar.clientWidth;
@@ -378,12 +402,14 @@ function useBarFit(ref: RefObject<HTMLElement | null>, view: string) {
     void document.fonts?.ready.then(() => fit());
     return () => {
       resize.disconnect();
+      saidResize.disconnect();
       content.disconnect();
       renav.disconnect();
       window.removeEventListener("resize", onWindow);
       bar.removeEventListener("focusin", onFocus);
       scroller?.removeEventListener("scroll", onScroll);
       root.style.scrollPaddingTop = "";
+      root.style.removeProperty("--ab-bar");
       root.style.removeProperty("--ab-offset");
     };
   }, []);

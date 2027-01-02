@@ -1,0 +1,179 @@
+Each guard taken out of a scratch copy, one at a time, and what fails of external-changes.test.ts and stale-writes.test.ts.
+
+as it is: 85 passed (85)
+
+OUT 1: it hears that another tab wrote
+  20 failed | 65 passed (85)
+   fails: F-1: changed, not kept, and neither > another tab changed what this page had not: changed, and nothing is called lost
+   fails: F-1: changed, not kept, and neither > another tab built on this page's change: kept, and it is said that it is
+   fails: F-1: changed, not kept, and neither > another tab stored it as it was before this page's change: not kept, by name
+   fails: F-1: changed, not kept, and neither > the same journey changed in both, each its own part: this page's part is still known to be gone
+   fails: F-1: changed, not kept, and neither > the same part changed in both: neither kept nor lost is claimed
+   and 15 more
+
+OUT 2: it looks when the page gets the focus
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > an event that never came: it looks at focus
+
+OUT 3: it looks when the page is shown again (the Back button)
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > an event that never came: it looks at pageshow
+
+OUT 4: it looks when the page is no longer hidden
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > an event that never came: it looks at visibilitychange
+
+OUT 5: it looks when the page runs again after being suspended
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > an event that never came: it looks at resume
+
+OUT 6: this page's own writes are its own: journeys and screens
+  1 failed | 84 passed (85)
+   fails: F-1: the application's own writes are never another tab's (page-writes.ts) > journeys and screens as state.tsx stores them, and a write that failed
+
+OUT 7: as it was before this page changed it: not kept
+  5 failed | 80 passed (85)
+   fails: F-1: changed, not kept, and neither > another tab stored it as it was before this page's change: not kept, by name
+   fails: F-1: changed, not kept, and neither > the same journey changed in both, each its own part: this page's part is still known to be gone
+   fails: F-1: changed, not kept, and neither > an earlier version of this page's own, among several: not kept
+   fails: F-1: changed, not kept, and neither > taken back by the other tab: nothing is left to say; and what is said follows what is so
+   fails: F-1: compositions, which their workspace reads again each time it opens > this page's edit was not kept, and the workspace reads again: it stays said, as past, until it is put away or made a
+
+OUT 8: changed in both: not called lost
+  1 failed | 84 passed (85)
+   fails: F-1: changed, not kept, and neither > the same part changed in both: neither kept nor lost is claimed
+
+OUT 9: changed in both: not called kept
+  1 failed | 84 passed (85)
+   fails: F-1: changed, not kept, and neither > the same part changed in both: neither kept nor lost is claimed
+
+OUT 10: fields are compared one by one
+  5 failed | 80 passed (85)
+   fails: F-1: changed, not kept, and neither > another tab stored it as it was before this page's change: not kept, by name
+   fails: F-1: changed, not kept, and neither > the same journey changed in both, each its own part: this page's part is still known to be gone
+   fails: F-1: changed, not kept, and neither > an earlier version of this page's own, among several: not kept
+   fails: F-1: changed, not kept, and neither > taken back by the other tab: nothing is left to say; and what is said follows what is so
+   fails: F-1: compositions, which their workspace reads again each time it opens > this page's edit was not kept, and the workspace reads again: it stays said, as past, until it is put away or made a
+
+OUT 11: added here and gone: not kept
+  2 failed | 83 passed (85)
+   fails: F-1: changed, not kept, and neither > added here and not there: not kept. Removed here and there again: back. Removed there after a change here: not kept
+   fails: F-1: the application's own writes are never another tab's (page-writes.ts) > journeys and screens as state.tsx stores them, and a write that failed
+
+OUT 12: removed here and there again: back
+  1 failed | 84 passed (85)
+   fails: F-1: changed, not kept, and neither > added here and not there: not kept. Removed here and there again: back. Removed there after a change here: not kept
+
+OUT 13: keys in another order are the same content
+  1 failed | 84 passed (85)
+   fails: F-1: changed, not kept, and neither > the same content with its keys in another order, as another version of Composer may write it, is no loss
+
+OUT 14: taken back by the other tab: nothing left to say
+  1 failed | 84 passed (85)
+   fails: F-1: changed, not kept, and neither > taken back by the other tab: nothing is left to say; and what is said follows what is so
+
+OUT 15: an approval here does not hide what was not read
+  1 failed | 84 passed (85)
+   fails: F-1: compositions, which their workspace reads again each time it opens > an approval here keeps what another tab approved, and this page has still not read it
+
+OUT 16: this page says what it replaced
+  2 failed | 83 passed (85)
+   fails: F-1: this page's write came over another's that it had not taken in > it says so, naming what the other tab had saved, and it can be put away
+   fails: F-1: this page's write came over another's that it had not taken in > what this page alone changed is not called the other tab's
+
+OUT 17: only where it wrote
+  1 failed | 84 passed (85)
+   fails: F-1: this page's write came over another's that it had not taken in > a page that only looks replaced nothing, whatever it is told of
+
+OUT 18: not before nothing more came
+  1 failed | 84 passed (85)
+   fails: F-1: this page's write came over another's that it had not taken in > the other tab took its change back: nothing was replaced, though the page looked between the two events
+
+OUT 19: a later event is the other tab's last word
+  1 failed | 84 passed (85)
+   fails: F-1: this page's write came over another's that it had not taken in > the other tab took its change back: nothing was replaced, though the page looked between the two events
+
+OUT 20: a change this page had read was not replaced by it
+  1 failed | 84 passed (85)
+   fails: F-1: events that come late, one by one > what this page read, and read past, was not replaced by it
+
+OUT 21: this page's own part is not called the other tab's
+  2 failed | 83 passed (85)
+   fails: F-1: this page's write came over another's that it had not taken in > it says so, naming what the other tab had saved, and it can be put away
+   fails: F-1: this page's write came over another's that it had not taken in > what this page alone changed is not called the other tab's
+
+OUT 22: what this page added is not called the other tab's
+  1 failed | 84 passed (85)
+   fails: F-1: this page's write came over another's that it had not taken in > what this page alone changed is not called the other tab's
+
+OUT 23: storage that can't be read: nothing is concluded
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > storage that can't be read now, or could not when the project was opened: nothing is concluded
+
+OUT 24: read again: this page's loss stays said
+  1 failed | 84 passed (85)
+   fails: F-1: compositions, which their workspace reads again each time it opens > this page's edit was not kept, and the workspace reads again: it stays said, as past, until it is put away or made a
+
+OUT 25: made again here: it is no longer said
+  1 failed | 84 passed (85)
+   fails: F-1: compositions, which their workspace reads again each time it opens > this page's edit was not kept, and the workspace reads again: it stays said, as past, until it is put away or made a
+
+OUT 26: a finalized draft put back is not called back
+  1 failed | 84 passed (85)
+   fails: F-1: compositions, which their workspace reads again each time it opens > finalized here: the draft leaves the drafts, and is not called removed; put back by another tab, it counts for nothi
+
+OUT 27: a draft finalized elsewhere: the edit here is not kept
+  1 failed | 84 passed (85)
+   fails: F-1: compositions, which their workspace reads again each time it opens > edited here while another tab finalized it: what is stored of the edit counts for nothing, so it is not kept
+
+OUT 28: removed elsewhere
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > removed, and renamed, in another tab; neither when this page did it
+
+OUT 29: renamed elsewhere
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > removed, and renamed, in another tab; neither when this page did it
+
+OUT 30: renamed here is not elsewhere
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > removed, and renamed, in another tab; neither when this page did it
+
+OUT 31: removed here is not elsewhere
+  1 failed | 84 passed (85)
+   fails: F-1: when it looks > removed, and renamed, in another tab; neither when this page did it
+
+OUT 32: compositions of a project opened before the workspace loaded
+  1 failed | 84 passed (85)
+   fails: F-1: a project opened before the workspace's part of the page has loaded > its compositions are compared with what is stored from then on
+
+OUT 33: compositions not shown are not called out of date
+  2 failed | 83 passed (85)
+   fails: F-1: a project opened before the workspace's part of the page has loaded > its compositions are compared with what is stored from then on
+   fails: F-1: compositions, which their workspace reads again each time it opens > changed while the workspace is not open: said, and nothing here is out of date
+
+OUT 34: copy first, then reload
+  1 failed | 84 passed (85)
+   fails: F-1: the words promise nothing that is not so > wherever a reload is asked for and something may be only here, it is said before it
+
+OUT 35: what can still be so is not put away
+  1 failed | 84 passed (85)
+   fails: F-1: changed, not kept, and neither > another tab stored it as it was before this page's change: not kept, by name
+
+OUT 36: unreadable drafts name no other tab
+  1 failed | 84 passed (85)
+   fails: F-1: storage that can't be read is not another tab's change, and is not said to be > a composition's edit: refused, as no comparison can be made; nothing is written, and no other tab is name
+
+OUT 37: drafts that were never read name no other tab
+  1 failed | 84 passed (85)
+   fails: F-1: storage that can't be read is not another tab's change, and is not said to be > a composition's edit: refused, as no comparison can be made; nothing is written, and no other tab is name
+
+OUT 38: journeys and screens that were never read name no other tab
+  2 failed | 83 passed (85)
+   fails: journeys and screens > F-1, journeys: what could not be read when the project was opened is not written over, and no other tab is blamed for it
+   fails: journeys and screens > F-1, screens: what could not be read when the project was opened is not written over, and no other tab is blamed for it
+
+OUT 39: a late look names no moment
+  1 failed | 84 passed (85)
+   fails: a write that another tab's replaced, made at the same moment > F-1: a page that was suspended looks late, and then names no moment
+
+not caught or not applied: 0

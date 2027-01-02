@@ -36,6 +36,7 @@ import { loadBlocks, type BlockDefinition } from "@dspack-studio/composer-core/b
 import blocksSidecar from "../blocks/astryx.blocks.json";
 import shadcnBlocksSidecar from "../blocks/shadcn-v3.blocks.json";
 import sidecar from "../compositions/astryx.compositions.json";
+import { compositionsRead, SAMPLE } from "../../app/external-changes";
 import type { ReferenceId, WorkspaceContext } from "./context";
 import { placeSample, sampleAdditions, SAMPLE_EXCLUDED, type SampleSkip } from "./sample-world";
 import { approvalRecordFor, readRecord, storedText, withApproval, writeRecord, type Conversion, type KeyValueStore, type Promotion, type ReadResult } from "./storage";
@@ -361,6 +362,8 @@ export async function loadLibrary(store: KeyValueStore | null = null, options: {
   const loaded = base ? await loadCompositions(base, { baseContract: binding.contract }) : { usable: [] as CompositionDefinition[], disabled: [] as Array<{ composition: string; issues: string[] }>, issues: [] as string[] };
   // SW-1: the text first. A record that changed between the two reads would then be refused, never taken for read.
   const read = store ? { drafts: storedText("drafts", store), versions: storedText("versions", store) } : undefined;
+  // F-1: from here on the page can tell another tab's change of them from its own (external-changes.ts).
+  if (store && read) compositionsRead((store as { project?: string }).project ?? SAMPLE, read);
   const drafts = readRecord("drafts", store);
   const versions = readRecord("versions", store);
   const promotions = readRecord("promotions", store);
