@@ -1,0 +1,26 @@
+
+390 x 667
+   ok   New…: the words are whole, and the button too with 180 px to spare
+   ok   the draft's bar: static, 258 px (39%); its three controls reached by keyboard; hidden when focused: nothing
+   ok   no sideways scroll
+
+390 x 667, first run with the guided card
+   ok   New…: the words are whole, and the button too with 5 px to spare
+
+320 x 720
+   ok   New…: the words are whole, and the button too with 194 px to spare
+   ok   the draft's bar: static, 327 px (45%); its three controls reached by keyboard; hidden when focused: nothing
+   ok   no sideways scroll
+
+320 x 720, first run with the guided card
+   FAIL New…: the words are whole, and the button too with -10 px to spare
+
+390 x 844
+   ok   New…: the words are whole, and the button too with 343 px to spare
+   ok   the draft's bar: static, 258 px (31%); its three controls reached by keyboard; hidden when focused: nothing
+   ok   no sideways scroll
+
+390 x 844, first run with the guided card
+   ok   New…: the words are whole, and the button too with 167 px to spare
+
+1 failed

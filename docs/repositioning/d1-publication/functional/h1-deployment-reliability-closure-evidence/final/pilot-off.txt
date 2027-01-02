@@ -1,0 +1,9 @@
+ok   active (100%) f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1: HOSTED_AI "off"
+ok   latest upload f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1 is the active version
+check-pilot-deploy: hosted AI is off on the pilot's Worker
+ok   pilot.aesthetic-function.com belongs to dspack-studio-composer-pilot, without previews
+ok   dspack-studio-composer-pilot has no other hostname, no route, no workers.dev address and no preview address
+check-pilot-deploy: the pilot answers on its one hostname (after the deploy)
+(node:17979) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+check-pilot-deploy: anonymous requests go to the Cloudflare Access login (after the deploy)

@@ -1,0 +1,121 @@
+tool: 4.146.0
+
+=== A-baseline-narrow-token (config of eb54539a; world {})
+exit code: 1 | new version live: true | config names routes: [{"pattern":"pilot.aesthetic-function.com","custom_domain":true,"previews_enabled":false}]
+writes on the wire:
+  POST /workers/scripts/dspack-studio-composer-pilot/assets-upload-session -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/versions -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  PATCH /workers/scripts/dspack-studio-composer-pilot/script-settings -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/subdomain -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/domains/changeset -> 403
+  PUT /workers/scripts/dspack-studio-composer-pilot/domains/records -> 403
+reads on the wire:
+  GET /workers/services/dspack-studio-composer-pilot -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/bindings -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/routes?show_zonename=true -> 200
+  GET /workers/domains/records?page=0&per_page=5&service=dspack-studio-composer-pilot&environment=production -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/subdomain -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/schedules -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/secrets -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/settings -> 200
+  GET /workers/workers/dspack-studio-composer-pilot -> 200
+hostname-changing requests: 2
+tool said:
+  Uploaded dspack-studio-composer-pilot (0.03 sec)
+  No targets deployed for dspack-studio-composer-pilot (0.01 sec)
+  ▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+  ▲ [WARNING] The local configuration being used (generated from your local configuration file) differs from the remote configuration of your Worker set via the Cloudflare Dashboard:
+  ✘ [ERROR] Trigger configuration for "dspack-studio-composer-pilot" was only partially updated:
+        - A request to the Cloudflare API (/accounts/acct/workers/scripts/dspack-studio-composer-pilot/domains/records) failed.
+          - No access to the specified resource [code: 10000]
+    Successful trigger changes were not rolled back.
+upload metadata: {"bindings":["HOSTED_AI:plain_text=\"off\"","HOSTED_AI_UNTIL:plain_text=\"\"","HOSTED_MODEL:plain_text=\"anthropic/claude-haiku-4.5\"","HOSTED_GATEWAY:plain_text=\"composer-pilot-a\"","LEDGER:durable_object_namespace","AI:ai","CF_VERSION_METADATA:version_metadata","ASSETS:assets"],"keep_bindings":["plain_text","json","secret_text","secret_key"],"migrations":null,"compatibility_date":"2026-08-08","observability":{"enabled":false}}
+
+=== B-candidate-narrow-token (config of a9c5c57a; world {})
+exit code: 0 | new version live: true | config names routes: null
+writes on the wire:
+  POST /workers/scripts/dspack-studio-composer-pilot/assets-upload-session -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/versions -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  PATCH /workers/scripts/dspack-studio-composer-pilot/script-settings -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/subdomain -> 200
+reads on the wire:
+  GET /workers/services/dspack-studio-composer-pilot -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/bindings -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/routes?show_zonename=true -> 200
+  GET /workers/domains/records?page=0&per_page=5&service=dspack-studio-composer-pilot&environment=production -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/subdomain -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/schedules -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/secrets -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/settings -> 200
+  GET /workers/workers/dspack-studio-composer-pilot -> 200
+hostname-changing requests: 0
+tool said:
+  Uploaded dspack-studio-composer-pilot (0.03 sec)
+  No targets deployed for dspack-studio-composer-pilot (0.00 sec)
+  ▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+  ▲ [WARNING] The local configuration being used (generated from your local configuration file) differs from the remote configuration of your Worker set via the Cloudflare Dashboard:
+upload metadata: {"bindings":["HOSTED_AI:plain_text=\"off\"","HOSTED_AI_UNTIL:plain_text=\"\"","HOSTED_MODEL:plain_text=\"anthropic/claude-haiku-4.5\"","HOSTED_GATEWAY:plain_text=\"composer-pilot-a\"","LEDGER:durable_object_namespace","AI:ai","CF_VERSION_METADATA:version_metadata","ASSETS:assets"],"keep_bindings":["plain_text","json","secret_text","secret_key"],"migrations":null,"compatibility_date":"2026-08-08","observability":{"enabled":false}}
+
+=== C-baseline-with-hostname-right (config of eb54539a; world {"hostnames":true})
+exit code: 0 | new version live: true | config names routes: [{"pattern":"pilot.aesthetic-function.com","custom_domain":true,"previews_enabled":false}]
+writes on the wire:
+  POST /workers/scripts/dspack-studio-composer-pilot/assets-upload-session -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/versions -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  PATCH /workers/scripts/dspack-studio-composer-pilot/script-settings -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/subdomain -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/domains/changeset -> 200
+  PUT /workers/scripts/dspack-studio-composer-pilot/domains/records -> 200
+reads on the wire:
+  GET /workers/services/dspack-studio-composer-pilot -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/bindings -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/routes?show_zonename=true -> 200
+  GET /workers/domains/records?page=0&per_page=5&service=dspack-studio-composer-pilot&environment=production -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/subdomain -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/schedules -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/secrets -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/settings -> 200
+  GET /workers/workers/dspack-studio-composer-pilot -> 200
+hostname-changing requests: 2
+tool said:
+  Uploaded dspack-studio-composer-pilot (0.03 sec)
+  Deployed dspack-studio-composer-pilot triggers (0.01 sec)
+  ▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+  ▲ [WARNING] The local configuration being used (generated from your local configuration file) differs from the remote configuration of your Worker set via the Cloudflare Dashboard:
+upload metadata: {"bindings":["HOSTED_AI:plain_text=\"off\"","HOSTED_AI_UNTIL:plain_text=\"\"","HOSTED_MODEL:plain_text=\"anthropic/claude-haiku-4.5\"","HOSTED_GATEWAY:plain_text=\"composer-pilot-a\"","LEDGER:durable_object_namespace","AI:ai","CF_VERSION_METADATA:version_metadata","ASSETS:assets"],"keep_bindings":["plain_text","json","secret_text","secret_key"],"migrations":null,"compatibility_date":"2026-08-08","observability":{"enabled":false}}
+
+=== D-candidate-world-has-extra-domain-and-route (config of a9c5c57a; world {"domains":[{"id":"d1","zone_id":"z1","zone_name":"aesthetic-function.com","hostname":"pilot.aesthetic-function.com","service":"dspack-studio-composer-pilot","environment":"production","cert_id":"c1","previews_enabled":false,"enabled":true},{"id":"d2","zone_id":"z1","zone_name":"aesthetic-function.com","hostname":"another.aesthetic-function.com","service":"dspack-studio-composer-pilot","environment":"production","cert_id":"c2","previews_enabled":false,"enabled":true}],"routes":[{"id":"r1","pattern":"aesthetic-function.com/pilot/*","zone_name":"aesthetic-function.com"}]})
+exit code: 0 | new version live: true | config names routes: null
+writes on the wire:
+  POST /workers/scripts/dspack-studio-composer-pilot/assets-upload-session -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/versions -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  PATCH /workers/scripts/dspack-studio-composer-pilot/script-settings -> 200
+  POST /workers/scripts/dspack-studio-composer-pilot/subdomain -> 200
+reads on the wire:
+  GET /workers/services/dspack-studio-composer-pilot -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/bindings -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/routes?show_zonename=true -> 200
+  GET /workers/domains/records?page=0&per_page=5&service=dspack-studio-composer-pilot&environment=production -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production/subdomain -> 200
+  GET /workers/services/dspack-studio-composer-pilot/environments/production -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/schedules -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/secrets -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/deployments -> 200
+  GET /workers/scripts/dspack-studio-composer-pilot/settings -> 200
+  GET /workers/workers/dspack-studio-composer-pilot -> 200
+hostname-changing requests: 0
+tool said:
+  Uploaded dspack-studio-composer-pilot (0.03 sec)
+  No targets deployed for dspack-studio-composer-pilot (0.00 sec)
+  ▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+  ▲ [WARNING] The local configuration being used (generated from your local configuration file) differs from the remote configuration of your Worker set via the Cloudflare Dashboard:
+upload metadata: {"bindings":["HOSTED_AI:plain_text=\"off\"","HOSTED_AI_UNTIL:plain_text=\"\"","HOSTED_MODEL:plain_text=\"anthropic/claude-haiku-4.5\"","HOSTED_GATEWAY:plain_text=\"composer-pilot-a\"","LEDGER:durable_object_namespace","AI:ai","CF_VERSION_METADATA:version_metadata","ASSETS:assets"],"keep_bindings":["plain_text","json","secret_text","secret_key"],"migrations":null,"compatibility_date":"2026-08-08","observability":{"enabled":false}}

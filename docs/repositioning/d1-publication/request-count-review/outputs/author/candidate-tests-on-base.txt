@@ -1,0 +1,777 @@
+
+ RUN  v3.2.7 /tmp/claude-0/s/425751300576/scratchpad/base/apps/composer
+
+(node:32160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ worker/pilot/test/pilot.cand.test.mjs (99 tests | 33 failed) 37251ms
+   ✓ H-1: only a person Access vouches for > authorization: no token, a wrong signature, audience, issuer, kind or age: refused, and no model is called 300ms
+   ✓ H-1: only a person Access vouches for > authorization: a verified person with no session is refused 142ms
+   ✓ H-1: only a person Access vouches for > authorization: without the Access application configured, nobody is admitted 234ms
+   ✓ H-1: only a person Access vouches for > isolation: another hostname, whatever routes to this Worker, reaches nothing 139ms
+   ✓ H-1: only a person Access vouches for > authorization: only the operator, with the script's header, can act 139ms
+   ✓ H-2: on only until a time > expiry: the switch without an exact, near, future end time is off  864ms
+   ✓ H-2: on only until a time > expiry: a session ends at its time, and at the switch's if that is sooner 162ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a closed session is refused, and no deployment or rollback reopens it  513ms
+   ✓ revocation and rollback: what ended stays ended > revocation: a revoked person is refused at once, on a token still valid, and cannot be given a session again 295ms
+   ✓ revocation and rollback: what ended stays ended > rollback: once seen with the switch off, a session stays closed when an earlier version brings "on" back  376ms
+   ✓ revocation and rollback: what ended stays ended > rollback: with nobody asking, the ledger sees the switch off by itself  2858ms
+   ✓ revocation and rollback: what ended stays ended > rollback: a version whose code would reopen or lengthen a session is refused by the stored state itself  831ms
+   ✓ revocation and rollback: what ended stays ended > rollback: what was spent survives a deployment and a rollback 275ms
+   ✓ revocation and rollback: what ended stays ended > revocation: ending the pilot is final 257ms
+   ✓ revocation and rollback: what ended stays ended > expiry: the pilot ends 21 days after its first participant's session 251ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing the ledger holds when the version that was on is restored inside its window  569ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it needs no other version: the one that is on is off from then 130ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: it covers the version it is asked on, also where Cloudflare's clock runs ahead of the ledger's 191ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: closing one session by its code shuts nothing else down 148ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: only a version uploaded after it counts; one uploaded at that very moment does not  483ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version that cannot show when it was uploaded is off, before any shutdown too, and ends what is open  3046ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the switch seen off while a session is open is one too, dated by when that version was uploaded  472ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: with nobody asking, the ledger sees the switch off by itself, and the restored version stays off  2870ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: an older version that was off ends what is open, and is not a shutdown of what was uploaded after it  407ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the Worker and the ledger can run different versions for a while; either one's is enough to refuse  861ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a request still running on a version from before it reserves nothing, though it was let in  375ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: no new call is reserved, and one already sent is still settled at its cost 203ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: the parse retry of a call already sent is a new one, and is refused; a failure keeps its reservation  381ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: a version whose code would forget it, or move it back, is refused by the stored state itself  730ms
+   ✓ shutdown: what was shut down stays so, whatever version comes back > shutdown: Cloudflare's own kind of version-metadata binding is read by the Worker and by the ledger 154ms
+   ✓ H-4: every limit, before the call > session budget: the call that could pass it is refused, and a smaller one is not 137ms
+   ✓ H-4: every limit, before the call > session budget: also bounds one person's day, across sessions 161ms
+   ✓ H-4: every limit, before the call > participant budget: over all their sessions 152ms
+   ✓ H-4: every limit, before the call > day budget: everyone's, and it starts again the next day 297ms
+   ✓ H-4: every limit, before the call > total budget: everyone's, for the whole pilot 144ms
+   ✓ H-4: every limit, before the call > concurrency: requests sent together never reserve past a limit  499ms
+   ✓ H-4: every limit, before the call > concurrency: at most eighteen calls start in a minute, and the refused one cost nothing 236ms
+   ✓ H-4: every limit, before the call > the parse retry is a second reservation, and one the budget refuses is not sent 144ms
+   ✓ H-4: every limit, before the call > a request that is not text alone has no bound, and is refused 127ms
+   ✓ H-4: every limit, before the call > a conversation the provider would refuse for its form is refused here, so that it cannot pause everyone 156ms
+   ✓ H-4: every limit, before the call > a session is bounded when it is opened: purpose, people, time, model and limit 289ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a transport error keeps its whole reservation and pauses everyone, across a restart 282ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a 429 from the gateway keeps its whole reservation and pauses everyone, across a restart 272ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no usage keeps its whole reservation and pauses everyone, across a restart 262ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: half a usage keeps its whole reservation and pauses everyone, across a restart 266ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: usage of nothing keeps its whole reservation and pauses everyone, across a restart 256ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: another model keeps its whole reservation and pauses everyone, across a restart 272ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: no model keeps its whole reservation and pauses everyone, across a restart 280ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more input than was reserved keeps its whole reservation and pauses everyone, across a restart 275ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: more output than was allowed keeps its whole reservation and pauses everyone, across a restart 261ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a cache write keeps its whole reservation and pauses everyone, across a restart 277ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call that ran out of time is held; its late answer changes nothing  1648ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose turn comes after its request has ended is not made, and is held  1436ms
+   ✓ provider failure: nothing is assumed to be free > provider failure: a call whose Worker died with it pauses the pilot once its time has passed  341ms
+   ✓ provider failure: nothing is assumed to be free > a request the model declines is reported as declined, settled at its cost, and not asked again 138ms
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: nineteen requests, five of them refused, do not pause 252ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 5, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the twentieth request, two refused in all, is answered, and then generation is paused for everyone 221ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a refused request can be the one that pauses it 220ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 20, 2, true ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: two refused in twenty-one are less than one in ten 220ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 20, 1, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: ten requests sent together are ten 188ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 10, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: two requests, either of which would cross the threshold, make one finding 228ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 3, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: whoever has no open session, and a request that is malformed 162ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ +0, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a session-budget used up, which is a limit working 143ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a participant-budget used up, which is a limit working 146ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a day-budget used up, which is a limit working 162ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a pilot-budget used up, which is a limit working 151ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: five presses while it is paused are one, and the next pause is another one 155ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 2, 1, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a parse retry is inside its one request; a repair, and pressing again, are others 141ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the gateway's busy answer counts as busy 139ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, 1, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: only the operator resumes it, by its name; then the count starts again from zero 217ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: closing does not clear it: no session opens until the operator has named it 211ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: the counts and the finding survive a restart, a deployment and a rollback 215ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: a version without the count stays paused by the finding, and cannot clear it 225ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a request belongs to the session it arrived in, also when that one ends first and another is open 184ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: requests under way at the pause finish, at their cost, and are counted; their second call is refused 222ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a benchmark session is counted and shown, and never paused by it 229ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 23, 5, true ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: what the person reads is true of every pause 9ms
+     → expected 'Hosted AI is paused while the cost of…' to be 'Hosted AI is paused while earlier req…' // Object.is equality
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a count that cannot be written changes no answer, and the next request is refused 146ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a refusal whose count cannot be written is the same refusal 216ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that does not reach the ledger changes no answer, and that Worker lets nothing more through 136ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: with nobody asking, the ledger finds it by itself 5ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a Worker that died with its request leaves its call unclear and the request uncounted; one reconciliation settles both 296ms
+     → expected { now: 1798777732640, on: true, …(14) } to match object { paused: true, …(2) }
+(22 matching properties omitted from actual)
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that the ledger wrote, though the Worker never heard so, is counted once 5ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a request that cannot be written down first is not sent at all 12ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT INTO unanswered 
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: what was lost can reach the threshold, and that is another finding 228ms
+     → expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a ledger that cannot keep its counts lets nothing through, and still records a shutdown 143ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 
+   × the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: in a benchmark session it is shown, and pauses nothing 14ms
+     → Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: calls that agree are matched, and until then no new session opens 163ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a cost that differs, a missing call and a call nobody reserved each stop generation until named  1842ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a held call takes the gateway's cost, and keeps its whole reservation when the log gives none  478ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: another model having served is not cleared by a matching cost 147ms
+   ✓ reconciliation: the ledger against the gateway's own accounting > reconciliation: a call the gateway has not listed yet waits, and is not a finding 156ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: a finding stands when a later log leaves the row out, or shows a better one  475ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: only what was missing from the log is answered by the log, once it is there and agrees 177ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: every reason is listed, and one accepted does not clear another 162ms
+   ✓ reconciliation: a finding is cleared by its name alone > reconciliation: what is accepted counts at the most it can have cost, row by row  648ms
+   ✓ what is sent, and what is kept > the request is the public Worker's own, on the pilot's gateway, with nothing cached, retried or logged 180ms
+   × what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log 159ms
+     → expected undefined to deeply equal [ { session: 1, requests: 2, …(3) } ]
+   ✓ what is sent, and what is kept > H-5: the page is told what this person can use, and why not 152ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: nineteen requests, five of them refused, do not pause
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 5, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   5,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:754:27
+    752|     await made(14);
+    753|     await limited(5);
+    754|     expect(await count()).toEqual([19, 5, false]);
+       |                           ^
+    755|     expect(await p.status()).toMatchObject(GOES_ON);
+    756|     await nextMinute();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the twentieth request, two refused in all, is answered, and then generation is paused for everyone
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:761:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a refused request can be the one that pauses it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 20, 2, true ]
+
+- Expected
++ Received
+
+  [
+-   20,
+-   2,
+-   true,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:776:27
+    774|     await made(18);
+    775|     await limited(2);
+    776|     expect(await count()).toEqual([20, 2, true]);
+       |                           ^
+    777|     expect(await p.status()).toMatchObject(STOP);
+    778|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: two refused in twenty-one are less than one in ten
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 20, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   20,
+-   1,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:786:27
+    784|     await nextMinute();
+    785|     await made(1);
+    786|     expect(await count()).toEqual([20, 1, false]);
+       |                           ^
+    787|     await made(17, TWO);
+    788|     await limited(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: ten requests sent together are ten
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 10, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   10,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:801:27
+    799|     release();
+    800|     expect((await sent).map((r) => r.status)).toEqual(Array(10).fill(2…
+    801|     expect(await count()).toEqual([10, 0, false]);
+       |                           ^
+    802|   });
+    803| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, at once: two requests, either of which would cross the threshold, make one finding
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 3, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   3,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:805:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: whoever has no open session, and a request that is malformed
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ +0, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:829:27
+    827|     // Loading the page asks what is there. It is no request.
+    828|     await p.models();
+    829|     expect(await count()).toEqual([0, 0, false]);
+       |                           ^
+    830|     await made(1);
+    831|     for (const [end, code] of [[() => p.act("close", { code: "P1" }), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a session-budget used up, which is a limit working
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a participant-budget used up, which is a limit working
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a day-budget used up, which is a limit working
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, not counted: a pilot-budget used up, which is a limit working
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:849:27
+    847|     await made(1);
+    848|     for (let i = 0; i < 3; i++) refusedWith(await p.propose(), code, 4…
+    849|     expect(await count()).toEqual([1, 0, false]);
+       |                           ^
+    850|     await p.stop();
+    851|     // Also where only the second call of a request no longer fits.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: five presses while it is paused are one, and the next pause is another one
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 2, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   1,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:868:29
+    866|       for (let i = 0; i < 5; i++) refusedWith(await p.propose(), "paus…
+    867|       // One that failed, and one refused, for each pause. The other p…
+    868|       expect(await count()).toEqual([2 * pause, pause, false]);
+       |                             ^
+    869|       await p.models(TWO);
+    870|       expect(await count("P2")).toEqual([pause - 1, pause - 1, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a parse retry is inside its one request; a repair, and pressing again, are others
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:883:27
+    881|     const res = await p.propose();
+    882|     expect([res.status, res.json.calls.length]).toEqual([502, 2]);
+    883|     expect(await count()).toEqual([1, 0, false]);
+       |                           ^
+    884|     p.provider.reply = () => ({ result: answer() });
+    885|     const user = REQUEST.messages[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: the gateway's busy answer counts as busy
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:898:27
+    896|     p.provider.reply = () => ({ reject: { message: "Too Many Requests"…
+    897|     expect((await p.propose()).json.error).toBe("busy");
+    898|     expect(await count()).toEqual([1, 1, false]);
+       |                           ^
+    899|   });
+    900| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: only the operator resumes it, by its name; then the count starts again from zero
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:902:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: closing does not clear it: no session opens until the operator has named it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:918:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: the counts and the finding survive a restart, a deployment and a rollback
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:932:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule, kept: a version without the count stays paused by the finding, and cannot clear it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:945:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a request belongs to the session it arrived in, also when that one ends first and another is open
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 1, +0, false ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   0,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:971:27
+    969|     release();
+    970|     expect((await sent).status).toBe(200);
+    971|     expect(await count()).toEqual([1, 0, false]);
+       |                           ^
+    972|     // The ledger hears of the answer only after the person's next ses…
+    973|     await accept();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: requests under way at the pause finish, at their cost, and are counted; their second call is refused
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:984:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: a benchmark session is counted and shown, and never paused by it
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 23, 5, true ]
+
+- Expected
++ Received
+
+  [
+-   23,
+-   5,
+-   true,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:1019:31
+    1017|     await made(18, OPERATOR);
+    1018|     await limited(5, OPERATOR);
+    1019|     expect(await count("A1")).toEqual([23, 5, true]);
+       |                               ^
+    1020|     expect(await p.status()).toMatchObject(GOES_ON);
+    1021|     await nextMinute();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > stop rule: what the person reads is true of every pause
+AssertionError: expected 'Hosted AI is paused while the cost of…' to be 'Hosted AI is paused while earlier req…' // Object.is equality
+
+Expected: "Hosted AI is paused while earlier requests are checked. Tell your facilitator. Examples and local models still work."
+Received: "Hosted AI is paused while the cost of an earlier request is checked. Tell your facilitator. Examples and local models still work."
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:1028:39
+    1026|   it("stop rule: what the person reads is true of every pause", async …
+    1027|     const { refusal } = await pure();
+    1028|     expect(refusal("paused").message).toBe("Hosted AI is paused while …
+       |                                       ^
+    1029|   });
+    1030| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a count that cannot be written changes no answer, and the next request is refused
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a refusal whose count cannot be written is the same refusal
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: in a benchmark session it is shown, and pauses nothing
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT OR REPLACE INTO counts 
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that does not reach the ledger changes no answer, and that Worker lets nothing more through
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: with nobody asking, the ledger finds it by itself
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: one that the ledger wrote, though the Worker never heard so, is counted once
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: worker.mjs: await ledgerOf(env).answered(counted);
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a Worker that died with its request leaves its call unclear and the request uncounted; one reconciliation settles both
+AssertionError: expected { now: 1798777732640, on: true, …(14) } to match object { paused: true, …(2) }
+(22 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,9 +1,7 @@
+  {
+-   "findings": [
+-     "uncounted:P1",
+-   ],
++   "findings": [],
+    "paused": true,
+    "unclear": [
+      {
+        "state": "reserved",
+      },
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:1117:30
+    1115|     p.provider.reply = () => ({ result: answer() });
+    1116|     await p.advance(ITS_TIME);
+    1117|     expect(await p.status()).toMatchObject({ ...LOST, unclear: [{ stat…
+       |                              ^
+    1118|     expect(await accept("uncounted:P1")).toEqual({ matched: 0, resolve…
+    1119|     expect(await count()).toEqual([1, 1, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a request that cannot be written down first is not sent at all
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: INSERT INTO unanswered 
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: what was lost can reach the threshold, and that is another finding
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ 19, 2, false ]
+
+- Expected
++ Received
+
+  [
+-   19,
+-   2,
+-   false,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ nineteen worker/pilot/test/pilot.cand.test.mjs:734:27
+    732|     await made(19 - refused);
+    733|     await limited(refused);
+    734|     expect(await count()).toEqual([19, refused, false]);
+       |                           ^
+    735|     await nextMinute();
+    736|   };
+ ❯ worker/pilot/test/pilot.cand.test.mjs:1146:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > the stop rule: each session's requests are counted, and the pilot pauses itself > count lost: a ledger that cannot keep its counts lets nothing through, and still records a shutdown
+Error: Build failed with 1 error:
+worker/pilot/test/harness.mjs:39:58: ERROR: [plugin: edits] an edit must match once: ledger.mjs: "UPDATE counts SET paused = 0 
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1748:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1207:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1588:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1205:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:1232:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:884:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:939:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.28.1/node_modules/esbuild/lib/main.js:862:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/33]⎯
+
+ FAIL  worker/pilot/test/pilot.cand.test.mjs > what is sent, and what is kept > no address, request or answer is stored, and nothing is written to a log
+AssertionError: expected undefined to deeply equal [ { session: 1, requests: 2, …(3) } ]
+
+- Expected: 
+[
+  {
+    "met": 0,
+    "paused": 0,
+    "refused": 0,
+    "requests": 2,
+    "session": 1,
+  },
+]
+
++ Received: 
+undefined
+
+ ❯ worker/pilot/test/pilot.cand.test.mjs:1380:25
+    1378|     for (const who of [ONE, TWO]) await p.propose(who, { ...REQUEST, s…
+    1379|     const rows = tables();
+    1380|     expect(rows.counts).toEqual([{ session: 1, requests: 2, refused: 0…
+       |                         ^
+    1381|     expect(rows.unanswered).toEqual([]);
+    1382|     for (const mark of [ONE, TWO, "example.test", "MARK-"]) expect(JSO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  33 failed | 66 passed (99)
+   Start at  04:26:18
+   Duration  37.90s (transform 93ms, setup 0ms, collect 479ms, tests 37.25s, environment 0ms, prepare 46ms)
+
+undefined
+/tmp/claude-0/s/425751300576/scratchpad/base/apps/composer:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run worker/pilot/test/pilot.cand.test.mjs

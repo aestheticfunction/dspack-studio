@@ -1,0 +1,17 @@
+checked (UTC): 2027-01-01T23:47:19Z
+main by the API: a59efe3f0445d7ee90536049a58cd001321d57f3
+pull request head, base, draft, state: f6d9068f697cf1a865c9bfbfb99ea6614f4bb79c a59efe3f0445d7ee90536049a58cd001321d57f3 true clean
+head's tree: 89c7f73489e0c451cc587e0c072263f5f56e054d
+a merge into main would give: 89c7f73489e0c451cc587e0c072263f5f56e054d
+what CI tested, 01c094c6: 89c7f73489e0c451cc587e0c072263f5f56e054d; its parents a59efe3f f6d9068f
+CI 53195182700 attempt 1 f6d9068f697cf1a865c9bfbfb99ea6614f4bb79c success
+  protocol-p0 success
+  test success
+  production-hosted-ai-off skipped
+runs of this head: 1
+review 659d9c30: 31 of 31 checksums verify
+  adds 32 files, outside its folder: 0; signature: true
+review 5af0e7f1: 18 of 18 checksums verify
+  adds 19 files, outside its folder: 0; signature: true
+reviews 0, review comments 0, comments 1
+rules on main: deletion, non_fast_forward, pull_request, required_status_checks

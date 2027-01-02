@@ -1,0 +1,81 @@
+as expected  pass   -> pass    baseline: exactly as connected
+as expected  refuse -> refuse  hostname held by another Worker
+               pilot.aesthetic-function.com belongs to dspack-studio-composer, not to dspack-studio-composer-pilot
+as expected  refuse -> refuse  hostname held by this Worker AND another (two records)
+               pilot.aesthetic-function.com is not connected to one Worker but to 2; connect it to dspack-studio-composer-pilot by hand first (PILOT-A-OPERATIONS.md, section 2) | pilot.aesthetic-function.com belongs to other, not to dspack-studi
+as expected  refuse -> refuse  hostname record duplicated for this Worker
+               pilot.aesthetic-function.com is not connected to one Worker but to 2; connect it to dspack-studio-composer-pilot by hand first (PILOT-A-OPERATIONS.md, section 2)
+as expected  refuse -> refuse  service name differs only by case
+               pilot.aesthetic-function.com belongs to DSPACK-STUDIO-COMPOSER-PILOT, not to dspack-studio-composer-pilot
+as expected  refuse -> refuse  service is null
+               pilot.aesthetic-function.com belongs to null, not to dspack-studio-composer-pilot
+as expected  refuse -> refuse  environment missing
+               pilot.aesthetic-function.com: environment is undefined, not "production"
+as expected  refuse -> refuse  Worker has a second hostname
+               dspack-studio-composer-pilot also answers x.aesthetic-function.com
+as expected  refuse -> refuse  Worker has a second hostname on another environment
+               dspack-studio-composer-pilot also answers x.aesthetic-function.com
+as expected  refuse -> refuse  51 hostnames, first page of 50 shown
+               the hostnames of dspack-studio-composer-pilot could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  a wildcard-looking hostname record
+               dspack-studio-composer-pilot also answers *.aesthetic-function.com
+as expected  refuse -> refuse  previews on the hostname: true
+               pilot.aesthetic-function.com: previews_enabled is true, not false
+as expected  refuse -> refuse  previews on the hostname: 'false' as a string
+               pilot.aesthetic-function.com: previews_enabled is "false", not false
+as expected  refuse -> refuse  previews on the hostname: null
+               pilot.aesthetic-function.com: previews_enabled is null, not false
+as expected  refuse -> refuse  enabled: 1 instead of true
+               pilot.aesthetic-function.com: enabled is 1, not true
+as expected  refuse -> refuse  workers.dev previews: null
+               dspack-studio-composer-pilot may have preview addresses (previews_enabled is null)
+as expected  refuse -> refuse  workers.dev enabled: 'false' string
+               dspack-studio-composer-pilot may have a workers.dev address (enabled is "false")
+as expected  refuse -> refuse  subdomain answer is an array
+               dspack-studio-composer-pilot may have a workers.dev address (enabled is undefined) | dspack-studio-composer-pilot may have preview addresses (previews_enabled is undefined)
+as expected  refuse -> refuse  subdomain result null
+               the other addresses of dspack-studio-composer-pilot could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: result is an object, not a list
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: list holds a null
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: total_count is the string '1'
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: success is the string 'true'
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: success missing
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: body is JSON null
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: body is empty
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  holders: HTML with 200
+               who has pilot.aesthetic-function.com could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  routes: result is an object keyed by id
+               the routes of dspack-studio-composer-pilot could not be read (200, and not an answer to what was asked)
+as expected  refuse -> refuse  routes: one route
+               dspack-studio-composer-pilot has a route, pilot.aesthetic-function.com/*
+as expected  refuse -> refuse  routes: list holds a null
+               dspack-studio-composer-pilot has a route, undefined
+as expected  refuse -> refuse  204 with no body
+               the hostnames of dspack-studio-composer-pilot could not be read (204, and not an answer to what was asked)
+as expected  refuse -> refuse  401 on everything
+               who has pilot.aesthetic-function.com could not be read (401) | the hostnames of dspack-studio-composer-pilot could not be read (401) | the routes of dspack-studio-composer-pilot could not be read (401) | the other addresses of dsp
+as expected  refuse -> refuse  403 on the account-wide hostname read only (the pilot token's unknown)
+               who has pilot.aesthetic-function.com could not be read (403)
+as expected  refuse -> refuse  403 on subdomain only
+               the other addresses of dspack-studio-composer-pilot could not be read (403)
+as expected  refuse -> refuse  403 with a perfectly right body
+               who has pilot.aesthetic-function.com could not be read (403)
+as expected  refuse -> refuse  redirect 302
+               who has pilot.aesthetic-function.com could not be read (302)
+as expected  refuse -> refuse  read throws (network)
+               the routes of dspack-studio-composer-pilot could not be read (fetch failed)
+UNEXPECTED   refuse -> pass    PROBE: holders say this Worker has it, but the per-Worker list answers EMPTY
+UNEXPECTED   refuse -> pass    PROBE: per-Worker list answers empty AND Worker truly has another hostname (filter matched nothing)
+
+39 cases, 37 as expected, 2 not
+methods used: GET | distinct URLs: https://api.cloudflare.com/client/v4/accounts/…/workers/domains/records?hostname=pilot.aesthetic-function.com
+   https://api.cloudflare.com/client/v4/accounts/…/workers/domains/records?page=0&per_page=50&service=dspack-studio-composer-pilot
+   https://api.cloudflare.com/client/v4/accounts/…/workers/services/dspack-studio-composer-pilot/environments/production/routes?show_zonename=true
+   https://api.cloudflare.com/client/v4/accounts/…/workers/services/dspack-studio-composer-pilot/environments/production/subdomain

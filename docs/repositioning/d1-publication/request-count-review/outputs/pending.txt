@@ -1,0 +1,42 @@
+# the table of requests under way
+
+## 1. One row for each request under way, and none after any kind of answer
+ok   a row: an id, the session, and by when it must be counted; nothing else  [[1,["due","id","session"],1]]
+ok   due two minutes after it was asked (two calls of 45 s and 30 s)  [119968]
+ok   unusable, declined, malformed, over the limit, busy, paused  [["provider-unavailable","declined","invalid-request","rate-limited","busy","paused"]]
+ok   no row is left  [0]
+ok   the ids only go up, and none is used twice  [20]
+
+## 2. A benchmark on a slower model gets that model's time
+ok   two calls of 90 s and 30 s  [209968]
+
+## 3. One transaction: the row goes only if the count and its finding are written
+ok   nineteen, two refused  [[19,2,false,0]]
+ok   the twentieth is answered  [200]
+ok   the count that met the rule is not kept without its finding: nineteen still, the request uncounted, and paused for that  [[[19,2,false,1],{"paused":true,"findings":["uncounted:P1"]},[0]]]
+ok   named: the lost one is taken as refused, which meets the rule; that is the next finding  [[["stop-rule:P1"],[20,3,true,0]]]
+     19 + the lost one, taken as refused = 20 requests, 3 refused
+
+## 4. Reconciliation is one transaction too: a count that cannot be cleared undoes the money of that same call
+ok   two calls not yet compared with the gateway's log  [2]
+ok   naming the finding on a ledger that cannot count: an error  [500]
+ok   and nothing of that call was kept, the money included  [[2,["uncounted:P1"]]]
+ok   without the name, the money is reconciled  [[2,0]]
+
+## 5. Named twice, told twice
+ok   named before the ledger has looked: this reconciliation is what finds it, and a name given in advance clears nothing  [[["uncounted:P1"],true,[0,0,false,1]]]
+ok   named once it stands  [[false,[1,1,false,0]]]
+ok   named again: nothing more  [[false,[1,1,false,0]]]
+ok   the instance tells at last what was already taken as lost: nothing more  [[200,[2,1,false,0]]]
+
+## 6. The ledger's instance is ended in memory while requests are under way
+ok   all three are answered  [[200,200,200]]
+ok   and counted, from what was stored  [[[3,0,false,0],0,{"paused":false,"findings":[]}]]
+
+## 7. What is stored for the count
+ok   while a request is under way and after: no address, no prompt, no answer  [[422,11168]]
+ok   a count is five whole numbers  [[{"session":1,"requests":1,"refused":0,"paused":0,"met":0}]]
+ok   what the operator's act keeps of a cleared count  [{"finding":"stop-rule","code":"P2","counts":[{"session":2,"requests":21,"refused":4}]}]
+     P2: 17 made and 4 over the limit, the marked request having used one of the minute's eighteen calls
+
+23 checks passed, 0 failed

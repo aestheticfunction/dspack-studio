@@ -1,0 +1,65 @@
+
+768 x 1024: the bar is sticky, 121 px tall (12% of the height)
+   ok   no sideways scroll
+   ok   keyboard: 21 stops, wholly hidden when focused: none
+   ok   keyboard reaches bw-try-again, bw-draft-discard, build-accept-1
+        without scrolling, the controls are on screen
+   ok   scrolled to the end: bw-try-again is whole and uncovered (88 x 40)
+   ok   scrolled to the end: bw-draft-discard is whole and uncovered (79 x 40)
+   ok   scrolled to the end: build-accept-1 is whole and uncovered (110 x 40)
+   ok   scrolled to the end: follow-sends is whole and uncovered (736 x 60)
+   ok   after one tap, under the finger: bw-draft-discard-keep; focus on: bw-draft-discard-keep
+   ok   the bar stays sticky while it asks (foot 1024 -> 1024)
+   ok   the question's bw-draft-discard-confirm is whole and uncovered without scrolling (137 x 40)
+   ok   the question's bw-draft-discard-keep is whole and uncovered without scrolling (115 x 40)
+   ok   Escape cancels, and focus is back on Discard
+   ok   and the bar is as it was
+   ok   six hurried taps on Discard: the draft is still there
+   ok   six hurried Enters on Discard: the draft is still there
+   ok   nothing was sent by any of this (2 requests, both the draft's own)
+   ok   resized and back with the question open: the bar is as it was
+   ok   Keep screen, tapped, keeps the draft
+
+820 x 640: the bar is sticky, 121 px tall (19% of the height)
+   ok   no sideways scroll
+   ok   keyboard: 21 stops, wholly hidden when focused: none
+   ok   keyboard reaches bw-try-again, bw-draft-discard, build-accept-1
+        without scrolling, the controls are on screen
+   ok   scrolled to the end: bw-try-again is whole and uncovered (88 x 40)
+   ok   scrolled to the end: bw-draft-discard is whole and uncovered (79 x 40)
+   ok   scrolled to the end: build-accept-1 is whole and uncovered (110 x 40)
+   ok   scrolled to the end: follow-sends is whole and uncovered (760 x 60)
+   ok   after one tap, under the finger: bw-draft-discard-keep; focus on: bw-draft-discard-keep
+   ok   the bar stays sticky while it asks (foot 640 -> 640)
+   ok   the question's bw-draft-discard-confirm is whole and uncovered without scrolling (137 x 40)
+   ok   the question's bw-draft-discard-keep is whole and uncovered without scrolling (115 x 40)
+   ok   Escape cancels, and focus is back on Discard
+   ok   and the bar is as it was
+   ok   six hurried taps on Discard: the draft is still there
+   ok   six hurried Enters on Discard: the draft is still there
+   ok   nothing was sent by any of this (2 requests, both the draft's own)
+   ok   resized and back with the question open: the bar is as it was
+   ok   Keep screen, tapped, keeps the draft
+
+360 x 740: the bar is static, 240 px tall (32% of the height)
+   ok   no sideways scroll
+   ok   keyboard: 21 stops, wholly hidden when focused: none
+   ok   keyboard reaches bw-try-again, bw-draft-discard, build-accept-1
+        without scrolling, the controls are below the screen
+   ok   scrolled to the end: bw-try-again is whole and uncovered (97 x 44)
+   ok   scrolled to the end: bw-draft-discard is whole and uncovered (88 x 44)
+   ok   scrolled to the end: build-accept-1 is whole and uncovered (119 x 44)
+   ok   scrolled to the end: follow-sends is whole and uncovered (328 x 130)
+   ok   after one tap, under the finger: bw-draft-discard-keep; focus on: bw-draft-discard-keep
+   ok   the bar stays static while it asks (foot 740 -> 740)
+   ok   the question's bw-draft-discard-confirm is whole and uncovered without scrolling (137 x 44)
+   ok   the question's bw-draft-discard-keep is whole and uncovered without scrolling (88 x 44)
+   ok   Escape cancels, and focus is back on Discard
+   ok   and the bar is as it was
+   ok   six hurried taps on Discard: the draft is still there
+   ok   six hurried Enters on Discard: the draft is still there
+   ok   nothing was sent by any of this (2 requests, both the draft's own)
+   ok   resized and back with the question open: the bar is as it was
+   ok   Keep screen, tapped, keeps the draft
+
+0 failed

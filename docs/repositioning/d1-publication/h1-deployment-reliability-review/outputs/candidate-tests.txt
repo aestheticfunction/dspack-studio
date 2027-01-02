@@ -1,0 +1,27 @@
+$ pnpm --filter composer exec vitest run lib/pilot-deploy.test.mjs lib/hosted-ai-safety.test.mjs lib/experimental-deploy.test.mjs
+ ✓ lib/experimental-deploy.test.mjs (112 tests) 318ms
+ ✓ lib/pilot-deploy.test.mjs (72 tests) 1074ms
+   ✓ the operator's commands, against the pilot's Worker itself > close shuts hosted AI down and reads it back; close with a code does not; and what was on is not on again  305ms
+
+ Test Files  3 passed (3)
+      Tests  212 passed (212)
+   Start at  19:50:38
+   Duration  1.65s (transform 128ms, setup 0ms, collect 597ms, tests 1.48s, environment 0ms, prepare 85ms)
+
+
+$ PILOT_DEPLOY_RUN=1 pnpm --filter composer exec vitest run lib/pilot-deploy-run.test.mjs
+
+ ✓ lib/pilot-deploy-run.test.mjs (4 tests) 3641ms
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > succeeds with the pilot's narrow credential, asks for no hostname, and leaves the hostname as it was  874ms
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > uploads hosted AI off with no end time, keeps the settings made by hand, and sends the ledger nothing  801ms
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with the hostname named again it fails as run 52855770672 did: the version is live, and then the refusal  767ms
+   ✓ wrangler@4.146.0, deploying wrangler.composer-pilot.jsonc > CONTROL with a right to hostnames the same configuration passes, so the missing right is what fails it  830ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:50:40
+   Duration  3.83s (transform 39ms, setup 0ms, collect 50ms, tests 3.64s, environment 0ms, prepare 26ms)
+
+
+$ node apps/composer/scripts/check-pilot-deploy.mjs   (configuration only; the artifact was not built here)
+checkPilotConfig problems: []

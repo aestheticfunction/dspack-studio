@@ -1,0 +1,20 @@
+main: 30 files, build id npddIAAxP5HbXJfJ8FJrL
+candidate: 30 files, build id Ct85ObsKymr14Fc6F61So
+the same files, once the build id and chunk hashes are set aside: True
+  renamed: _next/static/chunks/webpack-c829d99b1564f593.js -> _next/static/chunks/webpack-ab3ce64e950b3ca6.js
+  differs: 404.html: only in the build id, render key and chunk hashes
+  differs: index.html: only in the build id, render key and chunk hashes
+  differs: index.txt: only in the build id and render key
+byte-identical: 27
+differences not explained: 0
+literals: main 60598, candidate 60598; 20920 and 20920 distinct; differing: 0
+  in the candidate's default artifact: "on its provider": false
+  in the candidate's default artifact: "Cloudflare measures visits": false
+  in the candidate's default artifact: "This pilot": false
+  in the candidate's default artifact: "you have kept": false
+  in the candidate's default artifact: "Your projects are saved in this browser": false
+  in the candidate's default artifact: "agent’s own address": false
+  in the candidate's default artifact: "Try again and Change it": false
+  in the default artifact: "No Ollama address is saved": false
+  in the default artifact: "address saved for its provider": false
+  in the default artifact: "the address set below": false

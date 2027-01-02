@@ -1,0 +1,97 @@
+screen 12 is build H1/1/J1.1, standing third
+screen 0 is build H0/1/J1.1, standing third
+screen 6 is build H0/1/R2, standing third
+screen 18 is build H1/1/R2, standing third
+  ✓   3 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 12 stands third (7.1s)
+screen 12 is build H1/1/J1.1, standing last
+  ✓   1 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 0 stands third (7.1s)
+screen 0 is build H0/1/J1.1, standing last
+  ✓   2 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 6 stands third (7.0s)
+screen 6 is build H0/1/R2, standing last
+  ✓   4 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 18 stands third (7.0s)
+screen 18 is build H1/1/R2, standing last
+  ✓   6 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 0 stands last (6.5s)
+screen 1 is build H0/1/J1.2, standing third
+  ✓   5 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 12 stands last (6.6s)
+screen 13 is build H1/1/J1.2, standing third
+  ✓   7 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 6 stands last (6.7s)
+screen 7 is build H0/1/R3, standing third
+  ✓   8 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 18 stands last (6.5s)
+screen 19 is build H1/1/R3, standing third
+  ✓  10 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 13 stands third (6.1s)
+screen 13 is build H1/1/J1.2, standing last
+  ✓   9 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 1 stands third (6.3s)
+screen 1 is build H0/1/J1.2, standing last
+  ✓  12 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 19 stands third (6.1s)
+  ✓  11 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 7 stands third (6.2s)
+screen 19 is build H1/1/R3, standing last
+screen 7 is build H0/1/R3, standing last
+  ✓  13 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 13 stands last (6.1s)
+screen 14 is build H1/1/J1.3, standing third
+  ✓  14 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 1 stands last (6.3s)
+screen 2 is build H0/1/J1.3, standing third
+  ✓  16 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 7 stands last (6.1s)
+screen 8 is build H0/1/S1, standing third
+  ✓  15 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 19 stands last (6.2s)
+screen 20 is build H1/1/S1, standing third
+  ✓  17 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 14 stands third (6.2s)
+screen 14 is build H1/1/J1.3, standing last
+  ✓  18 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 2 stands third (6.0s)
+screen 2 is build H0/1/J1.3, standing last
+  ✓  19 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 8 stands third (6.3s)
+screen 8 is build H0/1/S1, standing last
+  ✓  20 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 20 stands third (6.4s)
+screen 20 is build H1/1/S1, standing last
+  ✓  21 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 14 stands last (6.1s)
+screen 15 is build H1/1/J1.4, standing third
+  ✓  22 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 2 stands last (6.3s)
+screen 3 is build H0/1/J1.4, standing third
+  ✓  23 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 8 stands last (6.1s)
+screen 9 is build H0/1/S2, standing third
+  ✓  24 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 20 stands last (6.2s)
+screen 21 is build H1/1/S2, standing third
+  ✓  25 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 15 stands third (6.1s)
+screen 15 is build H1/1/J1.4, standing last
+  ✓  26 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 3 stands third (6.2s)
+screen 3 is build H0/1/J1.4, standing last
+  ✓  27 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 9 stands third (6.2s)
+  ✓  28 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 21 stands third (5.9s)
+screen 9 is build H0/1/S2, standing last
+screen 21 is build H1/1/S2, standing last
+  ✓  29 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 15 stands last (6.0s)
+screen 16 is build H1/1/J1.5, standing third
+  ✓  30 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 3 stands last (6.1s)
+screen 4 is build H0/1/J1.5, standing third
+  ✓  31 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 9 stands last (6.0s)
+screen 10 is build H0/1/S3, standing third
+  ✓  32 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 21 stands last (6.1s)
+screen 22 is build H1/1/S3, standing third
+  ✓  33 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 16 stands third (6.3s)
+screen 16 is build H1/1/J1.5, standing last
+  ✓  34 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 4 stands third (6.5s)
+screen 4 is build H0/1/J1.5, standing last
+  ✓  36 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 22 stands third (6.7s)
+screen 22 is build H1/1/S3, standing last
+  ✓  35 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 10 stands third (7.2s)
+screen 10 is build H0/1/S3, standing last
+  ✓  37 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 16 stands last (8.9s)
+screen 17 is build H1/1/R1, standing third
+  ✓  40 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 10 stands last (9.4s)
+  ✓  38 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 4 stands last (10.3s)
+screen 5 is build H0/1/R1, standing third
+screen 11 is build H0/1/S4, standing third
+  ✓  39 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 22 stands last (10.0s)
+screen 23 is build H1/1/S4, standing third
+  ✓  41 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 17 stands third (7.7s)
+screen 17 is build H1/1/R1, standing last
+  ✓  43 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 5 stands third (7.2s)
+screen 5 is build H0/1/R1, standing last
+  ✓  44 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 23 stands third (7.3s)
+  ✓  42 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 11 stands third (7.5s)
+screen 23 is build H1/1/S4, standing last
+screen 11 is build H0/1/S4, standing last
+  ✓  45 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 17 stands last (6.4s)
+  ✓  46 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 5 stands last (6.4s)
+  ✓  47 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 23 stands last (6.4s)
+  ✓  48 e2e/zz-usefulness-forced.spec.ts:95:33 › rater: screen 11 stands last (6.4s)
+  48 passed (1.6m)

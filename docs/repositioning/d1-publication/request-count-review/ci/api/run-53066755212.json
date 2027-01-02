@@ -1,0 +1,30 @@
+{
+  "id": 53066755212,
+  "name": "ci",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "run_number": 685,
+  "head_branch": "claude/inspiring-mccarthy-3b7v4g",
+  "head_sha": "03b52857d68af23664ee65a0c9466c6ed6322aa0",
+  "path": ".github/workflows/ci.yml",
+  "created_at": "2027-01-01T01:06:36Z",
+  "run_started_at": "2027-01-01T01:06:36Z",
+  "updated_at": "2027-01-01T03:39:31Z",
+  "display_title": "Pilot: requests are counted, and the pilot pauses itself at one in ten busy or refused (H4)",
+  "previous_attempt_url": null,
+  "pull_requests": [
+    {
+      "number": 209,
+      "head": {
+        "ref": "claude/inspiring-mccarthy-3b7v4g",
+        "sha": "03b52857d68af23664ee65a0c9466c6ed6322aa0"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4"
+      }
+    }
+  ]
+}

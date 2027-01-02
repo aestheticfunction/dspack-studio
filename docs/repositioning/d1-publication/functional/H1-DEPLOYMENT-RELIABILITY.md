@@ -1,6 +1,6 @@
 # H1: the pilot's deployment no longer touches its hostname
 
-31 December 2026. Increment 1 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), authorized in [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, and no deployment made with it.** Evidence:
+31 December 2026. Increment 1 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), authorized in [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implementation complete: independently accepted, merged as `725d84a6` and closed (section 8). Outstanding: that it works in a real deployment of the pilot. None has been made with it, and none is authorized.** *(Corrected at closure. Until then this line said that it was neither accepted nor merged. Sections 1 to 7 are as they were reviewed, but for one marked correction in section 2.)* Evidence:
 [h1-deployment-reliability-evidence/](h1-deployment-reliability-evidence/).
 
 ## 1. What was wrong
@@ -19,7 +19,7 @@ Run 52855770672 put its version live and then failed. The configuration named th
 
 **Not changed:** the token and its rights; the Worker, its ledger and the page; every other deployment workflow and configuration. No error is suppressed, and nothing continues after one.
 
-**The new check refuses** a hostname that is connected to nothing, to another Worker, or to another environment; that is switched off; or that has previews. It refuses a second hostname, a route, a `workers.dev` address or preview addresses on the Worker. It refuses an answer that cannot be read, is incomplete, or does not say.
+**The new check refuses** a hostname that is connected to nothing, to another Worker, or to another environment; that is switched off; or that has previews. It refuses a second hostname, a route, a `workers.dev` address or preview addresses on the Worker. It refuses an answer that cannot be read, is incomplete, or does not say. *(Corrected at closure: with one exception, N-1 in section 8.)*
 
 ## 3. What a deployment keeps
 
@@ -71,3 +71,30 @@ node docs/repositioning/d1-publication/functional/h1-deployment-reliability-evid
 ```
 
 Worth attacking: whether the stand-in is fair to Cloudflare (`cloudflare.mjs`; its refusal is the run's own); whether anything the old configuration guaranteed is now unchecked; whether the test could ever reach Cloudflare; and whether the check could pass on an answer it did not understand.
+
+## 8. Accepted, merged and closed (31 December 2026)
+
+| | |
+|---|---|
+| The independent review | `eb81fb76`: **ACCEPT, for the implementation only.** Preserved unedited: [../h1-deployment-reliability-review/REVIEW.md](../h1-deployment-reliability-review/REVIEW.md) |
+| The merge | Pull request 208 at the accepted head `a9c5c57a`, as `725d84a606bd08a657dd2c7d0f3ab19ab6ade3f4`. **`main`'s tree is `c491951c`, the reviewed one** |
+| CI | The pull request: 53001555643. `main`: 53030651338, with the ten-minute check that hosted AI stays off. Each passed on its first and only attempt |
+| Public Composer | Deployed by its usual path as `584f59cc`. **The same Worker code and settings, and the same 29 files,** but for the identifiers that every build draws anew. Hosted AI off |
+| The pilot | Still `f64d0099`, off. Its settings, hostname, Access and gateway as before; no call has ever reached the gateway |
+| Everything else | `af-site`, the exhibit and `regular-superhero`: the same versions, settings and hostnames. Credit unchanged |
+
+Evidence: [h1-deployment-reliability-closure-evidence/](h1-deployment-reliability-closure-evidence/).
+
+**The owner's dispositions of the review's findings and risks:**
+
+| | Disposition |
+|---|---|
+| **N-1 to N-4** | **Kept as nonblocking** hardening of the deployment and maintenance of its tests. Not implemented |
+| **N-5** | **The state before and after is compared explicitly at the next authorized deployment.** The table for it is in [PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 7 |
+| **N-6, N-7** | Accepted as documented. The tool's warning that the configuration differs from the dashboard's is expected |
+| **N-8** | Both records corrected here |
+| **R-5** | Accepted for Pilot A: the deploy tool is fixed by version, not by content. Installing it from a lockfile stays a later consideration |
+| **The other risks, and the live verification** | They stand as the review states them, in its sections 6 and 7. **R-1 and R-2 close only at a real deployment.** R-3: the zone's routes are read again before it. R-6: the owner confirms the environment's protection before it. R-8 is settled by the check above |
+
+**N-1 is a little wider than the review describes.** Copilot, started by GitHub when the pull request left draft, reported it after the merge as a serious finding. Checked: it is right, and it is the same gap. The check reads the hostname twice, and looks at the second answer only for other hostnames. So if the hostname were disconnected, switched off, given previews or moved to another
+environment **between two readings a moment apart**, the check would pass (`merge/copilot-claim.txt`). If it is so at both readings, it is refused. The same correction cures all of it: the second answer must be exactly the one right hostname. Until then the comparison of N-5 covers it. Its comment on the pull request is left unanswered.

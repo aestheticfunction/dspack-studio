@@ -1,0 +1,41 @@
+{
+ "id": 53157041748,
+ "run_attempt": 1,
+ "event": "pull_request",
+ "head_branch": "claude/keen-feynman-twmhuo",
+ "head_sha": "0b9917fd8884c1ab3b897953c2f518236fb06228",
+ "path": ".github/workflows/ci.yml",
+ "status": "completed",
+ "conclusion": "success",
+ "created_at": "2027-01-01T15:13:30Z",
+ "updated_at": "2027-01-01T17:38:06Z",
+ "jobs": [
+  {
+   "id": 164608897119,
+   "name": "test",
+   "run_attempt": 1,
+   "head_sha": "0b9917fd8884c1ab3b897953c2f518236fb06228",
+   "conclusion": "success",
+   "started_at": "2027-01-01T15:13:33Z",
+   "completed_at": "2027-01-01T17:38:06Z"
+  },
+  {
+   "id": 164608897436,
+   "name": "protocol-p0",
+   "run_attempt": 1,
+   "head_sha": "0b9917fd8884c1ab3b897953c2f518236fb06228",
+   "conclusion": "success",
+   "started_at": "2027-01-01T15:13:37Z",
+   "completed_at": "2027-01-01T15:18:20Z"
+  },
+  {
+   "id": 164608898628,
+   "name": "production-hosted-ai-off",
+   "run_attempt": 1,
+   "head_sha": "0b9917fd8884c1ab3b897953c2f518236fb06228",
+   "conclusion": "skipped",
+   "started_at": "2027-01-01T15:13:31Z",
+   "completed_at": "2027-01-01T15:13:31Z"
+  }
+ ]
+}

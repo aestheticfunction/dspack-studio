@@ -1428,3 +1428,68 @@ production; activation; a session; paid inference; the benchmark; participants; 
 
 **A correction to the assessment, found while preparing P-3.** Its section 3 names two checks to require on `main`, `test` and `protocol-p0`. **Only `test` can be required.** `protocol-p0` is non-blocking by design (`ci.yml`: it "never gates a merge") and depends on outside sites. Nor can the Workers Builds check be required: since 30
 December no branch is built, so it would never report, and every pull request would wait for ever.
+
+## 58. H1 accepted, merged and closed as an implementation (31 December 2026)
+
+The owner accepted the independent review `eb81fb76` and authorized the merge of pull request 208 at `a9c5c57aef78e6a43b54e05d7fdfd703bbb4831e`, public Composer's usual deployment with it, and this closure.
+
+| | Decision |
+|---|---|
+| **H1** | **Implementation complete. The live verification, at a deployment of the pilot, is outstanding** |
+| N-1 to N-4 | Kept, nonblocking. Not now |
+| **N-5** | **An explicit comparison of before and after is required at the next authorized deployment** |
+| N-6, N-7 | Accepted as documented |
+| N-8 | Both stale records corrected at closure |
+| R-5 | The pinned tool's dependencies: accepted for Pilot A. A lockfile is for later |
+| The other residual risks, and the live verification | Kept as the review has them, sections 6 and 7 |
+| **The shared Workers Builds credential** | **Still only for the separately authorized smoke test.** Participants need a new disposition |
+
+**Not authorized:** another increment; a deployment of the pilot; activation; paid inference; the benchmark; participants; public promotion. `regular-superhero` and what it depends on stay untouched.
+
+Record: [H1-DEPLOYMENT-RELIABILITY.md](H1-DEPLOYMENT-RELIABILITY.md), section 8.
+
+## 59. H4 accepted, merged and closed as an implementation (1 January 2027)
+
+The owner accepted the independent review `00edaae6` and authorized the merge of pull request 209 at `03b52857d68af23664ee65a0c9466c6ed6322aa0`, public Composer's usual deployment with it, and this closure.
+
+| | Decision |
+|---|---|
+| **The time a lost count may go unseen (L-1)** | **Accepted for the supervised Pilot A only.** Measured: 120 seconds and at most 36 calls, every one inside the limits on money, which do not depend on the count. **It grows with the model:** 210 seconds with Haiku 5.5, 270 with Sonnet 5.6. **To be assessed again when the final pilot model and budgets are chosen (D-6, D-8)** |
+| **The benchmark is counted only (L-2)** | **Accepted as implemented,** on condition that every safeguard of money, accounting, shutdown and reconciliation stays whole. Documented with it: the two paths that still pause a benchmark, and the rows of lost counts that stay |
+| **The changed test (L-3)** | Accepted |
+| Trying again at once when the ledger was not reached; N-1, N-7, N-9 | Deferred |
+| N-2 to N-6, N-8 | The documents corrected at closure |
+| **Complete as an implementation** | Only after `main`'s CI has passed. **It passed on its first attempt, run 53096956655: H4 is complete as an implementation** |
+| **Operational readiness** | **Outstanding,** until the separately authorized deployment of the pilot and its live verification |
+
+**The condition on a lost count, which the review could not find in any record.** It came with the owner's assignment of 1 January 2027, after the words of `PROMPT-H4.md`:
+
+> Preserve an already-produced answer if recording its request count fails. However, a counting failure must not silently permit subsequent unmonitored generation. Evaluate the existing operational pause mechanism for fail-closed handling, operator visibility and recovery. Do not weaken spending controls or introduce a new persistence architecture. Add a negative control for a failed count write followed by another generation request. If safe handling cannot be achieved within the authorized scope, stop and report the limitation for owner disposition.
+
+**Not authorized:** a deployment of the pilot or by hand; activation; paid inference; the benchmark; participants; a credential change; public promotion; another increment by this decision. `regular-superhero` and what it depends on stay untouched.
+
+**After the merge, two small points that nobody had raised** came from Copilot's comments, and are documented, not corrected: `watch` needs a sign-in to start, and a malformed request counts as a press while generation is already paused.
+
+Record: [REQUEST-COUNT.md](REQUEST-COUNT.md), section 10.
+
+## 60. H3 accepted, merged and closed as an implementation (1 January 2027)
+
+The owner accepted H3's implementation and the focused re-review `5af0e7f1`, and authorized the merge of pull request 210 at `f6d9068f697cf1a865c9bfbfb99ea6614f4bb79c`, public Composer's usual deployment with it, and this closure.
+
+| | Decision |
+|---|---|
+| **H3** | **Implementation accepted** |
+| The first review, `659d9c30`: REVISE for R-1 | The disposition accepted; R-1 corrected and closed by the focused re-review. Both reviews are preserved as the reviewer wrote them |
+| “If the model there runs on this computer, what you send stays on it”, beside the agent's own address | **Accepted** |
+| At 320 × 720, on a first run, “Draft it” stands just past the foot (the re-review, section 6) | **Accepted as a nonblocking observation** |
+| **Outstanding before release** | **The designer's comprehension check; the notice in `state.tsx`, coordinated with SW-1** |
+| The signed-in analytics check | **Closed on 2 January 2027:** the beacon's presence on the pilot, verified by the owner (below) |
+| **Complete as an implementation** | Only after `main`'s CI has passed on its first attempt. **It passed on its first attempt, run 53218592720: H3 is complete as an implementation** |
+
+Accepted earlier the same day, as the work went: the disclosure layout, the Ollama wording, the hosted-model fallback, the additional privacy corrections, the kept-screen disclosure and the pilot-record paragraph ([DISCLOSURES.md](DISCLOSURES.md), section 11).
+
+**Not authorized:** a manual deployment; activation; paid calls; a credential change; other implementation. `regular-superhero` and what it depends on stay untouched.
+
+**The analytics check (2 January 2027).** The owner, signed in, found the Cloudflare Web Analytics beacon in the page source of `pilot.aesthetic-function.com`, loaded from `static.cloudflareinsights.com/beacon.min.js`, its `data-cf-beacon` giving version 2024.11.0. **The owner accepts keeping Web Analytics on public Composer and on the restricted pilot, with H3's sentence on visit measurement.** This is the beacon's presence, owner-verified. What it collects and how long that is kept has not been verified ([the note](disclosures-closure-evidence/owner-analytics-check.md)).
+
+Record: [DISCLOSURES.md](DISCLOSURES.md), section 18.

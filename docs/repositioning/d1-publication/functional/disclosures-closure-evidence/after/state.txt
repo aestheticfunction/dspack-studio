@@ -1,0 +1,38 @@
+worker af-site: live [('51777907-87c6-4e13-9c76-8c5870a0e40d', 100)] since 2026-11-27T11:33:43.63609Z (wrangler)
+worker af-site: settings [('AI', 'ai'), ('ASSETS', 'assets'), ('P5', 'kv_namespace'), ('P5_ACCOUNTING', 'durable_object_namespace')] {}
+worker af-site: digest of all settings 6532108ff2aa; other addresses {'enabled': True, 'previews_enabled': True}
+worker dspack-studio: live [('691b4f76-ca25-4e57-9afb-208278fcc901', 100)] since 2026-08-04T20:18:39.73077Z (wrangler)
+worker dspack-studio: settings [] {}
+worker dspack-studio: digest of all settings c9787a7dad82; other addresses {'enabled': True, 'previews_enabled': True}
+worker dspack-studio-composer: live [('ef6579a8-f410-4abc-91b4-fbbf2603e12a', 100)] since 2027-01-01T23:50:49.308337Z (wrangler)
+worker dspack-studio-composer: settings [('AI', 'ai'), ('ASSETS', 'assets'), ('BETA_OPERATOR_LOG', 'plain_text'), ('HOSTED_AI', 'plain_text'), ('PROPOSE_RATE_LIMIT', 'ratelimit')] {'HOSTED_AI': 'off'}
+worker dspack-studio-composer: digest of all settings 3e7f0a19a16f; other addresses {'enabled': False, 'previews_enabled': False}
+worker dspack-studio-composer-pilot: live [('f64d0099-8fd8-4aea-bc2a-28c7b6f64eb1', 100)] since 2026-12-31T14:56:41.49124Z (dash)
+worker dspack-studio-composer-pilot: settings [('ACCESS_AUD', 'plain_text'), ('ACCESS_ISSUER', 'plain_text'), ('AI', 'ai'), ('ASSETS', 'assets'), ('CF_VERSION_METADATA', 'version_metadata'), ('HOSTED_AI', 'plain_text'), ('HOSTED_AI_UNTIL', 'plain_text'), ('HOSTED_GATEWAY', 'plain_text'), ('HOSTED_MODEL', 'plain_text'), ('LEDGER', 'durable_object_namespace'), ('PILOT_OPERATOR', 'secret_text')] {'HOSTED_AI': 'off', 'HOSTED_AI_UNTIL': '2026-12-31T16:08:23Z', 'HOSTED_GATEWAY': 'composer-pilot-a', 'HOSTED_MODEL': 'anthropic/claude-haiku-4.5'}
+worker dspack-studio-composer-pilot: digest of all settings a589faf3ebbe; other addresses {'enabled': False, 'previews_enabled': False}
+worker regular-superhero: live [('651eb48b-e8b3-4366-9df6-81e52d7d88f9', 100)] since 2026-06-08T14:06:53.648299Z (wrangler)
+worker regular-superhero: settings [] {}
+worker regular-superhero: digest of all settings e202054cda1d; other addresses {'enabled': True, 'previews_enabled': True}
+hostname *.aesthetic-function.com -> af-site previews False enabled True record 928a4cd741ea
+hostname aesthetic-function.com -> af-site previews False enabled True record 8dca54d616d9
+hostname composer.aesthetic-function.com -> dspack-studio-composer previews False enabled True record 89ccfc6332e0
+hostname pilot.aesthetic-function.com -> dspack-studio-composer-pilot previews False enabled True record 2238147f9796
+hostname regularsuperhero.com -> regular-superhero previews False enabled True record d0459f12d969
+hostname studio.aesthetic-function.com -> dspack-studio previews False enabled True record a81a1b88e16b
+hostname www.aesthetic-function.com -> af-site previews False enabled True record 2753115741f5
+hostname www.regularsuperhero.com -> regular-superhero previews False enabled True record 8ba1e9e43c8c
+routes of the zone: []
+gateway composer-pilot-a: digest a61ea3f5a377 modified 2026-12-30 19:12:55 billing postpaid byok_only True wholesale True zdr True collect_logs False; rows 0 newest None
+gateway default: digest 4ebc3714db67 modified 2026-07-28 20:11:52 billing postpaid byok_only False wholesale True zdr False collect_logs True; rows 4 newest 2026-07-28T20:14:55.199Z
+gateway ds-ai-gateway: digest 9163906c2c90 modified 2026-10-16 09:33:19 billing postpaid byok_only False wholesale True zdr True collect_logs False; rows 2344 newest 2026-11-25T22:42:31.686Z
+pilot gateway policies digest 94bb707516d7
+access AF Composer: digest f86dc2d80636 updated 2026-11-24T22:12:14Z session 24h policies 2
+access AF Composer Pilot A: digest bd4749ae1955 updated 2026-12-30T22:05:42Z session 4h policies 1
+credit cents 4275.174999999999
+durable objects [('af-site_P5Accounting', 'c2d96a330a28'), ('dspack-studio-composer-pilot_PilotLedger', 'dd848188a488')]
+GET https://pilot.aesthetic-function.com/ signed out: 302
+GET https://composer.aesthetic-function.com/ signed out: 200
+GET https://studio.aesthetic-function.com/ signed out: 200
+GET https://www.aesthetic-function.com/ signed out: 301
+GET https://aesthetic-function.com/: 200
+GET https://composer.aesthetic-function.com/api/models: {"models":["scripted"]}

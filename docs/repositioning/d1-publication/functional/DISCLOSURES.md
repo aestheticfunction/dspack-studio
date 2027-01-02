@@ -1,6 +1,6 @@
 # H3: the page says what is saved, what is sent, and to whom
 
-1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Implemented and verified locally; not independently accepted, not merged, nothing deployed.** Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). An [independent review](https://github.com/aestheticfunction/dspack-studio/blob/659d9c30a34066e4f96fe02b9ed9b261561c9fd5/docs/repositioning/d1-publication/h3-disclosures-review/REVIEW.md) of `0b9917fd` returned **REVISE** for one defect, R-1, corrected since (section 17); **a focused re-review of it is still to come.** Of the three CI runs before that correction, the first failed on an intermittent test inherited from `main`, since corrected, and the other two passed (section 13). The two ways past the sending line that were found afterwards, in the outline editor (section 12) and in a draft's Try again and Change it (section 15), are corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
+1 January 2027. Increment 3 of [PRE-ACTIVATION-ASSESSMENT.md](PRE-ACTIVATION-ASSESSMENT.md), with disposition P-6 of [A6-DECISIONS.md](A6-DECISIONS.md), section 57. **Accepted by the owner, merged as `9b24f67d` and closed as an implementation (section 18); not released.** The sections before 18 are as they stood when written. Two checks are a person's and are **not done**: the designer's reading, and the owner's look at the signed-in pilot (section 9). An [independent review](https://github.com/aestheticfunction/dspack-studio/blob/659d9c30a34066e4f96fe02b9ed9b261561c9fd5/docs/repositioning/d1-publication/h3-disclosures-review/REVIEW.md) of `0b9917fd` returned **REVISE** for one defect, R-1, corrected since (section 17); **a focused re-review of it is still to come.** Of the three CI runs before that correction, the first failed on an intermittent test inherited from `main`, since corrected, and the other two passed (section 13). The two ways past the sending line that were found afterwards, in the outline editor (section 12) and in a draft's Try again and Change it (section 15), are corrected. Evidence: [disclosures-evidence/](disclosures-evidence/).
 
 ## 1. One thing the facts did not hold
 
@@ -269,3 +269,32 @@ The spec runs in one configuration only, so its A2UI 1.0 cases set the version's
 
 The reading's four Settings screenshots were retaken. The other screenshots are unchanged by this.
 
+## 18. Accepted, merged and closed (1 January 2027)
+
+| | |
+|---|---|
+| Accepted | The implementation, with the focused re-review `5af0e7f1` ([h3-disclosures-rereview/](../h3-disclosures-rereview/README.md)); the conditional local-processing wording; the 320 × 720 observation as nonblocking ([A6-DECISIONS.md](A6-DECISIONS.md), section 60) |
+| The reviews | `659d9c30` (REVISE) and `5af0e7f1` (ACCEPT), brought in as the reviewer's commits, unmodified |
+| Candidate | `f6d9068f`; its tree `89c7f734`, which is also what CI tested and what `main` now has |
+| Merge | `9b24f67d`, pull request 210, 1 January 23:48 UTC |
+| `main`'s CI | Run [53218592720](https://github.com/aestheticfunction/dspack-studio/actions/runs/53218592720), push, attempt 1: **passed**, all three jobs; finished 2 January 02:01 UTC. Redesigned 2,365 passed and 5 skipped; real agent, redesigned and local-only, 18; smoke 294; agent 91; local-only 97; exhibit 111 and 4 skipped; Composer's unit tests 2,741 and 4 skipped |
+| Public Composer | Redeployed by Cloudflare's build of `main`: version `ef6579a8`, the Worker's code unchanged, the served files the same program (26 of 29 identical, the rest generated names), none of the new words in them, hosted AI off |
+| The pilot, its Access policy, ledger and gateway | Unchanged: every Worker's settings, the hostnames, gateways and their policies, both Access applications, the ledger's namespace and the credit read the same before the merge and after `main`'s CI, but for public Composer's version. The pilot's hosted AI is off. Nothing ran its Worker or its ledger from 23:47 UTC to 02:30 UTC. What the ledger holds was not read |
+| Evidence | [disclosures-closure-evidence/](disclosures-closure-evidence/README.md) |
+
+**Every CI run of the change,** each on its first attempt:
+
+| Run | On | Result |
+|---|---|---|
+| 53077533406 | `a07810ed` | Failed: one intermittent test inherited from `main`, since corrected (section 13) |
+| 53083672919 | `657c911b` | Passed |
+| 53157041748 | `0b9917fd` | Passed; the review then found R-1 |
+| 53195182700 | `f6d9068f` | Passed ([the log, kept by the re-review](../h3-disclosures-rereview/ci/run-53195182700-job-164729471336.txt)) |
+| 53218592720 | `9b24f67d`, `main` | Passed |
+
+**Outstanding before release**, and not done:
+
+1. **The designer's comprehension check** ([reading.md](disclosures-evidence/reading.md), with the corrected Settings screenshots).
+2. **The notice in `state.tsx`** that a local model “runs on your machine”, coordinated with SW-1 (section 14).
+
+**Closed on 2 January 2027: the signed-in analytics check.** The owner verified that the signed-in pilot's page source carries the Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`, `data-cf-beacon` version 2024.11.0), and accepts keeping Web Analytics on both sites with the sentence “Cloudflare measures visits to this site.” This settles what sections 5 and 9 call inferred or unseen about the pilot's tag. It is the beacon's presence only: what it collects and how long that is kept has not been verified ([the note](disclosures-closure-evidence/owner-analytics-check.md)).
