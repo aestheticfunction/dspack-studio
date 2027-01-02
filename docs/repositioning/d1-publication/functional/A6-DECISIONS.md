@@ -1482,7 +1482,8 @@ The owner accepted H3's implementation and the focused re-review `5af0e7f1`, and
 | The first review, `659d9c30`: REVISE for R-1 | The disposition accepted; R-1 corrected and closed by the focused re-review. Both reviews are preserved as the reviewer wrote them |
 | “If the model there runs on this computer, what you send stays on it”, beside the agent's own address | **Accepted** |
 | At 320 × 720, on a first run, “Draft it” stands just past the foot (the re-review, section 6) | **Accepted as a nonblocking observation** |
-| **Outstanding before release** | **The designer's comprehension check; the notice in `state.tsx`, coordinated with SW-1** |
+| **Outstanding before release** | **The designer's comprehension check** |
+| The notice in `state.tsx` | **Closed on 2 January 2027**, made with SW-1 (section 61) |
 | The signed-in analytics check | **Closed on 2 January 2027:** the beacon's presence on the pilot, verified by the owner (below) |
 | **Complete as an implementation** | Only after `main`'s CI has passed on its first attempt. **It passed on its first attempt, run 53218592720: H3 is complete as an implementation** |
 
@@ -1493,3 +1494,32 @@ Accepted earlier the same day, as the work went: the disclosure layout, the Olla
 **The analytics check (2 January 2027).** The owner, signed in, found the Cloudflare Web Analytics beacon in the page source of `pilot.aesthetic-function.com`, loaded from `static.cloudflareinsights.com/beacon.min.js`, its `data-cf-beacon` giving version 2024.11.0. **The owner accepts keeping Web Analytics on public Composer and on the restricted pilot, with H3's sentence on visit measurement.** This is the beacon's presence, owner-verified. What it collects and how long that is kept has not been verified ([the note](disclosures-closure-evidence/owner-analytics-check.md)).
 
 Record: [DISCLOSURES.md](DISCLOSURES.md), section 18.
+
+## 61. SW-1 accepted, merged and closed as an implementation (2 January 2027)
+
+The owner accepted the independent review `4ac83f12` and authorized the merge of pull request 211 at `dd6ce2c6b3af97f4d49f9a6e45cd78f3446998b5`, public Composer's usual deployment with it, and this closure. SW-1 had been deferred for the supervised Pilot A (sections 48 and 49); the owner assigned it for the public launch on 31 December 2026.
+
+| | Decision |
+|---|---|
+| **SW-1** | **Accepted, as a substantial improvement over the implementation before it** |
+| The three regression corrections; the changes to existing tests; the notice in `state.tsx`, made for H3 | Accepted |
+| The review's findings and evidence | Accepted. Preserved as the reviewer wrote them |
+| **The same-moment limitation, as “about 35 ms”** | **Superseded.** Recorded instead: with the other tab busy, a saved change was replaced after **141 to 2,952 ms**. The tab whose change was replaced said so after 141 to 653 ms; **after 1,414 to 2,952 ms neither tab said anything**, with both open ([STALE-WRITES.md](STALE-WRITES.md), section 5) |
+| **Silent loss while both tabs remain open** | **Not accepted as a limitation of a public release** |
+| **F-1, and tabs still showing the old interface** | **Carried forward as mandatory work before the promotion** |
+| The reviewer's notification (its section 11) | **Accepted in principle**, subject to implementation, independent verification and then **an explicit decision by the owner on the overwrite that remains** |
+| **F-1's form** | **A bounded correction to follow.** It does not reopen SW-1 and is not a redesign of storage ([STALE-WRITES.md](STALE-WRITES.md), section 14) |
+| [ONE-TAB.md](../pilot-a/ONE-TAB.md) | Corrected as the review recommends: approved versions, and what applies before and after a deployment with SW-1. **The Pilot's words for after it are proposed there, and are the owner's to decide before A9** |
+| **Complete as an implementation** | Only after `main`'s CI has passed on its first attempt. **Run 53262434820 was running when this was written: not complete yet** |
+
+**Decided on the way, 1 January 2027,** and entered here at closure:
+
+- Eight existing tests beyond the assignment's list could change. Each had required an out-of-date tab to succeed ([STALE-WRITES.md](STALE-WRITES.md), section 7).
+- The same-moment limitation was accepted as built, on a description since superseded above.
+- After CI's first run failed: two bounded corrections, then a third in `save-copy.ts`; and the integration only once H3 was merged and verified ([STALE-WRITES.md](STALE-WRITES.md), sections 11 and 12).
+
+**The signed-in analytics check.** The owner confirmed again that the pilot's page contains the Cloudflare Web Analytics beacon. It is closed in section 60. **What the beacon sends, and how long anything is kept, has not been independently verified.**
+
+**Not authorized:** F-1's implementation; the promotion of the redesigned interface; a manual deployment of the pilot; activation; a pilot session; paid inference; the benchmark. `regular-superhero` and what it depends on stay untouched.
+
+Record: [STALE-WRITES.md](STALE-WRITES.md), sections 13 and 14.

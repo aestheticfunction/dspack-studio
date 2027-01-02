@@ -242,6 +242,7 @@ or rolled back**, bring the ledger up to date, in this order:
   | `status`: each session's `requests`, `refused`, `uncounted` *(H4, at the first deployment that carries it)* | Not there before. **After it there, at 0.** Then `watch`, once, through the real sign-in. From then on the count replaces the tally sheet |
   | The active version | The new one. **The old one is written down first,** to go back to |
   | Public Composer and the other sites | The same |
+  | Every Composer tab open at the pilot's address *(SW-1, added 2 January 2027)* | **Reloaded after the deployment.** A tab opened before it still runs the old build, which writes over newer work without a check. From then on [ONE-TAB.md](../pilot-a/ONE-TAB.md), section 7, applies |
 
   **If the pilot's token is refused at "The pilot's hostname belongs to its Worker", nothing is deployed.** Stop there: its rights are the owner's decision. A warning that the configuration differs from the dashboard's is expected.
 - A deployment does not touch the hostname. It reads it before and after, and fails if it is not exactly the pilot's.

@@ -1,0 +1,12 @@
+main: 29 files, build id WTZITRLXp_yaBhd9zqzwQ
+candidate: 29 files, build id uRY9pzsWtNxYj2QSN73BG
+the same files, once the build id and chunk hashes are set aside: True
+  renamed: _next/static/chunks/webpack-ab3ce64e950b3ca6.js -> _next/static/chunks/webpack-268017ad6db92611.js
+  differs: 404.html: only in the build id, render key and chunk hashes
+    87 and 87 local bindings renamed in order of declaration
+    the same but for local names
+  differs: _next/static/chunks/webpack.<hash>.js: only in local variable names
+  differs: index.html: only in the build id, render key and chunk hashes
+  differs: index.txt: only in the build id and render key
+byte-identical: 25
+differences not explained: 0

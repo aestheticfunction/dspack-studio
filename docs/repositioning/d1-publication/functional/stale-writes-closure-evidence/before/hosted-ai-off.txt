@@ -1,0 +1,5 @@
+ok   active (100%) ef6579a8-f410-4abc-91b4-fbbf2603e12a: HOSTED_AI "off"
+ok   latest upload ef6579a8-f410-4abc-91b4-fbbf2603e12a is the active version
+ok   GET /api/models: ["scripted"]
+ok   POST /api/propose: 503 "unavailable" (refused before any provider call)
+Hosted generation is off.

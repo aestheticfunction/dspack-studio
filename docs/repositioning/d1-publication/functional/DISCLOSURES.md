@@ -194,6 +194,8 @@ At 390 × 667 the notice that a project was opened stands over the foot of the s
 
 ## 14. Carried forward: a release correction in `state.tsx`
 
+*(Made on 2 January 2027, with SW-1, merged as `ad63f44a`: section 18. What follows is as it was carried forward.)*
+
 The notice shown when a local model is chosen and the agent is not running says: “This model **runs on your machine** through the local agent, which isn’t running.” It is not so for a model at another address, or an Ollama cloud model. **To be corrected before release, together with SW-1** (on 1 January SW-1 reported the correction made, in these words, committed and not pushed; not seen here), which changes that file (the line is 1606 on `main` and 1715 on its branch, its words unchanged). Proposed, for redesigned builds only, so that the public site's present artifact stays as it is: “This model is reached through the local agent, which isn’t running.”, with the rest of the notice unchanged. The file is not edited here.
 
 ## 15. Try again and Change it
@@ -295,6 +297,7 @@ The reading's four Settings screenshots were retaken. The other screenshots are 
 **Outstanding before release**, and not done:
 
 1. **The designer's comprehension check** ([reading.md](disclosures-evidence/reading.md), with the corrected Settings screenshots).
-2. **The notice in `state.tsx`** that a local model “runs on your machine”, coordinated with SW-1 (section 14).
+
+**Closed on 2 January 2027: the notice in `state.tsx`.** SW-1 made it in section 14's words, for the redesigned interface only, with two page tests; merged as `ad63f44a` and accepted by the owner ([STALE-WRITES.md](STALE-WRITES.md), section 12). The public site's present interface keeps its own words.
 
 **Closed on 2 January 2027: the signed-in analytics check.** The owner verified that the signed-in pilot's page source carries the Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`, `data-cf-beacon` version 2024.11.0), and accepts keeping Web Analytics on both sites with the sentence “Cloudflare measures visits to this site.” This settles what sections 5 and 9 call inferred or unseen about the pilot's tag. It is the beacon's presence only: what it collects and how long that is kept has not been verified ([the note](disclosures-closure-evidence/owner-analytics-check.md)).

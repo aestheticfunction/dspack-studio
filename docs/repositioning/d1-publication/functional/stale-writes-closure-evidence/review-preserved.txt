@@ -1,0 +1,5 @@
+checked (UTC): 2027-01-02T06:55:26Z, at ad63f44a and in the closure branch
+docs/repositioning/d1-publication/stale-writes-review: the same as 4ac83f12, byte for byte (47 files)
+  4ac83f12 is an ancestor: the reviewer's own commit
+stale-writes-evidence, against the accepted candidate dd6ce2c6: unchanged
+H3's closure 1369a959 is an ancestor, and its next commit 081ba6aa with it (the owner's analytics check)

@@ -10,7 +10,7 @@ correction is proposed in section 10.
 It is a refusal, not synchronization: no merging, no automatic reload, no new stored format, no revision field, no new storage. **Only the
 experimental interface has it. The public site's artifact runs the same code as before** (section 8).
 
-**Nothing is merged, deployed or activated.**
+**Accepted, merged as `ad63f44a` and closed as an implementation on 2 January 2027 (section 13).** The interface that has it is not public. **Two things are mandatory before it is: F-1, and tabs still showing the old interface (section 14).**
 
 ## 1. What a designer sees
 
@@ -122,7 +122,27 @@ transaction (IndexedDB), which is a change of storage.
 
 > **The owner's decision, 1 January 2027: accepted as built for the public launch.** One change is kept, the other tab says at once that its own may not be
 > kept, and a project's own records take no lock. Given on the measurements above, with the announced lock and a later decision as the
-> alternatives.
+> alternatives. **Superseded on 2 January 2027, below.**
+
+### Corrected on 2 January 2027: the moment is as long as the other tab is busy (F-1)
+
+**"Within about 35 ms" is withdrawn.** It is how long a write takes to arrive in a tab that is *idle*. The independent review found that a busy tab takes the write in only when it is free, and that a key or mouse press made meanwhile is handled
+first, on what was stored before ([the review](../stale-writes-review/REVIEW.md), section 5; [its measurements](../stale-writes-review/outputs/app/n2.jsonl)). Tab A saves a change; tab B is busy, and a save is asked for in it meanwhile:
+
+| Tab B was busy for | It handled the press after | Tab A's saved change | What is said |
+|---|---|---|---|
+| 300 or 700 ms | 141 to 653 ms | Replaced, 10 of 10 | **Tab A says at once** that its change may not be kept |
+| 1,500 or 3,000 ms | 1,414 to 2,952 ms | Replaced, 10 of 10 | **Nothing, in either tab, with both open.** Tab A's next edit is refused, in words about that edit |
+
+**So the measured range is 141 to 2,952 ms, and the notice is absent when the other tab's write comes more than one second after this tab's own.** A page looks again at what it wrote for one second only (`MOMENT_MS`, `app/page-writes.ts`).
+It is also absent, as section 5 said before, in a tab that was closed or left in that second.
+
+- **How likely.** The interface's own longest task measured was 0.38 s, and 1.8 s with the processor slowed six times. The reviewer could not make the silent case happen without holding the tab busy. With idle tabs, 180 unarranged trials lost
+  nothing in silence: up to 4 ms apart the replaced tab said so, 80 of 80, and from 8 ms apart the later tab was refused, 100 of 100.
+- **It is not the list of projects**, whose lock lost nothing with busy tabs; and it is no regression: before this increment every such change was lost without a word.
+
+> **The owner's decision, 2 January 2027.** The description as about 35 ms is superseded by the figures above. **Silent loss while both tabs remain open is not accepted as a limitation of a public release.** F-1 is mandatory before the
+> promotion (section 14).
 
 **No guarantee rests on Web Locks without saying so.** A project's own records never use them. The list does, and where they are missing, refused or
 never given, the page either says that nothing was changed or looks again and says what was lost.
@@ -194,18 +214,22 @@ audit (`experimental-guard.test.mjs`), which lets application code reach the exp
 
 ## 9. Not covered
 
-- **Two saves in the same few milliseconds**: section 5.
+- **Two saves at the same moment**, which lasts as long as the other tab is busy: section 5, F-1. **Mandatory before the public promotion** (section 14). *(Corrected 2 January 2027: this said "in the same few milliseconds".)*
 - **Browsers other than Chromium.** Nothing was run in Safari or Firefox. The real-device check follows. Both keep `localStorage` in their own way, so
   how late a write arrives there is not known.
 - **A tab still showing the old public interface when the new one goes live. This is open, and has to be settled for the public promotion.** It compares
   nothing and takes no lock, so it can overwrite what a new tab saved, and drop a project from the list. Within a second of its own write a new tab says so.
-  Later it finds out at its next edit, which is refused. Nothing in this increment, its corrections included, changes that.
+  Later it finds out at its next edit, which is refused. Nothing in this increment, its corrections included, changes that. *(2 January 2027: shown by the review with the present public artifact beside this one. The new tab's saved
+  journey was replaced, and **neither tab said anything** until the new tab's next edit. An old tab writes journeys, screens and an imported project's vocabulary, not compositions or approved versions, and no deployment can make it
+  reload. [The review](../stale-writes-review/REVIEW.md), section 11.)*
 - **Repository projects** through the local agent, and **view settings** (selection, panel, last view, appearance, provider), which stay
   last-writer-wins: outside the assignment. In a project another tab removed, choosing what to
   view, running checks, or approving an already final version for the other A2UI version can still leave a small record behind. None of it is shown anywhere.
 - **A restore's own wait for the list's lock** still has no limit (O-8 of A7's review). Everything else that takes the lock now lets it go within milliseconds.
 
 ## 10. Proposed correction to ONE-TAB.md
+
+*(2 January 2027: made at the closure, with the review's two additions: what of ONE-TAB.md applies before and after a deployment, and F-1. This section is the proposal as it was.)*
 
 This record does not edit it. ONE-TAB.md says, in sections 2 and 4, that approved versions are not lost or affected. **That was not so in the
 Sample.** Discarding a packaged draft wrote the page's own copy of the approved versions, and erased one that another tab had approved
@@ -273,7 +297,8 @@ the copy is the same byte for byte.
 **The integrated candidate is `953cbe94`** (tree `136a660b`): this branch with `main` at `9b24f67d` merged into it, which has H3 (pull request 210) and H4 (209), and two tests for the notice below. Only this record and its
 evidence come after it. `main` was verified first: [its own CI on `9b24f67d`](https://github.com/aestheticfunction/dspack-studio/actions/runs/53218592720) passed.
 
-**The merge was clean.** H4 has no file in common with this increment. H3 has three: `projects-home.tsx`, `journeys/workspace.tsx` and `journeys/workspace-css.ts`. In each, what this increment changes is line for line what it
+**The merge was clean.** H4 has no file in common with this increment. H3 has four: `projects-home.tsx`, `journeys/workspace.tsx`, `journeys/workspace-css.ts`, and the page spec
+`composer-a7-hosted.spec.ts`, which gained the notice's two tests. *(Corrected 2 January 2027: this said three, and named the tests apart.)* In each of the first three, what this increment changes is line for line what it
 was before the merge. Two things had to be done for H3:
 
 - **A notice corrected for H3.** With a local model chosen and the agent not running, the page said "This model runs on your machine through the local agent". Where the agent runs is known, and where the model runs is
@@ -299,5 +324,39 @@ was before the merge. Two things had to be done for H3:
 | This increment's protections in the modules, taken out one by one | 23 of 23 caught, each by its own test |
 | **The public site's artifact**, `main` at `9b24f67d` against this, in one folder | As in section 8: 24 of 30 files byte for byte, every application chunk among them; the other six differ only in what each build generates ([default-build.txt](stale-writes-evidence/integration/default-build.txt)). 30 files clean of 138 markers |
 
-**What stays as it was:** the limit of section 5, two tabs saving within the same few milliseconds, as the owner accepted it; and the requirement of section 9, a tab still showing the old public interface, which is to be settled for
-the public promotion.
+**What stayed as it was at the push:** the limit of section 5, as the owner had accepted it on 1 January and since superseded; and the requirement of section 9, a tab still showing the old public interface.
+
+## 13. Accepted, merged and closed (2 January 2027)
+
+| | |
+|---|---|
+| Accepted | The implementation, as a substantial improvement over what was there; the three corrections (section 11); the changes to existing tests (section 7); the notice made for H3 (section 12); the review's findings and evidence ([A6-DECISIONS.md](A6-DECISIONS.md), section 61) |
+| The review | `4ac83f12`: **ACCEPT for the implementation; not ready for public release** ([stale-writes-review/](../stale-writes-review/REVIEW.md)), brought in as the reviewer's commit, unmodified |
+| Candidate | `dd6ce2c6`; its tree `df088744`, which is also what CI tested and what `main` now has |
+| Merge | `ad63f44a`, pull request 211, 2 January 06:50 UTC |
+| `main`'s CI | Run [53262434820](https://github.com/aestheticfunction/dspack-studio/actions/runs/53262434820), push, attempt 1: **running when this was written** |
+| Public Composer | Redeployed by Cloudflare's build of `main`: version `2f1ac2b3`, the Worker's code unchanged, the served files the same program (25 of 29 byte for byte, the rest generated ids and local names), nothing of this increment in them, hosted AI off |
+| The pilot, Access, the gateways, and every other service, `regular-superhero` among them | Unchanged after the deployment; to be read once more after `main`'s CI |
+| Evidence | [stale-writes-closure-evidence/](stale-writes-closure-evidence/README.md) |
+
+**Every CI run of the change:**
+
+| Run | On | Result |
+|---|---|---|
+| 53082826924 | `9459ea2a` | Failed on two defects of this increment, since corrected (section 11) |
+| 53235381566 | `dd6ce2c6` | Passed, first attempt ([the log, kept by the review](../stale-writes-review/ci/)) |
+| 53262434820 | `ad63f44a`, `main` | Running when this was written |
+
+**What the merge does not do.** The redesigned interface is on `main` and not public. The pilot still serves `f64d0099`, a build from before this increment.
+
+## 14. F-1: a bounded correction to follow, before the public promotion
+
+**Not implemented and not authorized here.** It is a correction of its own. It does not reopen this increment, and it is not a redesign of storage.
+
+| | |
+|---|---|
+| **The two risks it is for** | **F-1:** a saved change replaced by a tab that was busy, in silence after one second, with both tabs open (section 5). **Old tabs:** a tab still showing the old public interface replaces newer work, in silence until the new tab's next edit (section 9) |
+| **The correction, accepted in principle** | The review's ([section 11](../stale-writes-review/REVIEW.md)). **For as long as a page is open, and not only for a second after its own write, it says at once when another tab's write to the open project's journeys, screens or compositions arrives:** that the project changed in another tab, to reload, and that a Composer tab left open from before should be reloaded too |
+| **Its bounds** | No new storage or stored format, no lock on a project's own records, no merging, no automatic reload, no separate storage for the new interface, and the public site's present artifact unchanged. The page already listens for these writes for one second |
+| **What it cannot do** | Stop an old tab, or give back what was replaced. It ends the silence, not the overwrite |
+| **In this order** | 1. The owner authorizes it. 2. It is built. 3. It is independently verified: both silent cases are said, and one tab is still never told that another changed something. 4. **The owner decides explicitly on the overwrite that remains.** 5. Only then the promotion |

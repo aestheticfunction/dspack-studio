@@ -1,0 +1,5 @@
+public Composer's version ef6579a8 against 2f1ac2b3, every field: 35 and 35
+   .id 'ef6579a8-f410-4abc-91b4-fbbf2603e12a' -> '2f1ac2b3-5c0f-4dfe-bf00-cb99fe0dcf73'
+   .metadata.created_on '2027-01-01T23:50:48.957486Z' -> '2027-01-02T06:51:59.556711Z'
+   .number 829 -> 830
+the Worker's code (etag), the same: [True]

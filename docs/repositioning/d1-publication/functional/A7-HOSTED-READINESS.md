@@ -47,6 +47,7 @@ artifact as it is.
 1. A8's verification is complete, RO-2's investigation first in it. *(29 December 2026: RO-2 has been investigated ahead of A8, and its test corrected: [A7-CORRECTIONS.md](A7-CORRECTIONS.md), section 9. Its feedback observation is A8's.)*
 2. **Coherent stale-write protection exists (SW-1).** The public site is unsupervised by definition, and SW-1's limitation was accepted only
    for one supervised tab for each project ([../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md)). Until then no unsupervised authoring on that UI.
+   *(2 January 2027: SW-1 is accepted and on `main`, `ad63f44a`. **This condition is not met yet:** F-1 and tabs still showing the old interface are mandatory before the promotion: [STALE-WRITES.md](STALE-WRITES.md), section 14.)*
 3. The local-only runner and the connected workspace stay out of the public artifact, as `check-experimental-deploy.mjs` requires.
 4. Hosted AI is off on the public Worker, and its existing checks pass unweakened.
 5. A separate product-owner authorization naming the promotion.

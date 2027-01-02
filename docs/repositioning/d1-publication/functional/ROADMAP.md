@@ -1551,4 +1551,31 @@ Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HA
 
 1 January 2027, increment 3. The redesigned interface says what is saved, sent and measured, before every press that sends, and names the agent's own Ollama address where none is saved in Settings. Words only: which model is used and where a request goes are unchanged. Record: [DISCLOSURES.md](DISCLOSURES.md).
 
-**The same day: independently reviewed (REVISE, R-1), corrected, accepted in a focused re-review, and merged as `9b24f67d`.** **`main`'s CI passed on its first attempt; closed as an implementation.** Public Composer redeployed as the same program, its interface unchanged and hosted AI off; the pilot untouched and off. **Outstanding before release: the designer's comprehension check and the `state.tsx` notice with SW-1.** The signed-in analytics check was closed on 2 January 2027: the owner verified that the pilot's page carries Cloudflare's beacon, and keeps Web Analytics on both sites ([A6-DECISIONS.md](A6-DECISIONS.md), section 60).
+**The same day: independently reviewed (REVISE, R-1), corrected, accepted in a focused re-review, and merged as `9b24f67d`.** **`main`'s CI passed on its first attempt; closed as an implementation.** Public Composer redeployed as the same program, its interface unchanged and hosted AI off; the pilot untouched and off. **Outstanding before release: the designer's comprehension check.** The `state.tsx` notice was made with SW-1 and closed on 2 January 2027 (7.80). The signed-in analytics check was closed on 2 January 2027: the owner verified that the pilot's page carries Cloudflare's beacon, and keeps Web Analytics on both sites ([A6-DECISIONS.md](A6-DECISIONS.md), section 60).
+
+### 7.80 SW-1: a tab never overwrites what another tab saved
+
+1 and 2 January 2027. In the redesigned interface a page writes a project's compositions, journeys and screens only while they are still what it last read or wrote. Otherwise it writes nothing, says that another tab changed them, and asks for a reload. Changes to the list of projects take turns. No merging, and no new storage. Record: [STALE-WRITES.md](STALE-WRITES.md).
+
+**Independently accepted, merged as `ad63f44a`, and `main`'s CI running when this was written.** Public Composer redeployed as the same program, its interface unchanged and hosted AI off; the pilot and every other service untouched. **Not ready for public release, and two things are now mandatory before it:** F-1, a saved change replaced by a busy tab, which after one second nothing says; and tabs still showing the old interface. One bounded correction is accepted in principle for both, and not authorized ([A6-DECISIONS.md](A6-DECISIONS.md), section 61).
+
+**What is left for each launch, as of 2 January 2027.** For the public one this replaces the list in 7.72. The steps were first set out in the release plan (`release/PLAN.md`, on branch `claude/intelligent-ramanujan-27ueah`, not on `main`). Each step is the owner's to authorize.
+
+| | **Public launch:** `composer.aesthetic-function.com`, the redesigned interface, hosted AI off |
+|---|---|
+| 1 | **F-1's correction**, which is also the mitigation for old tabs: authorized, built, independently verified and merged ([STALE-WRITES.md](STALE-WRITES.md), section 14) |
+| 2 | **Then the owner's explicit decision on the overwrite that remains**, old tabs included |
+| 3 | H3's comprehension check by a designer ([DISCLOSURES.md](DISCLOSURES.md), section 18) |
+| 4 | A8, on real devices: Safari on macOS, an iPhone, VoiceOver. With two tabs and the Back button in Safari, because nothing of SW-1 has run outside Chromium; and the two observations already assigned to it |
+| 5 | The promotion change itself, which nobody has prepared. It changes what the public deployment builds and serves, so it needs its own review |
+| 6 | The owner's authorization naming the promotion. Then the deployment, and its verification: the redesign served, hosted AI off, nothing local-only served, the version to go back to written down |
+
+| | **Hosted pilot launch:** `pilot.aesthetic-function.com`, the same interface, hosted AI for authorized people |
+|---|---|
+| 1 | One authorized deployment of the pilot, hosted AI off, with the comparison of before and after (N-5). It closes H1's and H4's live verification. **It also brings SW-1 to the pilot, so every Composer tab there is reloaded after it** ([PILOT-A-OPERATIONS.md](PILOT-A-OPERATIONS.md), section 7) |
+| 2 | The paid smoke test |
+| 3 | The benchmark, by stage: its harness corrections and a custodian for the key first. Then the model (D-6) and the final limits (D-8), with how long a lost count may go unseen looked at again |
+| 4 | Before participants: a new disposition of the shared build credential (P-5); the exhibit's deployment protected (P-4); H3's comprehension check; A8 to the extent the owner requires; the protocol and onboarding (A9), **with the owner's choice of [ONE-TAB.md](../pilot-a/ONE-TAB.md)'s words, section 7** |
+| 5 | Activation (D-10) |
+
+**F-1 is not a condition of the supervised pilot.** That keeps one tab for each project, a reload after the Back button, and a facilitator. Its conditions are ONE-TAB.md's, section 1.

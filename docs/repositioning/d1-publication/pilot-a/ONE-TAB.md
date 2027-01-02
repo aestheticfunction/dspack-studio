@@ -1,6 +1,9 @@
 # Pilot A: one tab for each project
 
-**A condition of the controlled, supervised Pilot A, and the words that disclose it.** The product owner deferred the correction of concurrent edits (SW-1) on 28 December 2026 and accepted the limitation temporarily, on the conditions in section 1 ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 48), and then the exception in section 3, with a fifth condition (section 49). Pilot A's protocol and onboarding are not written; they belong to A9, which has not begun. **When they are, sections 4 and 5 go into them as they stand.**
+**A condition of the controlled, supervised Pilot A, and the words that disclose it.** The product owner deferred the correction of concurrent edits (SW-1) on 28 December 2026 and accepted the limitation temporarily, on the conditions in section 1 ([../functional/A6-DECISIONS.md](../functional/A6-DECISIONS.md), section 48), and then the exception in section 3, with a fifth condition (section 49). Pilot A's protocol and onboarding are not written; they belong to A9, which has not begun. **When they are, sections 4 and 5 go into them as they stand** if the pilot then serves a build from before SW-1. **If it serves one with SW-1, section 7 applies.**
+
+> **Which Composer this describes** *(added 2 January 2027)*. Sections 2 to 5 describe Composer **before SW-1**. The pilot serves such a build today (`f64d0099`). SW-1 is on `main` since `ad63f44a`, in the redesigned interface only, and reaches the pilot at its
+> next deployment, which is not authorized ([../functional/STALE-WRITES.md](../functional/STALE-WRITES.md)). **Until then sections 4 and 5 hold as they stand. From then on some of their sentences are untrue: section 7.**
 
 ## 1. The conditions
 
@@ -23,7 +26,7 @@ A page of Composer reads a project's drafts when it opens, and at each edit stor
 
 At both A2UI versions, on disposable projects. Records: [../pilot-a-readiness-assessment/PILOT-A-READINESS-ASSESSMENT.md](../pilot-a-readiness-assessment/PILOT-A-READINESS-ASSESSMENT.md), section 5.2.
 
-**Not lost:** approved versions (an approval keeps those another tab made). A second tab that is only looked at changes no draft, and shows what it read when it opened.
+**Not lost in a project:** approved versions (an approval keeps those another tab made). **In the Sample they could be**: discarding a packaged draft in one tab erased a version approved in another, and that tab said "The approved versions are unchanged." *(Corrected 2 January 2027: this said that approved versions are not lost, without the Sample.)* A second tab that is only looked at changes no draft, and shows what it read when it opened.
 
 **The list of projects can be lost from, too.** *(Corrected 29 December 2026: this section said that it could not.)* Creating, opening, renaming,
 duplicating or removing a project writes the whole list, and takes no turn with another tab. So does loading or reloading Composer, which reopens
@@ -50,7 +53,7 @@ The exception takes a sequence no step of the Pilot asks for, and a facilitator 
 
 ## 4. For the protocol
 
-> **One tab for each project.** Composer does not protect a project that is open for editing in two tabs or windows. An edit in one silently puts back what the other saved, in compositions, journeys and screens. Approved versions are not affected. A project can also go missing from the list when two tabs change the list at the same moment.
+> **One tab for each project.** Composer does not protect a project that is open for editing in two tabs or windows. An edit in one silently puts back what the other saved, in compositions, journeys and screens. In a project, approved versions are not affected. A project can also go missing from the list when two tabs change the list at the same moment.
 >
 > - Before a session: one Composer tab, and no other window with Composer open. Reload it once.
 > - During it: work in that tab. If a second tab or window with Composer appears, close it and reload the first before anything else is changed.
@@ -70,3 +73,27 @@ The exception takes a sequence no step of the Pilot asks for, and a facilitator 
 ## 6. Before unsupervised use
 
 **Coherent stale-write protection is a requirement before unsupervised use.** It begins with an assessment, which needs its own authorization. It should cover compositions, journeys and screens together, and section 3's exception as well as two tabs. The scratch patch of the readiness assessment covers compositions only, and is not implemented.
+
+*(2 January 2027.)* **SW-1 is that protection, and covers all of these, except for two things that are mandatory before unsupervised public use:** F-1, a saved change replaced by a tab that was busy, without a word after one second while both tabs are open; and a tab
+still showing an interface from before SW-1, which compares nothing. Both: [../functional/STALE-WRITES.md](../functional/STALE-WRITES.md), section 14.
+
+## 7. Once a build with SW-1 is deployed
+
+*Added 2 January 2027, as the independent review recommended ([its section 10](../stale-writes-review/REVIEW.md)).* **The conditions of section 1 stay.** What changes is what may be said.
+
+| | Before SW-1 is deployed there | After |
+|---|---|---|
+| A change made in a tab that is out of date | Puts back what the other tab saved, silently | **Refused.** Nothing is written, and the page says that another tab changed the project and asks for a reload |
+| "Composer will not tell you" (section 5), "silently" (section 4) | True | **Untrue as it stands** |
+| "Composer will always tell you" | Untrue | **Still untrue**, until F-1 is corrected and verified. Condition 3 stands |
+| "Do not tell a participant that Composer will warn them" (section 4) | As it stands | It may refuse a change and say so. Do not promise that it always will |
+| One tab for each project; a reload after the Back button | Required | **Still required** |
+| Approved versions in the Sample | Can be erased | No longer |
+| What was typed in a tab that is refused | – | Stays on screen and is gone after the reload. Note it down first |
+| **A Composer tab opened before the deployment** | – | **It still runs the old build, and writes without the check. Every Composer tab is reloaded after the pilot is redeployed** ([PILOT-A-OPERATIONS.md](../functional/PILOT-A-OPERATIONS.md), section 7) |
+
+**Words for after it, proposed and not decided. The owner decides them before A9 writes the protocol and the onboarding.**
+
+> *For the protocol.* **One tab for each project.** A change made in a tab that is out of date is refused, and Composer asks for a reload. Note what is on screen before reloading. In rare cases a saved change can still be replaced without a message: when one tab was busy while the other saved, or when a tab was opened before Composer was last updated. Reload every Composer tab before a session.
+
+> *For the participant.* **Please keep Composer open in one tab only.** If the same project is open in two tabs or windows, Composer may refuse a change you make in one and ask you to reload; what you had just typed there is then gone. In rare cases a change you saved can still be lost without a message. If you come back to Composer with your browser's Back button, reload the page before you change anything.
