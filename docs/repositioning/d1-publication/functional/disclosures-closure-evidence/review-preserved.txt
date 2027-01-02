@@ -1,0 +1,6 @@
+checked (UTC): 2027-01-02T02:30:32Z, at 9b24f67d and in the closure branch
+docs/repositioning/d1-publication/h3-disclosures-review: the same as 659d9c30, byte for byte (32 files)
+  659d9c30 is an ancestor: the reviewer's own commit
+docs/repositioning/d1-publication/h3-disclosures-rereview: the same as 5af0e7f1, byte for byte (19 files)
+  5af0e7f1 is an ancestor: the reviewer's own commit
+disclosures-evidence, against the accepted candidate f6d9068f: unchanged

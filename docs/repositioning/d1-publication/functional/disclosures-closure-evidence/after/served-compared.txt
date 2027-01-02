@@ -1,0 +1,37 @@
+# Public Composer's served files, before the merge against after its deployment (mirrored by GET).
+main: 29 files, build id 5HmOW0aW_up66_EkPEOlK
+candidate: 29 files, build id WTZITRLXp_yaBhd9zqzwQ
+the same files, once the build id and chunk hashes are set aside: True
+  renamed: _next/static/chunks/webpack-c829d99b1564f593.js -> _next/static/chunks/webpack-ab3ce64e950b3ca6.js
+  differs: 404.html: only in the build id, render key and chunk hashes
+  differs: index.html: only in the build id, render key and chunk hashes
+  differs: index.txt: only in the build id and render key
+byte-identical: 26
+differences not explained: 0
+exit 0
+
+# What is served after, against a local default build of the accepted code.
+main: 30 files, build id 9m03RP2ET4n0DZYM0BvFP
+candidate: 29 files, build id WTZITRLXp_yaBhd9zqzwQ
+the same files, once the build id and chunk hashes are set aside: False
+  only in main: ['_next/static/chunks/app/layout-693c02f655d34e93.js', '_next/static/chunks/app/page-505a8ca3879b01b0.js', '_next/static/chunks/main-app-14f7b0750c1523c1.js']
+  only in candidate: ['_next/static/chunks/app/page-33b4a917186069df.js', '_next/static/chunks/main-app-392e6a9158150230.js']
+  differs: 404.html: IN MORE THAN GENERATED IDS AND NAMES
+  differs: index.html: IN MORE THAN GENERATED IDS AND NAMES
+  differs: index.txt: IN MORE THAN GENERATED IDS AND NAMES
+byte-identical: 24
+differences not explained: 3
+exit 1
+
+# The same comparison as it stood BEFORE the merge: main's local default build against what was then served.
+main: 30 files, build id icRt7eV1VsIg9KKcI3tkY
+candidate: 29 files, build id 5HmOW0aW_up66_EkPEOlK
+the same files, once the build id and chunk hashes are set aside: False
+  only in main: ['_next/static/chunks/app/layout-693c02f655d34e93.js', '_next/static/chunks/app/page-505a8ca3879b01b0.js', '_next/static/chunks/main-app-14f7b0750c1523c1.js']
+  only in candidate: ['_next/static/chunks/app/page-33b4a917186069df.js', '_next/static/chunks/main-app-392e6a9158150230.js']
+  differs: 404.html: IN MORE THAN GENERATED IDS AND NAMES
+  differs: index.html: IN MORE THAN GENERATED IDS AND NAMES
+  differs: index.txt: IN MORE THAN GENERATED IDS AND NAMES
+byte-identical: 24
+differences not explained: 3
+exit 1

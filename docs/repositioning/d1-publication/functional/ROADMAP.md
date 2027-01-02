@@ -1546,3 +1546,9 @@ Record: [O1-PROVISIONING.md](O1-PROVISIONING.md); credentials, [O1-CREDENTIAL-HA
 1 January 2027, increment 2. The ledger counts each session's requests and pauses generation when 1 in 10 of at least 20 was busy or refused; only the operator resumes it. A count that is lost pauses it too. Record: [REQUEST-COUNT.md](REQUEST-COUNT.md).
 
 **The same day: independently accepted, merged as `a59efe3f`, `main`'s CI passed, closed as an implementation.** Public Composer redeployed with the same code and files; the pilot untouched and off. **Outstanding: operational readiness, with the live verification at the next deployment of the pilot, which is not authorized.** Until then the tally sheet stays in use. **To be looked at again with the final model and budgets:** how long a lost count may go unseen ([A6-DECISIONS.md](A6-DECISIONS.md), section 59).
+
+### 7.79 H3: the page says what is saved, what is sent, and to whom
+
+1 January 2027, increment 3. The redesigned interface says what is saved, sent and measured, before every press that sends, and names the agent's own Ollama address where none is saved in Settings. Words only: which model is used and where a request goes are unchanged. Record: [DISCLOSURES.md](DISCLOSURES.md).
+
+**The same day: independently reviewed (REVISE, R-1), corrected, accepted in a focused re-review, and merged as `9b24f67d`.** **`main`'s CI passed on its first attempt; closed as an implementation.** Public Composer redeployed as the same program, its interface unchanged and hosted AI off; the pilot untouched and off. **Outstanding before release: the designer's comprehension check, the signed-in analytics check, and the `state.tsx` notice with SW-1** ([A6-DECISIONS.md](A6-DECISIONS.md), section 60).

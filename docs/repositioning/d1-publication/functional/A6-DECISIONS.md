@@ -1471,3 +1471,22 @@ The owner accepted the independent review `00edaae6` and authorized the merge of
 **After the merge, two small points that nobody had raised** came from Copilot's comments, and are documented, not corrected: `watch` needs a sign-in to start, and a malformed request counts as a press while generation is already paused.
 
 Record: [REQUEST-COUNT.md](REQUEST-COUNT.md), section 10.
+
+## 60. H3 accepted, merged and closed as an implementation (1 January 2027)
+
+The owner accepted H3's implementation and the focused re-review `5af0e7f1`, and authorized the merge of pull request 210 at `f6d9068f697cf1a865c9bfbfb99ea6614f4bb79c`, public Composer's usual deployment with it, and this closure.
+
+| | Decision |
+|---|---|
+| **H3** | **Implementation accepted** |
+| The first review, `659d9c30`: REVISE for R-1 | The disposition accepted; R-1 corrected and closed by the focused re-review. Both reviews are preserved as the reviewer wrote them |
+| “If the model there runs on this computer, what you send stays on it”, beside the agent's own address | **Accepted** |
+| At 320 × 720, on a first run, “Draft it” stands just past the foot (the re-review, section 6) | **Accepted as a nonblocking observation** |
+| **Outstanding before release** | **The designer's comprehension check; the owner's signed-in look at the pilot for `cloudflareinsights`; the notice in `state.tsx`, coordinated with SW-1** |
+| **Complete as an implementation** | Only after `main`'s CI has passed on its first attempt. **It passed on its first attempt, run 53218592720: H3 is complete as an implementation** |
+
+Accepted earlier the same day, as the work went: the disclosure layout, the Ollama wording, the hosted-model fallback, the additional privacy corrections, the kept-screen disclosure and the pilot-record paragraph ([DISCLOSURES.md](DISCLOSURES.md), section 11).
+
+**Not authorized:** a manual deployment; activation; paid calls; a credential change; other implementation. `regular-superhero` and what it depends on stay untouched.
+
+Record: [DISCLOSURES.md](DISCLOSURES.md), section 18.
