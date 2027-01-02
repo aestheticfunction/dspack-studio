@@ -246,6 +246,31 @@ for (const [where, baseUrl] of [["on this computer", "http://localhost:11434"], 
   });
 }
 
+// The release correction that H3 carried forward (DISCLOSURES.md, section 14), made with SW-1, which changes the same file.
+for (const [which, active, providers] of [
+  ["Ollama at another computer's address", "ollama:qwen3:30b", { ollama: { baseUrl: "http://192.168.1.20:11434", model: "qwen3:30b" }, openai: null }],
+  ["an OpenAI-compatible provider", "openai:remote-model", { ollama: null, openai: { baseUrl: "https://models.example.com/v1", model: "remote-model" } }],
+] as const) {
+  test(`H3, ${which}, with the agent not running: the notice says how the model is reached, not where it runs, and nothing is asked of anyone`, async ({ page }) => {
+    const toAgent: string[] = [];
+    await page.route(/^http:\/\/localhost:8787/, (route) => (toAgent.push(new URL(route.request().url()).pathname), route.abort("connectionrefused")));
+    const asked = await site(page, answerFor(HAIKU), { providers: { ...providers, active } });
+    await project(page);
+    await openNew(page, "screen");
+    await page.getByTestId("build-prompt").fill(EXPENSE);
+    const before = toAgent.length;
+    await page.getByTestId("build-run").click();
+    const notice = page.getByText("This model is reached through the local agent, which isn’t running.");
+    await expect(notice.first()).toBeVisible();
+    await expect(notice.first()).toContainText("Start it (pnpm --filter agent dev), or choose Hosted or Scripted in Settings.");
+    await expect(page.locator("body")).not.toContainText("runs on your machine through the local agent");
+    // No other provider stands in for the one that was chosen, and it is still the one chosen.
+    expect(asked).toEqual([]);
+    expect(toAgent.slice(before).filter((path) => path !== "/health" && path !== "/models")).toEqual([]);
+    expect(JSON.parse((await page.evaluate(() => localStorage.getItem("composer.providers.v1")))!)).toMatchObject({ active });
+  });
+}
+
 test("H3, the OpenAI-compatible key: passed to the agent and not saved in this browser, as the page says", async ({ page }) => {
   const KEY = "sk-h3-not-a-real-key";
   const toAgent: string[] = [];
@@ -695,7 +720,7 @@ test("H3: a draft with nothing to change says where Try again sends, and names n
 const REPLACED_IN_BOTH = [
   "Managed Claude through the governed AI Gateway", "Run models on your own machine", "it holds the endpoint and any key", "stores a secret",
   "stays in memory; sent only to the agent", "no API key in your browser", "nothing leaves your machine", "never in the browser",
-  "provider keys stay on your machine", "nothing is uploaded",
+  "provider keys stay on your machine", "nothing is uploaded", "This model runs on your machine through the local agent",
 ];
 const REPLACED = [...REPLACED_IN_BOTH, "Everything stays in this browser", "No account, nothing to install", "nothing to set up"];
 const NEW_WORDS = ["on its provider", "Cloudflare measures visits", "This pilot", "you have kept", "Your projects are saved in this browser"];
