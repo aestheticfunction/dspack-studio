@@ -1,0 +1,121 @@
+as it is: 47 passed (47)
+
+OUT: createDraft: its comparison
+  2 failed | 45 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > createDraft: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > createDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+
+OUT: editDraft: its comparison
+  3 failed | 44 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > editDraft: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > editDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record d
+
+OUT: discardDraftVersion: its comparison
+  3 failed | 44 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > discardDraftVersion: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > discardDraftVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record d
+
+OUT: promoteBlockDraft: its comparison
+  2 failed | 45 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > promoteBlockDraft: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > promoteBlockDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+
+OUT: approveVersion: its comparison of the drafts
+  2 failed | 45 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > approveVersion: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > approveVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+
+OUT: approveVersion: its second look at the versions
+  1 failed | 46 passed (47)
+   fails: an approval's own last check is awaited > a version another tab approves in that moment is neither dropped nor approved over: refused, and nothing is written
+
+OUT: createComposition: its comparison
+  2 failed | 45 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > createComposition: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > createComposition: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+
+OUT: storeConversion: its comparison
+  2 failed | 45 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > storeConversion: another tab edited a different draft: refused, in words, and nothing is written
+   fails: every writer of a composition, from a tab that is out of date > storeConversion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+
+OUT: the approved versions are compared too
+  1 failed | 46 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record d
+
+OUT: a removed project: compositions
+  7 failed | 40 passed (47)
+   fails: every writer of a composition, from a tab that is out of date > createDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > editDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > discardDraftVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > promoteBlockDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > approveVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   fails: every writer of a composition, from a tab that is out of date > createComposition: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+   and 1 more
+
+OUT: a removed project: journeys and screens
+  1 failed | 46 passed (47)
+   fails: journeys and screens > a project that is no longer listed: refused, though nothing stored changed; a list that cannot be read is not a removal
+
+OUT: journeys and screens: the comparison
+  2 failed | 45 passed (47)
+   fails: journeys and screens > journeys: refused once another tab wrote them, until this page reads them again; the other kind is not
+   fails: journeys and screens > screens: refused once another tab wrote them, until this page reads them again; the other kind is not
+
+OUT: a failed write is not taken for a write (compares with what is stored, not with what the page holds)
+  1 failed | 46 passed (47)
+   fails: one tab is never refused > a page whose own write of the drafts failed is not told that another tab changed them, and saves again when it can
+
+OUT: the list: its lock
+  5 failed | 42 passed (47)
+   fails: the list of projects > create: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > rename: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > duplicate: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > remove: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > a lock that is never given: said, nothing is changed, and nothing is changed later
+
+OUT: the list: the lock for an opening
+  2 failed | 45 passed (47)
+   fails: the list of projects > open: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > an opening never stands in the lock's queue, and gives way to a later one
+
+OUT: the list: the name this page shows
+  1 failed | 46 passed (47)
+   fails: the list of projects > a rename from a page that is out of date is refused: another tab's name is not replaced; the same name given twice is no conflict
+
+OUT: the list: a lock that is never given
+  1 failed | 46 passed (47)
+   fails: the list of projects > a lock that is never given: said, nothing is changed, and nothing is changed later
+
+OUT: the list: the lock kept a little after the work
+  1 failed | 46 passed (47)
+   fails: the list's lock > is let go a little after the work, while whoever asked goes on at once; any other lock is let go as it was
+
+OUT: the list: a hold of its own is not waited for
+  1 failed | 46 passed (47)
+   fails: the list of projects > a page that holds the lock writes in that same hold, and never waits for itself
+
+OUT: the list: entries it does not recognize are kept
+  6 failed | 41 passed (47)
+   fails: the list of projects > rename: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > remove: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > open: waits for a list that another tab is changing, and starts from what that tab left
+   fails: the list of projects > an opening never stands in the lock's queue, and gives way to a later one
+   fails: the list of projects > Web Locks none: every change is made, as before
+   fails: the list of projects > Web Locks refused: every change is made, as before
+
+OUT: the same moment: a lost project is said
+  1 failed | 46 passed (47)
+   fails: the list of projects > without a turn, a project lost to another tab's write of the list is said
+
+OUT: the same moment: a replaced write is said
+  3 failed | 44 passed (47)
+   fails: a write that another tab's replaced, made at the same moment > is said once, to the nearest listener that takes it; a write that stands is never said
+   fails: a write that another tab's replaced, made at the same moment > is noticed even when the browser says nothing; a change long after is another tab's own, and not said
+   fails: the list of projects > without a turn, a project lost to another tab's write of the list is said
+
+OUT: a project just made is not written again when it opens (correction 1 after CI)
+  1 failed | 46 passed (47)
+   fails: the list of projects > a project just made is opened without being written to the list again: one tab is never told that another changed it; opened later, it is

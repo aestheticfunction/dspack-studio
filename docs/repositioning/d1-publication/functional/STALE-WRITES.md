@@ -1,7 +1,7 @@
 # SW-1: a tab never overwrites what another tab saved
 
 1 January 2027. From the owner's assignment of 31 December 2026, and two decisions of 1 January 2027 (sections 5 and 7). **CI's first run on it failed, on
-two defects of this increment; both are corrected, and so is a third that checking them found, as the owner authorized the same day (section 11).** Base: `main` at `725d84a6`. Evidence: [stale-writes-evidence/](stale-writes-evidence/). What it ends: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md), whose
+two defects of this increment; both are corrected, and so is a third that checking them found, as the owner authorized the same day (section 11). Integrated on 2 January 2027 with H3 and H4; the exact candidate is in section 12.** Base: `main` at `725d84a6`, then `9b24f67d`. Evidence: [stale-writes-evidence/](stale-writes-evidence/). What it ends: [../pilot-a/ONE-TAB.md](../pilot-a/ONE-TAB.md), whose
 correction is proposed in section 10.
 
 > **The rule.** A page writes a stored record only if that record is still what this page last read or last successfully wrote. Otherwise it writes
@@ -270,15 +270,34 @@ the copy is the same byte for byte.
 
 ## 12. Integrated with H3 and H4
 
-**Waiting for H3 (pull request 210) to be accepted, merged and verified on `main`.** What is settled meanwhile:
+**The integrated candidate is `953cbe94`** (tree `136a660b`): this branch with `main` at `9b24f67d` merged into it, which has H3 (pull request 210) and H4 (209), and two tests for the notice below. Only this record and its
+evidence come after it. `main` was verified first: [its own CI on `9b24f67d`](https://github.com/aestheticfunction/dspack-studio/actions/runs/53218592720) passed.
 
-- **H4** (pull request 209, on `main` as `a59efe3f`) has no file in common with this increment.
+**The merge was clean.** H4 has no file in common with this increment. H3 has three: `projects-home.tsx`, `journeys/workspace.tsx` and `journeys/workspace-css.ts`. In each, what this increment changes is line for line what it
+was before the merge. Two things had to be done for H3:
+
 - **A notice corrected for H3.** With a local model chosen and the agent not running, the page said "This model runs on your machine through the local agent". Where the agent runs is known, and where the model runs is
   not. H3 carried this forward as a release correction, to be made here because this increment changes that file (DISCLOSURES.md, section 14), and gave the words: "This model **is reached** through the local agent, which
   isn’t running." The rest of the notice is unchanged, the public site keeps its own, and no provider behaves differently. Two tests, for Ollama at another computer's address and for an OpenAI-compatible provider, fail without
   it and pass with it; they also hold that nothing is asked of any other provider ([notice.txt](stale-writes-evidence/corrections/notice.txt)).
-- **A clash that a clean merge hid.** In a trial merge with H3 at `657c911b`, six of H3's unit tests failed: they load `state.tsx` as the redesigned interface does, and it took this increment's modules by `require` as the file loaded,
+- **A clash that a clean merge hid.** In a first trial merge with H3 at `657c911b`, six of H3's unit tests failed: they load `state.tsx` as the redesigned interface does, and it took this increment's modules by `require` as the file loaded,
   which finds no TypeScript in a unit test. H3's tests are right and unchanged. `state.tsx` now takes the modules where it uses them. An ordinary import was tried first and left some of these modules in the public site's artifact,
   so it was not kept.
 
-**The integrated candidate, and what was run on it, are added here once H3 is on `main`.**
+**What was run on it, here, before the push** ([integrated.txt](stale-writes-evidence/integration/integrated.txt)). Nothing failed:
+
+| | Result |
+|---|---|
+| **The whole redesigned page suite**, both A2UI versions | **2,445 passed, 5 skipped** (those CI always skips) |
+| of these: what H3 says and where it sends, with the notice's two tests | `composer-a7-hosted.spec.ts`, all |
+| of these: the list of projects, two tabs, the same moment, one tab, Save a copy | `composer-stale-writes*.spec.ts`, 39 at each version |
+| of these: what a confirmation asks, its focus and its keys | `composer-confirm-dialogs`, `composer-confirmations` and `composer-receipts`, all |
+| The public site's page suites: smoke, and with the local agent | 294 and 91 passed |
+| The local demonstration, and the redesigned builds against the real local agent | 97 and 18 passed; the second has H3's tests of where an Ollama request goes |
+| The exhibit's page suite; the deploy tool's rehearsal, which deploys nothing; S3 interoperability | 111 passed and 4 skipped; 4; 4 |
+| Unit tests, every package; type checks | Passed; Composer's are 2,789 |
+| This increment's protections in the modules, taken out one by one | 23 of 23 caught, each by its own test |
+| **The public site's artifact**, `main` at `9b24f67d` against this, in one folder | As in section 8: 24 of 30 files byte for byte, every application chunk among them; the other six differ only in what each build generates ([default-build.txt](stale-writes-evidence/integration/default-build.txt)). 30 files clean of 138 markers |
+
+**What stays as it was:** the limit of section 5, two tabs saving within the same few milliseconds, as the owner accepted it; and the requirement of section 9, a tab still showing the old public interface, which is to be settled for
+the public promotion.
