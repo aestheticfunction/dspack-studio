@@ -1,0 +1,6 @@
+S8, the Back button, asked which A2UI version its page is set to. Run on 2 January 2027 in a scratch copy of the merged code, in the redesigned suite's 1.0 project.
+
+As merged (the page is made by the browser's context, and the version's set-up is missed):
+  version in the session: none, so the default, 0.9.1      passes
+With the page made by the suite's own helper, newTab(context), which sets the version:
+  version in the session: 1.0                              passes

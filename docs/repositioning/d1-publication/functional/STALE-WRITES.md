@@ -347,6 +347,16 @@ was before the merge. Two things had to be done for H3:
 | 53235381566 | `dd6ce2c6` | Passed, first attempt ([the log, kept by the review](../stale-writes-review/ci/)) |
 | 53262434820 | `ad63f44a`, `main` | Running when this was written |
 
+**Raised after the merge, by Copilot's review of pull request 211.** Five comments. Each was checked against the code, and each is right. None loses saved work, and none reaches the public site's present interface. **Documented, not corrected:** no code is authorized here. They are best taken with F-1's correction, which touches the same file.
+
+| | What is so | How it was checked |
+|---|---|---|
+| **The Back button's test, S8, never ran at A2UI 1.0** | In the 1.0 suite its page misses the version's set-up and runs at 0.9.1. **So "at both A2UI versions" in sections 6 and 12 does not hold for S8.** Run at 1.0 in a scratch copy, it passes: the behaviour holds there, and the test's set-up is what is wrong | Run ([after-merge-s8-at-1.0.txt](stale-writes-closure-evidence/after-merge-s8-at-1.0.txt)) |
+| A late look can say "at the same moment" of a change made later | The second after a write is ended by a timer. In a tab that was suspended or busy it runs late, and another tab's ordinary later save is then said to have been made at the same moment (`look`, `page-writes.ts`) | Read |
+| Storage that stops being readable is taken for another tab's change | A composition's edit is then refused, which is right, in words that name another tab, which is not (`changedSince`, `authoring.ts`). Journeys and screens do not do this | Read |
+| Duplicating a project can fail without a word | If the list can be read and the project's content then cannot, nothing is made and nothing says so (`duplicate`, `project-list.ts`) | Read |
+| A finished wait keeps what it returned | For each project opened in a tab, its last loaded compositions stay in memory until the tab is closed (`afterOwn`, `page-writes.ts`) | Read |
+
 **What the merge does not do.** The redesigned interface is on `main` and not public. The pilot still serves `f64d0099`, a build from before this increment.
 
 ## 14. F-1: a bounded correction to follow, before the public promotion
@@ -357,6 +367,7 @@ was before the merge. Two things had to be done for H3:
 |---|---|
 | **The two risks it is for** | **F-1:** a saved change replaced by a tab that was busy, in silence after one second, with both tabs open (section 5). **Old tabs:** a tab still showing the old public interface replaces newer work, in silence until the new tab's next edit (section 9) |
 | **The correction, accepted in principle** | The review's ([section 11](../stale-writes-review/REVIEW.md)). **For as long as a page is open, and not only for a second after its own write, it says at once when another tab's write to the open project's journeys, screens or compositions arrives:** that the project changed in another tab, to reload, and that a Composer tab left open from before should be reloaded too |
+| **To take with it, if the owner agrees** | Copilot's five points (section 13): two of them are about the same look, or about words that wrongly name another tab |
 | **Its bounds** | No new storage or stored format, no lock on a project's own records, no merging, no automatic reload, no separate storage for the new interface, and the public site's present artifact unchanged. The page already listens for these writes for one second |
 | **What it cannot do** | Stop an old tab, or give back what was replaced. It ends the silence, not the overwrite |
 | **In this order** | 1. The owner authorizes it. 2. It is built. 3. It is independently verified: both silent cases are said, and one tab is still never told that another changed something. 4. **The owner decides explicitly on the overwrite that remains.** 5. Only then the promotion |

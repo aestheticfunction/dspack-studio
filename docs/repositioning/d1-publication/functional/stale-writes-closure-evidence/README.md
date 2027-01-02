@@ -9,4 +9,5 @@ For [../STALE-WRITES.md](../STALE-WRITES.md), section 13. Everything at Cloudfla
   - `after/public-version-before-after.txt`: the Worker's code is unchanged.
 - `main-ci/`: `main`'s run, each job's steps and log.
 - `review-preserved.txt`: the review is the reviewer's commit, byte for byte, and the implementation's evidence is as accepted.
+- `after-merge-s8-at-1.0.txt`: the Back button's test, which as merged runs at 0.9.1 in both suites, run at 1.0.
 - `tools/`: H3's closure tools, unchanged, and `snapshot.sh`, which runs them.
