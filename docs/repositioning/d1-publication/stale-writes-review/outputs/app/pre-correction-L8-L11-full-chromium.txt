@@ -1,0 +1,424 @@
+
+Running 16 tests using 2 workers
+
+  ✘   2 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:267:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press (8.4s)
+  ✘   1 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press (19.4s)
+  ✘   3 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here (21.9s)
+  ✘   5 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there (7.6s)
+  ✓   4 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:345:3 › SW-1: one tab, and the list's turn › L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change (21.0s)
+  ✘   6 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there (7.6s)
+  ✘   7 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there (8.4s)
+  ✘   8 [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there (8.8s)
+  ✘   9 [1.0] › e2e/composer-stale-writes-list.spec.ts:267:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press (7.7s)
+  ✘  10 [1.0] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press (19.0s)
+  ✘  11 [1.0] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here (22.1s)
+  ✘  13 [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there (7.6s)
+  ✓  12 [1.0] › e2e/composer-stale-writes-list.spec.ts:345:3 › SW-1: one tab, and the list's turn › L11: a journey, a screen and a composition changed in another tab while Save a copy is open: nothing downloads, it is said, and the next press has the change (21.6s)
+  ✘  14 [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there (7.8s)
+  ✘  15 [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there (8.5s)
+  ✘  16 [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there (8.5s)
+
+
+  1) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:267:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press 
+
+    Error: one tab is never told that another changed its project
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('save-changed')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - one tab is never told that another changed its project with timeout 5000ms
+      - waiting for getByTestId('save-changed')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      289 |     const download = page.waitForEvent("download", { timeout: 10_000 });
+      290 |     await page.getByTestId("save-confirm").click();
+    > 291 |     await expect(page.getByTestId("save-changed"), "one tab is never told that another changed its project").toHaveCount(0);
+          |                                                                                                              ^
+      292 |     expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
+      293 |     await expect(page.getByTestId("save-copy-dialog")).toHaveCount(0);
+      294 |     expect(await page.evaluate(() => (window as unknown as { __entry: string[] }).__entry.length), "its entry was written once, and not changed since").toBe(1);
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:291:110
+
+    Error: page.waitForEvent: Test ended.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      287 |     // Longer than an opening waits for its turn on the list, twice over: anything still to be written has been by now.
+      288 |     await page.waitForTimeout(900);
+    > 289 |     const download = page.waitForEvent("download", { timeout: 10_000 });
+          |                           ^
+      290 |     await page.getByTestId("save-confirm").click();
+      291 |     await expect(page.getByTestId("save-changed"), "one tab is never told that another changed its project").toHaveCount(0);
+      292 |     expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:289:27
+
+    Error Context: test-results/composer-stale-writes-list-7a61a--it-over-at-the-first-press-0-9-1/error-context.md
+
+  2) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press 
+
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+       at a6-3b.ts:58
+
+      56 | /** Press the dialog's own action and return the downloaded file's text and name. */
+      57 | export async function download(page: Page, action: "save-confirm" | "save-fallback-confirm" = "save-confirm") {
+    > 58 |   const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId(action).click()]);
+         |                                          ^
+      59 |   return { text: await readFile((await file.path())!, "utf8"), name: file.suggestedFilename() };
+      60 | }
+      61 |
+        at download (<scratch>/cand/e2e/a6-3b.ts:58:42)
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:325:24
+
+    Error Context: test-results/composer-stale-writes-list-0a5c1--it-over-at-the-first-press-0-9-1/error-context.md
+
+  3) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here 
+
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+       at a6-3b.ts:58
+
+      56 | /** Press the dialog's own action and return the downloaded file's text and name. */
+      57 | export async function download(page: Page, action: "save-confirm" | "save-fallback-confirm" = "save-confirm") {
+    > 58 |   const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId(action).click()]);
+         |                                          ^
+      59 |   return { text: await readFile((await file.path())!, "utf8"), name: file.suggestedFilename() };
+      60 | }
+      61 |
+        at download (<scratch>/cand/e2e/a6-3b.ts:58:42)
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:342:19
+
+    Error Context: test-results/composer-stale-writes-list-f613f--there-has-not-changed-here-0-9-1/error-context.md
+
+  4) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-24137-New-project-and-stays-there-0-9-1/error-context.md
+
+  5) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-10893-New-project-and-stays-there-0-9-1/error-context.md
+
+  6) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-12cae-New-project-and-stays-there-0-9-1/error-context.md
+
+  7) [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-366b6-New-project-and-stays-there-0-9-1/error-context.md
+
+  8) [1.0] › e2e/composer-stale-writes-list.spec.ts:267:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press 
+
+    Error: one tab is never told that another changed its project
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('save-changed')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - one tab is never told that another changed its project with timeout 5000ms
+      - waiting for getByTestId('save-changed')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      289 |     const download = page.waitForEvent("download", { timeout: 10_000 });
+      290 |     await page.getByTestId("save-confirm").click();
+    > 291 |     await expect(page.getByTestId("save-changed"), "one tab is never told that another changed its project").toHaveCount(0);
+          |                                                                                                              ^
+      292 |     expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
+      293 |     await expect(page.getByTestId("save-copy-dialog")).toHaveCount(0);
+      294 |     expect(await page.evaluate(() => (window as unknown as { __entry: string[] }).__entry.length), "its entry was written once, and not changed since").toBe(1);
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:291:110
+
+    Error: page.waitForEvent: Test ended.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+      287 |     // Longer than an opening waits for its turn on the list, twice over: anything still to be written has been by now.
+      288 |     await page.waitForTimeout(900);
+    > 289 |     const download = page.waitForEvent("download", { timeout: 10_000 });
+          |                           ^
+      290 |     await page.getByTestId("save-confirm").click();
+      291 |     await expect(page.getByTestId("save-changed"), "one tab is never told that another changed its project").toHaveCount(0);
+      292 |     expect((await download).suggestedFilename()).toMatch(/\.composerproject\.json$/);
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:289:27
+
+    Error Context: test-results/composer-stale-writes-list-7a61a--it-over-at-the-first-press-1-0/error-context.md
+
+  9) [1.0] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press 
+
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+       at a6-3b.ts:58
+
+      56 | /** Press the dialog's own action and return the downloaded file's text and name. */
+      57 | export async function download(page: Page, action: "save-confirm" | "save-fallback-confirm" = "save-confirm") {
+    > 58 |   const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId(action).click()]);
+         |                                          ^
+      59 |   return { text: await readFile((await file.path())!, "utf8"), name: file.suggestedFilename() };
+      60 | }
+      61 |
+        at download (<scratch>/cand/e2e/a6-3b.ts:58:42)
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:325:24
+
+    Error Context: test-results/composer-stale-writes-list-0a5c1--it-over-at-the-first-press-1-0/error-context.md
+
+  10) [1.0] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here 
+
+    TimeoutError: page.waitForEvent: Timeout 15000ms exceeded while waiting for event "download"
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+       at a6-3b.ts:58
+
+      56 | /** Press the dialog's own action and return the downloaded file's text and name. */
+      57 | export async function download(page: Page, action: "save-confirm" | "save-fallback-confirm" = "save-confirm") {
+    > 58 |   const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId(action).click()]);
+         |                                          ^
+      59 |   return { text: await readFile((await file.path())!, "utf8"), name: file.suggestedFilename() };
+      60 | }
+      61 |
+        at download (<scratch>/cand/e2e/a6-3b.ts:58:42)
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:342:19
+
+    Error Context: test-results/composer-stale-writes-list-f613f--there-has-not-changed-here-1-0/error-context.md
+
+  11) [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-24137-New-project-and-stays-there-1-0/error-context.md
+
+  12) [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-10893-New-project-and-stays-there-1-0/error-context.md
+
+  13) [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-12cae-New-project-and-stays-there-1-0/error-context.md
+
+  14) [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('new-project-open')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" with timeout 5000ms
+      - waiting for getByTestId('new-project-open')
+        14 × locator resolved to <button class="sh-btn sh-btn--primary" data-testid="new-project-open">…</button>
+           - unexpected value "inactive"
+
+
+      411 |         // Given time for everything late to be drawn: the focus is where it went, and was not lost with what was drawn after.
+      412 |         await page.waitForTimeout(700);
+    > 413 |         await expect(page.getByTestId("new-project-open")).toBeFocused();
+          |                                                            ^
+      414 |         await expect(page.getByTestId(`project-${id}`)).toHaveCount(0);
+      415 |       });
+      416 | });
+        at <scratch>/cand/e2e/composer-stale-writes-list.spec.ts:413:60
+
+    Error Context: test-results/composer-stale-writes-list-366b6-New-project-and-stays-there-1-0/error-context.md
+
+  14 failed
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:267:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press 
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press 
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here 
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+    [0.9.1] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:267:3 › SW-1: one tab, and the list's turn › L8: a project just made is not written to the list again behind the page, and Save a copy hands it over at the first press 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:300:3 › SW-1: one tab, and the list's turn › L10: an existing project opened right after this tab changed the list: its time of opening comes late, and Save a copy hands it over at the first press 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:330:3 › SW-1: one tab, and the list's turn › L10, in another tab: a project only opened there has not changed here 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, the only project, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Enter: removed on a page that draws late, the focus goes to New project and stays there 
+    [1.0] › e2e/composer-stale-writes-list.spec.ts:388:7 › SW-1: one tab, and the list's turn › L9, one of three, by Space: removed on a page that draws late, the focus goes to New project and stays there 
+  2 passed (2.0m)
+exit 1

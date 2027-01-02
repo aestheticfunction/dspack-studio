@@ -1,0 +1,214 @@
+/**
+ * Independent acceptance review of SW-1 (PR #211): the reviewer's own probes of "two tabs save at the same moment".
+ * Not part of the candidate. They run against the candidate's experimental artifact, in Chromium itself.
+ *
+ * N1  Nothing is arranged: two tabs, each in its own process, each fresh, rename a different journey of one project at
+ *     a chosen distance in time (0 to 100 ms). Nothing is stopped and no storage call is replaced. Every outcome is
+ *     recorded: which name is stored, and what each tab says.
+ *       refused        the later tab wrote nothing and says another tab changed it (no loss)
+ *       said           both wrote; one change is not stored, and the tab that made it says so
+ *       SILENT         both wrote; one change is not stored, and the tab that made it says nothing
+ * N2  The second tab's main thread is busy (a long task, as a slow page has) while the first tab saves, and the second
+ *     tab's own save was asked for by a real key press during it. How long the second tab is busy is chosen.
+ * N3  How long the redesigned interface's own long tasks are, while it is used, at this machine's speed and slowed six times.
+ */
+import { appendFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import { anotherTab, openJourney, said, WIDE } from "./stale-writes";
+import { fixtureProject, storedFlows } from "./v5";
+import { newComposition, settled } from "./a6-3b";
+
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-moment.jsonl";
+const note = (o: unknown) => appendFileSync(OUT, JSON.stringify(o) + "\n");
+const CHANGED = /changed in another tab or window after this page loaded/;
+const SAME = /at the same moment/;
+
+/** Types a name into the journey's name field, and presses Enter in it at the wall-clock time `at`. */
+const armed = (p: Page, name: string, at: number) =>
+  p.evaluate(
+    async ({ name, at }) => {
+      const i = document.querySelector('[data-testid="bw-journey-name"]') as HTMLInputElement;
+      i.focus();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(i, name);
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+      const now = () => performance.timeOrigin + performance.now();
+      await new Promise((r) => setTimeout(r, Math.max(0, at - now() - 6)));
+      while (now() < at); // the last milliseconds are waited out, so the press is at `at`
+      const pressed = now();
+      i.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      return pressed;
+    },
+    { name, at },
+  );
+
+async function fresh(p: Page, journey: string) {
+  await p.reload();
+  await expect(p.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+  await expect(p.getByTestId("build-frame")).toBeVisible();
+  await openJourney(p, journey);
+}
+
+test("N1: two fresh tabs rename a different journey, a chosen time apart; nothing is arranged", async ({ page, context }, info) => {
+  info.setTimeout(3_600_000);
+  const version = (info.project.metadata as { a2uiVersion?: string } | undefined)?.a2uiVersion ?? "0.9.1";
+  const id = await fixtureProject(page, "RV moment");
+  const b = await anotherTab(context);
+  const gaps = (process.env.REVIEW_GAPS ?? "0,1,2,4,8,15,30,60,100").split(",").map(Number);
+  const trials = Number(process.env.REVIEW_TRIALS ?? 20);
+  let n = 0;
+  for (const gap of gaps) {
+    for (let t = 0; t < trials; t++) {
+      n++;
+      await Promise.all([fresh(page, "flow.onboard"), fresh(b, "flow.states")]);
+      const nameA = `A ${n}`;
+      const nameB = `B ${n}`;
+      const at = Date.now() + 600;
+      const [pa, pb] = await Promise.all([armed(page, nameA, at), armed(b, nameB, at + gap)]);
+      await page.waitForTimeout(1_400); // past the second a page looks again for
+      const stored = (await storedFlows(page, id)).map((f) => f.name);
+      const [sa, sb] = [await said(page), await said(b)];
+      const has = { a: stored.includes(nameA), b: stored.includes(nameB) };
+      const tab = (s: string) => (CHANGED.test(s) ? "refused" : SAME.test(s) ? "same-moment" : s ? `other: ${s.slice(0, 80)}` : "nothing");
+      const says = { a: tab(sa), b: tab(sb) };
+      let outcome: string;
+      if (has.a && has.b) outcome = "BOTH STORED (not possible without a merge)";
+      else if (!has.a && !has.b) outcome = "NEITHER STORED";
+      else {
+        const loser = has.a ? "b" : "a";
+        outcome = says[loser] === "refused" ? "refused" : says[loser] === "same-moment" ? "said" : "SILENT";
+      }
+      note({ probe: "N1", version, gap, trial: t, pressedApartMs: +(pb - pa).toFixed(2), stored: has, says, outcome });
+    }
+  }
+});
+
+for (const busy of [300, 700, 1500, 3000]) {
+  test(`N2: the second tab is busy for ${busy} ms while the first saves, and its own save was asked for by a key press meanwhile`, async ({ page, context }, info) => {
+    info.setTimeout(600_000);
+    const version = (info.project.metadata as { a2uiVersion?: string } | undefined)?.a2uiVersion ?? "0.9.1";
+    const id = await fixtureProject(page, `RV busy ${busy}`);
+    const b = await anotherTab(context);
+    for (let t = 0; t < Number(process.env.REVIEW_BUSY_TRIALS ?? 5); t++) {
+      await Promise.all([fresh(page, "flow.onboard"), fresh(b, "flow.states")]);
+      const nameA = `A busy ${busy} ${t}`;
+      const nameB = `B busy ${busy} ${t}`;
+      // Tab B: the name is typed and not yet given. Its main thread then starts one long task.
+      await b.getByTestId("bw-journey-name").fill(nameB);
+      await b.evaluate((ms) => void setTimeout(() => { const until = performance.now() + ms; while (performance.now() < until); }, 40), busy);
+      await page.waitForTimeout(70); // tab B is inside its long task now
+      // Tab A saves, by Enter, as a person does. Tab A is idle.
+      await page.getByTestId("bw-journey-name").fill(nameA);
+      await page.getByTestId("bw-journey-name").press("Enter");
+      const storedAfterA = (await storedFlows(page, id)).map((f) => f.name).includes(nameA);
+      // A real key press in tab B, made while it is still busy; it is handled when the long task ends.
+      // Sent as raw input to the page (the field already has the focus), so it is queued while the page is busy. A press
+      // through the field's locator would first ask the page a question, and so be made only after the long task (the
+      // first run of this probe did that, and is kept: n2-first-run-press-after-the-task.jsonl).
+      const pressedAt = Date.now();
+      await b.keyboard.press("Enter");
+      const handledAfter = Date.now() - pressedAt;
+      await page.waitForTimeout(1_500);
+      const stored = (await storedFlows(page, id)).map((f) => f.name);
+      const [sa, sb] = [await said(page), await said(b)];
+      const tab = (s: string) => (CHANGED.test(s) ? "refused" : SAME.test(s) ? "same-moment" : s ? `other: ${s.slice(0, 80)}` : "nothing");
+      const has = { a: stored.includes(nameA), b: stored.includes(nameB) };
+      const outcome = has.a && !has.b ? (tab(sb) === "refused" ? "B refused (no loss)" : tab(sb) === "same-moment" ? "B's lost, said in B" : "B's LOST SILENTLY") : !has.a && has.b ? (tab(sa) === "same-moment" ? "A's lost, said in A" : tab(sa) === "refused" ? "A refused" : "A's LOST SILENTLY") : `a:${has.a} b:${has.b}`;
+      // A's next edit, if A's change was lost: what is A told then?
+      let next = "";
+      if (!has.a && has.b) {
+        await page.getByTestId("bw-journey-name").fill(`${nameA} again`);
+        await page.getByTestId("bw-journey-name").press("Enter");
+        await page.waitForTimeout(300);
+        next = tab(await said(page));
+      }
+      note({ probe: "N2", version, busyMs: busy, trial: t, aStoredBeforeBPress: storedAfterA, bPressHandledAfterMs: handledAfter, stored: has, says: { a: tab(sa), b: tab(sb) }, outcome, aNextEdit: next });
+    }
+  });
+}
+
+test("N3: the long tasks of the redesigned interface while it is used", async ({ page, context }, info) => {
+  info.setTimeout(900_000);
+  const version = (info.project.metadata as { a2uiVersion?: string } | undefined)?.a2uiVersion ?? "0.9.1";
+  await context.addInitScript(() => {
+    const w = window as unknown as { __long: number[] };
+    w.__long = [];
+    new PerformanceObserver((l) => l.getEntries().forEach((e) => w.__long.push(Math.round(e.duration)))).observe({ type: "longtask", buffered: true });
+  });
+  for (const rate of [1, 6]) {
+    const p = await context.newPage();
+    const cdp = await context.newCDPSession(p);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate });
+    const took = async (what: string, work: () => Promise<unknown>) => {
+      await p.evaluate(() => void ((window as unknown as { __long: number[] }).__long.length = 0)).catch(() => undefined);
+      await work();
+      await p.waitForTimeout(400);
+      const long = await p.evaluate(() => (window as unknown as { __long: number[] }).__long.slice());
+      note({ probe: "N3", version, cpuSlowdown: rate, during: what, longTasks: long.length, longestMs: Math.max(0, ...long), over1000ms: long.filter((d) => d >= 1000).length, sumMs: long.reduce((a, c) => a + c, 0) });
+    };
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    await fixtureProject(p, `RV long ${rate}`, WIDE);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate });
+    await took("reloading the page into the project (Build)", async () => {
+      await p.reload();
+      await expect(p.getByTestId("app-bar")).toHaveAttribute("data-settled", "true");
+      await expect(p.getByTestId("build-frame")).toBeVisible();
+    });
+    await took("opening a journey and stepping through it", async () => {
+      await openJourney(p, "flow.onboard");
+      await p.getByTestId("bw-strip").focus();
+      for (const k of ["End", "Home", "ArrowRight", "ArrowRight"]) await p.keyboard.press(k);
+    });
+    await took("making a composition (Compositions opens, its library loads, a draft is stored)", () => newComposition(p, "Long one"));
+    await took("making a second composition", async () => {
+      await p.getByTestId("gallery-open").first().click();
+      await newComposition(p, "Long two");
+    });
+    await took("running a draft's checks", async () => {
+      if (await p.getByTestId("draft-run-checks").count()) await p.getByTestId("draft-run-checks").click();
+      await settled(p);
+      await p.waitForTimeout(1500);
+    });
+    await took("going back to Build", async () => {
+      await p.getByTestId("nav-build").click();
+      await expect(p.getByTestId("build-frame")).toBeVisible();
+    });
+    await p.close();
+  }
+});
+
+/**
+ * N4  The second tab is frozen by the browser (the page lifecycle's "frozen" state, which Chromium gives a tab left in the
+ *     background), the first tab saves, and a while later the second tab is brought back and a key is pressed in it
+ *     `after` ms later. Does the returning tab see what was saved while it was frozen?
+ */
+for (const after of [0, 300]) {
+  test(`N4: the second tab is frozen while the first saves; it returns 2.5 s later and a key is pressed ${after} ms after that`, async ({ page, context }, info) => {
+    info.setTimeout(600_000);
+    const version = (info.project.metadata as { a2uiVersion?: string } | undefined)?.a2uiVersion ?? "0.9.1";
+    const id = await fixtureProject(page, `RV frozen ${after}`);
+    const b = await anotherTab(context);
+    const cdp = await context.newCDPSession(b);
+    for (let t = 0; t < 5; t++) {
+      await Promise.all([fresh(page, "flow.onboard"), fresh(b, "flow.states")]);
+      const nameA = `A frozen ${after} ${t}`;
+      const nameB = `B frozen ${after} ${t}`;
+      await b.getByTestId("bw-journey-name").fill(nameB);
+      await cdp.send("Page.setWebLifecycleState", { state: "frozen" });
+      await page.getByTestId("bw-journey-name").fill(nameA);
+      await page.getByTestId("bw-journey-name").press("Enter");
+      const aStored = (await storedFlows(page, id)).map((f) => f.name).includes(nameA);
+      await page.waitForTimeout(2_500);
+      await cdp.send("Page.setWebLifecycleState", { state: "active" });
+      if (after) await page.waitForTimeout(after);
+      await b.keyboard.press("Enter");
+      await page.waitForTimeout(1_500);
+      const stored = (await storedFlows(page, id)).map((f) => f.name);
+      const [sa, sb] = [await said(page), await said(b)];
+      const tab = (s: string) => (CHANGED.test(s) ? "refused" : SAME.test(s) ? "same-moment" : s ? `other: ${s.slice(0, 80)}` : "nothing");
+      const has = { a: stored.includes(nameA), b: stored.includes(nameB) };
+      const outcome = has.a && !has.b ? (tab(sb) === "refused" ? "B refused (no loss)" : `B's not stored; B says ${tab(sb)}`) : !has.a && has.b ? (tab(sa) === "same-moment" ? "A's lost, said in A" : "A's LOST SILENTLY") : `a:${has.a} b:${has.b}`;
+      note({ probe: "N4", version, pressAfterReturnMs: after, trial: t, aStoredWhileBFrozen: aStored, stored: has, says: { a: tab(sa), b: tab(sb) }, outcome });
+    }
+  });
+}

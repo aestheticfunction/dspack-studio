@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [0.9.1] › e2e/review-moment.spec.ts:52:1 › N1: two fresh tabs rename a different journey, a chosen time apart; nothing is arranged (12.8m)
+
+  Slow test file: [0.9.1] › e2e/review-moment.spec.ts (12.8m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (12.8m)
+exit 0

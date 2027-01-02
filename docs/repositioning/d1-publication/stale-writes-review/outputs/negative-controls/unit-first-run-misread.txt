@@ -1,0 +1,57 @@
+ 1. compositions: the comparison of what was read with what is stored (changedSince)  [experimental/workspace/authoring.ts]
+    NOT CAUGHT: 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ 2. compositions: the approved versions are compared too, not the drafts alone  [experimental/workspace/authoring.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ 3. approval: the versions are looked at once more just before the write  [experimental/workspace/authoring.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ 4. compositions: a project no longer listed is refused (removedSince)  [experimental/workspace/authoring.ts]
+    NOT CAUGHT: 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ 5. compositions: after its own write the page holds what it wrote (wroteRecord)  [experimental/workspace/authoring.ts]
+    NOT CAUGHT: 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ 6. journeys and screens: the comparison (refusal)  [app/page-writes.ts]
+    NOT CAUGHT: 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ 7. journeys and screens: a project no longer listed is refused  [app/page-writes.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ 8. journeys and screens: after its own write the page holds what it wrote (wrote)  [app/page-writes.ts]
+    NOT CAUGHT: 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ 9. the same moment: a write that was replaced is said (look)  [app/page-writes.ts]
+    NOT CAUGHT: 3 ⎯⎯⎯⎯⎯⎯⎯
+
+10. the same moment: the page looks again at the end, in case the browser said nothing  [app/page-writes.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+11. Save a copy: when a project was last opened is not compared (the third correction)  [experimental/portability/save-copy.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+12. the list: a project just made is not written again when it opens (the first correction)  [app/project-list.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+13. the list: a rename compares names  [app/project-list.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+14. the list: changes take the list's lock (inTurn)  [app/project-list.ts]
+    NOT CAUGHT: 5 ⎯⎯⎯⎯⎯⎯⎯
+
+15. the list: a lock not given in time changes nothing  [app/project-list.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+16. the list: an entry this build does not recognize is written back  [app/project-registry.ts]
+    NOT CAUGHT: 6 ⎯⎯⎯⎯⎯⎯⎯
+
+17. the list's lock is kept a little after the write (SETTLE_MS)  [app/web-locks.ts]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+18. the public build: the new modules are reached only behind the literal flag  [app/state.tsx]
+    NOT CAUGHT: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+0 of 18 caught
+the candidate as it is, after the last one was put back: exit 0; 59 passed (59)
+no file of apps/ differs from the candidate

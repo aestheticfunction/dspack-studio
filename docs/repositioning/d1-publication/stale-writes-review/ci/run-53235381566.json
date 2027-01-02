@@ -1,0 +1,35 @@
+{
+  "id": 53235381566,
+  "name": "ci",
+  "path": ".github/workflows/ci.yml",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "run_number": 693,
+  "head_branch": "claude/gifted-einstein-xidy2a",
+  "head_sha": "dd6ce2c6b3af97f4d49f9a6e45cd78f3446998b5",
+  "created_at": "2027-01-02T02:23:28Z",
+  "run_started_at": "2027-01-02T02:23:28Z",
+  "updated_at": "2027-01-02T05:11:10Z",
+  "previous_attempt_url": null,
+  "pull_requests": [
+    {
+      "number": 211,
+      "head": {
+        "ref": "claude/gifted-einstein-xidy2a",
+        "sha": "dd6ce2c6b3af97f4d49f9a6e45cd78f3446998b5"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "9b24f67d2df14bfc62ff38f0f4b27ab2866b10ff"
+      }
+    }
+  ],
+  "head_commit": {
+    "id": "dd6ce2c6b3af97f4d49f9a6e45cd78f3446998b5",
+    "tree_id": "df088744e0d77277d8ef4a0c70f0a39784895a8c",
+    "message": "docs: SW-1, the integrated candidate with H3 and H4, and everything run on it",
+    "timestamp": "2027-01-02T02:23:16Z"
+  }
+}

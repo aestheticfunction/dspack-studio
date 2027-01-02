@@ -1,0 +1,5 @@
+browser: chromium 159.0.8154.112 (/opt/pw-browsers/chromium)
+renderer processes: 4 for 3 tabs
+size    2000  hold   0 ms  busy ≤200 ms  turns 120  lost     9  (7.5%)  final seen by tabs 111/111/111  5572 ms
+size    2000  hold 125 ms  busy ≤200 ms  turns 120  lost     0  (0.0%)  final seen by tabs 120/120/120  15716 ms
+size    2000  hold 125 ms  busy ≤600 ms  turns 120  lost     0  (0.0%)  final seen by tabs 120/120/120  22962 ms

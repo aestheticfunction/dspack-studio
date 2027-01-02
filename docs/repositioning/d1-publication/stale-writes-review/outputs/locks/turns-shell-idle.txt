@@ -1,0 +1,5 @@
+browser: shell 159.0.8154.112 (/opt/pw-browsers/chromium_headless_shell)
+renderer processes: 3 for 3 tabs
+size     200  hold   0 ms  busy ≤  0 ms  turns 2100  lost     0  (0.0%)  final seen by tabs 2100/2100/2100  872 ms
+size   20000  hold   0 ms  busy ≤  0 ms  turns 2100  lost     0  (0.0%)  final seen by tabs 2100/2100/2100  1138 ms
+size  200000  hold   0 ms  busy ≤  0 ms  turns 2100  lost     0  (0.0%)  final seen by tabs 2100/2100/2100  5420 ms

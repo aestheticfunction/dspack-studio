@@ -1,0 +1,8 @@
+
+ ✓ experimental/workspace/protocol-canvas.test.ts (2 tests) 20ms
+
+ Test Files  132 passed | 1 skipped (133)
+      Tests  2789 passed | 4 skipped (2793)
+   Start at  06:13:43
+   Duration  132.31s (transform 4.51s, setup 0ms, collect 37.12s, tests 332.49s, environment 22ms, prepare 6.73s)
+

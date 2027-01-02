@@ -1,0 +1,17 @@
+// Independent acceptance review of SW-1 (PR #211): the reviewer's own runner configuration. Not part of the candidate.
+// Every test runs in Chromium itself ("channel: chromium", the new headless mode), not the headless shell.
+import { defineConfig } from "@playwright/test";
+const PORT = Number(process.env.REVIEW_PORT ?? 3415);
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 180_000,
+  retries: 0,
+  expect: { timeout: Number(process.env.REVIEW_EXPECT ?? 5000) },
+  workers: Number(process.env.REVIEW_WORKERS ?? 1),
+  reporter: [["list"]],
+  use: { baseURL: `http://localhost:${PORT}`, channel: "chromium", contextOptions: { reducedMotion: "reduce" } },
+  projects: [
+    { name: "0.9.1", testMatch: process.env.REVIEW_MATCH ? [process.env.REVIEW_MATCH] : ["review-*.spec.ts"] },
+    { name: "1.0", metadata: { a2uiVersion: "1.0" }, testMatch: process.env.REVIEW_MATCH ? [process.env.REVIEW_MATCH] : ["review-*.spec.ts"] },
+  ],
+});
