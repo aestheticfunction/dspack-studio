@@ -1,0 +1,22 @@
+{"probe":"N3","version":"0.9.1","cpuSlowdown":1,"during":"reloading the page into the project (Build)","longTasks":2,"longestMs":377,"over1000ms":0,"sumMs":442}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":1,"during":"opening a journey and stepping through it","longTasks":0,"longestMs":0,"over1000ms":0,"sumMs":0}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":1,"during":"making a composition (Compositions opens, its library loads, a draft is stored)","longTasks":2,"longestMs":155,"over1000ms":0,"sumMs":219}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":1,"during":"making a second composition","longTasks":0,"longestMs":0,"over1000ms":0,"sumMs":0}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":1,"during":"running a draft's checks","longTasks":0,"longestMs":0,"over1000ms":0,"sumMs":0}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":1,"during":"going back to Build","longTasks":0,"longestMs":0,"over1000ms":0,"sumMs":0}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":6,"during":"reloading the page into the project (Build)","longTasks":10,"longestMs":1516,"over1000ms":1,"sumMs":3124}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":6,"during":"opening a journey and stepping through it","longTasks":8,"longestMs":282,"over1000ms":0,"sumMs":1067}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":6,"during":"making a composition (Compositions opens, its library loads, a draft is stored)","longTasks":6,"longestMs":1839,"over1000ms":1,"sumMs":2869}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":6,"during":"making a second composition","longTasks":3,"longestMs":386,"over1000ms":0,"sumMs":584}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":6,"during":"running a draft's checks","longTasks":0,"longestMs":0,"over1000ms":0,"sumMs":0}
+{"probe":"N3","version":"0.9.1","cpuSlowdown":6,"during":"going back to Build","longTasks":2,"longestMs":279,"over1000ms":0,"sumMs":343}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":0,"trial":0,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":0,"trial":1,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":0,"trial":2,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":0,"trial":3,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":0,"trial":4,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":300,"trial":0,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":300,"trial":1,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":300,"trial":2,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":300,"trial":3,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}
+{"probe":"N4","version":"0.9.1","pressAfterReturnMs":300,"trial":4,"aStoredWhileBFrozen":true,"stored":{"a":true,"b":false},"says":{"a":"nothing","b":"refused"},"outcome":"B refused (no loss)"}

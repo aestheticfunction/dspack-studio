@@ -1,0 +1,10 @@
+browser: chromium 159.0.8154.112
+A idle reader  size    200  n 400/400  median 0.6 ms  p95 0.8  p99 1.0  max 1.1
+A idle reader  size   2000  n 400/400  median 0.6 ms  p95 0.8  p99 0.9  max 3.9
+A idle reader  size  20000  n 400/400  median 0.7 ms  p95 0.9  p99 1.2  max 1.3
+A idle reader  size 100000  n 150/150  median 1.3 ms  p95 1.6  p99 1.8  max 1.9
+A idle reader  size 500000  n 150/150  median 5.3 ms  p95 5.9  p99 6.4  max 6.6
+B reader busy   50 ms, write made ~20 ms into it: read the OLD value in  microtask 12/12  timer 10/12  message 10/12  mouse press 12/12
+B reader busy  200 ms, write made ~20 ms into it: read the OLD value in  microtask 12/12  timer 8/12  message 8/12  mouse press 12/12
+B reader busy 1000 ms, write made ~20 ms into it: read the OLD value in  microtask 12/12  timer 7/12  message 7/12  mouse press 12/12
+B reader busy 2500 ms, write made ~20 ms into it: read the OLD value in  microtask 12/12  timer 8/12  message 8/12  mouse press 12/12

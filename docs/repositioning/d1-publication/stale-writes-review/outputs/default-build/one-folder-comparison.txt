@@ -1,0 +1,42 @@
+main 9b24f67d: 30 files; candidate dd6ce2c6: 30 files; built one after the other in one folder
+identical, name and content: 24
+  = 8f02a21512da17b2  _next/static/chunks/306-9f4e5b9dbc23e6f8.js
+  = 8a4aa25e4398c4c6  _next/static/chunks/558.6261322919690236.js
+  = ad39cefb67f424e4  _next/static/chunks/690246ab.f7be032e2720f66b.js
+  = 1501844d98814bc1  _next/static/chunks/923.fcda34a89fe1c446.js
+  = 1d05d5a8f5995f88  _next/static/chunks/app/_not-found/page-c0aee90d7dad2bcc.js
+  = abfea46f2ab570e0  _next/static/chunks/app/layout-e9a9e66077383ded.js
+  = d54db62d789a0641  _next/static/chunks/app/page-48b64da2ac66d2b3.js
+  = 19e417ed8e7b1fad  _next/static/chunks/c76334c5.bc46fd541d8533cf.js
+  = fc0c9e4306d84064  _next/static/chunks/fa638812-86c14648ca955a2a.js
+  = 60e192e7183a1290  _next/static/chunks/framework-9e1f9d888983ce30.js
+  = 20a27892b45eed6c  _next/static/chunks/main-app-26dff1f00e5a4fff.js
+  = 6ad3fbf458512633  _next/static/chunks/main-ba22ddacde7fbf9d.js
+  = 9bbb17d051f0d32e  _next/static/chunks/pages/_app-67b8b9613dfbf6b7.js
+  = 0d294ac8b4778346  _next/static/chunks/pages/_error-6db8525219b864ad.js
+  = 0973c1d64c88adc8  _next/static/chunks/polyfills-42372ed130431b0a.js
+  = 1907010b95d98aa8  _next/static/css/187a16d83569bf31.css
+  = d3b5dfe082038ee7  _next/static/css/31d4f04958e0faa5.css
+  = 333690f5e6c88951  _next/static/css/bd69822ffaa2e6c5.css
+  = 056e4e2459f57a00  _next/static/media/26d4368bf94c0ec4.p.woff2
+  = b5298a57a4f1058d  _next/static/media/295ddeef6cfadcce.p.woff2
+  = a76f53ca6612e7b3  _next/static/media/98e207f02528a563.p.woff2
+  = c36f509c0a8f9f85  _next/static/media/d3ebbfd689654d3a.p.woff2
+  = ad4580d8cb4b5f62  _next/static/media/db96af6b531dc71f.p.woff2
+  = b249869fc8fb37ef  _next/static/media/dd843ebd3ff03195.p.woff2
+identical content under another name: 2
+  ~ _next/static/9vV8TYej6KQWbGFW8pCKE/_buildManifest.js  ->  _next/static/NzF_5fN9PaZcc1x9ZOYGu/_buildManifest.js
+  ~ _next/static/9vV8TYej6KQWbGFW8pCKE/_ssgManifest.js  ->  _next/static/NzF_5fN9PaZcc1x9ZOYGu/_ssgManifest.js
+different: main ['404.html', '_next/static/chunks/webpack-ab3ce64e950b3ca6.js', 'index.html', 'index.txt']
+different: candidate ['404.html', '_next/static/chunks/webpack-268017ad6db92611.js', 'index.html', 'index.txt']
+
+what differs in the four files that are not identical:
+ webpack loader: lengths 3587 3587 ; tokens 2171 2171
+  token-for-token substitutions: [('d', 's'), ('s', 'd')]
+  every one-letter name maps to one name throughout: False
+ index.html: besides the build id and the loader's name, 1 runs differ: [('ZnarR7huyWbDRpwr82DQ5', 'rIjmsL2gw6di0xiyJwhqn')]
+ 404.html: besides the build id and the loader's name, 1 runs differ: [('bf9tiAKHECBKdlMDn6qRA', '1lADpXSAyIKKRcaxW4CaP')]
+ index.txt: besides the build id and the loader's name, 1 runs differ: [('ZnarR7huyWbDRpwr82DQ5', 'rIjmsL2gw6di0xiyJwhqn')]
+ webpack loader: differing characters: 8 between offsets 1794 and 2314
+  main     : gName("script"),f=0;f<c.length;f++){var s=c[f];if(s.getAttribute("src")==o||s.getAttribute("data-webpack")==t+a){u=s;break}}u||(l=!0,(u=document.createElement("script")).charset="utf-8",u.timeout=120,r.nc&&u.setAttribute("nonce",r.nc),u.setAttribute("data-webpack",t+a),u.src=r.tu(o)),e[o]=[n];var d=(t,r)=>{u.onerror=u.onload=null,clearTimeout(p);var n=e[o];if(delete e[o],u.parentNode&&u.parentNode.removeChild(u),n&&n.forEach(e=>e(r)),t)return t(r)},p=setTimeout(d.bind(null,void 0,{type:"timeout",target:u}),12e4);u.onerror=d.bind(null,u.onerror),u.onload=d.bind(null,u.onload),l&&document.head.a
+  candidate: gName("script"),f=0;f<c.length;f++){var d=c[f];if(d.getAttribute("src")==o||d.getAttribute("data-webpack")==t+a){u=d;break}}u||(l=!0,(u=document.createElement("script")).charset="utf-8",u.timeout=120,r.nc&&u.setAttribute("nonce",r.nc),u.setAttribute("data-webpack",t+a),u.src=r.tu(o)),e[o]=[n];var s=(t,r)=>{u.onerror=u.onload=null,clearTimeout(p);var n=e[o];if(delete e[o],u.parentNode&&u.parentNode.removeChild(u),n&&n.forEach(e=>e(r)),t)return t(r)},p=setTimeout(s.bind(null,void 0,{type:"timeout",target:u}),12e4);u.onerror=s.bind(null,u.onerror),u.onload=s.bind(null,u.onload),l&&document.head.a

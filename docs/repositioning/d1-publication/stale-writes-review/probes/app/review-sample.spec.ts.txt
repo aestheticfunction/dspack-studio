@@ -1,0 +1,41 @@
+/**
+ * Independent acceptance review of SW-1 (PR #211): what ONE-TAB.md's sentence "approved versions are not affected" was
+ * worth in the Sample. The steps are those of the candidate's S6; what is recorded here is the stored record of approved
+ * versions before and after the other tab discards a packaged draft, and what that tab says. Run against main's
+ * redesigned artifact and against the candidate's.
+ */
+import { appendFileSync } from "node:fs";
+import { expect, test } from "./a2ui-version";
+import { caughtUp, newTab, said, sampleWork, WORKSPACE } from "./stale-writes";
+import { sample } from "./confirmations";
+import { chooseVersion, confirmApproval, createDraft, openVersionMenu } from "./workspace";
+
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-sample.jsonl";
+const approved = async (p: import("@playwright/test").Page) => JSON.parse((await sampleWork(p)).versions ?? '{"data":{"approved":[]}}').data.approved.map((c: { id: string; version: number }) => `${c.id}@${c.version}`) as string[];
+
+test("the Sample: a version approved in tab A, then a packaged draft discarded in tab B, which loaded before", async ({ page, context }, info) => {
+  info.setTimeout(240_000);
+  await sample(page, "1440x900");
+  const b = await newTab(context);
+  await sample(b, "1440x900");
+  if ((await b.getByTestId("composition-library").getAttribute("data-library")) !== "open") await b.getByTestId("toggle-library").click();
+  await b.getByTestId("library-item-estimate-review").click();
+  await expect(b.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+  await chooseVersion(page, 1);
+  const made = await createDraft(page);
+  await expect(page.getByTestId("draft-run-checks").or(page.getByTestId("draft-approve")).first()).toBeVisible();
+  if (await page.getByTestId("draft-run-checks").count()) await page.getByTestId("draft-run-checks").click();
+  await expect(page.getByTestId("draft-approve")).toBeVisible({ timeout: 60_000 });
+  await page.getByTestId("draft-approve").click();
+  await confirmApproval(page);
+  await expect.poll(() => approved(page)).toEqual([`hotel-results@${made}`]);
+  const before = await approved(page);
+  await caughtUp(page, b, `${WORKSPACE}versions`);
+  await openVersionMenu(b);
+  await b.getByTestId("version-discard").click();
+  await b.getByTestId("discard-confirm-button").click();
+  await expect(b.getByTestId("discard-confirm")).toHaveCount(0);
+  await b.waitForTimeout(1_500);
+  const after = await approved(page);
+  appendFileSync(OUT, JSON.stringify({ build: process.env.REVIEW_BUILD, a2ui: (info.project.metadata as { a2uiVersion?: string } | undefined)?.a2uiVersion ?? "0.9.1", approvedInTabA: before, storedAfterTabBDiscarded: after, tabAsApprovalErased: before.some((v) => !after.includes(v)), tabBSays: (await said(b)).slice(0, 240) }) + "\n");
+});

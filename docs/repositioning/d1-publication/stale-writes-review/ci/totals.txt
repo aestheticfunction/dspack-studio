@@ -1,0 +1,69 @@
+CI run 53235381566, job 164858022314 (test): read from GitHub on 2 January 2027 by the reviewer; the whole log is beside this file.
+
+What was checked out:
+HEAD is now at e924d41 Merge dd6ce2c6b3af97f4d49f9a6e45cd78f3446998b5 into 9b24f67d2df14bfc62ff38f0f4b27ab2866b10ff
+
+Unit tests (vitest's closing lines):
+packages/a2ui-versions test:       Tests  2 passed (2)
+packages/contracts test:       Tests  2 passed (2)
+packages/agui-bridge test:       Tests  10 passed (10)
+packages/a2ui-ingest test:       Tests  24 passed (24)
+packages/composer-core test:       Tests  1104 passed (1104)
+packages/replay test:       Tests  25 passed (25)
+packages/wireframe-renderers test:       Tests  11 passed (11)
+packages/shadcn-renderers test:       Tests  107 passed (107)
+packages/worker-runtime test:       Tests  19 passed (19)
+packages/block-bench test:       Tests  422 passed (422)
+apps/authority test:       Tests  421 passed | 3 skipped (424)
+packages/scenarios test:       Tests  5 passed (5)
+packages/shadcn-form-renderers test:       Tests  37 passed (37)
+apps/composer-runner test:       Tests  35 passed (35)
+apps/web test:       Tests  6 passed (6)
+apps/agent test:       Tests  66 passed (66)
+apps/composer test:       Tests  2789 passed | 4 skipped (2793)
+Tests  4 passed (4)
+Tests  4 passed (4)
+
+Page tests (Playwright's own counts, in the order of the steps):
+Running 115 tests using 1 worker
+  4 skipped
+  111 passed (1.9m)
+Running 294 tests using 2 workers
+  294 passed (12.8m)
+Running 91 tests using 1 worker
+  91 passed (3.2m)
+Running 2450 tests using 2 workers
+  5 skipped
+  2445 passed (2.1h)
+Running 97 tests using 1 worker
+  97 passed (8.3m)
+Running 18 tests using 1 worker
+  18 passed (1.8m)
+
+Lines with 'failed', 'flaky', 'did not run' or 'retry #' among Playwright's counts: 0
+
+Steps run (the workflow's commands):
+Run actions/checkout@v4
+Run pnpm/action-setup@v4
+Run actions/setup-node@v4
+Run pnpm install --frozen-lockfile
+Run pnpm --filter @dspack-studio/contracts build:catalogs
+Run pnpm --filter @dspack-studio/contracts check:sync
+Run pnpm --filter @dspack-studio/contracts drift-check
+Run pnpm test
+Run PILOT_DEPLOY_RUN=1 pnpm --filter composer exec vitest run lib/pilot-deploy-run.test.mjs
+Run pnpm -r typecheck
+Run pnpm --filter web build
+Run actions/cache@v4
+Run pnpm exec playwright install --with-deps chromium
+Run S3_INTEROP=1 pnpm --filter authority test test/s3-interop.test.ts
+Run pnpm exec playwright test
+Run pnpm --filter composer build
+Run pnpm exec playwright test --config playwright.composer-smoke.config.ts
+Run pnpm exec playwright test --config playwright.composer-agent.config.ts
+Run pnpm --filter composer build:experimental
+Run pnpm exec playwright test --config playwright.composer-experimental.config.ts
+Run pnpm --filter composer build:local
+Run node apps/composer/scripts/check-experimental-deploy.mjs --local-artifact
+Run pnpm exec playwright test --config playwright.composer-local.config.ts
+Run pnpm exec playwright test --config playwright.composer-agent-experimental.config.ts

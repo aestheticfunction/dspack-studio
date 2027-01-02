@@ -1,0 +1,65 @@
+/**
+ * Independent acceptance review of SW-1 (PR #211): the reviewer's own probe. Not part of the candidate.
+ *
+ * In the Sample, tab A approves a draft while tab B, at that same moment, discards a packaged draft. B's write of the
+ * approved versions is held between B's decision to write and the write (the candidate's own `stoppable` arrangement,
+ * e2e/stale-writes.ts), A's approval is stored meanwhile, and B's write is let go as soon as A's is stored, while A's
+ * approval is still finishing. B's copy of the approved versions then replaces the record, without A's approval.
+ * The question: what does tab A, whose approval is no longer stored, end up saying?
+ */
+import { appendFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import { atTheSameMoment, newTab, said, sampleWork, stoppable, WORKSPACE } from "./stale-writes";
+import { sample } from "./confirmations";
+import { chooseVersion, createDraft, openVersionMenu } from "./workspace";
+
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-approve.jsonl";
+const approved = async (p: Page) => JSON.parse((await sampleWork(p)).versions ?? '{"data":{"approved":[]}}').data.approved.map((c: { id: string; version: number }) => `${c.id}@${c.version}`) as string[];
+
+for (const wait of ["as soon as A's approval is stored", "once A's approval has finished"] as const) {
+  test(`the Sample: A approves while B discards a packaged draft; B's write is let go ${wait}`, async ({ page, context }, info) => {
+    info.setTimeout(240_000);
+    await stoppable(context);
+    await sample(page, "1440x900");
+    await chooseVersion(page, 1);
+    const made = await createDraft(page);
+    await expect(page.getByTestId("draft-run-checks").or(page.getByTestId("draft-approve")).first()).toBeVisible();
+    if (await page.getByTestId("draft-run-checks").count()) await page.getByTestId("draft-run-checks").click();
+    await expect(page.getByTestId("draft-approve")).toBeVisible({ timeout: 60_000 });
+    // Tab B loads now, so it is not out of date: it has read the draft tab A made.
+    const b = await newTab(context);
+    await sample(b, "1440x900");
+    if ((await b.getByTestId("composition-library").getAttribute("data-library")) !== "open") await b.getByTestId("toggle-library").click();
+    await b.getByTestId("library-item-estimate-review").click();
+    await expect(b.getByTestId("version-status")).toHaveAttribute("data-standing", "draft");
+    await openVersionMenu(b);
+    await b.getByTestId("version-discard").click();
+    await expect(b.getByTestId("discard-confirm-button")).toBeVisible();
+    await atTheSameMoment(b, `${WORKSPACE}versions`, () => b.getByTestId("discard-confirm-button").click(), async () => {
+      await page.getByTestId("draft-approve").click();
+      await expect(page.getByTestId("approve-confirm")).toBeVisible();
+      await page.getByTestId("approve-confirm-button").click();
+      await expect.poll(() => approved(page), { intervals: [2] }).toEqual([`hotel-results@${made}`]);
+      if (wait.startsWith("once")) {
+        await expect(page.getByTestId("approve-confirm")).toBeHidden();
+        await expect.poll(() => said(page)).toMatch(/Approved on this device/);
+      }
+    });
+    await page.waitForTimeout(2_000);
+    const now = await approved(page);
+    const a = await said(page);
+    appendFileSync(OUT, JSON.stringify({
+      a2ui: (info.project.metadata as { a2uiVersion?: string } | undefined)?.a2uiVersion ?? "0.9.1",
+      bsWriteLetGo: wait,
+      approvedByA: `hotel-results@${made}`,
+      storedNow: now,
+      asApprovalStillStored: now.includes(`hotel-results@${made}`),
+      tabASays: a.slice(0, 300),
+      tabASaysItMayNotBeKept: /at the same moment/.test(a),
+      tabAStillSaysApproved: /Approved on this device/.test(a),
+      tabAStatus: await page.getByTestId("version-status").getAttribute("data-standing").catch(() => null),
+      tabBSays: (await said(b)).slice(0, 200),
+    }) + "\n");
+  });
+}

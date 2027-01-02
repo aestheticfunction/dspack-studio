@@ -1,0 +1,17 @@
+N1: two fresh tabs, each in its own process, rename a different journey of one project; nothing is arranged.
+Candidate dd6ce2c6, redesigned artifact, Chromium 159.0.8154.112 (not the headless shell), A2UI 0.9.1. 180 trials.
+gap ms   trials  pressed apart (ms)     refused   said   SILENT   which change is stored
+0        20      0.0 to 0.1             0         20     0        {"second tab's": 4, "first tab's": 16} 
+1        20      0.9 to 1.6             0         20     0        {"second tab's": 20} 
+2        20      1.9 to 2.0             0         20     0        {"second tab's": 20} 
+4        20      3.9 to 4.0             0         20     0        {"second tab's": 20} 
+8        20      7.9 to 8.1             20        0      0        {"first tab's": 20} 
+15       20      14.9 to 15.1           20        0      0        {"first tab's": 20} 
+30       20      29.9 to 30.1           20        0      0        {"first tab's": 20} 
+60       20      59.9 to 60.1           20        0      0        {"first tab's": 20} 
+100      20      99.9 to 100.1          20        0      0        {"first tab's": 20} 
+all: {'said': 80, 'refused': 100}
+Note: each tab waits out the last 6 ms before its press without yielding, so that the press is on time. A second tab
+whose press is less than 6 ms after the first is therefore already busy when the first tab's write arrives, and cannot
+take it in. The gaps of 1 to 4 ms show that; they do not show how long a write takes to arrive (lag.mjs does: median
+0.4 to 1.4 ms up to 100,000 characters).

@@ -1,0 +1,108 @@
+/**
+ * Independent acceptance review of SW-1 (PR #211): the reviewer's own probe of the rollout risk.
+ * Not part of the candidate.
+ *
+ * One browser, one origin, one localStorage. Tab NEW shows the candidate's redesigned interface. Tab OLD shows the
+ * public site's PRESENT interface: main's default artifact at 9b24f67d (its files are served to that tab only, from
+ * the same origin), as a tab would that was opened before the promotion and never reloaded.
+ *
+ * O1  NEW saves a journey; OLD, which loaded before that, then saves another journey. What is stored, what does OLD say,
+ *     what does NEW say then, and at its next edit?
+ * O2  The other way: OLD saves; NEW, which loaded before that, edits. (NEW is refused: the candidate's own rule.)
+ * O3  OLD makes a project and opens one while NEW's projects exist: is any entry dropped from the list?
+ */
+import { appendFileSync } from "node:fs";
+import type { BrowserContext, Page } from "@playwright/test";
+import { expect, test } from "./a2ui-version";
+import { openJourney, said, WIDE } from "./stale-writes";
+import { fixtureProject, storedFlows } from "./v5";
+
+const OUT = process.env.REVIEW_OUT ?? "/tmp/review-old.jsonl";
+const OLD_FILES = process.env.REVIEW_OLD_FILES ?? "http://localhost:3418";
+const note = (o: unknown) => appendFileSync(OUT, JSON.stringify(o) + "\n");
+
+/** A tab of the same origin that is given the old interface's files. */
+async function oldTab(context: BrowserContext, baseURL: string): Promise<Page> {
+  const old = await context.newPage();
+  await old.setViewportSize(WIDE);
+  await old.route("**/*", async (route) => {
+    const u = new URL(route.request().url());
+    if (u.origin !== new URL(baseURL).origin) return route.continue();
+    if (u.pathname.startsWith("/api/")) return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) });
+    const r = await route.fetch({ url: `${OLD_FILES}${u.pathname}${u.search}` });
+    return route.fulfill({ response: r });
+  });
+  await old.goto("/");
+  return old;
+}
+const listNow = (p: Page) => p.evaluate(() => (JSON.parse(localStorage.getItem("composer.projects.v1") ?? "[]") as Array<{ id: string; name: string }>).map((e) => e.name));
+
+test("O1 to O3: a tab still showing the present public interface, beside a tab of the redesigned one", async ({ page, context, baseURL }, info) => {
+  info.setTimeout(300_000);
+  const id = await fixtureProject(page, "RV old tab");
+  const before = await storedFlows(page, id);
+  const old = await oldTab(context, baseURL!);
+  // The old interface opens the last project by itself; its journeys are under Preview.
+  await old.getByTestId("nav-preview").click();
+  await expect(old.getByTestId("preview-flows")).toBeVisible({ timeout: 30_000 });
+  const oldIsOld = await old.evaluate(() => !document.querySelector('[data-testid="bw-toggle-list"]') && !!document.querySelector('[data-testid="preview-flows"]'));
+  note({ probe: "O0", oldTabShowsThePresentPublicInterface: oldIsOld, journeysStored: before.map((f) => f.name) });
+
+  // O1
+  await openJourney(page, "flow.onboard");
+  await page.getByTestId("bw-journey-name").fill("Renamed in the NEW interface");
+  await page.getByTestId("bw-journey-name").press("Enter");
+  await expect.poll(async () => (await storedFlows(page, id)).map((f) => f.name)).toContain("Renamed in the NEW interface");
+  await page.waitForTimeout(2_000); // well past the second NEW looks again for
+  await old.getByTestId("flow-flow.states").click(); // the old interface shows one journey at a time
+  await old.getByTestId("flow-edit-flow.states").click();
+  await old.getByTestId("flow-name").fill("Renamed in the OLD interface");
+  await old.getByTestId("flow-save").click();
+  await expect.poll(async () => (await storedFlows(page, id)).map((f) => f.name)).toContain("Renamed in the OLD interface");
+  const after = (await storedFlows(page, id)).map((f) => f.name);
+  await page.waitForTimeout(1_500);
+  const oldSays = (await old.locator('[data-testid="notice"], [role="alert"], [role="status"]').allInnerTexts()).join(" | ").replace(/\s+/g, " ").slice(0, 200);
+  const newSaysAtOnce = await said(page);
+  const newShows = await page.getByTestId("bw-journey-name").inputValue();
+  await page.getByTestId("bw-journey-name").fill("Renamed again in the NEW interface");
+  await page.getByTestId("bw-journey-name").press("Enter");
+  await page.waitForTimeout(400);
+  const newSaysAtNextEdit = await said(page);
+  note({
+    probe: "O1",
+    storedAfterOldSaved: after,
+    newTabsSavedRenameIsStillStored: after.includes("Renamed in the NEW interface"),
+    oldTabSays: oldSays,
+    newTabSaysWhenOldOverwrote: newSaysAtOnce || "nothing",
+    newTabStillShows: newShows,
+    newTabSaysAtItsNextEdit: newSaysAtNextEdit.slice(0, 220),
+    storedAfterNewTabsNextEdit: (await storedFlows(page, id)).map((f) => f.name),
+  });
+
+  // O2: both fresh; OLD saves; NEW (out of date) edits.
+  await page.reload();
+  await expect(page.getByTestId("build-frame")).toBeVisible();
+  await openJourney(page, "flow.onboard");
+  await old.reload();
+  await old.getByTestId("nav-preview").click();
+  await expect(old.getByTestId("preview-flows")).toBeVisible({ timeout: 30_000 });
+  await old.getByTestId("flow-flow.states").click(); // the old interface shows one journey at a time
+  await old.getByTestId("flow-edit-flow.states").click();
+  await old.getByTestId("flow-name").fill("OLD saved first");
+  await old.getByTestId("flow-save").click();
+  await expect.poll(async () => (await storedFlows(page, id)).map((f) => f.name)).toContain("OLD saved first");
+  await page.getByTestId("bw-journey-name").fill("NEW, out of date");
+  await page.getByTestId("bw-journey-name").press("Enter");
+  await page.waitForTimeout(400);
+  const stored2 = (await storedFlows(page, id)).map((f) => f.name);
+  note({ probe: "O2", newTabSays: (await said(page)).slice(0, 220), oldTabsWorkKept: stored2.includes("OLD saved first"), newTabsEditStored: stored2.includes("NEW, out of date") });
+
+  // O3: the list. NEW makes a second project; OLD (whose page loaded before) makes one and opens one.
+  const listBefore = await listNow(page);
+  await old.getByTestId("nav-projects").click();
+  await old.getByTestId("new-project-name").fill("Made in the OLD interface");
+  await old.getByTestId("new-source-shadcn").click();
+  await old.getByTestId("new-project-create").click();
+  await old.waitForTimeout(800);
+  note({ probe: "O3", listBefore, listAfterOldMadeAProject: await listNow(page) });
+});

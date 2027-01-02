@@ -1,0 +1,102 @@
+ 1. compositions: the comparison of what was read with what is stored (changedSince)  [experimental/workspace/authoring.ts]
+    CAUGHT: 8 failed | 51 passed (59)
+      x every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record d
+      x every writer of a composition, from a tab that is out of date > approveVersion: another tab edited a different draft: refused, in words, and nothing is written
+      x every writer of a composition, from a tab that is out of date > createComposition: another tab edited a different draft: refused, in words, and nothing is written
+      x every writer of a composition, from a tab that is out of date > createDraft: another tab edited a different draft: refused, in words, and nothing is written
+      x every writer of a composition, from a tab that is out of date > discardDraftVersion: another tab edited a different draft: refused, in words, and nothing is written
+      x every writer of a composition, from a tab that is out of date > editDraft: another tab edited a different draft: refused, in words, and nothing is written
+      … and 2 more
+
+ 2. compositions: the approved versions are compared too, not the drafts alone  [experimental/workspace/authoring.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x every writer of a composition, from a tab that is out of date > a draft another tab approved is not stored again beside the approved version, for the Sample's packaged draft too, whose drafts record d
+
+ 3. approval: the versions are looked at once more just before the write  [experimental/workspace/authoring.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x an approval's own last check is awaited > a version another tab approves in that moment is neither dropped nor approved over: refused, and nothing is written
+
+ 4. compositions: a project no longer listed is refused (removedSince)  [experimental/workspace/authoring.ts]
+    CAUGHT: 7 failed | 52 passed (59)
+      x every writer of a composition, from a tab that is out of date > approveVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+      x every writer of a composition, from a tab that is out of date > createComposition: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+      x every writer of a composition, from a tab that is out of date > createDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+      x every writer of a composition, from a tab that is out of date > discardDraftVersion: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+      x every writer of a composition, from a tab that is out of date > editDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+      x every writer of a composition, from a tab that is out of date > promoteBlockDraft: the project was removed in another tab, which left nothing to compare with: refused, and no record is left
+      … and 1 more
+
+ 5. compositions: after its own write the page holds what it wrote (wroteRecord)  [experimental/workspace/authoring.ts]
+    CAUGHT: 3 failed | 56 passed (59)
+      x one tab is never refused > a page whose own write of the drafts failed is not told that another tab changed them, and saves again when it can
+      x one tab is never refused > a page whose own write of the versions failed is not told that another tab changed them, and saves again when it can
+      x one tab is never refused > every writer, one after another, each from what the one before it left
+
+ 6. journeys and screens: the comparison (refusal)  [app/page-writes.ts]
+    CAUGHT: 2 failed | 57 passed (59)
+      x journeys and screens > journeys: refused once another tab wrote them, until this page reads them again; the other kind is not
+      x journeys and screens > screens: refused once another tab wrote them, until this page reads them again; the other kind is not
+
+ 7. journeys and screens: a project no longer listed is refused  [app/page-writes.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x journeys and screens > a project that is no longer listed: refused, though nothing stored changed; a list that cannot be read is not a removal
+
+ 8. journeys and screens: after its own write the page holds what it wrote (wrote)  [app/page-writes.ts]
+    CAUGHT: 2 failed | 57 passed (59)
+      x journeys and screens > journeys: refused once another tab wrote them, until this page reads them again; the other kind is not
+      x journeys and screens > screens: refused once another tab wrote them, until this page reads them again; the other kind is not
+
+ 9. the same moment: a write that was replaced is said (look)  [app/page-writes.ts]
+    CAUGHT: 3 failed | 56 passed (59)
+      x a write that another tab's replaced, made at the same moment > is noticed even when the browser says nothing; a change long after is another tab's own, and not said
+      x a write that another tab's replaced, made at the same moment > is said once, to the nearest listener that takes it; a write that stands is never said
+      x the list of projects > without a turn, a project lost to another tab's write of the list is said
+
+10. the same moment: the page looks again at the end, in case the browser said nothing  [app/page-writes.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x a write that another tab's replaced, made at the same moment > is noticed even when the browser says nothing; a change long after is another tab's own, and not said
+
+11. Save a copy: when a project was last opened is not compared (the third correction)  [experimental/portability/save-copy.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x A6.3b: the preview describes the bytes, as the project is now (A6.3-D8) > when the project was last opened is no change of it, and not in the copy; everything a copy is made from still is
+
+12. the list: a project just made is not written again when it opens (the first correction)  [app/project-list.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x the list of projects > a project just made is opened without being written to the list again: one tab is never told that another changed it; opened later, it is
+
+13. the list: a rename compares names  [app/project-list.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x the list of projects > a rename from a page that is out of date is refused: another tab's name is not replaced; the same name given twice is no conflict
+
+14. the list: changes take the list's lock (inTurn)  [app/project-list.ts]
+    CAUGHT: 5 failed | 54 passed (59)
+      x the list of projects > a lock that is never given: said, nothing is changed, and nothing is changed later
+      x the list of projects > create: waits for a list that another tab is changing, and starts from what that tab left
+      x the list of projects > duplicate: waits for a list that another tab is changing, and starts from what that tab left
+      x the list of projects > remove: waits for a list that another tab is changing, and starts from what that tab left
+      x the list of projects > rename: waits for a list that another tab is changing, and starts from what that tab left
+
+15. the list: a lock not given in time changes nothing  [app/project-list.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x the list of projects > a lock that is never given: said, nothing is changed, and nothing is changed later
+
+16. the list: an entry this build does not recognize is written back  [app/project-registry.ts]
+    CAUGHT: 6 failed | 53 passed (59)
+      x the list of projects > Web Locks none: every change is made, as before
+      x the list of projects > Web Locks refused: every change is made, as before
+      x the list of projects > an opening never stands in the lock's queue, and gives way to a later one
+      x the list of projects > open: waits for a list that another tab is changing, and starts from what that tab left
+      x the list of projects > remove: waits for a list that another tab is changing, and starts from what that tab left
+      x the list of projects > rename: waits for a list that another tab is changing, and starts from what that tab left
+
+17. the list's lock is kept a little after the write (SETTLE_MS)  [app/web-locks.ts]
+    CAUGHT: 1 failed | 58 passed (59)
+      x the list's lock > is let go a little after the work, while whoever asked goes on at once; any other lock is let go as it was
+
+18. the public build: the new modules are reached only behind the literal flag  [app/state.tsx]
+    CAUGHT: 1 failed | 58 passed (59)
+      x the public site's build has none of this > application code names these three modules only in the true arm of the literal flag, or in a type; they name one another
+
+18 of 18 caught
+the candidate as it is, after the last one was put back: exit 0; 59 passed (59)
+no file of apps/ differs from the candidate
