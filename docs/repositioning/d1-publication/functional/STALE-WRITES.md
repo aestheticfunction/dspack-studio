@@ -334,9 +334,9 @@ was before the merge. Two things had to be done for H3:
 | The review | `4ac83f12`: **ACCEPT for the implementation; not ready for public release** ([stale-writes-review/](../stale-writes-review/REVIEW.md)), brought in as the reviewer's commit, unmodified |
 | Candidate | `dd6ce2c6`; its tree `df088744`, which is also what CI tested and what `main` now has |
 | Merge | `ad63f44a`, pull request 211, 2 January 06:50 UTC |
-| `main`'s CI | Run [53262434820](https://github.com/aestheticfunction/dspack-studio/actions/runs/53262434820), push, attempt 1: **running when this was written** |
+| `main`'s CI | Run [53262434820](https://github.com/aestheticfunction/dspack-studio/actions/runs/53262434820), push, attempt 1: **passed**, all three jobs, `production-hosted-ai-off` among them; finished 2 January 09:37 UTC. Redesigned 2,445 passed and 5 skipped; smoke 294; agent 91; local demonstration 97; real local agent 18; exhibit 111 and 4 skipped; Composer's unit tests 2,789 and 4 skipped |
 | Public Composer | Redeployed by Cloudflare's build of `main`: version `2f1ac2b3`, the Worker's code unchanged, the served files the same program (25 of 29 byte for byte, the rest generated ids and local names), nothing of this increment in them, hosted AI off |
-| The pilot, Access, the gateways, and every other service, `regular-superhero` among them | Unchanged after the deployment; to be read once more after `main`'s CI |
+| The pilot, Access, the gateways, and every other service, `regular-superhero` among them | **Unchanged:** every Worker's version and settings, the hostnames, gateways and their policies, both Access applications, the ledger's namespace and the credit read the same before the merge, after the deployment and after `main`'s CI, but for public Composer's version. The pilot's hosted AI is off. Nothing ran its Worker or its ledger from 06:49 to 09:37 UTC. What the ledger holds was not read |
 | Evidence | [stale-writes-closure-evidence/](stale-writes-closure-evidence/README.md) |
 
 **Every CI run of the change:**
@@ -345,7 +345,7 @@ was before the merge. Two things had to be done for H3:
 |---|---|---|
 | 53082826924 | `9459ea2a` | Failed on two defects of this increment, since corrected (section 11) |
 | 53235381566 | `dd6ce2c6` | Passed, first attempt ([the log, kept by the review](../stale-writes-review/ci/)) |
-| 53262434820 | `ad63f44a`, `main` | Running when this was written |
+| 53262434820 | `ad63f44a`, `main` | Passed, first attempt |
 
 **Raised after the merge, by Copilot's review of pull request 211.** Five comments. Each was checked against the code, and each is right. None loses saved work, and none reaches the public site's present interface. **Documented, not corrected:** no code is authorized here. They are best taken with F-1's correction, which touches the same file.
 

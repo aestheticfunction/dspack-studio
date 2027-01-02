@@ -1510,7 +1510,7 @@ The owner accepted the independent review `4ac83f12` and authorized the merge of
 | The reviewer's notification (its section 11) | **Accepted in principle**, subject to implementation, independent verification and then **an explicit decision by the owner on the overwrite that remains** |
 | **F-1's form** | **A bounded correction to follow.** It does not reopen SW-1 and is not a redesign of storage ([STALE-WRITES.md](STALE-WRITES.md), section 14) |
 | [ONE-TAB.md](../pilot-a/ONE-TAB.md) | Corrected as the review recommends: approved versions, and what applies before and after a deployment with SW-1. **The Pilot's words for after it are proposed there, and are the owner's to decide before A9** |
-| **Complete as an implementation** | Only after `main`'s CI has passed on its first attempt. **Run 53262434820 was running when this was written: not complete yet** |
+| **Complete as an implementation** | Only after `main`'s CI has passed on its first attempt. **It passed on its first attempt, run 53262434820: SW-1 is complete as an implementation** |
 
 **Decided on the way, 1 January 2027,** and entered here at closure:
 
