@@ -295,5 +295,6 @@ The reading's four Settings screenshots were retaken. The other screenshots are 
 **Outstanding before release**, and not done:
 
 1. **The designer's comprehension check** ([reading.md](disclosures-evidence/reading.md), with the corrected Settings screenshots).
-2. **The owner's signed-in look at the pilot's page source for `cloudflareinsights`.** If it is absent, the sentence on page visits is decided again.
-3. **The notice in `state.tsx`** that a local model “runs on your machine”, coordinated with SW-1 (section 14).
+2. **The notice in `state.tsx`** that a local model “runs on your machine”, coordinated with SW-1 (section 14).
+
+**Closed on 2 January 2027: the signed-in analytics check.** The owner verified that the signed-in pilot's page source carries the Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`, `data-cf-beacon` version 2024.11.0), and accepts keeping Web Analytics on both sites with the sentence “Cloudflare measures visits to this site.” This settles what sections 5 and 9 call inferred or unseen about the pilot's tag. It is the beacon's presence only: what it collects and how long that is kept has not been verified ([the note](disclosures-closure-evidence/owner-analytics-check.md)).

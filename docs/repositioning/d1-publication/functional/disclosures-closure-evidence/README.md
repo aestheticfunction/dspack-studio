@@ -11,3 +11,4 @@ For [../DISCLOSURES.md](../DISCLOSURES.md), section 18. Everything at Cloudflare
 - `main-ci/`: run 53218592720, each job's steps and log.
 - `review-preserved.txt`: both reviews are the reviewer's commits, byte for byte, and the implementation's evidence is as accepted.
 - `tools/`: H4's closure tools, unchanged.
+- `owner-analytics-check.md`: added on 2 January. The owner's signed-in check that the pilot carries the analytics beacon; its presence only, the token left out.

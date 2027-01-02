@@ -1,4 +1,4 @@
-ccce9298d8625f3bc07eaf54940185df0e7f0015a578bc5546deddf4219e9f7f  ./README.md
+3a6c64feb961ca22595201e84a2dc385660ed02edb971aa0125d8c89dff1e933  ./README.md
 9994f3673c24378e71d94c3a0ebe52d5257e4c959ae59254fda9b626937ffde3  ./after/hosted-ai-off.txt
 fe5b251038afdbffe0c66f8a0643fcc6de50a771ac7d2d9337adf0ea53c25aaf  ./after/mirror-log.txt
 065165e7ff573803cef42cfa3c778567c6bb60279a9aec295abe79fd22077782  ./after/pilot-off.txt
@@ -32,6 +32,7 @@ d6e7e87aa8e055403aecd3579f74f3219d3dc565c856bf524489623d67523536  ./main-ci/run-
 604cc41222cac7a28a67f0d3479cf46a255ed6c3c77bfddd964f54df91de4c8e  ./merge/premerge.txt
 4741c0274e29af45e21d9868f651e703f22f70fd5f662c9bc9fcb4fd040084a8  ./merge/pull-request-description.md
 a6dee6b3fa8f6a7d276de26b533824f4f0a3a3910d7fa4e1d3071682d837b3d4  ./merge/ready.json
+82db4c6bbdb2c245db9339da740d974a286b0afbfa63ef6f308d542400aad4bb  ./owner-analytics-check.md
 e386994c2c4ec71d42c7707fb0697b38a014a85f9f4836d8f40e05e6a0b277fb  ./review-preserved.txt
 853cfa0e397f35e7b6166ebb4f5d8b07addc3c64988ad02853a0ece5ba2d63d0  ./tools/cf.sh
 6f67da3c75f94932e2fd943161431b683e2c5c369c630d3100290b1f7856f306  ./tools/compare.py
